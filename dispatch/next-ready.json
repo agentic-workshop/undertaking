@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:39:07.863016Z",
+  "generated_at": "2026-12-10T14:41:44.232866Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -35,7 +35,8 @@
     "ONO-030",
     "ONO-031",
     "ONO-034",
-    "ONO-032"
+    "ONO-032",
+    "ONO-033"
   ],
   "ready_features": [
     {
@@ -91,35 +92,6 @@
       ],
       "packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
       "feature_packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md"
-    },
-    {
-      "id": "ONO-033",
-      "title": "Reflash the qualified enrichment ROM to Player 01",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "mine-enrichment",
-      "lane": "deployment",
-      "satisfies_gates": [
-        "MINE-ENRICHMENT"
-      ],
-      "depends_on": [
-        "ONO-032"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "deployment-33",
-      "delegation_class": "prime",
-      "parallel_safe": false,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/mine-enrichment/hardware/",
-        "acceptance/mine-enrichment/ONO-033.json"
-      ],
-      "packet_path": "FEATURES/ONO-033-reflash-the-qualified-enrichment-rom-to-player-01.md",
-      "feature_packet_path": "FEATURES/ONO-033-reflash-the-qualified-enrichment-rom-to-player-01.md"
     }
   ],
   "ready_dispatch_features": [],

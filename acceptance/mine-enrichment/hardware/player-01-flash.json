@@ -1,0 +1,81 @@
+{
+  "feature_id": "ONO-033",
+  "build": "mine-enrichment@r1",
+  "source_commit": "7a92339414c5514973f7fc631c6b55097e2d9535",
+  "rom_path": "mine/build/ono-sendai-mine.gbc",
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "bytes": 65536,
+  "mapper": "MBC5",
+  "programmer": "ModRetro Chromatic plugin, write-homebrew",
+  "device": {
+    "gwu2x": {
+      "product": "GWU2X",
+      "product_id": 288,
+      "vendor_id": 13226
+    },
+    "location": {
+      "bus_id": "00",
+      "port_chain": [
+        1
+      ]
+    },
+    "player": 1,
+    "player_function": {
+      "product": "Chromatic - Player 01",
+      "product_id": 257,
+      "vendor_id": 14158
+    }
+  },
+  "discovery_id": "90de58536624ff352b016d64d5e18f62900bcf1c6b52bca1889a75a624d888f0",
+  "discovery_diagnostics": [],
+  "conflicts": [],
+  "unmatched": [],
+  "started_utc": "2026-12-10T14:39:38.468Z",
+  "finished_utc": "2026-12-10T14:40:12.042Z",
+  "write_operation_id": "3132695bdea60527c7dcfda53ba155a4c14fbe8ca94fcdbd18de50445d1ea3fc",
+  "write_request_id": "ono-enrichment-r1-player01-bfeb1c-write-01",
+  "write_outcome": "vendor-reported-success",
+  "state": "succeeded",
+  "success": true,
+  "original_vendor_result": {
+    "elapsedMs": 32800,
+    "player": 1,
+    "rom": "ono-sendai-mine.gbc",
+    "romSha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308"
+  },
+  "process_closure": [
+    {
+      "command": "list-devices",
+      "scope": "vendor",
+      "pid": 64657,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T14:39:38.880Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T14:39:38.886Z"
+      }
+    },
+    {
+      "command": "write-homebrew",
+      "scope": "vendor",
+      "pid": 64658,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T14:40:12.031Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T14:40:12.036Z"
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "physical_boot_and_play_verified": false,
+  "independent_cartridge_readback": "Not reported by the programmer."
+}

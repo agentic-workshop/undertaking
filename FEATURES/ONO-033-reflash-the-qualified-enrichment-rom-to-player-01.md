@@ -1,6 +1,6 @@
 # ONO-033 Reflash the qualified enrichment ROM to Player 01
 
-Status: planned
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: mine-enrichment
@@ -41,4 +41,4 @@ Compare qualified file hash, discovery result, player, original operation status
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/mine-enrichment/ONO-033.json
