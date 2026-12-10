@@ -31,6 +31,76 @@ static void check_ledger(const SimState *state)
            state->cash + state->fuel_paid + state->wages_paid + state->spent);
 }
 
+static void paid_build(uint8_t x, uint8_t y, uint8_t kind)
+{
+    const SimState *state = sim_state();
+    uint16_t cash = state->cash, spent = state->spent;
+    uint8_t price = sim_build_price(x, y, kind);
+    uint8_t revision = world_render_revision();
+    assert(price && sim_build_reason(x, y, kind) == P_OK);
+    assert(state->cash == cash && state->spent == spent && world_render_revision() == revision);
+    assert(sim_build(x, y, kind) == P_OK);
+    assert(state->cash == cash - price && state->spent == spent + price);
+    assert(world_render_revision() == (uint8_t)(revision + 1u));
+    check_ledger(state);
+}
+
+static void open_backup(void)
+{
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
+    paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_LAMP);
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL);
+    paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_DRILL);
+}
+
+static void test_priced_terrain(void)
+{
+    const SimState *state = sim_state();
+    uint8_t y, revision;
+    uint16_t cash;
+    sim_init(FIXTURE_SEED);
+
+    assert(sim_build_price(SHAFT_X, WORLD_FIRST_LEVEL_Y, B_SINK) == 8u);
+    assert(sim_build_price(SHAFT_X, WORLD_FIRST_LEVEL_Y + 1u, B_SINK) == 8u);
+    assert(sim_build_price(SHAFT_X, 12, B_SINK) == 9u);
+    assert(sim_build_price(9, 20, B_TUNNEL) > sim_build_price(9, 8, B_TUNNEL));
+    assert(sim_build_price(9, 24, B_LAMP) > sim_build_price(9, 20, B_LAMP));
+    assert(sim_build_price(6, 24, B_TUNNEL) > sim_build_price(9, 24, B_TUNNEL));
+    assert(sim_build_price(9, 56, B_RAIL) > sim_build_price(9, 40, B_RAIL));
+    assert(sim_build_price(WORLD_W, 8, B_RAIL) == 0);
+
+    assert(world_shaft_bottom() == WORLD_FIRST_LEVEL_Y);
+    paid_build(SHAFT_X, 8, B_SINK);
+    paid_build(SHAFT_X, 13, B_SINK);
+    assert(world_shaft_bottom() == 16 && world_terrain(SHAFT_X, 17) == TERRAIN_ROCK);
+    revision = world_render_revision();
+    cash = state->cash;
+    assert(sim_build_reason(SHAFT_X, 16, B_SINK) == P_FUNDS);
+    assert(sim_build(SHAFT_X, 16, B_SINK) == P_FUNDS);
+    assert(state->cash == cash && state->spent == 17 && world_render_revision() == revision);
+    assert(world_shaft_bottom() == 16 && state->carts[1].y == 24);
+    while (!state->sold && state->tick < 120) sim_tick();
+    assert(state->sold == SIM_CART_CAPACITY);
+
+    paid_build(SHAFT_X, 16, B_SINK);
+    assert(world_shaft_bottom() == 20 && state->carts[1].y == 24);
+    assert(!world_level_chosen(1));
+    assert(sim_build(8, 20, B_TUNNEL) != P_OK);
+    paid_build(9, 20, B_TUNNEL);
+    assert(world_level_chosen(1) && world_level_y(1) == 20 && state->carts[1].y == 20);
+    assert(state->carts[1].phase == SIM_IDLE && !state->carts[1].load);
+    assert(sim_build(9, 20, B_RAIL) == P_DARK);
+    paid_build(9, 20, B_LAMP);
+    while (state->sold == SIM_CART_CAPACITY && state->tick < 180) sim_tick();
+    assert(state->sold == 2u * SIM_CART_CAPACITY);
+    paid_build(9, 20, B_RAIL);
+    for (y = 20; y < 24; y += WORLD_SINK_STEP) paid_build(SHAFT_X, y, B_SINK);
+    assert(sim_build(9, 24, B_TUNNEL) != P_OK);
+    assert(world_terrain(9, 24) == TERRAIN_ROCK && state->carts[1].y == 20);
+    puts("Paid shaft and continuous excavation choose a single cart landing; quotes remain atomic");
+}
+
 static void test_starter_sales(void)
 {
     static const uint16_t sales_ticks[] = {109, 165, 219, 273, 327, 381, 435, 489};
@@ -131,13 +201,13 @@ static void test_credit_and_paid_build(void)
     unsigned i;
 
     sim_init(FIXTURE_SEED);
-    assert(sim_build(13, 8, B_TURRET) == P_OK);
-    charged = sim_build_cost(B_TURRET);
+    assert(sim_build(0, 4, B_TURRET) == P_OK);
+    charged = sim_build_price(0, 4, B_TURRET);
     assert(state->cash == SIM_START_CASH - charged);
     assert(state->spent == charged && state->machine_count == 4);
-    assert(sim_build(13, 8, B_TURRET) == P_OCCUPIED);
-    assert(sim_build(15, 8, B_TURRET) == P_FUNDS);
-    assert(world_building(15, 8) == B_NONE);
+    assert(sim_build(0, 4, B_TURRET) == P_OCCUPIED);
+    assert(sim_build(6, 4, B_TURRET) == P_FUNDS);
+    assert(world_building(6, 4) == B_NONE);
     assert(state->spent == charged && state->machine_count == 4);
     for (i = 0; i != 120 && !state->lift.load; ++i) sim_tick();
     assert(state->lift.load == 6);
@@ -149,7 +219,7 @@ static void test_credit_and_paid_build(void)
     }
     assert(state->cash == 0 && state->debt != 0);
     assert(state->lift.load == 6 && !state->revenue);
-    assert(sim_build(15, 8, B_TURRET) == P_FUNDS);
+    assert(sim_build(6, 4, B_TURRET) == P_FUNDS);
     printf("Freight hold accrues $%u in paid-on-sale invoices by tick %u\n", state->debt, state->tick);
     for (i = 0; i != 80 && !state->sold; ++i) {
         sim_tick();
@@ -175,22 +245,27 @@ static void test_emergency_seam(void)
     assert(sim_build(1, 4, B_BOILER) == P_OK);
     assert(sim_build(2, 4, B_BOILER) == P_OK);
     assert(sim_build(3, 4, B_BOILER) == P_OK);
-    assert(sim_build(14, 8, B_TURRET) == P_OK);
-    assert(sim_build(15, 8, B_TURRET) == P_OK);
-    assert(sim_build(9, 24, B_RAIL) == P_OK);
+    assert(sim_build(4, 4, B_BOILER) == P_OK);
+    assert(sim_build(8, 8, B_FAST_CART) == P_OK);
     assert(state->cash == SIM_CASH_RESERVE);
-    assert(sim_build(16, 8, B_TURRET) == P_FUNDS);
-    assert(sim_build(9, 40, B_RAIL) == P_FUNDS);
-    assert(sim_build(SHAFT_X + 1, 8, B_RAIL) == P_OK);
-    assert(sim_build(WORLD_BACKUP_DRILL_X, 8, B_DRILL) == P_OK);
-    assert(state->cash == SIM_CASH_RESERVE - 16);
+    assert(sim_build(6, 4, B_TURRET) == P_FUNDS);
+    assert(sim_build(SHAFT_X, 8, B_SINK) == P_FUNDS);
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
+    paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
+    paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_LAMP);
+    assert(sim_build_reason(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_LAMP) == P_FUNDS);
+    assert(sim_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_LAMP) == P_FUNDS);
+    assert(!world_has_lamp(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y));
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL);
+    paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_DRILL);
+    assert(state->cash == SIM_CASH_RESERVE - 23);
     sold = state->sold;
     for (i = 0; i != 200 && state->sold == sold; ++i) {
         sim_tick();
         check_ledger(state);
     }
     assert(state->sold > sold);
-    assert(state->cash > SIM_CASH_RESERVE - 16);
+    assert(state->cash > SIM_CASH_RESERVE - 23);
     printf("Cash reserve funds backup seam; next sale tick %u\n", state->tick);
 }
 
@@ -202,19 +277,25 @@ static void test_deep_congestion(void)
     unsigned i;
 
     sim_init(427);
-    for (i = 0; i != 280; ++i) sim_tick();
+    for (i = 0; i != 435; ++i) sim_tick();
     assert(sim_research(SIM_EXTRACTION) == P_OK);
-    assert(sim_build(9, 24, B_RAIL) == P_OK);
-    assert(sim_build(8, 24, B_RAIL) == P_OK);
-    assert(sim_build(7, 24, B_HEAVY_DRILL) == P_OK);
-    assert(sim_build(11, 8, B_RAIL) == P_OK);
-    assert(sim_build(WORLD_BACKUP_DRILL_X, 8, B_DRILL) == P_OK);
+    while (world_shaft_bottom() < 24) paid_build(SHAFT_X, world_shaft_bottom(), B_SINK);
+    for (i = 9; i >= 7; --i) paid_build((uint8_t)i, 24, B_TUNNEL);
+    paid_build(8, 24, B_LAMP);
+    paid_build(9, 24, B_RAIL);
+    paid_build(8, 24, B_RAIL);
+    paid_build(7, 24, B_HEAVY_DRILL);
+    open_backup();
     assert(sim_build(9, 4, B_CRANE) == P_OK);
     assert(sim_build(6, 4, B_BOILER) == P_OK);
     prev_sold = state->sold;
     prev_revenue = state->revenue;
     for (i = 0; i != 1000; ++i) {
+        const SimMachine *deep = sim_machine_at(7, 24);
         uint16_t sold_in_shipment, value;
+        if (deep->hp < deep->max_hp / 2u && world_ore_remaining(7, 24)) {
+            assert(sim_repair(7, 24) == P_OK);
+        }
         sim_tick();
         check_ledger(state);
         if (state->power > generator_max) generator_max = state->power;
@@ -238,7 +319,7 @@ static void test_credit_limit(void)
     unsigned i;
 
     sim_init(FIXTURE_SEED);
-    assert(sim_build(13, 8, B_TURRET) == P_OK);
+    assert(sim_build(0, 4, B_TURRET) == P_OK);
     for (i = 0; i < 120 && !state->lift.load; ++i) sim_tick();
     assert(state->lift.load == 6);
     for (i = 0; i < 1500; ++i) {
@@ -274,6 +355,7 @@ static void test_runaway_waves_preserve_accounts(void)
 
 int main(void)
 {
+    test_priced_terrain();
     test_starter_sales();
     test_stalled_load_and_labour();
     test_credit_and_paid_build();

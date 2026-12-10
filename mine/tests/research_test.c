@@ -137,8 +137,15 @@ static void tier_two(void)
     unsigned i;
     uint8_t ore;
     sim_init(427);
-    advance(280);
+    advance(330);
     assert(world_ore_tier(7, 24) == 2);
+    while (world_shaft_bottom() < 24) {
+        assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
+    }
+    assert(sim_build(9, 24, B_TUNNEL) == P_OK);
+    assert(sim_build(8, 24, B_TUNNEL) == P_OK);
+    assert(sim_build(7, 24, B_TUNNEL) == P_OK);
+    assert(sim_build(8, 24, B_LAMP) == P_OK);
     assert(sim_build(9, 24, B_RAIL) == P_OK);
     assert(sim_build(8, 24, B_RAIL) == P_OK);
     assert(sim_build(7, 24, B_DRILL) == P_TIER);
@@ -157,6 +164,10 @@ static void arc_footprint(uint8_t blocked)
     unsigned i;
     sim_init(427);
     advance(280);
+    for (i = 11; i <= 14; ++i) {
+        assert(sim_build((uint8_t)i, 8, B_TUNNEL) == P_OK);
+    }
+    assert(sim_build(12, 8, B_LAMP) == P_OK);
     assert(sim_build(13, 8, B_TURRET) == P_OK);
     if (blocked) assert(sim_build(14, 8, B_TURRET) == P_OK);
     buy_research(SIM_EXTRACTION);
@@ -176,8 +187,8 @@ static void arc_footprint(uint8_t blocked)
         assert(world_building(13, 8) == B_ARC);
         assert(world_building(14, 8) == B_ARC_CAPACITOR);
         assert(world_render_revision() == (uint8_t)(revision + 1));
-        assert(sim_state()->cash == cash - sim_build_cost(B_ARC));
-        assert(sim_state()->spent == spent + sim_build_cost(B_ARC));
+        assert(sim_state()->cash == cash - sim_build_price(13, 8, B_ARC));
+        assert(sim_state()->spent == spent + sim_build_price(13, 8, B_ARC));
         assert(sim_build(13, 8, B_ARC) != P_OK);
     }
 }

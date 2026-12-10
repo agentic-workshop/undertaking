@@ -64,13 +64,23 @@ static void test_transition_domain(void) {
 #undef MINE_MACHINE
         MINE_FSM_INVALID
     };
-    const uint8_t byte_domain = 16u;
+    static const uint8_t events[] = {
+#define MINE_EVENT(machine, id, value) id,
+#include "fsm.def"
+#undef MINE_EVENT
+    };
+    const uint8_t first_out_of_range_state = 16u;
+    uint8_t last_event = 0;
     uint8_t index, state, event, machine;
 
+    for (size_t i = 0; i < sizeof(events) / sizeof(events[0]); ++i) {
+        if (events[i] > last_event) last_event = events[i];
+    }
+    assert(last_event < MINE_FSM_INVALID);
     for (index = 0; index < sizeof(machines) / sizeof(machines[0]); ++index) {
         machine = machines[index];
-        for (state = 0; state <= byte_domain; ++state) {
-            for (event = 0; event < byte_domain; ++event) {
+        for (state = 0; state <= first_out_of_range_state; ++state) {
+            for (event = 0; event <= last_event; ++event) {
                 (void)mine_fsm_next(machine, state, event);
             }
             assert(mine_fsm_next(machine, state, MINE_FSM_INVALID) == state);

@@ -16,6 +16,10 @@
 #define WORLD_FIRST_LEVEL_Y 8u
 #define WORLD_LEVEL_STRIDE 16u
 #define WORLD_LEVEL_COUNT 4u
+#define WORLD_LAST_LEVEL_Y (WORLD_FIRST_LEVEL_Y + (WORLD_LEVEL_COUNT - 1u) * WORLD_LEVEL_STRIDE)
+#define WORLD_SHALLOW_OFFSET 4u
+#define WORLD_SINK_STEP 4u
+#define WORLD_LAMP_RADIUS 2u
 #define WORLD_START_DRILL_X 7u
 #define WORLD_BACKUP_DRILL_X 12u
 #define WORLD_START_BOILER_X 8u
@@ -31,7 +35,7 @@ enum {
 typedef uint8_t BuildingKind;
 enum {
     B_NONE, B_DRILL, B_RAIL, B_BOILER, B_TURRET, B_CRANE, B_HEAVY_DRILL,
-    B_ARC, B_FAST_CART, B_ARMOURED_LIFT, B_COUNT,
+    B_ARC, B_FAST_CART, B_ARMOURED_LIFT, B_SINK, B_TUNNEL, B_LAMP, B_COUNT,
     B_ARC_CAPACITOR = 0xff  /* Read-only footprint cell, outside the build menu. */
 };
 
@@ -45,15 +49,31 @@ enum {
 typedef uint8_t PlacementReason;
 enum {
     P_OK, P_BOUNDS, P_KIND, P_LOCKED, P_SHAFT, P_OCCUPIED, P_SPACE,
-    P_SUPPORT, P_ORE, P_TIER, P_ROUTE, P_UPGRADE, P_FUNDS, P_LIMIT, P_RESERVED
+    P_SUPPORT, P_ORE, P_TIER, P_ROUTE, P_UPGRADE, P_FUNDS, P_LIMIT, P_RESERVED,
+    P_DARK, P_FRONTIER, P_BEDROCK, P_STATION
 };
 
 void world_init(uint16_t seed);
 Terrain world_terrain(uint8_t x, uint8_t y);
+const Terrain *world_terrain_row(uint8_t y);
 BuildingKind world_building(uint8_t x, uint8_t y);
+const BuildingKind *world_building_row(uint8_t y);
 uint8_t world_render_revision(void);
+uint8_t world_row_revision(uint8_t y);
 
-/* Ore queries and extraction take the gallery coordinate above the deposit. */
+/* Each band has one service row. The first tunnel fixes its elevation. */
+uint8_t world_level_y(uint8_t level);
+bool world_level_chosen(uint8_t level);
+/* Maps candidate elevations to bands, or returns WORLD_LEVEL_COUNT. */
+uint8_t world_level_index(uint8_t y);
+bool world_is_service_row(uint8_t y);
+uint8_t world_shaft_bottom(void);
+bool world_shaft_frontier(uint8_t x, uint8_t y);
+bool world_tunnel_frontier(uint8_t x, uint8_t y);
+bool world_has_lamp(uint8_t x, uint8_t y);
+bool world_is_lit(uint8_t x, uint8_t y);
+
+/* Ore queries take the candidate coordinate above a deposit, even in solid rock. */
 uint8_t world_ore_tier(uint8_t x, uint8_t y);
 uint8_t world_ore_remaining(uint8_t x, uint8_t y);
 uint8_t world_ore_take(uint8_t x, uint8_t y, uint8_t amount);

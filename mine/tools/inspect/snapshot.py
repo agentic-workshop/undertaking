@@ -141,11 +141,15 @@ def enrich(model, source, definition_hash, requested, inputs):
 
 
 def render(model, snapshot, definition_link):
+    world = snapshot["world"]
     lines = [
         "# Mine state snapshot",
         "",
         f"Seed `0x{snapshot['seed']:04x}` · Tick {snapshot['tick']} · "
         f"Frame {snapshot['frame']} · Session {snapshot['session']}",
+        "",
+        f"Cash {world['cash']} · Project spending {world['spent']} · Revenue {world['revenue']} · "
+        f"Shaft bottom {world['shaft_bottom']}",
         "",
         "Blue nodes hold one or more runtime instances at capture. Gold marks the last observed",
         "construction result in this session. The JSON export lists each instance and its counters.",
@@ -165,8 +169,12 @@ def render(model, snapshot, definition_link):
             lines.extend(("| Instance | State |", "| --- | --- |"))
             lines.extend(f"| `{key}` | {row['label']} |" for key, row in rows)
             if is_transient:
-                lines.extend(("", f"Observed on frame {attempt['fields']['frame']} at simulation tick "
-                                  f"{attempt['fields']['tick']} via `{attempt['transition']}`."))
+                fields = attempt["fields"]
+                lines.extend(("", f"Observed on frame {fields['frame']} at simulation tick "
+                                  f"{fields['tick']} via `{attempt['transition']}`.", "",
+                              f"Quote {fields['price']} · Cash before order {fields['cash_before']} · "
+                              f"Project spending before order {fields['spent_before']} · "
+                              f"Shaft bottom before order {fields['shaft_bottom_before']}"))
         else:
             lines.append("No attempt has run in this session.")
         lines.extend(("", "```mermaid", "stateDiagram-v2"))

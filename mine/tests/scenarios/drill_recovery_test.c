@@ -25,6 +25,11 @@ static void repair_under_service_constraints(uint8_t expected, bool steam, bool 
     assert(drill->phase == MINE_DRILL_BLOCKED);
     services(state, false, true);
     assert(drill->phase == MINE_DRILL_NO_POWER);
+    assert(sim_build(SHAFT_X, WORLD_FIRST_LEVEL_Y, B_SINK) == P_OK);
+    assert(sim_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_TUNNEL) == P_OK);
+    assert(sim_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL) == P_DARK);
+    assert(sim_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_LAMP) == P_OK);
+    check_material_and_accounts(state);
 
     while (drill->hp && state->tick < 650u) services(state, false, true);
     assert(state->wave && !drill->hp && drill->phase == MINE_DRILL_NO_POWER);

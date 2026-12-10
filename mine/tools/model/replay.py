@@ -15,7 +15,7 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/mine-v1/model"
+ARCHIVE = MINE.parent / "acceptance/mine-works/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
 from fsm_graph import DEFINITION, GRAPH, load_definition, render, trace_matches  # noqa: E402

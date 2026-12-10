@@ -1,0 +1,32 @@
+{
+  "feature_id": "ONO-019",
+  "gate": "MINE-WORKS-ROM",
+  "build": "mine-works@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (exp_audit)",
+  "verdict": "accepted",
+  "rom_sha256": "5027324d314d80e3e79dbe4502ec11f07cacc967e8254a2fee483d4831442f48",
+  "noi_sha256": "f70c37da7321175d365c6b7a399f414f97408d721267a776dc25a80a82dcfa72",
+  "observations": [
+    "A rebuild from an empty directory reproduced the 32,768-byte ROM. The fixed WRAM margin was 551 bytes.",
+    "A second cold boot reproduced all 23 checkpoints and 27 native 160 by 144 captures from a 13,305-frame pad replay. It covered 49 field-camera offsets. The native functional and full-capacity replays passed.",
+    "The full 24-machine workload sustained three live threats, freight and powered defence. The simultaneous-workload p95 tick interval was 18 LCD frames and loaded cursor response was at most four frames.",
+    "All 14 host executables passed. Coverage was 2,595/2,619 executable lines and 1,831/1,950 taken branch outcomes. Six public gate rejection checks include missing steam cutoff and missing shaft debit mutations.",
+    "Production scenarios traced 172,805 domain events and 103 of 116 modeled edges. The exhaustive table fixture exercised all 116. Both browser replay modes reproduced results across cold starts with zero writes to emulated memory.",
+    "The build was shown in the in-app browser and the controls were exercised there. Player 01's earlier observed boot applies to the preceding mine-v1 ROM. Physical verification of this revision is outstanding."
+  ],
+  "evidence_sha256": {
+    "acceptance/mine-works/construction/ONO-017.json": "1554023a916cb9a29b96f1193c1438659c425743a0f3cc1c3a8830018d36798d",
+    "acceptance/mine-works/interface/ONO-018.json": "1cf2f4b190850b5eb55c267cec3b70c8560cd8923f3dfe0baf14f929bc7ee178",
+    "acceptance/mine-works/integration/rom-identity.json": "1451672f1548c05b826d50a6fa5f3e8cea5824b55fe0cb4ae18b916e5fe3c454",
+    "acceptance/mine-works/integration/native-review.md": "98dd401489d15ce41397d4b8c24445947b3d5e369d0dab3b08441ca0d42756ff",
+    "acceptance/mine-works/integration/independent-input-verification.json": "b5f3d80b0d31a767def650b7e6abaaeb19d28eb236c9d28db17e4a5edad02fc9",
+    "acceptance/mine-works/stress/stress-results.json": "6f7e4015d392a5f268d4f28a5ba8575bf372034c7a5f9be5606c63eb110715d8",
+    "acceptance/mine-works/coverage/archive.json": "0fc41ee0100abcc166f2c89cba9920d9c624c750a2fd3122304690e464169297",
+    "acceptance/mine-works/coverage/gate-verification/results.json": "a5328b614f6fb2ca0e69eb87a2fb5037fa56034b0d0bb5c57bd384f5623a0beb",
+    "acceptance/mine-works/model/summary.json": "c47c674557d3f117c8caae8c91195a58ec9d95f0cea3614d0d33e947c0ec9053",
+    "acceptance/mine-works/model-snapshots/charged-sink-native-verified.json": "ed4e5a646c7ae75896f1618a54e740ff522376699601a7b584872553758be984",
+    "acceptance/mine-works/browser/live-replay.json": "8d07620e125b51309bd98a837c3fbd8cfd446311d538ecde9f597c4c4830af08",
+    "acceptance/mine-works/browser/handoff-replay.json": "48fc698ad38b9347b90130676ddcca9d4fc16d6dd3186e3087039b85338afc4e"
+  }
+}

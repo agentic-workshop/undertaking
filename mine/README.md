@@ -2,11 +2,11 @@
 
 Operate a Victorian steam mine from the surface down to the fourth gallery. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
 
-[Play the local cartridge](http://127.0.0.1:8766/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
+[Play the local cartridge](http://127.0.0.1:8768/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
 
-**Follow an ore load.** The [live freight preview](http://127.0.0.1:8767/) opens a fresh shift with the mine and its graph together. Leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8767` from the mine directory.
+**Follow an ore load.** The [live freight preview](http://127.0.0.1:8768/) opens a fresh shift with the mine and its graph together. Leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8768` from the mine directory.
 
-**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8767/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
+**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8768/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
 
 ## First shift
 
@@ -15,14 +15,16 @@ The default seed is **51A7**. Start at the shaft head and move four cells down t
 | Cartridge control | Browser key | Use |
 | --- | --- | --- |
 | D-pad | Arrow keys or WASD | Move the reticle, scroll the section, choose a menu item or edit a seed digit. |
-| A | Z or J | Open Site Orders, choose an order, then confirm a purchase or repair. |
+| A | Z or J | Open the selected site’s actions. Choose an order and confirm its price. |
 | B | X or K | Cancel the current order or return one menu level. |
-| Select | Shift | Open Site Orders with Mine Status selected. Press A to inspect the accounts. |
+| Select | Shift | Open the Mine Office. Choose Economy for accounts or Research for the technology tree. |
 | Start | Enter | Pause. Resume the shift or choose New Shift to edit and confirm a four-digit seed. |
 
-Menus hold the shift clock. **Inspect Site** shows the selected cell. **Return to Surface** takes the reticle back to the shaft head. The HUD shows cash, cumulative extraction, working crew, live threats, steam supply and demand, remaining fuel, selected depth and truck load.
+Menus hold the shift clock. **Info** shows the selected cell. **Surface** in the Mine Office returns the reticle to the shaft head. The HUD shows cash, cumulative extraction, working crew, live threats, steam supply and demand, remaining fuel, selected depth and truck load.
 
-**Extend the opening.** On the first gallery, place one rail immediately right of the shaft and a drill one cell farther right. This opens the reserve seam. Orders quote the price or explain what prevents construction. A two-cell arc emplacement also checks the capacitor site.
+**Extend the opening.** After the first sale, go to row 8, one cell right of the shaft. Press A and choose **Tunnel**. Cut one more cell to the right. Hang a **Lamp** in the first cut, install **Rail** there, and fit a **Drill** in the second cut over the seam. The five orders cost $23 in total. The cart must bring this ore back to the shaft before it can earn money.
+
+**Choose a landing.** Select the bottom of the shaft with the reticle. A → **Sink** extends the shaft by four cells. The first extension costs $8. In each lower band, your first tunnel cut fixes the cart landing at one of two elevations: 20 or 24, 36 or 40, then 52 or 56. You can branch on either side of the shaft at the chosen elevation. Inspect the visible ore before buying a cut.
 
 **Develop the lower works.** Research Haulage to move carts faster, then Armour for protection and the armoured lift. Research Extraction to reach richer ore with a heavy drill, then Gunnery for stronger shots and arc emplacements. Before committing to a deep seam, check the rail route, steam demand and turret coverage. Repairs can return a disabled machine and its waiting cargo to service.
 
@@ -47,4 +49,4 @@ Use the linked map when changing behavior. Edit `src/fsm.def`, apply the event g
 
 To see a particular mine, run `python3 tools/inspect/snapshot.py --seed 0x51a7 --tick 250 --json build/shift.json --graph build/shift.md`. You can supply a frame number and button presses to inspect a paused menu, a construction order or a new shift. The output identifies the individual cart, drill, lift and threat slots in their current states and includes the cargo, money and timer values that explain them.
 
-[State diagrams](../references/mine-v1-state-machine.md) · [Example at tick 250](../acceptance/mine-v1/model-snapshots/active.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/mine-v1/model/README.md) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)
+[State diagrams](../references/mine-works-state-machine.md) · [Shaft order with a loaded lift](../acceptance/mine-works/model-snapshots/sink-commit.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/mine-works/model/README.md) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)

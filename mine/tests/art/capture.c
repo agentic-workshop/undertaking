@@ -90,16 +90,40 @@ static void write_capture(const char *scene)
     }
 }
 
+static void dig_to(uint8_t y)
+{
+    while (world_shaft_bottom() < y) {
+        assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
+    }
+}
+
+static void open_side(uint8_t y, uint8_t distance, int8_t step)
+{
+    uint8_t i, x = SHAFT_X;
+    for (i = 1u; i <= distance; ++i) {
+        x += step;
+        assert(sim_build(x, y, B_TUNNEL) == P_OK);
+        if (i % (WORLD_LAMP_RADIUS + 1u) == 1u) {
+            assert(sim_build(x, y, B_LAMP) == P_OK);
+        }
+    }
+}
+
 static void gallery(void)
 {
     const unsigned floor = 1;
-    ui.scroll = 16;
-    ui.x = 5;
-    ui.y = 24;
+    ui.scroll = 10;
+    ui.x = 11;
+    ui.y = WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE - WORLD_SHALLOW_OFFSET;
     mine_sim.cash = 2000;
     mine_sim.tech = TECH_HEAVY_DRILL;
     mine_sim.extracted = 34;
 
+    dig_to(ui.y);
+    open_side(ui.y, 8u, 1);
+    for (unsigned x = 9; x >= 7; --x) {
+        assert(sim_build(x, ui.y, B_TUNNEL) == P_OK);
+    }
     for (unsigned x = 11; x <= 18; ++x) {
         uint8_t kind = world_ore_tier(x, ui.y) ? B_HEAVY_DRILL : B_RAIL;
         assert(sim_build(x, ui.y, kind) == P_OK);
@@ -127,6 +151,10 @@ static void threatened_depth(uint8_t crowded)
     mine_sim.cash = 2000;
     mine_sim.tech = TECH_ARC;
     mine_sim.wave = 3;
+
+    dig_to(y);
+    open_side(y, 8u, 1);
+    open_side(y, 8u, -1);
 
     for (unsigned x = 7; x <= 17; ++x) {
         if (x != SHAFT_X && (crowded || x == 7u || x == 14u)) {
@@ -164,6 +192,10 @@ int main(int argc, char **argv)
         threatened_depth(0);
     } else if (strcmp(argv[1], "crowded-scanline") == 0) {
         threatened_depth(1);
+    } else if (strcmp(argv[1], "site-palette") == 0) {
+        for (unsigned i = WORLD_SURFACE_Y; i < WORLD_FIRST_LEVEL_Y; ++i) ui_input(UI_DOWN);
+        ui_input(UI_RIGHT);
+        ui_input(UI_A);
     } else {
         return 2;
     }

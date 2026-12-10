@@ -155,14 +155,38 @@ void sim_record_sale(uint8_t load, uint8_t tier)
 
 uint8_t sim_build_cost(uint8_t kind)
 {
-    static const uint8_t costs[B_COUNT] = {0, 12, 4, 22, 16, 12, 24, 22, 14, 26};
+    static const uint8_t costs[B_COUNT] = {0, 12, 4, 22, 16, 12, 24, 22, 14, 26, 8, 2, 3};
     return kind < B_COUNT ? costs[kind] : 0;
+}
+
+uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind)
+{
+    uint8_t cost = sim_build_cost(kind);
+    uint8_t depth, distance;
+
+    if (!cost || x >= WORLD_W || y >= WORLD_H) return 0;
+    if (y <= WORLD_FIRST_LEVEL_Y) depth = 0;
+    else depth = y - WORLD_FIRST_LEVEL_Y;
+    if (kind == B_SINK) return cost + depth / WORLD_SINK_STEP;
+    depth /= WORLD_LEVEL_STRIDE / 2u;
+    if (kind == B_TUNNEL) {
+        distance = x < SHAFT_X ? SHAFT_X - x : x - SHAFT_X;
+        return cost + depth + (distance ? (distance - 1u) >> 1 : 0);
+    }
+    return cost + depth;
 }
 
 static uint8_t recovery_build(uint8_t x, uint8_t y, uint8_t kind)
 {
-    /* The emergency reserve covers the guaranteed second surface seam. */
-    if (y != WORLD_FIRST_LEVEL_Y || world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) != 0) return 0;
+    /* Pay for one complete recovery route from the reserve once the starter seam runs out. */
+    if (y != WORLD_FIRST_LEVEL_Y ||
+        world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) ||
+        !world_ore_remaining(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y)) return 0;
+    if (kind == B_TUNNEL || kind == B_LAMP) {
+        if (x != SHAFT_X + 1u && x != WORLD_BACKUP_DRILL_X) return 0;
+        return kind == B_TUNNEL || (!world_has_lamp(SHAFT_X + 1u, y) &&
+                                   !world_has_lamp(WORLD_BACKUP_DRILL_X, y));
+    }
     if (kind == B_RAIL) return x == SHAFT_X + 1u;
     return kind == B_DRILL && x == WORLD_BACKUP_DRILL_X;
 }
@@ -175,7 +199,7 @@ uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
     if (reason != P_OK) return reason;
     if (machine_health(kind) && mine_sim.machine_count == SIM_MACHINE_CAPACITY
         && !find_machine(x, y)) return P_LIMIT;
-    cost = sim_build_cost(kind);
+    cost = sim_build_price(x, y, kind);
     if (!sim_can_spend(cost) &&
         !(recovery_build(x, y, kind) && mine_sim.cash >= cost)) return P_FUNDS;
     return P_OK;
@@ -184,16 +208,18 @@ uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
 uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind)
 {
     uint8_t reason = sim_build_reason(x, y, kind);
-    uint8_t phase;
+    uint8_t phase, cost;
 
     phase = mine_fsm_next(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_PENDING,
                           reason == P_OK ? MINE_CONSTRUCTION_COMMIT : MINE_CONSTRUCTION_REFUSE);
     if (reason != P_OK) return reason;
     if (phase != MINE_CONSTRUCTION_ACCEPTED) return P_KIND;
 
+    cost = sim_build_price(x, y, kind);
     reason = world_place(x, y, kind, mine_sim.tech);
     if (reason != P_OK) return reason;
-    sim_spend(sim_build_cost(kind));
+    sim_spend(cost);
+    if (kind == B_TUNNEL) sim_freight_sync_landing(y);
     if (kind == B_ARMOURED_LIFT) {
         mine_sim.lift.max_hp = 32;
         mine_sim.lift.hp = mine_sim.lift.max_hp;

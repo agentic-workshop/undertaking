@@ -30,7 +30,6 @@ static void move_to(uint8_t x, uint8_t y) {
 static void open_build(void) {
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.selection == 0);
-    press(J_DOWN);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_BUILD);
 }
@@ -44,19 +43,19 @@ static void check_lift(const SimState *state, const SimLift *before) {
 static void contested_construction(const SimState *state) {
     move_to(SHAFT_X - 1u, WORLD_FIRST_LEVEL_Y);
     assert(state->lift.load && state->lift.phase == MINE_FREIGHT_RETURNING);
-    open_build();
+    press(J_A);
+    assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui_build_kind() == B_FAST_CART);
+    assert(strncmp(ui_menu_line(1u), "FAST CART", 9u) == 0);
+    assert(strncmp(ui_menu_line(2u), "LAMP", 4u) == 0 || !strcmp(ui_menu_line(2u), "INFO"));
     unsigned tick = state->tick, cash = state->cash, spent = state->spent;
     unsigned machine_count = state->machine_count;
     unsigned revision = world_render_revision();
     SimLift load = state->lift;
     assert(world_building(ui.x, ui.y) == B_RAIL);
     press(J_A);
-    assert(ui.interaction == MINE_INTERACTION_BUILD && ui.last_reason == P_OCCUPIED);
+    assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.last_reason == P_LOCKED);
+    assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), "NEEDS HAULAGE"));
     assert(sim_build(ui.x, ui.y, B_DRILL) == P_OCCUPIED);
-    press(J_DOWN);
-    assert(ui.selection == B_RAIL - 1u);
-    press(J_A);
-    assert(ui.interaction == MINE_INTERACTION_BUILD && ui.last_reason == P_OCCUPIED);
     assert(sim_build(ui.x, ui.y, B_RAIL) == P_OCCUPIED);
     assert(state->cash == cash && state->spent == spent && state->machine_count == machine_count);
     assert(state->tick == tick && world_building(ui.x, ui.y) == B_RAIL);
@@ -66,7 +65,6 @@ static void contested_construction(const SimState *state) {
            ui.x, ui.y, ui.interaction, ui.selection, ui.last_reason, fake_gbdk.window_x,
            fake_gbdk.window_y);
     checkpoint("invalid-drill-and-duplicate-rail-unchanged-during-loaded-haul", state);
-    press(J_B);
     press(J_B);
     assert(ui.interaction == MINE_INTERACTION_FIELD);
 }
@@ -129,35 +127,51 @@ static void inject_interruptions(const SimState *state) {
 
 static void paid_order_and_camera(const SimState *state) {
     move_to(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y);
+    press(J_A);
+    assert(ui_build_kind() == B_TUNNEL);
+    press(J_A);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_SITE);
+    press(J_A);
+    assert(ui.interaction == MINE_INTERACTION_FIELD);
+
+    press(J_A);
+    assert(ui_build_kind() == B_LAMP);
+    press(J_A);
+    press(J_A);
+    assert(world_has_lamp(ui.x, ui.y));
+
     open_build();
-    press(J_DOWN);
+    assert(ui_build_kind() == B_RAIL);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_CONFIRM_BUILD);
     assert(world_building(ui.x, ui.y) == B_NONE);
     unsigned spent = state->spent;
+    unsigned price = sim_build_price(ui.x, ui.y, B_RAIL);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_FIELD);
-    assert(world_building(ui.x, ui.y) == B_RAIL && state->spent == spent + sim_build_cost(B_RAIL));
+    assert(world_building(ui.x, ui.y) == B_RAIL && state->spent == spent + price);
     checkpoint("pad-confirmed-valid-rail-charged-once", state);
 
     move_to(ui.x, WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE);
     assert(ui.scroll > 0 && ui.viewport == MINE_VIEWPORT_MIDDLE);
     assert(fake_gbdk.scroll_y == (uint8_t)(ui.scroll * 8u));
     assert(fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
+    uint8_t field_scroll = ui.scroll;
     press(J_SELECT);
-    assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.selection == 4u);
+    assert(ui.interaction == MINE_INTERACTION_DISPATCH && ui.selection == 0);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_STATUS);
-    assert(fake_gbdk.window_tiles[0][0] == ART_GLYPH_FIRST + 11u + 'M' - 'A');
-    assert(fake_gbdk.window_y == 0);
+    assert(fake_gbdk.window_tiles[0][1] == ART_GLYPH_FIRST + 11u + 'M' - 'A');
+    assert(fake_gbdk.window_y == (UI_VIEW_ROWS - ui_menu_rows()) * 8u);
+    assert(ui.scroll > field_scroll && ui.y - ui.scroll < UI_VIEW_ROWS - ui_menu_rows());
     unsigned paused_tick = state->tick;
     for (unsigned i = 0; i < 25u; ++i) frame(0);
     assert(state->tick == paused_tick);
     printf("status-focus x=%u y=%u scroll=%u selection=%u wy=%u clock_frames=%u\n",
            ui.x, ui.y, ui.scroll, ui.selection, fake_gbdk.window_y, fake_gbdk.frames);
     press(J_B);
-    assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.selection == 4u);
-    press(J_DOWN);
+    assert(ui.interaction == MINE_INTERACTION_DISPATCH && ui.selection == 0);
+    press(J_UP);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_FIELD && ui.y == WORLD_SURFACE_Y && ui.scroll == 0);
     assert(fake_gbdk.scroll_y == 0 && fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
@@ -165,7 +179,7 @@ static void paid_order_and_camera(const SimState *state) {
 }
 
 static void new_shift_clock(void) {
-    uint16_t session;
+    uint16_t session, seed;
     const SimState *state = sim_state();
     /* One active frame before the next tick, order a fresh shift. */
     uint16_t start = state->tick;
@@ -177,8 +191,10 @@ static void new_shift_clock(void) {
     press(J_A);
     assert(ui.mode == MINE_MODE_RESTART_CONFIRM);
     session = ui.session;
+    seed = state->seed;
     frame(J_A);
     assert(ui.session != session && ui.mode == MINE_MODE_ACTIVE && !state->tick);
+    assert(state->seed != seed);
     for (unsigned i = 1; i < MINE_FRAMES_PER_TICK; ++i) {
         frame(0);
         assert(!state->tick);

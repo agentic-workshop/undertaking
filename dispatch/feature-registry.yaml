@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-10T11:19:43.807641Z
+updated_at: 2026-12-10T13:09:24.213543Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -701,4 +701,124 @@ features:
   status_updated_at: 2026-12-10T11:19:43.807502Z
   status_source: ship
   status_reviewer: Codex independent integration agent (handoff_verify) and Codex in-app browser review
+  program: project-ono-sendai
+- id: ONO-017
+  title: Excavate and equip a mine from selected cells
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-006
+  blocks: []
+  owner_surface: construction
+  read_scope: []
+  write_scope:
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/src/placement.c
+  - mine/src/sim.c
+  - mine/src/sim.h
+  - mine/src/sim_internal.h
+  - mine/src/sim_freight.c
+  - mine/src/sim_combat.c
+  - mine/src/sim_research.c
+  - mine/tests/placement_test.c
+  - mine/tests/world_test.c
+  - mine/tests/sim_test.c
+  - mine/tests/combat_test.c
+  - mine/tests/research_test.c
+  - mine/tests/scenarios/deep_exchange_test.c
+  - mine/tests/scenarios/drill_recovery_test.c
+  - mine/tests/scenarios/traffic_stress_test.c
+  - acceptance/mine-works/construction/
+  - mine/tests/scenarios/development_test.c
+  - gates/MINE-WORKINGS.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-017-excavate-and-equip-a-mine-from-selected-cells.md
+  feature_packet_path: FEATURES/ONO-017-excavate-and-equip-a-mine-from-selected-cells.md
+  satisfies_gates:
+  - MINE-WORKINGS
+  evidence_refs:
+  - acceptance/mine-works/construction/ONO-017.json
+  status_updated_at: 2026-12-10T13:09:23.436010Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (exp_audit)
+  program: project-ono-sendai
+- id: ONO-018
+  title: Operate a compact site palette and mine office
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-010
+  blocks: []
+  owner_surface: interface
+  read_scope: []
+  write_scope:
+  - mine/src/ui.c
+  - mine/src/ui.h
+  - mine/src/fsm.def
+  - mine/src/render.c
+  - mine/src/render.h
+  - mine/src/hal.c
+  - mine/src/hal.h
+  - mine/tests/ui_test.c
+  - mine/tests/render_test.c
+  - mine/tests/art/capture.c
+  - mine/tests/scenarios/interruption_test.c
+  - mine/assets/
+  - acceptance/mine-works/interface/
+  - gates/MINE-OVERLAY.md
+  - references/mine-works-state-machine.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md
+  feature_packet_path: FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md
+  satisfies_gates:
+  - MINE-OVERLAY
+  evidence_refs:
+  - acceptance/mine-works/interface/ONO-018.json
+  status_updated_at: 2026-12-10T13:09:23.824792Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (exp_audit)
+  program: project-ono-sendai
+- id: ONO-019
+  title: Qualify the developed mine and contextual overlays
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-017
+  - ONO-018
+  blocks: []
+  owner_surface: integration
+  read_scope: []
+  write_scope:
+  - mine/tools/
+  - mine/tests/preview/
+  - mine/tests/fsm_test.c
+  - mine/Makefile
+  - mine/build/
+  - acceptance/mine-works/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  - mine/README.md
+  - gates/MINE-WORKS-ROM.md
+  - mine/tests/host/
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-019-qualify-the-developed-mine-and-contextual-overlays.md
+  feature_packet_path: FEATURES/ONO-019-qualify-the-developed-mine-and-contextual-overlays.md
+  satisfies_gates:
+  - MINE-WORKS-ROM
+  evidence_refs:
+  - acceptance/mine-works/ONO-019.json
+  status_updated_at: 2026-12-10T13:09:24.213429Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (exp_audit)
   program: project-ono-sendai

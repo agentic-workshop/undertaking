@@ -47,6 +47,16 @@ MODELS = (
 )
 TAP_BUDGET = 6
 INTERVAL_BUDGET = 24
+FIELD, CONTEXT, BUILD, TECH, INFO, STATUS, CONFIRM_BUILD, CONFIRM_TECH, CONFIRM_REPAIR, DISPATCH, CONFIRM_SITE = range(11)
+BUILD_ACTIONS = (
+    "CLEAR", "DRILL", "RAIL", "BOILER", "TURRET", "CRANE", "HEAVY DRILL",
+    "ARC TURRET", "FAST CART", "ARMOUR LIFT", "SINK", "TUNNEL", "LAMP",
+)
+WORLD_WIDTH = 20
+WORLD_ROWS = {
+    "terrain": ("terrain", 64), "buildings": ("building", 5), "ore": ("ore", 4),
+    "alternate_ore": ("alternate_ore", 3), "lights": ("light", 4),
+}
 
 
 def require(condition, message):
@@ -100,6 +110,7 @@ class Replay:
         self.last_tick_frame = None
         self.continuous_idle = False
         self.steps, self.checkpoints, self.captures = [], [], []
+        self.orders = []
         self.intervals, self.button_times = [], []
         self.state_edges = {}
         self.unmapped = []
@@ -111,7 +122,7 @@ class Replay:
         self.peak_machines = 0
         self.peak_enemies = 0
         self.case = "cold-boot"
-        self.allow_legacy_restart = False
+        self.menu_focus_tile = None
         self.wait_start = self.labels["_vsync"]
         self.wait_end = self.labels[".remove_VBL"]
         glyph_base = self.labels["_mine_bg_tiles"]
@@ -133,6 +144,21 @@ class Replay:
     def read(self, label, size):
         address = self.labels[label]
         return self.boy.memory[address:address + size]
+
+    def topology(self):
+        def rows(name, count):
+            cells = bytes(self.read(f"_world_{name}_cells", count * WORLD_WIDTH))
+            return [list(cells[start:start + WORLD_WIDTH])
+                    for start in range(0, len(cells), WORLD_WIDTH)]
+
+        return {
+            "shaft_bottom": self.read("_world_shaft_depth", 1)[0],
+            "chosen_levels": list(self.read("_world_chosen_levels", 4)),
+            **{key: rows(name, count) for key, (name, count) in WORLD_ROWS.items()},
+        }
+
+    def topology_identity(self):
+        return sha256(json.dumps(self.topology(), separators=(",", ":")).encode()).hexdigest()
 
     def snapshot(self):
         data = self.read("_mine_sim", LAYOUT_SIZE)
@@ -177,12 +203,16 @@ class Replay:
         choices = self.edge_table.get((machine, before, after), [])
         if edge_id is not None:
             choices = [record for record in choices if record[4] == edge_id]
-        if len(choices) > 1 and machine == "MINE_FSM_INTERACTION" and before == 1:
-            name = "menu_surface" if self.last_button == "a" else "menu_close"
-            choices = [record for record in choices if record[4] == name]
-        if len(choices) > 1 and machine == "MINE_FSM_INTERACTION" and (before, after) == (7, 3):
-            name = "menu_research_commit" if self.last_button == "a" else "menu_back_research_confirm"
-            choices = [record for record in choices if record[4] == name]
+        if len(choices) > 1 and machine == "MINE_FSM_INTERACTION":
+            events = self.model.machines[machine].events
+            names = {
+                "a": ("MINE_INTERACTION_RETURN_SURFACE", "MINE_INTERACTION_SUCCESS"),
+                "b": ("MINE_INTERACTION_BACK",),
+                "select": ("MINE_INTERACTION_EXIT", "MINE_INTERACTION_OPEN_DISPATCH"),
+            }.get(self.last_button, ())
+            mapped = [record for record in choices if record[2] in {events.get(name) for name in names}]
+            if mapped:
+                choices = mapped
         if len(choices) != 1:
             self.unmapped.append({
                 "machine": machine, "from": before, "to": after,
@@ -201,7 +231,8 @@ class Replay:
         prior = self.previous
         ui, mine = state.ui, state.mine
         self.previous = state
-        self.offsets.add(ui["scroll"])
+        if ui["mode"] == 1 and ui["interaction"] == FIELD:
+            self.offsets.add(ui["scroll"])
         if prior is None or ui["scroll"] != prior.ui["scroll"]:
             require(self.pending_camera is None, "camera target replaced before reaching video hardware")
             self.pending_camera = {
@@ -229,6 +260,8 @@ class Replay:
                 self.compare(MODELS[model], prior.ui[key], ui[key])
             if prior.ui["scroll"] != ui["scroll"] and prior.ui["viewport"] == ui["viewport"] == 1:
                 self.compare(MODELS[6], 1, 1, edge_id="viewport_scroll_middle")
+            if prior.ui["scroll"] != ui["scroll"] and prior.ui["viewport"] == ui["viewport"] == 2:
+                self.compare(MODELS[6], 2, 2, edge_id="viewport_bottom_reframe")
             self.compare(MODELS[8], prior.mine["tech"], mine["tech"])
             self.compare(MODELS[1], prior.mine["truck_away"], mine["truck_away"])
             self.compare(MODELS[0], prior.lift["phase"], state.lift["phase"], "lift")
@@ -341,8 +374,15 @@ class Replay:
                     (index for index, sample in enumerate(samples, 1) if sample != after_image),
                     default=0,
                 ) + 1
+            group = "field"
+            if state.ui["mode"] == 4 and result.ui["session"] != state.ui["session"]:
+                group = "shift replacement"
+            elif (state.ui["mode"] != 1 or result.ui["mode"] != 1 or
+                  state.ui["interaction"] or result.ui["interaction"]):
+                group = "panel"
             self.button_times.append({
                 "case": self.case, "action": label, "button": button,
+                "group": group,
                 "start_frame": before, "post_action_vsync_wait_frames": settled,
                 "tick": state.mine["tick"], "scroll": state.ui["scroll"],
                 "machines": state.mine["machine_count"], "hostiles": state.hostiles(),
@@ -414,95 +454,212 @@ class Replay:
             "SCY": self.boy.memory[0xFF42], "WY": self.boy.memory[0xFF4A],
             "WX": self.boy.memory[0xFF4B], "sprites": oam, "peak_scanline_sprites": scanline,
         }
+        if ui["mode"] == 1:
+            require(capture["SCY"] == (ui["scroll"] % 32) * 8 and capture["WX"] == 7,
+                    f"incorrect hardware camera or window coordinate in {name}")
+            cursor_y = (ui["y"] - ui["scroll"]) * 8
+            require(oam and oam[0][:3] == [0, ui["x"] * 8, cursor_y] and cursor_y + 8 <= capture["WY"],
+                    f"focused cell is covered or missing in {name}")
         if not ui["interaction"] and ui["mode"] == 1:
-            require(capture["SCY"] == (ui["scroll"] % 32) * 8 and capture["WY"] == 128 and capture["WX"] == 7,
-                    f"incorrect hardware camera or HUD placement in {name}")
+            require(capture["WY"] == 128, f"incorrect HUD placement in {name}")
             hud = self.boy.memory[0x9C00 + 32 + 12:0x9C00 + 32 + 14]
             capture["hud_depth"] = int("".join(self.glyphs[tile - self.glyph_start] for tile in hud))
             require(capture["hud_depth"] == ui["y"], "fixed HUD shows the wrong cursor depth")
         self.captures.append(capture)
         return capture
 
-    def check(self, name):
-        self.checkpoints.append({"name": name, "frame": self.frame, "case": self.case, **asdict(self.previous)})
+    def check(self, name, topology=False, **details):
+        checkpoint = {"name": name, "frame": self.frame, "case": self.case, **asdict(self.previous), **details}
+        if topology:
+            checkpoint["topology_sha256"] = self.topology_identity()
+        self.checkpoints.append(checkpoint)
         print(f"{name}: frame {self.frame}, tick {self.previous.mine['tick']}")
 
-    def context(self, option, expected, select=False):
-        self.tap("select" if select else "a", "open context menu", measure=True)
-        for _ in range(option - (4 if select else 0)):
-            self.tap("down")
-        result = self.tap("a", f"activate context item {option}", measure=True)
-        require(result.ui["interaction"] == expected, f"context item {option} chose wrong interaction")
+    def menu_text(self):
+        return [self.read_window(row) for row in range(16)]
+
+    def choose(self, name, choices=7):
+        require(self.menu_focus_tile is not None, "menu focus marker is unknown")
+        for _ in range(choices):
+            marked = [row for row in range(1, 5) if self.boy.memory[0x9C00 + row * 32] == self.menu_focus_tile]
+            require(len(marked) == 1, f"overlay did not draw one focused option: {self.menu_text()}")
+            row, = marked
+            label = self.read_window(row).lstrip(">+*!- ")
+            if re.match(rf"^{re.escape(name)}(?: +[$0-9]|$)", label):
+                return
+            self.tap("down", f"move menu selection toward {name}", measure=True)
+        raise AssertionError(f"{name} missing at cursor {self.previous.ui}: {self.menu_text()}")
+
+    def open_panel(self, button, interaction, label, focus=0):
+        state = self.tap(button, label, measure=True)
+        require(state.ui["interaction"] == interaction, f"{label} opened the wrong panel")
+        require(state.ui["selection"] == focus, f"{label} did not restore its expected focus")
+        marker = self.boy.memory[0x9C00 + (focus + 1) * 32]
+        if self.menu_focus_tile is None:
+            require(marker != self.boy.memory[0x9C00], "panel focus and title have identical markers")
+            self.menu_focus_tile = marker
+        require(marker == self.menu_focus_tile, f"{label} did not draw its primary action as focused")
+        return state
+
+    def activate(self, name, expected):
+        self.choose(name)
+        state = self.tap("a", f"open {name.lower()}", measure=True)
+        require(state.ui["interaction"] == expected, f"{name} opened the wrong panel")
+        return state
+
+    def inspect(self):
+        self.open_panel("a", CONTEXT, "open site actions")
+        return self.activate("INFO", INFO)
 
     def close_menus(self):
-        while self.previous.ui["interaction"]:
-            self.tap("b", "back", measure=True)
+        current = self.previous.ui["interaction"]
+        if current == FIELD:
+            return
+        if current != DISPATCH:
+            focus = int(current in (TECH, CONFIRM_TECH))
+            self.open_panel("select", DISPATCH, "open mine office from the current panel", focus=focus)
+        state = self.tap("select", "close mine office to field", measure=True)
+        require(state.ui["interaction"] == FIELD, "Select did not return to field")
 
     def return_surface(self):
-        self.context(5, 0)
+        self.open_panel("select", DISPATCH, "open dispatch for return to surface")
+        self.activate("SURFACE", FIELD)
         require(tuple(self.previous.ui[key] for key in ("x", "y", "scroll")) == (10, 4, 0),
                 "surface order did not return the camera and cursor")
 
-    def build(self, choice, price=None, refusal=None, cancel=False, image=None):
-        self.context(1, 2)
-        for _ in range(choice - 1):
-            self.tap("down")
-        before = self.previous.mine.copy()
-        result = self.tap("a", f"review build kind {choice}", measure=True)
+    def quote(self, name, price):
+        title, line = self.read_window(0), self.read_window(1)
+        require(title == "PLACE ORDER?" and re.fullmatch(rf"{re.escape(name)} +\$?{price}", line),
+                f"confirmation did not quote {name} at {price}: {(title, line)}")
+
+    def build(self, choice, price=None, refusal=None, cancel=False, image=None, cancel_with_office=False):
+        name = BUILD_ACTIONS[choice]
+        self.open_panel("a", CONTEXT, f"open site actions for {name.lower()}")
+        parent = CONTEXT
+        labels = self.menu_text()[:5]
+        if any(re.match(rf"^[>+*! -]*{re.escape(name)}(?: +[$0-9]|$)", line) for line in labels[1:]):
+            self.choose(name, choices=4)
+        else:
+            self.activate("BUILD", BUILD)
+            self.choose(name)
+            parent = BUILD
+        x, y = (self.previous.ui[key] for key in ("x", "y"))
+        before = self.previous
+        world = self.topology()
+        result = self.tap("a", f"review {name.lower()} at {x},{y}", measure=True)
+        record = {"action": name, "x": x, "y": y, "tick": before.mine["tick"], "frame": self.frame}
         if refusal:
             reason, words = refusal
-            require(result.ui["interaction"] == 2 and result.ui["last_reason"] == reason and words in self.read_window(10),
-                    f"unexpected construction refusal: {result.ui}, {self.read_window(10)!r}")
-            require(before == result.mine, "refusal changed simulation ledger")
-            self.compare(MODELS[5], 2, 2, edge_id="menu_build_unavailable")
+            require(result.ui["interaction"] == parent and result.ui["last_reason"] == reason
+                    and any(words in line for line in self.menu_text()[:8]),
+                    f"unexpected {name} refusal: {result.ui}, {self.menu_text()}")
+            self.no_order_effect(before, world, "refusal")
+            edge = "menu_build_unavailable" if parent == BUILD else "menu_site_unavailable"
+            self.compare(MODELS[5], parent, parent, edge_id=edge)
+            self.orders.append({**record, "result": "refused", "charge": 0, "reason": words})
             if image:
                 self.screen(*image)
             self.close_menus()
             return
-        require(result.ui["interaction"] == 6 and self.read_window(0) == "CONFIRM ORDER",
-                "build confirmation missing")
+        expected = CONFIRM_SITE if parent == CONTEXT else CONFIRM_BUILD
+        require(result.ui["interaction"] == expected, f"confirmation missing for {name}: {self.menu_text()}")
+        self.no_order_effect(before, world, "review")
+        self.quote(name, price)
         if image:
             self.screen(*image)
         if cancel:
-            result = self.tap("b", "cancel construction", measure=True)
-            require(result.ui["interaction"] == 2 and before == result.mine, "cancel committed construction")
+            if cancel_with_office:
+                self.open_panel("select", DISPATCH, f"leave {name.lower()} quote for mine office")
+            else:
+                result = self.tap("b", f"cancel {name.lower()}", measure=True)
+                require(result.ui["interaction"] == parent, "cancel did not return to the originating menu")
+            self.no_order_effect(before, world, "cancel")
+            self.orders.append({**record, "result": "cancelled", "charge": 0, "quoted": price,
+                                "button": "select" if cancel_with_office else "b"})
             self.close_menus()
             return
-        result = self.tap("a", f"commit build kind {choice}", measure=True)
-        require(result.ui["interaction"] == 0 and result.mine["spent"] == before["spent"] + price,
-                f"construction {choice} did not commit at its listed price")
+        result = self.tap("a", f"commit {name.lower()} at {x},{y}", measure=True)
+        require(result.ui["interaction"] == FIELD and result.mine["spent"] == before.mine["spent"] + price
+                and result.mine["cash"] == before.mine["cash"] - price,
+                f"{name} did not commit at its listed price {price}: {result.mine}")
+        self.orders.append({**record, "result": "built", "charge": price, "commit_frame": self.frame})
+        self.verify_construction(choice, x, y, world)
         self.compare(MODELS[7], 0, 1, "paid placement and inspected site", edge_id="construction_commit")
 
-    def research(self, choice, bit=None, price=None, refusal=False, image=None):
-        self.context(2, 3)
-        for _ in range(choice):
-            self.tap("down")
-        before = self.previous.mine.copy()
-        result = self.tap("a", f"review research index {choice}", measure=True)
-        if refusal:
-            require(result.ui["interaction"] == 3 and result.ui["last_reason"] == 3 and result.mine == before,
-                    "locked research bypassed its prerequisites")
-            self.compare(MODELS[5], 3, 3, edge_id="menu_research_unavailable")
+    def verify_construction(self, choice, x, y, before):
+        after = self.topology()
+        terrain_delta = {
+            (column, row) for row, old in enumerate(before["terrain"])
+            for column, terrain in enumerate(old) if terrain != after["terrain"][row][column]
+        }
+        if choice == 10:
+            depth = after["shaft_bottom"]
+            require(depth == before["shaft_bottom"] + 4 and terrain_delta == {
+                (10, row) for row in range(depth - 3, depth + 1)
+            } and all(after["terrain"][row][10] == 5 for row in range(depth - 3, depth + 1)),
+                    f"shaft order changed unexpected cells: {terrain_delta}")
+        elif choice == 11:
+            require(terrain_delta == {(x, y), (x, y - 1)}
+                    and after["terrain"][y][x] == after["terrain"][y - 1][x] == 0
+                    and after["shaft_bottom"] == before["shaft_bottom"]
+                    and after["buildings"] == before["buildings"],
+                    f"tunnel order changed unexpected cells: {terrain_delta}")
         else:
-            require(result.ui["interaction"] == 7 and self.read_window(0) == "CONFIRM ORDER",
-                    f"research {choice} was not offered with cash {before['cash']}")
+            require(not terrain_delta, f"equipment at {(x, y)} changed terrain: {terrain_delta}")
+            band = 4 if y == 4 else after["chosen_levels"].index(y)
+            if choice == 12:
+                fixtures = [(column, level) for level, row in enumerate(before["lights"])
+                            for column, light in enumerate(row)
+                            if (light ^ after["lights"][level][column]) & 2]
+                require(fixtures == [(x, band)] and after["lights"][band][x] & 2
+                        and after["buildings"] == before["buildings"],
+                        f"lamp at {(x, y)} did not preserve underlying equipment")
+            else:
+                require(after["buildings"][band][x] == choice,
+                        f"equipment of kind {choice} missing at {(x, y)}")
+
+    def no_order_effect(self, prior, topology, action):
+        require((asdict(prior) | {"ui": {}}) == (asdict(self.previous) | {"ui": {}})
+                and self.topology() == topology, f"{action} changed world, equipment or accounts")
+
+    def research(self, choice, bit=None, price=None, refusal=False, image=None):
+        self.open_panel("select", DISPATCH, "open dispatch for technology")
+        self.activate("RESEARCH", TECH)
+        name = ("HAULAGE", "EXTRACTION", "ARMOUR", "GUNNERY")[choice]
+        self.choose(name, choices=4)
+        before = self.previous.mine.copy()
+        result = self.tap("a", f"review {name.lower()} research", measure=True)
+        if refusal:
+            require(result.ui["interaction"] == TECH and result.ui["last_reason"] == 3 and result.mine == before,
+                    "locked research bypassed its prerequisites")
+            self.compare(MODELS[5], TECH, TECH, edge_id="menu_research_unavailable")
+        else:
+            require(result.ui["interaction"] == CONFIRM_TECH,
+                    f"{name} was not offered with cash {before['cash']}: {self.menu_text()}")
+            self.quote(name, price)
             if image:
                 self.screen(*image)
-            result = self.tap("a", f"commit research index {choice}", measure=True)
-            require(result.ui["interaction"] == 3 and result.mine["tech"] == before["tech"] | bit
-                    and result.mine["spent"] == before["spent"] + price, f"research {choice} did not commit")
+            result = self.tap("a", f"commit {name.lower()} research", measure=True)
+            require(result.ui["interaction"] == TECH and result.mine["tech"] == before["tech"] | bit
+                    and result.mine["spent"] == before["spent"] + price and result.mine["cash"] == before["cash"] - price,
+                    f"{name} did not commit at its listed price")
         self.close_menus()
 
     def repair(self, x, y):
         self.follow("x", x)
         self.follow("y", y)
-        self.context(3, 8)
+        self.open_panel("a", CONTEXT, "open damaged machine actions")
+        self.activate("REPAIR", CONFIRM_REPAIR)
         before = self.previous.machine(x, y)
-        require(0 <= before["hp"] < before["max_hp"], "repair fixture was undamaged")
+        require(before and 0 <= before["hp"] < before["max_hp"], "repair fixture was undamaged")
+        spent = self.previous.mine["spent"]
+        price = 2 + (before["max_hp"] - before["hp"]) // 2
+        self.quote("REPAIR", price)
         result = self.tap("a", "confirm repair", measure=True)
         restored = result.machine(x, y)
-        require(restored["hp"] == restored["max_hp"] and restored["ore"] == before["ore"],
-                "repair lost cargo or failed to restore condition")
+        require(result.ui["interaction"] == FIELD and restored["hp"] == restored["max_hp"]
+                and restored["ore"] == before["ore"] and result.mine["spent"] == spent + price,
+                "repair lost cargo, used the wrong cost or failed to restore condition")
         return restored
 
     def save(self, failure):
@@ -532,7 +689,7 @@ class Replay:
             "frames": self.frame, "first_failure": failure,
             "camera_offsets_observed": sorted(self.offsets), "captures": self.captures,
             "camera_register_updates": self.camera_updates,
-            "checkpoints": self.checkpoints,
+            "checkpoints": self.checkpoints, "construction_orders": self.orders,
             "input_trace": self.steps,
             "model": {"definition_sha256": self.definition_sha, "observed": [
                 {"machine": record[0], "source_state": record[1], "event": record[2],
@@ -585,220 +742,264 @@ class Replay:
         page.save(self.out / "native-contact-sheet.png")
 
 
-def shipment(replay):
+def starter_sale(replay, showcase=True):
     milestones = (
-        ("drill buffer", lambda state: state.machine(7, 8)["ore"] > 0),
-        ("journey in loaded cart", lambda state: state.carts[0]["load"] == 6 and state.carts[0]["x"] != 10),
-        ("ascending loaded lift", lambda state: state.lift["load"] == 6 and state.lift["y"] > 4),
-        ("crane transfer", lambda state: state.mine["crane_load"] > 0),
-        ("docked truck load", lambda state: state.mine["truck_load"] == 6 and state.mine["truck_away"] == 0),
+        ("starter drill buffer", lambda state: state.machine(7, 8)["ore"] > 0),
+        ("loaded starter cart", lambda state: state.carts[0]["load"] == 6 and state.carts[0]["x"] != 10),
+        ("ascending starter lift", lambda state: state.lift["load"] == 6 and state.lift["y"] > 4),
+        ("starter crane transfer", lambda state: state.mine["crane_load"] > 0),
+        ("docked starter truck", lambda state: state.mine["truck_load"] == 6 and not state.mine["truck_away"]),
     )
     for name, condition in milestones:
         state = replay.advance(condition, 2500, name)
         require(state.mine["sold"] == state.mine["revenue"] == 0, f"credited cash before {name}")
-        replay.check(name)
-        if name == "journey in loaded cart":
-            replay.screen("02-loaded-gallery", "Loaded cart in the first gallery")
-        if name == "crane transfer":
-            replay.screen("03-crane-transfer", "Ore visible at the headframe crane")
-        if name == "docked truck load":
-            replay.screen("04-loaded-truck", "Six units in the docked surface truck")
+        if showcase:
+            replay.check(name)
     state = replay.advance(lambda state: state.mine["sold"] > 0, 1000, "first sale")
-    require(state.mine["tick"] == 109 and state.mine["sold"] == 6 and state.mine["revenue"] == 30
-            and state.mine["cash"] == 62 and state.mine["fuel_paid"] == 8 and state.mine["wages_paid"] == 4
-            and state.mine["truck_away"] == 1 and state.mine["truck_load"] == 0, "incorrect starter shipment")
+    require(state.mine["sold"] == 6 and state.mine["revenue"] == 30
+            and state.mine["truck_away"] == 1 and state.mine["truck_load"] == 0,
+            "starter shipment was not six units for $30 on departure")
     replay.check("first physical shipment paid on departure")
-    replay.context(4, 5, select=True)
-    require(replay.read_window(0) == "MINE STATUS" and replay.read_window(3) == "ORE SOLD 6"
-            and replay.read_window(4) == "SALES 30" and replay.read_window(5) == "WAGES PAID 4"
-            and replay.read_window(7) == "COAL SPEND 8", "payout or operating costs missing from status")
-    replay.screen("05-sale-ledger", "Mine status records the sale and operating costs")
-    replay.close_menus()
+    if showcase:
+        replay.open_panel("select", DISPATCH, "open mine office")
+        replay.screen("02a-mine-office", "Mine Office at the same cursor as the lift")
+        replay.activate("ECONOMY", STATUS)
+        replay.tap("right", "open production page", measure=True)
+        require(replay.read_window(0).startswith("PRODUCTION") and replay.read_window(2) == "SOLD 6",
+                "first sale missing from production page")
+        replay.tap("right", "open accounts page", measure=True)
+        require(replay.read_window(0).startswith("ACCOUNTS")
+                and " ".join(replay.read_window(1).split()) in ("SALES 30", "SALES $30"),
+                "first sale missing from accounts page")
+        replay.screen("02-first-sale-accounts", "Accounts after the starter sale")
+        replay.close_menus()
 
 
 def starter(replay):
     state = replay.settle()
     require(state.mine["seed"] == 0x51A7 and state.mine["cash"] == 44 and state.ui["session"] == 1,
             "wrong power-on state")
+    world = replay.topology()
+    require(world["shaft_bottom"] == 8 and world["chosen_levels"] == [8, 0, 0, 0]
+            and world["terrain"][8][11:13] == [1, 1] and world["lights"][0][8] & 2,
+            "power-on mine lacks its closed east face or its lit starter workings")
     replay.case = "starter economy at offset zero"
-    replay.check("power-on mine")
+    replay.check("power-on mine", topology=True)
     replay.screen("00-start-surface", "Power-on surface, seed 51A7")
     moved = replay.tap("right", "cursor moves one cell at surface", measure=True)
     require(moved.ui["x"] == 11, "right did not move the cursor exactly one cell")
     replay.tap("left", "cursor returns to shaft", measure=True)
-    replay.context(0, 4)
-    require(replay.read_window(0) == "SITE INSPECTION" and replay.read_window(3) == "LIFT",
-            "starting shaft cannot be inspected")
-    replay.screen("01-inspect-shaft", "Pad-only shaft inspection")
+    replay.inspect()
+    require(replay.read_window(0) == "LIFT" and replay.read_window(3).startswith("HP "),
+            "starting lift cannot be inspected")
+    state = replay.previous
+    replay.wait_frames(32)
+    require(replay.previous == state, "simulation advanced with a site panel open")
+    replay.screen("01-lift-info", "Contextual information at the surface lift")
     replay.close_menus()
-    replay.build(2, refusal=(4, "SHAFT RESERVED"))
-    replay.follow("x", 11)
+    starter_sale(replay)
+    return world
+
+
+def shallow_shipment(replay):
+    drill_slot = next(index for index, machine in enumerate(replay.previous.machines)
+                      if (machine["x"], machine["y"]) == (12, 8))
+    extracted = replay.advance(lambda state: state.machine(12, 8)["ore"] > 0, 2500, "east drill first ore")
+    require(extracted.machine(12, 8)["tier"] == 1, "east starter-grade seam reported the wrong grade")
+    replay.check("player-built east drill extracted ore", topology=True)
+    loaded = replay.advance(lambda state: state.carts[0]["target"] == drill_slot
+                            and state.carts[0]["load"] > 0 and state.carts[0]["x"] == 11,
+                            3000, "cart loaded from east drill on new rail")
+    batch = loaded.carts[0]["load"]
+    require(batch == 6 and loaded.carts[0]["phase"] == 3, "east cart did not leave with six units")
+    replay.check("cart loaded six from the east drill on the new rail")
+    replay.screen("10-new-route-cart", "New rail carries ore from the east drill")
+    transfer = replay.advance(lambda state: state.carts[0]["target"] == drill_slot
+                              and state.carts[0]["load"] == 0 and state.lift["load"] == batch
+                              and state.lift["y"] == 8 and state.lift["phase"] == 3,
+                              1700, "east cart transfers its six units to the lift")
+    replay.check("new route's batch transferred from cart to lift")
+    previous_sales = transfer.mine["sold"]
+    previous_revenue = transfer.mine["revenue"]
+    units_ahead = transfer.mine["crane_load"] + transfer.mine["truck_load"]
+    settled = replay.advance(lambda state: state.lift["load"] == 0, 1800, "east freight reaches the crane")
+    require(settled.lift["y"] == 4 and settled.mine["crane_tier"] == 1 and settled.mine["crane_load"] > 0,
+            "east lift batch disappeared without reaching the crane")
+    replay.check("new route's batch transferred from lift to crane", queued_units_ahead=units_ahead)
+    state = replay.advance(lambda state: state.mine["sold"] >= previous_sales + units_ahead + batch,
+                           2500, "truck sale includes the east batch")
+    require(state.mine["truck_away"] and state.mine["truck_load"] == 0
+            and state.mine["revenue"] - previous_revenue == 5 * (state.mine["sold"] - previous_sales),
+            "the new route's batch did not sell at the starter grade")
+    replay.check("new route ore sold by truck departure", new_route_units=batch, queued_units_ahead=units_ahead)
+
+
+def build_east(replay):
+    replay.case = "paid expansion of the east starter gallery"
     replay.follow("y", 8)
-    replay.build(2, cancel=True)
-    shipment(replay)
-    replay.case = "bottom viewport under maximum threats"
-    replay.follow("y", 63)
-    require(replay.previous.ui["scroll"] == 48, "bottom viewport missing")
-    replay.tap("down", "test bottom movement clamp")
-    require(replay.previous.ui["y"] == 63, "cursor passed bottom bound")
-    replay.screen("06-bottom-limit", "Bottom viewport and fixed HUD")
-    replay.advance(lambda state: any(enemy["kind"] and enemy["y"] >= 48 for enemy in state.enemies),
-                   4000, "first visible threat at bottom")
-    replay.screen("07-first-deep-threat", "First threat enters the deepest shaft")
-    replay.advance(lambda state: state.hostiles() == ENEMY_COUNT, 11000, "three live threat slots")
-    replay.check("all three threat slots live")
-    replay.screen("08-three-hostile-state", "HUD reports three live threats at offset 48")
-    if not replay.allow_legacy_restart:
-        before = replay.previous.ui["x"]
-        moved = replay.tap("right", "cursor moves with three threat slots at offset 48", measure=True)
-        require(moved.ui["x"] == before + 1 and moved.ui["scroll"] == 48 and moved.hostiles() == 3,
-                "stressed cursor response did not preserve the viewport and threat workload")
-    replay.return_surface()
-    replay.screen("09-return-surface", "Pad menu returns offset 48 to 0")
-    require(replay.offsets == set(range(49)), "held scroll missed native camera offsets")
+    replay.screen("03-shaft-before", "The starter shaft ends at depth 8")
+    replay.open_panel("a", CONTEXT, "show orders at the starter shaft tip")
+    require(replay.read_window(0) == "SHAFT TIP", "shaft context used the wrong heading")
+    replay.screen("03a-shaft-orders", "Contextual SINK order and price at the shaft tip")
+    replay.close_menus()
+    replay.build(10, price=8, cancel=True, image=("04-sink-confirmation", "Sink quote before cancellation"))
+    replay.build(10, price=8)
+    replay.screen("05-shaft-after", "Four new shaft cells at depths 9 through 12")
+    replay.follow("x", 11)
+    replay.screen("06-gallery-before", "East gallery before any excavation")
+    replay.open_panel("a", CONTEXT, "show orders at the sealed east face")
+    require(replay.read_window(0) == "DIG FACE", "east focus was not a dig face")
+    replay.screen("06a-dig-face-orders", "The east rock face offers a TUNNEL order")
+    replay.close_menus()
+    replay.build(11, price=2, cancel=True, cancel_with_office=True)
+    replay.build(11, price=2, image=("07-tunnel-confirmation", "Tunnel quote at the new east face"))
+    replay.build(2, refusal=(15, "NEEDS A LAMP"), image=("08-unlit-rail-denial", "Rail denied on the unlit pad"))
+    replay.follow("x", 12)
+    replay.build(11, price=2)
+    replay.follow("x", 11)
+    replay.build(12, price=3)
+    require(replay.topology()["lights"][0][12] & 1, "east drill pad falls outside lamp reach")
+    replay.follow("x", 12)
+    replay.build(1, refusal=(10, "NEEDS ROUTE"))
+    replay.follow("x", 11)
+    replay.build(2, price=4)
+    replay.follow("x", 12)
+    replay.build(1, price=12)
+    machine = replay.previous.machine(12, 8)
+    require(machine and machine["kind"] == 1 and machine["connected"], "east drill not connected to the shaft")
+    replay.check("paid east gallery connected with lamp, rail and drill", topology=True)
+    replay.screen("09-gallery-after", "East tunnel lit and connected to the new drill")
+    replay.open_panel("a", CONTEXT, "show orders on the working drill")
+    require(replay.read_window(0) == "DRILL" and replay.read_window(1).startswith("HEAVY DRILL"),
+            "working drill did not offer its upgrade")
+    replay.screen("09a-working-drill-orders", "Working drill foregrounds its upgrade")
+    replay.close_menus()
+    shallow_shipment(replay)
 
 
-def seed_two(replay):
+def research_and_defence(replay):
+    replay.case = "research and defence of the new route"
+    replay.research(2, refusal=True)
+    replay.advance(lambda state: state.mine["cash"] >= 44, 3200, "haulage funding")
+    replay.research(0, bit=4, price=18, image=("11-research-approval", "Haulage research confirmation"))
+    replay.check("sales funded haulage research")
+    replay.advance(lambda state: state.machine(12, 8)["hp"] < 12 and state.hostiles(),
+                   11000, "enemy damages the new drill")
+    replay.check("enemy damaged the east drill")
+    replay.screen("12-attack-new-drill", "An enemy attacks the newly built eastern drill")
+    replay.open_panel("a", CONTEXT, "show orders on the damaged drill")
+    require(replay.read_window(1).startswith("REPAIR"), "damaged drill did not prioritise repair")
+    replay.screen("12a-damaged-drill-orders", "Damaged drill foregrounds REPAIR")
+    replay.close_menus()
+    replay.follow("x", 13)
+    replay.build(11, price=3)
+    replay.build(4, price=16)
+    replay.advance(lambda state: state.machine(13, 8)["powered"] and state.machine(13, 8)["timer"]
+                   and state.hostiles(), 850, "powered turret fires at a live threat")
+    replay.check("new turret fired on a live threat")
+    replay.screen("13-turret-firing", "Powered turret fires in the expanded gallery")
+    replay.advance(lambda state: state.hostiles() == 0, 1200, "turret defeats the active wave")
+    replay.repair(12, 8)
+    replay.check("new turret cleared the wave and drill was repaired")
+    replay.screen("14-repaired-drill", "Expanded gallery after combat and repair")
+
+
+def replay_same_seed(replay, world, capture=False):
     prior = replay.previous
-    replay.case = "pad-controlled shift replacement"
+    prior_world = replay.topology()
+    replay.case = "repeat seed through the pad"
     state = replay.tap("start", "pause shift", measure=True)
     require(state.ui["mode"] == 2 and replay.read_window(0) == "SHIFT PAUSED", "start did not pause")
     replay.tap("down")
     state = replay.tap("a", "enter seed editor", measure=True)
-    require(state.ui["mode"] == 3, "seed editor did not open")
-    for digit, letters in enumerate(("ddddd", "d", "uuuuuu", "ddddd")):
-        if digit:
-            replay.tap("right")
-        for letter in letters:
-            replay.tap("down" if letter == "d" else "up")
-    require(replay.read_window(1) == "SEED 0002", "pad seed edit yielded the wrong value")
+    require(state.ui["mode"] == 3 and replay.read_window(1) != "SEED 51A7", "new shift did not offer a fresh seed")
+    replay.tap("select", "copy the active seed", measure=True)
+    require(replay.read_window(1) == "SEED 51A7", "pad did not copy the current seed")
     state = replay.tap("a", "review restart", measure=True)
-    require(state.ui["mode"] == 4 and state.mine["seed"] == prior.mine["seed"], "preview changed live seed")
-    replay.tap("b", "cancel restart review", measure=True)
-    require(replay.previous.ui["mode"] == 3 and replay.previous.mine["tick"] == state.mine["tick"],
-            "restart cancellation did not preserve existing shift")
-    replay.tap("a", "return to restart review", measure=True)
-    replay.screen("10-seed-review", "Seed 0002 entered and reviewed with the pad")
+    require(state.ui["mode"] == 4 and state.mine == prior.mine, "review changed the live shift")
+    if capture:
+        replay.tap("b", "cancel restart review", measure=True)
+        require(replay.previous.ui["mode"] == 3, "B did not return to the seed editor")
+        replay.no_order_effect(prior, prior_world, "restart review cancellation")
+        replay.tap("a", "return to restart review", measure=True)
+        replay.screen("15-repeat-seed-review", "Repeat the same seed through the pad")
     state = replay.tap("a", "confirm restart", measure=True)
-    require(state.ui["mode"] == 1 and state.mine["seed"] == 2
-            and state.mine["cash"] + state.mine["fuel_paid"] == 44 and state.mine["revenue"] == 0
-            and state.mine["spent"] == 0 and state.ui["session"] == 2, "confirmed seed did not reset the mine")
-    replay.check("new seeded shift")
-    if not replay.allow_legacy_restart:
-        require(state.mine["tick"] == 0, "first simulation tick ran during the seed replacement frame")
-        timing = replay.button_times[-1]
-        settled = timing["start_frame"] + timing["post_action_vsync_wait_frames"]
-        replay.until_tick(1)
-        require(replay.frame - settled >= 15, "replacement shift inherited the old partial simulation interval")
-        replay.check("first update after full fresh-shift interval")
+    require(state.ui["mode"] == 1 and state.mine["seed"] == 0x51A7 and state.mine["cash"] == 44
+            and state.mine["revenue"] == state.mine["spent"] == state.mine["tick"] == 0
+            and state.ui["session"] == prior.ui["session"] + 1 and replay.topology() == world,
+            "replaying the seed did not reproduce the original geology and starting infrastructure")
+    replay.check("same seed reproduced the original world", topology=True)
+    timing = replay.button_times[-1]
+    settled = timing["start_frame"] + timing["post_action_vsync_wait_frames"]
+    replay.until_tick(1)
+    require(replay.frame - settled >= 15, "replacement shift inherited the old partial simulation interval")
 
 
-def deep_sale(replay, frames=5700):
-    old = replay.previous.mine
-    state = replay.advance(lambda s: s.mine["revenue"] - old["revenue"] >
-                           5 * (s.mine["sold"] - old["sold"]), frames, "grade-three sale")
-    require(state.mine["truck_away"] == 1 and state.mine["truck_load"] == 0 and
-            (state.mine["revenue"] - old["revenue"]) - 5 * (state.mine["sold"] - old["sold"]) == 42,
-            "deep sale did not record six grade-three units")
-
-
-def deep_replay(replay):
-    replay.case = "deep freight and failure recovery"
-    replay.follow("x", 12)
-    replay.follow("y", 56)
-    replay.context(0, 4)
-    require(replay.read_window(4) == "ORE GRADE 3", "expected grade-three seam at (12,56)")
-    replay.close_menus()
-    replay.build(6, refusal=(3, "NEEDS EXTRACTION"), image=("11-research-lock", "Locked drill order leaves the site unchanged"))
-    replay.research(3, refusal=True)
-    replay.until_tick(109)
-    replay.research(1, bit=1, price=24)
-    replay.check("first sale funded extraction research")
-    replay.build(6, refusal=(10, "NEEDS ROUTE"))
-    replay.follow("x", 11)
-    replay.advance(lambda state: state.mine["cash"] >= 52, 1800, "sale funds rail and drill")
-    replay.build(2, price=4)
-    replay.context(0, 4)
-    require(replay.read_window(3) == "RAIL", "committed rail missing at deep site")
-    replay.close_menus()
-    replay.follow("x", 12)
-    replay.build(6, price=24, image=("12-heavy-drill-confirm", "Pad confirmation for the heavy drill"))
-    depth = replay.previous.machine(12, 56)
-    require(depth["kind"] == 6 and depth["tier"] == 3 and depth["connected"], "heavy drill missing from deep route")
-    replay.check("advanced drill installed on a connected grade-three seam")
-    replay.advance(lambda state: state.machine(12, 56)["hp"] < 18, 5000, "wave damages deep drill")
-    require(replay.previous.hostiles(), "damage seen without a live threat")
-    replay.check("first wave damaged advanced drill")
-    replay.screen("13-attack-heavy-drill", "Threat attacks the deep heavy drill")
-    replay.repair(12, 56)
-    replay.advance(lambda state: (state.machine(12, 56)["hp"] == 0 and state.machine(12, 56)["phase"] == 4),
-                   4500, "deep drill disabled")
-    require(replay.previous.machine(12, 56)["ore"] + replay.previous.carts[3]["load"] + replay.previous.lift["load"],
-            "disabled deep drill has no remaining cargo")
-    replay.check("deep drill disabled with ore in route")
-    replay.screen("14-disabled-drill", "Disabled drill and live cargo remain in the route")
-    replay.repair(12, 56)
-    deep_sale(replay)
-    replay.check("repaired route delivered grade-three ore")
-
-    replay.case = "deep defence and freight at bottom"
-    replay.follow("y", 63)
-    replay.follow("y", 56)
-    replay.follow("x", 9)
-    replay.advance(lambda state: state.mine["wave"] >= 3 and state.hostiles() >= 2 and state.mine["cash"] >= 94,
-                   5800, "third wave with defence funding")
-    replay.research(3, bit=2, price=32)
-    replay.build(4, price=16)
-    replay.build(7, price=22)
+def choose_landing(replay, landing, side):
+    replay.case = f"settle the first deeper station at {landing}"
+    starter_sale(replay, showcase=False)
+    if landing == 24:
+        replay.advance(lambda state: state.mine["cash"] >= 70, 2200,
+                       "another starter sale funds the deeper station")
+    for depth in range(8, landing, 4):
+        replay.follow("y", depth)
+        replay.build(10, price=8 + (depth - 8) // 4)
+    replay.follow("y", landing)
+    replay.follow("x", side)
+    require(replay.topology()["chosen_levels"] == [8, 0, 0, 0], "sinking alone fixed a station elevation")
+    if landing == 20:
+        replay.screen("16-station-face-before", "Rock before choosing the depth-20 station")
+    replay.build(11, price=2 + (landing - 8) // 8)
     state = replay.previous
-    require(state.machine(9, 56)["kind"] == 7 and state.hostiles() >= 2, "arc was absent or built after wave")
-    replay.check("arc installed against a live wave")
-    replay.screen("15-arc-and-wave", "Arc emplacement faces the active deep wave")
-    protected_hp = state.machine(12, 56)["hp"]
-    if not replay.allow_legacy_restart:
-        replay.advance(lambda sample: sample.machine(9, 56)["powered"] and sample.machine(9, 56)["timer"],
-                       600, "powered arc firing")
-        replay.check("powered arc fired during the live wave")
-        replay.screen("15b-powered-arc", "Powered arc fires at the deep invasion")
-    replay.advance(lambda sample: sample.hostiles() == 0, 1000, "arc clears the wave")
-    require(replay.previous.machine(12, 56)["hp"] == protected_hp and protected_hp,
-            "defended drill lost further condition")
-    replay.check("arc cleared the wave and protected the advanced drill")
-    replay.screen("16-defended-deep-route", "Defended route after the wave clears")
-    replay.repair(12, 56)
-    deep_sale(replay)
-    replay.check("defended deep route completed another grade-three sale")
+    world = replay.topology()
+    require(world["chosen_levels"] == [8, landing, 0, 0] and state.carts[1]["y"] == landing
+            and world["terrain"][landing][side] == 0,
+            "first tunnel did not open the chosen station or retarget its cart")
+    replay.check(f"paid choice opened station at depth {landing}", topology=True)
+    replay.follow("y", landing + 4)
+    replay.screen(f"{17 if landing == 20 else 18}-station-depth-{landing}",
+                  f"Seed 51A7 developed at depth {landing}")
+    return world
 
-    replay.case = "second research route"
-    replay.advance(lambda state: state.mine["cash"] >= 76, 6000, "haulage and armour cash")
-    replay.research(0, bit=4, price=18)
-    replay.research(2, bit=8, price=34, image=("17-armour-research", "Haulage enables the armour research order"))
-    require(replay.previous.mine["tech"] == 15, "research tree did not reach all four nodes")
-    replay.check("both branches completed")
+
+def bottom_camera(replay):
+    replay.case = "scroll bound and dispatch at bottom"
+    replay.follow("y", 63)
+    require(replay.previous.ui["scroll"] == 48, "bottom viewport missing")
+    replay.tap("down", "test bottom movement clamp")
+    require(replay.previous.ui["y"] == 63, "cursor passed bottom bound")
+    replay.screen("19-bottom-limit", "Bottom viewport and fixed HUD")
+    replay.open_panel("a", CONTEXT, "open site actions at bottom")
+    require(replay.previous.ui["scroll"] > 48, "bottom panel did not retain the focused cell")
+    replay.screen("20-bottom-overlay", "Context panel keeps the bottom cell visible")
+    replay.close_menus()
+    require(replay.previous.ui["scroll"] == 48, "closing the panel did not restore field scroll")
     replay.return_surface()
-    replay.advance(lambda state: state.mine["cash"] >= 50, 5500, "armoured lift cash")
-    replay.build(9, price=26)
-    require(replay.previous.lift["max_hp"] == 32, "armoured lift capacity unchanged")
-    replay.check("armoured lift installed")
-    replay.screen("18-armoured-lift", "Armoured lift installed at the surface")
+    replay.screen("21-return-to-surface", "Dispatch returns the cursor and camera to the surface")
+    require(replay.offsets == set(range(49)), "held scroll missed a field camera offset")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=MINE / "build/ono-sendai-mine.gbc")
     parser.add_argument("--expected-sha256", required=True)
-    parser.add_argument("--allow-legacy-restart", action="store_true",
-                        help="reproduce the baseline before the shift-clock fix")
-    parser.add_argument("--out", type=Path, default=MINE.parent / "acceptance/mine-v1/integration")
+    parser.add_argument("--out", type=Path, default=MINE / "build/playtest/integration")
     args = parser.parse_args()
     require(digest(args.rom) == args.expected_sha256, "ROM SHA-256 differs from accepted replay input")
     replay = Replay(args.rom, args.rom.with_suffix(".noi"), args.out)
-    replay.allow_legacy_restart = args.allow_legacy_restart
     failure = None
     try:
-        starter(replay)
-        seed_two(replay)
-        deep_replay(replay)
+        world = starter(replay)
+        build_east(replay)
+        research_and_defence(replay)
+        replay_same_seed(replay, world, capture=True)
+        upper = choose_landing(replay, 20, 9)
+        replay_same_seed(replay, world)
+        lower = choose_landing(replay, 24, 11)
+        require(upper["terrain"][20][9] == lower["terrain"][24][11] == 0
+                and upper["terrain"][24][11] == lower["terrain"][20][9] == 1,
+                "identical seeds did not produce the two distinct player-built landings")
+        bottom_camera(replay)
     except AssertionError as error:
         failure = str(error)
         raise

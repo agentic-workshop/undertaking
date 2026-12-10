@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the coverage CLI against failing fixtures and a seeded runtime mutation."""
+"""Run the coverage CLI against failing fixtures and seeded runtime mutations."""
 
 import json
 from pathlib import Path
@@ -59,27 +59,24 @@ def threshold_fixture(target):
     return raw
 
 
-def steam_mutation(target):
+def scenario_mutation(target, fixture, source_file, original, changed, name, expected):
     scripts = stage_runner(target)
     shutil.copytree(ROOT / "src", target / "src")
     shutil.copytree(ROOT / "tests/host", target / "tests/host")
     (target / "tests/scenarios").mkdir()
-    scenario = "tests/scenarios/interruption_test.c"
-    for name in (scenario, "tests/scenarios/scenario_checks.h"):
-        shutil.copy2(ROOT / name, target / name)
+    scenario = f"tests/scenarios/{fixture}"
+    for path in (scenario, "tests/scenarios/scenario_checks.h"):
+        shutil.copy2(ROOT / path, target / path)
     inventory = json.loads((TOOLS / "inventory.json").read_text())
     inventory["scenarios"] = [scenario]
     (scripts / "inventory.json").write_text(json.dumps(inventory))
-    original = "if (!mine_sim.steam_service) mine_sim.power = 0;"
-    changed = "if (!mine_sim.steam_service) mine_sim.power |= 0u;"
-    path = target / "src/sim.c"
+    path = target / source_file
     source = path.read_text()
     if source.count(original) != 1:
-        raise RuntimeError("review and update the steam-distribution mutation for src/sim.c")
+        raise RuntimeError(f"review and update {name} for {source_file}")
     path.write_text(source.replace(original, changed))
-    verdict = run_rejection(target, "steam-distribution-mutation",
-                            ["orders-refused", "inject steam=0 freight=1", "check_lift"])
-    return {"source": "src/sim.c", "before": original, "after": changed, "verdict": verdict}
+    verdict = run_rejection(target, name, expected)
+    return {"source": source_file, "before": original, "after": changed, "verdict": verdict}
 
 
 def main():
@@ -89,7 +86,20 @@ def main():
     with tempfile.TemporaryDirectory(prefix="mine-coverage-guards-") as folder:
         target = Path(folder)
         results = threshold_fixture(target / "thresholds")
-        results["steam-distribution-mutation"] = steam_mutation(target / "mutation")
+        name = "steam-distribution-mutation"
+        results[name] = scenario_mutation(
+            target / name, "interruption_test.c", "src/sim.c",
+            "if (!mine_sim.steam_service) mine_sim.power = 0;",
+            "if (!mine_sim.steam_service) mine_sim.power |= 0u;", name,
+            ["orders-refused", "inject steam=0 freight=1", "check_lift"],
+        )
+        name = "shaft-debit-mutation"
+        results[name] = scenario_mutation(
+            target / name, "development_test.c", "src/sim.c",
+            "    sim_spend(cost);\n    if (kind == B_TUNNEL)",
+            "    if (kind != B_SINK) sim_spend(cost);\n    if (kind == B_TUNNEL)", name,
+            ["pilot-exhausted-and-settled", "state->cash == cash - price"],
+        )
         receipt.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
 
 

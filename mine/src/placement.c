@@ -47,10 +47,33 @@ static PlacementReason arc_footprint(uint8_t x, uint8_t y, BuildingKind existing
     if (reason != P_OK) {
         return reason;
     }
-    if (y % WORLD_LEVEL_STRIDE != WORLD_FIRST_LEVEL_Y) {
+    if (!world_is_service_row(y)) {
         return P_SPACE;
     }
+    if (!world_is_lit(capacitor, y)) {
+        return P_DARK;
+    }
     return existing == B_TURRET ? P_OK : P_UPGRADE;
+}
+
+static PlacementReason tunnel_reason(uint8_t x, uint8_t y)
+{
+    if (x < WORLD_GALLERY_LEFT || x > WORLD_GALLERY_RIGHT) {
+        return P_BOUNDS;
+    }
+    if (x == SHAFT_X) {
+        return P_SHAFT;
+    }
+    if (world_level_index(y) >= WORLD_LEVEL_COUNT) {
+        return P_SPACE;
+    }
+    if (!world_is_service_row(y)) {
+        return P_STATION;
+    }
+    if (world_terrain(x, y) == TERRAIN_AIR) {
+        return P_OCCUPIED;
+    }
+    return world_tunnel_frontier(x, y) ? P_OK : P_FRONTIER;
 }
 
 PlacementReason world_place_reason(uint8_t x, uint8_t y, BuildingKind kind,
@@ -73,6 +96,28 @@ PlacementReason world_place_reason(uint8_t x, uint8_t y, BuildingKind kind,
         return P_LOCKED;
     }
 
+    if (kind == B_SINK) {
+        if (x != SHAFT_X) {
+            return P_SHAFT;
+        }
+        if (!world_shaft_frontier(x, y)) {
+            return P_FRONTIER;
+        }
+        return world_shaft_bottom() == WORLD_LAST_LEVEL_Y ? P_BEDROCK : P_OK;
+    }
+    if (kind == B_TUNNEL) {
+        return tunnel_reason(x, y);
+    }
+    if (kind == B_LAMP) {
+        if (x == SHAFT_X) {
+            return P_SHAFT;
+        }
+        if (!world_is_service_row(y) || world_terrain(x, y) != TERRAIN_AIR) {
+            return P_SPACE;
+        }
+        return world_has_lamp(x, y) ? P_OCCUPIED : P_OK;
+    }
+
     existing = world_building(x, y);
     if (x == SHAFT_X || kind == B_ARMOURED_LIFT) {
         if (kind != B_ARMOURED_LIFT || x != SHAFT_X || y != WORLD_SURFACE_Y) {
@@ -91,11 +136,14 @@ PlacementReason world_place_reason(uint8_t x, uint8_t y, BuildingKind kind,
     if (reason != P_OK) {
         return reason;
     }
+    if (y != WORLD_SURFACE_Y && !world_is_service_row(y)) {
+        return P_SPACE;
+    }
+    if (!world_is_lit(x, y)) {
+        return P_DARK;
+    }
     if (kind == B_ARC) {
         return arc_footprint(x, y, existing);
-    }
-    if (y != WORLD_SURFACE_Y && y % WORLD_LEVEL_STRIDE != WORLD_FIRST_LEVEL_Y) {
-        return P_SPACE;
     }
 
     switch (kind) {
@@ -134,7 +182,8 @@ const char *world_reason_text(PlacementReason reason)
     static const char *const messages[] = {
         "OK", "MAP EDGE", "INVALID ITEM", "RESEARCH FIRST", "SHAFT RESERVED",
         "OCCUPIED", "NEEDS CLEAR PAD", "NEEDS FLOOR", "NEEDS ORE", "HEAVY DRILL",
-        "NEEDS ROUTE", "NEEDS BASE ITEM", "LOW CASH", "MACHINE LIMIT", "FREIGHT RESERVE"
+        "NEEDS ROUTE", "NEEDS BASE ITEM", "LOW CASH", "MACHINE LIMIT", "FREIGHT RESERVE",
+        "NEEDS A LAMP", "NEEDS DIG FACE", "BEDROCK LIMIT", "STATION ELSEWHERE"
     };
     return reason < sizeof messages / sizeof *messages ? messages[reason] : "INVALID";
 }

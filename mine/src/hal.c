@@ -2,11 +2,12 @@
 #include <gb/gb.h>
 #include <gb/cgb.h>
 
-static volatile uint8_t next_scroll_y, next_window_y;
+static volatile uint8_t next_scroll_y;
+volatile uint8_t mine_window_y;
 
 static void present_view(void) {
     move_bkg(0, next_scroll_y);
-    move_win(7, next_window_y);
+    move_win(7, mine_window_y);
 }
 
 void hal_boot(void) {
@@ -46,10 +47,12 @@ void hal_bg_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const
 }
 
 void hal_window_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const uint8_t *attrs) {
-    VBK_REG = 1;
-    set_win_tiles(x, y, count, 1, attrs);
-    VBK_REG = 0;
-    set_win_tiles(x, y, count, 1, tiles);
+    if (attrs) {
+        VBK_REG = 1;
+        set_win_tiles(x, y, count, 1, attrs);
+        VBK_REG = 0;
+    }
+    if (tiles) set_win_tiles(x, y, count, 1, tiles);
 }
 
 void hal_bg_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr) {
@@ -66,7 +69,7 @@ void hal_view(uint8_t scroll_y, uint8_t window_y) {
     /* Latch both offsets together so a scanline never splits two views. */
     CRITICAL {
         next_scroll_y = scroll_y;
-        next_window_y = window_y;
+        mine_window_y = window_y;
     }
     if (!(LCDC_REG & 0x80u)) present_view();
 }

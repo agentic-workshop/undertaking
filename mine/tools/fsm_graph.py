@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFINITION = ROOT / "mine/src/fsm.def"
-GRAPH = ROOT / "references/mine-v1-state-machine.md"
+GRAPH = ROOT / "references/mine-works-state-machine.md"
 ROW = re.compile(r"^MINE_([A-Z_]+)\((.*)\)$")
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z_0-9]*$")
 

@@ -1,0 +1,23 @@
+{
+  "feature_id": "ONO-017",
+  "gate": "MINE-WORKINGS",
+  "build": "mine-works@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (exp_audit)",
+  "verdict": "accepted",
+  "rom_sha256": "5027324d314d80e3e79dbe4502ec11f07cacc967e8254a2fee483d4831442f48",
+  "noi_sha256": "f70c37da7321175d365c6b7a399f414f97408d721267a776dc25a80a82dcfa72",
+  "observations": [
+    "At the opening, two cuts, a lamp, rail and drill cost $23. The initial four-row shaft extension costs $8. Each purchase changed the selected footprint and charged the quote once.",
+    "Same-seed plans reached different grades at depths 20 and 24, delivering six units for $30 and $48. Replaying the west plan reproduced its mine and receipts.",
+    "The pad replay tracked the newly bought east drill's six units into the cart at tick 203, lift at 221, crane at 232 and a $30 sale at 255. Invalid orders and cancelled quotes preserved funds and world state."
+  ],
+  "evidence_sha256": {
+    "acceptance/mine-works/construction/README.md": "3cf7c105aaba9664983f4b87e3d96792c3fa2e0e48d66a9cd9454a5542783c33",
+    "acceptance/mine-works/construction/inputs.sha256": "16085c340fc741b211a02b72fb607f31b3a9d45dc7354cace9607bacbfd8ff98",
+    "acceptance/mine-works/construction/development.log": "70c6d0610306c59da71b7b75cd37da66e4789dd27d5aa0866caa84004f958d13",
+    "acceptance/mine-works/integration/native-replay.json": "9f123e0aee1b001bfb85f4035622ca62d654cd74576e981e0d19ccbd1a869024",
+    "acceptance/mine-works/integration/independent-input-verification.json": "b5f3d80b0d31a767def650b7e6abaaeb19d28eb236c9d28db17e4a5edad02fc9",
+    "acceptance/mine-works/model-snapshots/charged-sink-native-verified.json": "ed4e5a646c7ae75896f1618a54e740ff522376699601a7b584872553758be984"
+  }
+}

@@ -12,7 +12,7 @@
   const enemyFields = "x y kind hp timer phase target".split(" ");
   const uiFields = "x y scroll selection mode interaction viewport last_reason session".split(" ");
   const machineSlots = 24;
-  const cartRows = [8, 24, 40, 56];
+  const cartRows = [[8], [20, 24], [36, 40], [52, 56]];
   const enemySlots = 3;
   const simSize = words.length * 2 + bytes.length + machineSlots * machineFields.length +
     cartRows.length * cartFields.length + liftFields.length + enemySlots * enemyFields.length;
@@ -137,17 +137,23 @@
     const data = await response.json();
     const isDigest = value => typeof value === "string" && /^[\da-f]{64}$/.test(value);
     check(data?.schema_version === 1 && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
+      isDigest(data.fsm_sha256) &&
       Number.isInteger(data.rom_bytes) && data.rom_bytes >= 0x8000,
     "The preview returned an unsupported build identity.");
 
-    const { _mine_sim: sim, _ui: ui, _vsync: waitStart, ".remove_VBL": waitEnd,
-      s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
-    check([sim, ui, waitStart, waitEnd, dataStart, dataSize].every(Number.isInteger) &&
+    const { _mine_sim: sim, _ui: ui, _mine_window_y: windowTarget, _world_chosen_levels: levels,
+      _vsync: waitStart, ".remove_VBL": waitEnd, s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
+    const regions = [[sim, simSize], [ui, uiFields.length], [windowTarget, 1], [levels, cartRows.length]]
+      .sort(([left], [right]) => left - right);
+    check([waitStart, waitEnd, dataStart, dataSize].every(Number.isInteger) &&
       waitStart >= 0x100 && waitStart < waitEnd && waitEnd <= 0x4000 &&
       dataStart >= wramStart && dataSize > 0 && dataStart + dataSize <= 0xd000 &&
-      sim >= dataStart && sim + simSize <= ui && ui + uiFields.length <= dataStart + dataSize,
+      sim + simSize <= ui &&
+      regions.every(([base, size], index) =>
+        Number.isInteger(base) && base >= dataStart &&
+        base + size <= (regions[index + 1]?.[0] ?? dataStart + dataSize)),
     "The linked symbols do not fit the native replay layout.");
-    return { ...data, sim, ui, waitStart, waitEnd };
+    return { ...data, sim, ui, windowTarget, levels, waitStart, waitEnd };
   }
 
   function settled(read, module, handle, build) {
@@ -177,15 +183,17 @@
     const mine = Object.assign(ledger, record(bytes));
     const machines = Array.from({ length: machineSlots }, () => record(machineFields))
       .slice(0, mine.machine_count);
-    const carts = cartRows.map(() => record(cartFields));
+    const carts = cartRows.map((_, slot) => ({ ...record(cartFields), landing: read(build.levels + slot) }));
     const lift = record(liftFields);
     const enemies = Array.from({ length: enemySlots }, () => record(enemyFields));
 
-    check(ui.mode <= 4 && ui.interaction <= 8 && ui.x < 20 && ui.y < 64 &&
+    check(ui.mode <= 4 && ui.interaction <= 10 && ui.x < 20 && ui.y < 64 && ui.scroll < 64 &&
       mine.machine_count <= machineSlots && mine.truck_away <= 1 &&
       mine.truck_load <= 8 && mine.truck_tier <= 3 && mine.crane_load <= 8 && mine.crane_tier <= 3 &&
       machines.every(machine => machine.kind >= 1 && machine.kind <= 9 && machine.x < 20 && machine.y < 64) &&
-      carts.every((cart, slot) => cart.y === cartRows[slot] && cart.x < 20 && cart.phase <= 4 &&
+      carts[0].landing === 8 &&
+      carts.every((cart, slot) => cartRows[slot].includes(cart.y) && cart.x < 20 && cart.phase <= 4 &&
+        (cart.landing ? cart.landing === cart.y : !cart.phase && !cart.load) &&
         cart.load <= 6 && cart.tier <= 3 && (cart.phase === 0 || cart.target < machines.length)) &&
       lift.phase <= 4 && lift.y < 64 && lift.target < 64 && lift.load <= 6 && lift.tier <= 3,
     "Readback is outside the native replay layout.");
@@ -195,7 +203,10 @@
     check(((mine.extracted - mine.sold - stored) & 0xffff) === 0 &&
       ((44 + mine.revenue - mine.cash - mine.spent - mine.fuel_paid - mine.wages_paid) & 0xffff) === 0,
     "The ore or cash ledger does not balance in the settled readback.");
-    const display = { scrollY: read(0xff42), windowY: read(0xff4a), windowX: read(0xff4b),
+    const expectedWindowY = read(build.windowTarget);
+    check(expectedWindowY <= 128 && expectedWindowY % 8 === 0,
+      "The requested viewport is outside the native replay layout.");
+    const display = { scrollY: read(0xff42), windowY: read(0xff4a), expectedWindowY, windowX: read(0xff4b),
       lcdControl: read(0xff40), sprites: [] };
     for (let address = 0xfe00; address < 0xfea0; address += 4) {
       const y = read(address);
@@ -247,7 +258,7 @@
       }
     }
     const snapshot = { ...state, run_id: run.id, frame: run.frame, ticks,
-      rom_sha256: build.rom_sha256, noi_sha256: build.noi_sha256 };
+      rom_sha256: build.rom_sha256, noi_sha256: build.noi_sha256, fsm_sha256: build.fsm_sha256 };
     run.previous = snapshot;
     run.lastSampleAt = performance.now();
     if (run.verified) {

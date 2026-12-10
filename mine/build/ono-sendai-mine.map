@@ -26,18 +26,18 @@ Area                       Addr        Size        Decimal Bytes (Attributes)
      00000006  l__HEADER |    00000007  l__HEADER |    00000008  l__HEADER
      0000000C  l__GSINIT |    00000013  l__HRAM   |    00000030  l__HEADER
      00000060  l__HEADER |    000000AB  l__HEADER |    0000019B  l__HOME  
-     00000200  s__CODE   |    00000C6B  l__DATA   |    00002000  _rROMB0  
+     00000200  s__CODE   |    00000D38  l__DATA   |    00002000  _rROMB0  
      00003000  _rROMB1   |    00004000  _rMBC7_SR |    00004000  _rRAMB   
-     0000566D  l__CODE   |    0000586D  s__HOME   |    00005A08  s__BASE  
-     00005A08  s__CODE_0 |    00005A08  s__INITIA |    00005A08  s__LIT   
-     00005A09  s__GSINIT |    00005A15  s__GSFINA |    00008000  __VRAM   
+     00006805  l__CODE   |    00006A05  s__HOME   |    00006BA0  s__BASE  
+     00006BA0  s__CODE_0 |    00006BA0  s__INITIA |    00006BA0  s__LIT   
+     00006BA1  s__GSINIT |    00006BAD  s__GSFINA |    00008000  __VRAM   
      00008000  __VRAM800 |    00008800  __VRAM880 |    00009000  __VRAM900
      00009800  __SCRN0   |    00009C00  __SCRN1   |    0000A000  __SRAM   
      0000A000  _rMBC7_LA |    0000A010  _rMBC7_LA |    0000A020  _rMBC7_AC
      0000A030  _rMBC7_AC |    0000A040  _rMBC7_AC |    0000A050  _rMBC7_AC
      0000C000  __RAM     |    0000C000  _shadow_O |    0000C0A0  s__DATA  
-     0000CD0B  s__BSS    |    0000CD0B  s__INITIA |    0000CD0C  s__HEAP  
-     0000CD0C  s__HEAP_E |    0000D000  __RAMBANK |    0000E000  .STACK   
+     0000CDD8  s__BSS    |    0000CDD8  s__INITIA |    0000CDD9  s__HEAP  
+     0000CDD9  s__HEAP_E |    0000D000  __RAMBANK |    0000E000  .STACK   
      0000FE00  __OAMRAM  |    0000FF00  _P1_REG   |    0000FF00  __IO     
      0000FF01  _SB_REG   |    0000FF02  _SC_REG   |    0000FF04  _DIV_REG 
      0000FF05  _TIMA_REG |    0000FF06  _TMA_REG  |    0000FF07  _TAC_REG 
@@ -74,47 +74,52 @@ Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_CODE                  00000200    0000566D =       22125. bytes (REL,CON)
+_CODE                  00000200    00006805 =       26629. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
      00000200  _mine_bg_ |    00000A00  _mine_bg_ |    00000A40  _mine_bg_
      00000AC0  _mine_obj |    00000D60  _mine_obj |    00000D90  _mine_obj
-     00000DBA  _mine_gly |    0000100F  _mine_fsm |    0000101F  _mine_fsm
-     00001033  _mine_fsm |    0000104D  _game_boo |    0000106D  _game_fra
-     000010F5  _hal_boot |    0000110B  _hal_enab |    00001112  _hal_vsyn
-     00001115  _hal_pad  |    00001118  _hal_runn |    0000111B  _hal_load
-     00001126  _hal_load |    00001131  _hal_bg_p |    0000113C  _hal_obj_
-     00001147  _hal_bg_r |    00001186  _hal_wind |    000011C5  _hal_bg_c
-     000011DB  _hal_spri |    00001204  _hal_view |    00001216  _main    
-     00001246  _world_ar |    000012D4  _world_pl |    00001475  _world_re
-     000021AB  _render_i |    0000224D  _render_f |    0000229B  _sim_stat
-     0000235B  _sim_mach |    00002419  _sim_can_ |    0000243F  _sim_spen
-     000025A0  _sim_reco |    00002616  _sim_buil |    0000266B  _sim_buil
-     000026DF  _sim_buil |    0000275F  _sim_repa |    0000279E  _sim_repa
-     000027F6  _sim_repa |    00002DF4  _sim_init |    00002E75  _sim_tick
-     00002EBC  _sim_tick |    00002EC4  _sim_tick |    00003528  _sim_comb
-     00003580  _sim_thre |    000035A5  _sim_defe |    000035D9  _sim_defe
-     00003685  _sim_frei |    0000399C  _sim_frei |    000039C7  _sim_frei
-     000039D9  _sim_frei |    00003D2D  _sim_frei |    00003D84  _sim_rese
-     00003DAC  _sim_rese |    00003DE3  _sim_rese |    00003FA9  _ui_init 
-     00003FE5  _ui_pause |    00003FF3  _ui_notic |    0000430D  _ui_input
-     0000508D  _ui_menu_ |    000050DD  _ui_menu_ |    000053F9  _world_in
-     000054D5  _world_te |    000054FA  _world_bu |    00005522  _world_re
-     00005526  _world_or |    00005550  _world_or |    00005571  _world_or
-     000055F1  _world_ra |    00005622  _world_dr |    0000563E  _world_pl
-     000056A2  __divsuch |    000056A8  __modsuch |    000056B1  __divusch
-     000056BA  __modusch |    000056C6  __divscha |    000056CB  __modscha
-     000056D2  __divsint |    000056DB  __modsint |    000056E7  __divucha
-     000056EC  __moducha |    000056F3  __divuint |    000056FC  __moduint
-     00005708  .div8     |    00005708  .mod8     |    00005710  .div16   
-     00005710  .mod16    |    00005746  .divu8    |    00005746  .modu8   
-     00005749  .divu16   |    00005749  .modu16   |    00005789  _set_spri
-     0000578E  _set_bkg_ |    00005791  .set_pale |    000057B0  _set_spri
-     000057B5  _set_bkg_ |    000057B8  .set_pale |    000057D4  __mulsuch
-     000057D7  __mulusch |    000057E0  __mulscha |    000057E8  __mulint 
-     00005807  __mulucha |    00005819  ___memcpy |    00005819  _memcpy  
-     0000584B  _cpu_slow |    00005866  _cpu_fast
+     00000DBA  _mine_gly |    0000102F  _mine_fsm |    0000103F  _mine_fsm
+     00001053  _mine_fsm |    0000106D  _game_boo |    0000108D  _game_fra
+     00001115  _hal_boot |    0000112B  _hal_enab |    00001132  _hal_vsyn
+     00001135  _hal_pad  |    00001138  _hal_runn |    0000113B  _hal_load
+     00001146  _hal_load |    00001151  _hal_bg_p |    0000115C  _hal_obj_
+     00001167  _hal_bg_r |    000011A6  _hal_wind |    000011ED  _hal_bg_c
+     00001203  _hal_spri |    0000122C  _hal_view |    0000123E  _main    
+     0000126E  _world_ar |    0000134A  _world_pl |    00001595  _world_re
+     00002710  _render_i |    000027B7  _render_f |    00002805  _sim_stat
+     000028C5  _sim_mach |    00002983  _sim_can_ |    000029A9  _sim_spen
+     00002B0A  _sim_reco |    00002B80  _sim_buil |    00002B9D  _sim_buil
+     00002CB4  _sim_buil |    00002D2E  _sim_buil |    00002DCC  _sim_repa
+     00002E0B  _sim_repa |    00002E63  _sim_repa |    00003461  _sim_init
+     000034E2  _sim_tick |    00003529  _sim_tick |    00003531  _sim_tick
+     00003BBA  _sim_comb |    00003C12  _sim_thre |    00003C53  _sim_defe
+     00003C87  _sim_defe |    00003D33  _sim_frei |    00003D8C  _sim_frei
+     0000406A  _sim_frei |    00004095  _sim_frei |    000040A7  _sim_frei
+     000043FB  _sim_frei |    0000445E  _sim_rese |    00004486  _sim_rese
+     000044BD  _sim_rese |    0000469B  _ui_init  |    000046F1  _ui_pause
+     000046FF  _ui_notic |    00004EAB  _ui_build |    00005106  _ui_input
+     00005DD5  _ui_menu_ |    00005E2D  _ui_menu_ |    00005F2A  _ui_menu_
+     00005F93  _world_le |    00005FA8  _world_le |    00005FBD  _world_le
+     00005FF2  _world_is |    0000604E  _world_sh |    00006052  _world_sh
+     00006072  _world_tu |    00006302  _world_in |    00006481  _world_te
+     000064A6  _world_te |    000064C0  _world_bu |    000064E8  _world_bu
+     00006505  _world_re |    00006509  _world_ro |    00006519  _world_ha
+     00006546  _world_is |    000065AB  _world_or |    000065D3  _world_or
+     000065F4  _world_or |    0000666C  _world_ra |    000066D3  _world_dr
+     0000678B  _world_pl |    0000683A  __divsuch |    00006840  __modsuch
+     00006849  __divusch |    00006852  __modusch |    0000685E  __divscha
+     00006863  __modscha |    0000686A  __divsint |    00006873  __modsint
+     0000687F  __divucha |    00006884  __moducha |    0000688B  __divuint
+     00006894  __moduint |    000068A0  .div8     |    000068A0  .mod8    
+     000068A8  .div16    |    000068A8  .mod16    |    000068DE  .divu8   
+     000068DE  .modu8    |    000068E1  .divu16   |    000068E1  .modu16  
+     00006921  _set_spri |    00006926  _set_bkg_ |    00006929  .set_pale
+     00006948  _set_spri |    0000694D  _set_bkg_ |    00006950  .set_pale
+     0000696C  __mulsuch |    0000696F  __mulusch |    00006978  __mulscha
+     00006980  __mulint  |    0000699F  __mulucha |    000069B1  ___memcpy
+     000069B1  _memcpy   |    000069E3  _cpu_slow |    000069FE  _cpu_fast
 ASxxxx Linker V03.00/V05.40 + sdld,  page 4.
 Hexadecimal  [32-Bits]
 
@@ -292,23 +297,23 @@ Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_HOME                  0000586D    0000019B =         411. bytes (REL,CON)
+_HOME                  00006A05    0000019B =         411. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
-     0000586D  .memset_s |    00005876  .memcpy_s |    00005893  .display_
-     00005893  _display_ |    000058AB  _set_win_ |    000058BF  _set_tile
-     000058C4  _set_bkg_ |    000058C4  _set_win_ |    000058CC  _set_spri
-     000058FC  _memcmp   |    00005925  .padup    |    00005925  _waitpadu
-     00005935  .jpad     |    00005935  _joypad   |    0000595D  _waitpad 
-     0000595E  .wait_pad |    00005965  _memset   |    00005998  _set_bkg_
-     000059AC  .set_xy_w |    000059B5  .set_xy_b |    000059C4  .set_xy_t
+     00006A05  .memset_s |    00006A0E  .memcpy_s |    00006A2B  .display_
+     00006A2B  _display_ |    00006A43  _set_win_ |    00006A57  _set_tile
+     00006A5C  _set_bkg_ |    00006A5C  _set_win_ |    00006A64  _set_spri
+     00006A94  _memcmp   |    00006ABD  .padup    |    00006ABD  _waitpadu
+     00006ACD  .jpad     |    00006ACD  _joypad   |    00006AF5  _waitpad 
+     00006AF6  .wait_pad |    00006AFD  _memset   |    00006B30  _set_bkg_
+     00006B44  .set_xy_w |    00006B4D  .set_xy_b |    00006B5C  .set_xy_t
 ASxxxx Linker V03.00/V05.40 + sdld,  page 23.
 Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_INITIALIZER           00005A08    00000001 =           1. bytes (REL,CON)
+_INITIALIZER           00006BA0    00000001 =           1. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
@@ -317,17 +322,17 @@ Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_GSINIT                00005A09    0000000C =          12. bytes (REL,CON)
+_GSINIT                00006BA1    0000000C =          12. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
-     00005A09  gsinit   
+     00006BA1  gsinit   
 ASxxxx Linker V03.00/V05.40 + sdld,  page 25.
 Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_GSFINAL               00005A15    00000001 =           1. bytes (REL,CON)
+_GSFINAL               00006BAD    00000001 =           1. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
@@ -336,23 +341,26 @@ Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_DATA                  0000C0A0    00000C6B =        3179. bytes (REL,CON)
+_DATA                  0000C0A0    00000D38 =        3384. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
      0000C0A0  __cpu     |    0000C0A1  __is_GBA  |    0000C0A2  .mode    
      0000C0A3  .sys_time |    0000C0A3  _sys_time |    0000C0A5  .int_0x40
-     0000C5BA  _mine_sim |    0000C730  _ui      
+     0000C0B5  _mine_win |    0000C592  _mine_sim |    0000C708  _ui      
+     0000C752  _world_te |    0000CC52  _world_bu |    0000CCB6  _world_or
+     0000CD06  _world_al |    0000CD42  _world_ch |    0000CD46  _world_li
+     0000CD96  _world_sh
 ASxxxx Linker V03.00/V05.40 + sdld,  page 27.
 Hexadecimal  [32-Bits]
 
 Area                       Addr        Size        Decimal Bytes (Attributes)
 --------------------       ----        ----        ------- ----- ------------
-_INITIALIZED           0000CD0B    00000001 =           1. bytes (REL,CON)
+_INITIALIZED           0000CDD8    00000001 =           1. bytes (REL,CON)
 
         Value  Global            Value  Global            Value  Global    
         -----  ------            -----  ------            -----  ------    
-     0000CD0B  __map_til
+     0000CDD8  __map_til
 ASxxxx Linker V03.00/V05.40 + sdld,  page 28.
 Hexadecimal  [32-Bits]
 

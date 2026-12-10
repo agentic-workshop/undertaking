@@ -32,17 +32,21 @@ within a mine session. `cart:8` identifies the level at world row 8,
 `drill:7,8` identifies a drill at world column 7 and row 8, and `threat:0`
 identifies a reusable threat slot. The snapshot also records the effective
 seed, capture frame, simulation tick, session ordinal, raw game session counter,
-and the input schedule. The seed and session can change through a confirmed
+shaft bottom, landing availability, and the input schedule. The UI record
+includes the selected order kind and price, light and lamp status, and whether
+the cursor is at a shaft or tunnel frontier. The seed and session can change through a confirmed
 restart. Game codes in context fields use [sim.h](../../src/sim.h),
 [world.h](../../src/world.h) and the owning production module. Cart and
 threat target indexes refer to equipment slots where applicable.
 
 Construction runs within one frame, so the graph marks its last observed
 result as history. The existing host trace hook supplies its transition,
-source state and result. A confirmed restart starts a new construction history.
+source state and result. The inspector also records the build kind, quote, and
+pre-order cash, project spending and shaft bottom at that transition. A confirmed
+restart starts a new construction history.
 The JSON reports `null` when the current session has no completed attempt.
 
-The canonical [state machine reference](../../../references/mine-v1-state-machine.md)
+The canonical [state machine reference](../../../references/mine-works-state-machine.md)
 explains tick order, cross-machine links and transition guards. See the
-[snapshot evidence](../../../acceptance/mine-v1/model-snapshots/README.md)
+[snapshot evidence](../../../acceptance/mine-works/model-snapshots/README.md)
 for reproduced captures.

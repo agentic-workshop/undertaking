@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { launchPreview, withReplay } from "./live-replay.mjs";
+import { closeMineStatus, launchPreview, openMineStatus, restartShift, withReplay } from "./live-replay.mjs";
 
 const expectedStops = [
   { edge: [null, "drill", 18, 2], holders: { drill: [7, 8, 2] } },
@@ -161,12 +161,10 @@ async function runHandoff(url) {
     assert.deepEqual(tracked().receipts, [completedReceipt]);
     const resumed = { tick: current().mine.tick, frame: current().frame, receiptRetained: true };
 
-    await tap("Enter", ({ ui }) => ui.mode === 2, "Start pauses the shift");
-    await tap("ArrowDown", ({ ui }) => ui.mode === 2, "select the seed editor");
-    await tap("z", ({ ui }) => ui.mode === 3, "open the seed editor");
-    await tap("ArrowUp", ({ ui }) => ui.mode === 3, "increase the first seed digit");
-    await tap("z", ({ ui }) => ui.mode === 4, "review the new seed");
-    const restart = await tap("z", ({ ui }) => ui.session === 2 && ui.mode === 1, "confirm the new shift");
+    const restart = await restartShift(tap, 2, async () => {
+      await tap("Shift", ({ ui }) => ui.mode === 3, "copy the current seed in the editor");
+      await tap("ArrowUp", ({ ui }) => ui.mode === 3, "increase the first seed digit");
+    });
     assert.deepEqual([restart.mine.seed, restart.mine.tick, restart.mine.cash], [0x61a7, 0, 44]);
     assert.deepEqual(tracked().transitions, []);
     assert.deepEqual(tracked().receipts, []);
@@ -194,16 +192,35 @@ async function runHandoff(url) {
     const [drillMarker] = markers();
     const returned = measureMarker(drillMarker, "drill", [freshLoad.source.x, freshLoad.source.y, tracked().load.quantity]);
 
-    await tap("Shift", ({ ui }) => ui.interaction === 1 && ui.selection === 4, "Select opens mine status context");
-    const menu = await tap("z", ({ ui }) => ui.interaction === 5, "A opens mine status");
-    assert(menu.paused);
-    await until(({ display }) => display.windowY === 0, "native status overlay covers the field");
-    assert.equal(markers().length, 0, "marker covered the native menu");
-    assert.match(location(), /menu/i);
+    const settledStatus = () => until(({ ui, display }) => display.windowY === 80 &&
+      display.windowY === display.expectedWindowY && display.scrollY === (ui.scroll % 32) * 8,
+    "the native six-row status overlay settles");
+    for (let row = current().ui.y + 1; row <= 19; row++) {
+      await tap("ArrowDown", ({ ui }) => ui.y === row, `move the reticle to row ${row}`);
+    }
+    assert.equal(markers().length, 1, "the source left the field before the menu opened");
+    const pannedMenu = await openMineStatus(tap);
+    assert(pannedMenu.paused);
+    await settledStatus();
+    assert.equal(markers().length, 0, "marker outlived the camera adjustment for the menu");
+    const hiddenInMenu = location();
+    assert.match(hiddenInMenu, /above the view|behind the cartridge menu/i);
     assert.equal(buttonEnabled("step-mode"), false, "step mode trapped native menu navigation");
-    const nativeMenu = { tick: menu.mine.tick, location: location(), windowY: current().display.windowY };
-    await tap("x", ({ ui }) => ui.interaction === 1, "B returns to the context menu");
-    await tap("x", ({ ui }) => ui.interaction === 0, "B returns to the live field");
+    await closeMineStatus(tap);
+    await until(() => markers().length === 1, "marker returns after native menu cancellation");
+
+    key("keydown", "ArrowUp");
+    await until(({ ui }) => ui.y <= 8, "shift the native cursor back to the source gallery");
+    key("keyup", "ArrowUp");
+    const menu = await openMineStatus(tap);
+    const compact = await settledStatus();
+    assert.equal(markers().length, 1, "visible ore marker was hidden above the compact menu");
+    const statusMarker = measureMarker(markers()[0], "drill",
+      [freshLoad.source.x, freshLoad.source.y, tracked().load.quantity]);
+    assert.equal(buttonEnabled("step-mode"), false, "step mode trapped native menu navigation");
+    const nativeMenu = { tick: menu.mine.tick, hiddenInMenu, location: location(),
+      windowY: compact.display.windowY, statusMarker };
+    await closeMineStatus(tap);
     await until(() => markers().length === 1, "marker returns after native menu cancellation");
 
     click("step-mode");
@@ -260,10 +277,11 @@ async function runHandoff(url) {
     }
 
     return {
-      feature: "ONO-016",
+      feature: "ONO-019",
       result: "pass",
-      tester: "Codex independent integration agent (handoff_verify)",
+      tester: "Codex handoff-preview replay",
       environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
+      fsmDefinitionSha256: current().fsm_sha256,
       assets: Object.fromEntries(Object.entries({ ...hashes,
         "mine/build/ono-sendai-mine.noi": current().noi_sha256,
         "mine/tests/preview/handoff-replay.mjs": digest(readFileSync(new URL(import.meta.url))),

@@ -15,8 +15,9 @@ typedef struct {
 
 typedef struct {
     uint32_t ordinal, frame;
-    uint16_t tick;
+    uint16_t tick, cash_before, spent_before;
     uint8_t x, y, kind, from, event, to;
+    uint8_t price, shaft_bottom_before;
     const char *transition;
 } Construction;
 
@@ -25,13 +26,19 @@ static Construction construction;
 void mine_fsm_trace(uint8_t machine, uint8_t current, uint8_t event,
                     uint8_t result, const char *transition)
 {
+    const SimState *sim;
     if (machine != MINE_FSM_CONSTRUCTION) return;
+    sim = sim_state();
     ++construction.ordinal;
     construction.frame = fake_gbdk.frames;
-    construction.tick = sim_state()->tick;
+    construction.tick = sim->tick;
+    construction.cash_before = sim->cash;
+    construction.spent_before = sim->spent;
     construction.x = ui.x;
     construction.y = ui.y;
-    construction.kind = ui.selection + 1u;
+    construction.kind = ui_build_kind();
+    construction.price = sim_build_price(ui.x, ui.y, construction.kind);
+    construction.shaft_bottom_before = world_shaft_bottom();
     construction.from = current;
     construction.event = event;
     construction.to = result;
@@ -83,11 +90,13 @@ static void snapshot_world(const SimState *sim, uint32_t session)
     FIELD(sim, labour_service);
     FIELD(sim, crane_load);
     FIELD(sim, crane_tier);
+    value("shaft_bottom", world_shaft_bottom());
     putchar('\n');
 }
 
 static void snapshot_ui(const SimState *sim)
 {
+    const uint8_t order = ui_build_kind();
     instance("session", MINE_FSM_MODE, ui.mode);
     value("simulation_held", ui_paused());
     putchar('\n');
@@ -96,11 +105,17 @@ static void snapshot_ui(const SimState *sim)
     value("x", ui.x);
     value("y", ui.y);
     value("selection", ui.selection);
+    value("order_kind", order);
+    value("order_price", sim_build_price(ui.x, ui.y, order));
     value("last_reason", ui.last_reason);
     value("terrain", world_terrain(ui.x, ui.y));
     value("building", world_building(ui.x, ui.y));
     value("ore_tier", world_ore_tier(ui.x, ui.y));
     value("ore_remaining", world_ore_remaining(ui.x, ui.y));
+    value("lit", world_is_lit(ui.x, ui.y));
+    value("lamp", world_has_lamp(ui.x, ui.y));
+    value("shaft_frontier", world_shaft_frontier(ui.x, ui.y));
+    value("tunnel_frontier", world_tunnel_frontier(ui.x, ui.y));
     putchar('\n');
 
     instance("viewport", MINE_FSM_VIEWPORT, ui.viewport);
@@ -121,6 +136,8 @@ static void snapshot_freight(const SimState *sim)
         const SimCart *cart = &sim->carts[i];
         snprintf(key, sizeof key, "cart:%u", (unsigned)cart->y);
         instance(key, MINE_FSM_FREIGHT, cart->phase);
+        value("slot", i);
+        value("landing_open", cart->y <= world_shaft_bottom() && world_level_chosen(i));
         FIELD(cart, x);
         FIELD(cart, y);
         FIELD(cart, load);
@@ -206,6 +223,10 @@ static void snapshot_construction(void)
     FIELD((&construction), x);
     FIELD((&construction), y);
     FIELD((&construction), kind);
+    FIELD((&construction), price);
+    FIELD((&construction), cash_before);
+    FIELD((&construction), spent_before);
+    FIELD((&construction), shaft_bottom_before);
     printf("\ttransition=%s\n", construction.transition ? construction.transition : "-");
 }
 

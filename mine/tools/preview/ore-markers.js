@@ -12,7 +12,6 @@
   const craneHookX = 15;
   const truckX = 16;
   const drillKinds = [1, 6];
-  const interactionMenuRows = [0, 11, 11, 7, 10, 16, 6, 6, 6];
   const spriteTiles = {
     drill: [4, 5, 6, 7],
     cart: [8, 9, 10],
@@ -47,14 +46,11 @@
   }
 
   function hasViewport(display, ui) {
-    // Match the viewport queued by ui_menu_rows() against the rendered one.
+    // Match the viewport queued by the cartridge against the rendered one.
     // Both registers matter when a return to surface wraps SCY to the same value.
-    let menuRows = interactionMenuRows[ui.interaction];
-    if (ui.mode === 2) menuRows = 7;
-    if (ui.mode >= 3) menuRows = 6;
     return display && display.scrollY === (ui.scroll % ringRows) * tileSize &&
       display.windowX === 7 && (display.lcdControl & 0xe6) === 0xe2 &&
-      display.windowY === fieldHeight - menuRows * tileSize;
+      Number.isInteger(display.expectedWindowY) && display.windowY === display.expectedWindowY;
   }
 
   function spritePosition(id, x, y, display) {

@@ -33,6 +33,13 @@ void sim_freight_init(void)
     mine_sim.truck_away = MINE_TRUCK_DOCKED;
 }
 
+void sim_freight_sync_landing(uint8_t y)
+{
+    /* The first cut fixes this landing before a cart can start hauling here. */
+    uint8_t level = world_level_index(y);
+    mine_sim.carts[level].y = world_level_y(level);
+}
+
 static uint8_t wait_ticks(uint8_t *timer)
 {
     if (*timer) --*timer;
@@ -80,7 +87,7 @@ static void cart_dispatch(SimCart *cart, uint8_t level)
         const SimMachine *machine = &mine_sim.machines[slot];
         uint8_t next = slot + 1u;
         if (next == mine_sim.machine_count) next = 0;
-        if (machine->y == cart->y && machine->ore &&
+        if (machine->y == cart->y && machine->connected && machine->ore &&
             (machine->ore >= SIM_CART_CAPACITY || !machine->hp ||
              !world_ore_remaining(machine->x, machine->y))) {
             cart->target = slot;
@@ -291,7 +298,10 @@ void sim_freight_tick(void)
     uint8_t level;
     if (!mine_sim.freight_service) return;
     if (mine_sim.labour_service) {
-        for (level = 0; level != SIM_CART_COUNT; ++level) cart_tick(&mine_sim.carts[level], level);
+        uint8_t bottom = world_shaft_bottom();
+        for (level = 0; level != SIM_CART_COUNT && mine_sim.carts[level].y <= bottom; ++level) {
+            cart_tick(&mine_sim.carts[level], level);
+        }
     }
     lift_tick();
     crane_tick();

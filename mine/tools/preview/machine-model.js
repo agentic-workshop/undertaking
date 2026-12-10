@@ -46,7 +46,7 @@
       instances.set(id, { id, label, type, state, kind });
     };
     for (const [slot, cart] of sample.carts.entries()) {
-      add(`cart:${cart.y}`, `Gallery ${slot + 1} cart`, "freight", cart.phase);
+      if (cart.landing) add(`cart:${cart.y}`, `Gallery ${slot + 1} cart`, "freight", cart.phase);
     }
     add("lift", "Shaft lift", "freight", sample.lift.phase);
     for (const drill of sample.machines) {
@@ -150,6 +150,7 @@
   let machines = new Map();
   let freight;
   let models;
+  let definitionDigest;
   let modelFailed = false;
   let telemetryFailed = false;
   let held = false;
@@ -201,10 +202,11 @@
     }
     const instance = machines.get(selected) ?? automaticInstance();
     picker.value = machines.has(selected) ? selected : "";
-    const ready = Boolean(models && instance && !telemetryFailed);
+    const mismatch = snapshot && definitionDigest && snapshot.fsm_sha256 !== definitionDigest;
+    const ready = Boolean(models && instance && !telemetryFailed && !mismatch);
     picker.disabled = graphSlot.hidden = recent.hidden = edges.hidden = !ready;
     if (!ready) {
-      current.textContent = modelFailed ? "Machine model unavailable." : telemetryFailed ? "Machine telemetry unavailable." :
+      current.textContent = modelFailed || mismatch ? "Machine model unavailable." : telemetryFailed ? "Machine telemetry unavailable." :
         !models ? "Loading machine model." : "Waiting for cartridge state.";
       return;
     }
@@ -295,6 +297,7 @@
     })
     .then(manifest => {
       if (manifest.schema_version !== 1) throw new Error("The machine model schema is unsupported.");
+      definitionDigest = manifest.definition_sha256;
       models = Object.fromEntries(Object.entries(modelIds).map(([type, id]) => [type, compileModel(manifest.machines[id])]));
     })
     .catch(() => { modelFailed = true; })

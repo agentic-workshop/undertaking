@@ -79,10 +79,12 @@ void sim_tick_with_services(uint8_t steam_available, uint8_t freight_available,
                             uint8_t labour_available);
 uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind);
+uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_repair(uint8_t x, uint8_t y);
 uint8_t sim_repair_reason(uint8_t x, uint8_t y);
 uint8_t sim_research(uint8_t research);
 uint8_t sim_research_reason(uint8_t research);
+/* Base prices for callers that do not have a construction site. */
 uint8_t sim_build_cost(uint8_t kind);
 uint8_t sim_repair_cost(uint8_t x, uint8_t y);
 uint8_t sim_research_cost(uint8_t research);

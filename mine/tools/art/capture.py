@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFont
 
 MINE = Path(__file__).resolve().parents[2]
-SCENES = ("surface", "active-gallery", "threatened-depth", "crowded-scanline")
+SCENES = ("surface", "active-gallery", "threatened-depth", "crowded-scanline", "site-palette")
 SOURCES = (
     "art_assets", "fsm", "hal", "placement", "render", "sim", "sim_combat",
     "sim_freight", "sim_research", "ui", "world",
@@ -41,13 +41,15 @@ def main():
             capture.save(args.output / f"{scene}.png")
             captures.append(capture)
 
-    sheet = Image.new("RGB", (3 * 336 + 16, 336), "#101521")
+    review = [(scene, capture) for scene, capture in zip(SCENES, captures)
+              if scene != "crowded-scanline"]
+    sheet = Image.new("RGB", (2 * 336 + 16, 2 * 336), "#101521")
     font = ImageFont.load_default(size=14)
     draw = ImageDraw.Draw(sheet)
-    for index, (scene, capture) in enumerate(zip(SCENES[:3], captures[:3])):
-        x = 16 + index * 336
-        draw.text((x, 12), scene.replace("-", " ").upper(), font=font, fill="#f1daab")
-        sheet.paste(capture.resize((320, 288), Image.Resampling.NEAREST), (x, 36))
+    for index, (scene, capture) in enumerate(review):
+        x, y = 16 + (index % 2) * 336, (index // 2) * 336
+        draw.text((x, y + 12), scene.replace("-", " ").upper(), font=font, fill="#f1daab")
+        sheet.paste(capture.resize((320, 288), Image.Resampling.NEAREST), (x, y + 36))
     sheet.save(args.output / "native-art-review.png")
 
 

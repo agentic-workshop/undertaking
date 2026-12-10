@@ -43,6 +43,37 @@ static void require_deep_sale(const SimState *state, unsigned limit) {
     assert(!"the seeded grade-three load must reach the exchange");
 }
 
+static void paid_order(const SimState *state, uint8_t x, uint8_t y, uint8_t kind) {
+    unsigned quoted = sim_build_price(x, y, kind);
+    unsigned before = state->spent;
+    assert(quoted && sim_build_reason(x, y, kind) == P_OK);
+    assert(sim_build(x, y, kind) == P_OK && state->spent == before + quoted);
+    check_material_and_accounts(state);
+}
+
+static void maintain_freight(const SimState *state) {
+    for (unsigned i = 0; i < state->machine_count; ++i) {
+        const SimMachine *machine = &state->machines[i];
+        if ((machine->kind == B_DRILL || machine->kind == B_HEAVY_DRILL) &&
+            machine->hp < machine->max_hp / 3u && world_ore_remaining(machine->x, machine->y)) {
+            assert(sim_repair(machine->x, machine->y) == P_OK);
+        }
+    }
+    if (state->lift.hp < state->lift.max_hp / 3u) {
+        assert(sim_repair(SHAFT_X, WORLD_SURFACE_Y) == P_OK);
+    }
+}
+
+static void fund(const SimState *state, unsigned price) {
+    unsigned limit = state->tick + 1500u;
+    while ((state->cash < price + SIM_CASH_RESERVE || state->debt) &&
+           state->tick < limit) {
+        maintain_freight(state);
+        step(state);
+    }
+    assert(state->cash >= price + SIM_CASH_RESERVE && !state->debt);
+}
+
 int main(void) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     sim_init(SEED);
@@ -52,59 +83,95 @@ int main(void) {
     unsigned deposit = world_ore_remaining(DEEP_X, DEEP_Y);
     assert(deposit > SIM_CART_CAPACITY && world_ore_tier(DEEP_X, DEEP_Y) == 3);
     assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_LOCKED);
+    assert(sim_build(DEEP_X - 1u, DEEP_Y, B_TUNNEL) == P_FRONTIER);
     assert(sim_research(SIM_GUNNERY) == P_LOCKED);
-    assert(state->tech == 0 && state->cash == SIM_START_CASH && state->spent == 0);
+    assert(!state->tech && state->cash == SIM_START_CASH && !state->spent);
     checkpoint("deep-order-refused", state);
 
-    while (sim_research_reason(SIM_EXTRACTION) != P_OK && state->tick < 150u) step(state);
+    fund(state, sim_research_cost(SIM_EXTRACTION));
     assert(state->sold && sim_research(SIM_EXTRACTION) == P_OK);
     assert(state->tech == TECH_HEAVY_DRILL);
     unsigned after_research = state->spent;
     assert(sim_research(SIM_EXTRACTION) == P_OCCUPIED && state->spent == after_research);
-    assert(sim_build(DEEP_X, DEEP_Y, B_DRILL) == P_TIER);
-    assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_ROUTE);
     checkpoint("surface-sale-funded-extraction", state);
 
-    unsigned build_cost = sim_build_cost(B_RAIL) + sim_build_cost(B_HEAVY_DRILL);
-    while (state->cash < build_cost + SIM_CASH_RESERVE && state->tick < 220u) step(state);
-    assert(sim_build(DEEP_X - 1u, DEEP_Y, B_RAIL) == P_OK);
-    assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_OK);
+    uint8_t y = WORLD_FIRST_LEVEL_Y, east = SHAFT_X + 1u;
+    fund(state, sim_build_price(east, y, B_TUNNEL) +
+         sim_build_price(WORLD_BACKUP_DRILL_X, y, B_TUNNEL) +
+         sim_build_price(east, y, B_LAMP) + sim_build_price(east, y, B_RAIL) +
+         sim_build_price(WORLD_BACKUP_DRILL_X, y, B_DRILL));
+    paid_order(state, east, y, B_TUNNEL);
+    paid_order(state, WORLD_BACKUP_DRILL_X, y, B_TUNNEL);
+    paid_order(state, east, y, B_LAMP);
+    paid_order(state, east, y, B_RAIL);
+    paid_order(state, WORLD_BACKUP_DRILL_X, y, B_DRILL);
+    checkpoint("first-surface-route-financed-east-seam", state);
+
+    unsigned depth_price = 0;
+    for (y = world_shaft_bottom(); y < DEEP_Y; y += WORLD_SINK_STEP) {
+        depth_price += sim_build_price(SHAFT_X, y, B_SINK);
+    }
+    unsigned drill_price = sim_build_price(DEEP_X, DEEP_Y, B_HEAVY_DRILL);
+    unsigned route_price = sim_build_price(east, DEEP_Y, B_TUNNEL) +
+        sim_build_price(DEEP_X, DEEP_Y, B_TUNNEL) +
+        sim_build_price(east, DEEP_Y, B_LAMP) + sim_build_price(east, DEEP_Y, B_RAIL);
+    fund(state, depth_price + route_price + drill_price);
+    unsigned spent = state->spent;
+    while (world_shaft_bottom() < DEEP_Y) {
+        paid_order(state, SHAFT_X, world_shaft_bottom(), B_SINK);
+    }
+    assert(state->spent == spent + depth_price && world_shaft_bottom() == DEEP_Y);
+    assert(world_terrain(DEEP_X, DEEP_Y) == TERRAIN_ROCK);
+    assert(state->carts[WORLD_LEVEL_COUNT - 1].phase == SIM_IDLE);
+    paid_order(state, east, DEEP_Y, B_TUNNEL);
+    paid_order(state, DEEP_X, DEEP_Y, B_TUNNEL);
+    assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_DARK);
+    paid_order(state, east, DEEP_Y, B_LAMP);
+    assert(sim_build(DEEP_X, DEEP_Y, B_DRILL) == P_TIER);
+    assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_ROUTE);
+    paid_order(state, east, DEEP_Y, B_RAIL);
+    paid_order(state, DEEP_X, DEEP_Y, B_HEAVY_DRILL);
     const SimMachine *deep = sim_machine_at(DEEP_X, DEEP_Y);
     assert(deep && deep->tier == 3 && deep->connected);
-    assert(state->spent == after_research + build_cost);
+    assert(state->spent == spent + depth_price + route_price + drill_price);
     assert(world_building(DEEP_X, DEEP_Y) == B_HEAVY_DRILL);
-    checkpoint("deep-rail-and-drill-installed", state);
+    checkpoint("deep-rail-light-and-drill-installed", state);
 
-    while (deep->hp == deep->max_hp && state->tick < 320u) step(state);
+    unsigned limit = state->tick + 300u;
+    while (deep->hp == deep->max_hp && state->tick < limit) step(state);
     assert(deep->hp && deep->hp < deep->max_hp);
-    assert(world_ore_remaining(DEEP_X, DEEP_Y) < deposit);
     assert(state->wave && active_threats(state));
-    printf("wave-damaged-drill hp=%u/%u live=%u ore_remaining=%u\n", deep->hp, deep->max_hp,
-           active_threats(state), world_ore_remaining(DEEP_X, DEEP_Y));
     checkpoint("wave-reached-deep-route", state);
     unsigned repair_cost = sim_repair_cost(DEEP_X, DEEP_Y);
-    unsigned spent = state->spent;
+    spent = state->spent;
     assert(sim_repair(DEEP_X, DEEP_Y) == P_OK);
     assert(deep->hp == deep->max_hp && state->spent == spent + repair_cost);
 
-    while (deep->hp && state->tick < 420u) step(state);
+    while (deep->hp && state->tick < limit + 200u) step(state);
     assert(deep->hp == 0 && active_threats(state));
-    assert(deep->ore || state->carts[WORLD_LEVEL_COUNT - 1].load || state->lift.load);
-    checkpoint("deep-drill-disabled-with-cargo-in-route", state);
+    assert(world_ore_remaining(DEEP_X, DEEP_Y) < deposit);
+    checkpoint("deep-drill-disabled-after-extracting-grade-three", state);
     assert(sim_repair(DEEP_X, DEEP_Y) == P_OK);
     assert(deep->hp == deep->max_hp);
-    require_deep_sale(state, 180);
+    require_deep_sale(state, 300);
     checkpoint("repaired-route-delivered-grade-three", state);
 
-    while (state->wave < 3 && state->tick < 600u) step(state);
-    assert(state->wave >= 3 && active_threats(state) >= 2 && deep->hp < deep->max_hp);
+    unsigned defence_price = sim_research_cost(SIM_GUNNERY) +
+        sim_build_price(DEFENCE_X, DEEP_Y, B_TUNNEL) +
+        sim_build_price(DEFENCE_X - 1u, DEEP_Y, B_TUNNEL) +
+        sim_build_price(DEFENCE_X, DEEP_Y, B_LAMP) +
+        sim_build_price(DEFENCE_X, DEEP_Y, B_TURRET) +
+        sim_build_price(DEFENCE_X, DEEP_Y, B_ARC);
+    fund(state, defence_price);
     spent = state->spent;
     assert(sim_research(SIM_GUNNERY) == P_OK);
-    assert(sim_build(DEFENCE_X, DEEP_Y, B_TURRET) == P_OK);
+    paid_order(state, DEFENCE_X, DEEP_Y, B_TUNNEL);
+    paid_order(state, DEFENCE_X - 1u, DEEP_Y, B_TUNNEL);
+    paid_order(state, DEFENCE_X, DEEP_Y, B_LAMP);
+    paid_order(state, DEFENCE_X, DEEP_Y, B_TURRET);
     unsigned machines = state->machine_count;
-    assert(sim_build(DEFENCE_X, DEEP_Y, B_ARC) == P_OK);
-    assert(state->spent == spent + sim_research_cost(SIM_GUNNERY) +
-           sim_build_cost(B_TURRET) + sim_build_cost(B_ARC));
+    paid_order(state, DEFENCE_X, DEEP_Y, B_ARC);
+    assert(state->spent == spent + defence_price);
     assert((state->tech & TECH_ARC) && world_building(DEFENCE_X, DEEP_Y) == B_ARC);
     assert(world_building(DEFENCE_X - 1u, DEEP_Y) == B_ARC_CAPACITOR);
     assert(state->machine_count == machines && sim_machine_at(DEFENCE_X - 1u, DEEP_Y) == NULL);
@@ -112,14 +179,17 @@ int main(void) {
     assert(defence && defence->kind == B_ARC && defence->hp == defence->max_hp);
     checkpoint("deep-sale-funded-gunnery-and-arc", state);
 
-    unsigned live = active_threats(state);
-    unsigned protected_health = deep->hp;
-    for (unsigned i = 0; i < 32u && active_threats(state); ++i) step(state);
-    assert(live >= 2 && active_threats(state) == 0);
-    assert(deep->hp == protected_health && protected_health != 0);
-    assert(sim_repair(DEEP_X, DEEP_Y) == P_OK && deep->hp == deep->max_hp);
-    checkpoint("arc-cleared-route-and-drill-restored", state);
-    require_deep_sale(state, 180);
+    if (deep->hp < deep->max_hp) assert(sim_repair(DEEP_X, DEEP_Y) == P_OK);
+    unsigned destroyed = 0;
+    for (unsigned i = 0; i < 240u && !destroyed; ++i) {
+        step(state);
+        for (unsigned slot = 0; slot < SIM_ENEMY_CAPACITY; ++slot) {
+            if (state->enemies[slot].phase == MINE_THREAT_DESTROYED) ++destroyed;
+        }
+    }
+    assert(destroyed && defence->powered && deep->hp == deep->max_hp);
+    checkpoint("powered-arc-cleared-the-route", state);
+    require_deep_sale(state, 300);
     assert(deep->hp == deep->max_hp);
     checkpoint("defended-route-sustained-grade-three-sales", state);
     return 0;

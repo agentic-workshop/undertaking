@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "definition_sha256": "3bc10bb9be2b11b4e227e4c92dff20cea1cded7a2bb5d5bc7426b55c37ec56e2",
+  "requested": {
+    "initial_seed": 20903,
+    "frame": 1378
+  },
+  "input": [
+    {
+      "first_frame": 1366,
+      "last_frame": 1366,
+      "buttons": [
+        "DOWN"
+      ]
+    },
+    {
+      "first_frame": 1368,
+      "last_frame": 1368,
+      "buttons": [
+        "DOWN"
+      ]
+    },
+    {
+      "first_frame": 1370,
+      "last_frame": 1370,
+      "buttons": [
+        "DOWN"
+      ]
+    },
+    {
+      "first_frame": 1372,
+      "last_frame": 1372,
+      "buttons": [
+        "DOWN"
+      ]
+    },
+    {
+      "first_frame": 1374,
+      "last_frame": 1374,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "first_frame": 1376,
+      "last_frame": 1376,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "first_frame": 1378,
+      "last_frame": 1378,
+      "buttons": [
+        "A"
+      ]
+    }
+  ],
+  "frame": 1378,
+  "seed": 20903,
+  "tick": 91,
+  "session": 1,
+  "session_counter": 1,
+  "world": {
+    "cash": 30,
+    "debt": 0,
+    "extracted": 10,
+    "sold": 0,
+    "revenue": 0,
+    "fuel_paid": 6,
+    "wages_paid": 0,
+    "spent": 8,
+    "power": 8,
+    "demand": 4,
+    "powered": 9,
+    "fuel": 5,
+    "wave": 0,
+    "crew": 1,
+    "machine_count": 3,
+    "steam_service": 1,
+    "freight_service": 1,
+    "labour_service": 1,
+    "crane_load": 0,
+    "crane_tier": 0,
+    "shaft_bottom": 12
+  },
+  "instances": {
+    "session": {
+      "machine": "MINE_FSM_MODE",
+      "state": "MINE_MODE_ACTIVE",
+      "state_code": 1,
+      "label": "Active",
+      "fields": {
+        "simulation_held": 0
+      }
+    },
+    "ui": {
+      "machine": "MINE_FSM_INTERACTION",
+      "state": "MINE_INTERACTION_FIELD",
+      "state_code": 0,
+      "label": "Field",
+      "fields": {
+        "x": 10,
+        "y": 8,
+        "selection": 0,
+        "order_kind": 0,
+        "order_price": 0,
+        "last_reason": 0,
+        "terrain": 5,
+        "building": 0,
+        "ore_tier": 0,
+        "ore_remaining": 0,
+        "lit": 1,
+        "lamp": 0,
+        "shaft_frontier": 0,
+        "tunnel_frontier": 0
+      }
+    },
+    "viewport": {
+      "machine": "MINE_FSM_VIEWPORT",
+      "state": "MINE_VIEWPORT_TOP",
+      "state_code": 0,
+      "label": "Top",
+      "fields": {
+        "scroll": 0,
+        "rows": 16
+      }
+    },
+    "research": {
+      "machine": "MINE_FSM_RESEARCH",
+      "state": "MINE_TECH_NONE",
+      "state_code": 0,
+      "label": "None",
+      "fields": {}
+    },
+    "cart:8": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 0,
+        "landing_open": 1,
+        "x": 10,
+        "y": 8,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 2
+      }
+    },
+    "cart:24": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 1,
+        "landing_open": 0,
+        "x": 10,
+        "y": 24,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:40": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 2,
+        "landing_open": 0,
+        "x": 10,
+        "y": 40,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:56": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 3,
+        "landing_open": 0,
+        "x": 10,
+        "y": 56,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "lift": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_RETURNING",
+      "state_code": 3,
+      "label": "Returning",
+      "fields": {
+        "x": 10,
+        "y": 6,
+        "load": 6,
+        "tier": 1,
+        "timer": 2,
+        "target": 4,
+        "hp": 20,
+        "max_hp": 20
+      }
+    },
+    "truck": {
+      "machine": "MINE_FSM_TRUCK",
+      "state": "MINE_TRUCK_DOCKED",
+      "state_code": 0,
+      "label": "Docked",
+      "fields": {
+        "load": 0,
+        "tier": 0,
+        "timer": 0
+      }
+    },
+    "drill:7,8": {
+      "machine": "MINE_FSM_DRILL",
+      "state": "MINE_DRILL_RUNNING",
+      "state_code": 1,
+      "label": "Running",
+      "fields": {
+        "connected": 1,
+        "ore_remaining": 38,
+        "slot": 2,
+        "x": 7,
+        "y": 8,
+        "kind": 1,
+        "hp": 12,
+        "max_hp": 12,
+        "timer": 1,
+        "ore": 4,
+        "powered": 1,
+        "tier": 1
+      }
+    },
+    "threat:0": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:1": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:2": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    }
+  },
+  "equipment": {
+    "8,4": {
+      "slot": 0,
+      "x": 8,
+      "y": 4,
+      "kind": 3,
+      "hp": 16,
+      "max_hp": 16,
+      "timer": 5,
+      "ore": 0,
+      "powered": 1,
+      "tier": 0
+    },
+    "11,4": {
+      "slot": 1,
+      "x": 11,
+      "y": 4,
+      "kind": 5,
+      "hp": 14,
+      "max_hp": 14,
+      "timer": 0,
+      "ore": 0,
+      "powered": 0,
+      "tier": 0
+    }
+  },
+  "last_construction_attempt": {
+    "key": "construction:1",
+    "transition": "construction_commit",
+    "machine": "MINE_FSM_CONSTRUCTION",
+    "state": "MINE_CONSTRUCTION_ACCEPTED",
+    "state_code": 1,
+    "label": "Committed",
+    "fields": {
+      "from": 0,
+      "event": 0,
+      "frame": 1378,
+      "tick": 91,
+      "x": 10,
+      "y": 8,
+      "kind": 10,
+      "price": 8,
+      "cash_before": 38,
+      "spent_before": 0,
+      "shaft_bottom_before": 8
+    }
+  }
+}

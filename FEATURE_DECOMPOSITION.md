@@ -2,6 +2,18 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Mine development revision
+
+`mine-works@r1` comprises three packets. Construction and interface development can proceed in parallel. The integration packet binds the two to one tested native build.
+
+| Packet | Deliverable |
+| --- | --- |
+| [ONO-017](FEATURES/ONO-017-excavate-and-equip-a-mine-from-selected-cells.md) | Paid cell-level development, lighting, landing selection and a functioning physical freight route. |
+| [ONO-018](FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md) | Contextual A orders and a Select Mine Office for Economy and Research, drawn on the cartridge. |
+| [ONO-019](FEATURES/ONO-019-qualify-the-developed-mine-and-contextual-overlays.md) | Native pad playthrough, menu timing, budget and model measurements, coverage and browser replay for the exact new revision. |
+
+All three packets passed independent review on the 32 KiB revision. The [play guide](mine/README.md), [native playthrough](acceptance/mine-works/integration/native-review.md) and [qualification record](acceptance/mine-works/ONO-019.json) identify the current game and its evidence. The earlier Player 01 build has a [player-confirmed boot](acceptance/mine-v1/hardware/player-01-boot-observation.json). Physical gameplay checks remain open.
+
 ## Dependency map
 
 The common contract and native art can start in parallel. Once the contract is ready, world generation, placement, freight, combat, research, interface, model tooling and the coverage harness can each start from the declared interfaces and fixtures. Each owner writes their own module and coordinates transitions in the shared executable model owned by ONO-013. Integration binds the production modules, checks their shared transitions and runs the full source coverage and ROM replay.
@@ -48,7 +60,7 @@ flowchart LR
 
 [ONO-016](FEATURES/ONO-016-highlight-ore-holders-in-the-mine-and-step-through-freight-handoffs.md) adds the on-mine cargo markers and handoff playback. Its [gate](gates/MINE-HANDOFF-STEP.md) checks that the stopped cartridge, displayed graph and highlighted holders agree.
 
-All 11 members of `mine-v1@r1` have passed their emulator-build gates. The accepted cartridge, build instructions and native evidence are available through the [play guide](mine/README.md), [candidate acceptance](acceptance/mine-v1/ONO-011.json) and [state graph](references/mine-v1-state-machine.md). Physical qualification is the separate ONO-012 packet.
+All 11 members of `mine-v1@r1` passed their emulator-build gates. Local commit `aeadd79` contains that first cartridge. Its [candidate acceptance](acceptance/mine-v1/ONO-011.json) and [state graph](references/mine-v1-state-machine.md) document the original build. Physical qualification is the separate ONO-012 packet.
 
 The first playable checkpoint is a ROM the reviewer can boot and drive with the pad through a recognizable vertical mine. Capture its exact binary, seed and tested interactions in `acceptance/mine-v1/`. A checkpoint can record results for the behaviours already present. Candidate acceptance under ONO-011 requires every member’s gate, the complete mock-driven state scenarios, the aggregate state graph, emulator replay and both coverage thresholds. ONO-012 records physical observations against that exact candidate.
 

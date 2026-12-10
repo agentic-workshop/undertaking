@@ -19,7 +19,7 @@ function sample(stages) {
     stages,
     snapshot: {
       ui: { scroll: 0, mode: 1, interaction: 0 },
-      display: { scrollY: 0, windowY: 128, windowX: 7, lcdControl: 0xe3, sprites: [] },
+      display: { scrollY: 0, windowY: 128, expectedWindowY: 128, windowX: 7, lcdControl: 0xe3, sprites: [] },
       machines: [{ x: 8, y: 8, kind: 1, tier: 1 }, { x: 7, y: 8, kind: 6, tier: 1 }],
       carts: [{ x: 8, y: 8, tier: 1, target: 1, load: 6 }],
       lift: { y: 7, load: 6, tier: 1 },
@@ -85,23 +85,23 @@ test("the wrapped camera, actual window edge and hardware display control gate m
 
   ui.scroll = 36;
   ui.interaction = 1;
-  display.windowY = 40;
+  display.windowY = display.expectedWindowY = 40;
   display.sprites = [sprite(9, 8, 4)];
   assert.match(project(view).description, /waiting for the mine view/);
   display.scrollY = 32;
   assert.equal(project(view).markers[0].labelRow, "bottom");
   ui.interaction = 5;
-  display.windowY = 0;
+  display.windowY = display.expectedWindowY = 0;
   assert.match(project(view).description, /behind the cartridge menu/);
   assert.equal(project(view).markers.length, 0);
 
   ui.scroll = 40;
   ui.interaction = 0;
-  display.windowY = 128;
+  display.windowY = display.expectedWindowY = 128;
   display.scrollY = 64;
   display.sprites = [sprite(9, 8, 0)];
   assert.equal(project(view).markers[0].labelRow, "top");
-  for (const field of [{ windowY: 136 }, { lcdControl: 0x63 }, { windowX: 8 }]) {
+  for (const field of [{ windowY: 136 }, { expectedWindowY: undefined }, { lcdControl: 0x63 }, { windowX: 8 }]) {
     view.snapshot.display = { ...display, ...field };
     assert.equal(project(view).markers.length, 0);
   }
@@ -124,11 +124,11 @@ test("does not mistake a wrapped camera return for its old window", () => {
   assert.deepEqual(coordinates(project(view)), [["drill", 56, 64, 7, 8]]);
 
   ui.mode = 2;
-  display.windowY = 72;
+  display.windowY = display.expectedWindowY = 72;
   assert.equal(project(view).markers.length, 1);
   for (const mode of [3, 4]) {
     ui.mode = mode;
-    display.windowY = 80;
+    display.windowY = display.expectedWindowY = 80;
     assert.equal(project(view).markers.length, 1);
   }
 });

@@ -167,6 +167,25 @@ export async function launchPreview() {
   }
 }
 
+export async function openMineStatus(tap) {
+  await tap("Shift", ({ ui }) => ui.interaction === 9 && ui.selection === 0, "Select opens the Mine Office");
+  return tap("z", ({ ui }) => ui.interaction === 5, "A opens Mine Status");
+}
+
+export async function closeMineStatus(tap) {
+  await tap("x", ({ ui }) => ui.interaction === 9, "B returns to the Mine Office");
+  return tap("x", ({ ui }) => ui.interaction === 0, "B returns to the mine");
+}
+
+export async function restartShift(tap, session, edit) {
+  await tap("Enter", ({ ui }) => ui.mode === 2, "Start pauses the shift");
+  await tap("ArrowDown", ({ ui }) => ui.mode === 2, "select New Shift");
+  await tap("z", ({ ui }) => ui.mode === 3, "open the seed editor");
+  if (edit) await edit();
+  await tap("z", ({ ui }) => ui.mode === 4, "review the seed");
+  return tap("z", ({ ui }) => ui.session === session && ui.mode === 1, "confirm the new shift");
+}
+
 export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) {
   const hashes = {};
   const jsSources = new Map();
@@ -355,6 +374,9 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     assert.equal(boot.rom_sha256, digest(readFileSync(`${buildPath}.gbc`)));
     const symbols = readFileSync(`${buildPath}.noi`);
     assert.equal(boot.noi_sha256, digest(symbols));
+    for (const path of ["mine/tools/preview/serve.py", "acceptance/mine-works/integration/native-replay.json"]) {
+      hashes[path] = digest(readFileSync(`${project}/${path}`));
+    }
     const address = Number(/^DEF _mine_sim (0x[\da-f]+)$/im.exec(symbols)[1]);
     const read = (address) => emulator.module._emulator_read_mem(emulator.e, address);
     const readByte = (offset) => read(address + offset);
@@ -369,7 +391,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
 }
 
 function runLive(url) {
-  return withReplay(url, async ({ boot, document, resizeObservers, current, tracked, readWord,
+  return withReplay(url, async ({ boot, document, resizeObservers, current, tracked, read, readWord,
     until, tap, advanceFrame, snapshots, states, memoryWrites, hashes, frame }) => {
     const freightDuringMenu = () => {
       const { snapshot: _snapshot, ...freight } = tracked();
@@ -381,6 +403,9 @@ function runLive(url) {
     panel.dispatchEvent(new Event("toggle"));
     await until(() => graphSlot.querySelector("svg"), "the machine state graph");
     assert.equal(graphSlot.querySelector("svg").attributes.viewBox, "0 0 360 150");
+    const picker = panel.querySelector("select");
+    assert(picker.children.some(option => option.textContent === "Gallery 1 cart"));
+    assert(!picker.children.some(option => option.textContent === "Gallery 2 cart"), "unopened gallery shown in picker");
     const milestones = [];
     let frozenMenu;
     const predicates = [
@@ -411,8 +436,7 @@ function runLive(url) {
         cart: state.carts[0].load, lift: state.lift.load, crane: crane_load, truck: truck_load,
       });
       if (stage === "lift") {
-        await tap("Shift", ({ ui }) => ui.interaction === 1 && ui.selection === 4, "Select opens mine status context");
-        const opened = await tap("z", ({ ui }) => ui.interaction === 5, "A opens mine status");
+        const opened = await openMineStatus(tap);
         assert(opened.paused, "the bridge missed the frozen mine menu");
         assert.equal(document.querySelector("#signal").dataset.state, "held");
         const frozen = freightDuringMenu();
@@ -422,8 +446,7 @@ function runLive(url) {
         assert.equal(current().mine.tick, opened.mine.tick);
         assert.deepEqual(freightDuringMenu(), frozen, "tracker changed while the native simulation was frozen");
         frozenMenu = { tick: opened.mine.tick, frames: 90, settledSamples: snapshots.length - sampleCount };
-        await tap("x", ({ ui }) => ui.interaction === 1, "B returns to the context menu");
-        await tap("x", ({ ui }) => ui.interaction === 0, "B returns to the live field");
+        await closeMineStatus(tap);
         assert.equal(current().paused, false);
         assert.equal(document.querySelector("#signal").dataset.state, "live");
       }
@@ -469,16 +492,50 @@ function runLive(url) {
     await until(({ mine }) => mine.tick === 111, "sale receipt retained during subsequent simulation");
     assert.deepEqual(tracked().receipts, completed.receipts);
     assert.deepEqual(tracked().transitions, completed.transitions);
-    await tap("Enter", ({ ui }) => ui.mode === 2, "Start pauses the shift");
-    await tap("ArrowDown", ({ ui }) => ui.mode === 2, "select the seed editor");
-    await tap("z", ({ ui }) => ui.mode === 3, "A opens the seed editor");
-    await tap("ArrowUp", ({ ui }) => ui.mode === 3, "increase the first seed digit");
-    await tap("z", ({ ui }) => ui.mode === 4, "A reviews the new seed");
-    const restart = await tap("z", ({ ui }) => ui.session === 2 && ui.mode === 1, "A confirms the new shift");
-    assert.deepEqual([restart.mine.seed, restart.mine.tick, restart.mine.cash], [0x61a7, 0, 44]);
+
+    async function descendTo(y) {
+      for (let row = current().ui.y + 1; row <= y; row++) {
+        await tap("ArrowDown", ({ ui }) => ui.y === row, `move to shaft row ${row}`);
+      }
+    }
+
+    async function placeSiteOrder(label, price) {
+      const opened = await tap("z", ({ ui }) => ui.interaction === 1, `open site orders for ${label}`);
+      assert(opened.paused);
+      const quoted = await tap("z", ({ ui }) => ui.interaction === 10, `quote ${label}`);
+      assert.equal(quoted.mine.spent, opened.mine.spent, "quotation spent cash");
+      assert.equal(quoted.mine.tick, opened.mine.tick, "mine tick advanced inside contextual order");
+      const placed = await tap("z", ({ ui }) => ui.interaction === 0, `confirm ${label}`);
+      assert.equal(placed.mine.spent - quoted.mine.spent, price, `paid exactly for ${label}`);
+      return placed;
+    }
+
+    await descendTo(8);
+    await placeSiteOrder("sink to y12", 8);
+    await descendTo(12);
+    await placeSiteOrder("sink to y16", 9);
+    await descendTo(16);
+    await placeSiteOrder("sink to y20", 10);
+    await descendTo(20);
+    await tap("ArrowLeft", ({ ui }) => ui.x === 9, "move onto the west tunnel face");
+    const shallow = await placeSiteOrder("open a y20 landing", 3);
+    assert.deepEqual([shallow.carts[1].y, shallow.carts[1].landing], [20, 20]);
+    const symbols = readFileSync(`${buildPath}.noi`, "ascii");
+    const landingAddress = Number(/^DEF _world_chosen_levels (0x[\da-f]+)$/im.exec(symbols)[1]);
+    assert.equal(read(landingAddress + 1), 20, "shallow landing differs from native world RAM");
+    await until(() => picker.children.some(option => option.value === "cart:20"), "opened cart appears in machine picker");
+    assert(!picker.children.some(option => option.value === "cart:24"), "unselected elevation appeared as a cart");
+    assert.deepEqual(tracked().receipts, completed.receipts, "construction cleared an earlier sale");
+
+    const restart = await restartShift(tap, 2,
+      () => tap("Shift", ({ ui }) => ui.mode === 3, "copy the current seed in the editor"));
+    assert.deepEqual([restart.mine.seed, restart.mine.tick, restart.mine.cash], [boot.mine.seed, 0, 44]);
+    assert.deepEqual([restart.carts[1].y, restart.carts[1].landing], [24, 0]);
     assert.equal(tracked().status, "waiting");
     assert.deepEqual(tracked().receipts, [], "the previous shift receipt persisted after restarting");
     assert(document.querySelector("#receipt-record").hidden, "the last shift's receipt remained visible");
+    const fresh = await restartShift(tap, 3);
+    assert.deepEqual([fresh.mine.seed, fresh.mine.tick, fresh.mine.cash], [0xb69a, 0, 44]);
 
     for (const [index, state] of snapshots.entries()) {
       const { mine, machines, carts, lift } = state;
@@ -501,10 +558,11 @@ function runLive(url) {
     assert(states.filter(({ tick }) => tick != null && tick < 109).every(({ receipts }) => receipts.length === 0),
       "tracker recorded an early receipt");
     return {
-      feature: "ONO-015",
+      feature: "ONO-019",
       result: "pass",
-      tester: "Codex independent live-preview replay",
+      tester: "Codex live-preview replay",
       environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
+      fsmDefinitionSha256: boot.fsm_sha256,
       assets: Object.fromEntries(Object.entries({
         ...hashes,
         "mine/build/ono-sendai-mine.noi": boot.noi_sha256,
@@ -518,7 +576,9 @@ function runLive(url) {
       milestones,
       transitions: completed.transitions,
       receipt: completed.receipts[0],
-      restart: { seed: restart.mine.seed, tick: restart.mine.tick, cash: restart.mine.cash, receiptCleared: true },
+      shallowLanding: { tick: shallow.mine.tick, cartY: shallow.carts[1].y, totalSpent: shallow.mine.spent },
+      restartSameSeed: { seed: restart.mine.seed, tick: restart.mine.tick, cash: restart.mine.cash, receiptCleared: true },
+      restartFreshSeed: { seed: fresh.mine.seed, tick: fresh.mine.tick, cash: fresh.mine.cash },
     };
   });
 }

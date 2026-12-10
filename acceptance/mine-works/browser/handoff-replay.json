@@ -1,0 +1,458 @@
+{
+  "feature": "ONO-019",
+  "result": "pass",
+  "tester": "Codex handoff-preview replay",
+  "environment": {
+    "node": "v25.9.0",
+    "engine": "Binjgb WebAssembly",
+    "browserHost": "Node VM with DOM and RAF shims"
+  },
+  "fsmDefinitionSha256": "3bc10bb9be2b11b4e227e4c92dff20cea1cded7a2bb5d5bc7426b55c37ec56e2",
+  "assets": {
+    "/": "b4f66c8b439192bd19cb627b0e5016eaf916d43d4ce5bc9dc3b36a17de4c254b",
+    "/bridge.js": "c176548f45ba21b9eb4213f45cfbac70bd2b1d665310761eeb5a424c60b0c826",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/current.gbc": "5027324d314d80e3e79dbe4502ec11f07cacc967e8254a2fee483d4831442f48",
+    "/freight-tracker.js": "2659d4cb33d27c65d78b1cdc0b69bc6f47c73652cf71e467ccaa1eaa4a935d27",
+    "/freight-view.js": "8f3889aca9c61f00575474b76dd9828f2593482a4b7689194e93800264908220",
+    "/freight.css": "879cd3df36d47b15f9714d4eea451a47889e9b1d86490e9046408ea4aa54dc15",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/handoff-control.js": "69c73c623b82906be3e51a6210d31ee07485a67b8081dc24f43e8ad6898ace64",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/machine-model.js": "3e8948425b099944a1dfa3adfdfc25cdc5d97e9d54c38e8d90142b536bc1286a",
+    "/ore-markers.css": "4047128e87de30b061564ec23302b0432b211aa6f28f311d108e38c876e518db",
+    "/ore-markers.js": "6c1dadbcee55d822ca72dee5a3373377c34af105742b30ce663aa5f43c3209b4",
+    "/state-model.json": "d51f7ca119fc8574b77151ebbc6e2197678e5b53f85f094c7bb734d94b55e6af",
+    "/telemetry.json": "ef2195ca8793d79df89ca06419a9cd459520d98f73490e289dc9b2a2f275a1ae",
+    "acceptance/mine-works/integration/native-replay.json": "9f123e0aee1b001bfb85f4035622ca62d654cd74576e981e0d19ccbd1a869024",
+    "mine/build/ono-sendai-mine.noi": "f70c37da7321175d365c6b7a399f414f97408d721267a776dc25a80a82dcfa72",
+    "mine/tests/preview/handoff-replay.mjs": "b740795cf6ade3a2b27b4395ae3a43f2025785446bc48e8ec1ea8bc49d82b3b2",
+    "mine/tests/preview/live-replay.mjs": "02d32165baa42413dbf7ee4507a3ab8aa0316639418022dfd48aa3bce98ba25f",
+    "mine/tools/preview/serve.py": "91d7715069e1046f483cba763e0bfe93e417bf6b5d3e9fceb2800d2f07215e09"
+  },
+  "snapshotCount": 3580,
+  "freightUpdates": 3594,
+  "memoryWrites": 0,
+  "stops": [
+    {
+      "edge": [
+        null,
+        "drill",
+        18,
+        2
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [
+        {
+          "holder": "drill",
+          "world": [
+            7,
+            8
+          ],
+          "screen": [
+            56,
+            64
+          ],
+          "ore": 2,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 0,
+        "truck": 0,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 270,
+      "nativeTicks": 19878470,
+      "idleRafs": 125,
+      "emulatorCalls": 343,
+      "canvasSha256": "ac07d44cfcfe053e63c555907c80b3d22119375ee96cb15655f65703d94a1180",
+      "status": "Source drill · 2 ore"
+    },
+    {
+      "edge": [
+        "drill",
+        "cart",
+        65,
+        6
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [
+        {
+          "holder": "cart",
+          "world": [
+            8,
+            8
+          ],
+          "screen": [
+            64,
+            64
+          ],
+          "ore": 6,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 0,
+        "truck": 0,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 975,
+      "nativeTicks": 69386390,
+      "idleRafs": 6,
+      "emulatorCalls": 1186,
+      "canvasSha256": "b92c282b4211b053f5e6ad5b33f57496e7782b1c0fada11b6222629727fde5ea",
+      "status": "Drill → Gallery cart · 6 ore"
+    },
+    {
+      "edge": [
+        "cart",
+        "lift",
+        87,
+        6
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [
+        {
+          "holder": "lift",
+          "world": [
+            10,
+            8
+          ],
+          "screen": [
+            80,
+            64
+          ],
+          "ore": 6,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 0,
+        "truck": 0,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 1305,
+      "nativeTicks": 92560310,
+      "idleRafs": 6,
+      "emulatorCalls": 1581,
+      "canvasSha256": "600c8ccf78baa77e2e757a99a64cf0cf64654acc6a4e666106ed2aa5cf349768",
+      "status": "Gallery cart → Shaft lift · 6 ore"
+    },
+    {
+      "edge": [
+        "lift",
+        "crane",
+        98,
+        6
+      ],
+      "sharedFrame": true,
+      "trackedMarkers": [
+        {
+          "holder": "crane",
+          "world": [
+            15,
+            4
+          ],
+          "screen": [
+            120,
+            32
+          ],
+          "ore": 6,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 4,
+        "truck": 2,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 1470,
+      "nativeTicks": 104147270,
+      "idleRafs": 125,
+      "emulatorCalls": 1778,
+      "canvasSha256": "bb0ae0ede254ae990e344f92d88adcbbe96bb3dc858ce7e6fea70f23f64ba165",
+      "status": "Shaft lift → Surface crane · 6 ore. After handoff 1 of 2 at tick 98. These handoffs share one settled mine image."
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        98,
+        2
+      ],
+      "sharedFrame": true,
+      "trackedMarkers": [
+        {
+          "holder": "crane",
+          "world": [
+            15,
+            4
+          ],
+          "screen": [
+            120,
+            32
+          ],
+          "ore": 4,
+          "presentation": "sprite"
+        },
+        {
+          "holder": "truck",
+          "world": [
+            16,
+            4
+          ],
+          "screen": [
+            128,
+            32
+          ],
+          "ore": 2,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 4,
+        "truck": 2,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 1470,
+      "nativeTicks": 104147270,
+      "idleRafs": 125,
+      "emulatorCalls": 1778,
+      "canvasSha256": "bb0ae0ede254ae990e344f92d88adcbbe96bb3dc858ce7e6fea70f23f64ba165",
+      "status": "Surface crane → Truck · 2 ore. After handoff 2 of 2 at tick 98. These handoffs share one settled mine image."
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        101,
+        2
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [
+        {
+          "holder": "crane",
+          "world": [
+            15,
+            4
+          ],
+          "screen": [
+            120,
+            32
+          ],
+          "ore": 2,
+          "presentation": "sprite"
+        },
+        {
+          "holder": "truck",
+          "world": [
+            16,
+            4
+          ],
+          "screen": [
+            128,
+            32
+          ],
+          "ore": 4,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 2,
+        "truck": 4,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 1515,
+      "nativeTicks": 107307350,
+      "idleRafs": 6,
+      "emulatorCalls": 1832,
+      "canvasSha256": "600689564ff4c517116cc8471c49a1c40fb7e249f11d7b1a9d45e303d3389dad",
+      "status": "Surface crane → Truck · 2 ore"
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        104,
+        2
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [
+        {
+          "holder": "truck",
+          "world": [
+            16,
+            4
+          ],
+          "screen": [
+            128,
+            32
+          ],
+          "ore": 6,
+          "presentation": "sprite"
+        }
+      ],
+      "native": {
+        "crane": 0,
+        "truck": 6,
+        "sold": 0,
+        "revenue": 0
+      },
+      "frame": 1560,
+      "nativeTicks": 110467430,
+      "idleRafs": 6,
+      "emulatorCalls": 1886,
+      "canvasSha256": "387ca98eb13700e5bf24c50ac3b7ab57cdabf2aaab484a2178f180eef1a546e7",
+      "status": "Surface crane → Truck · 2 ore"
+    },
+    {
+      "edge": [
+        "truck",
+        "sale",
+        109,
+        6
+      ],
+      "sharedFrame": false,
+      "trackedMarkers": [],
+      "native": {
+        "crane": 0,
+        "truck": 0,
+        "sold": 6,
+        "revenue": 30
+      },
+      "frame": 1635,
+      "nativeTicks": 115734230,
+      "idleRafs": 125,
+      "emulatorCalls": 1976,
+      "canvasSha256": "6bb7dc52fb95e28181ae16677fa360eb7c69ea87e82ae20b8fbea277c0e94e2d",
+      "status": "Truck → Sale · 6 ore"
+    }
+  ],
+  "movingHolders": {
+    "cart": [
+      "8,8",
+      "9,8",
+      "10,8"
+    ],
+    "lift": [
+      "10,8",
+      "10,7",
+      "10,6",
+      "10,5",
+      "10,4"
+    ]
+  },
+  "receipt": {
+    "tier": 1,
+    "shipmentQuantity": 6,
+    "shipmentRevenue": 30,
+    "unitPrice": 5,
+    "tick": 109,
+    "quantity": 6,
+    "quantityMax": 6,
+    "revenue": 30,
+    "revenueMax": 30
+  },
+  "resumed": {
+    "tick": 111,
+    "frame": 1664,
+    "receiptRetained": true
+  },
+  "restart": {
+    "seed": 24999,
+    "tick": 0,
+    "cash": 44,
+    "receiptCleared": true
+  },
+  "freshLoad": {
+    "seed": 24999,
+    "tick": 18,
+    "source": {
+      "slot": 2,
+      "x": 7,
+      "y": 8
+    }
+  },
+  "nativePad": {
+    "offscreen": {
+      "nativeScroll": 9,
+      "location": "Source drill · 2 ore · above the view."
+    },
+    "returned": {
+      "holder": "drill",
+      "world": [
+        7,
+        8
+      ],
+      "screen": [
+        56,
+        0
+      ],
+      "ore": 2,
+      "presentation": "sprite"
+    },
+    "nativeMenu": {
+      "tick": 36,
+      "hiddenInMenu": "Source drill · 2 ore · above the view.",
+      "location": "Source drill · 4 ore.",
+      "windowY": 80,
+      "statusMarker": {
+        "holder": "drill",
+        "world": [
+          7,
+          8
+        ],
+        "screen": [
+          56,
+          0
+        ],
+        "ore": 4,
+        "presentation": "sprite"
+      }
+    }
+  },
+  "inPageControls": {
+    "buttonHold": {
+      "frame": 2259,
+      "nativeTicks": 159554006,
+      "idleRafs": 8,
+      "emulatorCalls": 2725,
+      "canvasSha256": "27c9992ca3a3d48de2d2f89977719a6f592d98b0e939d79a96917633bf86a6b4",
+      "status": "Mine and graph held."
+    },
+    "cancelledSeekContinued": true
+  },
+  "stale": {
+    "nativeTicks": 189328982,
+    "delayedRafs": 125,
+    "hold": "Waiting for a settled cartridge frame.",
+    "location": "Ore location unavailable."
+  },
+  "followedAfterSale": {
+    "saleTick": 109,
+    "next": [
+      null,
+      "drill",
+      126,
+      2
+    ],
+    "receiptCleared": true,
+    "frame": 3599,
+    "nativeTicks": 253654166,
+    "idleRafs": 8,
+    "emulatorCalls": 4986,
+    "canvasSha256": "35fbc705e4b7db6bf361c7f1da21bbaa1d6ba63d942598c1d0a45c68564de427",
+    "status": "Source drill · 2 ore"
+  }
+}

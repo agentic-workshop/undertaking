@@ -7,7 +7,7 @@ JC commissioned a fresh cartridge game on 2026-12-10. Moonmoss supplied earlier 
 ## Player loop
 
 1. Inspect a working mine from the surface. Watch the starter drill fill a cart, the cart run on rails to the shaft, the lift bring ore to the surface crane, and the crane load the truck. The truck pays when it leaves. Fuel and wages draw from the same account that pays for equipment and research.
-2. Survey the seeded strata and connect a drill pad to the shaft with rails. Follow the cargo and check site condition, available steam, and costs when a machine or route stalls. Inspect and confirm paid orders from the selected site.
+2. Survey seeded ore. Sink the shaft from its tip. Cut a drift from a reachable face, hang a lamp and extend its rails before fitting a drill. The first cut in each lower band chooses its haulage elevation for that shift. Follow the cargo and check site condition, available steam, and costs when a machine or route stalls. Inspect and confirm paid orders from the selected site.
 3. Build up the surface operation and prepare for fungus, vine and ooze attacks from the shaft below. Protect vulnerable equipment with powered turrets. Repair damaged machines and reopen freight if the lift fails. A reserve and a protected backup seam give the player a route back into production after the starter seam runs dry.
 4. Use sale income to pursue movement and extraction gains alongside armour and firepower. Haulage and Extraction are the entry purchases. Armour follows Haulage and Gunnery follows Extraction. Research provides an immediate operating benefit and unlocks a corresponding installation. Use those gains to trade richer ore from deeper, more exposed galleries.
 
@@ -22,16 +22,20 @@ The fixed-width section is 20 columns by 64 rows. During field play the screen s
 | Control | Field and menu action |
 | --- | --- |
 | D-pad | Move the reticle and scroll vertically when it reaches the edge. Move menu focus or edit the four hexadecimal seed digits. |
-| A | Open Site Orders at Inspect Site. Select an action, review a price, then confirm a valid order. |
+| A | Open orders for the reticle’s cell. Choose a site action, review its price and confirm the work. |
 | B | Go back or cancel the pending order without changing the mine. |
-| Select | Open Site Orders with Mine Status selected. |
-| Start | Pause or resume. New Shift requires seed review and explicit restart confirmation. Site Orders also has Return to Surface. |
+| Select | Open the Mine Office to review Economy, purchase Research or return to the surface. |
+| Start | Pause or resume. New Shift proposes an editable seed and asks for confirmation. Select in the seed editor recalls the current seed. |
+
+The mine starts with a surface plant and one short, lit pilot drift. Each additional shaft section, tunnel cell, lamp, rail and machine is a separate paid installation. A lamp shares its site with a rail or machine and lights nearby excavated cells on that side of the shaft. The same seed supports different mining plans.
 
 All orders can be issued with these controls. Menus pause the simulation and keep the cursor on its site. Unavailable actions state a reason such as missing rail, insufficient cash or a research prerequisite.
 
 ## Cartridge build and acceptance
 
 The target is the ModRetro Chromatic, using a native CGB-mode ROM. The first playable checkpoint can establish an exact ROM that boots and lets the reviewer inspect, scroll and drive a recognizable operating mine. The full `mine-v1@r1` candidate adds the complete loop, both research paths, defended or recovered freight, native visual review, modeled state transitions and at least 90% each for executable lines and taken branch outcomes. Acceptance requires both successful outcomes and evidence that invalid orders and interrupted services preserve cash, equipment and cargo correctly.
+
+The mine-works revision adds the paid development loop and separates mine-wide and site controls. Its qualification includes a newly built haulage route, two development plans on the same geology, and timed native overlay checks. [Mine development](FEATURES/ONO-017-excavate-and-equip-a-mine-from-selected-cells.md) · [Mine Office and site palette](FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md)
 
 Emulator qualification binds the replays, native captures, model checks, timing and coverage evidence to the source inputs and exact ROM. Physical qualification uses that ROM on an identified Chromatic and cartridge under ONO-012. The wider game, audience and compatibility remain open. [Architecture](ARCHITECTURE.md) · [Named build and feature ownership](FEATURE_DECOMPOSITION.md) · [Emulator gate](gates/MINE-ROM.md) · [Physical gate](gates/MINE-CHROMATIC.md)
 

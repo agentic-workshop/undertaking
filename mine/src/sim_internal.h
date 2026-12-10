@@ -11,6 +11,7 @@ void sim_spend(uint8_t cost);
 void sim_record_sale(uint8_t load, uint8_t tier);
 
 void sim_freight_init(void);
+void sim_freight_sync_landing(uint8_t y);
 void sim_freight_tick(void);
 uint8_t sim_freight_wants_lift(void);
 uint8_t sim_freight_wants_crane(void);

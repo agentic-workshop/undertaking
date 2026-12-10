@@ -49,6 +49,19 @@ static void press(uint8_t keys)
     render_frame();
 }
 
+static void carve_right(uint8_t y, uint8_t through)
+{
+    while (world_shaft_bottom() < y) {
+        assert(world_place(SHAFT_X, world_shaft_bottom(), B_SINK, 0) == P_OK);
+    }
+    for (uint8_t x = SHAFT_X + 1u; x <= through; ++x) {
+        assert(world_place(x, y, B_TUNNEL, 0) == P_OK);
+    }
+    for (uint8_t x = SHAFT_X + 1u; x < through || x == SHAFT_X + 1u; x += WORLD_LAMP_RADIUS) {
+        assert(world_place(x, y, B_LAMP, 0) == P_OK);
+    }
+}
+
 static void assert_view(void)
 {
     assert(fake_gbdk.scroll_x == 0);
@@ -96,8 +109,9 @@ static void viewport(void)
     assert(ui.scroll == WORLD_H - UI_VIEW_ROWS && ui.y == WORLD_H - 1u);
     assert(bg_tile(0, WORLD_H - 1u) == ART_ROCK_BEDROCK);
     assert(bg_tile(WORLD_W - 1u, WORLD_H - 1u) == ART_ROCK_BEDROCK);
-    assert(bg_tile(SHAFT_X, WORLD_H - 1u) == ART_SHAFT_BASE);
+    assert(bg_tile(SHAFT_X, WORLD_H - 1u) == ART_ROCK_BEDROCK);
     /* A new build revision invalidates a cached site even while it is off-screen. */
+    carve_right(WORLD_FIRST_LEVEL_Y, SHAFT_X + 1u);
     assert(world_place(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL, 0) == P_OK);
     for (i = 0; i < WORLD_W; ++i) press(UI_LEFT);
     assert(ui.x == 0);
@@ -108,72 +122,138 @@ static void viewport(void)
     }
     assert(ui.scroll == 0 && ui.y == 0);
     assert(bg_tile(SHAFT_X, 1) == ART_HEADFRAME_TOP_R);
-    assert(bg_tile(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == ART_RAIL_A ||
-           bg_tile(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == ART_RAIL_B);
+    assert(bg_tile(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == ART_RAIL_LIT);
 }
 
 static void overlays(void)
 {
     unsigned i;
+    uint8_t x;
+    uint32_t writes;
     begin();
     press(UI_A);
     assert_view();
-    assert(fake_gbdk.window_tiles[0][0] == font('S')); /* Site orders */
-    assert(fake_gbdk.window_tiles[1][0] == font('>'));
+    assert(fake_gbdk.window_tiles[0][0] == ART_PANEL_TITLE);
+    assert(fake_gbdk.window_tiles[0][1] == font('L'));
+    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_ARROW);
+    assert(fake_gbdk.window_attributes[1][8] == ART_P_PANEL);
     assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    writes = fake_gbdk.window_writes;
+    render_frame();
+    assert(fake_gbdk.window_writes == writes);
+    press(UI_DOWN);
+    assert(fake_gbdk.window_tiles[2][0] == ART_ICON_ARROW);
+    assert(fake_gbdk.window_attributes[2][8] == ART_P_PANEL);
+    assert(fake_gbdk.window_attributes[1][8] != ART_P_PANEL);
     press(UI_B);
     assert_view();
 
     press(UI_SELECT);
     press(UI_A);
     assert_view();
-    assert(fake_gbdk.window_y == 0);
-    assert(fake_gbdk.window_tiles[9][0] == font('S')); /* Steam */
-    for (i = 0; i < 40u; ++i) assert(fake_gbdk.sprites[i].y == 0);
+    assert(fake_gbdk.window_y == 80);
+    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
     press(UI_B);
     press(UI_B);
     assert_view();
-    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
 
     press(UI_START);
     assert_view();
-    assert(fake_gbdk.window_tiles[0][0] == font('S')); /* Shift paused */
+    assert(fake_gbdk.window_tiles[0][1] == font('S')); /* Shift paused */
     press(UI_B);
+
+    for (i = 0; i < WORLD_H; ++i) press(UI_DOWN);
+    press(UI_A);
     assert_view();
+    assert(ui.scroll > WORLD_H - UI_VIEW_ROWS);
+    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    press(UI_B);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS);
+
+    while (ui.y > WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE) press(UI_UP);
+    for (x = SHAFT_X + 1u; x <= WORLD_GALLERY_RIGHT; ++x) {
+        if (world_ore_tier(x, ui.y) > 1u) break;
+    }
+    assert(x <= WORLD_GALLERY_RIGHT);
+    carve_right(ui.y, x);
+    for (uint8_t rail = SHAFT_X + 1u; rail < x; ++rail) {
+        assert(world_place(rail, ui.y, B_RAIL, 0) == P_OK);
+    }
+    ui.x = x;
+    press(UI_A);
+    press(UI_A);
+    assert_view();
+    assert(ui_menu_rows() == UI_MENU_MAX_ROWS);
+    assert(fake_gbdk.window_tiles[1][19] == ART_PANEL_THUMB);
+    assert(fake_gbdk.window_tiles[4][19] == ART_PANEL_SCROLL);
+    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    for (i = 0; i < 4; ++i) press(UI_DOWN);
+    assert(fake_gbdk.window_tiles[4][19] == ART_PANEL_THUMB);
+    assert(fake_gbdk.window_tiles[4][0] == ART_ICON_ARROW);
 }
 
 static void site_updates(void)
 {
-    uint8_t rail;
+    const uint8_t y = WORLD_FIRST_LEVEL_Y;
+    uint32_t writes;
     begin();
-    assert(world_place(11, 8, B_RAIL, 0) == P_OK);
-    render_frame();
-    rail = bg_tile(11, 8);
-    assert(rail == ART_RAIL_A || rail == ART_RAIL_B);
+    assert(bg_tile(SHAFT_X, y) == ART_SHAFT_BASE);
+    assert(bg_tile(SHAFT_X, y + 1u) == ART_SHAFT_FRONTIER);
+    assert(bg_tile(11, y) == ART_ROCK_SOFT);
+    assert(bg_tile(11, y - 1u) != ART_GALLERY_LAMP);
+    assert(bg_tile(8, y - 1u) == ART_GALLERY_LAMP);
+    assert(fake_gbdk.bg_attributes[y + 1u][WORLD_BACKUP_DRILL_X] == ART_P_SHALE);
 
-    assert(world_place(11, 8, B_FAST_CART, TECH_FAST_CART) == P_OK);
-    assert(world_place(13, 8, B_TURRET, 0) == P_OK);
-    assert(world_place(13, 8, B_ARC, TECH_ARC) == P_OK);
+    assert(world_place(11, y, B_TUNNEL, 0) == P_OK);
+    writes = fake_gbdk.bg_writes;
+    render_frame();
+    assert(fake_gbdk.bg_writes - writes <= 6);
+    assert(bg_tile(11, y - 1u) == ART_GALLERY_BEAM);
+    assert(bg_tile(11, y) == ART_GALLERY_FLOOR);
+    assert(bg_tile(12, y) == ART_ROCK_SOFT);
+
+    for (uint8_t x = 12; x <= 14; ++x) assert(world_place(x, y, B_TUNNEL, 0) == P_OK);
+    assert(world_place(13, y, B_LAMP, 0) == P_OK);
+    render_frame();
+    assert(bg_tile(13, y - 1u) == ART_GALLERY_LAMP);
+    assert(bg_tile(11, y) == ART_GALLERY_LIT);
+    assert(fake_gbdk.bg_attributes[y + 1u][WORLD_BACKUP_DRILL_X] == ART_P_BRASS);
+    assert(world_place(11, y, B_RAIL, 0) == P_OK);
+    render_frame();
+    assert(bg_tile(11, y) == ART_RAIL_LIT);
+
+    assert(world_place(11, y, B_FAST_CART, TECH_FAST_CART) == P_OK);
+    assert(world_place(13, y, B_TURRET, 0) == P_OK);
+    assert(world_place(13, y, B_ARC, TECH_ARC) == P_OK);
     assert(world_place(SHAFT_X, WORLD_SURFACE_Y, B_ARMOURED_LIFT, TECH_ARMOURED_LIFT) == P_OK);
     render_frame();
-    assert(bg_tile(11, 8) == ART_RAIL_SWITCH);
-    assert(bg_tile(13, 8) == ART_TURRET_PAD);
-    assert(bg_tile(14, 8) == ART_BUILD_CAPACITOR);
+    assert(bg_tile(11, y) == ART_RAIL_SWITCH);
+    assert(bg_tile(13, y) == ART_TURRET_PAD);
+    assert(bg_tile(14, y) == ART_BUILD_CAPACITOR);
     assert(fake_gbdk.bg_attributes[WORLD_SURFACE_Y][SHAFT_X] == ART_P_IRON);
     assert(find_sprite(SHAFT_X, WORLD_SURFACE_Y, ART_S_LIFT_ARMOURED));
 
-    assert(world_ore_take(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y, 255u) != 0);
+    assert(world_ore_take(WORLD_START_DRILL_X, y, 255u) != 0);
+    assert(world_place(SHAFT_X, y, B_SINK, 0) == P_OK);
     render_frame();
-    assert(bg_tile(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y + 1u) >= ART_ROCK_CAP_A);
-    assert(bg_tile(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y + 1u) <= ART_ROCK_CAP_B);
+    assert(bg_tile(SHAFT_X, y) == ART_SHAFT_A);
+    assert(bg_tile(SHAFT_X, y + WORLD_SINK_STEP) == ART_SHAFT_BASE);
+    assert(bg_tile(SHAFT_X, y + WORLD_SINK_STEP + 1u) == ART_SHAFT_FRONTIER);
+    assert(bg_tile(WORLD_START_DRILL_X, y + 1u) >= ART_ROCK_CAP_A);
+    assert(bg_tile(WORLD_START_DRILL_X, y + 1u) <= ART_ROCK_CAP_B);
 
-    /* A new shift must render its seed and clear placements in cached ring slots. */
+    /* A new shift clears terrain and placements in cached ring slots. */
     sim_init(0xbabe);
     ui_init();
     render_frame();
-    assert(bg_tile(11, 8) != ART_RAIL_SWITCH);
-    assert(bg_tile(13, 8) != ART_TURRET_PAD);
+    assert(bg_tile(SHAFT_X, y) == ART_SHAFT_BASE);
+    assert(bg_tile(SHAFT_X, y + 1u) == ART_SHAFT_FRONTIER);
+    assert(bg_tile(11, y) == ART_ROCK_SOFT);
+    assert(bg_tile(13, y) != ART_TURRET_PAD);
     assert(find_sprite(SHAFT_X, WORLD_SURFACE_Y, ART_S_LIFT_L));
+    ui.scroll = WORLD_LEVEL_STRIDE;
+    render_frame();
+    assert(!find_sprite(SHAFT_X, y + WORLD_LEVEL_STRIDE, ART_S_CART));
 }
 
 static void freight_and_threats(void)

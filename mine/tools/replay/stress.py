@@ -9,7 +9,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 
-from native import MINE, Replay, digest, p95, require
+from native import BUILD_ACTIONS, MINE, Replay, digest, p95, require
 
 FIXED_BANK_END = 0xD000
 MAX_OBJECTS = 40
@@ -17,12 +17,23 @@ MAX_OBJECTS_PER_SCANLINE = 10
 TICK_BUDGET = 24
 INPUT_BUDGET = 6
 INPUT_PHASES = 24
+SURFACE_Y = 4
+SHAFT_X = 10
+BOTTOM_Y = 56
+BOTTOM_SCROLL = 48
+CASH_RESERVE = 24
+FUNDING_TICK_LIMIT = 6000
+STRESS_SEED = 2
+DRILL, RAIL, BOILER, TURRET = 1, 2, 3, 4
+HEAVY_DRILL, ARMOURED_LIFT = 6, 9
+SINK, TUNNEL, LAMP = 10, 11, 12
 CURSOR_MARKS = (
     (0, 0, (216, 248, 248)), (7, 0, (216, 248, 248)),
     (0, 7, (216, 248, 248)), (7, 7, (216, 248, 248)),
     (1, 1, (144, 184, 224)), (6, 6, (144, 184, 224)),
 )
 POWERED_DEFENCE = (4, 7)
+LIFT_POWER = 1
 
 
 def profile(values):
@@ -40,13 +51,15 @@ def powered_defence(state):
 
 
 def active_cargo(state):
-    return state.lift["hp"] and state.lift["load"] and state.lift["phase"] == 3
+    return bool(state.mine["powered"] & LIFT_POWER and state.lift["hp"]
+                and state.lift["load"] and state.lift["phase"] == 3)
 
 
 def full_workload(state):
     return (
-        state.ui["scroll"] == 48 and state.mine["machine_count"] == 24
-        and state.hostiles() == 3 and bool(powered_defence(state)) and bool(active_cargo(state))
+        state.ui["scroll"] == BOTTOM_SCROLL and state.mine["machine_count"] == 24
+        and state.hostiles() == 3 and any(unit["y"] == BOTTOM_Y for unit in powered_defence(state))
+        and active_cargo(state) and any(cart["load"] for cart in state.carts)
     )
 
 
@@ -77,7 +90,6 @@ class Stress(Replay):
         # Keep pad scheduling independent of the functional replay's video probes.
         require(self.ready() and not self.held, "pad event queued before the previous action settled")
         self.button(button, label or f"press {button.upper()}")
-        self.frame_advance()
         result = self.settle()
         self.button("", "release")
         self.settle()
@@ -146,7 +158,10 @@ class Stress(Replay):
         while not self.ready():
             self.frame_advance(render=True)
         image = self.boy.screen.image.convert("RGB")
-        require(image.size == (160, 144), "wrong native LCD size")
+        require(image.size == (160, 144) and len(image.getcolors(256) or []) > 3, "invalid native LCD sample")
+        require(self.boy.memory[0xFF42] == (self.previous.ui["scroll"] % 32) * 8
+                and self.boy.memory[0xFF4A] == 128 and self.boy.memory[0xFF4B] == 7,
+                "native field capture did not present the settled camera and HUD")
         path = self.out / file
         image.save(path)
         return {"file": file, "sha256": digest(path), "frame": self.frame, **self.readings()}
@@ -154,11 +169,14 @@ class Stress(Replay):
     def readings(self):
         state = self.previous
         count, scanline = self.oam_counts()
+        offset = state.ui["scroll"]
         return {
-            "tick": state.mine["tick"], "offset": state.ui["scroll"],
+            "tick": state.mine["tick"], "offset": offset,
             "scroll_y_register": self.boy.memory[0xFF42],
             "machine_count": state.mine["machine_count"],
             "hostile_hp": [enemy["hp"] for enemy in state.enemies],
+            "visible_hostiles": sum(bool(enemy["hp"]) and offset <= enemy["y"] < offset + 16
+                                    for enemy in state.enemies),
             "powered_defence": [[unit["x"], unit["y"], unit["timer"]] for unit in powered_defence(state)],
             "cart_loads": [cart["load"] for cart in state.carts],
             "cart_phases": [cart["phase"] for cart in state.carts],
@@ -244,7 +262,7 @@ class Stress(Replay):
         self.last_tick_frame, self.continuous_idle = None, False
 
     def move(self, x, y):
-        if y == 4 and self.previous.ui["scroll"]:
+        if y == SURFACE_Y and self.previous.ui["scroll"]:
             self.return_surface()
         self.follow("x", x)
         self.follow("y", y)
@@ -263,88 +281,123 @@ class Stress(Replay):
         self.settle()
         require(self.previous.ui[axis] == coordinate, "held movement passed its destination")
 
-    def record_budget(self, action):
-        self.economy.append({"action": action, "frame": self.frame, **self.previous.mine})
+    def record_budget(self, action, **detail):
+        self.economy.append({"action": action, **detail, "frame": self.frame, **self.previous.mine})
 
     def order(self, x, y, kind, price):
         self.move(x, y)
+        while not self.can_order(price):
+            self.fund(price)
+            self.move(x, y)
         self.build(kind, price=price)
-        self.record_budget(f"build {kind} at ({x},{y})")
+        self.record_budget("build", x=x, y=y, kind=kind, price=price)
+
+    def purchase(self, index, bit, price):
+        self.fund(price)
+        self.research(index, bit=bit, price=price)
+        self.record_budget("research", research_index=index, price=price)
+
+    def can_order(self, cost):
+        ledger = self.previous.mine
+        return ledger["cash"] >= cost + CASH_RESERVE and not ledger["debt"]
 
     def fund(self, cost):
-        while self.previous.mine["cash"] < cost + 26 or self.previous.mine["debt"]:
+        while not self.can_order(cost):
             state = self.previous
-            require(state.mine["tick"] < 2600, f"funding timed out for {cost}")
-            for x, y, low_hp in ((12, 56, 5), (12, 8, 2)):
-                machine = state.machine(x, y)
-                if machine and machine["hp"] <= low_hp and state.mine["cash"] >= 8:
-                    self.repair(x, y)
-                    self.record_budget(f"repair ({x},{y})")
-                    break
-            else:
+            require(state.mine["tick"] < FUNDING_TICK_LIMIT,
+                    f"funding timed out for {cost} at {self.readings()}")
+            if not self.restore_drill():
                 self.until_tick(state.mine["tick"] + 6)
 
+    def restore_drill(self):
+        if self.previous.mine["cash"] < 12:
+            return False
+        for x, y in ((12, BOTTOM_Y), (15, 40), (8, 24), (12, 8), (7, 8)):
+            machine = self.previous.machine(x, y)
+            if not machine or machine["hp"] > 3:
+                continue
+            topology = self.topology()
+            if topology["ore"][topology["chosen_levels"].index(y)][x]:
+                self.repair(x, y)
+                self.record_budget("repair", x=x, y=y)
+                return True
+        return False
 
-def paid_setup(replay):
+    def descend(self, target):
+        bottom = self.topology()["shaft_bottom"]
+        while bottom < target:
+            self.order(SHAFT_X, bottom, SINK, 8 + (bottom - 8) // 4)
+            require(self.topology()["shaft_bottom"] == bottom + 4, f"shaft stopped at depth {bottom}")
+            bottom += 4
+
+    def open_gallery(self, y, last, lamp):
+        direction = -1 if last < SHAFT_X else 1
+        surcharge = (y - 8) // 8
+        for x in range(SHAFT_X + direction, last + direction, direction):
+            distance = abs(x - SHAFT_X)
+            self.order(x, y, TUNNEL, 2 + surcharge + (distance - 1) // 2)
+        self.order(lamp, y, LAMP, 3 + surcharge)
+
+    def open_freight_line(self, y, drill_x, lamp_x, heavy=False):
+        self.open_gallery(y, drill_x, lamp_x)
+        direction = -1 if drill_x < SHAFT_X else 1
+        surcharge = (y - 8) // 8
+        for x in range(SHAFT_X + direction, drill_x, direction):
+            self.order(x, y, RAIL, 4 + surcharge)
+        self.order(drill_x, y, HEAVY_DRILL if heavy else DRILL, (24 if heavy else 12) + surcharge)
+        machine = self.previous.machine(drill_x, y)
+        require(machine and machine["hp"] and machine["connected"],
+                f"freight line at ({drill_x},{y}) is not operational")
+
+
+def choose_seed(replay):
     replay.tap("start", "pause to select seed 0002")
     replay.tap("down")
     replay.tap("a", "open seed editor")
-    for digit, (button, taps) in enumerate((("down", 5), ("down", 1), ("up", 6), ("down", 5))):
-        if digit:
+    draft = replay.read_window(1).removeprefix("SEED ").strip()
+    require(len(draft) == 4 and all(digit in "0123456789ABCDEF" for digit in draft),
+            f"could not read four-digit seed draft: {draft!r}")
+    for index, (before, after) in enumerate(zip(draft, f"{STRESS_SEED:04X}")):
+        if index:
             replay.tap("right")
-        for _ in range(taps):
+        delta = (int(after, 16) - int(before, 16)) % 16
+        button, count = ("up", delta) if delta <= 8 else ("down", 16 - delta)
+        for _ in range(count):
             replay.tap(button)
-    require(replay.read_window(1) == "SEED 0002", "seed was not entered through the pad")
     replay.tap("a", "review shift replacement")
     state = replay.tap("a", "confirm shift seed 0002")
-    require(state.mine["seed"] == 2 and state.mine["spent"] == 0 and state.ui["session"] == 2,
+    require(state.mine["seed"] == STRESS_SEED and state.mine["spent"] == 0 and state.ui["session"] == 2,
             "pad restart did not produce a fresh seed 0002 shift")
-    replay.until_tick(109)
-    replay.fund(24)
-    replay.research(1, bit=1, price=24)
-    replay.record_budget("purchase extraction")
-    replay.fund(28)
-    replay.order(11, 56, 2, 4)
-    replay.order(12, 56, 6, 24)
-    replay.fund(16)
-    replay.order(11, 8, 2, 4)
-    replay.order(12, 8, 1, 12)
-    replay.fund(16)
-    replay.order(9, 24, 2, 4)
-    replay.order(8, 24, 1, 12)
-    replay.fund(16)
-    replay.order(15, 8, 4, 16)
-    replay.fund(22)
-    replay.order(7, 4, 3, 22)
-    replay.fund(40)
-    for x in range(11, 15):
-        replay.order(x, 40, 2, 4)
-    replay.order(15, 40, 6, 24)
-    replay.fund(34)
-    replay.research(0, bit=4, price=18)
-    replay.record_budget("purchase haulage")
-    replay.fund(60)
-    replay.research(2, bit=8, price=34)
-    replay.record_budget("purchase armour")
-    replay.order(10, 4, 9, 26)
-    replay.fund(16 * 15)
-    for x in (0, 1, 2, 3, 4, 5, 6, 12):
-        replay.order(x, 4, 4, 16)
+
+
+def paid_setup(replay):
+    choose_seed(replay)
+    replay.advance(lambda state: state.mine["sold"] > 0, 3600, "first paid consignment")
+    replay.record_budget("first paid consignment")
+    replay.open_freight_line(8, 12, 12)
+    replay.descend(24)
+    replay.open_freight_line(24, 8, 8)
+    replay.purchase(1, bit=1, price=24)
+    replay.order(7, SURFACE_Y, BOILER, 22)
+    replay.descend(40)
+    replay.open_freight_line(40, 15, 13, heavy=True)
+    replay.purchase(0, bit=4, price=18)
+    replay.purchase(2, bit=8, price=34)
+    replay.order(SHAFT_X, SURFACE_Y, ARMOURED_LIFT, 26)
+    replay.descend(BOTTOM_Y)
+    replay.open_freight_line(BOTTOM_Y, 12, 12, heavy=True)
+    replay.open_gallery(BOTTOM_Y, 9, 9)
+    # Surface turrets exercise OAM pressure independently of the bottom freight workload.
+    for x in (0, 1, 2, 3, 4, 5, 6, 9, 12, 13):
+        replay.order(x, SURFACE_Y, TURRET, 16)
+    for x in (14, 15, 17, 18, 19):
+        replay.order(x, SURFACE_Y, BOILER, 22)
+    replay.order(9, BOTTOM_Y, TURRET, 22)
     replay.follow("y", 63)
-    replay.follow("y", 56)
-    deep = replay.previous.machine(12, 56)
-    if deep["hp"] < deep["max_hp"]:
-        replay.repair(12, 56)
-        replay.record_budget("restore deep drill before gallery expansion")
-    for x in (2, 3, 4, 5, 17, 18):
-        replay.order(x, 56, 4, 16)
-    deep = replay.previous.machine(12, 56)
-    if deep["hp"] < 6:
-        replay.repair(12, 56)
-        replay.record_budget("restore deep drill before final emplacement")
-    replay.order(9, 56, 4, 16)
+    replay.follow("y", BOTTOM_Y)
     state = replay.previous
-    require(state.mine["machine_count"] == 24 and state.ui["scroll"] == 48, "paid build missed stress cap")
+    require(state.mine["machine_count"] == 24 and state.ui["scroll"] == BOTTOM_SCROLL,
+            "paid build missed machinery or camera cap")
 
 
 def save_report(replay, captures):
@@ -366,14 +419,17 @@ def save_report(replay, captures):
     min_observed_sp = min(replay.stack_floor, replay.stack_call_floor, min_frame_sp)
     peak_oam = max(row[1] for row in frames)
     peak_line = max(row[2] for row in frames)
+    surface_peak_line = max(row[2] for row in replay.raw_frames["surface_full_registry"])
     vram_modes = dict(sorted(replay.vram_modes.items()))
+    paid_orders = Counter(row["action"] for row in replay.economy)
+    build_orders = Counter(BUILD_ACTIONS[row["kind"]] for row in replay.economy if row["action"] == "build")
     report = {
         "rom": {"path": replay.rom.name, "sha256": digest(replay.rom),
                 "noi_sha256": digest(replay.noi), "bytes": replay.rom.stat().st_size},
         "pyboy": version("pyboy"),
         "key1_register": hex(replay.speed_register),
         "method": {
-            "setup": "Cold boot and public pad events only. WRAM reads use same-build symbols.",
+            "setup": "Cold boot and public pad events only. Funded orders use consignment revenue. WRAM reads use same-build symbols.",
             "cadence": "LCD frames between consecutive tick changes observed inside the cartridge VBlank wait.",
             "latency": "Unmodified in-memory checkpoint from the real run. Sweep 24 successive LCD phase offsets and match six cursor pixels at destination while checking that the old cursor has disappeared.",
             "oam": "Hardware OAM sampled per LCD frame. Sprite scanline selection counted by Y extent.",
@@ -381,6 +437,8 @@ def save_report(replay, captures):
             "vram": "Read LCD mode at GBDK map writer's LD (BC),A after its STAT poll, including CGB tile and attribute map writes.",
         },
         "workload": replay.workload_checkpoint,
+        "paid_setup_orders": {"construction_by_kind": dict(sorted(build_orders.items())),
+                              "research": paid_orders["research"], "repair": paid_orders["repair"]},
         "captures": captures,
         "budgets": {"steady_p95_frames": TICK_BUDGET, "input_frames": INPUT_BUDGET,
                     "sprites": MAX_OBJECTS, "sprites_per_scanline": MAX_OBJECTS_PER_SCANLINE},
@@ -390,6 +448,7 @@ def save_report(replay, captures):
                               for stat in cadence.values()),
             "visible_pad_latency": hits_valid,
             "sprites": peak_oam <= MAX_OBJECTS and peak_line <= MAX_OBJECTS_PER_SCANLINE,
+            "full_scanline_exercised": surface_peak_line == MAX_OBJECTS_PER_SCANLINE,
             "work_ram": static_end < FIXED_BANK_END < min_observed_sp <= stack_top,
             "sampled_map_writes": bool(replay.vram_modes) and not replay.vram_mode3_frames,
         },
@@ -427,7 +486,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=MINE / "build/ono-sendai-mine.gbc")
     parser.add_argument("--expected-sha256", required=True)
-    parser.add_argument("--out", type=Path, default=MINE.parent / "acceptance/mine-v1/stress")
+    parser.add_argument("--out", type=Path, default=MINE.parent / "acceptance/mine-works/stress")
     options = parser.parse_args()
     require(digest(options.rom) == options.expected_sha256, "ROM SHA-256 differs from stress candidate")
     replay = Stress(options.rom, options.out)
@@ -444,12 +503,14 @@ def main():
         replay.stack_probe_active = False
 
         paid_setup(replay)
-        replay.advance(full_workload, 3500, "24 machines, 3 hostiles, powered defence and loaded returning lift")
+        replay.advance(full_workload, 3500, "24 machines, 3 hostiles, powered deep defence, loaded cart and returning lift")
         replay.stack_probe_active = True
         bottom = replay.capture("bottom-full-workload.png")
-        require(bottom["full_workload"] and bottom["max_scanline_sprites"] == MAX_OBJECTS_PER_SCANLINE,
-                f"native screenshot missed crowded full workload: {bottom}")
-        replay.workload_checkpoint = {"frame": replay.frame, **asdict(replay.previous)}
+        require(bottom["full_workload"], f"native screenshot missed simultaneous workload: {bottom}")
+        topology = replay.topology()
+        require(topology["shaft_bottom"] == BOTTOM_Y and topology["chosen_levels"] == [8, 24, 40, 56],
+                "stress did not commission all four nominal freight levels")
+        replay.workload_checkpoint = {"frame": replay.frame, **asdict(replay.previous), "topology": topology}
         replay.branch_input("bottom_full_simultaneous", require_full=True)
         replay.cadence("bottom_full_registry", 64)
 

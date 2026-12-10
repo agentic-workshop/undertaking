@@ -1,0 +1,916 @@
+{
+  "rom": {
+    "sha256": "5027324d314d80e3e79dbe4502ec11f07cacc967e8254a2fee483d4831442f48",
+    "noi_sha256": "f70c37da7321175d365c6b7a399f414f97408d721267a776dc25a80a82dcfa72"
+  },
+  "frames": 1730,
+  "input_trace": [
+    {
+      "frame": 77,
+      "held": [
+        "down"
+      ],
+      "action": "hold DOWN to Y 8",
+      "frames": 26
+    },
+    {
+      "frame": 103,
+      "held": [],
+      "action": "release at destination",
+      "frames": 1339
+    },
+    {
+      "frame": 1442,
+      "held": [
+        "a"
+      ],
+      "action": "press A",
+      "frames": 3
+    },
+    {
+      "frame": 1445,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1446,
+      "held": [
+        "a"
+      ],
+      "action": "press A",
+      "frames": 3
+    },
+    {
+      "frame": 1449,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1450,
+      "held": [
+        "b"
+      ],
+      "action": "press B",
+      "frames": 3
+    },
+    {
+      "frame": 1453,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1454,
+      "held": [
+        "a"
+      ],
+      "action": "press A",
+      "frames": 3
+    },
+    {
+      "frame": 1457,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1458,
+      "held": [
+        "a"
+      ],
+      "action": "press A",
+      "frames": 4
+    },
+    {
+      "frame": 1462,
+      "held": [],
+      "action": "release",
+      "frames": 268
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "returning lift before opening order",
+      "frame": 1442,
+      "case": "cold-boot",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 38,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 91,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 9,
+        "fuel": 5,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 5,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 56,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 6,
+        "target": 4,
+        "load": 6,
+        "tier": 1,
+        "phase": 3,
+        "timer": 2,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "6a520319c764629916da784ddb64f5da0bdd22542ec633038f1ccd88d8075ba2"
+    },
+    {
+      "name": "eight-dollar quote with loaded lift",
+      "frame": 1450,
+      "case": "cold-boot",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 10,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 38,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 91,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 9,
+        "fuel": 5,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 5,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 56,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 6,
+        "target": 4,
+        "load": 6,
+        "tier": 1,
+        "phase": 3,
+        "timer": 2,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "6a520319c764629916da784ddb64f5da0bdd22542ec633038f1ccd88d8075ba2"
+    },
+    {
+      "name": "cancel preserved lift, ledger and shaft",
+      "frame": 1454,
+      "case": "cold-boot",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 1,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 38,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 91,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 9,
+        "fuel": 5,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 5,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 56,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 6,
+        "target": 4,
+        "load": 6,
+        "tier": 1,
+        "phase": 3,
+        "timer": 2,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "6a520319c764629916da784ddb64f5da0bdd22542ec633038f1ccd88d8075ba2"
+    },
+    {
+      "name": "charged once and extended shaft while preserving loaded lift",
+      "frame": 1463,
+      "case": "cold-boot",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 30,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 8,
+        "tick": 91,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 9,
+        "fuel": 5,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 5,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 56,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 6,
+        "target": 4,
+        "load": 6,
+        "tier": 1,
+        "phase": 3,
+        "timer": 2,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "546c0df3a186cebd745d52c5eab873c1c557b23cadca958b1ea4df379785cfea"
+    },
+    {
+      "name": "first freight sale settled",
+      "frame": 1730,
+      "case": "cold-boot",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 54,
+        "extracted": 12,
+        "sold": 6,
+        "revenue": 30,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 109,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 19,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 22,
+        "truck_away": 1,
+        "crane_load": 0,
+        "crane_tier": 1
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 19,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 6,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 1,
+          "timer": 3,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 40,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 56,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "f209df905f8bb9578cfbadc8c3ed3eecee9656f466c3fb0f5abbe64c19fc7f58"
+    }
+  ],
+  "captures": []
+}

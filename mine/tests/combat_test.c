@@ -13,6 +13,27 @@ typedef struct {
     unsigned phases;
 } Run;
 
+static void sink_to(uint8_t depth)
+{
+    while (world_shaft_bottom() < depth) {
+        assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
+    }
+}
+
+static void starter_invasion(void)
+{
+    const SimState *state = sim_state();
+    sim_init(427);
+    while (state->tick < 449) {
+        sim_tick();
+        assert(!state->wave);
+    }
+    assert(state->sold >= 7u * SIM_CART_CAPACITY);
+    sim_tick();
+    assert(state->wave == 1 && state->enemies[0].phase == MINE_THREAT_ENTERING);
+    assert(state->enemies[0].x == SHAFT_X && state->enemies[0].y == world_shaft_bottom());
+}
+
 static Run undefended(uint16_t seed)
 {
     Run run = {0};
@@ -26,6 +47,7 @@ static Run undefended(uint16_t seed)
 
         sim_tick();
         state = sim_state();
+        if (tick == 435) sink_to(56);
         drill = sim_machine_at(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y);
         if (!run.first_spawn && state->wave)
             run.first_spawn = tick;
@@ -60,23 +82,30 @@ static Run undefended(uint16_t seed)
 static unsigned defend(uint8_t arc, unsigned *approach_distance,
                        unsigned *damage)
 {
-    const uint8_t x = SHAFT_X + 3, y = WORLD_FIRST_LEVEL_Y;
+    const uint8_t x = SHAFT_X + 3, y = 24;
     unsigned tick;
+    uint8_t tunnel;
 
     sim_init(427);
+    for (tick = 1; tick <= 435; ++tick) sim_tick();
+    sink_to(28);
+    for (tunnel = SHAFT_X + 1u; tunnel <= x + arc; ++tunnel) {
+        assert(sim_build(tunnel, y, B_TUNNEL) == P_OK);
+    }
+    assert(sim_build(x - 1u, y, B_LAMP) == P_OK);
     assert(sim_build(x, y, B_TURRET) == P_OK);
+    if (arc) {
+        assert(sim_research(SIM_EXTRACTION) == P_OK);
+        assert(sim_research(SIM_GUNNERY) == P_OK);
+        assert(sim_build(x, y, B_ARC) == P_OK);
+    }
     *approach_distance = 0;
     *damage = 0;
 
-    for (tick = 1; tick < 660; ++tick) {
+    for (; tick < 660; ++tick) {
         const SimState *state;
         const SimEnemy *first;
         sim_tick();
-        if (arc && tick == 280) {
-            assert(sim_research(SIM_EXTRACTION) == P_OK);
-            assert(sim_research(SIM_GUNNERY) == P_OK);
-            assert(sim_build(x, y, B_ARC) == P_OK);
-        }
         state = sim_state();
         first = &state->enemies[0];
         if (!*damage && first->kind == SIM_THREAT_FUNGUS && first->hp < 6) {
@@ -200,10 +229,11 @@ int main(void)
     unsigned range_normal, range_arc, damage_normal, damage_arc;
     unsigned kill_normal, kill_arc;
 
+    starter_invasion();
     printf("Undefended first spawn %u, drill shutdown %u, lift shutdown %u, max threats %u, species %02x, phases %02x\n",
            first.first_spawn, first.drill_shutdown, first.lift_shutdown, first.maximum_active, first.species, first.phases);
     assert(first.hash == repeat.hash && first.hash != alternate.hash);
-    assert(first.first_spawn == 240);
+    assert(first.first_spawn == 436);
     assert(first.drill_shutdown && first.lift_shutdown > first.drill_shutdown);
     assert(first.maximum_active == SIM_ENEMY_CAPACITY);
     assert(first.species == (1 << SIM_THREAT_FUNGUS) + (1 << SIM_THREAT_VINE) + (1 << SIM_THREAT_OOZE));

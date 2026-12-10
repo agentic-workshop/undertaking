@@ -45,6 +45,9 @@ def verify(rom, record_path):
                 for checkpoint in checkpoints[frame]:
                     expected = {key: checkpoint[key] for key in observed}
                     require(observed == expected, f'checkpoint differs at frame {frame}, {checkpoint["name"]}')
+                    if "topology_sha256" in checkpoint:
+                        require(replay.topology_identity() == checkpoint["topology_sha256"],
+                                f'world differs at frame {frame}, {checkpoint["name"]}')
                     checked_states.append({"frame": frame, "name": checkpoint["name"]})
             for picture in pictures[frame]:
                 image_path = record_path.parent / picture["file"]

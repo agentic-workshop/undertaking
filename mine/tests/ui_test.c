@@ -1,21 +1,26 @@
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "sim_internal.h"
 #include "ui.h"
 
 #define TEST_SEED 0x1234u
 
-static void tap(uint8_t buttons)
+static void tap(uint8_t button)
 {
-    ui_input(buttons);
+    ui_input(button);
     ui_input(0);
 }
 
-static void repeat(uint8_t button, uint8_t count)
+static void reach(uint8_t x, uint8_t y)
 {
-    while (count--) tap(button);
+    assert(!ui_paused());
+    while (ui.x > x) tap(UI_LEFT);
+    while (ui.x < x) tap(UI_RIGHT);
+    while (ui.y > y) tap(UI_UP);
+    while (ui.y < y) tap(UI_DOWN);
 }
 
 static void start(void)
@@ -24,45 +29,70 @@ static void start(void)
     ui_init();
 }
 
-static void lines(const char *title)
+static void pane(const char *title, uint8_t rows)
 {
     uint8_t row;
-    uint8_t rows = ui_menu_rows();
 
-    assert(rows && rows <= UI_VIEW_ROWS);
+    assert(ui_paused() && ui_menu_rows() == rows && rows <= UI_MENU_MAX_ROWS);
+    assert(ui.y >= ui.scroll && ui.y - ui.scroll < UI_VIEW_ROWS - rows);
     assert(!strcmp(ui_menu_line(0), title));
-    for (row = 0; row < rows; ++row) {
-        assert(strlen(ui_menu_line(row)) <= UI_MENU_WIDTH);
+    assert(ui_menu_style(0) == UI_ROW_TITLE);
+    assert(ui_menu_style(rows - 1u) & UI_ROW_GUIDE);
+    for (row = 0; row < rows; ++row) assert(strlen(ui_menu_line(row)) <= UI_MENU_WIDTH);
+    assert(!*ui_menu_line(rows) && !ui_menu_style(rows));
+}
+
+static void label(uint8_t row, const char *name, uint8_t cost)
+{
+    char formatted[UI_MENU_WIDTH + 1u];
+    if (cost) {
+        snprintf(formatted, sizeof formatted, "%-14s$%u", name, cost);
+        assert(!strcmp(ui_menu_line(row), formatted));
+    } else {
+        assert(!strcmp(ui_menu_line(row), name));
     }
-    assert(!*ui_menu_line(rows));
 }
 
-static void close_context(void)
+static void focused(uint8_t row, const char *name, uint8_t cost)
 {
-    assert(ui.interaction == MINE_INTERACTION_CONTEXT);
-    tap(UI_B);
-    assert(ui.interaction == MINE_INTERACTION_FIELD && !ui_paused());
+    assert(ui_menu_style(row) & UI_ROW_FOCUS);
+    label(row, name, cost);
 }
 
-static void enter_build(void)
+static void denial(uint8_t reason, const char *message)
 {
+    uint8_t row = ui_menu_rows() - 1u;
     tap(UI_A);
-    tap(UI_DOWN);
-    tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_BUILD);
-    lines("BUILD          PRICE");
+    if (ui.last_reason != reason || strcmp(ui_menu_line(row), message))
+        fprintf(stderr, "Expected denial %s, got %u with %s\n", message, ui.last_reason, ui_menu_line(row));
+    assert(ui.last_reason == reason);
+    assert(ui_menu_style(row) & UI_ROW_DENIED);
+    assert(!strcmp(ui_menu_line(row), message));
 }
 
-static void enter_research(void)
+static void commit_site(uint8_t kind, const char *name)
 {
+    uint8_t price = sim_build_price(ui.x, ui.y, kind);
+    uint16_t cash = sim_state()->cash;
+    uint16_t spent = sim_state()->spent;
+    assert(ui_build_kind() == kind);
+    focused(1u, name, price);
     tap(UI_A);
-    repeat(UI_DOWN, 2);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_SITE);
+    pane("PLACE ORDER?", 4u);
+    label(1u, name, price);
+    assert(sim_state()->cash == cash && sim_state()->spent == spent);
     tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_RESEARCH);
-    lines("RESEARCH       PRICE");
+    assert(!ui_paused());
+    assert(sim_state()->cash == cash - price && sim_state()->spent == spent + price);
 }
 
-static void viewport_and_pause(void)
+static void select_last(void)
+{
+    tap(UI_UP);
+}
+
+static void viewport(void)
 {
     SimState before;
     uint8_t y;
@@ -73,14 +103,14 @@ static void viewport_and_pause(void)
     assert(ui.mode == MINE_MODE_ACTIVE && ui.viewport == MINE_VIEWPORT_TOP);
     assert(!ui_paused() && ui_menu_rows() == 0);
     tap(UI_B);
-    repeat(UI_LEFT, WORLD_W);
-    assert(ui.x == 0);
-    repeat(UI_RIGHT, WORLD_W);
+    reach(0, 0);
+    tap(UI_LEFT | UI_UP);
+    assert(ui.x == 0 && ui.y == 0);
+    reach(WORLD_W - 1u, 0);
+    tap(UI_RIGHT);
     assert(ui.x == WORLD_W - 1u);
-    repeat(UI_UP, WORLD_H);
-    assert(ui.y == 0 && ui.scroll == 0);
 
-    for (y = 1; y < WORLD_H; ++y) {
+    for (y = 1u; y < WORLD_H; ++y) {
         uint8_t expected = y >= UI_VIEW_ROWS ? y - (UI_VIEW_ROWS - 1u) : 0;
         tap(UI_DOWN);
         assert(ui.y == y && ui.scroll == expected);
@@ -90,24 +120,34 @@ static void viewport_and_pause(void)
     }
     tap(UI_DOWN);
     assert(ui.y == WORLD_H - 1u && ui.scroll == WORLD_H - UI_VIEW_ROWS);
+    tap(UI_A);
+    pane("ROCK", 3u);
+    focused(1u, "INFO", 0);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS + 3u);
+    tap(UI_A);
+    pane("ROCK", 6u);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS + 6u && ui.viewport == MINE_VIEWPORT_BOTTOM);
+    tap(UI_B);
+    focused(1u, "INFO", 0);
+    tap(UI_B);
+    assert(!ui_paused() && ui.scroll == WORLD_H - UI_VIEW_ROWS);
 
     tap(UI_START);
-    assert(ui.mode == MINE_MODE_PAUSED && ui_paused());
-    lines("SHIFT PAUSED");
-    assert(!strcmp(ui_menu_line(1), "SEED 1234"));
-    tap(UI_LEFT);
+    pane("SHIFT PAUSED", 5u);
+    focused(1u, "RESUME", 0);
+    label(3u, "SEED 1234", 0);
     tap(UI_DOWN);
-    assert(!strcmp(ui_menu_line(4), "> NEW SHIFT"));
-    tap(UI_UP);
+    focused(2u, "NEW SHIFT", 0);
     tap(UI_START);
     assert(!ui_paused() && ui.y == WORLD_H - 1u);
-
-    repeat(UI_UP, WORLD_H);
-    assert(ui.y == 0 && ui.scroll == 0 && ui.viewport == MINE_VIEWPORT_TOP);
-    repeat(UI_DOWN, WORLD_H);
+    reach(ui.x, 0);
+    assert(ui.scroll == 0 && ui.viewport == MINE_VIEWPORT_TOP);
+    reach(ui.x, WORLD_H - 1u);
     tap(UI_SELECT);
-    assert(ui.selection == 4u && ui_paused());
-    tap(UI_DOWN);
+    pane("MINE OFFICE", 5u);
+    focused(1u, "ECONOMY", 0);
+    tap(UI_UP);
+    focused(3u, "SURFACE", 0);
     tap(UI_A);
     assert(!ui_paused() && ui.scroll == 0 && ui.viewport == MINE_VIEWPORT_TOP);
     assert(ui.x == SHAFT_X && ui.y == WORLD_SURFACE_Y);
@@ -115,291 +155,346 @@ static void viewport_and_pause(void)
     assert(!memcmp(sim_state(), &before, sizeof before));
 }
 
-static void inspect_current(const char *facility, const char *load, const char *availability)
-{
-    tap(UI_A);
-    lines("SITE ORDERS");
-    tap(UI_A);
-    lines("SITE INSPECTION");
-    assert(!strcmp(ui_menu_line(3), facility));
-    assert(!strncmp(ui_menu_line(7), load, strlen(load)));
-    assert(!strcmp(ui_menu_line(8), availability));
-    tap(UI_UP);
-    assert(ui.interaction == MINE_INTERACTION_INSPECT);
-    tap(UI_B);
-    close_context();
-}
-
-static void information_and_navigation(void)
+static void information(void)
 {
     start();
-    inspect_current("LIFT", "LIFT LOAD ", "");
-    repeat(UI_RIGHT, WORLD_TRUCK_X - SHAFT_X);
-    inspect_current("TRUCK", "TRUCK LOAD ", "");
-    tap(UI_RIGHT);
-    inspect_current("CLEAR", "", "");
-    repeat(UI_LEFT, WORLD_TRUCK_X + 1u - WORLD_START_BOILER_X);
-    inspect_current("BOILER", "ORE HELD ", "NO STEAM");
-    mine_sim.machines[0].powered = 1;
-    inspect_current("BOILER", "ORE HELD ", "STEAM AVAILABLE");
-    mine_sim.cash = 100;
-    mine_sim.tech |= TECH_ARC;
-    assert(sim_build(13u, WORLD_FIRST_LEVEL_Y, B_TURRET) == P_OK);
-    assert(sim_build(13u, WORLD_FIRST_LEVEL_Y, B_ARC) == P_OK);
-    repeat(UI_RIGHT, 14u - WORLD_START_BOILER_X);
-    repeat(UI_DOWN, WORLD_FIRST_LEVEL_Y - WORLD_SURFACE_Y);
-    inspect_current("ARC CAPACITOR", "", "PART OF ARC TURRET");
+    tap(UI_A);
+    pane("LIFT", 4u);
+    denial(P_LOCKED, "NEEDS ARMOUR");
+    assert(ui.interaction == MINE_INTERACTION_CONTEXT);
+    select_last();
+    focused(2u, "INFO", 0);
+    tap(UI_A);
+    pane("LIFT", 6u);
+    label(4u, "LOAD 0", 0);
+    tap(UI_B);
+    focused(2u, "INFO", 0);
+    tap(UI_B);
+
+    reach(WORLD_TRUCK_X, WORLD_SURFACE_Y);
+    tap(UI_A);
+    pane("TRUCK", 3u);
+    tap(UI_A);
+    label(3u, "LOAD 0", 0);
+    tap(UI_SELECT);
+    pane("MINE OFFICE", 5u);
+    tap(UI_SELECT);
+    assert(!ui_paused());
+
+    reach(WORLD_START_BOILER_X, WORLD_SURFACE_Y);
+    tap(UI_A);
+    pane("BOILER", 3u);
+    tap(UI_A);
+    label(4u, "LOAD 0 NO STEAM", 0);
+    tap(UI_B);
+    tap(UI_B);
 
     tap(UI_SELECT);
-    assert(!strcmp(ui_menu_line(5), "> MINE STATUS"));
+    pane("MINE OFFICE", 5u);
+    label(2u, "RESEARCH", 0);
     tap(UI_A);
-    lines("MINE STATUS");
-    assert(!strcmp(ui_menu_line(12), "HOSTILES 0"));
-    assert(!strcmp(ui_menu_line(6), "DEBT 0 CREW OFF"));
-    mine_sim.cash = UINT16_MAX;
-    mine_sim.crew = 1;
-    mine_sim.enemies[0].kind = SIM_THREAT_FUNGUS;
-    assert(!strcmp(ui_menu_line(1), "CASH 65535"));
-    assert(!strcmp(ui_menu_line(6), "DEBT 0 CREW ON"));
-    assert(!strcmp(ui_menu_line(12), "HOSTILES 1"));
+    pane("MINE STATUS   1/3", 6u);
+    label(1u, "CASH $44", 0);
+    label(3u, "CREW OFF DEBT 0", 0);
+    label(4u, "WAVE 0 FOES 0", 0);
+    tap(UI_RIGHT);
+    pane("PRODUCTION    2/3", 6u);
+    label(2u, "SOLD 0", 0);
+    tap(UI_RIGHT);
+    pane("ACCOUNTS      3/3", 6u);
+    label(2u, "WAGES $0", 0);
+    tap(UI_RIGHT);
+    tap(UI_LEFT);
+    pane("ACCOUNTS      3/3", 6u);
     tap(UI_B);
-    assert(ui.selection == 4u);
-    repeat(UI_DOWN, 2);
-    tap(UI_A);
-    assert(ui.mode == MINE_MODE_PAUSED);
-    tap(UI_A);
-    assert(ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_CONTEXT);
-    tap(UI_DOWN);
-    tap(UI_DOWN);
-    assert(ui.selection == 0);
-    tap(UI_UP);
-    tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_FIELD);
+    focused(1u, "ECONOMY", 0);
+    tap(UI_B);
+    assert(!ui_paused());
 }
 
-static void construction_orders(void)
+static void excavation_and_build(void)
 {
-    const uint8_t rail_x = SHAFT_X + 1u;
-    const uint8_t rail_y = WORLD_FIRST_LEVEL_Y;
+    const uint8_t y = WORLD_FIRST_LEVEL_Y;
+    const uint8_t rail = SHAFT_X + 1u;
+    const uint8_t drill = WORLD_BACKUP_DRILL_X;
+    uint8_t price;
     uint16_t cash;
-    uint16_t spent;
 
     start();
-    cash = sim_state()->cash;
-    enter_build();
+    mine_sim.cash = 500u;
+    reach(SHAFT_X, y);
     tap(UI_A);
-    assert(ui.last_reason == P_SHAFT);
-    assert(!strcmp(ui_menu_line(B_COUNT), "SHAFT RESERVED"));
-    tap(UI_UP);
-    assert(!strcmp(ui_menu_line(B_COUNT), "NEEDS ARMOUR"));
-    tap(UI_A);
-    assert(ui.last_reason == P_LOCKED);
-    tap(UI_DOWN);
-    assert(ui.selection == 0);
-    tap(UI_B);
-    assert(ui.selection == 1);
-    close_context();
+    pane("SHAFT TIP", 4u);
+    commit_site(B_SINK, "SINK");
+    assert(world_shaft_bottom() == y + WORLD_SINK_STEP);
+    assert(!strcmp(ui_notice(), "SHAFT DEEPER"));
 
-    tap(UI_RIGHT | UI_DOWN);
-    repeat(UI_DOWN, rail_y - WORLD_SURFACE_Y - 1u);
-    assert(ui.x == rail_x && ui.y == rail_y);
-    enter_build();
-    tap(UI_DOWN);
-    assert(strlen(ui_menu_line(B_RAIL)) > 0 && ui_menu_line(B_RAIL)[0] == '>');
-    assert(!strcmp(ui_menu_line(B_COUNT), "SITE READY"));
+    reach(rail, y);
     tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_CONFIRM_BUILD);
-    lines("CONFIRM ORDER");
-    assert(!strcmp(ui_menu_line(1), "RAIL"));
-    assert(!strcmp(ui_menu_line(2), "PRICE 4"));
-    assert(sim_state()->cash == cash && world_building(rail_x, rail_y) == B_NONE);
-    tap(UI_DOWN);
-    assert(ui.selection == B_RAIL - 1u);
+    pane("DIG FACE", 4u);
+    tap(UI_A);
     tap(UI_A | UI_B);
-    assert(ui.interaction == MINE_INTERACTION_BUILD && ui.selection == B_RAIL - 1u);
-    assert(sim_state()->cash == cash && world_building(rail_x, rail_y) == B_NONE);
+    assert(ui.interaction == MINE_INTERACTION_CONTEXT && !ui.selection);
+    assert(world_terrain(rail, y) == TERRAIN_ROCK);
+    commit_site(B_TUNNEL, "TUNNEL");
+    assert(world_terrain(rail, y) == TERRAIN_AIR);
+    assert(!strcmp(ui_notice(), "TUNNEL OPEN"));
+
+    reach(drill, y);
+    tap(UI_A);
+    commit_site(B_TUNNEL, "TUNNEL");
+
+    reach(rail, y);
+    tap(UI_A);
+    pane("DARK GALLERY", 5u);
+    assert(ui_build_kind() == B_LAMP);
+    tap(UI_DOWN);
+    focused(2u, "BUILD", 0);
+    tap(UI_A);
+    pane("BUILD", 3u);
+    denial(P_DARK, "NEEDS A LAMP");
+    tap(UI_B);
+    focused(2u, "BUILD", 0);
+    tap(UI_UP);
+    commit_site(B_LAMP, "LAMP");
+    assert(world_has_lamp(rail, y) && world_is_lit(drill, y));
+    assert(!strcmp(ui_notice(), "LAMP LIT"));
 
     tap(UI_A);
-    assert(sim_build(rail_x, rail_y, B_RAIL) == P_OK);
-    spent = sim_state()->spent;
+    pane("GALLERY", 4u);
     tap(UI_A);
-    assert(ui.last_reason == P_OCCUPIED && sim_state()->spent == spent);
-    assert(!strcmp(ui_menu_line(4), "OCCUPIED"));
+    pane("BUILD", 3u);
+    price = sim_build_price(rail, y, B_RAIL);
+    focused(1u, "RAIL", price);
+    tap(UI_A);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_BUILD && ui_build_kind() == B_RAIL);
+    label(1u, "RAIL", price);
+    cash = sim_state()->cash;
+    tap(UI_SELECT);
+    pane("MINE OFFICE", 5u);
+    tap(UI_SELECT);
+    assert(!ui_paused() && sim_state()->cash == cash && world_building(rail, y) == B_NONE);
+    tap(UI_A);
+    tap(UI_A);
+    tap(UI_A);
+    tap(UI_A);
+    assert(!ui_paused() && sim_state()->cash == cash - price && world_building(rail, y) == B_RAIL);
+    assert(!strcmp(ui_notice(), "BUILT"));
+
+    tap(UI_A);
+    pane("RAIL", 4u);
+    denial(P_LOCKED, "NEEDS HAULAGE");
     tap(UI_B);
+
+    reach(drill, y);
+    tap(UI_A);
+    tap(UI_A);
+    assert(ui_build_kind() == B_DRILL);
+    focused(1u, "DRILL", sim_build_price(drill, y, B_DRILL));
+    tap(UI_A);
     tap(UI_B);
-    close_context();
+    assert(ui.interaction == MINE_INTERACTION_BUILD && ui.selection == 0u);
+    tap(UI_A);
+    tap(UI_A);
+    assert(world_building(drill, y) == B_DRILL && !ui_paused());
+    tap(UI_A);
+    pane("DRILL", 5u);
+    denial(P_LOCKED, "NEEDS EXTRACTION");
+    tap(UI_B);
+}
+
+static void scrolling_options(void)
+{
+    uint8_t x;
+    uint8_t y = WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE;
 
     start();
-    tap(UI_RIGHT);
-    repeat(UI_DOWN, rail_y - WORLD_SURFACE_Y);
-    enter_build();
+    mine_sim.cash = 1000u;
+    while (world_shaft_bottom() < y) assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
+    for (x = SHAFT_X + 1u; x <= WORLD_GALLERY_RIGHT; ++x) {
+        assert(sim_build(x, y, B_TUNNEL) == P_OK);
+        if (world_ore_tier(x, y) > 1u && x > SHAFT_X + 1u) break;
+    }
+    assert(x <= WORLD_GALLERY_RIGHT);
+    assert(sim_build(x - 1u, y, B_LAMP) == P_OK);
+
+    reach(x, y);
+    tap(UI_A);
+    pane("GALLERY", 4u);
+    tap(UI_A);
+    pane("BUILD", 6u);
+    assert((ui_menu_style(1u) & (UI_ROW_THUMB | UI_ROW_SCROLL)) == (UI_ROW_THUMB | UI_ROW_SCROLL));
+    tap(UI_UP);
+    focused(4u, "BOILER", sim_build_price(x, y, B_BOILER));
+    assert(ui_menu_style(4u) & UI_ROW_THUMB);
+    tap(UI_UP);
+    focused(4u, "HEAVY DRILL", sim_build_price(x, y, B_HEAVY_DRILL));
+    denial(P_LOCKED, "NEEDS EXTRACTION");
     tap(UI_DOWN);
-    tap(UI_A);
-    tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_FIELD && !ui_paused());
-    assert(world_building(rail_x, rail_y) == B_RAIL);
-    assert(sim_state()->cash == cash - sim_build_cost(B_RAIL));
-    assert(!strcmp(ui_notice(), "BUILT"));
+    tap(UI_DOWN);
+    focused(1u, "RAIL", sim_build_price(x, y, B_RAIL));
+    denial(P_ROUTE, "NEEDS ROUTE");
+    tap(UI_B);
+    tap(UI_B);
 }
 
 static void research_orders(void)
 {
     uint16_t cash;
-    uint16_t paid;
 
     start();
     cash = sim_state()->cash;
-    enter_research();
-    assert(!strcmp(ui_menu_line(SIM_RESEARCH_COUNT + 1u), "AVAILABLE"));
-    tap(UI_UP);
-    assert(ui.selection == SIM_GUNNERY);
-    assert(!strcmp(ui_menu_line(SIM_RESEARCH_COUNT + 1u), "NEEDS EXTRACTION"));
-    tap(UI_UP);
+    tap(UI_SELECT);
+    tap(UI_DOWN);
     tap(UI_A);
-    assert(ui.last_reason == P_LOCKED);
-    assert(!strcmp(ui_menu_line(SIM_RESEARCH_COUNT + 1u), "NEEDS HAULAGE"));
+    pane("RESEARCH", 6u);
     tap(UI_UP);
+    denial(P_LOCKED, "NEEDS EXTRACTION");
     tap(UI_UP);
+    denial(P_LOCKED, "NEEDS HAULAGE");
+    tap(UI_DOWN);
+    tap(UI_DOWN);
+    focused(1u, "HAULAGE", sim_research_cost(SIM_HAULAGE));
     tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_CONFIRM_RESEARCH);
-    lines("CONFIRM ORDER");
-    assert(!strcmp(ui_menu_line(1), "HAULAGE"));
-    assert(!strcmp(ui_menu_line(2), "PRICE 18"));
+    pane("PLACE ORDER?", 4u);
+    label(1u, "HAULAGE", sim_research_cost(SIM_HAULAGE));
     tap(UI_B);
     assert(sim_state()->tech == 0 && sim_state()->cash == cash);
     tap(UI_A);
     tap(UI_A);
     assert(ui.interaction == MINE_INTERACTION_RESEARCH && ui.selection == SIM_HAULAGE);
     assert(sim_state()->tech & TECH_FAST_CART);
-    assert(!strcmp(ui_menu_line(SIM_RESEARCH_COUNT + 1u), "ALREADY KNOWN"));
     assert(!strcmp(ui_notice(), "RESEARCH COMPLETE"));
+    denial(P_OCCUPIED, "ALREADY KNOWN");
     tap(UI_DOWN);
-    tap(UI_A);
-    assert(ui.last_reason == P_FUNDS);
-    assert(!strcmp(ui_menu_line(SIM_RESEARCH_COUNT + 1u), "LOW CASH"));
+    denial(P_FUNDS, "LOW CASH");
     tap(UI_B);
-    assert(ui.selection == 2);
-    close_context();
-
-    start();
-    enter_research();
-    tap(UI_A);
-    assert(sim_research(SIM_HAULAGE) == P_OK);
-    paid = sim_state()->spent;
-    tap(UI_A);
-    assert(ui.last_reason == P_OCCUPIED && sim_state()->spent == paid);
-    assert(!strcmp(ui_menu_line(4), "ALREADY KNOWN"));
+    focused(2u, "RESEARCH", 0);
+    tap(UI_B);
+    assert(!ui_paused());
 }
 
-static void repair_orders(void)
+static void repair_and_recheck(void)
 {
-    uint8_t damage = 4;
-    uint16_t cash;
     uint8_t price;
+    uint16_t cash;
 
     start();
     cash = sim_state()->cash;
-    tap(UI_A);
-    repeat(UI_DOWN, 3);
-    tap(UI_A);
-    assert(ui.last_reason == P_OCCUPIED);
-    assert(!strcmp(ui_menu_line(9), "NO DAMAGE"));
-    close_context();
-    tap(UI_LEFT);
-    tap(UI_A);
-    repeat(UI_DOWN, 3);
-    tap(UI_A);
-    assert(ui.last_reason == P_KIND);
-    assert(!strcmp(ui_menu_line(9), "NO EQUIPMENT"));
-    close_context();
-    tap(UI_RIGHT);
-
-    /* Inject isolated damage so the same transactional UI runs as on hardware. */
-    mine_sim.lift.hp -= damage;
+    mine_sim.lift.hp -= 4u;
     price = sim_repair_cost(SHAFT_X, WORLD_SURFACE_Y);
     tap(UI_A);
-    repeat(UI_DOWN, 3);
-    lines("SITE ORDERS");
-    assert(!strcmp(ui_menu_line(9), "REPAIR AVAILABLE"));
+    pane("LIFT", 5u);
+    focused(1u, "REPAIR", price);
     tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_CONFIRM_REPAIR);
-    lines("CONFIRM ORDER");
+    pane("PLACE ORDER?", 4u);
+    label(1u, "REPAIR", price);
+    assert(sim_state()->cash == cash);
     tap(UI_B);
-    assert(sim_state()->lift.hp == sim_state()->lift.max_hp - damage);
-    assert(sim_state()->cash == cash && ui.selection == 3u);
+    focused(1u, "REPAIR", price);
 
     tap(UI_A);
     assert(sim_repair(SHAFT_X, WORLD_SURFACE_Y) == P_OK);
+    denial(P_OCCUPIED, "NO DAMAGE");
+    assert(sim_state()->cash == cash - price && ui.interaction == MINE_INTERACTION_CONFIRM_REPAIR);
+    mine_sim.lift.hp -= 4u;
     tap(UI_A);
-    assert(ui.last_reason == P_OCCUPIED && sim_state()->cash == cash - price);
-    assert(!strcmp(ui_menu_line(4), "NO DAMAGE"));
-    tap(UI_B);
-    mine_sim.lift.hp -= damage;
-    tap(UI_A);
-    tap(UI_A);
-    assert(ui.interaction == MINE_INTERACTION_FIELD && !ui_paused());
+    assert(!ui_paused() && sim_state()->cash == cash - price * 2u);
     assert(sim_state()->lift.hp == sim_state()->lift.max_hp);
-    assert(sim_state()->cash == cash - 2u * price);
     assert(!strcmp(ui_notice(), "REPAIRED"));
+
+    reach(WORLD_START_BOILER_X - 1u, WORLD_SURFACE_Y);
+    mine_sim.cash = 100u;
+    tap(UI_A);
+    pane("SURFACE", 4u);
+    tap(UI_A);
+    pane("BUILD", 4u);
+    tap(UI_A);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_BUILD);
+    assert(sim_build(ui.x, ui.y, B_BOILER) == P_OK);
+    tap(UI_A);
+    assert(ui.last_reason == P_OCCUPIED);
+    label(3u, "OCCUPIED", 0);
+    tap(UI_B);
+    focused(1u, "BOILER", sim_build_price(ui.x, ui.y, B_BOILER));
+    tap(UI_B);
+    tap(UI_B);
+}
+
+static uint16_t shown_seed(void)
+{
+    const char *line = ui_menu_line(1u);
+    assert(!strncmp(line, "SEED ", 5));
+    return (uint16_t)strtoul(line + 5, NULL, 16);
 }
 
 static void new_shift(void)
 {
     SimState before;
     uint8_t session;
+    uint16_t first, fresh;
 
     start();
-    assert(sim_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL) == P_OK);
     before = *sim_state();
     session = ui.session;
     tap(UI_SELECT);
     tap(UI_START);
     tap(UI_DOWN);
     tap(UI_A);
-    assert(ui.mode == MINE_MODE_SEED_EDITOR && ui_paused());
-    lines("SET MINE SEED");
-    assert(!strcmp(ui_menu_line(1), "SEED 1234"));
+    pane("NEW SHIFT", 6u);
+    first = shown_seed();
+    assert(first != TEST_SEED);
+    tap(UI_SELECT);
+    assert(shown_seed() == TEST_SEED);
     tap(UI_LEFT);
     tap(UI_DOWN);
-    assert(!strcmp(ui_menu_line(1), "SEED 1233"));
+    assert(shown_seed() == 0x1233u);
     tap(UI_RIGHT);
     tap(UI_UP);
-    assert(!strcmp(ui_menu_line(1), "SEED 2233"));
-    tap(UI_START);
-    assert(ui.mode == MINE_MODE_SEED_EDITOR);
+    assert(shown_seed() == 0x2233u);
     tap(UI_A);
-    lines("START NEW SHIFT?");
-    tap(UI_DOWN);
-    assert(ui.mode == MINE_MODE_RESTART_CONFIRM && ui.session == session);
+    pane("RESTART SHIFT?", 4u);
+    assert(ui.session == session);
     tap(UI_B);
+    assert(shown_seed() == 0x2233u);
     tap(UI_B);
+    focused(2u, "NEW SHIFT", 0);
     tap(UI_B);
-    assert(ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_CONTEXT);
+    assert(ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_DISPATCH);
     assert(!memcmp(sim_state(), &before, sizeof before));
-    close_context();
+    tap(UI_B);
 
     tap(UI_START);
     tap(UI_DOWN);
     tap(UI_A);
-    tap(UI_RIGHT);
-    tap(UI_UP);
+    fresh = shown_seed();
+    assert(fresh != TEST_SEED && fresh != first);
     tap(UI_A);
-    assert(sim_state()->seed == TEST_SEED);
     tap(UI_A);
     assert(!ui_paused() && ui.session == (uint8_t)(session + 1u));
-    assert(sim_state()->seed == 0x1334u && sim_state()->cash == SIM_START_CASH);
-    assert(world_building(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == B_NONE);
+    assert(sim_state()->seed == fresh && sim_state()->cash == SIM_START_CASH);
     assert(!strcmp(ui_notice(), "NEW SHIFT"));
+
+    tap(UI_START);
+    tap(UI_DOWN);
+    tap(UI_A);
+    assert(shown_seed() != fresh);
+    tap(UI_SELECT);
+    tap(UI_A);
+    tap(UI_A);
+    assert(!ui_paused() && ui.session == (uint8_t)(session + 2u));
+    assert(sim_state()->seed == fresh && sim_state()->cash == SIM_START_CASH);
 }
 
 int main(void)
 {
-    viewport_and_pause();
-    information_and_navigation();
-    construction_orders();
+    viewport();
+    information();
+    excavation_and_build();
+    scrolling_options();
     research_orders();
-    repair_orders();
+    repair_and_recheck();
     new_shift();
-    puts("PASS controller menus, viewport and atomic build/research/repair/shift orders");
+    puts("PASS compact contextual palette, mine office, order confirmation and seed controls");
     return 0;
 }

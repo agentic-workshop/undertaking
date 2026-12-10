@@ -50,7 +50,9 @@ def load_palettes():
     for layer, items in palettes.items():
         if not 1 <= len(items) <= PALETTE_LIMIT:
             raise ValueError(f"{layer}: {len(items)} palettes exceeds the hardware budget")
-        if len({colors[0] for colors in items.values()}) != 1:
+    for layer, items in palettes.items():
+        shared = [colors[0] for name, colors in items.items() if (layer, name) != ("BG", "PANEL")]
+        if len(set(shared)) != 1:
             raise ValueError(f"{layer}: palette backgrounds differ")
     return palettes
 

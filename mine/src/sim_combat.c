@@ -6,10 +6,10 @@
 enum {
     TARGET_NONE = 254,
     TARGET_LIFT = 255,
-    THREAT_ENTRY_Y = WORLD_H - 1,
     THREAT_ENTRY_TICKS = 6,
     THREAT_RETIRE_TICKS = 6,
     FIRST_WAVE_TICKS = 240,
+    STARTER_WAVE_TICKS = 450,
     FIRST_WAVE_GAP = 164,
     MIN_WAVE_GAP = 64,
     WAVE_GAP_REDUCTION = 12
@@ -221,10 +221,10 @@ static void update_enemy(SimEnemy *enemy)
         break;
     case MINE_THREAT_RETREATING:
         if (timer_elapsed(&enemy->timer)) {
-            move_enemy(enemy, SHAFT_X, THREAT_ENTRY_Y);
+            move_enemy(enemy, SHAFT_X, world_shaft_bottom());
             enemy->timer = profile->step_ticks;
         }
-        if (enemy->x == SHAFT_X && enemy->y == THREAT_ENTRY_Y) {
+        if (enemy->x == SHAFT_X && enemy->y == world_shaft_bottom()) {
             retire_enemy(enemy, MINE_THREAT_EXITED);
         }
         break;
@@ -266,7 +266,7 @@ static void spawn_threat(void)
         if (enemy->phase != MINE_THREAT_IDLE) continue;
         enemy->kind = next_threat_kind();
         enemy->x = SHAFT_X;
-        enemy->y = THREAT_ENTRY_Y;
+        enemy->y = world_shaft_bottom();
         enemy->hp = threat_profiles[enemy->kind - SIM_THREAT_FUNGUS].hp;
         enemy->target = TARGET_NONE;
         set_enemy_state(enemy, MINE_THREAT_SPAWN, THREAT_ENTRY_TICKS);
@@ -335,7 +335,11 @@ void sim_threat_tick(void)
     uint8_t i;
 
     for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) update_enemy(&mine_sim.enemies[i]);
-    if (timer_elapsed(&wave_countdown)) spawn_threat();
+    if (!timer_elapsed(&wave_countdown)) return;
+    /* Give the starter route time to pay out while the mine stays shallow. */
+    if (!mine_sim.wave && mine_sim.tick < STARTER_WAVE_TICKS &&
+        world_shaft_bottom() < WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE) return;
+    spawn_threat();
 }
 
 uint8_t sim_defence_wants_power(const SimMachine *machine)
