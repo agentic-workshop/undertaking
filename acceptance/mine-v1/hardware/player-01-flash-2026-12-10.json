@@ -1,0 +1,67 @@
+{
+  "feature": "ONO-012",
+  "scope": "Cartridge programming",
+  "operator": "Codex, with explicit erase and write authorization from JC",
+  "local_date": "2026-12-10",
+  "started_utc": "2026-12-10T12:45:42.751Z",
+  "finished_utc": "2026-12-10T12:46:15.606Z",
+  "source_commit": "aeadd79684242180dffd0683697c754e56cd5710",
+  "rom": {
+    "path": "mine/build/ono-sendai-mine.gbc",
+    "bytes": 32768,
+    "sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed"
+  },
+  "device": "Chromatic - Player 01",
+  "usb_location": {
+    "bus_id": "00",
+    "port_chain": [
+      1
+    ]
+  },
+  "method": "ModRetro Chromatic plugin flash / write-homebrew",
+  "programmer_version": "1.2.1",
+  "operation_id": "2cfe9d7bc919117e1f9ca5061d3259e4dcfa49ebb9714572bdbbf4c24c41dc69",
+  "write_outcome": "vendor-reported-success",
+  "programmer_state": "succeeded",
+  "process_closure": [
+    {
+      "command": "list-devices",
+      "scope": "vendor",
+      "pid": 70291,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T12:45:43.096Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T12:45:43.102Z"
+      }
+    },
+    {
+      "command": "write-homebrew",
+      "scope": "vendor",
+      "pid": 70294,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T12:46:15.595Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T12:46:15.601Z"
+      }
+    }
+  ],
+  "vendor_result": {
+    "elapsedMs": 32169,
+    "player": 1,
+    "rom": "ono-sendai-mine.gbc",
+    "romSha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed"
+  },
+  "auto_retry": false,
+  "exit_code": 0,
+  "physical_boot_and_gameplay_verified": false
+}
