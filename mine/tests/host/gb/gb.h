@@ -26,6 +26,7 @@ void add_VBL(void (*handler)(void));
 uint8_t joypad(void);
 void vsync(void);
 void set_bkg_data(uint8_t first, uint8_t count, const uint8_t *source);
+void set_bkg_1bpp_data(uint8_t first, uint8_t count, const uint8_t *source);
 void set_sprite_data(uint8_t first, uint8_t count, const uint8_t *source);
 void set_bkg_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source);
 void set_win_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source);

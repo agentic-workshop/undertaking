@@ -46,9 +46,10 @@
   }
 
   function hasViewport(display, ui) {
-    // Match the viewport queued by the cartridge against the rendered one.
-    // Both registers matter when a return to surface wraps SCY to the same value.
+    // The raw row distinguishes two ring positions that have the same SCY.
+    // Older cartridges instead pair the moving WY register with their requested SCY.
     return display && display.scrollY === (ui.scroll % ringRows) * tileSize &&
+      (display.viewScroll == null || display.viewScroll === ui.scroll) &&
       display.windowX === 7 && (display.lcdControl & 0xe6) === 0xe2 &&
       Number.isInteger(display.expectedWindowY) && display.windowY === display.expectedWindowY;
   }
@@ -82,7 +83,13 @@
     const { x, y } = sprite ?? proposed;
     if (y < 0) return `${nameAndQuantity} · above the view`;
     if (y >= fieldHeight) return `${nameAndQuantity} · below the view`;
-    if (y + tileSize > display.windowY) return `${nameAndQuantity} · behind the cartridge menu`;
+    const panel = display.panel;
+    const bottom = y + tileSize;
+    const right = x + tileSize;
+    if (bottom > display.windowY || (panel && x >= panel.left && right <= panel.right &&
+        y >= panel.top && bottom <= panel.bottom)) {
+      return `${nameAndQuantity} · behind the cartridge menu`;
+    }
 
     const intermediate = view.step?.sharedFrame && view.step.edge?.to === id;
     // The drill foundation and crane hook remain visible when the sprite is
@@ -90,12 +97,21 @@
     const fixedSite = id === "drill" || id === "crane";
     if (!sprite && !intermediate && !fixedSite) return `${nameAndQuantity} · waiting for the mine view`;
 
+    let labelSide = id === "truck" || x < screenWidth / 2 ? "right" : "left";
+    let labelRow = y === 0 ? "top" : bottom === display.windowY ? "bottom" : "center";
+    if (panel) {
+      if (bottom === panel.top) labelRow = "bottom";
+      if (y === panel.bottom) labelRow = "top";
+      if (y < panel.bottom && bottom > panel.top) {
+        if (right === panel.left) labelSide = x === 0 ? "hidden" : "left";
+        if (x === panel.right) labelSide = right === screenWidth ? "hidden" : "right";
+      }
+    }
     markers.push({
       id, x, y, worldX: x / tileSize, worldY: y / tileSize + ui.scroll,
       quantity: stage.quantity, quantityMax: stage.quantityMax, amount, uncertain,
       presentation: sprite ? "sprite" : "site",
-      labelSide: id === "truck" || x < screenWidth / 2 ? "right" : "left",
-      labelRow: y === 0 ? "top" : y + tileSize === display.windowY ? "bottom" : "center",
+      labelSide, labelRow,
     });
     if (sprite) return nameAndQuantity;
     return `${nameAndQuantity} · ${intermediate ? "shared frame at the machine site" : "machine site"}`;
@@ -105,6 +121,7 @@
     const markers = [];
     const { snapshot } = view;
     const windowY = snapshot?.display?.windowY ?? fieldHeight;
+    const panel = snapshot?.display?.panel ?? null;
     let description = "";
     if (view.status === "lost" || view.status === "offline" || (view.status === "tracking" && !snapshot)) {
       description = "Ore location unavailable.";
@@ -121,7 +138,19 @@
       description = locations.join(". ");
       if (description) description += ".";
     }
-    return { markers, description, windowY };
+    return { markers, description, windowY, panel };
+  }
+
+  function clipPath(windowY, panel) {
+    const field = windowY * 100 / screenHeight;
+    if (!panel) return `inset(0 0 ${(screenHeight - windowY) * 100 / screenHeight}% 0)`;
+    const left = `${panel.left * 100 / screenWidth}%`;
+    const right = `${panel.right * 100 / screenWidth}%`;
+    const top = `${panel.top * 100 / screenHeight}%`;
+    const bottom = `${panel.bottom * 100 / screenHeight}%`;
+    // The second loop cuts the cartridge panel out of the visible field.
+    return `polygon(evenodd, 0 0, 100% 0, 100% ${field}%, 0 ${field}%, 0 0, ` +
+      `${left} ${top}, ${right} ${top}, ${right} ${bottom}, ${left} ${bottom}, ${left} ${top})`;
   }
 
   function attach(document, window) {
@@ -129,14 +158,15 @@
     const location = document.getElementById("ore-location");
     let lastMap;
     window.addEventListener("mine:freight", event => {
-      const { markers, description, windowY } = project(event.detail);
+      const { markers, description, windowY, panel } = project(event.detail);
       if (location.textContent !== description) location.textContent = description;
       location.hidden = !description;
 
-      const map = JSON.stringify([windowY, markers]);
+      const clip = clipPath(windowY, panel);
+      const map = JSON.stringify([clip, markers]);
       if (map === lastMap) return;
       lastMap = map;
-      overlay.style.clipPath = `inset(0 0 ${(screenHeight - windowY) * 100 / screenHeight}% 0)`;
+      overlay.style.clipPath = clip;
       overlay.replaceChildren(...markers.map(marker => {
         const node = document.createElement("span");
         node.className = "ore-marker";

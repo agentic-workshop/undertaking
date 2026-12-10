@@ -14,7 +14,7 @@ MINE = PREVIEW.parents[1]
 PROJECT = MINE.parent
 ROM = MINE / "build" / "ono-sendai-mine.gbc"
 DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
-ACCEPTANCE = PROJECT / "acceptance" / "mine-works"
+ACCEPTANCE = PROJECT / "acceptance" / "mine-panels"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
 REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_world_chosen_levels",
@@ -38,9 +38,22 @@ def telemetry_metadata(rom_path, replay_path):
         raise ValueError("The native replay needs a valid state model identity.")
     labels = {name: int(address, 16) for name, address in
               re.findall(r"^DEF (\S+) 0x([0-9a-fA-F]+)$", noi.decode("ascii"), re.M)}
-    return {"schema_version": 1, "rom_sha256": rom_hash, "noi_sha256": noi_hash,
-            "rom_bytes": len(rom), "fsm_sha256": fsm_hash,
-            "symbols": {name: labels[name] for name in REQUIRED_SYMBOLS}}
+    symbols = {name: labels[name] for name in REQUIRED_SYMBOLS}
+    metadata = {"schema_version": 1, "rom_sha256": rom_hash, "noi_sha256": noi_hash,
+                "rom_bytes": len(rom), "fsm_sha256": fsm_hash, "symbols": symbols}
+    phase_symbol = "_mine_panel_phase"
+    bounds_symbol = "_mine_panel_bounds"
+    if phase_symbol in labels or bounds_symbol in labels:
+        # The unbanked ROM stores five screen-tile rectangles as x, y, width, height.
+        start = labels[bounds_symbol]
+        end = start + 20
+        if not 0x150 <= start < end <= min(len(rom), 0x8000):
+            raise ValueError("The linked panel bounds are outside the cartridge.")
+        symbols[phase_symbol] = labels[phase_symbol]
+        symbols["_mine_view_scroll"] = labels["_mine_view_scroll"]
+        metadata["schema_version"] = 2
+        metadata["panel_bounds"] = [list(rom[offset:offset + 4]) for offset in range(start, end, 4)]
+    return metadata
 
 
 def verified_model(rom_path, replay_path, model_path):
@@ -118,7 +131,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--port", type=int, default=8769)
     parser.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME,
                         help="local GB Studio web export containing js/ and css/")
     parser.add_argument("--rom", type=Path, default=ROM, help="native ROM with .noi linker symbols beside it")

@@ -11,6 +11,7 @@ typedef struct {
     uint8_t bg_tiles[32][32], bg_attributes[32][32];
     uint8_t window_tiles[32][32], window_attributes[32][32];
     uint8_t bg_data[256][16], obj_data[256][16];
+    uint8_t bg_data_bank_1[256][16];
     uint16_t bg_palettes[8][4], obj_palettes[8][4];
     FakeSprite sprites[40];
     uint8_t scroll_x, scroll_y, window_x, window_y;

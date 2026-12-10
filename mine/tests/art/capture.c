@@ -21,6 +21,7 @@ static uint8_t palette_index(const uint8_t tile[16], uint8_t x, uint8_t y, uint8
 static uint16_t background(uint8_t x, uint8_t y)
 {
     unsigned map_x, map_y, attr, tile;
+    const uint8_t *data;
     if (y >= fake_gbdk.window_y) {
         map_x = (x + 7u - fake_gbdk.window_x) & VRAM_MASK;
         map_y = y - fake_gbdk.window_y;
@@ -32,8 +33,8 @@ static uint16_t background(uint8_t x, uint8_t y)
         tile = fake_gbdk.bg_tiles[map_y / TILES][map_x / TILES];
         attr = fake_gbdk.bg_attributes[map_y / TILES][map_x / TILES];
     }
-    return fake_gbdk.bg_palettes[attr & 7u]
-        [palette_index(fake_gbdk.bg_data[tile], map_x % TILES, map_y % TILES, attr)];
+    data = (attr & 0x08u) ? fake_gbdk.bg_data_bank_1[tile] : fake_gbdk.bg_data[tile];
+    return fake_gbdk.bg_palettes[attr & 7u][palette_index(data, map_x % TILES, map_y % TILES, attr)];
 }
 
 static uint16_t composite(uint8_t x, uint8_t y)
@@ -73,6 +74,10 @@ static void write_capture(const char *scene)
 {
     unsigned y, x, peak;
     render_frame();
+    for (unsigned frame = 0; frame < 8u && render_animating(); ++frame) {
+        render_frame();
+    }
+    assert(!render_animating());
     peak = scanline_peak();
     assert(peak <= 10);
     if (strcmp(scene, "crowded-scanline") == 0) {

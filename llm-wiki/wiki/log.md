@@ -15,3 +15,7 @@ The local checker passed six indexed topics and six cited raw records. The routi
 ## [2026-12-10] ingest | Stateful cartridge verification
 
 Added shared transition declarations, per-instance state capture, fault and recovery checks, fixed-input replay and VBlank frame comparisons to the [testing topic](testing.md). The [dated observations](../raw/stateful-cartridge-testing-2026-12-10.md) link to the production code and reproducible experiments.
+
+## [2026-12-10] ingest | Compact cartridge type
+
+Added a [local font and tile-layout experiment](../raw/compact-cartridge-type-2026-12-10.md) to the [native art topic](native-art.md). It records the drawing width, tracking and usable line length for two glyphs per CGB tile.

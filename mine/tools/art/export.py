@@ -12,6 +12,10 @@ from PIL import Image, ImageDraw, ImageFont
 MINE = Path(__file__).resolve().parents[2]
 ASSETS = MINE / "assets"
 GLYPHS = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/:-+.?!%=<>()"
+PANEL_TEXT_FIRST = 16
+PANEL_FONT_FIRST = 32
+PANEL_FONT_COUNT = 95
+PANEL_FONT_ROWS = 6
 TILE_SIZE = 8
 ATLAS_COLUMNS = 16
 # HAL uses signed BG addressing and loads OBJ tiles from the other end of VRAM.
@@ -100,6 +104,31 @@ def load_glyphs():
     return list(glyphs.values())
 
 
+def load_panel_font():
+    glyphs = {}
+    shapes = {}
+    decoder = json.JSONDecoder()
+    for number, raw in enumerate((ASSETS / "panel-font.txt").read_text().splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        char, end = decoder.raw_decode(line)
+        rows = tuple(line[end:].split())
+        if char != chr(PANEL_FONT_FIRST + len(glyphs)):
+            raise ValueError(f"panel-font.txt:{number}: expected the next printable ASCII character")
+        if len(rows) != PANEL_FONT_ROWS or any(not re.fullmatch(r"[.X]{3}", row) for row in rows):
+            raise ValueError(f"panel-font.txt:{number}: expected six rows of three pixels")
+        if rows in shapes:
+            raise ValueError(f"panel-font.txt:{number}: {char!r} matches {shapes[rows]!r}")
+        shapes[rows] = char
+        glyphs[char] = rows
+    if len(glyphs) != PANEL_FONT_COUNT:
+        raise ValueError("panel-font.txt: expected the complete printable ASCII range")
+    if any(pixel != "." for row in glyphs[" "] for pixel in row):
+        raise ValueError("panel-font.txt: the space character must be blank")
+    return glyphs
+
+
 def pack_2bpp(tile):
     result = []
     for row in tile.rows:
@@ -120,7 +149,7 @@ def unpack_2bpp(data):
     return tuple(rows)
 
 
-def check_abi(bg, obj, palettes):
+def check_abi(bg, obj, panel, palettes):
     header = (MINE / "src/art_assets.h").read_text()
 
     def members(enum, prefix):
@@ -131,12 +160,21 @@ def check_abi(bg, obj, palettes):
         raise ValueError("background tile order disagrees with art_assets.h")
     if members("MineObjTile", "ART_S_") != [tile.name for tile in obj]:
         raise ValueError("object tile order disagrees with art_assets.h")
+    if members("MinePanelTile", "ART_PANEL_")[:-1] != [tile.name for tile in panel]:
+        raise ValueError("panel tile order disagrees with art_assets.h")
     if members("MineBgPalette", "ART_P_") != list(palettes["BG"]):
         raise ValueError("background palette order disagrees with art_assets.h")
     if members("MineObjPalette", "ART_O_") != list(palettes["OBJ"]):
         raise ValueError("object palette order disagrees with art_assets.h")
     if f"ART_GLYPH_FIRST + {len(GLYPHS)}" not in header:
         raise ValueError("glyph count disagrees with art_assets.h")
+    if f"ART_PANEL_TEXT_FIRST = {PANEL_TEXT_FIRST}" not in header:
+        raise ValueError("first dynamic panel tile disagrees with art_assets.h")
+    for constant, value in (
+        ("FIRST", PANEL_FONT_FIRST), ("COUNT", PANEL_FONT_COUNT), ("ROWS", PANEL_FONT_ROWS),
+    ):
+        if f"ART_PANEL_FONT_{constant} = {value}" not in header:
+            raise ValueError(f"panel font {constant.lower()} disagrees with art_assets.h")
 
 
 def validate(tiles, palettes, objects=False):
@@ -152,13 +190,26 @@ def validate(tiles, palettes, objects=False):
             raise ValueError(f"{tile.name}: 2bpp round-trip mismatch")
 
 
-def c_tiles(layer, tiles):
+def c_tiles(layer, tiles, count=None):
     rows = []
     for tile in tiles:
         data = ", ".join(f"0x{byte:02x}" for byte in pack_2bpp(tile))
         rows.append(f"    {data}, /* {tile.name} */")
     body = "\n".join(rows)
-    return f"const uint8_t mine_{layer.lower()}_tiles[ART_{layer}_COUNT * 16] = {{\n{body}\n}};"
+    size = count or f"ART_{layer}_COUNT"
+    return f"const uint8_t mine_{layer.lower()}_tiles[{size} * 16] = {{\n{body}\n}};"
+
+
+def c_panel_font(glyphs):
+    rows = []
+    for char, glyph in glyphs.items():
+        packed = [int(row.replace(".", "0").replace("X", "1"), 2) << 1 for row in glyph]
+        values = ", ".join(f"0x{value:x}" for value in packed)
+        rows.append(f"    {{{values}}}, /* {char!r} */")
+    body = "\n".join(rows)
+    return (
+        f"const uint8_t mine_panel_font[ART_PANEL_FONT_COUNT][ART_PANEL_FONT_ROWS] = {{\n{body}\n}};"
+    )
 
 
 def c_palettes(layer, palettes):
@@ -194,14 +245,15 @@ def atlas(tiles, palettes, clear=False):
     return sheet
 
 
-def contact_sheet(bg, obj, glyphs, palettes):
+def contact_sheet(bg, obj, glyphs, panel, panel_font, palettes):
     groups = [
         ("BACKGROUND AND HUD", bg, palettes["BG"], False, 0),
         ("OBJECT SPRITES", obj, palettes["OBJ"], True, 0),
         ("LEDGER GLYPHS", glyphs, palettes["BG"], False, len(bg)),
+        ("BRASS PANEL FRAME · VRAM BANK 1", panel, palettes["BG"], False, 0),
     ]
     columns, cell_width, cell_height = 8, 112, 61
-    height = 62 + sum(24 + (len(tiles) + columns - 1) // columns * cell_height for _, tiles, _, _, _ in groups)
+    height = 206 + sum(24 + (len(tiles) + columns - 1) // columns * cell_height for _, tiles, _, _, _ in groups)
     sheet = Image.new("RGBA", (columns * cell_width + 32, height + 16), "#101521")
     draw = ImageDraw.Draw(sheet)
     title = ImageFont.load_default(size=18)
@@ -221,6 +273,20 @@ def contact_sheet(bg, obj, glyphs, palettes):
             draw.text((x + 43, y + 12), f"{index + offset:02X}  {tile.palette}", font=label, fill="#d4c4a4")
             draw.text((x + 5, y + 39), tile.name, font=label, fill="#c1c3c4")
         top += (len(tiles) + columns - 1) // columns * cell_height + 4
+    draw.text((16, top), "PANEL TYPE · 4-PIXEL ADVANCE · PRINTABLE ASCII", font=label, fill="#f1daab")
+    panel_colors = palettes["BG"]["PANEL"]
+    ground, ink = [tuple((v * 255 + 15) // 31 for v in panel_colors[index]) for index in (0, 3)]
+    characters = "".join(panel_font)
+    for index, start in enumerate(range(0, len(characters), 24)):
+        sample = characters[start:start + 24]
+        image = Image.new("RGB", (96, 8), ground)
+        for column, char in enumerate(sample):
+            for y, row in enumerate(panel_font[char], 1):
+                for x, pixel in enumerate(row):
+                    if pixel == "X":
+                        image.putpixel((4 * column + x, y), ink)
+        sheet.paste(image.resize((384, 32), Image.Resampling.NEAREST),
+                    (16 + index % 2 * 400, top + 25 + index // 2 * 40))
     return sheet.convert("RGB")
 
 
@@ -239,20 +305,26 @@ def main():
     bg = load_tiles("terrain.txt") + load_tiles("hud.txt")
     obj = load_tiles("sprites.txt")
     glyphs = load_glyphs()
-    check_abi(bg, obj, palettes)
+    panel = load_tiles("panel.txt")
+    panel_font = load_panel_font()
+    check_abi(bg, obj, panel, palettes)
     all_bg = bg + glyphs
     validate(all_bg, palettes["BG"])
     validate(obj, palettes["OBJ"], objects=True)
+    validate(panel, palettes["BG"])
+    if len(panel) > PANEL_TEXT_FIRST:
+        raise ValueError("panel frame tiles would overlap the runtime text slots")
     c_parts = ["/* Generated by tools/art/export.py from the indexed asset sources. */\n#include \"art_assets.h\""]
     for layer, tiles in (("BG", all_bg), ("OBJ", obj)):
         colors = palettes[layer]
         c_parts.extend((c_tiles(layer, tiles), c_palettes(layer, colors), c_defaults(layer, tiles, colors)))
     c_parts.append(f"const char mine_glyphs[{len(GLYPHS) + 1}] = {json.dumps(GLYPHS)};")
+    c_parts.extend((c_tiles("PANEL", panel, "ART_PANEL_FRAME_COUNT"), c_panel_font(panel_font)))
     outputs = {
         MINE / "src/art_assets.c": ("\n\n".join(c_parts) + "\n").encode(),
         ASSETS / "bg-atlas.png": png_bytes(atlas(all_bg, palettes["BG"])),
         ASSETS / "obj-atlas.png": png_bytes(atlas(obj, palettes["OBJ"], clear=True)),
-        ASSETS / "art-contact-sheet.png": png_bytes(contact_sheet(bg, obj, glyphs, palettes)),
+        ASSETS / "art-contact-sheet.png": png_bytes(contact_sheet(bg, obj, glyphs, panel, panel_font, palettes)),
     }
     for path, content in outputs.items():
         if args.check:
@@ -262,7 +334,8 @@ def main():
             path.write_bytes(content)
     print(f"BG {len(all_bg)} × 8×8 tiles / {len(palettes['BG'])} palettes, "
           f"OBJ {len(obj)} × 8×8 tiles / {len(palettes['OBJ'])} palettes, "
-          f"{16 * (len(all_bg) + len(obj))} tile bytes, {len(GLYPHS)} binary glyphs")
+          f"{16 * (len(all_bg) + len(obj))} tile bytes, {len(GLYPHS)} ledger glyphs; "
+          f"bank 1 panel {len(panel)} frame tiles, {len(panel_font)} compact glyphs")
 
 
 if __name__ == "__main__":

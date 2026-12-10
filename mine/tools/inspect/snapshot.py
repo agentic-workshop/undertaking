@@ -22,6 +22,7 @@ BUTTONS = {name: 1 << bit for bit, name in enumerate(
     ("RIGHT", "LEFT", "UP", "DOWN", "A", "B", "SELECT", "START")
 )}
 TRANSIENT = "MINE_FSM_CONSTRUCTION"
+PANEL = "MINE_FSM_PANEL"
 MAX_FRAME = (1 << 32) - 1
 
 
@@ -175,6 +176,15 @@ def render(model, snapshot, definition_link):
                               f"Quote {fields['price']} · Cash before order {fields['cash_before']} · "
                               f"Project spending before order {fields['spent_before']} · "
                               f"Shaft bottom before order {fields['shaft_bottom_before']}"))
+            if machine.id == PANEL:
+                _, row = rows[0]
+                fields = row["fields"]
+                lines.extend(("", f"Committed bounds in pixels `{fields['x_pixels']}, "
+                                  f"{fields['y_pixels']}, {fields['width_pixels']}, "
+                                  f"{fields['height_pixels']}` (left, top, width, height).",
+                              "", f"Requested menu rows {fields['requested_menu_rows']} · "
+                                  f"HUD window registers WX {fields['hud_wx_register']} · "
+                                  f"WY {fields['hud_wy_register']}"))
         else:
             lines.append("No attempt has run in this session.")
         lines.extend(("", "```mermaid", "stateDiagram-v2"))

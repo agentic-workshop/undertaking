@@ -1,0 +1,399 @@
+{
+  "feature": "ONO-020",
+  "result": "pass",
+  "tester": "Codex live-preview replay",
+  "environment": {
+    "node": "v25.9.0",
+    "engine": "Binjgb WebAssembly",
+    "browserHost": "Node VM with DOM and RAF shims"
+  },
+  "fsmDefinitionSha256": "fbb3f83e8d9b31552e594bafbe8e9127938a7286dd41f4f5118349608917bf2d",
+  "assets": {
+    "/": "1039e4e8e0d1b32de85edcf3b97b9f25d267ae2839ca75902c328fcbd40d899f",
+    "/bridge.js": "0bbda6cb7154d9439b62ede8662ac97a121589b6a8a84afbfdaee7ab8a63ddf5",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/current.gbc": "91df14a710e3402166a6c1f2d53c3c3174285416d205f0b9000bdd284b1cd301",
+    "/freight-tracker.js": "2659d4cb33d27c65d78b1cdc0b69bc6f47c73652cf71e467ccaa1eaa4a935d27",
+    "/freight-view.js": "8f3889aca9c61f00575474b76dd9828f2593482a4b7689194e93800264908220",
+    "/freight.css": "879cd3df36d47b15f9714d4eea451a47889e9b1d86490e9046408ea4aa54dc15",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/handoff-control.js": "69c73c623b82906be3e51a6210d31ee07485a67b8081dc24f43e8ad6898ace64",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/machine-model.js": "3e8948425b099944a1dfa3adfdfc25cdc5d97e9d54c38e8d90142b536bc1286a",
+    "/ore-markers.css": "6b3b6ac7866613846c4a64979dfa44bdac80968f3f5bed4a9e2dd4d0afb03aaa",
+    "/ore-markers.js": "0ef7a0581e2c5344058c93fe3ed9c742138939a924cc3acab7dd40d980f3bd35",
+    "/state-model.json": "efe73eb6cb6dc8bfaef7d72e70c9f8a047ca3958c2846e5d74ae81b0172eee85",
+    "/telemetry.json": "26d1d15132ad6c93c41e9b15120ba82b248ff947098042243be65d31bf72d4ab",
+    "acceptance/mine-panels/integration/native-replay.json": "3b806c1f5956f66a248e7d4e2e08adc2c7422396c5056debe65f7a9ef308257f",
+    "acceptance/mine-panels/model/manifest.json": "efe73eb6cb6dc8bfaef7d72e70c9f8a047ca3958c2846e5d74ae81b0172eee85",
+    "mine/build/ono-sendai-mine.noi": "92692d0260d8f32ffbabf3a22ae08a6147baba40557c47d4c64f18cb7a4115f0",
+    "mine/tests/preview/live-replay.mjs": "f895e8c135ae7cdd7206c3b2916f593a82e150e765973535e32fd9b4ee1a07c9",
+    "mine/tools/preview/serve.py": "d92a6c6c37d8e3fbb3e66f58315a37a2405e95f183f7d515fb21d8fb57877bf2"
+  },
+  "frames": 2039,
+  "snapshotCount": 1952,
+  "frozenMenu": {
+    "tick": 87,
+    "frames": 90,
+    "settledSamples": 90,
+    "officeReveal": [
+      {
+        "phase": 1,
+        "bounds": [
+          64,
+          64,
+          96,
+          80
+        ],
+        "frame": 1309,
+        "revealFrame": 3,
+        "scroll": 0,
+        "holders": [],
+        "changedPixels": [
+          64,
+          64,
+          96,
+          80
+        ],
+        "canvasSha256": "c3921735da640f25b18dd63b66a735875817e8b85f4e7967b1af4179e1cb1d84"
+      },
+      {
+        "phase": 2,
+        "bounds": [
+          40,
+          56,
+          120,
+          88
+        ],
+        "frame": 1311,
+        "revealFrame": 5,
+        "scroll": 0,
+        "holders": [],
+        "changedPixels": [
+          40,
+          56,
+          120,
+          88
+        ],
+        "canvasSha256": "1351e359bdd153929997b4649a044c3566e9055346a95404a04a1b9d75549fa9"
+      },
+      {
+        "phase": 3,
+        "bounds": [
+          24,
+          48,
+          136,
+          96
+        ],
+        "frame": 1313,
+        "revealFrame": 7,
+        "scroll": 0,
+        "holders": [],
+        "changedPixels": [
+          24,
+          48,
+          136,
+          96
+        ],
+        "canvasSha256": "fc6dcf28c20638eb84659d243dff49fb9e782bdee01b5035c471e3e1018af1e1"
+      },
+      {
+        "phase": 4,
+        "bounds": [
+          8,
+          40,
+          152,
+          104
+        ],
+        "frame": 1315,
+        "revealFrame": 9,
+        "scroll": 0,
+        "holders": [],
+        "changedPixels": [
+          8,
+          40,
+          152,
+          104
+        ],
+        "canvasSha256": "1a7ce01fade2160c786fa9f2b2368c07643cb6f4d574f0909386d0f6feff99ba"
+      }
+    ]
+  },
+  "siteReveal": [
+    {
+      "phase": 1,
+      "bounds": [
+        64,
+        64,
+        96,
+        80
+      ],
+      "frame": 1929,
+      "revealFrame": 3,
+      "scroll": 5,
+      "holders": [],
+      "changedPixels": [
+        64,
+        64,
+        96,
+        80
+      ],
+      "canvasSha256": "dfff3a3405858bba447a2c3f35f210ee1826c198094008282e8c17e6473b9e8a"
+    },
+    {
+      "phase": 2,
+      "bounds": [
+        40,
+        56,
+        120,
+        88
+      ],
+      "frame": 1933,
+      "revealFrame": 7,
+      "scroll": 5,
+      "holders": [],
+      "changedPixels": [
+        40,
+        56,
+        120,
+        88
+      ],
+      "canvasSha256": "c4c428e14ded4b2b0c03d357f37657b33b9c484e44d83ef942b7fbf6959eedd1"
+    },
+    {
+      "phase": 3,
+      "bounds": [
+        24,
+        48,
+        136,
+        96
+      ],
+      "frame": 1935,
+      "revealFrame": 9,
+      "scroll": 5,
+      "holders": [],
+      "changedPixels": [
+        24,
+        48,
+        136,
+        96
+      ],
+      "canvasSha256": "13325911562a54b807c272578d37075dac271c935a38259b5f9297b3e0f31b26"
+    },
+    {
+      "phase": 4,
+      "bounds": [
+        8,
+        40,
+        152,
+        104
+      ],
+      "frame": 1937,
+      "revealFrame": 11,
+      "scroll": 5,
+      "holders": [],
+      "changedPixels": [
+        8,
+        40,
+        152,
+        104
+      ],
+      "canvasSha256": "1a2d4f727c7e5f6c1877b2ce66d95207d1a03466c68ce14ec0f4184166c04a0f"
+    }
+  ],
+  "memoryWrites": 0,
+  "machineGraph": {
+    "widePanel": true,
+    "compactPanel": true,
+    "truckDepartureHighlighted": true
+  },
+  "milestones": [
+    {
+      "stage": "drill",
+      "frame": 270,
+      "tick": 18,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 42,
+      "fuel_paid": 2,
+      "wages_paid": 0,
+      "drill": 2,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "cart",
+      "frame": 975,
+      "tick": 65,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 38,
+      "fuel_paid": 6,
+      "wages_paid": 0,
+      "drill": 0,
+      "cart": 6,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "lift",
+      "frame": 1305,
+      "tick": 87,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 38,
+      "fuel_paid": 6,
+      "wages_paid": 0,
+      "drill": 2,
+      "cart": 0,
+      "lift": 6,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "crane",
+      "frame": 1588,
+      "tick": 98,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 32,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 4,
+      "cart": 0,
+      "lift": 0,
+      "crane": 4,
+      "truck": 2
+    },
+    {
+      "stage": "truck",
+      "frame": 1678,
+      "tick": 104,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 32,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 4,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 6
+    },
+    {
+      "stage": "sale",
+      "frame": 1754,
+      "tick": 109,
+      "sold": 6,
+      "revenue": 30,
+      "cash": 62,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 6,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "to": "drill",
+      "tick": 18,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Drill buffer began filling."
+    },
+    {
+      "from": "drill",
+      "to": "cart",
+      "tick": 65,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Cart loaded at x 8, y 8."
+    },
+    {
+      "from": "cart",
+      "to": "lift",
+      "tick": 87,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift loaded at gallery y 8."
+    },
+    {
+      "from": "lift",
+      "to": "crane",
+      "tick": 98,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift discharged into the crane buffer."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 98,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 101,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 104,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "truck",
+      "to": "sale",
+      "tick": 109,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Truck sold 6 ore for $30 in total."
+    }
+  ],
+  "receipt": {
+    "tier": 1,
+    "shipmentQuantity": 6,
+    "shipmentRevenue": 30,
+    "unitPrice": 5,
+    "tick": 109,
+    "quantity": 6,
+    "quantityMax": 6,
+    "revenue": 30,
+    "revenueMax": 30
+  },
+  "shallowLanding": {
+    "tick": 116,
+    "cartY": 20,
+    "totalSpent": 30
+  },
+  "restartSameSeed": {
+    "seed": 20903,
+    "tick": 0,
+    "cash": 44,
+    "receiptCleared": true
+  },
+  "restartFreshSeed": {
+    "seed": 34401,
+    "tick": 0,
+    "cash": 44
+  }
+}

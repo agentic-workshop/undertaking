@@ -13,6 +13,9 @@ const digest = (data) => createHash("sha256").update(data).digest("hex");
 const stages = ["drill", "cart", "lift", "crane", "truck", "sale"];
 const LCD_FRAME_MS = 1000 * 70224 / 4194304;
 const buildPath = `${project}/mine/build/ono-sendai-mine`;
+const replayPath = "acceptance/mine-panels/integration/native-replay.json";
+const modelPath = "acceptance/mine-panels/model/manifest.json";
+const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
 
 class Element extends EventTarget {
   constructor(tagName) {
@@ -167,11 +170,6 @@ export async function launchPreview() {
   }
 }
 
-export async function openMineStatus(tap) {
-  await tap("Shift", ({ ui }) => ui.interaction === 9 && ui.selection === 0, "Select opens the Mine Office");
-  return tap("z", ({ ui }) => ui.interaction === 5, "A opens Mine Status");
-}
-
 export async function closeMineStatus(tap) {
   await tap("x", ({ ui }) => ui.interaction === 9, "B returns to the Mine Office");
   return tap("x", ({ ui }) => ui.interaction === 0, "B returns to the mine");
@@ -184,6 +182,69 @@ export async function restartShift(tap, session, edit) {
   if (edit) await edit();
   await tap("z", ({ ui }) => ui.mode === 4, "review the seed");
   return tap("z", ({ ui }) => ui.session === session && ui.mode === 1, "confirm the new shift");
+}
+
+export async function panelOpening(replay, button, isOpen) {
+  const { current, advanceFrame, document, key } = replay;
+  const initial = current();
+  assert.equal(initial.display.panelPhase, 0, "a panel is already open before the reveal");
+  const byId = id => document.getElementById(id);
+  const canvas = byId("mainCanvas");
+  const initialPixels = canvas.framebuffer;
+  const overlay = byId("ore-overlay");
+  const frames = [];
+  let opened;
+  key("keydown", button);
+  try {
+    for (let remaining = 24; remaining > 0; --remaining) {
+      await advanceFrame();
+      const state = current();
+      const { panel, panelPhase, windowY, scrollY, viewScroll } = state.display;
+      if (!opened && isOpen(state)) {
+        opened = state;
+        key("keyup", button);
+      }
+      assert.equal(windowY, 128, "the HUD moved during the reveal");
+      assert.equal(scrollY, initial.display.scrollY, "opening a panel moved the field");
+      assert.equal(viewScroll, initial.ui.scroll, "the renderer presented another mine row");
+      assert.equal(state.ui.scroll, initial.ui.scroll, "opening a panel moved the camera");
+      if (panelPhase && frames.at(-1)?.phase !== panelPhase) {
+        const { left, top, right, bottom } = panel;
+        const bounds = [left, top, right, bottom];
+        assert.deepEqual(bounds, openingBounds[panelPhase - 1], "unexpected panel bounds");
+        assert.match(overlay.style.clipPath, /^polygon\(evenodd,/);
+        assert(overlay.style.clipPath.includes(`${left * 100 / 160}% ${top * 100 / 144}%`));
+        const holders = overlay.querySelectorAll("[data-holder]").map(({ dataset }) => dataset.holder);
+        const pixels = canvas.framebuffer;
+        const changedRows = Array(128).fill(0);
+        const changedColumns = Array(160).fill(0);
+        for (let y = 0; y < 128; ++y) {
+          for (let x = 0; x < 160; ++x) {
+            const i = (y * 160 + x) * 4;
+            if (pixels[i] === initialPixels[i] && pixels[i + 1] === initialPixels[i + 1] &&
+                pixels[i + 2] === initialPixels[i + 2]) continue;
+            ++changedRows[y];
+            ++changedColumns[x];
+          }
+        }
+        // Ignore a changing 8px field tile carried over from the last live frame.
+        const spansPanel = count => count > 8;
+        const changed = [changedColumns.findIndex(spansPanel), changedRows.findIndex(spansPanel),
+          changedColumns.findLastIndex(spansPanel) + 1, changedRows.findLastIndex(spansPanel) + 1];
+        assert.deepEqual(changed, bounds, "the framebuffer and reported panel bounds differ");
+        frames.push({ phase: panelPhase, bounds, frame: state.frame, revealFrame: state.frame - initial.frame,
+          scroll: viewScroll, holders, changedPixels: changed, canvasSha256: digest(pixels) });
+      }
+      if (panelPhase === openingBounds.length) break;
+    }
+  } finally {
+    if (!opened) key("keyup", button);
+  }
+  assert(opened, "the panel did not open in response to pad input");
+  assert.deepEqual(frames.map(({ phase }) => phase), [1, 2, 3, 4], "reveal phases were missed");
+  assert.equal(new Set(frames.map(({ canvasSha256 }) => canvasSha256)).size, 4,
+    "the LCD did not show distinct images during the reveal");
+  return { opened, frames };
 }
 
 export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) {
@@ -201,6 +262,8 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
   }
 
   const page = await (await fetchAsset("/")).text();
+  assert.match(page, /<dt>A · Site orders<\/dt><dd><kbd>Z<\/kbd>/);
+  assert.match(page, /<dt>Select · Mine Office<\/dt><dd><kbd>Shift<\/kbd>/);
   const document = parseDocument(page);
   for (const sheet of document.querySelectorAll("link[href]")) {
     await fetchAsset(sheet.attributes.href);
@@ -313,14 +376,21 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
       await advanceFrame();
       if (current() && condition(current())) return current();
     }
-    throw new Error(`timed out at frame ${frame}, tick ${current()?.mine.tick}, awaiting ${label}`);
+    throw new Error(`timed out at frame ${frame}, tick ${current()?.mine.tick}, mode ${current()?.ui.mode}, awaiting ${label}`);
   }
   async function tap(value, condition, label) {
     const previousFrame = current().frame;
     key("keydown", value);
     const state = await until((state) => state.frame > previousFrame && condition(state), label, 20);
     key("keyup", value);
-    await advanceFrame();
+    // A render may run across several LCD frames. Leave one full observed
+    // game update for the released button before the next key press.
+    let firstReleased;
+    await until((sample) => {
+      if (sample.frame === state.frame) return false;
+      firstReleased ??= sample.frame;
+      return sample.frame > firstReleased;
+    }, `release ${value}`, 20);
     return state;
   }
   function click(id) {
@@ -374,9 +444,10 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     assert.equal(boot.rom_sha256, digest(readFileSync(`${buildPath}.gbc`)));
     const symbols = readFileSync(`${buildPath}.noi`);
     assert.equal(boot.noi_sha256, digest(symbols));
-    for (const path of ["mine/tools/preview/serve.py", "acceptance/mine-works/integration/native-replay.json"]) {
+    for (const path of ["mine/tools/preview/serve.py", replayPath, modelPath]) {
       hashes[path] = digest(readFileSync(`${project}/${path}`));
     }
+    assert.equal(hashes[modelPath], hashes["/state-model.json"]);
     const address = Number(/^DEF _mine_sim (0x[\da-f]+)$/im.exec(symbols)[1]);
     const read = (address) => emulator.module._emulator_read_mem(emulator.e, address);
     const readByte = (offset) => read(address + offset);
@@ -391,8 +462,9 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
 }
 
 function runLive(url) {
-  return withReplay(url, async ({ boot, document, resizeObservers, current, tracked, read, readWord,
-    until, tap, advanceFrame, snapshots, states, memoryWrites, hashes, frame }) => {
+  return withReplay(url, async replay => {
+    const { boot, document, resizeObservers, current, tracked, read, readWord,
+      until, tap, advanceFrame, snapshots, states, memoryWrites, hashes, frame } = replay;
     const freightDuringMenu = () => {
       const { snapshot: _snapshot, ...freight } = tracked();
       return freight;
@@ -436,7 +508,12 @@ function runLive(url) {
         cart: state.carts[0].load, lift: state.lift.load, crane: crane_load, truck: truck_load,
       });
       if (stage === "lift") {
-        const opened = await openMineStatus(tap);
+        const lifted = () => document.querySelector("[data-holder=lift]");
+        await until(() => lifted(), "the tracked lift is visible before the Office opens");
+        const { frames: officeReveal } = await panelOpening(replay, "Shift",
+          ({ ui }) => ui.interaction === 9 && ui.selection === 0);
+        assert.deepEqual(officeReveal.at(-1).holders, [], "the loaded lift overlaps the settled panel");
+        const opened = await tap("z", ({ ui }) => ui.interaction === 5, "A opens Mine Status");
         assert(opened.paused, "the bridge missed the frozen mine menu");
         assert.equal(document.querySelector("#signal").dataset.state, "held");
         const frozen = freightDuringMenu();
@@ -445,10 +522,13 @@ function runLive(url) {
         assert(snapshots.length > sampleCount, "the bridge stopped reporting during the native menu");
         assert.equal(current().mine.tick, opened.mine.tick);
         assert.deepEqual(freightDuringMenu(), frozen, "tracker changed while the native simulation was frozen");
-        frozenMenu = { tick: opened.mine.tick, frames: 90, settledSamples: snapshots.length - sampleCount };
+        frozenMenu = { tick: opened.mine.tick, frames: 90, settledSamples: snapshots.length - sampleCount,
+          officeReveal };
         await closeMineStatus(tap);
         assert.equal(current().paused, false);
         assert.equal(document.querySelector("#signal").dataset.state, "live");
+        await until(({ display }) => display.panelPhase === 0 && lifted(),
+          "the ore highlight returns as the panel closes");
       }
     }
 
@@ -500,14 +580,15 @@ function runLive(url) {
     }
 
     async function placeSiteOrder(label, price) {
-      const opened = await tap("z", ({ ui }) => ui.interaction === 1, `open site orders for ${label}`);
+      const { opened, frames: siteReveal } = await panelOpening(replay, "z", ({ ui }) => ui.interaction === 1);
       assert(opened.paused);
       const quoted = await tap("z", ({ ui }) => ui.interaction === 10, `quote ${label}`);
       assert.equal(quoted.mine.spent, opened.mine.spent, "quotation spent cash");
       assert.equal(quoted.mine.tick, opened.mine.tick, "mine tick advanced inside contextual order");
       const placed = await tap("z", ({ ui }) => ui.interaction === 0, `confirm ${label}`);
       assert.equal(placed.mine.spent - quoted.mine.spent, price, `paid exactly for ${label}`);
-      return placed;
+      await until(({ display }) => display.panelPhase === 0, "the paid order closes the panel");
+      return { placed, siteReveal };
     }
 
     await descendTo(8);
@@ -518,7 +599,7 @@ function runLive(url) {
     await placeSiteOrder("sink to y20", 10);
     await descendTo(20);
     await tap("ArrowLeft", ({ ui }) => ui.x === 9, "move onto the west tunnel face");
-    const shallow = await placeSiteOrder("open a y20 landing", 3);
+    const { placed: shallow, siteReveal } = await placeSiteOrder("open a y20 landing", 3);
     assert.deepEqual([shallow.carts[1].y, shallow.carts[1].landing], [20, 20]);
     const symbols = readFileSync(`${buildPath}.noi`, "ascii");
     const landingAddress = Number(/^DEF _world_chosen_levels (0x[\da-f]+)$/im.exec(symbols)[1]);
@@ -535,7 +616,8 @@ function runLive(url) {
     assert.deepEqual(tracked().receipts, [], "the previous shift receipt persisted after restarting");
     assert(document.querySelector("#receipt-record").hidden, "the last shift's receipt remained visible");
     const fresh = await restartShift(tap, 3);
-    assert.deepEqual([fresh.mine.seed, fresh.mine.tick, fresh.mine.cash], [0xb69a, 0, 44]);
+    assert.notEqual(fresh.mine.seed, restart.mine.seed, "the fresh seed repeats the last shift");
+    assert.deepEqual([fresh.mine.tick, fresh.mine.cash], [0, 44]);
 
     for (const [index, state] of snapshots.entries()) {
       const { mine, machines, carts, lift } = state;
@@ -557,8 +639,9 @@ function runLive(url) {
     }
     assert(states.filter(({ tick }) => tick != null && tick < 109).every(({ receipts }) => receipts.length === 0),
       "tracker recorded an early receipt");
+    assert.equal(memoryWrites(), 0, "the preview wrote to cartridge memory");
     return {
-      feature: "ONO-019",
+      feature: "ONO-020",
       result: "pass",
       tester: "Codex live-preview replay",
       environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
@@ -571,6 +654,7 @@ function runLive(url) {
       frames: frame(),
       snapshotCount: snapshots.length,
       frozenMenu,
+      siteReveal,
       memoryWrites: memoryWrites(),
       machineGraph: { widePanel: true, compactPanel: true, truckDepartureHighlighted: true },
       milestones,

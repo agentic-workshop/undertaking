@@ -122,6 +122,11 @@ test("does not mistake a wrapped camera return for its old window", () => {
   assert.equal(project(view).markers.length, 0);
   display.windowY = 128;
   assert.deepEqual(coordinates(project(view)), [["drill", 56, 64, 7, 8]]);
+  display.viewScroll = 32; // The floating panel does not move WY.
+  assert.equal(project(view).markers.length, 0);
+  assert.match(project(view).description, /waiting for the mine view/);
+  display.viewScroll = 0;
+  assert.deepEqual(coordinates(project(view)), [["drill", 56, 64, 7, 8]]);
 
   ui.mode = 2;
   display.windowY = display.expectedWindowY = 72;
@@ -131,6 +136,46 @@ test("does not mistake a wrapped camera return for its old window", () => {
     display.windowY = display.expectedWindowY = 80;
     assert.equal(project(view).markers.length, 1);
   }
+});
+
+test("clips only the committed panel at each stage of its centred reveal", () => {
+  const view = sample([stage("drill"), stage("lift", 2, 2, "split")]);
+  const { display } = view.snapshot;
+  display.sprites = [sprite(7, 7, 8), sprite(13, 10, 7)];
+  const shown = () => project(view).markers.map(marker => marker.id);
+  assert.deepEqual(shown(), ["drill", "lift"]);
+
+  display.panel = { left: 64, top: 64, right: 96, bottom: 80 };
+  assert.deepEqual(shown(), ["drill", "lift"]);
+  assert.equal(project(view).markers[0].labelSide, "left");
+  assert.equal(project(view).markers[1].labelRow, "bottom");
+
+  display.panel = { left: 40, top: 56, right: 120, bottom: 88 };
+  assert.deepEqual(shown(), []);
+  assert.match(project(view).description, /Source drill · 6 ore · behind the cartridge menu/);
+  assert.match(project(view).description, /Shaft lift · 2 ore · behind the cartridge menu/);
+});
+
+test("retains ore above, below and beside a settled panel and excludes the HUD", () => {
+  const view = sample([stage("cart")]);
+  const { display, carts } = view.snapshot;
+  display.panel = { left: 8, top: 40, right: 152, bottom: 104 };
+  const place = (x, y) => {
+    view.load.source.y = y;
+    carts[0].y = y;
+    display.sprites = [sprite(9, x, y)];
+    return project(view).markers[0];
+  };
+  assert.equal(place(8, 4).labelRow, "bottom");
+  assert.equal(place(8, 13).labelRow, "top");
+  assert.equal(place(0, 8).labelSide, "hidden");
+  assert.equal(place(19, 8).labelSide, "hidden");
+  assert.equal(place(1, 8), undefined);
+  assert.equal(place(8, 16), undefined);
+
+  view.stages = [stage("lift")];
+  display.sprites = [{ tile: 13, x: 80, y: 36 }];
+  assert.equal(project(view).markers.length, 1, "a partially occluded holder still has a visible portion");
 });
 
 test("split and uncertain quantities get separate labels at the hook and truck", () => {
@@ -218,6 +263,14 @@ test("the renderer preserves positioned nodes and clears them on follow-next", (
   assert.equal(location.hidden, false);
   render(view);
   assert.equal(overlay.children[0], marker);
+  view.snapshot.display.panel = { left: 8, top: 40, right: 152, bottom: 104 };
+  render(view);
+  const top = 40 * 100 / 144;
+  const bottom = 104 * 100 / 144;
+  const field = 128 * 100 / 144;
+  assert.equal(overlay.style.clipPath, `polygon(evenodd, 0 0, 100% 0, 100% ${field}%, 0 ${field}%, 0 0, ` +
+    `5% ${top}%, 95% ${top}%, 95% ${bottom}%, 5% ${bottom}%, 5% ${top}%)`);
+  assert.equal(overlay.children.length, 1);
   render({ status: "waiting" });
   assert.equal(location.hidden, true);
   assert.equal(overlay.children.length, 0);

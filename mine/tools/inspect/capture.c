@@ -5,8 +5,12 @@
 
 #include "fake_gbdk.h"
 #include "game.h"
+#include "hal.h"
+#include "render.h"
 #include "sim.h"
 #include "ui.h"
+
+enum { TILE_PIXELS = 8 };
 
 typedef struct {
     uint32_t first, last;
@@ -120,10 +124,28 @@ static void snapshot_ui(const SimState *sim)
 
     instance("viewport", MINE_FSM_VIEWPORT, ui.viewport);
     value("scroll", ui.scroll);
+    value("presented_scroll", mine_view_scroll);
     value("rows", UI_VIEW_ROWS);
     putchar('\n');
 
     instance("research", MINE_FSM_RESEARCH, sim->tech);
+    putchar('\n');
+}
+
+static void snapshot_panel(void)
+{
+    const uint8_t phase = mine_panel_phase;
+    instance("panel", MINE_FSM_PANEL, phase);
+    if (phase <= MINE_PANEL_OPEN) {
+        const PanelBounds *bounds = &mine_panel_bounds[phase];
+        value("x_pixels", bounds->x * TILE_PIXELS);
+        value("y_pixels", bounds->y * TILE_PIXELS);
+        value("width_pixels", bounds->width * TILE_PIXELS);
+        value("height_pixels", bounds->height * TILE_PIXELS);
+    }
+    value("requested_menu_rows", ui_menu_rows());
+    value("hud_wx_register", fake_gbdk.window_x);
+    value("hud_wy_register", fake_gbdk.window_y);
     putchar('\n');
 }
 
@@ -282,6 +304,7 @@ int main(int argc, char **argv)
 
     snapshot_world(sim, session);
     snapshot_ui(sim);
+    snapshot_panel();
     snapshot_freight(sim);
     snapshot_equipment(sim);
     snapshot_threats(sim);

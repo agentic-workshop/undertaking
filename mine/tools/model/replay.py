@@ -15,7 +15,7 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/mine-works/model"
+ARCHIVE = MINE.parent / "acceptance/mine-panels/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
 from fsm_graph import DEFINITION, GRAPH, load_definition, render, trace_matches  # noqa: E402
@@ -80,6 +80,11 @@ def build_replay(temporary, compiler, sources, source_tests, model):
     report = {"runtime_tests": runs, "runtime": summary(model, runtime), "table_fixture": summary(model, fixture)}
     if report["table_fixture"]["unobserved_edges"] or not report["table_fixture"]["undefined_events"]:
         raise ValueError("table fixture must exercise each declared edge and undefined events")
+    panel_edges = {edge.id for edge in model.machines["MINE_FSM_PANEL"].edges}
+    missing_panel_edges = [edge for edge in report["runtime"]["unobserved_edges"]
+                           if edge.partition("[")[0] in panel_edges]
+    if missing_panel_edges:
+        raise ValueError("panel replay must observe each runtime transition: " + ", ".join(missing_panel_edges))
     return runtime, fixture, report
 
 

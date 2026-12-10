@@ -1,0 +1,7 @@
+# MINE-FLOATING-UI
+
+Open A at a selected work site, then Select at the same coordinates. Observe intermediate frames in the cartridge framebuffer. The panel grows from the centre of the 160 × 144 screen and finishes with a visibly textured frame on all four sides. The mine remains visible around the box and the two-row HUD stays in place. Check the panel at its normal pixel size and on a nearest-neighbour enlargement.
+
+Check that the menu and both permanent HUD rows draw the same font data at the same pixel advance. Compare matching letters or digits in native frames and verify all HUD counters can show their full ranges. Verify the usable character count, alignment of prices, text margins, distinct focus, unavailable orders and long lines on both menu paths. Exercise research, economy, inspection, paid order confirmation, start, seed editing and back. Follow a loaded machine through opening and closing. Confirm that controls pressed during the reveal are handled consistently, and that closing restores the canvas and cargo correctly.
+
+Keep the opening phases in the runtime state model. Measure first visible response, opening completion and ordinary focus changes separately. Verify the matched ROM and symbols, both live browser modes, the native controller replay, stress and the existing 90 percent executable line and branch thresholds. Retain intermediate images and measured results under `acceptance/mine-panels/`.

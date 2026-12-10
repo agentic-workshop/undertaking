@@ -25,24 +25,32 @@ def main():
     common = ["--rom", str(args.rom), "--expected-sha256", identity]
     functional = args.evidence / "integration"
     stress = args.evidence / "stress"
+    animation = args.evidence / "animation"
     recording = functional / "native-replay.json"
     verification = functional / "independent-input-verification.json"
+    floating_panel = "DEF _mine_panel_phase " in args.rom.with_suffix(".noi").read_text()
     if not args.check_existing:
         subprocess.run([sys.executable, TOOLS / "native.py", *common, "--out", functional], check=True)
         subprocess.run([sys.executable, TOOLS / "verify_input.py", recording,
                         "--rom", args.rom, "--report", verification], check=True)
+        if floating_panel:
+            subprocess.run([sys.executable, TOOLS / "animation.py", *common, "--out", animation], check=True)
+            subprocess.run([sys.executable, TOOLS / "verify_input.py", animation / "native-replay.json",
+                            "--rom", args.rom, "--report",
+                            animation / "independent-input-verification.json"], check=True)
         subprocess.run([sys.executable, TOOLS / "stress.py", *common, "--out", stress], check=True)
 
     session = load(recording)
     replay = load(verification)
     load_test = load(stress / "stress-results.json")
     performance = session["performance"]
-    def visible_timings(group):
-        return [tap["first_pixel_change_frames"] for tap in performance["pad_taps"] if tap["group"] == group
-                and tap["first_pixel_change_frames"] is not None]
+    def visible_timings(group, metric="first_pixel_change_frames"):
+        return [tap[metric] for tap in performance["pad_taps"]
+                if tap["group"] == group and tap[metric] is not None]
 
     field_timings = visible_timings("field")
-    panel_timings = visible_timings("panel")
+    panel_timings = visible_timings("panel", "first_panel_pixel_change_frames"
+                                   if floating_panel else "first_pixel_change_frames")
     restart_timings = visible_timings("shift replacement")
     budget = performance["budgets"]["pad_to_visible_frames"]
     orders = session["construction_orders"]
@@ -66,6 +74,24 @@ def main():
         "native OAM budget": performance["observed"]["oam_budgets_pass"],
         "capacity stress": bool(load_test["verdicts"]) and all(load_test["verdicts"].values()),
     }
+    if floating_panel:
+        reveals = [tap["first_complete_matching_frame"] for tap in performance["pad_taps"]
+                   if tap["kind"] == "opening"]
+        focus = [tap["first_complete_matching_frame"] for tap in performance["pad_taps"]
+                 if tap["kind"] == "focus"]
+        reveal_budget = load_test["budgets"]["full_workload_reveal_lcd_frames"]
+        checks["panel opening completion"] = bool(reveals) and all(
+            duration is not None and duration <= reveal_budget for duration in reveals)
+        checks["visible focus completion"] = bool(focus) and all(
+            duration is not None and duration <= budget for duration in focus)
+        motion = load(animation / "animation-results.json")
+        motion_replay = load(animation / "independent-input-verification.json")
+        motion_digest = hashlib.sha256((animation / "native-replay.json").read_bytes()).hexdigest()
+        checks["native floating panel and fixed HUD"] = (
+            identity == motion["rom_sha256"] == motion_replay["rom_sha256"]
+            and motion_replay["input_record_sha256"] == motion_digest
+            and motion["result"] == motion_replay["result"] == "pass"
+        )
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'} {name}")
     return int(not all(checks.values()))

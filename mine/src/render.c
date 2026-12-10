@@ -5,14 +5,18 @@
 
 #include "art_assets.h"
 #include "hal.h"
+#include "hud.h"
 #include "sim.h"
 #include "ui.h"
 
 enum {
     TILE_PIXELS = 8,
     RING_ROWS = 32,
-    WINDOW_ROWS = UI_MENU_MAX_ROWS + 2,
+    PANEL_TEXT_TILES = 15,
+    PANEL_TEXT_LENGTH = PANEL_TEXT_TILES * 2,
     FLIP_X = 0x20,
+    FLIP_Y = 0x40,
+    PANEL_ATTR = 0x88,
     CRANE_HOOK_X = 15,
     SPRITES = 40,
     SPRITES_PER_LINE = 10
@@ -23,16 +27,27 @@ typedef struct {
     uint8_t attrs[WORLD_W];
 } TerrainRow;
 
+const PanelBounds mine_panel_bounds[MINE_PANEL_OPEN + 1u] = {
+    [MINE_PANEL_HIDDEN] = { 0, 0, 0, 0 },
+    [MINE_PANEL_SEED] = { 8, 8, 4, 2 },
+    [MINE_PANEL_UNFOLD] = { 5, 7, 10, 4 },
+    [MINE_PANEL_EXPAND] = { 3, 6, 14, 6 },
+    [MINE_PANEL_OPEN] = { 1, 5, 18, 8 },
+};
+
 static uint8_t bg_world_rows[RING_ROWS];
 static uint8_t bg_revisions[RING_ROWS];
 static TerrainRow cached_surface[UI_VIEW_ROWS];
 static uint8_t cached_surface_valid[UI_VIEW_ROWS];
 static uint8_t cached_surface_revision[UI_VIEW_ROWS];
-static TerrainRow window_cache[WINDOW_ROWS];
-static uint8_t glyph_tiles[128];
+static uint8_t panel_text[UI_MENU_MAX_ROWS][PANEL_TEXT_LENGTH];
+static uint8_t panel_styles[UI_MENU_MAX_ROWS];
+static uint8_t packed_text[PANEL_TEXT_TILES * TILE_PIXELS];
 static uint8_t row_tiles[WORLD_W], row_attrs[WORLD_W];
 static uint8_t sprite_lines[UI_VIEW_ROWS];
-static uint8_t visible_rows, sprite_count, previous_sprites, session;
+static uint8_t panel_phase, panel_hold, panel_scroll;
+static uint8_t prepared_lines;
+static uint8_t sprite_count, previous_sprites, session;
 
 /* The cabin and headframe have fixed silhouettes above the buildable floor. */
 static const uint8_t skyline[WORLD_SURFACE_Y][WORLD_W] = {
@@ -195,9 +210,10 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
     }
 }
 
-static void draw_world(void)
+static void draw_world(const PanelBounds *panel)
 {
     uint8_t y, slot, revision;
+    uint8_t panel_top = ui.scroll + panel->y;
     uint8_t end = ui.scroll + UI_VIEW_ROWS;
     if (end > WORLD_H) end = WORLD_H;
     for (y = ui.scroll; y < end; ++y) {
@@ -207,6 +223,7 @@ static void draw_world(void)
         if (bg_world_rows[slot] == y && bg_revisions[slot] == revision) {
             continue;
         }
+        const uint8_t *tiles = row_tiles, *attrs = row_attrs;
         if (y < UI_VIEW_ROWS) {
             TerrainRow *row = &cached_surface[y];
             if (!cached_surface_valid[y] || cached_surface_revision[y] != revision) {
@@ -214,10 +231,17 @@ static void draw_world(void)
                 cached_surface_valid[y] = 1;
                 cached_surface_revision[y] = revision;
             }
-            hal_bg_row(0, slot, WORLD_W, row->tiles, row->attrs);
+            tiles = row->tiles;
+            attrs = row->attrs;
         } else {
             fill_world_row(y, row_tiles, row_attrs);
-            hal_bg_row(0, slot, WORLD_W, row_tiles, row_attrs);
+        }
+        if ((uint8_t)(y - panel_top) < panel->height) {
+            uint8_t right = panel->x + panel->width;
+            hal_bg_row(0, slot, panel->x, tiles, attrs);
+            hal_bg_row(right, slot, WORLD_W - right, &tiles[right], &attrs[right]);
+        } else {
+            hal_bg_row(0, slot, WORLD_W, tiles, attrs);
         }
         bg_world_rows[slot] = y;
         bg_revisions[slot] = revision;
@@ -254,119 +278,193 @@ static void reset_seed_rows(void)
     }
 }
 
-static void window_plane(uint8_t row, uint8_t *cached, const uint8_t *next, uint8_t attributes)
+static const uint8_t *compact_glyph(uint8_t ch)
 {
-    uint8_t first = 0, end = WORLD_W;
-    if (memcmp(cached, next, WORLD_W) == 0) return;
-
-    while (cached[first] == next[first]) ++first;
-    while (cached[end - 1u] == next[end - 1u]) --end;
-    hal_window_row(first, row, end - first, attributes ? NULL : &next[first],
-                                            attributes ? &next[first] : NULL);
-    memcpy(&cached[first], &next[first], end - first);
+    if ((uint8_t)(ch - ART_PANEL_FONT_FIRST) >= ART_PANEL_FONT_COUNT) ch = '?';
+    return mine_panel_font[ch - ART_PANEL_FONT_FIRST];
 }
 
-static void window_row(uint8_t row)
+void render_pack_text(const uint8_t *characters, uint8_t count, uint8_t *packed)
 {
-    window_plane(row, window_cache[row].tiles, row_tiles, 0);
-    window_plane(row, window_cache[row].attrs, row_attrs, 1);
-}
-
-static void draw_menu(uint8_t rows)
-{
-    uint8_t row, x, style, palette;
-    const char *line;
-    for (row = 0; row < rows; ++row) {
-        line = ui_menu_line(row);
-        style = ui_menu_style(row);
-        palette = ART_P_HUD;
-        if (style & UI_ROW_FOCUS) palette = ART_P_PANEL;
-        else if (style & UI_ROW_DENIED) palette = ART_P_COPPER;
-        else if (style & UI_ROW_GUIDE) palette = ART_P_IRON;
-
-        row_tiles[0] = ART_PANEL_EDGE;
-        if (style & UI_ROW_TITLE) row_tiles[0] = ART_PANEL_TITLE;
-        if (style & UI_ROW_FOCUS) row_tiles[0] = ART_ICON_ARROW;
-        for (x = 1; x < WORLD_W - 1u && *line; ++x, ++line) {
-            row_tiles[x] = glyph_tiles[(uint8_t)*line & 127u];
+    while (count--) {
+        const uint8_t *left = compact_glyph(*characters++);
+        const uint8_t *right = compact_glyph(*characters++);
+        uint8_t row;
+        *packed++ = 0;
+        for (row = 0; row < ART_PANEL_FONT_ROWS; ++row) {
+            *packed++ = (uint8_t)(*left++ << 4) | *right++;
         }
-        memset(&row_tiles[x], ART_HUD_FILL, WORLD_W - x);
-        memset(row_attrs, palette, WORLD_W);
+        *packed++ = 0;
+    }
+}
 
-        x = WORLD_W - 1u;
-        if (style & UI_ROW_SCROLL) {
-            row_tiles[x] = (style & UI_ROW_THUMB) ? ART_PANEL_THUMB : ART_PANEL_SCROLL;
+static void upload_panel_pairs(uint8_t row, uint8_t first, uint8_t count)
+{
+    render_pack_text(&panel_text[row][first * 2u], count, packed_text);
+    hal_panel_text_tiles(ART_PANEL_TEXT_FIRST + row * PANEL_TEXT_TILES + first,
+                         count, packed_text);
+}
+
+/* Update consecutive changed pairs, leaving inter-column padding in ROM. */
+static uint8_t update_panel_text(uint8_t row, const char *text)
+{
+    uint8_t i, first = 0, count = 0, map_changed = 0;
+    uint8_t *cached = panel_text[row];
+    for (i = 0; i < PANEL_TEXT_TILES; ++i, cached += 2) {
+        uint8_t left = *text ? (uint8_t)*text++ : ' ';
+        uint8_t right = *text ? (uint8_t)*text++ : ' ';
+        uint8_t empty = left == ' ' && right == ' ';
+        if (cached[0] != left || cached[1] != right) {
+            if (empty != (cached[0] == ' ' && cached[1] == ' ')) map_changed = 1;
+            cached[0] = left;
+            cached[1] = right;
+            if (!empty) {
+                if (count == 0) first = i;
+                ++count;
+                continue;
+            }
+        }
+        if (count) {
+            upload_panel_pairs(row, first, count);
+            count = 0;
+        }
+    }
+    if (count) upload_panel_pairs(row, first, count);
+    return map_changed;
+}
+
+static void panel_line_tiles(uint8_t line)
+{
+    const uint8_t *text = panel_text[line];
+    uint8_t i, tile = ART_PANEL_TEXT_FIRST + line * PANEL_TEXT_TILES;
+    for (i = 0; i < PANEL_TEXT_TILES; ++i, text += 2, ++tile) {
+        row_tiles[i + 2u] = text[0] == ' ' && text[1] == ' ' ? ART_PANEL_EMPTY : tile;
+    }
+}
+
+static uint8_t prepare_panel_text(uint8_t first, uint8_t count, uint8_t menu_rows)
+{
+    uint8_t line, changed = 0;
+    for (line = first; line < first + count; ++line) {
+        uint8_t bit = 1u << (line + 1u);
+        if (prepared_lines & bit) continue;
+        uint8_t style = line < menu_rows ? ui_menu_style(line) : 0;
+        if (update_panel_text(line, line < menu_rows ? ui_menu_line(line) : "") ||
+            style != panel_styles[line]) {
+            changed |= bit;
+        }
+        panel_styles[line] = style;
+        prepared_lines |= bit;
+    }
+    return changed;
+}
+
+static void frame_edge(uint8_t width, uint8_t bottom)
+{
+    uint8_t attr = PANEL_ATTR | ART_P_PANEL | (bottom ? FLIP_Y : 0);
+    memset(row_tiles, ART_PANEL_HORIZONTAL, width);
+    memset(row_attrs, attr, width);
+    row_tiles[0] = row_tiles[width - 1u] = ART_PANEL_CORNER;
+    row_attrs[width - 1u] |= FLIP_X;
+}
+
+static void frame_sides(uint8_t width, uint8_t style)
+{
+    uint8_t end = width - 1u;
+    row_tiles[0] = ART_PANEL_VERTICAL;
+    row_attrs[0] = PANEL_ATTR | ART_P_PANEL;
+    if (style & UI_ROW_SCROLL) {
+        row_tiles[end] = (style & UI_ROW_THUMB) ? ART_PANEL_HANDLE : ART_PANEL_RAIL;
+        row_attrs[end] = PANEL_ATTR | ART_P_PANEL;
+    } else {
+        row_tiles[end] = ART_PANEL_VERTICAL;
+        row_attrs[end] = PANEL_ATTR | ART_P_PANEL | FLIP_X;
+    }
+}
+
+static uint8_t panel_palette(uint8_t style)
+{
+    if (style & (UI_ROW_TITLE | UI_ROW_FOCUS)) return ART_P_PANEL;
+    if (style & UI_ROW_DENIED) return ART_P_COPPER;
+    if (style & UI_ROW_GUIDE) return ART_P_IRON;
+    return ART_P_HUD;
+}
+
+static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
+{
+    uint8_t row, row_bit = 1, last = panel->height - 1u;
+    uint8_t slot = ui.scroll + panel->y;
+    for (row = 0; row < panel->height; ++row, ++slot, row_bit <<= 1) {
+        uint8_t width = panel->width;
+        if (!(dirty_rows & row_bit)) continue;
+        if (!row || row == last) {
+            frame_edge(width, row == last);
+        } else if (panel_phase == MINE_PANEL_OPEN) {
+            uint8_t line = row - 1u;
+            uint8_t style = panel_styles[line];
+            panel_line_tiles(line);
+            row_tiles[1] = style & UI_ROW_FOCUS ? ART_PANEL_FOCUS : ART_PANEL_EMPTY;
+            memset(row_attrs, PANEL_ATTR | panel_palette(style), width);
+            frame_sides(width, style);
         } else {
-            row_tiles[x] = ART_PANEL_EDGE;
-            row_attrs[x] |= FLIP_X;
+            memset(row_tiles, ART_PANEL_EMPTY, width);
+            memset(row_attrs, PANEL_ATTR | ART_P_HUD, width);
+            frame_sides(width, 0);
         }
-        window_row(row);
+        hal_panel_row(panel->x, slot & (RING_ROWS - 1u), width, row_tiles, row_attrs);
     }
 }
 
-static void hud_row(uint8_t row)
+static void restore_panel_rows(const PanelBounds *previous)
 {
-    memset(row_attrs, ART_P_HUD, WORLD_W);
-    row_attrs[WORLD_W - 1u] = mine_bg_default_palettes[row_tiles[WORLD_W - 1u]];
-    window_row(row);
-}
-
-static void decimal(uint8_t x, uint8_t width, uint16_t value, uint16_t maximum)
-{
-    static const uint16_t places[] = {1u, 10u, 100u, 1000u, 10000u};
-    if (value > maximum) {
-        value = maximum;
-    }
-    while (width) {
-        const uint16_t place = places[--width];
-        uint8_t tile = ART_GLYPH_FIRST + 1u;
-        while (value >= place) {
-            value -= place;
-            ++tile;
+    uint8_t i, y = panel_scroll + previous->y;
+    uint8_t x = previous->x;
+    for (i = 0; i < previous->height; ++i, ++y) {
+        uint8_t slot = y & (RING_ROWS - 1u);
+        if (panel_scroll != ui.scroll) {
+            bg_world_rows[slot] = 0xffu;
+        } else {
+            const uint8_t *tiles = row_tiles, *attrs = row_attrs;
+            if (y < UI_VIEW_ROWS && cached_surface_valid[y] &&
+                cached_surface_revision[y] == bg_revisions[slot]) {
+                tiles = cached_surface[y].tiles;
+                attrs = cached_surface[y].attrs;
+            } else {
+                fill_world_row(y, row_tiles, row_attrs);
+            }
+            hal_panel_row(x, slot, previous->width, &tiles[x], &attrs[x]);
         }
-        row_tiles[x++] = tile;
     }
 }
 
-static void draw_hud(const SimState *sim, uint8_t menu_rows, uint8_t threats)
+static void step_panel(uint8_t menu_rows)
 {
-    memset(row_tiles, ART_HUD_FILL, WORLD_W);
-    row_tiles[0] = ART_ICON_CASH;
-    decimal(1, 5, sim->cash, UINT16_MAX);
-    row_tiles[6] = ART_HUD_DIVIDER;
-    row_tiles[7] = ART_ICON_ORE;
-    decimal(8, 3, sim->extracted, 999);
-    row_tiles[11] = ART_HUD_DIVIDER;
-    row_tiles[12] = ART_ICON_CREW;
-    decimal(13, 2, sim->crew, 99);
-    row_tiles[15] = ART_HUD_DIVIDER;
-    row_tiles[16] = ART_ICON_THREAT;
-    decimal(17, 1, threats, 9);
-    row_tiles[19] = threats ? ART_HUD_ALERT : ART_HUD_EDGE;
-    hud_row(menu_rows);
-
-    memset(row_tiles, ART_HUD_FILL, WORLD_W);
-    row_tiles[0] = ART_ICON_POWER;
-    decimal(1, 2, sim->power, 99);
-    row_tiles[3] = glyph_tiles['/'];
-    decimal(4, 2, sim->demand, 99);
-    row_tiles[6] = ART_HUD_DIVIDER;
-    row_tiles[7] = ART_ICON_CLOCK;
-    decimal(8, 2, sim->fuel, 99);
-    row_tiles[10] = ART_HUD_DIVIDER;
-    row_tiles[11] = ART_ICON_ARROW;
-    decimal(12, 2, ui.y, 99);
-    row_tiles[14] = ART_HUD_DIVIDER;
-    row_tiles[15] = ART_ICON_WORK;
-    decimal(16, 2, sim->truck_load, 99);
-    row_tiles[19] = sim->debt ? ART_HUD_ALERT : ART_HUD_FILL;
-    hud_row(menu_rows + 1u);
+    uint8_t event;
+    if (!menu_rows) {
+        if (panel_phase == MINE_PANEL_HIDDEN) return;
+        event = MINE_PANEL_CLOSE;
+    } else if (panel_phase == MINE_PANEL_HIDDEN) {
+        event = MINE_PANEL_BEGIN;
+    } else if (panel_phase == MINE_PANEL_OPEN) {
+        return;
+    } else if (panel_hold) {
+        --panel_hold;
+        return;
+    } else {
+        event = MINE_PANEL_ADVANCE;
+    }
+    panel_phase = mine_fsm_next(MINE_FSM_PANEL, panel_phase, event);
+    panel_hold = 1;
 }
 
 static void sprite(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
 {
     uint8_t row = y - ui.scroll;
-    if (row >= visible_rows || sprite_lines[row] == SPRITES_PER_LINE) {
+    const PanelBounds *panel = &mine_panel_bounds[panel_phase];
+    /* A CGB BG pixel of color zero does not mask sprites even with priority. */
+    if (row >= UI_VIEW_ROWS || sprite_lines[row] == SPRITES_PER_LINE ||
+        ((uint8_t)(x - panel->x) < panel->width &&
+         (uint8_t)(row - panel->y) < panel->height)) {
         return;
     }
     ++sprite_lines[row];
@@ -504,18 +602,17 @@ void render_init(void)
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
+    hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
     hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
     hal_bg_palettes(ART_BG_PALETTE_COUNT, mine_bg_palettes);
     hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
     memset(bg_world_rows, 0xff, sizeof bg_world_rows);
     memset(cached_surface_valid, 0, sizeof cached_surface_valid);
-    memset(window_cache, 0xff, sizeof window_cache);
-    memset(glyph_tiles, ART_GLYPH_FIRST + 42u, sizeof glyph_tiles); /* '?' */
-    for (i = 0; mine_glyphs[i]; ++i) {
-        glyph_tiles[(uint8_t)mine_glyphs[i]] = ART_GLYPH_FIRST + i;
-    }
-    glyph_tiles[' '] = ART_HUD_FILL;
-    glyph_tiles['$'] = ART_ICON_CASH;
+    memset(panel_text, ' ', sizeof panel_text);
+    memset(panel_styles, 0, sizeof panel_styles);
+    panel_phase = mine_fsm_initial(MINE_FSM_PANEL);
+    panel_hold = panel_scroll = prepared_lines = 0;
+    hud_init();
     session = ui.session;
     previous_sprites = 0;
     for (i = 0; i < SPRITES; ++i) {
@@ -523,19 +620,59 @@ void render_init(void)
     }
 }
 
-void render_frame(void)
+uint8_t render_animating(void)
+{
+    return panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN;
+}
+
+static void preload_reveal_line(uint8_t previous, uint8_t menu_rows)
+{
+    uint8_t line = (panel_phase - MINE_PANEL_SEED) * 2u;
+    if (panel_phase == previous) ++line;
+    prepare_panel_text(line, 1u, menu_rows);
+}
+
+static void render_update(uint8_t redraw)
 {
     const SimState *sim = sim_state();
-    uint8_t menu_rows = ui_menu_rows();
-    uint8_t active_session = ui.session;
-
-    if (session != active_session) {
-        session = active_session;
+    uint8_t menu_rows = ui_menu_rows(), dirty_rows = 0;
+    uint8_t previous = panel_phase, camera_changed = panel_scroll != ui.scroll;
+    const PanelBounds *panel;
+    step_panel(menu_rows);
+    if (!redraw && panel_phase == previous) {
+        preload_reveal_line(previous, menu_rows);
+        return;
+    }
+    panel = &mine_panel_bounds[panel_phase];
+    const PanelBounds *prior_panel = &mine_panel_bounds[camera_changed ? MINE_PANEL_HIDDEN : previous];
+    if (camera_changed) restore_panel_rows(&mine_panel_bounds[previous]);
+    if (session != ui.session) {
+        session = ui.session;
         reset_seed_rows();
     }
-    visible_rows = UI_VIEW_ROWS - menu_rows;
-    draw_world();
-    draw_menu(menu_rows);
-    draw_hud(sim, menu_rows, draw_sprites(sim));
-    hal_view((ui.scroll & (RING_ROWS - 1u)) * TILE_PIXELS, visible_rows * TILE_PIXELS);
+    if (redraw) {
+        prepared_lines = 0;
+        draw_world(prior_panel);
+    }
+    if (!menu_rows && !camera_changed) restore_panel_rows(prior_panel);
+    if (panel_phase != previous || camera_changed) dirty_rows = 0xff;
+    if (panel_phase == MINE_PANEL_OPEN) {
+        dirty_rows |= prepare_panel_text(0, UI_MENU_MAX_ROWS, menu_rows);
+    }
+    draw_panel(panel, dirty_rows);
+    uint8_t threats = draw_sprites(sim);
+    if (redraw) hud_draw(sim, ui.y, threats);
+    panel_scroll = ui.scroll;
+    hal_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase);
+    if (render_animating()) preload_reveal_line(previous, menu_rows);
+}
+
+void render_frame(void)
+{
+    render_update(1);
+}
+
+void render_animate(void)
+{
+    render_update(0);
 }

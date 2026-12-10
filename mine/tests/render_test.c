@@ -5,6 +5,7 @@
 
 #include "art_assets.h"
 #include "fake_gbdk.h"
+#include "hal.h"
 #include "render.h"
 #include "sim_internal.h"
 #include "ui.h"
@@ -14,11 +15,29 @@ static uint8_t bg_tile(uint8_t x, uint8_t y)
     return fake_gbdk.bg_tiles[y & 31u][x];
 }
 
-static uint8_t font(char character)
+static void assert_pair(const uint8_t *pattern, char left, char right)
 {
-    const char *code = strchr(mine_glyphs, character);
-    assert(code != NULL);
-    return ART_GLYPH_FIRST + (uint8_t)(code - mine_glyphs);
+    assert(pattern[0] == 0 && pattern[1] == 0);
+    for (uint8_t row = 0; row < ART_PANEL_FONT_ROWS; ++row) {
+        uint8_t expected = (uint8_t)(mine_panel_font[left - ART_PANEL_FONT_FIRST][row] << 4)
+                         | mine_panel_font[right - ART_PANEL_FONT_FIRST][row];
+        assert(pattern[(row + 1u) * 2u] == expected);
+        assert(pattern[(row + 1u) * 2u + 1u] == expected);
+    }
+    assert(pattern[14] == 0 && pattern[15] == 0);
+}
+
+static void assert_panel_pair(uint8_t column, uint8_t row, char left, char right)
+{
+    uint8_t slot = (ui.scroll + row) & 31u;
+    assert(fake_gbdk.bg_attributes[slot][column] & 0x08u);
+    assert_pair(fake_gbdk.bg_data_bank_1[fake_gbdk.bg_tiles[slot][column]], left, right);
+}
+
+static void assert_hud_pair(uint8_t column, uint8_t row, char left, char right)
+{
+    assert(fake_gbdk.window_attributes[row][column] == (ART_P_HUD | 0x08u));
+    assert_pair(fake_gbdk.bg_data_bank_1[fake_gbdk.window_tiles[row][column]], left, right);
 }
 
 static const FakeSprite *find_sprite(uint8_t x, uint8_t y, uint8_t tile)
@@ -49,6 +68,15 @@ static void press(uint8_t keys)
     render_frame();
 }
 
+static void settle_panel(void)
+{
+    unsigned remaining = 6u;
+    while (render_animating()) {
+        assert(remaining-- > 0u);
+        render_frame();
+    }
+}
+
 static void carve_right(uint8_t y, uint8_t through)
 {
     while (world_shaft_bottom() < y) {
@@ -67,10 +95,10 @@ static void assert_view(void)
     assert(fake_gbdk.scroll_x == 0);
     assert(fake_gbdk.scroll_y == (uint8_t)((ui.scroll & 31u) * 8u));
     assert(fake_gbdk.window_x == 7);
-    assert(fake_gbdk.window_y == (UI_VIEW_ROWS - ui_menu_rows()) * 8u);
-    assert(fake_gbdk.window_tiles[ui_menu_rows()][0] == ART_ICON_CASH);
-    assert(fake_gbdk.window_tiles[ui_menu_rows() + 1u][0] == ART_ICON_POWER);
-    assert(fake_gbdk.window_attributes[ui_menu_rows()][0] == ART_P_HUD);
+    assert(fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
+    assert(fake_gbdk.window_tiles[0][0] == ART_ICON_CASH);
+    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
+    assert(fake_gbdk.window_attributes[0][0] == ART_P_HUD);
 }
 
 static void viewport(void)
@@ -81,6 +109,7 @@ static void viewport(void)
 
     begin();
     assert(memcmp(fake_gbdk.bg_data, mine_bg_tiles, sizeof mine_bg_tiles) == 0);
+    assert(memcmp(fake_gbdk.bg_data_bank_1, mine_panel_tiles, sizeof mine_panel_tiles) == 0);
     assert(memcmp(fake_gbdk.obj_data, mine_obj_tiles, sizeof mine_obj_tiles) == 0);
     assert(memcmp(fake_gbdk.bg_palettes, mine_bg_palettes, sizeof mine_bg_palettes) == 0);
     assert(memcmp(fake_gbdk.obj_palettes, mine_obj_palettes, sizeof mine_obj_palettes) == 0);
@@ -125,47 +154,89 @@ static void viewport(void)
     assert(bg_tile(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == ART_RAIL_LIT);
 }
 
+static void assert_panel_geometry(uint8_t phase)
+{
+    const PanelBounds *panel = &mine_panel_bounds[phase];
+    assert(mine_panel_phase == phase);
+    for (uint8_t y = 0; y < UI_VIEW_ROWS; ++y) {
+        uint8_t slot = (ui.scroll + y) & 31u;
+        for (uint8_t x = 0; x < WORLD_W; ++x) {
+            bool inside = x >= panel->x && x < panel->x + panel->width &&
+                          y >= panel->y && y < panel->y + panel->height;
+            assert((bool)(fake_gbdk.bg_attributes[slot][x] & 0x08u) == inside);
+        }
+    }
+    if (phase == MINE_PANEL_HIDDEN) return;
+    assert(panel->x * 2u + panel->width == WORLD_W);
+    assert(panel->y * 2u + panel->height == 18u);
+    assert(bg_tile(panel->x, ui.scroll + panel->y) == ART_PANEL_CORNER);
+    assert(bg_tile(panel->x + 1u, ui.scroll + panel->y) == ART_PANEL_HORIZONTAL);
+    assert(bg_tile(panel->x + panel->width - 1u, ui.scroll + panel->y) == ART_PANEL_CORNER);
+    assert(bg_tile(panel->x, ui.scroll + panel->y + panel->height - 1u) == ART_PANEL_CORNER);
+}
+
 static void overlays(void)
 {
     unsigned i;
     uint8_t x;
-    uint32_t writes;
+    uint32_t window_writes, bg_writes;
+    uint8_t original_tiles[32][32], original_attributes[32][32];
     begin();
+    memcpy(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles);
+    memcpy(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes);
+    window_writes = fake_gbdk.window_writes;
     press(UI_A);
     assert_view();
-    assert(fake_gbdk.window_tiles[0][0] == ART_PANEL_TITLE);
-    assert(fake_gbdk.window_tiles[0][1] == font('L'));
-    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_ARROW);
-    assert(fake_gbdk.window_attributes[1][8] == ART_P_PANEL);
+    for (uint8_t phase = MINE_PANEL_SEED; phase < MINE_PANEL_OPEN; ++phase) {
+        assert_panel_geometry(phase);
+        render_frame();
+        assert_panel_geometry(phase);
+        render_frame();
+    }
+    assert_panel_geometry(MINE_PANEL_OPEN);
+    assert(!render_animating());
+    assert(bg_tile(2, 7) == ART_PANEL_FOCUS);
+    const char *title = ui_menu_line(0);
+    assert_panel_pair(3, 6, title[0], title[1]);
+    assert((fake_gbdk.bg_attributes[7][8] & 7u) == ART_P_PANEL);
     assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
-    writes = fake_gbdk.window_writes;
+    bg_writes = fake_gbdk.bg_writes;
     render_frame();
-    assert(fake_gbdk.window_writes == writes);
+    assert(fake_gbdk.bg_writes == bg_writes);
     press(UI_DOWN);
-    assert(fake_gbdk.window_tiles[2][0] == ART_ICON_ARROW);
-    assert(fake_gbdk.window_attributes[2][8] == ART_P_PANEL);
-    assert(fake_gbdk.window_attributes[1][8] != ART_P_PANEL);
+    assert(bg_tile(2, 8) == ART_PANEL_FOCUS);
+    assert((fake_gbdk.bg_attributes[8][8] & 7u) == ART_P_PANEL);
+    assert((fake_gbdk.bg_attributes[7][8] & 7u) != ART_P_PANEL);
     press(UI_B);
     assert_view();
+    assert_panel_geometry(MINE_PANEL_HIDDEN);
+    assert(fake_gbdk.window_writes == window_writes);
+    assert(memcmp(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles) == 0);
+    assert(memcmp(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes) == 0);
 
     press(UI_SELECT);
     press(UI_A);
+    settle_panel();
     assert_view();
-    assert(fake_gbdk.window_y == 80);
+    assert_panel_geometry(MINE_PANEL_OPEN);
     assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
     press(UI_B);
     press(UI_B);
     assert_view();
 
     press(UI_START);
+    settle_panel();
     assert_view();
-    assert(fake_gbdk.window_tiles[0][1] == font('S')); /* Shift paused */
+    assert_panel_geometry(MINE_PANEL_OPEN);
+    title = ui_menu_line(0);
+    assert_panel_pair(3, 6, title[0], title[1]);
     press(UI_B);
 
     for (i = 0; i < WORLD_H; ++i) press(UI_DOWN);
     press(UI_A);
+    settle_panel();
     assert_view();
-    assert(ui.scroll > WORLD_H - UI_VIEW_ROWS);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS);
     assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
     press(UI_B);
     assert(ui.scroll == WORLD_H - UI_VIEW_ROWS);
@@ -182,14 +253,30 @@ static void overlays(void)
     ui.x = x;
     press(UI_A);
     press(UI_A);
+    settle_panel();
     assert_view();
     assert(ui_menu_rows() == UI_MENU_MAX_ROWS);
-    assert(fake_gbdk.window_tiles[1][19] == ART_PANEL_THUMB);
-    assert(fake_gbdk.window_tiles[4][19] == ART_PANEL_SCROLL);
-    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    assert(bg_tile(18, ui.scroll + 7u) == ART_PANEL_HANDLE);
+    assert(bg_tile(18, ui.scroll + 10u) == ART_PANEL_RAIL);
+    assert((bool)find_sprite(ui.x, ui.y, ART_S_CURSOR) ==
+           (ui.y - ui.scroll < 5 || ui.y - ui.scroll >= 13));
     for (i = 0; i < 4; ++i) press(UI_DOWN);
-    assert(fake_gbdk.window_tiles[4][19] == ART_PANEL_THUMB);
-    assert(fake_gbdk.window_tiles[4][0] == ART_ICON_ARROW);
+    assert(bg_tile(18, ui.scroll + 10u) == ART_PANEL_HANDLE);
+    assert(bg_tile(2, ui.scroll + 10u) == ART_PANEL_FOCUS);
+
+    /* A work site behind the box stays selected while other sprites keep
+     * their original positions and the selected reticle returns on close. */
+    begin();
+    ui.x = SHAFT_X;
+    ui.y = 8u;
+    render_frame();
+    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    press(UI_A);
+    settle_panel();
+    assert(!find_sprite(ui.x, ui.y, ART_S_CURSOR));
+    assert(find_sprite(WORLD_TRUCK_X, WORLD_SURFACE_Y, ART_S_TRUCK));
+    press(UI_B);
+    assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
 }
 
 static void site_updates(void)
@@ -308,12 +395,12 @@ static void freight_and_threats(void)
         if (entry->y == (8u + 2u) * 8u) ++line_sprites;
     }
     assert(line_sprites == 10);
-    assert(fake_gbdk.window_tiles[0][1] == font('6'));
-    assert(fake_gbdk.window_tiles[0][8] == font('9'));
-    assert(fake_gbdk.window_tiles[0][17] == font('3'));
+    assert_hud_pair(1u, 0u, ' ', '6');
+    assert_hud_pair(8u, 0u, '9', '9');
+    assert_hud_pair(18u, 0u, ' ', '3');
     assert(fake_gbdk.window_tiles[0][19] == ART_HUD_ALERT);
     assert(fake_gbdk.window_attributes[0][19] == ART_P_COPPER);
-    assert(fake_gbdk.window_tiles[1][8] == font('9'));
+    assert_hud_pair(7u, 1u, ' ', '9');
     assert(fake_gbdk.window_tiles[1][19] == ART_HUD_ALERT);
 
     mine_sim.lift.hp = 0;

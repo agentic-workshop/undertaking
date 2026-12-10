@@ -4,6 +4,8 @@
 
 ## Mine development revision
 
+The emulator-qualified presentation revision, `mine-panels@r1`, delivers [ONO-020](FEATURES/ONO-020-open-centred-brass-framed-menus-in-compact-pixel-type.md). The engraved window opens over the field, the HUD and menus share one font, and the runtime models the reveal. [Opening sequence](acceptance/mine-panels/animation/opening-contact-sheet.png) · [Qualification](acceptance/mine-panels/ONO-020.json)
+
 `mine-works@r1` comprises three packets. Construction and interface development can proceed in parallel. The integration packet binds the two to one tested native build.
 
 | Packet | Deliverable |

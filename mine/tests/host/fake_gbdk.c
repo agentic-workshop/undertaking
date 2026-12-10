@@ -37,8 +37,19 @@ void vsync(void) {
 }
 
 void set_bkg_data(uint8_t first, uint8_t count, const uint8_t *source) {
+    uint8_t (*bank)[16] = VBK_REG & 1u ? fake_gbdk.bg_data_bank_1 : fake_gbdk.bg_data;
     assert((unsigned)first + count <= 256u);
-    memcpy(&fake_gbdk.bg_data[first], source, (unsigned)count * 16u);
+    memcpy(&bank[first], source, (unsigned)count * 16u);
+}
+
+void set_bkg_1bpp_data(uint8_t first, uint8_t count, const uint8_t *source) {
+    uint8_t (*bank)[16] = VBK_REG & 1u ? fake_gbdk.bg_data_bank_1 : fake_gbdk.bg_data;
+    assert((unsigned)first + count <= 256u);
+    for (unsigned tile = first; tile < (unsigned)first + count; ++tile) {
+        for (unsigned i = 0; i < 16u; i += 2u) {
+            bank[tile][i] = bank[tile][i + 1u] = *source++;
+        }
+    }
 }
 
 void set_sprite_data(uint8_t first, uint8_t count, const uint8_t *source) {

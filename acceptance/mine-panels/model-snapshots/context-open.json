@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "definition_sha256": "fbb3f83e8d9b31552e594bafbe8e9127938a7286dd41f4f5118349608917bf2d",
+  "requested": {
+    "initial_seed": 20903,
+    "frame": 3758
+  },
+  "input": [
+    {
+      "first_frame": 3751,
+      "last_frame": 3751,
+      "buttons": [
+        "A"
+      ]
+    }
+  ],
+  "frame": 3758,
+  "seed": 20903,
+  "tick": 250,
+  "session": 1,
+  "session_counter": 1,
+  "world": {
+    "cash": 110,
+    "debt": 0,
+    "extracted": 26,
+    "sold": 18,
+    "revenue": 90,
+    "fuel_paid": 16,
+    "wages_paid": 8,
+    "spent": 0,
+    "power": 8,
+    "demand": 4,
+    "powered": 9,
+    "fuel": 6,
+    "wave": 0,
+    "crew": 1,
+    "machine_count": 3,
+    "steam_service": 1,
+    "freight_service": 1,
+    "labour_service": 1,
+    "crane_load": 0,
+    "crane_tier": 1,
+    "shaft_bottom": 8
+  },
+  "instances": {
+    "session": {
+      "machine": "MINE_FSM_MODE",
+      "state": "MINE_MODE_ACTIVE",
+      "state_code": 1,
+      "label": "Active",
+      "fields": {
+        "simulation_held": 1
+      }
+    },
+    "ui": {
+      "machine": "MINE_FSM_INTERACTION",
+      "state": "MINE_INTERACTION_CONTEXT",
+      "state_code": 1,
+      "label": "Context",
+      "fields": {
+        "x": 10,
+        "y": 4,
+        "selection": 0,
+        "order_kind": 9,
+        "order_price": 26,
+        "last_reason": 0,
+        "terrain": 5,
+        "building": 0,
+        "ore_tier": 0,
+        "ore_remaining": 0,
+        "lit": 1,
+        "lamp": 0,
+        "shaft_frontier": 0,
+        "tunnel_frontier": 0
+      }
+    },
+    "viewport": {
+      "machine": "MINE_FSM_VIEWPORT",
+      "state": "MINE_VIEWPORT_TOP",
+      "state_code": 0,
+      "label": "Top",
+      "fields": {
+        "scroll": 0,
+        "presented_scroll": 0,
+        "rows": 16
+      }
+    },
+    "research": {
+      "machine": "MINE_FSM_RESEARCH",
+      "state": "MINE_TECH_NONE",
+      "state_code": 0,
+      "label": "None",
+      "fields": {}
+    },
+    "panel": {
+      "machine": "MINE_FSM_PANEL",
+      "state": "MINE_PANEL_OPEN",
+      "state_code": 4,
+      "label": "Open",
+      "fields": {
+        "x_pixels": 8,
+        "y_pixels": 40,
+        "width_pixels": 144,
+        "height_pixels": 64,
+        "requested_menu_rows": 4,
+        "hud_wx_register": 7,
+        "hud_wy_register": 128
+      }
+    },
+    "cart:8": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 0,
+        "landing_open": 1,
+        "x": 10,
+        "y": 8,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 2
+      }
+    },
+    "cart:24": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 1,
+        "landing_open": 0,
+        "x": 10,
+        "y": 24,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:40": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 2,
+        "landing_open": 0,
+        "x": 10,
+        "y": 40,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:56": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 3,
+        "landing_open": 0,
+        "x": 10,
+        "y": 56,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "lift": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_RETURNING",
+      "state_code": 3,
+      "label": "Returning",
+      "fields": {
+        "x": 10,
+        "y": 8,
+        "load": 6,
+        "tier": 1,
+        "timer": 1,
+        "target": 4,
+        "hp": 20,
+        "max_hp": 20
+      }
+    },
+    "truck": {
+      "machine": "MINE_FSM_TRUCK",
+      "state": "MINE_TRUCK_DOCKED",
+      "state_code": 0,
+      "label": "Docked",
+      "fields": {
+        "load": 0,
+        "tier": 0,
+        "timer": 0
+      }
+    },
+    "drill:7,8": {
+      "machine": "MINE_FSM_DRILL",
+      "state": "MINE_DRILL_RUNNING",
+      "state_code": 1,
+      "label": "Running",
+      "fields": {
+        "connected": 1,
+        "ore_remaining": 22,
+        "slot": 2,
+        "x": 7,
+        "y": 8,
+        "kind": 1,
+        "hp": 12,
+        "max_hp": 12,
+        "timer": 16,
+        "ore": 2,
+        "powered": 1,
+        "tier": 1
+      }
+    },
+    "threat:0": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:1": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:2": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    }
+  },
+  "equipment": {
+    "8,4": {
+      "slot": 0,
+      "x": 8,
+      "y": 4,
+      "kind": 3,
+      "hp": 16,
+      "max_hp": 16,
+      "timer": 6,
+      "ore": 0,
+      "powered": 1,
+      "tier": 0
+    },
+    "11,4": {
+      "slot": 1,
+      "x": 11,
+      "y": 4,
+      "kind": 5,
+      "hp": 14,
+      "max_hp": 14,
+      "timer": 3,
+      "ore": 0,
+      "powered": 0,
+      "tier": 0
+    }
+  },
+  "last_construction_attempt": null
+}

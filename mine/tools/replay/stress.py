@@ -9,7 +9,10 @@ from io import BytesIO
 import json
 from pathlib import Path
 
-from native import BUILD_ACTIONS, MINE, Replay, digest, p95, require
+from PIL import ImageChops
+
+from native import (BUILD_ACTIONS, CONTEXT, FIELD, MINE, PANEL_PHASE_BOUNDS,
+                    PANEL_REVEAL_BUDGET, Replay, cursor_visible, digest, p95, require)
 
 FIXED_BANK_END = 0xD000
 MAX_OBJECTS = 40
@@ -27,11 +30,6 @@ STRESS_SEED = 2
 DRILL, RAIL, BOILER, TURRET = 1, 2, 3, 4
 HEAVY_DRILL, ARMOURED_LIFT = 6, 9
 SINK, TUNNEL, LAMP = 10, 11, 12
-CURSOR_MARKS = (
-    (0, 0, (216, 248, 248)), (7, 0, (216, 248, 248)),
-    (0, 7, (216, 248, 248)), (7, 7, (216, 248, 248)),
-    (1, 1, (144, 184, 224)), (6, 6, (144, 184, 224)),
-)
 POWERED_DEFENCE = (4, 7)
 LIFT_POWER = 1
 
@@ -63,11 +61,6 @@ def full_workload(state):
     )
 
 
-def cursor_visible(image, x, y, scroll):
-    return all(image.getpixel((x * 8 + dx, (y - scroll) * 8 + dy)) == color
-               for dx, dy, color in CURSOR_MARKS)
-
-
 class Stress(Replay):
     def __init__(self, rom, out):
         super().__init__(rom, rom.with_suffix(".noi"), out)
@@ -81,6 +74,9 @@ class Stress(Replay):
         self.stack_call_samples = 0
         self.vram_modes = Counter()
         self.vram_mode3_frames = []
+        self.pattern_modes = Counter()
+        self.pattern_mode3_frames = []
+        self.invalid_pattern_targets = []
         self.stack_probe_active = False
         self.workload_checkpoint = None
         self.gameplay_trace = None
@@ -93,6 +89,7 @@ class Stress(Replay):
         result = self.settle()
         self.button("", "release")
         self.settle()
+        self.settle_panel(self.frame_advance)
         return result
 
     def frame_advance(self, render=False):
@@ -115,6 +112,16 @@ class Stress(Replay):
         require(routine.count(pattern) == 1, "unexpected GBDK map write sequence")
         self.vram_write_pc = start + routine.index(pattern) + 7
         self.hook(self.vram_write_pc, self.observe_vram_write)
+
+        if self.floating_panel:
+            start = self.labels["_set_bkg_1bpp_data"]
+            routine = self.rom.read_bytes()[start:start + 96]
+            pattern = bytes.fromhex("f0 41 e6 02 20 fa 71 2c 70 23")
+            require(routine.count(pattern) == 1, "unexpected GBDK 1bpp tile write sequence")
+            first = start + routine.index(pattern) + 6
+            self.pattern_write_pcs = (first, first + 2)
+            for address in self.pattern_write_pcs:
+                self.hook(address, self.observe_pattern_write)
 
         prefixes = ("_sim_", "_world_", "_ui_", "_hal_", "_mine_fsm_")
         names = ("_render_frame", "_set_bkg_tiles", "_set_win_tiles", "_memcmp")
@@ -144,6 +151,19 @@ class Stress(Replay):
         if mode == 3:
             self.vram_mode3_frames.append(self.frame + 1)
 
+    def observe_pattern_write(self, _):
+        if not self.stack_probe_active:
+            return
+        registers = self.boy.register_file
+        target = registers.HL
+        if not 0x8000 <= target < 0x9800 or not self.boy.memory[0xFF40] & 0x80:
+            self.invalid_pattern_targets.append([self.frame + 1, hex(target)])
+        mode = self.boy.memory[0xFF41] & 3
+        self.pattern_modes[mode] += 1
+        self.observe_call_stack(None)
+        if mode == 3:
+            self.pattern_mode3_frames.append(self.frame + 1)
+
     def oam_counts(self):
         memory = self.boy.memory[0xFE00:0xFEA0]
         by_line = Counter()
@@ -164,7 +184,10 @@ class Stress(Replay):
                 "native field capture did not present the settled camera and HUD")
         path = self.out / file
         image.save(path)
-        return {"file": file, "sha256": digest(path), "frame": self.frame, **self.readings()}
+        capture = {"file": file, "sha256": digest(path), "frame": self.frame, **self.readings()}
+        if self.floating_panel:
+            capture["hud_text"] = self.verify_hud()
+        return capture
 
     def readings(self):
         state = self.previous
@@ -261,6 +284,62 @@ class Stress(Replay):
         self.frame, self.previous = frame, state
         self.last_tick_frame, self.continuous_idle = None, False
 
+    def panel_under_load(self):
+        for _ in range(2):
+            self.frame_advance(render=True)
+        require(self.ready() and full_workload(self.previous), "panel trial missed the full freight workload")
+        before, world = self.previous, self.topology()
+        baseline = self.boy.screen.image.convert("RGB")
+        start = self.frame
+        first_visible = None
+        samples = []
+        self.button("a", "open site panel during full freight workload")
+        for _ in range(PANEL_REVEAL_BUDGET):
+            self.frame_advance(render=True)
+            current = self.boy.screen.image.convert("RGB")
+            difference = ImageChops.difference(baseline, current).getbbox()
+            samples.append((self.panel_phase(), difference))
+            if difference and first_visible is None:
+                first_visible = self.frame - start
+            if self.ready() and self.previous.ui["interaction"] == CONTEXT and self.held:
+                self.button("", "release panel open")
+            if self.ready() and self.panel_phase() == 4 and difference == PANEL_PHASE_BOUNDS[-1]:
+                break
+        else:
+            raise AssertionError(f"full-workload panel did not settle within reveal budget: {samples}")
+        require(first_visible is not None and first_visible <= INPUT_BUDGET,
+                "full-workload panel did not respond within input budget")
+        require(all(bounds == PANEL_PHASE_BOUNDS[phase] for phase, bounds in samples[first_visible - 1:]),
+                f"full-workload reveal damaged pixels outside its staged bounds: {samples}")
+        self.no_order_effect(before, world, "opening panel with freight and threats active")
+        visible_frame = self.frame
+        opened_path = self.out / "bottom-full-workload-panel.png"
+        current.save(opened_path)
+        cancel_frame = self.frame
+        self.button("b", "cancel site panel under load")
+        for _ in range(INPUT_BUDGET):
+            self.frame_advance(render=True)
+            restored = self.boy.screen.image.convert("RGB")
+            if self.ready() and self.previous.ui["interaction"] == FIELD:
+                if self.held:
+                    self.button("", "release B")
+                if ImageChops.difference(baseline, restored).getbbox() is None:
+                    break
+        else:
+            raise AssertionError("B did not restore loaded freight pixels within the input budget")
+        self.no_order_effect(before, world, "cancelling panel with freight and threats active")
+        restored_path = self.out / "bottom-full-workload-restored.png"
+        restored.save(restored_path)
+        return {
+            "first_visible_lcd_frames": first_visible, "first_complete_lcd_frames": visible_frame - start,
+            "field_restored_lcd_frames": self.frame - cancel_frame,
+            "tick": before.mine["tick"], "camera": before.ui["scroll"], "outside_pixels_preserved": True,
+            "field_pixels_restored": True, "ledger_and_cargo_preserved": True,
+            "lcd_phase_samples": samples,
+            "captures": [{"file": path.name, "sha256": digest(path)}
+                         for path in (opened_path, restored_path)],
+        }
+
     def move(self, x, y):
         if y == SURFACE_Y and self.previous.ui["scroll"]:
             self.return_surface()
@@ -354,7 +433,7 @@ def choose_seed(replay):
     replay.tap("start", "pause to select seed 0002")
     replay.tap("down")
     replay.tap("a", "open seed editor")
-    draft = replay.read_window(1).removeprefix("SEED ").strip()
+    draft = replay.read_menu(1).removeprefix("SEED ").split()[0]
     require(len(draft) == 4 and all(digit in "0123456789ABCDEF" for digit in draft),
             f"could not read four-digit seed draft: {draft!r}")
     for index, (before, after) in enumerate(zip(draft, f"{STRESS_SEED:04X}")):
@@ -469,6 +548,18 @@ def save_report(replay, captures):
         "vram_map_writes": {"write_pc": hex(replay.vram_write_pc), "by_lcd_mode": vram_modes,
                             "mode_3_frames": replay.vram_mode3_frames},
     }
+    if replay.floating_panel:
+        report["budgets"]["full_workload_reveal_lcd_frames"] = PANEL_REVEAL_BUDGET
+        report["panel_during_full_workload"] = replay.loaded_panel
+        report["vram_pattern_writes"] = {
+            "write_pcs": [hex(address) for address in replay.pattern_write_pcs],
+            "by_lcd_mode": dict(sorted(replay.pattern_modes.items())),
+            "mode_3_frames": replay.pattern_mode3_frames, "invalid_targets": replay.invalid_pattern_targets,
+        }
+        report["verdicts"]["sampled_pattern_writes"] = (
+            bool(replay.pattern_modes) and not replay.pattern_mode3_frames and not replay.invalid_pattern_targets
+        )
+        report["verdicts"]["panel_during_full_workload"] = bool(replay.loaded_panel)
     path = replay.out / "stress-results.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
     evidence = {
@@ -486,7 +577,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=MINE / "build/ono-sendai-mine.gbc")
     parser.add_argument("--expected-sha256", required=True)
-    parser.add_argument("--out", type=Path, default=MINE.parent / "acceptance/mine-works/stress")
+    parser.add_argument("--out", type=Path, default=MINE / "build/playtest/stress")
     options = parser.parse_args()
     require(digest(options.rom) == options.expected_sha256, "ROM SHA-256 differs from stress candidate")
     replay = Stress(options.rom, options.out)
@@ -512,6 +603,8 @@ def main():
                 "stress did not commission all four nominal freight levels")
         replay.workload_checkpoint = {"frame": replay.frame, **asdict(replay.previous), "topology": topology}
         replay.branch_input("bottom_full_simultaneous", require_full=True)
+        if replay.floating_panel:
+            replay.loaded_panel = replay.panel_under_load()
         replay.cadence("bottom_full_registry", 64)
 
         replay.return_surface()

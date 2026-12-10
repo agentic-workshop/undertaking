@@ -4,6 +4,7 @@
 #include "fake_gbdk.h"
 #include "game.h"
 #include "gb/gb.h"
+#include "hal.h"
 #include "render.h"
 #include "scenario_checks.h"
 #include "ui.h"
@@ -40,6 +41,17 @@ static void check_lift(const SimState *state, const SimLift *before) {
     assert(state->lift.phase == before->phase && state->lift.timer == before->timer);
 }
 
+static void check_hud_pair(uint8_t x, uint8_t y, uint8_t left, uint8_t right) {
+    const uint8_t tile = fake_gbdk.window_tiles[y][x];
+    assert(fake_gbdk.window_attributes[y][x] == (ART_P_HUD | 8u));
+    for (unsigned row = 0; row < ART_PANEL_FONT_ROWS; ++row) {
+        const uint8_t pixels = (mine_panel_font[left - ART_PANEL_FONT_FIRST][row] << 4u) |
+                               mine_panel_font[right - ART_PANEL_FONT_FIRST][row];
+        assert(fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u)] == pixels);
+        assert(fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u) + 1u] == pixels);
+    }
+}
+
 static void contested_construction(const SimState *state) {
     move_to(SHAFT_X - 1u, WORLD_FIRST_LEVEL_Y);
     assert(state->lift.load && state->lift.phase == MINE_FREIGHT_RETURNING);
@@ -54,7 +66,7 @@ static void contested_construction(const SimState *state) {
     assert(world_building(ui.x, ui.y) == B_RAIL);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.last_reason == P_LOCKED);
-    assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), "NEEDS HAULAGE"));
+    assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), "NEEDS HAULAGE RESEARCH"));
     assert(sim_build(ui.x, ui.y, B_DRILL) == P_OCCUPIED);
     assert(sim_build(ui.x, ui.y, B_RAIL) == P_OCCUPIED);
     assert(state->cash == cash && state->spent == spent && state->machine_count == machine_count);
@@ -84,8 +96,8 @@ static void inject_interruptions(const SimState *state) {
     assert(state->fuel_paid > fuel && state->wages_paid > wages && state->cash < cash);
     render_frame();
     assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
-    assert(fake_gbdk.window_tiles[1][1] == ART_GLYPH_FIRST + 1u);
-    assert(fake_gbdk.window_tiles[1][2] == ART_GLYPH_FIRST + 1u);
+    check_hud_pair(1, 1, ' ', '0');
+    check_hud_pair(2, 1, '0', '/');
     checkpoint("steam-outage-held-lift-and-kept-paying-fuel-and-wages", state);
 
     SimCart carts[SIM_CART_COUNT];
@@ -161,12 +173,14 @@ static void paid_order_and_camera(const SimState *state) {
     assert(ui.interaction == MINE_INTERACTION_DISPATCH && ui.selection == 0);
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_STATUS);
-    assert(fake_gbdk.window_tiles[0][1] == ART_GLYPH_FIRST + 11u + 'M' - 'A');
-    assert(fake_gbdk.window_y == (UI_VIEW_ROWS - ui_menu_rows()) * 8u);
-    assert(ui.scroll > field_scroll && ui.y - ui.scroll < UI_VIEW_ROWS - ui_menu_rows());
     unsigned paused_tick = state->tick;
     for (unsigned i = 0; i < 25u; ++i) frame(0);
     assert(state->tick == paused_tick);
+    assert(mine_panel_phase == MINE_PANEL_OPEN);
+    assert(fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
+    assert(fake_gbdk.window_tiles[0][0] == ART_ICON_CASH);
+    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
+    assert(ui.scroll == field_scroll && fake_gbdk.scroll_y == (uint8_t)(field_scroll * 8u));
     printf("status-focus x=%u y=%u scroll=%u selection=%u wy=%u clock_frames=%u\n",
            ui.x, ui.y, ui.scroll, ui.selection, fake_gbdk.window_y, fake_gbdk.frames);
     press(J_B);

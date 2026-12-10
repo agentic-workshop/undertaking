@@ -136,15 +136,29 @@
     check(response.ok, `Build metadata is unavailable (HTTP ${response.status}).`);
     const data = await response.json();
     const isDigest = value => typeof value === "string" && /^[\da-f]{64}$/.test(value);
-    check(data?.schema_version === 1 && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
+    check([1, 2].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
       isDigest(data.fsm_sha256) &&
       Number.isInteger(data.rom_bytes) && data.rom_bytes >= 0x8000,
     "The preview returned an unsupported build identity.");
 
-    const { _mine_sim: sim, _ui: ui, _mine_window_y: windowTarget, _world_chosen_levels: levels,
+    const { _mine_sim: sim, _ui: ui, _mine_window_y: windowTarget, _mine_panel_phase: panelPhase,
+      _mine_view_scroll: viewScroll, _world_chosen_levels: levels,
       _vsync: waitStart, ".remove_VBL": waitEnd, s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
-    const regions = [[sim, simSize], [ui, uiFields.length], [windowTarget, 1], [levels, cartRows.length]]
-      .sort(([left], [right]) => left - right);
+    const regions = [[sim, simSize], [ui, uiFields.length], [windowTarget, 1], [levels, cartRows.length]];
+    let panels = [null];
+    if (data.schema_version === 2) {
+      regions.push([panelPhase, 1], [viewScroll, 1]);
+      const bounds = data.panel_bounds;
+      check(Array.isArray(bounds) && bounds.length === 5 && bounds.every((rect, phase) =>
+        Array.isArray(rect) && rect.length === 4 && rect.every(value => Number.isInteger(value) && value >= 0) &&
+        (phase === 0 ? rect.every(value => value === 0) :
+          rect[2] > 0 && rect[3] > 0 && rect[0] + rect[2] <= 20 && rect[1] + rect[3] <= 16)),
+      "The native panel bounds are outside the mine field.");
+      panels = [null, ...bounds.slice(1).map(([x, y, width, height]) => ({
+        left: x * 8, top: y * 8, right: (x + width) * 8, bottom: (y + height) * 8,
+      }))];
+    }
+    regions.sort(([left], [right]) => left - right);
     check([waitStart, waitEnd, dataStart, dataSize].every(Number.isInteger) &&
       waitStart >= 0x100 && waitStart < waitEnd && waitEnd <= 0x4000 &&
       dataStart >= wramStart && dataSize > 0 && dataStart + dataSize <= 0xd000 &&
@@ -153,7 +167,7 @@
         Number.isInteger(base) && base >= dataStart &&
         base + size <= (regions[index + 1]?.[0] ?? dataStart + dataSize)),
     "The linked symbols do not fit the native replay layout.");
-    return { ...data, sim, ui, windowTarget, levels, waitStart, waitEnd };
+    return { ...data, sim, ui, windowTarget, panelPhase, panels, viewScroll, levels, waitStart, waitEnd };
   }
 
   function settled(read, module, handle, build) {
@@ -204,10 +218,14 @@
       ((44 + mine.revenue - mine.cash - mine.spent - mine.fuel_paid - mine.wages_paid) & 0xffff) === 0,
     "The ore or cash ledger does not balance in the settled readback.");
     const expectedWindowY = read(build.windowTarget);
-    check(expectedWindowY <= 128 && expectedWindowY % 8 === 0,
+    const floating = build.schema_version === 2;
+    const phase = floating ? read(build.panelPhase) : 0;
+    const viewScroll = floating ? read(build.viewScroll) : null;
+    check(floating ? expectedWindowY === 128 && phase < build.panels.length && viewScroll <= 48 :
+      expectedWindowY <= 128 && expectedWindowY % 8 === 0,
       "The requested viewport is outside the native replay layout.");
     const display = { scrollY: read(0xff42), windowY: read(0xff4a), expectedWindowY, windowX: read(0xff4b),
-      lcdControl: read(0xff40), sprites: [] };
+      lcdControl: read(0xff40), viewScroll, panelPhase: phase, panel: build.panels[phase], sprites: [] };
     for (let address = 0xfe00; address < 0xfea0; address += 4) {
       const y = read(address);
       const x = read(address + 1);

@@ -1,0 +1,56 @@
+{
+  "feature_id": "ONO-020",
+  "gate": "MINE-FLOATING-UI",
+  "build": "mine-panels@r1",
+  "reviewer": "Codex independent code, framebuffer and evidence reviewer (panel_review)",
+  "verdict": "accepted",
+  "target": "Chromatic in CGB mode",
+  "rom_sha256": "91df14a710e3402166a6c1f2d53c3c3174285416d205f0b9000bdd284b1cd301",
+  "noi_sha256": "92692d0260d8f32ffbabf3a22ae08a6147baba40557c47d4c64f18cb7a4115f0",
+  "observations": [
+    "The textured brass frame expands from the centre in four visibly distinct sizes. A and Select first changed the picture at +3 LCD frames and finished at +11 and +9. B from the opening phase restored the field in three frames.",
+    "The final window occupies 144 by 64 pixels at x8 y40. The two-row HUD remains at y128. Menu and HUD both use 3 by 6 pixel glyph designs, four-pixel advance and an eight-pixel row pitch. The panel fits 30 text characters per row. The two entry tests each checked 5,760 menu text pixels and 1,856 HUD text pixels against native tile memory.",
+    "The integrated operator exercised site actions, Mine Office and Research through the keyboard in the visible in-app browser. Research displayed each equipment unlock, price and prerequisite availability beside the eye-level mine view. The four-stage reveal applies on entry from the field. Switching panels updates text progressively inside the open frame. Office to Economy first changed at +2 and completed at +9 LCD frames.",
+    "The deep-run stress replay held three enemies, active freight and 24 machines. A completed the panel in eleven frames. B restored the field in five. The 32 KiB ROM reproduced from clean inputs with 281 bytes free in fixed WRAM.",
+    "The two independent pad recordings reproduced 27 functional and 33 animation frames. Binjgb live and stepped freight replays passed on the same ROM with zero writes to emulator memory. A and Select can be cancelled while the lift holds ore, preserving the shift clock, site, cash and load.",
+    "All 15 host tests passed. The exhaustive fixture checked every modeled edge, and the production scenarios exercised all eight panel transitions. Negative checks include loss of steam cutoff, a missing shaft debit and a skipped reveal phase."
+  ],
+  "coverage": {
+    "branches": {
+      "count": 2086,
+      "covered": 1954
+    },
+    "lines": {
+      "count": 2863,
+      "covered": 2835
+    }
+  },
+  "validation": [
+    "make -C mine -j3 qualify",
+    "python3 mine/tools/model/replay.py --check",
+    "node --test mine/tests/preview/*.test.js",
+    "python3 -m unittest discover -s mine/tests/preview -p test_symbols.py",
+    "node mine/tests/preview/live-replay.mjs",
+    "node mine/tests/preview/handoff-replay.mjs"
+  ],
+  "physical_status": "Emulator and browser qualified. The Player 01 cartridge contains the preceding hardware-tested version.",
+  "evidence_sha256": {
+    "acceptance/mine-panels/integration/rom-identity.json": "7795ae23d1ef05a78777a40b0ef1bf9445a8e339cd4e691adbdd7b4ee0b1c15c",
+    "acceptance/mine-panels/integration/native-replay.json": "3b806c1f5956f66a248e7d4e2e08adc2c7422396c5056debe65f7a9ef308257f",
+    "acceptance/mine-panels/integration/independent-input-verification.json": "7fdbe98aa4d44d32cd07ad82096f8d4354ae394b15c94aee791c8640fd8c61eb",
+    "acceptance/mine-panels/integration/native-review.md": "4c8092d2cc0f752cce7e13ece700bf017614d8186e32d6046d7011bc02e02ddd",
+    "acceptance/mine-panels/animation/animation-results.json": "a086ed67109c64eca712dcb308eb2732eb0b134e4e97947cdb8317d8c5579af2",
+    "acceptance/mine-panels/animation/native-replay.json": "a40384e1e3383207af78673409d06347cabc2975c22b3874dd0aca66c85bb41d",
+    "acceptance/mine-panels/animation/independent-input-verification.json": "34878b31a791cdc9b58b502b0b809b88356c97541d6bb08d0d1220fad59ada18",
+    "acceptance/mine-panels/animation/opening-contact-sheet.png": "f31232aee03f1fb24df85bbcfae8f23d9974c79820a0031eb753af83e1141a3d",
+    "acceptance/mine-panels/art/native-art-review.png": "cc3764993dd047a41ebac3d51e53dd2840e5cde8b6182edf9a5533a04fa2324e",
+    "acceptance/mine-panels/stress/stress-results.json": "d998dcdb7274ef9f9aa7280e364c993996f37afbd689626cdc85f71a8ef41f45",
+    "acceptance/mine-panels/model/manifest.json": "efe73eb6cb6dc8bfaef7d72e70c9f8a047ca3958c2846e5d74ae81b0172eee85",
+    "acceptance/mine-panels/model/summary.json": "2d8cc0e09023d0db9665e7b445a255cbaa6d09b3705d5613333064cd373391c3",
+    "acceptance/mine-panels/model-snapshots/context-open.json": "83186f9747345fca9adcb51ce305611104cbf9e6b29cc69b90fd55391cee8d79",
+    "acceptance/mine-panels/coverage/gate.json": "8822b8994adda13b0291ed1d3bf3e62fc68ff008cc4c4b1d44cd37457a050bb9",
+    "acceptance/mine-panels/coverage/archive.json": "2569d3e8cdad4f785442c1ae2d8acadb0353e142675414348e98dc8eca6c738f",
+    "acceptance/mine-panels/browser/live-replay.json": "d10db909ef785d0e709386dd72ec39e2b3ac4e735cc7ed02597f056c7b97a505",
+    "acceptance/mine-panels/browser/handoff-replay.json": "808626bc6302c414f7b1dbce12fae7983258d9d0e9978f908a779e22b98885e8"
+  }
+}

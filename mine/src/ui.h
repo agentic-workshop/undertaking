@@ -12,7 +12,7 @@ enum {
 };
 
 #define UI_VIEW_ROWS 16u
-#define UI_MENU_WIDTH 18u
+#define UI_MENU_WIDTH 30u
 #define UI_MENU_MAX_ROWS 6u
 
 enum {

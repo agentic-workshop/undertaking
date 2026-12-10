@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { closeMineStatus, launchPreview, openMineStatus, restartShift, withReplay } from "./live-replay.mjs";
+import { closeMineStatus, launchPreview, panelOpening, restartShift, withReplay } from "./live-replay.mjs";
 
 const expectedStops = [
   { edge: [null, "drill", 18, 2], holders: { drill: [7, 8, 2] } },
@@ -19,8 +19,9 @@ const sameEdge = (edge, expected) => JSON.stringify(edgeKey(edge)) === JSON.stri
 const active = ({ state, id }) => id !== "sale" && ["active", "split", "unknown"].includes(state);
 
 async function runHandoff(url) {
-  return withReplay(url, async ({ document, emulator, hashes, read, readWord, snapshots, states,
-    errors, holds, handoffs, tracked, current, click, key, tap, until, advanceFrame, digest, memoryWrites, runCalls }) => {
+  return withReplay(url, async replay => {
+    const { document, emulator, hashes, read, readWord, snapshots, states,
+      errors, holds, handoffs, tracked, current, click, key, tap, until, advanceFrame, digest, memoryWrites, runCalls } = replay;
     const byId = (id) => document.getElementById(id);
     const markers = () => byId("ore-overlay").querySelectorAll("[data-holder]");
     const location = () => byId("ore-location").textContent;
@@ -44,7 +45,10 @@ async function runHandoff(url) {
       assert.deepEqual([+screenX, +screenY], expectedPoint, `${holder} marker projection`);
       assert.equal(parseFloat(node.style.left), expectedPoint[0] * 100 / 160);
       assert.equal(parseFloat(node.style.top), expectedPoint[1] * 100 / 144);
-      assert(+screenY >= 0 && +screenY + 8 <= display().display.windowY, `${holder} marker overlaps the HUD`);
+      const { windowY, panel } = display().display;
+      assert(+screenY >= 0 && +screenY + 8 <= windowY, `${holder} marker overlaps the HUD`);
+      assert(!panel || +screenY + 8 <= panel.top || +screenY >= panel.bottom ||
+        +screenX + 8 <= panel.left || +screenX >= panel.right, `${holder} marker overlaps the panel`);
       assert.equal(state, "certain");
       assert.match(location(), new RegExp(`\\b${quantity}\\b`));
       assert.equal(presentation, "sprite", `${holder} was rendered as a site`);
@@ -192,34 +196,36 @@ async function runHandoff(url) {
     const [drillMarker] = markers();
     const returned = measureMarker(drillMarker, "drill", [freshLoad.source.x, freshLoad.source.y, tracked().load.quantity]);
 
-    const settledStatus = () => until(({ ui, display }) => display.windowY === 80 &&
-      display.windowY === display.expectedWindowY && display.scrollY === (ui.scroll % 32) * 8,
-    "the native six-row status overlay settles");
+    const inspectStatus = () => tap("z", ({ ui }) => ui.interaction === 5, "A opens Mine Status");
     for (let row = current().ui.y + 1; row <= 19; row++) {
       await tap("ArrowDown", ({ ui }) => ui.y === row, `move the reticle to row ${row}`);
     }
-    assert.equal(markers().length, 1, "the source left the field before the menu opened");
-    const pannedMenu = await openMineStatus(tap);
-    assert(pannedMenu.paused);
-    await settledStatus();
-    assert.equal(markers().length, 0, "marker outlived the camera adjustment for the menu");
-    const hiddenInMenu = location();
-    assert.match(hiddenInMenu, /above the view|behind the cartridge menu/i);
-    assert.equal(buttonEnabled("step-mode"), false, "step mode trapped native menu navigation");
-    await closeMineStatus(tap);
-    await until(() => markers().length === 1, "marker returns after native menu cancellation");
-
-    key("keydown", "ArrowUp");
-    await until(({ ui }) => ui.y <= 8, "shift the native cursor back to the source gallery");
-    key("keyup", "ArrowUp");
-    const menu = await openMineStatus(tap);
-    const compact = await settledStatus();
-    assert.equal(markers().length, 1, "visible ore marker was hidden above the compact menu");
+    assert.equal(markers().length, 1, "the source left the field before the Office opened");
+    const { frames: visibleReveal } = await panelOpening(replay, "Shift", ({ ui }) => ui.interaction === 9);
+    assert.deepEqual(visibleReveal.map(({ holders }) => holders), [["drill"], ["drill"], ["drill"], ["drill"]]);
+    const openStatus = await inspectStatus();
+    assert(openStatus.paused);
+    assert.equal(markers().length, 1, "the panel hid the visible drill above its frame");
     const statusMarker = measureMarker(markers()[0], "drill",
       [freshLoad.source.x, freshLoad.source.y, tracked().load.quantity]);
     assert.equal(buttonEnabled("step-mode"), false, "step mode trapped native menu navigation");
-    const nativeMenu = { tick: menu.mine.tick, hiddenInMenu, location: location(),
-      windowY: compact.display.windowY, statusMarker };
+    await closeMineStatus(tap);
+    await until(({ display }) => display.panelPhase === 0, "the Office closes");
+
+    key("keydown", "ArrowUp");
+    await until(({ ui }) => ui.scroll === 0, "shift the native cursor and camera to the surface");
+    key("keyup", "ArrowUp");
+    await until(() => markers().length === 1, "marker returns to the surface camera");
+    const { frames: coveredReveal } = await panelOpening(replay, "Shift", ({ ui }) => ui.interaction === 9);
+    assert.deepEqual(coveredReveal.map(({ holders }) => holders), [["drill"], [], [], []],
+      "the drill remains visible beside the smallest phase and disappears once covered");
+    const coveredStatus = await inspectStatus();
+    assert.equal(markers().length, 0, "the drill highlight overlaps the panel");
+    const hiddenInMenu = location();
+    assert.match(hiddenInMenu, /behind the cartridge menu/i);
+    assert.equal(buttonEnabled("step-mode"), false, "step mode trapped native menu navigation");
+    const nativeMenu = { visibleReveal, coveredReveal, statusMarker, hiddenInMenu,
+      visibleAtTick: openStatus.mine.tick, hiddenAtTick: coveredStatus.mine.tick };
     await closeMineStatus(tap);
     await until(() => markers().length === 1, "marker returns after native menu cancellation");
 
@@ -277,7 +283,7 @@ async function runHandoff(url) {
     }
 
     return {
-      feature: "ONO-019",
+      feature: "ONO-020",
       result: "pass",
       tester: "Codex handoff-preview replay",
       environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },

@@ -14,9 +14,9 @@ int main(void) {
     assert(fake_gbdk.bg_writes == 2 && VBK_REG == 0);
     hal_enable();
     assert(LCDC_REG & 0x80u);
-    hal_view(8, 128);
-    assert(SCY_REG == 0);
+    hal_view(33, 128, 1);
+    assert(SCY_REG == 0 && mine_panel_phase == 0);
     hal_vsync();
-    assert(SCY_REG == 8 && WY_REG == 128);
+    assert(SCY_REG == 8 && WY_REG == 128 && mine_panel_phase == 1 && mine_view_scroll == 33);
     return 0;
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the coverage CLI against failing fixtures and seeded runtime mutations."""
 
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -79,8 +80,36 @@ def scenario_mutation(target, fixture, source_file, original, changed, name, exp
     return {"source": source_file, "before": original, "after": changed, "verdict": verdict}
 
 
+def host_mutation(target, source_file, original, changed, name, expected):
+    scripts = stage_runner(target)
+    shutil.copytree(ROOT / "src", target / "src")
+    shutil.copytree(ROOT / "tests/host", target / "tests/host",
+                    ignore=shutil.ignore_patterns("*_test.c"))
+    shutil.copy2(ROOT / "tests/host/panel_model_test.c", target / "tests/host/panel_model_test.c")
+    shutil.copytree(ROOT / "tests/scenarios", target / "tests/scenarios")
+    shutil.copy2(TOOLS / "inventory.json", scripts / "inventory.json")
+    path = target / source_file
+    source = path.read_text()
+    if source.count(original) != 1:
+        raise RuntimeError(f"review and update {name} for {source_file}")
+    path.write_text(source.replace(original, changed))
+    verdict = run_rejection(target, name, expected)
+    return {"source": source_file, "before": original, "after": changed, "verdict": verdict}
+
+
+def source_hashes():
+    paths = [path for path in (ROOT / "src").rglob("*") if path.is_file()]
+    paths.extend(path for path in (ROOT / "tests").rglob("*")
+                 if path.is_file() and (path.suffix == ".h" or path.name.endswith("_test.c")
+                                        or (path.is_relative_to(ROOT / "tests/host") and path.suffix == ".c")))
+    paths.extend((TOOLS / "run.py", TOOLS / "inventory.json", TOOLS / "verify.py"))
+    return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(paths)}
+
+
 def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
+    inputs = source_hashes()
     receipt = EVIDENCE / "results.json"
     receipt.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory(prefix="mine-coverage-guards-") as folder:
@@ -100,6 +129,16 @@ def main():
             "    if (kind != B_SINK) sim_spend(cost);\n    if (kind == B_TUNNEL)", name,
             ["pilot-exhausted-and-settled", "state->cash == cash - price"],
         )
+        name = "panel-skipped-phase-mutation"
+        results[name] = host_mutation(
+            target / name, "src/fsm.def",
+            "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_UNFOLD",
+            "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_EXPAND", name,
+            ["panel_model_test", "Assertion"],
+        )
+        if source_hashes() != inputs:
+            raise RuntimeError("verification inputs changed during run; rerun with stable inputs")
+        results["input_sha256"] = inputs
         receipt.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
 
 

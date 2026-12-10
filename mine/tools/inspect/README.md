@@ -34,10 +34,18 @@ identifies a reusable threat slot. The snapshot also records the effective
 seed, capture frame, simulation tick, session ordinal, raw game session counter,
 shaft bottom, landing availability, and the input schedule. The UI record
 includes the selected order kind and price, light and lamp status, and whether
-the cursor is at a shaft or tunnel frontier. The seed and session can change through a confirmed
-restart. Game codes in context fields use [sim.h](../../src/sim.h),
+the cursor is at a shaft or tunnel frontier. The seed and session can change
+through a confirmed restart. Game codes in context fields use [sim.h](../../src/sim.h),
 [world.h](../../src/world.h) and the owning production module. Cart and
 threat target indexes refer to equipment slots where applicable.
+
+The `panel` instance reports the reveal phase committed at VBlank and its
+left, top, width and height in screen pixels. All four bounds are zero when
+hidden. The requested menu row count comes from the current UI state. It can
+change one frame before the committed phase. For example, the press frame can
+already report a contextual menu request while the panel remains hidden.
+The viewport instance includes the requested and VBlank-committed scroll
+offsets in tile rows. The fixed two-row HUD remains visible at WX 7 and WY 128.
 
 Construction runs within one frame, so the graph marks its last observed
 result as history. The existing host trace hook supplies its transition,
@@ -46,7 +54,7 @@ pre-order cash, project spending and shaft bottom at that transition. A confirme
 restart starts a new construction history.
 The JSON reports `null` when the current session has no completed attempt.
 
-The canonical [state machine reference](../../../references/mine-works-state-machine.md)
+The [state machine reference](../../../references/mine-panels-state-machine.md)
 explains tick order, cross-machine links and transition guards. See the
-[snapshot evidence](../../../acceptance/mine-works/model-snapshots/README.md)
-for reproduced captures.
+[panel snapshots](../../../acceptance/mine-panels/model-snapshots/README.md)
+for captured reveal and cancellation frames.

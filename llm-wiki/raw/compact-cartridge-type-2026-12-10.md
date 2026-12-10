@@ -1,0 +1,7 @@
+# Compact cartridge lettering experiment
+
+**Source and scope** · Original Project Ono Sendai artwork and local GBDK asset export, 2026-12-10. The input specifies 95 printable ASCII glyphs, with six rows of three pixels each. Capital letters generally use five rows, and the sixth can carry a descender. Each glyph advances four pixels. Two glyphs and their tracking columns therefore fit an eight-pixel-wide CGB pattern.
+
+The menu experiment used 15 text tiles across and reserved separate cells for its frame and focus marker. That leaves 30 characters on one line. At one glyph per tile the same 15 text tiles would hold 15 characters. Tracking, glyph form and baseline all come from the same source when the HUD and a menu draw the same digit. Check a digit pair under both palettes at native size. [Editable glyphs](../../mine/assets/panel-font.txt) · [Panel tile source](../../mine/assets/panel.txt) · [Asset encoder](../../mine/tools/art/export.py)
+
+The CGB background map chooses tile-data bank, palette and flip per cell. Reusing a corner pattern with X and Y flips and paired text in a separate tile-data bank makes a small framed panel possible while keeping the world and HUD available. Font cells and border patterns share the final display, and each still consumes part of the map and pattern budget. [Platform source notes](platform-references-2026-12-10.md) · [Editable art inventory](../../mine/assets/README.md)

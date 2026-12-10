@@ -47,6 +47,23 @@ MODELS = (
 )
 TAP_BUDGET = 6
 INTERVAL_BUDGET = 24
+PANEL_REVEAL_BUDGET = 12
+PANEL_PHASE_BOUNDS = (
+    None, (64, 64, 96, 80), (40, 56, 120, 88),
+    (24, 48, 136, 96), (8, 40, 152, 104),
+)
+PANEL_TEXT_X, PANEL_TEXT_Y = 3, 6
+PANEL_TEXT_TILES, PANEL_TEXT_ROWS = 15, 6
+PANEL_FIRST_TEXT_TILE = 16
+PANEL_TILE_MASK = 0x88  # CGB bank 1 and priority over scene objects
+PANEL_FOCUS_TILE = 6
+HUD_TEXT_SPANS = (((1, 3), (6, 4), (11, 4), (16, 3)),
+                  ((1, 3), (5, 4), (10, 4), (15, 4)))
+CURSOR_MARKS = (
+    (0, 0, (216, 248, 248)), (7, 0, (216, 248, 248)),
+    (0, 7, (216, 248, 248)), (7, 7, (216, 248, 248)),
+    (1, 1, (144, 184, 224)), (6, 6, (144, 184, 224)),
+)
 FIELD, CONTEXT, BUILD, TECH, INFO, STATUS, CONFIRM_BUILD, CONFIRM_TECH, CONFIRM_REPAIR, DISPATCH, CONFIRM_SITE = range(11)
 BUILD_ACTIONS = (
     "CLEAR", "DRILL", "RAIL", "BOILER", "TURRET", "CRANE", "HEAVY DRILL",
@@ -77,6 +94,11 @@ def symbols(path):
 def p95(values):
     ordered = sorted(values)
     return ordered[ceil(len(ordered) * 0.95) - 1] if ordered else None
+
+
+def cursor_visible(image, x, y, scroll):
+    return all(image.getpixel((x * 8 + dx, (y - scroll) * 8 + dy)) == color
+               for dx, dy, color in CURSOR_MARKS)
 
 
 @dataclass
@@ -125,12 +147,20 @@ class Replay:
         self.menu_focus_tile = None
         self.wait_start = self.labels["_vsync"]
         self.wait_end = self.labels[".remove_VBL"]
-        glyph_base = self.labels["_mine_bg_tiles"]
-        glyph_end = self.labels["_mine_bg_palettes"]
-        self.glyph_start = (glyph_end - glyph_base) // 16 - 50
-        self.glyphs = bytes(self.read("_mine_glyphs", 50)).decode("ascii")
-        require(self.glyph_start >= 1 and self.glyphs.startswith(" 0123456789ABC"),
-                "same-build glyph symbols did not describe the expected font")
+        self.floating_panel = "_mine_panel_phase" in self.labels
+        if self.floating_panel:
+            font = self.read("_mine_panel_font", 95 * 6)
+            self.panel_glyphs = {tuple(font[index:index + 6]): chr(32 + index // 6)
+                                 for index in range(0, len(font), 6)}
+            require(len(self.panel_glyphs) == 95, "two compact glyphs use the same pixel pattern")
+        else:
+            glyph_base = self.labels["_mine_bg_tiles"]
+            glyph_end = self.labels["_mine_bg_palettes"]
+            self.glyph_start = (glyph_end - glyph_base) // 16 - 50
+            self.glyphs = bytes(self.read("_mine_glyphs", 50)).decode("ascii")
+            require(self.glyph_start >= 1 and self.glyphs.startswith(" 0123456789ABC"),
+                    "same-build glyph symbols did not describe the expected font")
+        self.previous_panel_phase = 0
         definition_path = MINE / "src/fsm.def"
         self.definition_sha = digest(definition_path)
         self.model = load_definition(definition_path.read_text())
@@ -302,6 +332,10 @@ class Replay:
         require(self.boy.tick(1, render, False), "PyBoy stopped")
         self.frame += 1
         registers = self.boy.register_file
+        if self.floating_panel and (self.previous or self.ready()):
+            phase = self.panel_phase()
+            self.compare("MINE_FSM_PANEL", self.previous_panel_phase, phase)
+            self.previous_panel_phase = phase
         if self.frame >= 65 and registers.SP >= 0xC000:
             self.min_stack = min(self.min_stack, registers.SP)
         if self.ready() and self.boy.memory[self.labels["_ui"] + 8]:
@@ -333,21 +367,27 @@ class Replay:
     def tap(self, button, label=None, measure=False):
         require(self.ready() and not self.held, f"pad tap issued amid unfinished update: {label}")
         before_image = None
+        before_panel = None
         if measure:
             for _ in range(2):
                 self.frame_advance(render=True)
             while not self.ready():
                 self.frame_advance(render=True)
             before_image = self.pixel_hash()
+            if self.floating_panel:
+                before_panel = self.pixel_hash(PANEL_PHASE_BOUNDS[-1])
         state = self.previous
         before = self.frame
         samples = []
+        panel_samples = []
         self.button(button, label or f"press {button.upper()}")
 
         def advance_sample():
             self.frame_advance(render=measure)
             if measure:
                 samples.append(self.pixel_hash())
+                if self.floating_panel:
+                    panel_samples.append(self.pixel_hash(PANEL_PHASE_BOUNDS[-1]))
 
         advance_sample()
         for _ in range(160):
@@ -364,6 +404,7 @@ class Replay:
             advance_sample()
         while not self.ready():
             advance_sample()
+        self.settle_panel(advance_sample)
         if measure:
             after_image = samples[-1]
             stable_after = None
@@ -380,20 +421,52 @@ class Replay:
             elif (state.ui["mode"] != 1 or result.ui["mode"] != 1 or
                   state.ui["interaction"] or result.ui["interaction"]):
                 group = "panel"
+            kind = group
+            if group == "panel":
+                was_menu = state.ui["mode"] != 1 or bool(state.ui["interaction"])
+                is_menu = result.ui["mode"] != 1 or bool(result.ui["interaction"])
+                if not was_menu:
+                    kind = "opening"
+                elif not is_menu:
+                    kind = "closing"
+                elif button in ("up", "down") and state.ui["selection"] != result.ui["selection"]:
+                    kind = "focus"
+                else:
+                    kind = "redraw"
+            panel_change = None
+            if before_panel is not None and before_panel != panel_samples[-1]:
+                panel_change = next(index for index, sample in enumerate(panel_samples, 1)
+                                    if sample != before_panel)
             self.button_times.append({
                 "case": self.case, "action": label, "button": button,
-                "group": group,
+                "group": group, "kind": kind,
                 "start_frame": before, "post_action_vsync_wait_frames": settled,
                 "tick": state.mine["tick"], "scroll": state.ui["scroll"],
                 "machines": state.mine["machine_count"], "hostiles": state.hostiles(),
                 "first_pixel_change_frames": first_change,
+                "first_panel_pixel_change_frames": panel_change,
                 "first_complete_matching_frame": stable_after,
                 "complete_frame_within_budget": None if stable_after is None else stable_after <= TAP_BUDGET,
             })
         return result
 
-    def pixel_hash(self):
-        return sha256(self.boy.screen.image.tobytes()).hexdigest()
+    def pixel_hash(self, bounds=None):
+        image = self.boy.screen.image
+        return sha256((image.crop(bounds) if bounds else image).tobytes()).hexdigest()
+
+    def panel_phase(self):
+        return self.read("_mine_panel_phase", 1)[0] if self.floating_panel else 0
+
+    def settle_panel(self, advance):
+        if not self.floating_panel:
+            return
+        ui = self.previous.ui
+        expected = 4 if ui["interaction"] != FIELD or ui["mode"] != 1 else 0
+        for _ in range(PANEL_REVEAL_BUDGET + 1):
+            if self.ready() and self.panel_phase() == expected:
+                return
+            advance()
+        raise AssertionError(f"panel did not reach phase {expected} at emulator frame {self.frame}")
 
     def follow(self, axis, coordinate):
         require(axis in ("x", "y"), "invalid movement axis")
@@ -436,6 +509,75 @@ class Replay:
             else " " for tile in tiles
         ).strip()
 
+    def panel_map(self, x, y, count=1, bank=0):
+        row = (self.boy.memory[0xFF42] // 8 + y) & 31
+        start = 0x9800 + row * 32 + x
+        return self.boy.memory[bank, start:start + count]
+
+    def compact_tile(self, tile):
+        start = 0x9000 + (tile if tile < 128 else tile - 256) * 16
+        return self.boy.memory[1, start:start + 16]
+
+    def decode_compact_tile(self, tile):
+        pattern = self.compact_tile(tile)
+        ink_rows = [pattern[offset] & pattern[offset + 1] for offset in range(2, 14, 2)]
+        characters = []
+        for shift in (4, 0):
+            glyph = tuple((byte >> shift) & 0xF for byte in ink_rows)
+            require(glyph in self.panel_glyphs, f"unknown compact glyph on tile {tile}: {glyph}")
+            characters.append(self.panel_glyphs[glyph])
+        return "".join(characters)
+
+    def hud_span(self, row, x, count, bank=0):
+        start = 0x9C00 + row * 32 + x
+        return self.boy.memory[bank, start:start + count]
+
+    def read_hud(self):
+        result = []
+        for row, spans in enumerate(HUD_TEXT_SPANS):
+            cells = []
+            for x, count in spans:
+                tiles = self.hud_span(row, x, count)
+                attrs = self.hud_span(row, x, count, bank=1)
+                require(all(attr & 8 for attr in attrs), "HUD text is missing its compact tile bank")
+                cells.append("".join(self.decode_compact_tile(tile) for tile in tiles).strip())
+            result.append(cells)
+        return result
+
+    def verify_hud(self):
+        text = self.read_hud()
+        state = self.previous
+        ledger = state.mine
+        threats = sum(enemy["kind"] != 0 for enemy in state.enemies)
+        expected = [
+            [f'{ledger["cash"]:05}', f'ORE {min(ledger["extracted"], 999):03}',
+             f'CREW {min(ledger["crew"], 99):02}', f"FOES {threats}"],
+            [f'{min(ledger["power"], 99):02}/{min(ledger["demand"], 99):02}',
+             f'FUEL {min(ledger["fuel"], 99):02}', f'DEPTH {state.ui["y"]:02}',
+             f'LOAD {min(ledger["truck_load"], 99):02}'],
+        ]
+        require(text == expected, f"compact HUD text does not match the cartridge state: {text} != {expected}")
+        return text
+
+    def read_menu(self, row, trim=True):
+        if not self.floating_panel:
+            return self.read_window(row)
+        y = PANEL_TEXT_Y + row
+        tiles = self.panel_map(PANEL_TEXT_X, y, PANEL_TEXT_TILES)
+        attributes = self.panel_map(PANEL_TEXT_X, y, PANEL_TEXT_TILES, bank=1)
+        require(all(attr & PANEL_TILE_MASK == PANEL_TILE_MASK for attr in attributes),
+                f"panel text row {row} missing priority or pattern bank")
+        text = "".join(self.decode_compact_tile(tile) if tile >= PANEL_FIRST_TEXT_TILE else "  "
+                       for tile in tiles)
+        return text.strip() if trim else text
+
+    def focused_menu_rows(self):
+        if self.floating_panel:
+            return [row for row in range(1, 5)
+                    if self.panel_map(2, PANEL_TEXT_Y + row) == [PANEL_FOCUS_TILE]]
+        return [row for row in range(1, 5)
+                if self.boy.memory[0x9C00 + row * 32] == self.menu_focus_tile]
+
     def screen(self, name, title):
         self.frame_advance(render=True)
         self.frame_advance(render=True)
@@ -458,12 +600,31 @@ class Replay:
             require(capture["SCY"] == (ui["scroll"] % 32) * 8 and capture["WX"] == 7,
                     f"incorrect hardware camera or window coordinate in {name}")
             cursor_y = (ui["y"] - ui["scroll"]) * 8
-            require(oam and oam[0][:3] == [0, ui["x"] * 8, cursor_y] and cursor_y + 8 <= capture["WY"],
-                    f"focused cell is covered or missing in {name}")
-        if not ui["interaction"] and ui["mode"] == 1:
+            covered = False
+            if self.floating_panel:
+                cursor_x = ui["x"] * 8
+                x0, y0, x1, y1 = PANEL_PHASE_BOUNDS[-1]
+                covered = bool(ui["interaction"] and x0 <= cursor_x < x1 and y0 <= cursor_y < y1)
+                capture["selected_cell_inside_panel"] = covered
+                capture["reticle_pixels_visible"] = cursor_visible(native, ui["x"], ui["y"], ui["scroll"])
+                if not covered:
+                    require(capture["reticle_pixels_visible"], f"visible reticle pixels missing in {name}")
+            if not covered:
+                require(oam and oam[0][:3] == [0, ui["x"] * 8, cursor_y] and cursor_y + 8 <= capture["WY"],
+                        f"focused cell is covered or missing in {name}")
+        if self.floating_panel:
+            capture["panel_phase"] = self.panel_phase()
+            require(capture["WY"] == 128 and capture["WX"] == 7, f"fixed HUD moved in {name}")
+            capture["hud_text"] = self.verify_hud()
+            if capture["panel_phase"] == 4:
+                capture["menu_text"] = self.menu_text()
+        if (self.floating_panel or not ui["interaction"]) and ui["mode"] == 1:
             require(capture["WY"] == 128, f"incorrect HUD placement in {name}")
-            hud = self.boy.memory[0x9C00 + 32 + 12:0x9C00 + 32 + 14]
-            capture["hud_depth"] = int("".join(self.glyphs[tile - self.glyph_start] for tile in hud))
+            if self.floating_panel:
+                capture["hud_depth"] = int(capture["hud_text"][1][2].removeprefix("DEPTH "))
+            else:
+                hud = self.boy.memory[0x9C00 + 32 + 12:0x9C00 + 32 + 14]
+                capture["hud_depth"] = int("".join(self.glyphs[tile - self.glyph_start] for tile in hud))
             require(capture["hud_depth"] == ui["y"], "fixed HUD shows the wrong cursor depth")
         self.captures.append(capture)
         return capture
@@ -476,16 +637,16 @@ class Replay:
         print(f"{name}: frame {self.frame}, tick {self.previous.mine['tick']}")
 
     def menu_text(self):
-        return [self.read_window(row) for row in range(16)]
+        return [self.read_menu(row) for row in range(PANEL_TEXT_ROWS if self.floating_panel else 16)]
 
     def choose(self, name, choices=7):
-        require(self.menu_focus_tile is not None, "menu focus marker is unknown")
+        require(self.floating_panel or self.menu_focus_tile is not None, "menu focus marker is unknown")
         for _ in range(choices):
-            marked = [row for row in range(1, 5) if self.boy.memory[0x9C00 + row * 32] == self.menu_focus_tile]
+            marked = self.focused_menu_rows()
             require(len(marked) == 1, f"overlay did not draw one focused option: {self.menu_text()}")
             row, = marked
-            label = self.read_window(row).lstrip(">+*!- ")
-            if re.match(rf"^{re.escape(name)}(?: +[$0-9]|$)", label):
+            label = self.read_menu(row).lstrip(">+*!- ")
+            if re.match(rf"^{re.escape(name)}(?: {{2,}}| +[$0-9]|$)", label):
                 return
             self.tap("down", f"move menu selection toward {name}", measure=True)
         raise AssertionError(f"{name} missing at cursor {self.previous.ui}: {self.menu_text()}")
@@ -494,11 +655,10 @@ class Replay:
         state = self.tap(button, label, measure=True)
         require(state.ui["interaction"] == interaction, f"{label} opened the wrong panel")
         require(state.ui["selection"] == focus, f"{label} did not restore its expected focus")
-        marker = self.boy.memory[0x9C00 + (focus + 1) * 32]
-        if self.menu_focus_tile is None:
-            require(marker != self.boy.memory[0x9C00], "panel focus and title have identical markers")
-            self.menu_focus_tile = marker
-        require(marker == self.menu_focus_tile, f"{label} did not draw its primary action as focused")
+        if not self.floating_panel and self.menu_focus_tile is None:
+            self.menu_focus_tile = self.boy.memory[0x9C00 + (focus + 1) * 32]
+            require(self.menu_focus_tile != self.boy.memory[0x9C00], "panel focus and title have identical markers")
+        require(self.focused_menu_rows() == [focus + 1], f"{label} did not draw its primary action as focused")
         return state
 
     def activate(self, name, expected):
@@ -528,7 +688,7 @@ class Replay:
                 "surface order did not return the camera and cursor")
 
     def quote(self, name, price):
-        title, line = self.read_window(0), self.read_window(1)
+        title, line = self.read_menu(0), self.read_menu(1, trim=False)
         require(title == "PLACE ORDER?" and re.fullmatch(rf"{re.escape(name)} +\$?{price}", line),
                 f"confirmation did not quote {name} at {price}: {(title, line)}")
 
@@ -565,6 +725,10 @@ class Replay:
         require(result.ui["interaction"] == expected, f"confirmation missing for {name}: {self.menu_text()}")
         self.no_order_effect(before, world, "review")
         self.quote(name, price)
+        if self.floating_panel and choice == 11 and y in (20, 24) and not world["chosen_levels"][1]:
+            alternate = 44 - y
+            require(self.read_menu(3) == f"LANDING {y} / CLOSES DEPTH {alternate}",
+                    f"first excavation did not explain the locked landing: {self.menu_text()}")
         if image:
             self.screen(*image)
         if cancel:
@@ -581,7 +745,9 @@ class Replay:
         result = self.tap("a", f"commit {name.lower()} at {x},{y}", measure=True)
         require(result.ui["interaction"] == FIELD and result.mine["spent"] == before.mine["spent"] + price
                 and result.mine["cash"] == before.mine["cash"] - price,
-                f"{name} did not commit at its listed price {price}: {result.mine}")
+                f"{name} did not commit at its listed price {price}: interaction {result.ui['interaction']}, "
+                f"cash {before.mine['cash']} to {result.mine['cash']}, spent {before.mine['spent']} to "
+                f"{result.mine['spent']}, tick {before.mine['tick']} to {result.mine['tick']}")
         self.orders.append({**record, "result": "built", "charge": price, "commit_frame": self.frame})
         self.verify_construction(choice, x, y, world)
         self.compare(MODELS[7], 0, 1, "paid placement and inspected site", edge_id="construction_commit")
@@ -662,7 +828,7 @@ class Replay:
                 "repair lost cargo, used the wrong cost or failed to restore condition")
         return restored
 
-    def save(self, failure):
+    def save(self, failure, contact_sheet=True):
         if self.steps:
             self.steps[-1]["frames"] = self.frame - self.steps[-1]["frame"]
         rom = self.rom.read_bytes()
@@ -722,7 +888,10 @@ class Replay:
             report = "\n".join(lines) + "\n"
             trace_matches(self.model, report)
             (self.out / "observed-model.trace").write_text(report)
-        self.contact_sheet()
+        manifest = {"schema_version": 1, "definition_sha256": self.definition_sha, **asdict(self.model)}
+        (self.out / "transition-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        if contact_sheet:
+            self.contact_sheet()
 
     def contact_sheet(self):
         if not self.captures:
@@ -764,13 +933,19 @@ def starter_sale(replay, showcase=True):
         replay.open_panel("select", DISPATCH, "open mine office")
         replay.screen("02a-mine-office", "Mine Office at the same cursor as the lift")
         replay.activate("ECONOMY", STATUS)
-        replay.tap("right", "open production page", measure=True)
-        require(replay.read_window(0).startswith("PRODUCTION") and replay.read_window(2) == "SOLD 6",
-                "first sale missing from production page")
-        replay.tap("right", "open accounts page", measure=True)
-        require(replay.read_window(0).startswith("ACCOUNTS")
-                and " ".join(replay.read_window(1).split()) in ("SALES 30", "SALES $30"),
-                "first sale missing from accounts page")
+        if replay.floating_panel:
+            require(replay.read_menu(0).startswith("MINE STATUS"), "mine office did not open the status page")
+            replay.tap("right", "open accounts page", measure=True)
+            require(replay.read_menu(0).startswith("ACCOUNTS") and "SOLD 6" in replay.read_menu(1)
+                    and "ORE SALES $30" in replay.read_menu(2), "first sale missing from accounts page")
+        else:
+            replay.tap("right", "open production page", measure=True)
+            require(replay.read_menu(0).startswith("PRODUCTION") and replay.read_menu(2) == "SOLD 6",
+                    "first sale missing from production page")
+            replay.tap("right", "open accounts page", measure=True)
+            require(replay.read_menu(0).startswith("ACCOUNTS")
+                    and " ".join(replay.read_menu(1).split()) in ("SALES 30", "SALES $30"),
+                    "first sale missing from accounts page")
         replay.screen("02-first-sale-accounts", "Accounts after the starter sale")
         replay.close_menus()
 
@@ -790,7 +965,7 @@ def starter(replay):
     require(moved.ui["x"] == 11, "right did not move the cursor exactly one cell")
     replay.tap("left", "cursor returns to shaft", measure=True)
     replay.inspect()
-    require(replay.read_window(0) == "LIFT" and replay.read_window(3).startswith("HP "),
+    require(replay.read_menu(0).startswith("LIFT") and replay.read_menu(3).startswith("HP "),
             "starting lift cannot be inspected")
     state = replay.previous
     replay.wait_frames(32)
@@ -839,7 +1014,7 @@ def build_east(replay):
     replay.follow("y", 8)
     replay.screen("03-shaft-before", "The starter shaft ends at depth 8")
     replay.open_panel("a", CONTEXT, "show orders at the starter shaft tip")
-    require(replay.read_window(0) == "SHAFT TIP", "shaft context used the wrong heading")
+    require(replay.read_menu(0).startswith("SHAFT TIP"), "shaft context used the wrong heading")
     replay.screen("03a-shaft-orders", "Contextual SINK order and price at the shaft tip")
     replay.close_menus()
     replay.build(10, price=8, cancel=True, image=("04-sink-confirmation", "Sink quote before cancellation"))
@@ -848,7 +1023,7 @@ def build_east(replay):
     replay.follow("x", 11)
     replay.screen("06-gallery-before", "East gallery before any excavation")
     replay.open_panel("a", CONTEXT, "show orders at the sealed east face")
-    require(replay.read_window(0) == "DIG FACE", "east focus was not a dig face")
+    require(replay.read_menu(0).startswith("DIG FACE"), "east focus was not a dig face")
     replay.screen("06a-dig-face-orders", "The east rock face offers a TUNNEL order")
     replay.close_menus()
     replay.build(11, price=2, cancel=True, cancel_with_office=True)
@@ -870,7 +1045,7 @@ def build_east(replay):
     replay.check("paid east gallery connected with lamp, rail and drill", topology=True)
     replay.screen("09-gallery-after", "East tunnel lit and connected to the new drill")
     replay.open_panel("a", CONTEXT, "show orders on the working drill")
-    require(replay.read_window(0) == "DRILL" and replay.read_window(1).startswith("HEAVY DRILL"),
+    require(replay.read_menu(0).startswith("DRILL") and replay.read_menu(1).startswith("HEAVY DRILL"),
             "working drill did not offer its upgrade")
     replay.screen("09a-working-drill-orders", "Working drill foregrounds its upgrade")
     replay.close_menus()
@@ -888,7 +1063,7 @@ def research_and_defence(replay):
     replay.check("enemy damaged the east drill")
     replay.screen("12-attack-new-drill", "An enemy attacks the newly built eastern drill")
     replay.open_panel("a", CONTEXT, "show orders on the damaged drill")
-    require(replay.read_window(1).startswith("REPAIR"), "damaged drill did not prioritise repair")
+    require(replay.read_menu(1).startswith("REPAIR"), "damaged drill did not prioritise repair")
     replay.screen("12a-damaged-drill-orders", "Damaged drill foregrounds REPAIR")
     replay.close_menus()
     replay.follow("x", 13)
@@ -905,18 +1080,20 @@ def research_and_defence(replay):
 
 
 def replay_same_seed(replay, world, capture=False):
-    prior = replay.previous
-    prior_world = replay.topology()
     replay.case = "repeat seed through the pad"
-    state = replay.tap("start", "pause shift", measure=True)
-    require(state.ui["mode"] == 2 and replay.read_window(0) == "SHIFT PAUSED", "start did not pause")
+    prior = replay.tap("start", "pause shift", measure=True)
+    prior_world = replay.topology()
+    require(prior.ui["mode"] == 2 and replay.read_menu(0) == "SHIFT PAUSED", "start did not pause")
     replay.tap("down")
     state = replay.tap("a", "enter seed editor", measure=True)
-    require(state.ui["mode"] == 3 and replay.read_window(1) != "SEED 51A7", "new shift did not offer a fresh seed")
+    require(state.ui["mode"] == 3 and not replay.read_menu(1).startswith("SEED 51A7"),
+            "new shift did not offer a fresh seed")
     replay.tap("select", "copy the active seed", measure=True)
-    require(replay.read_window(1) == "SEED 51A7", "pad did not copy the current seed")
+    require(replay.read_menu(1).startswith("SEED 51A7"), "pad did not copy the current seed")
     state = replay.tap("a", "review restart", measure=True)
-    require(state.ui["mode"] == 4 and state.mine == prior.mine, "review changed the live shift")
+    require(state.ui["mode"] == 4 and state.mine == prior.mine,
+            f"review changed the live shift: mode {state.ui['mode']}, tick {prior.mine['tick']} to "
+            f"{state.mine['tick']}, differing fields {sorted(key for key in prior.mine if prior.mine[key] != state.mine[key])}")
     if capture:
         replay.tap("b", "cancel restart review", measure=True)
         require(replay.previous.ui["mode"] == 3, "B did not return to the seed editor")
@@ -970,7 +1147,10 @@ def bottom_camera(replay):
     require(replay.previous.ui["y"] == 63, "cursor passed bottom bound")
     replay.screen("19-bottom-limit", "Bottom viewport and fixed HUD")
     replay.open_panel("a", CONTEXT, "open site actions at bottom")
-    require(replay.previous.ui["scroll"] > 48, "bottom panel did not retain the focused cell")
+    if replay.floating_panel:
+        require(replay.previous.ui["scroll"] == 48, "opening the panel shifted the bottom field")
+    else:
+        require(replay.previous.ui["scroll"] > 48, "bottom panel did not retain the focused cell")
     replay.screen("20-bottom-overlay", "Context panel keeps the bottom cell visible")
     replay.close_menus()
     require(replay.previous.ui["scroll"] == 48, "closing the panel did not restore field scroll")

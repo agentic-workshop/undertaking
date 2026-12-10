@@ -29,7 +29,7 @@ The fixed-width section is 20 columns by 64 rows. During field play the screen s
 
 The mine starts with a surface plant and one short, lit pilot drift. Each additional shaft section, tunnel cell, lamp, rail and machine is a separate paid installation. A lamp shares its site with a rail or machine and lights nearby excavated cells on that side of the shaft. The same seed supports different mining plans.
 
-All orders can be issued with these controls. Menus pause the simulation and keep the cursor on its site. Unavailable actions state a reason such as missing rail, insufficient cash or a research prerequisite.
+All orders can be issued with these controls. Selecting a site or opening the Mine Office raises a centred window with a short visible opening animation. Engraved corners and a brass edge frame the menu. All menu text and field HUD figures use the same compact pixel font at the same size. The mine is visible around the window, with the HUD below. A focus marker identifies the current row and prices align in a column. Menus pause the simulation and preserve the selected site. Unavailable actions state a reason such as missing rail, insufficient cash or a research prerequisite. [Floating menu packet](FEATURES/ONO-020-open-centred-brass-framed-menus-in-compact-pixel-type.md)
 
 ## Cartridge build and acceptance
 

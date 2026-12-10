@@ -3,6 +3,7 @@
     "src/fsm.c",
     "src/game.c",
     "src/hal.c",
+    "src/hud.c",
     "src/main.c",
     "src/placement.c",
     "src/render.c",
@@ -19,13 +20,16 @@
     "src/fsm.h",
     "src/game.h",
     "src/hal.h",
+    "src/hud.h",
     "src/render.h",
     "src/sim.h",
     "src/sim_internal.h",
     "src/ui.h",
     "src/world.h"
   ],
-  "asset_data": ["src/art_assets.c"],
+  "asset_data": [
+    "src/art_assets.c"
+  ],
   "scenarios": [
     "tests/scenarios/deep_exchange_test.c",
     "tests/scenarios/development_test.c",

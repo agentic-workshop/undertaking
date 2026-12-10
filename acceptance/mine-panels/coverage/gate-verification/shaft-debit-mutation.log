@@ -1,0 +1,17 @@
+Assertion failed: (state->cash == cash - price && state->spent == spent + price), function build, file development_test.c, line 84.
+FAIL command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-0dsmpkq7/shaft-debit-mutation/build/coverage/executables/02_development_test
+PASS tests/host/hal_test.c
+PASS tests/host/panel_model_test.c
+entry=16 phase=1 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=1 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=2 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=2 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=3 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=3 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=4 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=4 cancelled=1 tick=87 held_ore=6 cash=38
+plan=west seed=3 drill=(5,20) geology=e0b14b7a site=4d847e82
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=11 x=9 y=20 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=3 x=7 y=4 reason=LOW CASH cash=44 spent=0
+pilot-exhausted-and-settled tick=489 cash=234 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0

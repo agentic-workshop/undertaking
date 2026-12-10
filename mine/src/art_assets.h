@@ -53,6 +53,17 @@ enum MineObjTile {
     ART_OBJ_COUNT
 };
 
+/* Panel frame and text occupy CGB VRAM bank 1. Text tiles start at slot 16. */
+enum MinePanelTile {
+    ART_PANEL_CORNER, ART_PANEL_HORIZONTAL, ART_PANEL_VERTICAL, ART_PANEL_EMPTY,
+    ART_PANEL_RAIL, ART_PANEL_HANDLE, ART_PANEL_FOCUS, ART_PANEL_FRAME_COUNT
+};
+
+enum {
+    ART_PANEL_TEXT_FIRST = 16,
+    ART_PANEL_FONT_FIRST = 32, ART_PANEL_FONT_COUNT = 95, ART_PANEL_FONT_ROWS = 6
+};
+
 extern const uint8_t mine_bg_tiles[ART_BG_COUNT * 16];
 extern const uint8_t mine_obj_tiles[ART_OBJ_COUNT * 16];
 extern const uint16_t mine_bg_palettes[ART_BG_PALETTE_COUNT * 4];
@@ -60,5 +71,8 @@ extern const uint16_t mine_obj_palettes[ART_OBJ_PALETTE_COUNT * 4];
 extern const uint8_t mine_bg_default_palettes[ART_BG_COUNT];
 extern const uint8_t mine_obj_default_palettes[ART_OBJ_COUNT];
 extern const char mine_glyphs[51];
+extern const uint8_t mine_panel_tiles[ART_PANEL_FRAME_COUNT * 16];
+/* Bits 3 to 1 hold the glyph and bit 0 is the tracking pixel. */
+extern const uint8_t mine_panel_font[ART_PANEL_FONT_COUNT][ART_PANEL_FONT_ROWS];
 
 #endif

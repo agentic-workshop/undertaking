@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 MINE = Path(__file__).resolve().parents[2]
 SCENES = ("surface", "active-gallery", "threatened-depth", "crowded-scanline", "site-palette")
 SOURCES = (
-    "art_assets", "fsm", "hal", "placement", "render", "sim", "sim_combat",
+    "art_assets", "fsm", "hal", "hud", "placement", "render", "sim", "sim_combat",
     "sim_freight", "sim_research", "ui", "world",
 )
 

@@ -31,10 +31,16 @@ static void start(void)
 
 static void pane(const char *title, uint8_t rows)
 {
+    char positioned[UI_MENU_WIDTH + 1u];
     uint8_t row;
 
     assert(ui_paused() && ui_menu_rows() == rows && rows <= UI_MENU_MAX_ROWS);
-    assert(ui.y >= ui.scroll && ui.y - ui.scroll < UI_VIEW_ROWS - rows);
+    assert(ui.y >= ui.scroll && ui.y - ui.scroll < UI_VIEW_ROWS);
+    if (ui.mode == MINE_MODE_ACTIVE &&
+        (ui.interaction == MINE_INTERACTION_CONTEXT || ui.interaction == MINE_INTERACTION_BUILD)) {
+        snprintf(positioned, sizeof positioned, "%-17sX %u DEPTH %u", title, ui.x, ui.y);
+        title = positioned;
+    }
     assert(!strcmp(ui_menu_line(0), title));
     assert(ui_menu_style(0) == UI_ROW_TITLE);
     assert(ui_menu_style(rows - 1u) & UI_ROW_GUIDE);
@@ -46,7 +52,8 @@ static void label(uint8_t row, const char *name, uint8_t cost)
 {
     char formatted[UI_MENU_WIDTH + 1u];
     if (cost) {
-        snprintf(formatted, sizeof formatted, "%-14s$%u", name, cost);
+        snprintf(formatted, sizeof formatted, "%-*s$%u",
+                 (int)UI_MENU_WIDTH - (cost < 10u ? 2 : cost < 100u ? 3 : 4), name, cost);
         assert(!strcmp(ui_menu_line(row), formatted));
     } else {
         assert(!strcmp(ui_menu_line(row), name));
@@ -123,10 +130,10 @@ static void viewport(void)
     tap(UI_A);
     pane("ROCK", 3u);
     focused(1u, "INFO", 0);
-    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS + 3u);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS);
     tap(UI_A);
-    pane("ROCK", 6u);
-    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS + 6u && ui.viewport == MINE_VIEWPORT_BOTTOM);
+    pane("ROCK", 4u);
+    assert(ui.scroll == WORLD_H - UI_VIEW_ROWS && ui.viewport == MINE_VIEWPORT_BOTTOM);
     tap(UI_B);
     focused(1u, "INFO", 0);
     tap(UI_B);
@@ -160,13 +167,13 @@ static void information(void)
     start();
     tap(UI_A);
     pane("LIFT", 4u);
-    denial(P_LOCKED, "NEEDS ARMOUR");
+    denial(P_LOCKED, "NEEDS ARMOUR RESEARCH");
     assert(ui.interaction == MINE_INTERACTION_CONTEXT);
     select_last();
     focused(2u, "INFO", 0);
     tap(UI_A);
     pane("LIFT", 6u);
-    label(4u, "LOAD 0", 0);
+    label(4u, "ORE LOAD 0", 0);
     tap(UI_B);
     focused(2u, "INFO", 0);
     tap(UI_B);
@@ -175,7 +182,8 @@ static void information(void)
     tap(UI_A);
     pane("TRUCK", 3u);
     tap(UI_A);
-    label(3u, "LOAD 0", 0);
+    pane("TRUCK", 5u);
+    label(3u, "ORE LOAD 0", 0);
     tap(UI_SELECT);
     pane("MINE OFFICE", 5u);
     tap(UI_SELECT);
@@ -185,7 +193,7 @@ static void information(void)
     tap(UI_A);
     pane("BOILER", 3u);
     tap(UI_A);
-    label(4u, "LOAD 0 NO STEAM", 0);
+    label(4u, "LOAD 0           STEAM OFF", 0);
     tap(UI_B);
     tap(UI_B);
 
@@ -193,19 +201,29 @@ static void information(void)
     pane("MINE OFFICE", 5u);
     label(2u, "RESEARCH", 0);
     tap(UI_A);
-    pane("MINE STATUS   1/3", 6u);
-    label(1u, "CASH $44", 0);
-    label(3u, "CREW OFF DEBT 0", 0);
-    label(4u, "WAVE 0 FOES 0", 0);
+    pane("MINE STATUS                1/2", 6u);
+    label(1u, "CASH $44         FUEL 0", 0);
+    label(2u, "STEAM 0/0        CREW OFF", 0);
+    label(3u, "WAVE 0           HOSTILES 0", 0);
+    label(4u, "LIFT LOAD 0      TRUCK LOAD 0", 0);
     tap(UI_RIGHT);
-    pane("PRODUCTION    2/3", 6u);
-    label(2u, "SOLD 0", 0);
-    tap(UI_RIGHT);
-    pane("ACCOUNTS      3/3", 6u);
-    label(2u, "WAGES $0", 0);
+    pane("ACCOUNTS                   2/2", 6u);
+    label(1u, "ORE MINED 0      SOLD 0", 0);
+    label(2u, "ORE SALES $0     WAGES $0", 0);
+    label(3u, "COAL PAID $0     ORDERS $0", 0);
+    label(4u, "TOTAL DEBT $0", 0);
+    mine_sim.extracted = UINT16_MAX;
+    mine_sim.sold = UINT16_MAX;
+    mine_sim.revenue = UINT16_MAX;
+    mine_sim.wages_paid = UINT16_MAX;
+    mine_sim.fuel_paid = UINT16_MAX;
+    mine_sim.spent = UINT16_MAX;
+    label(1u, "ORE MINED 65535  SOLD 65535", 0);
+    label(2u, "ORE SALES $65535 WAGES $65535", 0);
+    label(3u, "COAL PAID $65535 ORDERS $65535", 0);
     tap(UI_RIGHT);
     tap(UI_LEFT);
-    pane("ACCOUNTS      3/3", 6u);
+    pane("ACCOUNTS                   2/2", 6u);
     tap(UI_B);
     focused(1u, "ECONOMY", 0);
     tap(UI_B);
@@ -283,7 +301,7 @@ static void excavation_and_build(void)
 
     tap(UI_A);
     pane("RAIL", 4u);
-    denial(P_LOCKED, "NEEDS HAULAGE");
+    denial(P_LOCKED, "NEEDS HAULAGE RESEARCH");
     tap(UI_B);
 
     reach(drill, y);
@@ -299,7 +317,7 @@ static void excavation_and_build(void)
     assert(world_building(drill, y) == B_DRILL && !ui_paused());
     tap(UI_A);
     pane("DRILL", 5u);
-    denial(P_LOCKED, "NEEDS EXTRACTION");
+    denial(P_LOCKED, "NEEDS EXTRACTION RESEARCH");
     tap(UI_B);
 }
 
@@ -329,11 +347,48 @@ static void scrolling_options(void)
     assert(ui_menu_style(4u) & UI_ROW_THUMB);
     tap(UI_UP);
     focused(4u, "HEAVY DRILL", sim_build_price(x, y, B_HEAVY_DRILL));
-    denial(P_LOCKED, "NEEDS EXTRACTION");
+    denial(P_LOCKED, "NEEDS EXTRACTION RESEARCH");
     tap(UI_DOWN);
     tap(UI_DOWN);
     focused(1u, "RAIL", sim_build_price(x, y, B_RAIL));
-    denial(P_ROUTE, "NEEDS ROUTE");
+    denial(P_ROUTE, "NEEDS ROUTE TO SHAFT");
+    tap(UI_B);
+    tap(UI_B);
+}
+
+static void landing_quote(void)
+{
+    const uint8_t x = SHAFT_X + 1u;
+    const uint8_t deep = WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE;
+    const uint8_t shallow = deep - WORLD_SHALLOW_OFFSET;
+    uint16_t cash;
+
+    start();
+    mine_sim.cash = 500u;
+    while (world_shaft_bottom() < deep)
+        assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
+    cash = sim_state()->cash;
+    reach(x, shallow);
+    tap(UI_A);
+    tap(UI_A);
+    pane("PLACE ORDER?", 5u);
+    label(3u, "LANDING 20 / CLOSES DEPTH 24", 0);
+    tap(UI_B);
+    tap(UI_B);
+    assert(!world_level_chosen(1u) && sim_state()->cash == cash);
+    assert(world_tunnel_frontier(x, shallow) && world_tunnel_frontier(x, deep));
+    reach(x, deep);
+    tap(UI_A);
+    tap(UI_A);
+    pane("PLACE ORDER?", 5u);
+    label(3u, "LANDING 24 / CLOSES DEPTH 20", 0);
+    tap(UI_A);
+    assert(world_level_chosen(1u) && world_level_y(1u) == deep);
+    assert(!world_tunnel_frontier(x, shallow));
+    reach(SHAFT_X - 1u, deep);
+    tap(UI_A);
+    tap(UI_A);
+    pane("PLACE ORDER?", 4u);
     tap(UI_B);
     tap(UI_B);
 }
@@ -349,12 +404,12 @@ static void research_orders(void)
     tap(UI_A);
     pane("RESEARCH", 6u);
     tap(UI_UP);
-    denial(P_LOCKED, "NEEDS EXTRACTION");
+    denial(P_LOCKED, "NEEDS EXTRACTION RESEARCH");
     tap(UI_UP);
-    denial(P_LOCKED, "NEEDS HAULAGE");
+    denial(P_LOCKED, "NEEDS HAULAGE RESEARCH");
     tap(UI_DOWN);
     tap(UI_DOWN);
-    focused(1u, "HAULAGE", sim_research_cost(SIM_HAULAGE));
+    focused(1u, "HAULAGE     FAST CART", sim_research_cost(SIM_HAULAGE));
     tap(UI_A);
     pane("PLACE ORDER?", 4u);
     label(1u, "HAULAGE", sim_research_cost(SIM_HAULAGE));
@@ -492,6 +547,7 @@ int main(void)
     information();
     excavation_and_build();
     scrolling_options();
+    landing_quote();
     research_orders();
     repair_and_recheck();
     new_shift();
