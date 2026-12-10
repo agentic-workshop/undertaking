@@ -47,8 +47,8 @@ static void check_hud_pair(uint8_t x, uint8_t y, uint8_t left, uint8_t right) {
     for (unsigned row = 0; row < ART_PANEL_FONT_ROWS; ++row) {
         const uint8_t pixels = (mine_panel_font[left - ART_PANEL_FONT_FIRST][row] << 4u) |
                                mine_panel_font[right - ART_PANEL_FONT_FIRST][row];
-        assert(fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u)] == pixels);
-        assert(fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u) + 1u] == pixels);
+        assert((fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u)] &
+                fake_gbdk.bg_data_bank_1[tile][2u * (row + 1u) + 1u]) == pixels);
     }
 }
 
@@ -95,9 +95,10 @@ static void inject_interruptions(const SimState *state) {
     }
     assert(state->fuel_paid > fuel && state->wages_paid > wages && state->cash < cash);
     render_frame();
-    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
-    check_hud_pair(1, 1, ' ', '0');
-    check_hud_pair(2, 1, '0', '/');
+    assert(fake_gbdk.window_tiles[1][0] == ART_HUD_ICON_FIRST + 4u);
+    assert(state->demand < 10u);
+    check_hud_pair(3, 1, '0', '/');
+    check_hud_pair(4, 1, '0' + state->demand, ' ');
     checkpoint("steam-outage-held-lift-and-kept-paying-fuel-and-wages", state);
 
     SimCart carts[SIM_CART_COUNT];
@@ -178,8 +179,8 @@ static void paid_order_and_camera(const SimState *state) {
     assert(state->tick == paused_tick);
     assert(mine_panel_phase == MINE_PANEL_OPEN);
     assert(fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
-    assert(fake_gbdk.window_tiles[0][0] == ART_ICON_CASH);
-    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
+    assert(fake_gbdk.window_tiles[0][0] == ART_HUD_ICON_FIRST);
+    assert(fake_gbdk.window_tiles[1][0] == ART_HUD_ICON_FIRST + 4u);
     assert(ui.scroll == field_scroll && fake_gbdk.scroll_y == (uint8_t)(field_scroll * 8u));
     printf("status-focus x=%u y=%u scroll=%u selection=%u wy=%u clock_frames=%u\n",
            ui.x, ui.y, ui.scroll, ui.selection, fake_gbdk.window_y, fake_gbdk.frames);

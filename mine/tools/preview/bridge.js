@@ -11,6 +11,9 @@
   const liftFields = "y target load tier phase timer hp max_hp".split(" ");
   const enemyFields = "x y kind hp timer phase target".split(" ");
   const uiFields = "x y scroll selection mode interaction viewport last_reason session".split(" ");
+  const activeMode = 1;
+  const lastLegacyMode = 4;
+  const codexMode = 5;
   const machineSlots = 24;
   const cartSlots = 4;
   const legacyCartRows = [[8], [20, 24], [36, 40], [52, 56]];
@@ -144,6 +147,7 @@
     check([1, 2, 3].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
       isDigest(data.fsm_sha256) && (data.replay_sha256 === undefined || replayDigestOk) &&
       (!dynamicCarts || (replayDigestOk && isDigest(data.model_sha256))) &&
+      (data.has_field_guide === undefined || typeof data.has_field_guide === "boolean") &&
       Number.isInteger(data.rom_bytes) && data.rom_bytes >= 0x8000,
     "The preview returned an unsupported build identity.");
 
@@ -229,7 +233,8 @@
       mine.salvage = read(address++) | (read(address++) << 8);
       for (const machine of machines) machine.basis = read(address++);
     }
-    check(ui.mode <= 4 && ui.interaction <= 10 && ui.x < 20 && ui.y < 64 && ui.scroll < 64 &&
+    const lastMode = build.has_field_guide ? codexMode : lastLegacyMode;
+    check(ui.mode <= lastMode && ui.interaction <= 10 && ui.x < 20 && ui.y < 64 && ui.scroll < 64 &&
       mine.machine_count <= machineSlots && mine.truck_away <= 1 &&
       mine.truck_load <= 8 && mine.truck_tier <= 3 && mine.crane_load <= 8 && mine.crane_tier <= 3 &&
       machines.every(machine => machine.kind >= 1 && machine.kind <= 9 && machine.x < 20 && machine.y < 64) &&
@@ -259,7 +264,8 @@
         display.sprites.push({ x: x - 8, y: y - 16, tile: read(address + 2) });
       }
     }
-    return { ui, mine, machines, carts, lift, enemies, display, paused: ui.mode !== 1 || ui.interaction !== 0 };
+    return { ui, mine, machines, carts, lift, enemies, display,
+      paused: ui.mode !== activeMode || ui.interaction !== 0 };
   }
 
   function fail(run, error) {
@@ -302,6 +308,7 @@
       }
     }
     const snapshot = { ...state, run_id: run.id, frame: run.frame, ticks, schema_version: build.schema_version,
+      has_field_guide: Boolean(build.has_field_guide),
       rom_sha256: build.rom_sha256, noi_sha256: build.noi_sha256, fsm_sha256: build.fsm_sha256,
       replay_sha256: build.replay_sha256, model_sha256: build.model_sha256 };
     run.previous = snapshot;

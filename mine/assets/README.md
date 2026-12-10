@@ -43,6 +43,10 @@ The floating menu uses seven more frame tiles in CGB VRAM bank 1. Reflected corn
 
 The menus and the HUD share a compact font with 95 original glyphs covering printable ASCII. Each glyph uses three stroke columns, one tracking column and six authored scanlines. Six scanlines leave room for lowercase descenders. The renderer pairs glyphs in the standard 8 × 8 tile and uses the same bank as the frame. A 144-pixel panel holds 30 characters per row with a dedicated marker column and two frame tiles. The former layout held 18 characters per row in 160 pixels. The font and frame contribute 570 and 112 bytes of source-derived ROM data, respectively.
 
+The field HUD uses two rows of four 40 × 8-pixel brass gauges. The top row shows the till, extracted ore, crew and threats. The bottom row shows steam supply/demand, remaining fuel, cursor depth and truck cargo/capacity. The till and extracted ore fit their full five-digit range. Values omit leading zeros and retain a single zero for an empty gauge. A copper exclamation next to the till signals debt. Another next to the skull signals active threats.
+
+The exporter frames eight icons for the HUD from the same unframed art used in the field guide. The live font tiles join the authored rails and end caps. Eight framed icons and 21 dynamic text tiles occupy bank 1 signed indices 128 through 156.
+
 
 | Host capture | What to inspect | Peak OAM entries on one scanline |
 | --- | --- | ---: |

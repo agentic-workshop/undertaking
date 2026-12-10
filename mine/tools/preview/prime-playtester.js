@@ -9,7 +9,7 @@
   const resumeLive = document.getElementById("resume-live");
   const keys = { A: "z", B: "x", Start: "Enter", Select: "Shift", Up: "ArrowUp",
     Down: "ArrowDown", Left: "ArrowLeft", Right: "ArrowRight" };
-  const mode = { active: 1, pause: 2, seed: 3, review: 4 };
+  const mode = { active: 1, pause: 2, seed: 3, review: 4, codex: 5 };
   const panel = { field: 0, site: 1, build: 2, research: 3, info: 4, economy: 5,
     buildQuote: 6, researchQuote: 7, repairQuote: 8, office: 9, siteQuote: 10 };
   const panelLabels = ["the field", "Site Orders", "Build", "Research", "Info", "Economy",
@@ -229,6 +229,22 @@
       await open(run, "B", panel.field);
       return "Right and Left switched pages. B returned to the field.";
     });
+
+    if (latest.has_field_guide) {
+      await checkpoint(run, "Read the field guide", async () => {
+        const paused = await tap(run, "Start", ({ ui }) => ui.mode === mode.pause, "pause menu");
+        await tap(run, "Up", null, "Info selected");
+        await tap(run, "A", ({ ui }) => ui.mode === mode.codex, "field guide");
+        await tap(run, "Right", null, "next guide page");
+        await tap(run, "Left", null, "previous guide page");
+        await tap(run, "B", ({ ui }) => ui.mode === mode.pause, "return to pause menu");
+        assert(latest.mine.tick === paused.mine.tick && latest.mine.cash === paused.mine.cash,
+          "The shift advanced during the field guide.");
+        await tap(run, "A", ({ ui }) => ui.mode === mode.codex, "reopen the field guide");
+        await open(run, "Start", panel.field);
+        return "The field guide held the shift clock and cash. Start returned to the field.";
+      });
+    }
 
     await checkpoint(run, "Follow the first starter sale", async () => {
       const sold = await observe(run, sample => sample.mine.sold >= 6, 160, "starter sale");

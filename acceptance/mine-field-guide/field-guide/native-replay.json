@@ -1,0 +1,6757 @@
+{
+  "rom": {
+    "file": "ono-sendai-mine.gbc",
+    "sha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+    "noi_sha256": "196e39d9d11bd9eec983f57d1296c58921eb9252e832735e3dba1424f9cd8260",
+    "bytes": 65536,
+    "title": "ONOSENDAI",
+    "cgb_flag": 192,
+    "cartridge_type": 25,
+    "rom_size_code": 1,
+    "ram_size_code": 0,
+    "header_checksum": 217,
+    "global_checksum": "8ee1"
+  },
+  "environment": {
+    "pyboy": "2.7.0",
+    "python": "3.13.12",
+    "window": "null",
+    "input": "PyBoy button_press/button_release only",
+    "memory_writes": 0,
+    "modeled_state_source": "read-only exact build .noi symbols and live WRAM"
+  },
+  "frames": 2158,
+  "first_failure": null,
+  "camera_offsets_observed": [
+    0
+  ],
+  "captures": [
+    {
+      "file": "gauges-surface.png",
+      "sha256": "b97d0699760ba12813f3929dd24a6babe4a9dbc49b9a2206cd4da5d6f6c8fb78",
+      "title": "Eight gauges on the surface",
+      "frame": 85,
+      "tick": 0,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          56,
+          64,
+          4,
+          4
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ],
+        [
+          6,
+          72,
+          56,
+          45,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 0,
+      "hud_text": [
+        [
+          "44",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0/0",
+          "0",
+          "4",
+          "0/8"
+        ]
+      ],
+      "hud_depth": 4,
+      "gauges": [
+        {
+          "icon": "ICON_CASH",
+          "slot": 149,
+          "x": 0,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ORE",
+          "slot": 150,
+          "x": 40,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CREW",
+          "slot": 151,
+          "x": 80,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_THREAT",
+          "slot": 152,
+          "x": 120,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_POWER",
+          "slot": 153,
+          "x": 0,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CLOCK",
+          "slot": 154,
+          "x": 40,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ARROW",
+          "slot": 155,
+          "x": 80,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_WORK",
+          "slot": 156,
+          "x": 120,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "file": "reserve-shortfall.png",
+      "sha256": "bedf83ccf8a2f8b4b4adba54fddff4b6e72f453733b3748fab836f827d3506e5",
+      "title": "Extraction price is in the till, with a reserve shortfall",
+      "frame": 140,
+      "tick": 0,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "44",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0/0",
+          "0",
+          "4",
+          "0/8"
+        ]
+      ],
+      "menu_text": [
+        "RESEARCH",
+        "HAULAGE     FAST CART      $18",
+        "EXTRACTION  HEAVY DRILL    $24",
+        "ARMOUR      ARMOUR LIFT    $28",
+        "GUNNERY     ARC TURRET     $28",
+        "TILL 44 KEEP 24 USE 20 NEED 4"
+      ],
+      "hud_depth": 4
+    },
+    {
+      "file": "reserve-quote.png",
+      "sha256": "bc34939e0d6bbbe6cdc0af1682a8242ffc934cafd4a49fb6b2d4f7c1790e632d",
+      "title": "Affordable shaft extension and funds after the order",
+      "frame": 212,
+      "tick": 2,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          1,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          2,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          3,
+          64,
+          16,
+          48,
+          6
+        ],
+        [
+          4,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 3,
+      "selected_cell_inside_panel": true,
+      "reticle_pixels_visible": false,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "42",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "30",
+          "8",
+          "0/8"
+        ]
+      ],
+      "menu_text": [
+        "PLACE ORDER?",
+        "SINK                        $8",
+        "TILL $42      SPENDABLE $18",
+        "A CONFIRM    B CANCEL",
+        "",
+        ""
+      ],
+      "hud_depth": 8
+    },
+    {
+      "file": "gauges-shaft.png",
+      "sha256": "2b613ead17b43a5946c6a0e2990bc188b744ee3a575b463d83d39bf3d6c640b2",
+      "title": "Depth gauge follows the selected shaft row",
+      "frame": 225,
+      "tick": 2,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          64,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          56,
+          64,
+          4,
+          4
+        ],
+        [
+          5,
+          64,
+          16,
+          48,
+          6
+        ],
+        [
+          6,
+          144,
+          0,
+          43,
+          6
+        ],
+        [
+          7,
+          72,
+          56,
+          45,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 3,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 0,
+      "hud_text": [
+        [
+          "34",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "30",
+          "8",
+          "0/8"
+        ]
+      ],
+      "hud_depth": 8,
+      "gauges": [
+        {
+          "icon": "ICON_CASH",
+          "slot": 149,
+          "x": 0,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ORE",
+          "slot": 150,
+          "x": 40,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CREW",
+          "slot": 151,
+          "x": 80,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_THREAT",
+          "slot": 152,
+          "x": 120,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_POWER",
+          "slot": 153,
+          "x": 0,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CLOCK",
+          "slot": 154,
+          "x": 40,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ARROW",
+          "slot": 155,
+          "x": 80,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_WORK",
+          "slot": 156,
+          "x": 120,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "file": "site-info.png",
+      "sha256": "9323345c8a95c61abc247fdb778865ad2ae1d05d2215a686e57e0c2fa2ad809a",
+      "title": "A and Info inspect the selected lift",
+      "frame": 299,
+      "tick": 3,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          47,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          42,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "34",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "29",
+          "4",
+          "0/8"
+        ]
+      ],
+      "menu_text": [
+        "LIFT",
+        "X 10 DEPTH 4",
+        "SHAFT",
+        "HP 20/20",
+        "ORE LOAD 0",
+        "B BACK"
+      ],
+      "hud_depth": 4
+    },
+    {
+      "file": "gauges-loaded.png",
+      "sha256": "72eeb21e30395d43240e8fd5fcd2ec58f1958c4fec5a4b60fb7f9c017bc30e0b",
+      "title": "Loaded truck before the starter sale",
+      "frame": 1836,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          56,
+          64,
+          4,
+          4
+        ],
+        [
+          5,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          6,
+          144,
+          0,
+          43,
+          6
+        ],
+        [
+          7,
+          72,
+          56,
+          45,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 0,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "hud_depth": 4,
+      "gauges": [
+        {
+          "icon": "ICON_CASH",
+          "slot": 149,
+          "x": 0,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ORE",
+          "slot": 150,
+          "x": 40,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CREW",
+          "slot": 151,
+          "x": 80,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_THREAT",
+          "slot": 152,
+          "x": 120,
+          "y": 128,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_POWER",
+          "slot": 153,
+          "x": 0,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_CLOCK",
+          "slot": 154,
+          "x": 40,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_ARROW",
+          "slot": 155,
+          "x": 80,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        },
+        {
+          "icon": "ICON_WORK",
+          "slot": 156,
+          "x": 120,
+          "y": 136,
+          "frame_pixels": [
+            39,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "file": "codex-01.png",
+      "sha256": "e7a1e4088305d2711732cda07f21a2fe1d5e5eb817ccbeb08b19533da0c2aea0",
+      "title": "Codex 1/9  Cash And Ore",
+      "frame": 1883,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / CASH AND ORE       1/9",
+        "TILL  CASH ON HAND",
+        "! WARNS OF OPERATING DEBT",
+        "EXTRACTED  TOTAL ORE MINED",
+        "SELECT ECONOMY SHOWS ORE SOLD",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-02.png",
+      "sha256": "febf28bd5038b3c5b348d1b5012c487d163f656416ca9becbc538c11f3a6ed4a",
+      "title": "Codex 2/9  Crew And Threats",
+      "frame": 1904,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / CREW AND THREATS   2/9",
+        "CREW  1 WORKING / 0 IDLE",
+        "DIGS AND HANDLES FREIGHT",
+        "THREATS  ACTIVE HOSTILES",
+        "! WARNS OF ACTIVE HOSTILES",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-03.png",
+      "sha256": "9dac21daa71c4dbf1b6129fd31f00d68f99a5b14ba2270723db1652a62eeb7be",
+      "title": "Codex 3/9  Steam And Fuel",
+      "frame": 1918,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / STEAM AND FUEL     3/9",
+        "STEAM  SUPPLY / DEMAND",
+        "8/2 = 8 SUPPLIED, 2 NEEDED",
+        "FUEL  COAL TICKS LEFT",
+        "LONGEST BURN OF FIRING BOILERS",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-04.png",
+      "sha256": "fdba908751943f79a6bdf149c0a156a19882c238576a258b6a08f9bdccec0a4c",
+      "title": "Codex 4/9  Depth And Truck",
+      "frame": 1932,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / DEPTH AND TRUCK    4/9",
+        "DEPTH  SELECTED CURSOR ROW",
+        "0 AT TOP OF MINE MAP",
+        "TRUCK LOAD  ORE / CAPACITY",
+        "SELLS AT 8 ORE OR TIMEOUT",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-05.png",
+      "sha256": "14da0f629a53eeb6e8b3a16c82d823b52786b3d3d0ffaa399d884bb8f91c3849",
+      "title": "Codex 5/9  Reserve",
+      "frame": 1947,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / RESERVE            5/9",
+        "NORMAL ORDERS KEEP $24 BACK",
+        "TILL $44 - $24 = $20 TO SPEND",
+        "DEBT BLOCKS NORMAL ORDERS",
+        "SEE FUNDS IN SELECT ECONOMY",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-06.png",
+      "sha256": "2fe6e26620b5c9f66b8cb61d37d694ca51a11a6b830f12dd67f21daae5f55a54",
+      "title": "Codex 6/9  Credit",
+      "frame": 1961,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / CREDIT             6/9",
+        "WAGES, FIRST ESSENTIAL COAL",
+        "AND NON-TURRET REPAIRS CAN",
+        "USE RESERVE OR BORROW TO $48",
+        "SALES AND SALVAGE PAY DEBT",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-07.png",
+      "sha256": "d45de53e8daa300cef24ba2862a92410580a9d85e203bdb3cfdc088a5cb4bb30",
+      "title": "Codex 7/9  Recovery",
+      "frame": 1975,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / RECOVERY           7/9",
+        "STARTER SEAM EMPTY?",
+        "BACKUP ROUTE CAN USE RESERVE",
+        "TUNNEL, LAMP, RAIL AND DRILL",
+        "CASH MUST COVER EACH ORDER",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-08.png",
+      "sha256": "d026b8036c6cc501931af8ccbfd029cd459575869454ec4037b1bbcd71fab985",
+      "title": "Codex 8/9  Placement",
+      "frame": 1988,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / PLACEMENT          8/9",
+        "A OPENS ORDERS FOR THAT TILE",
+        "SINK AT SHAFT. TUNNEL FROM",
+        "SHAFT OR SAME ROW. 2 HIGH",
+        "WITH ROCK ABOVE AND BELOW",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    },
+    {
+      "file": "codex-09.png",
+      "sha256": "9ff767a6b49ccdbdbb095a6d1d5bc253db84f5db21168343bfe9d10238b331f5",
+      "title": "Codex 9/9  Freight",
+      "frame": 2003,
+      "tick": 104,
+      "case": "mine-field-guide",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          64,
+          16,
+          46,
+          6
+        ],
+        [
+          5,
+          144,
+          0,
+          43,
+          6
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "panel_phase": 4,
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ],
+      "menu_text": [
+        "CODEX / FREIGHT            9/9",
+        "LAMP SITES. LINK RAIL TO SHAFT",
+        "DRILL > CART > LIFT > CRANE",
+        "THEN TRUCK. ONE GRADE PER LOAD",
+        "NEXT LOAD WAITS FOR RETURN",
+        "L/R PAGE   B BACK   START EXIT"
+      ]
+    }
+  ],
+  "camera_register_updates": [
+    {
+      "case": "mine-field-guide",
+      "offset": 0,
+      "render_settled_frame": 83,
+      "first_settled_hardware_match_frame": 83,
+      "settled_frame_delay": 0
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "Eight gauges on the surface",
+      "frame": 85,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 44,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 0,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 0,
+        "seed": 20903,
+        "debt": 0,
+        "power": 0,
+        "demand": 0,
+        "powered": 0,
+        "fuel": 0,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 0,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 1,
+          "phase": 0,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "hud_text": [
+        [
+          "44",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0/0",
+          "0",
+          "4",
+          "0/8"
+        ]
+      ]
+    },
+    {
+      "name": "reserve refusal preserved mine and ledger",
+      "frame": 140,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 1,
+        "mode": 1,
+        "interaction": 3,
+        "viewport": 0,
+        "last_reason": 12,
+        "session": 1
+      },
+      "mine": {
+        "cash": 44,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 0,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 0,
+        "seed": 20903,
+        "debt": 0,
+        "power": 0,
+        "demand": 0,
+        "powered": 0,
+        "fuel": 0,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 0,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 1,
+          "phase": 0,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "RESEARCH",
+        "HAULAGE     FAST CART      $18",
+        "EXTRACTION  HEAVY DRILL    $24",
+        "ARMOUR      ARMOUR LIFT    $28",
+        "GUNNERY     ARC TURRET     $28",
+        "TILL 44 KEEP 24 USE 20 NEED 4"
+      ],
+      "shortfall": 4,
+      "topology_sha256": "3a1aa159c28374bfe2ea0dae4160a4eb64e8d6453b90a29a45b752e064a88ca5"
+    },
+    {
+      "name": "reserve held after the paid extension",
+      "frame": 223,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 34,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 2,
+        "wages_paid": 0,
+        "spent": 8,
+        "tick": 2,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 30,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 30,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 2,
+          "ore": 0,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "PLACE ORDER?",
+        "SINK                        $8",
+        "TILL $42      SPENDABLE $18",
+        "A CONFIRM    B CANCEL",
+        "",
+        ""
+      ],
+      "topology_sha256": "68f5bf5e501c279d7b413b2058b696ec6fb2c5f43715ca8472825331e96a7a8d"
+    },
+    {
+      "name": "Depth gauge follows the selected shaft row",
+      "frame": 225,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 8,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 34,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 2,
+        "wages_paid": 0,
+        "spent": 8,
+        "tick": 2,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 30,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 30,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 2,
+          "ore": 0,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "hud_text": [
+        [
+          "34",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "30",
+          "8",
+          "0/8"
+        ]
+      ]
+    },
+    {
+      "name": "contextual A and Info open the selected lift",
+      "frame": 299,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 1,
+        "mode": 1,
+        "interaction": 4,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 34,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 2,
+        "wages_paid": 0,
+        "spent": 8,
+        "tick": 3,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 29,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 29,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ]
+    },
+    {
+      "name": "Loaded truck before the starter sale",
+      "frame": 1836,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "hud_text": [
+        [
+          "24",
+          "10",
+          "1",
+          "0"
+        ],
+        [
+          "8/4",
+          "24",
+          "4",
+          "6/8"
+        ]
+      ]
+    },
+    {
+      "name": "Codex page 1 presented",
+      "frame": 1883,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / CASH AND ORE       1/9",
+        "TILL  CASH ON HAND",
+        "! WARNS OF OPERATING DEBT",
+        "EXTRACTED  TOTAL ORE MINED",
+        "SELECT ECONOMY SHOWS ORE SOLD",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [
+        {
+          "name": "ICON_CASH",
+          "tile": 68,
+          "pixel": [
+            16,
+            56
+          ]
+        },
+        {
+          "name": "ICON_ORE",
+          "tile": 64,
+          "pixel": [
+            16,
+            72
+          ]
+        }
+      ],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 2 presented",
+      "frame": 1904,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / CREW AND THREATS   2/9",
+        "CREW  1 WORKING / 0 IDLE",
+        "DIGS AND HANDLES FREIGHT",
+        "THREATS  ACTIVE HOSTILES",
+        "! WARNS OF ACTIVE HOSTILES",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [
+        {
+          "name": "ICON_CREW",
+          "tile": 67,
+          "pixel": [
+            16,
+            56
+          ]
+        },
+        {
+          "name": "ICON_THREAT",
+          "tile": 66,
+          "pixel": [
+            16,
+            72
+          ]
+        }
+      ],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 3 presented",
+      "frame": 1918,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / STEAM AND FUEL     3/9",
+        "STEAM  SUPPLY / DEMAND",
+        "8/2 = 8 SUPPLIED, 2 NEEDED",
+        "FUEL  COAL TICKS LEFT",
+        "LONGEST BURN OF FIRING BOILERS",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [
+        {
+          "name": "ICON_POWER",
+          "tile": 65,
+          "pixel": [
+            16,
+            56
+          ]
+        },
+        {
+          "name": "ICON_CLOCK",
+          "tile": 71,
+          "pixel": [
+            16,
+            72
+          ]
+        }
+      ],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 4 presented",
+      "frame": 1932,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / DEPTH AND TRUCK    4/9",
+        "DEPTH  SELECTED CURSOR ROW",
+        "0 AT TOP OF MINE MAP",
+        "TRUCK LOAD  ORE / CAPACITY",
+        "SELLS AT 8 ORE OR TIMEOUT",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [
+        {
+          "name": "ICON_ARROW",
+          "tile": 69,
+          "pixel": [
+            16,
+            56
+          ]
+        },
+        {
+          "name": "ICON_WORK",
+          "tile": 70,
+          "pixel": [
+            16,
+            72
+          ]
+        }
+      ],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 5 presented",
+      "frame": 1947,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / RESERVE            5/9",
+        "NORMAL ORDERS KEEP $24 BACK",
+        "TILL $44 - $24 = $20 TO SPEND",
+        "DEBT BLOCKS NORMAL ORDERS",
+        "SEE FUNDS IN SELECT ECONOMY",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 6 presented",
+      "frame": 1961,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / CREDIT             6/9",
+        "WAGES, FIRST ESSENTIAL COAL",
+        "AND NON-TURRET REPAIRS CAN",
+        "USE RESERVE OR BORROW TO $48",
+        "SALES AND SALVAGE PAY DEBT",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 7 presented",
+      "frame": 1975,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / RECOVERY           7/9",
+        "STARTER SEAM EMPTY?",
+        "BACKUP ROUTE CAN USE RESERVE",
+        "TUNNEL, LAMP, RAIL AND DRILL",
+        "CASH MUST COVER EACH ORDER",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 8 presented",
+      "frame": 1988,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / PLACEMENT          8/9",
+        "A OPENS ORDERS FOR THAT TILE",
+        "SINK AT SHAFT. TUNNEL FROM",
+        "SHAFT OR SAME ROW. 2 HIGH",
+        "WITH ROCK ABOVE AND BELOW",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "Codex page 9 presented",
+      "frame": 2003,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 5,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 24,
+        "extracted": 10,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 104,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 4,
+        "powered": 10,
+        "fuel": 24,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 6,
+        "truck_tier": 1,
+        "truck_timer": 5,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 24,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 14,
+          "ore": 4,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "menu_text": [
+        "CODEX / FREIGHT            9/9",
+        "LAMP SITES. LINK RAIL TO SHAFT",
+        "DRILL > CART > LIFT > CRANE",
+        "THEN TRUCK. ONE GRADE PER LOAD",
+        "NEXT LOAD WAITS FOR RETURN",
+        "L/R PAGE   B BACK   START EXIT"
+      ],
+      "icons": [],
+      "topology_sha256": "bad1f253704550fe8dd1a4ef0b434936cbe8d3dbe059bad02d2b30123ea6df9a"
+    },
+    {
+      "name": "held freight resumed and sold after the Codex",
+      "frame": 2158,
+      "case": "mine-field-guide",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1
+      },
+      "mine": {
+        "cash": 54,
+        "extracted": 12,
+        "sold": 6,
+        "revenue": 30,
+        "fuel_paid": 8,
+        "wages_paid": 4,
+        "spent": 8,
+        "tick": 109,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 19,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 22,
+        "truck_away": 1,
+        "crane_load": 0,
+        "crane_tier": 1,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 19,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 3,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 1,
+          "ore": 6,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 1,
+          "timer": 3,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 4,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "126aef6c13368f98b8eec32fa22e1bea6cc5e780c9fe0936a128d1994672a534"
+    }
+  ],
+  "construction_orders": [],
+  "input_trace": [
+    {
+      "frame": 87,
+      "held": [
+        "select"
+      ],
+      "action": "Open the Mine Office before the starter sale",
+      "frames": 2
+    },
+    {
+      "frame": 89,
+      "held": [],
+      "action": "release",
+      "frames": 11
+    },
+    {
+      "frame": 100,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward RESEARCH",
+      "frames": 4
+    },
+    {
+      "frame": 104,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 108,
+      "held": [
+        "a"
+      ],
+      "action": "open research",
+      "frames": 10
+    },
+    {
+      "frame": 118,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 122,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward EXTRACTION",
+      "frames": 6
+    },
+    {
+      "frame": 128,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 132,
+      "held": [
+        "a"
+      ],
+      "action": "Ask to research Extraction without its reserve",
+      "frames": 4
+    },
+    {
+      "frame": 136,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 142,
+      "held": [
+        "select"
+      ],
+      "action": "open mine office from the current panel",
+      "frames": 6
+    },
+    {
+      "frame": 148,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 152,
+      "held": [
+        "select"
+      ],
+      "action": "close mine office to field",
+      "frames": 3
+    },
+    {
+      "frame": 155,
+      "held": [],
+      "action": "release",
+      "frames": 2
+    },
+    {
+      "frame": 157,
+      "held": [
+        "down"
+      ],
+      "action": "hold DOWN to Y 8",
+      "frames": 27
+    },
+    {
+      "frame": 184,
+      "held": [],
+      "action": "release at destination",
+      "frames": 3
+    },
+    {
+      "frame": 187,
+      "held": [
+        "a"
+      ],
+      "action": "Open shaft orders at the existing tip",
+      "frames": 11
+    },
+    {
+      "frame": 198,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 202,
+      "held": [
+        "a"
+      ],
+      "action": "Preview an affordable shaft extension",
+      "frames": 6
+    },
+    {
+      "frame": 208,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 214,
+      "held": [
+        "a"
+      ],
+      "action": "Pay for the $8 shaft extension",
+      "frames": 7
+    },
+    {
+      "frame": 221,
+      "held": [],
+      "action": "release",
+      "frames": 7
+    },
+    {
+      "frame": 228,
+      "held": [
+        "select"
+      ],
+      "action": "open dispatch for return to surface",
+      "frames": 11
+    },
+    {
+      "frame": 239,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 243,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward SURFACE",
+      "frames": 4
+    },
+    {
+      "frame": 247,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 251,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward SURFACE",
+      "frames": 4
+    },
+    {
+      "frame": 255,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 259,
+      "held": [
+        "a"
+      ],
+      "action": "open surface",
+      "frames": 3
+    },
+    {
+      "frame": 262,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 266,
+      "held": [
+        "a"
+      ],
+      "action": "open site actions",
+      "frames": 11
+    },
+    {
+      "frame": 277,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 281,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward INFO",
+      "frames": 4
+    },
+    {
+      "frame": 285,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 289,
+      "held": [
+        "a"
+      ],
+      "action": "open info",
+      "frames": 6
+    },
+    {
+      "frame": 295,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 301,
+      "held": [
+        "select"
+      ],
+      "action": "open mine office from the current panel",
+      "frames": 6
+    },
+    {
+      "frame": 307,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 311,
+      "held": [
+        "select"
+      ],
+      "action": "close mine office to field",
+      "frames": 3
+    },
+    {
+      "frame": 314,
+      "held": [],
+      "action": "release",
+      "frames": 1524
+    },
+    {
+      "frame": 1838,
+      "held": [
+        "start"
+      ],
+      "action": "Start opens the pause menu during live freight",
+      "frames": 11
+    },
+    {
+      "frame": 1849,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 1853,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward INFO / CODEX",
+      "frames": 4
+    },
+    {
+      "frame": 1857,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 1861,
+      "held": [
+        "down"
+      ],
+      "action": "move menu selection toward INFO / CODEX",
+      "frames": 4
+    },
+    {
+      "frame": 1865,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 1869,
+      "held": [
+        "a"
+      ],
+      "action": "A enters the Start information codex",
+      "frames": 10
+    },
+    {
+      "frame": 1879,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1885,
+      "held": [
+        "left"
+      ],
+      "action": "Left is bounded at the first guide page",
+      "frames": 3
+    },
+    {
+      "frame": 1888,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 1892,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 2",
+      "frames": 8
+    },
+    {
+      "frame": 1900,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1906,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 3",
+      "frames": 8
+    },
+    {
+      "frame": 1914,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1920,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 4",
+      "frames": 8
+    },
+    {
+      "frame": 1928,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1934,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 5",
+      "frames": 9
+    },
+    {
+      "frame": 1943,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1949,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 6",
+      "frames": 8
+    },
+    {
+      "frame": 1957,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1963,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 7",
+      "frames": 8
+    },
+    {
+      "frame": 1971,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1977,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 8",
+      "frames": 7
+    },
+    {
+      "frame": 1984,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 1990,
+      "held": [
+        "right"
+      ],
+      "action": "Right opens Codex page 9",
+      "frames": 9
+    },
+    {
+      "frame": 1999,
+      "held": [],
+      "action": "release",
+      "frames": 6
+    },
+    {
+      "frame": 2005,
+      "held": [
+        "right"
+      ],
+      "action": "Right is bounded at the last guide page",
+      "frames": 3
+    },
+    {
+      "frame": 2008,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 2012,
+      "held": [
+        "left"
+      ],
+      "action": "Left returns to the preceding guide page",
+      "frames": 7
+    },
+    {
+      "frame": 2019,
+      "held": [],
+      "action": "release",
+      "frames": 37
+    },
+    {
+      "frame": 2056,
+      "held": [
+        "b"
+      ],
+      "action": "B returns to the focused Start guide choice",
+      "frames": 7
+    },
+    {
+      "frame": 2063,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 2067,
+      "held": [
+        "a"
+      ],
+      "action": "A reopens the Codex on page one",
+      "frames": 10
+    },
+    {
+      "frame": 2077,
+      "held": [],
+      "action": "release",
+      "frames": 4
+    },
+    {
+      "frame": 2081,
+      "held": [
+        "start"
+      ],
+      "action": "Start exits the Codex directly to mining",
+      "frames": 4
+    },
+    {
+      "frame": 2085,
+      "held": [],
+      "action": "release",
+      "frames": 73
+    }
+  ],
+  "model": {
+    "definition_sha256": "821779f28045e2e6403d2e72f1203a960454e024ca1e82ba77022b830109aea9",
+    "observed": [
+      {
+        "machine": 4,
+        "source_state": 0,
+        "event": 2,
+        "target_state": 1,
+        "edge": "session_start",
+        "count": 1,
+        "first_frame": 83,
+        "first_instance": "power-on",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 9,
+        "source_state": 0,
+        "event": 0,
+        "target_state": 1,
+        "edge": "panel_begin",
+        "count": 5,
+        "first_frame": 89,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 0,
+        "event": 11,
+        "target_state": 9,
+        "edge": "menu_office",
+        "count": 2,
+        "first_frame": 89,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 9,
+        "source_state": 1,
+        "event": 1,
+        "target_state": 2,
+        "edge": "panel_unfold",
+        "count": 5,
+        "first_frame": 93,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 9,
+        "source_state": 2,
+        "event": 1,
+        "target_state": 3,
+        "edge": "panel_expand",
+        "count": 5,
+        "first_frame": 95,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 9,
+        "source_state": 3,
+        "event": 1,
+        "target_state": 4,
+        "edge": "panel_open",
+        "count": 5,
+        "first_frame": 98,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 9,
+        "event": 2,
+        "target_state": 3,
+        "edge": "menu_open_research",
+        "count": 1,
+        "first_frame": 118,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 3,
+        "event": 10,
+        "target_state": 3,
+        "edge": "menu_research_unavailable",
+        "count": 1,
+        "first_frame": 140,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 3,
+        "event": 11,
+        "target_state": 9,
+        "edge": "menu_office",
+        "count": 1,
+        "first_frame": 148,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 9,
+        "source_state": 4,
+        "event": 2,
+        "target_state": 0,
+        "edge": "panel_close",
+        "count": 5,
+        "first_frame": 155,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 9,
+        "event": 13,
+        "target_state": 0,
+        "edge": "menu_quick_exit",
+        "count": 2,
+        "first_frame": 155,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 3,
+        "source_state": 0,
+        "event": 1,
+        "target_state": 1,
+        "edge": "drill_start",
+        "count": 1,
+        "first_frame": 165,
+        "first_instance": "drill 7,8",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 0,
+        "event": 0,
+        "target_state": 1,
+        "edge": "menu_open",
+        "count": 2,
+        "first_frame": 198,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 1,
+        "event": 12,
+        "target_state": 10,
+        "edge": "menu_site_confirm",
+        "count": 1,
+        "first_frame": 208,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 10,
+        "event": 7,
+        "target_state": 0,
+        "edge": "menu_site_commit",
+        "count": 1,
+        "first_frame": 221,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 7,
+        "source_state": 0,
+        "event": 0,
+        "target_state": 1,
+        "edge": "construction_commit",
+        "count": 1,
+        "first_frame": 223,
+        "first_instance": "paid shaft extension",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 9,
+        "event": 9,
+        "target_state": 0,
+        "edge": "menu_surface",
+        "count": 1,
+        "first_frame": 262,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 1,
+        "event": 3,
+        "target_state": 4,
+        "edge": "menu_open_inspect",
+        "count": 1,
+        "first_frame": 295,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 5,
+        "source_state": 4,
+        "event": 11,
+        "target_state": 9,
+        "edge": "menu_office",
+        "count": 1,
+        "first_frame": 307,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 0,
+        "source_state": 0,
+        "event": 0,
+        "target_state": 1,
+        "edge": "freight_dispatch",
+        "count": 3,
+        "first_frame": 1075,
+        "first_instance": "cart 0",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 0,
+        "source_state": 1,
+        "event": 1,
+        "target_state": 2,
+        "edge": "freight_pickup",
+        "count": 2,
+        "first_frame": 1195,
+        "first_instance": "cart 0",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 0,
+        "source_state": 2,
+        "event": 2,
+        "target_state": 3,
+        "edge": "freight_depart",
+        "count": 2,
+        "first_frame": 1240,
+        "first_instance": "cart 0",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 0,
+        "source_state": 3,
+        "event": 1,
+        "target_state": 4,
+        "edge": "freight_dock",
+        "count": 2,
+        "first_frame": 1362,
+        "first_instance": "cart 0",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 0,
+        "source_state": 4,
+        "event": 3,
+        "target_state": 0,
+        "edge": "freight_transfer",
+        "count": 2,
+        "first_frame": 1573,
+        "first_instance": "cart 0",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 4,
+        "source_state": 1,
+        "event": 0,
+        "target_state": 2,
+        "edge": "session_pause",
+        "count": 1,
+        "first_frame": 1849,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 4,
+        "source_state": 2,
+        "event": 7,
+        "target_state": 5,
+        "edge": "session_open_codex",
+        "count": 2,
+        "first_frame": 1879,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 4,
+        "source_state": 5,
+        "event": 8,
+        "target_state": 2,
+        "edge": "session_back_codex",
+        "count": 1,
+        "first_frame": 2063,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 4,
+        "source_state": 5,
+        "event": 1,
+        "target_state": 1,
+        "edge": "session_resume_codex",
+        "count": 1,
+        "first_frame": 2085,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      },
+      {
+        "machine": 1,
+        "source_state": 0,
+        "event": 0,
+        "target_state": 1,
+        "edge": "truck_depart",
+        "count": 1,
+        "first_frame": 2158,
+        "first_instance": "",
+        "case": "mine-field-guide"
+      }
+    ],
+    "sampled_unmapped": [],
+    "manifest_sha256": "c8eeaa6a49c9630ce950617bee1ca41da53571db06e640ed6ba8c558ad760f91"
+  },
+  "performance": {
+    "budgets": {
+      "sprites_per_frame": 40,
+      "sprites_per_scanline": 10,
+      "active_interval_p95_frames": 24,
+      "pad_to_visible_frames": 6
+    },
+    "observed": {
+      "peak_oam_sprites": 9,
+      "peak_scanline_sprites": 5,
+      "peak_machines": 3,
+      "peak_live_threats": 0,
+      "lowest_sampled_stack_pointer": "0xdf4d",
+      "active_interval_by_case": {
+        "mine-field-guide": {
+          "count": 104,
+          "p95": 16,
+          "max": 17,
+          "histogram": {
+            "15": 90,
+            "16": 13,
+            "17": 1
+          }
+        }
+      },
+      "oam_budgets_pass": true,
+      "active_interval_p95_pass": true,
+      "visual_timing": {
+        "metric": "First rendered frame in the sustained sequence matching the final complete native image",
+        "sampled_taps": 37,
+        "visible_taps": 34,
+        "p95_frames": 11,
+        "max_frames": 11,
+        "over_budget": 19
+      }
+    },
+    "pad_taps": [
+      {
+        "case": "mine-field-guide",
+        "action": "Open the Mine Office before the starter sale",
+        "button": "select",
+        "group": "panel",
+        "kind": "opening",
+        "start_frame": 87,
+        "post_action_vsync_wait_frames": 2,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 11,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward RESEARCH",
+        "button": "down",
+        "group": "panel",
+        "kind": "focus",
+        "start_frame": 100,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open research",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 108,
+        "post_action_vsync_wait_frames": 10,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 2,
+        "first_panel_pixel_change_frames": 2,
+        "first_complete_matching_frame": 10,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward EXTRACTION",
+        "button": "down",
+        "group": "panel",
+        "kind": "focus",
+        "start_frame": 122,
+        "post_action_vsync_wait_frames": 6,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 6,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Ask to research Extraction without its reserve",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 132,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": null,
+        "first_panel_pixel_change_frames": null,
+        "first_complete_matching_frame": null,
+        "complete_frame_within_budget": null
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open mine office from the current panel",
+        "button": "select",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 142,
+        "post_action_vsync_wait_frames": 6,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 6,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "close mine office to field",
+        "button": "select",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 152,
+        "post_action_vsync_wait_frames": 3,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 3,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Open shaft orders at the existing tip",
+        "button": "a",
+        "group": "panel",
+        "kind": "opening",
+        "start_frame": 187,
+        "post_action_vsync_wait_frames": 11,
+        "tick": 2,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 11,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Preview an affordable shaft extension",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 202,
+        "post_action_vsync_wait_frames": 6,
+        "tick": 2,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 6,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Pay for the $8 shaft extension",
+        "button": "a",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 214,
+        "post_action_vsync_wait_frames": 7,
+        "tick": 2,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 5,
+        "first_panel_pixel_change_frames": 5,
+        "first_complete_matching_frame": 7,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open dispatch for return to surface",
+        "button": "select",
+        "group": "panel",
+        "kind": "opening",
+        "start_frame": 228,
+        "post_action_vsync_wait_frames": 11,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 1,
+        "first_panel_pixel_change_frames": 1,
+        "first_complete_matching_frame": 11,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward SURFACE",
+        "button": "down",
+        "group": "panel",
+        "kind": "focus",
+        "start_frame": 243,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward SURFACE",
+        "button": "down",
+        "group": "panel",
+        "kind": "focus",
+        "start_frame": 251,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open surface",
+        "button": "a",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 259,
+        "post_action_vsync_wait_frames": 3,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 2,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 3,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open site actions",
+        "button": "a",
+        "group": "panel",
+        "kind": "opening",
+        "start_frame": 266,
+        "post_action_vsync_wait_frames": 11,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 11,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward INFO",
+        "button": "down",
+        "group": "panel",
+        "kind": "focus",
+        "start_frame": 281,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open info",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 289,
+        "post_action_vsync_wait_frames": 6,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 6,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "open mine office from the current panel",
+        "button": "select",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 301,
+        "post_action_vsync_wait_frames": 6,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 6,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "close mine office to field",
+        "button": "select",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 311,
+        "post_action_vsync_wait_frames": 3,
+        "tick": 3,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 3,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Start opens the pause menu during live freight",
+        "button": "start",
+        "group": "panel",
+        "kind": "opening",
+        "start_frame": 1838,
+        "post_action_vsync_wait_frames": 11,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 11,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward INFO / CODEX",
+        "button": "down",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1853,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "move menu selection toward INFO / CODEX",
+        "button": "down",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1861,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "A enters the Start information codex",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1869,
+        "post_action_vsync_wait_frames": 10,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 10,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Left is bounded at the first guide page",
+        "button": "left",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1885,
+        "post_action_vsync_wait_frames": 3,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": null,
+        "first_panel_pixel_change_frames": null,
+        "first_complete_matching_frame": null,
+        "complete_frame_within_budget": null
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 2",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1892,
+        "post_action_vsync_wait_frames": 8,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 2,
+        "first_panel_pixel_change_frames": 2,
+        "first_complete_matching_frame": 8,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 3",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1906,
+        "post_action_vsync_wait_frames": 8,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 8,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 4",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1920,
+        "post_action_vsync_wait_frames": 8,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 8,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 5",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1934,
+        "post_action_vsync_wait_frames": 9,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 9,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 6",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1949,
+        "post_action_vsync_wait_frames": 8,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 8,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 7",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1963,
+        "post_action_vsync_wait_frames": 8,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 8,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 8",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1977,
+        "post_action_vsync_wait_frames": 7,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 9,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right opens Codex page 9",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 1990,
+        "post_action_vsync_wait_frames": 9,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 9,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Right is bounded at the last guide page",
+        "button": "right",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 2005,
+        "post_action_vsync_wait_frames": 3,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": null,
+        "first_panel_pixel_change_frames": null,
+        "first_complete_matching_frame": null,
+        "complete_frame_within_budget": null
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Left returns to the preceding guide page",
+        "button": "left",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 2012,
+        "post_action_vsync_wait_frames": 7,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 9,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "B returns to the focused Start guide choice",
+        "button": "b",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 2056,
+        "post_action_vsync_wait_frames": 7,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 7,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "A reopens the Codex on page one",
+        "button": "a",
+        "group": "panel",
+        "kind": "redraw",
+        "start_frame": 2067,
+        "post_action_vsync_wait_frames": 10,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 3,
+        "first_panel_pixel_change_frames": 3,
+        "first_complete_matching_frame": 10,
+        "complete_frame_within_budget": false
+      },
+      {
+        "case": "mine-field-guide",
+        "action": "Start exits the Codex directly to mining",
+        "button": "start",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 2081,
+        "post_action_vsync_wait_frames": 4,
+        "tick": 104,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0,
+        "first_pixel_change_frames": 4,
+        "first_panel_pixel_change_frames": 4,
+        "first_complete_matching_frame": 4,
+        "complete_frame_within_budget": true
+      }
+    ],
+    "native_intervals": [
+      {
+        "case": "mine-field-guide",
+        "tick": 5,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 6,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 7,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 8,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 9,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 10,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 11,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 12,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 13,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 14,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 15,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 16,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 17,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 18,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 19,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 20,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 21,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 22,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 23,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 24,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 25,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 26,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 27,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 28,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 29,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 30,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 31,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 32,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 33,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 34,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 35,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 36,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 37,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 38,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 39,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 40,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 41,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 42,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 43,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 44,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 45,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 46,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 47,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 48,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 49,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 50,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 51,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 52,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 53,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 54,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 55,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 56,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 57,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 58,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 59,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 60,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 61,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 62,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 63,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 64,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 65,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 66,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 67,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 68,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 69,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 70,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 71,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 72,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 73,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 74,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 75,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 76,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 77,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 78,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 79,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 80,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 81,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 82,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 83,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 84,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 85,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 86,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 87,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 88,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 89,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 90,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 91,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 92,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 93,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 94,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 95,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 96,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 97,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 98,
+        "frames": 17,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 99,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 100,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 101,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 102,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 103,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 104,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 106,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 107,
+        "frames": 15,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 108,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      },
+      {
+        "case": "mine-field-guide",
+        "tick": 109,
+        "frames": 16,
+        "scroll": 0,
+        "machines": 3,
+        "hostiles": 0
+      }
+    ]
+  }
+}

@@ -29,7 +29,7 @@ enum MineBgTile {
     ART_BOILER_L, ART_BOILER_R, ART_TURRET_PAD, ART_GALLERY_LIT,
     ART_GALLERY_FLOOR, ART_PIPE, ART_RUBBLE, ART_PANEL_EDGE,
     ART_PANEL_SCROLL, ART_SHAFT_FRONTIER, ART_PANEL_THUMB, ART_PANEL_TITLE,
-    ART_HUD_EDGE, ART_HUD_FILL, ART_HUD_DIVIDER, ART_HUD_ALERT,
+    ART_HUD_EDGE, ART_HUD_FILL, ART_HUD_WARNING, ART_HUD_START,
     ART_ICON_ORE, ART_ICON_POWER, ART_ICON_THREAT, ART_ICON_CREW,
     ART_ICON_CASH, ART_ICON_ARROW, ART_ICON_WORK, ART_ICON_CLOCK,
     ART_BUILD_DRILL, ART_BUILD_DRILL_RAIL, ART_BUILD_CAPACITOR,
@@ -74,12 +74,18 @@ enum {
     ART_PANEL_FONT_FIRST = 32, ART_PANEL_FONT_COUNT = 95, ART_PANEL_FONT_ROWS = 6
 };
 
+/* Signed bank-1 tiles for the HUD follow the panel's nonnegative indices. */
+enum {
+    ART_HUD_TEXT_FIRST = 128, ART_HUD_ICON_FIRST = 149, ART_HUD_ICON_COUNT = 8
+};
+
 extern const uint8_t mine_bg_tiles[ART_BG_COUNT * 16];
 extern const uint8_t mine_obj_tiles[ART_OBJ_COUNT * 16];
 extern const uint16_t mine_bg_palettes[ART_BG_PALETTE_COUNT * 4];
 extern const uint16_t mine_obj_palettes[ART_OBJ_PALETTE_COUNT * 4];
 extern const uint8_t mine_bg_default_palettes[ART_BG_COUNT];
 extern const uint8_t mine_panel_tiles[ART_PANEL_FRAME_COUNT * 16];
+extern const uint8_t mine_hud_icons[ART_HUD_ICON_COUNT * 16];
 /* Bits 3 to 1 hold the glyph and bit 0 is the tracking pixel. */
 extern const uint8_t mine_panel_font[ART_PANEL_FONT_COUNT][ART_PANEL_FONT_ROWS];
 

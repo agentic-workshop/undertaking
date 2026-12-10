@@ -59,6 +59,8 @@ PANEL_TILE_MASK = 0x88  # CGB bank 1 and priority over scene objects
 PANEL_FOCUS_TILE = 6
 HUD_TEXT_SPANS = (((1, 3), (6, 4), (11, 4), (16, 3)),
                   ((1, 3), (5, 4), (10, 4), (15, 4)))
+GAUGE_TEXT_SPANS = (((2, 3), (7, 3), (13, 2), (18, 2)),
+                    ((1, 4), (8, 2), (13, 2), (17, 3)))
 CURSOR_MARKS = (
     (0, 0, (216, 248, 248)), (7, 0, (216, 248, 248)),
     (0, 7, (216, 248, 248)), (7, 7, (216, 248, 248)),
@@ -209,6 +211,10 @@ class Replay:
         self.wait_start = self.labels["_vsync"]
         self.wait_end = self.labels[".remove_VBL"]
         self.floating_panel = "_mine_panel_phase" in self.labels
+        self.field_guide = "_ui_menu_icon" in self.labels
+        self.framed_hud = "_mine_hud_icons" in self.labels
+        self.order_funds = "_sim_credit_available" in self.labels
+        self.hud_text_spans = GAUGE_TEXT_SPANS if self.framed_hud else HUD_TEXT_SPANS
         if self.floating_panel:
             font = self.rom_span("_mine_panel_font", 95 * 6)
             self.panel_glyphs = {tuple(font[index:index + 6]): chr(32 + index // 6)
@@ -607,9 +613,9 @@ class Replay:
         start = 0x9800 + row * 32 + x
         return self.boy.memory[bank, start:start + count]
 
-    def compact_tile(self, tile):
+    def compact_tile(self, tile, bank=1):
         start = 0x9000 + (tile if tile < 128 else tile - 256) * 16
-        return self.boy.memory[1, start:start + 16]
+        return self.boy.memory[bank, start:start + 16]
 
     def decode_compact_tile(self, tile):
         pattern = self.compact_tile(tile)
@@ -627,7 +633,7 @@ class Replay:
 
     def read_hud(self):
         result = []
-        for row, spans in enumerate(HUD_TEXT_SPANS):
+        for row, spans in enumerate(self.hud_text_spans):
             cells = []
             for x, count in spans:
                 tiles = self.hud_span(row, x, count)
@@ -642,13 +648,24 @@ class Replay:
         state = self.previous
         ledger = state.mine
         threats = sum(enemy["kind"] != 0 for enemy in state.enemies)
-        expected = [
-            [f'{ledger["cash"]:05}', f'ORE {min(ledger["extracted"], 999):03}',
-             f'CREW {min(ledger["crew"], 99):02}', f"FOES {threats}"],
-            [f'{min(ledger["power"], 99):02}/{min(ledger["demand"], 99):02}',
-             f'FUEL {min(ledger["fuel"], 99):02}', f'DEPTH {state.ui["y"]:02}',
-             f'LOAD {min(ledger["truck_load"], 99):02}'],
-        ]
+        if self.framed_hud:
+            expected = [
+                [str(ledger["cash"]), str(ledger["extracted"]), str(ledger["crew"]), str(threats)],
+                [f'{ledger["power"]}/{ledger["demand"]}', str(ledger["fuel"]),
+                 str(state.ui["y"]), f'{ledger["truck_load"]}/8'],
+            ]
+            for x, active in ((1, ledger["debt"]), (16, threats)):
+                tile, palette = (62, 5) if active else (61, 7)
+                require(self.hud_span(0, x, 1) == [tile] and self.hud_span(0, x, 1, bank=1) == [palette],
+                        f"HUD warning at column {x} does not agree with the cartridge state")
+        else:
+            expected = [
+                [f'{ledger["cash"]:05}', f'ORE {min(ledger["extracted"], 999):03}',
+                 f'CREW {min(ledger["crew"], 99):02}', f"FOES {threats}"],
+                [f'{min(ledger["power"], 99):02}/{min(ledger["demand"], 99):02}',
+                 f'FUEL {min(ledger["fuel"], 99):02}', f'DEPTH {state.ui["y"]:02}',
+                 f'LOAD {min(ledger["truck_load"], 99):02}'],
+            ]
         require(text == expected, f"compact HUD text does not match the cartridge state: {text} != {expected}")
         return text
 

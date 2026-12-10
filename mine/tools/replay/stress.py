@@ -127,6 +127,13 @@ class Stress(Replay):
             self.pattern_write_pcs = (first, first + 2)
             for address in self.pattern_write_pcs:
                 self.hook(address, self.observe_pattern_write)
+            if self.framed_hud:
+                routine = self.rom_span("_set_bkg_data", 68)
+                pattern = bytes.fromhex("f0 41 e6 02 20 fa 2a 12 13")
+                require(routine.count(pattern) == 1, "unexpected GBDK 2bpp tile write sequence")
+                address = self.labels["_set_bkg_data"] + routine.index(pattern) + 7
+                self.pattern_write_pcs += (address,)
+                self.hook(address, self.observe_color_pattern_write)
 
         prefixes = ("_sim_", "_world_", "_ui_", "_hal_", "_mine_fsm_")
         names = ("_render_frame", "_set_bkg_tiles", "_set_win_tiles", "_memcmp")
@@ -164,10 +171,15 @@ class Stress(Replay):
             self.vram_mode3_frames.append(self.frame + 1)
 
     def observe_pattern_write(self, _):
+        self.sample_pattern_write(self.boy.register_file.HL)
+
+    def observe_color_pattern_write(self, _):
+        registers = self.boy.register_file
+        self.sample_pattern_write((registers.D << 8) | registers.E)
+
+    def sample_pattern_write(self, target):
         if not self.stack_probe_active:
             return
-        registers = self.boy.register_file
-        target = registers.HL
         if not 0x8000 <= target < 0x9800 or not self.boy.memory[0xFF40] & 0x80:
             self.invalid_pattern_targets.append([self.frame + 1, hex(target)])
         mode = self.boy.memory[0xFF41] & 3

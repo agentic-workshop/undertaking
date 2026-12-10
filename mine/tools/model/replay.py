@@ -16,7 +16,7 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/mine-enrichment/model"
+ARCHIVE = MINE.parent / "acceptance/mine-field-guide/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
 from fsm_graph import DEFINITION, GRAPH, SETTLEMENT, load_definition, render, settlement_projection, trace_matches  # noqa: E402
@@ -24,7 +24,7 @@ from fsm_graph import DEFINITION, GRAPH, SETTLEMENT, load_definition, render, se
 
 FLAGS = ["-std=c99", "-O0", "-Wall", "-Wextra", "-Werror", "-pedantic", "-DMINE_HOST=1",
          "-DMINE_FSM_TRACE", "-Isrc", "-Itests/host"]
-RUNTIME_REQUIRED_MACHINES = ("MINE_FSM_PANEL", "MINE_FSM_DEFENCE", "MINE_FSM_RETIREMENT")
+RUNTIME_REQUIRED_MACHINES = ("MINE_FSM_MODE", "MINE_FSM_PANEL", "MINE_FSM_DEFENCE", "MINE_FSM_RETIREMENT")
 
 
 def call(command, **kwargs):

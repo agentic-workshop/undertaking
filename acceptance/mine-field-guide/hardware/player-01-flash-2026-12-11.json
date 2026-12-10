@@ -1,0 +1,74 @@
+{
+  "build": "mine-field-guide@r1",
+  "qualification": "acceptance/mine-field-guide/ONO-035.json",
+  "rom_path": "mine/build/ono-sendai-mine.gbc",
+  "rom_sha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+  "size_bytes": 65536,
+  "device": {
+    "gwu2x": {
+      "product": "GWU2X",
+      "product_id": 288,
+      "vendor_id": 13226
+    },
+    "location": {
+      "bus_id": "00",
+      "port_chain": [
+        1
+      ]
+    },
+    "player": 1,
+    "player_function": {
+      "product": "Chromatic - Player 01",
+      "product_id": 257,
+      "vendor_id": 14158
+    }
+  },
+  "discovery_operation_id": "ce0ae88c82f3e56ab88bafe89b8dc100582cb688323b3306eb16ea3eb191b008",
+  "diagnostics": [],
+  "write_operation_id": "6d8e924391d77a80081943beba1b61735270807866227842e98f928a938a656d",
+  "write_request_id": "ono035-player01-write-mxi510hi",
+  "started_utc": "2026-12-10T22:38:02.882Z",
+  "finished_utc": "2026-12-10T22:38:35.394Z",
+  "write_outcome": "vendor-reported-success",
+  "state": "succeeded",
+  "vendor_result": {
+    "elapsedMs": 31819,
+    "player": 1,
+    "rom": "ono-sendai-mine.gbc",
+    "romSha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d"
+  },
+  "process_closure": [
+    {
+      "command": "list-devices",
+      "scope": "vendor",
+      "pid": 22381,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T22:38:03.228Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T22:38:03.234Z"
+      }
+    },
+    {
+      "command": "write-homebrew",
+      "scope": "vendor",
+      "pid": 22382,
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T22:38:35.384Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-10T22:38:35.389Z"
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "physical_boot_and_play_verified": false
+}

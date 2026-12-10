@@ -55,6 +55,11 @@ static void test_session(void) {
     assert(session == MINE_MODE_PAUSED);
     assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_RESTART) == session);
     assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_RESUME) == MINE_MODE_ACTIVE);
+    session = mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_OPEN_CODEX);
+    assert(session == MINE_MODE_CODEX);
+    assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_EDIT_SEED) == session);
+    assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_BACK_CODEX) == MINE_MODE_PAUSED);
+    assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_RESUME) == MINE_MODE_ACTIVE);
 }
 
 static void test_transition_domain(void) {

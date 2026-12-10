@@ -17,7 +17,7 @@ The session is open-ended. A successful prototype run earns a surface sale after
 
 JC specified a strictly flat two-dimensional cross-section and preferred the finer detail for its Victorian character. The [four exploratory studies](references/mine-screen-studies/four-studies.jpg) remain references for different motifs. The native art combines their side-profile crane, headframe, workers, cage, wagons, lamps and creatures. At 160 × 144, silhouettes, high-contrast anchors, animation and colour carry the detail available in 8 × 8 cells. Copper machinery, sediment bands and deep violet seams establish the setting. The cursor, cargo, rails and hostile silhouettes must remain legible at actual screen size. [Screen-study acceptance](acceptance/ONO-002-screen-review.json) · [Native art sources and review](mine/assets/README.md)
 
-The fixed-width section is 20 columns by 64 rows. During field play the screen shows 20 columns by 16 world rows and two fixed HUD rows. The camera can descend three viewport heights from the surface, up to world offset 48, with the bottom row visible. The HUD shows cash, ore mined, crew activity, threats, steam, fuel, focus depth and truck loading. Inspection and status expose ore, equipment condition, cargo, power and accounts.
+The fixed-width section is 20 columns by 64 rows. During field play the screen shows 20 columns by 16 world rows and two fixed HUD rows. The camera can descend three viewport heights from the surface, up to world offset 48, with the bottom row visible. Two rows of brass instruments show till cash, ore mined, crew activity, live threats, steam supplied and requested this tick, fuel, reticle depth and ore aboard the surface truck. Start opens an illustrated field guide for the instruments, purchasing rules and freight. An ordinary order shows how much of the till is available after the $24 operating reserve. Inspection and status expose ore, equipment condition, cargo, power and accounts.
 
 | Control | Field and menu action |
 | --- | --- |
@@ -25,7 +25,7 @@ The fixed-width section is 20 columns by 64 rows. During field play the screen s
 | A | Open orders for the reticle’s cell. Choose a site action, review its price and confirm the work. |
 | B | Go back or cancel the pending order without changing the mine. |
 | Select | Open the Mine Office to review Economy, purchase Research or return to the surface. |
-| Start | Pause or resume. New Shift proposes an editable seed and asks for confirmation. Select in the seed editor recalls the current seed. |
+| Start | Pause or resume. Info opens a paginated illustrated field guide. New Shift proposes an editable seed and asks for confirmation. Select in the seed editor recalls the current seed. |
 
 The mine starts with a surface plant and one short, lit pilot drift. Each additional shaft section, tunnel cell, lamp, rail and machine is a separate paid installation. An exhausted drill can be retired through its A menu for half its actual installation basis, including paid upgrades. The starter drill has a $12 base value. Its final assigned cart service finishes before the machine is released, while rail, lamp and downstream cargo remain. A lamp shares its site with a rail or machine and lights nearby excavated cells on that side of the shaft. The same seed supports different mining plans.
 

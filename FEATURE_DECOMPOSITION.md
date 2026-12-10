@@ -2,6 +2,10 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Field guide and purchasing power
+
+`mine-field-guide@r1` contains ONO-035. The spending lane traces the exact allowance at the selected site. The instrument lane draws eight native gauges. The guide lane adds a paused illustrated reference to Start. Host fixtures, the generated session graph and a pad-only native replay qualify the three together. [Feature contract](FEATURES/ONO-035-explain-purchasing-power-in-the-mine-field-guide-and-brass-gauges.md)
+
 ## Enrichment and tactical workings
 
 The adopted cohort is `mine-enrichment@r1`. The five design packets establish the accepted enrichment direction; implementation and exact-ROM qualification remain governed by their individual records. Each lane has a separate critic before implementation and before closure. The [integration gate](gates/MINE-ENRICHMENT.md) ties their outputs to one ROM.

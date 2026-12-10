@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { closeMineStatus, launchPreview, restartShift, withReplay } from "./live-replay.mjs";
+import { closeMineStatus, fieldGuideReplay, launchPreview, restartShift, withReplay } from "./live-replay.mjs";
 
-const inputs = {
-  rom: process.env.MINE_PREVIEW_REPLAY_ROM ?? "mine/build/ono-sendai-mine.gbc",
-  acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/mine-enrichment",
-};
+const inputs = fieldGuideReplay;
 const stepped = process.argv.includes("--step");
 const site = { x: 12, y: 9 };
 const cartTiles = new Set([9, 10]);
@@ -214,6 +211,57 @@ async function runEnrichment(replay) {
     return state.display.sprites.some(matches) && nativeSprites(state).some(matches);
   }
 
+  async function inspectFieldGuide(slot) {
+    if (stepped) click("resume-live");
+    const field = current().ui;
+    const pause = await tap("Enter", ({ ui }) => ui.mode === 2, "pause with ore in the cart");
+    assert(pause.carts[slot].load > 0, "the cart must still hold its ore when Pause opens");
+    const custody = () => {
+      const { load, stages, receipts, status, transitions } = tracked();
+      return { load, stages, receipts, status, transitions };
+    };
+    const held = custody();
+    assert.equal(held.status, "tracking");
+    assert.equal(held.load.cartSlot, slot);
+    const guide = ({ ui }) => ui.mode === 5;
+    async function readPage() {
+      await until(({ ui, display }) => ui.mode === 5 && display.panelPhase === 4, "the guide panel settles");
+      for (let frame = 0; frame < 4; frame++) await advanceFrame();
+      assert(current().paused);
+      assert.deepEqual(current().mine, pause.mine);
+      assert.deepEqual(current().carts, pause.carts);
+      assert.deepEqual(custody(), held);
+      assert.equal(byId("signal").dataset.state, "held");
+      assert(byId("step-mode").disabled && byId("next-handoff").disabled);
+      return canvasHash();
+    }
+    await tap("ArrowUp", ({ ui }) => ui.mode === 2, "select Info from the pause menu");
+    await tap("z", guide, "open the field guide");
+    const pages = [await readPage()];
+    await tap("ArrowLeft", guide, "try to page back at the guide entry");
+    assert.equal(await readPage(), pages[0]);
+    for (let page = 2; page <= 9; page++) {
+      await tap("ArrowRight", guide, `advance to guide page ${page}`);
+      pages.push(await readPage());
+    }
+    assert.equal(new Set(pages).size, 9, "the guide must render nine distinct images");
+    await tap("ArrowRight", guide, "try to advance past the last guide page");
+    assert.equal(await readPage(), pages.at(-1));
+    await tap("ArrowLeft", guide, "go back one guide page");
+    assert.equal(await readPage(), pages.at(-2));
+    await tap("x", ({ ui }) => ui.mode === 2, "B returns to Pause");
+    await tap("z", guide, "A reopens Info from the preserved Pause selection");
+    assert.equal(await readPage(), pages[0], "the field guide reopens on page 1");
+    const resumed = await tap("Enter", ({ ui }) => ui.mode === 1 && ui.interaction === field.interaction,
+      "Start returns to the mine");
+    assert.deepEqual([resumed.ui.x, resumed.ui.y, resumed.ui.scroll, resumed.ui.session],
+      [field.x, field.y, field.scroll, field.session]);
+    assert.equal(byId("signal").dataset.state, "live");
+    assert(!byId("step-mode").disabled);
+    return { tick: pause.mine.tick, cartSlot: slot, cartOre: pause.carts[slot].load,
+      pageSha256: pages, resumedTick: resumed.mine.tick };
+  }
+
   await observeHandoff("drill", 18);
   assert.equal(tracked().status, "tracking", tracked().message);
   assert.deepEqual([tracked().load.source.x, tracked().load.source.y], [site.x, site.y]);
@@ -235,6 +283,7 @@ async function runEnrichment(replay) {
   const loadedCartGraph = { state: graphState(), edge: graphEdge() };
   picker.value = id;
   picker.dispatchEvent(new Event("change"));
+  const fieldGuide = boot.has_field_guide ? await inspectFieldGuide(slot) : undefined;
   if (stepped) click("next-handoff");
 
   await observeHandoff("lift", 18);
@@ -321,7 +370,7 @@ async function runEnrichment(replay) {
   assert.equal(memoryWrites(), 0);
 
   return {
-    feature: "ONO-032", result: "pass", mode: stepped ? "stepped" : "live",
+    feature: boot.has_field_guide ? "ONO-035" : "ONO-032", result: "pass", mode: stepped ? "stepped" : "live",
     environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
     romSha256: boot.rom_sha256, noiSha256: boot.noi_sha256, fsmDefinitionSha256: boot.fsm_sha256,
     modelSha256: boot.model_sha256, nativeReplaySha256: boot.replay_sha256,
@@ -331,7 +380,7 @@ async function runEnrichment(replay) {
     }).sort()),
     snapshotCount: snapshots.length, memoryWrites: memoryWrites(), orders, cutGeometry, source: final.load.source,
     pilotSale: { tick: firstSale.mine.tick, sold: firstSale.mine.sold, revenue: firstSale.mine.revenue, holds: pilotHolds },
-    paused, cartPickerId: id, loadedCartGraph, releasedCartGraph, cartMarker, liftMarker, holds, defence,
+    paused, fieldGuide, cartPickerId: id, loadedCartGraph, releasedCartGraph, cartMarker, liftMarker, holds, defence,
     transitions: final.transitions, receipts: final.receipts, load: final.load,
     restart: { seed: restart.mine.seed, tick: restart.mine.tick, receiptCleared: true },
   };

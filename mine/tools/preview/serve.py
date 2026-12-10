@@ -14,7 +14,7 @@ MINE = PREVIEW.parents[1]
 PROJECT = MINE.parent
 ROM = MINE / "build" / "ono-sendai-mine.gbc"
 DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
-ACCEPTANCE = PROJECT / "acceptance" / "mine-enrichment"
+ACCEPTANCE = PROJECT / "acceptance" / "mine-field-guide"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
 REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
@@ -125,7 +125,10 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if path == "/telemetry.json":
             try:
                 metadata = telemetry_metadata(self.rom, self.replay)
-                read_verified_model(metadata, self.replay, self.model)
+                model = json.loads(read_verified_model(metadata, self.replay, self.model))
+                mode = model["machines"].get("MINE_FSM_MODE", {})
+                codex = mode.get("states", {}).get("MINE_MODE_CODEX", {})
+                metadata["has_field_guide"] = codex.get("value") == 5
             except (OSError, KeyError, TypeError, ValueError):
                 self.send_error(409, "Live graph needs a matching qualified ROM, symbol file and state model")
                 return
@@ -174,7 +177,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8770)
+    parser.add_argument("--port", type=int, default=8771)
     parser.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME,
                         help="local GB Studio web export containing js/ and css/")
     parser.add_argument("--rom", type=Path, default=ROM, help="native ROM with .noi linker symbols beside it")

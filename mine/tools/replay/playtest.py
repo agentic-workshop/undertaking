@@ -25,13 +25,16 @@ def feature_passed(path, rom_identity, noi_identity):
     recording = path / "native-replay.json"
     verification = path / "independent-input-verification.json"
     verified = load(verification)
+    session = load(recording)
     return (
         result["feature"] == path.name and bool(result["observed"])
         and result["result"] == verified["result"] == "pass"
         and result["rom_sha256"] == verified["rom_sha256"] == rom_identity
-        and result["noi_sha256"] == noi_identity
+        and result["noi_sha256"] == session["rom"]["noi_sha256"] == noi_identity
         and result["input_record_sha256"] == verified["input_record_sha256"] == digest(recording)
         and result["verification_sha256"] == digest(verification)
+        and session["model"]["manifest_sha256"] == digest(path / "transition-manifest.json")
+        and not session["model"]["sampled_unmapped"]
         and bool(verified["state_checkpoints"]) and bool(verified["native_images"])
     )
 
@@ -53,6 +56,9 @@ def main():
     labels = noi.read_text()
     floating_panel = "DEF _mine_panel_phase " in labels
     enriched = "DEF _world_surface_buildings " in labels
+    features = FEATURE_REPLAYS
+    if "DEF _ui_menu_icon " in labels:
+        features += ("mine-field-guide",)
     if not args.check_existing:
         subprocess.run([sys.executable, TOOLS / "native.py", *common, "--out", functional], check=True)
         subprocess.run([sys.executable, TOOLS / "verify_input.py", recording,
@@ -125,8 +131,8 @@ def main():
             session["rom"]["noi_sha256"] == load_test["rom"]["noi_sha256"] == noi_identity
             and session["model"]["manifest_sha256"] == digest(functional / "transition-manifest.json")
         )
-        for feature in FEATURE_REPLAYS:
-            checks[f"enrichment replay {feature}"] = feature_passed(
+        for feature in features:
+            checks[f"native feature replay {feature}"] = feature_passed(
                 args.evidence / "features" / feature, identity, noi_identity)
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'} {name}")

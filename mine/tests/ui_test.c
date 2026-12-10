@@ -140,9 +140,10 @@ static void viewport(void)
     assert(!ui_paused() && ui.scroll == WORLD_H - UI_VIEW_ROWS);
 
     tap(UI_START);
-    pane("SHIFT PAUSED", 5u);
+    pane("SHIFT PAUSED", 6u);
     focused(1u, "RESUME", 0);
-    label(3u, "SEED 1234", 0);
+    label(3u, "INFO / CODEX", 0);
+    label(4u, "SEED 1234", 0);
     tap(UI_DOWN);
     focused(2u, "NEW SHIFT", 0);
     tap(UI_START);
@@ -160,6 +161,49 @@ static void viewport(void)
     assert(ui.x == SHAFT_X && ui.y == WORLD_SURFACE_Y);
     assert(!strcmp(ui_notice(), "AT SURFACE"));
     assert(!memcmp(sim_state(), &before, sizeof before));
+}
+
+static void codex_navigation(void)
+{
+    static const char *const titles[] = {
+        "CODEX / CASH AND ORE", "CODEX / CREW AND THREATS",
+        "CODEX / STEAM AND FUEL", "CODEX / DEPTH AND TRUCK", "CODEX / RESERVE",
+        "CODEX / CREDIT", "CODEX / RECOVERY", "CODEX / PLACEMENT", "CODEX / FREIGHT"
+    };
+    char heading[UI_MENU_WIDTH + 1u];
+    MineUi field, site;
+
+    start();
+    reach(WORLD_W - 1u, WORLD_H - 1u);
+    field = ui;
+    tap(UI_A);
+    site = ui;
+    tap(UI_START);
+    tap(UI_UP);
+    focused(3u, "INFO / CODEX", 0);
+    tap(UI_A);
+    assert(ui.mode == MINE_MODE_CODEX);
+    tap(UI_LEFT);
+    for (unsigned page = 0; page < sizeof titles / sizeof *titles; ++page) {
+        snprintf(heading, sizeof heading, "%-27s%u/9", titles[page], page + 1u);
+        pane(heading, UI_MENU_MAX_ROWS);
+        label(5u, "L/R PAGE   B BACK   START EXIT", 0);
+        tap(UI_RIGHT);
+    }
+    pane(heading, UI_MENU_MAX_ROWS);
+    tap(UI_LEFT);
+    assert(!strcmp(ui_menu_line(0), "CODEX / PLACEMENT          8/9"));
+    tap(UI_A | UI_SELECT | UI_DOWN);
+    assert(!strcmp(ui_menu_line(0), "CODEX / PLACEMENT          8/9"));
+    tap(UI_B);
+    pane("SHIFT PAUSED", 6u);
+    focused(3u, "INFO / CODEX", 0);
+    tap(UI_A);
+    pane("CODEX / CASH AND ORE       1/9", UI_MENU_MAX_ROWS);
+    tap(UI_START);
+    assert(!memcmp(&ui, &site, sizeof ui));
+    tap(UI_B);
+    assert(!memcmp(&ui, &field, sizeof ui));
 }
 
 static void information(void)
@@ -209,13 +253,13 @@ static void information(void)
     label(3u, "WAVE 0           HOSTILES 0", 0);
     label(4u, "LIFT LOAD 0      TRUCK LOAD 0", 0);
     tap(UI_RIGHT);
-    pane("ACCOUNTS                   2/2", 6u);
+    pane("ACCOUNTS  TILL $44         2/2", 6u);
     label(1u, "ORE SOLD 0      SALVAGE $0", 0);
     label(2u, "ORE SALES $0     WAGES $0", 0);
     label(3u, "COAL PAID $0     ORDERS $0", 0);
-    label(4u, "DEBT $0          INVEST $20", 0);
+    label(4u, "DEBT $0 KEEP $24 SPEND $20", 0);
     mine_sim.debt = 2u;
-    label(4u, "DEBT $2          INVEST $0", 0);
+    label(4u, "DEBT $2 KEEP $24 SPEND $0", 0);
     mine_sim.debt = 0;
     mine_sim.sold = UINT16_MAX;
     mine_sim.salvage = UINT16_MAX;
@@ -228,7 +272,7 @@ static void information(void)
     label(3u, "COAL PAID $65535 ORDERS $65535", 0);
     tap(UI_RIGHT);
     tap(UI_LEFT);
-    pane("ACCOUNTS                   2/2", 6u);
+    pane("ACCOUNTS  TILL $44         2/2", 6u);
     tap(UI_B);
     focused(1u, "ECONOMY", 0);
     tap(UI_B);
@@ -470,6 +514,11 @@ static void research_orders(void)
     tap(UI_DOWN);
     tap(UI_A);
     pane("RESEARCH", 6u);
+    label(5u, "A REVIEW B BACK $20 TO USE", 0);
+    tap(UI_DOWN);
+    denial(P_FUNDS, "TILL 44 KEEP 24 USE 20 NEED 4");
+    assert(!sim_state()->tech && !sim_state()->spent && sim_state()->cash == cash);
+    tap(UI_UP);
     tap(UI_UP);
     denial(P_LOCKED, "NEEDS EXTRACTION RESEARCH");
     tap(UI_UP);
@@ -483,6 +532,7 @@ static void research_orders(void)
     label(2u, "FAST CART 2 TICKS/CELL", 0);
     label(3u, "CART TICKS/CELL 4 TO 3", 0);
     label(4u, "FAST CART BASE", 10u);
+    label(5u, "A CONFIRM B BACK $20 TO USE", 0);
     tap(UI_B);
     assert(sim_state()->tech == 0 && sim_state()->cash == cash);
     tap(UI_A);
@@ -493,7 +543,7 @@ static void research_orders(void)
     label(1u, "HAULAGE     FAST CART     DONE", 0);
     denial(P_OCCUPIED, "ALREADY KNOWN");
     tap(UI_DOWN);
-    denial(P_FUNDS, "LOW CASH");
+    denial(P_FUNDS, "TILL 26 KEEP 24 USE 2 NEED 22");
     mine_sim.cash = 60u;
     tap(UI_A);
     pane("PLACE ORDER?", 6u);
@@ -534,9 +584,11 @@ static void repair_and_recheck(void)
     tap(UI_A);
     pane("LIFT", 5u);
     focused(1u, "REPAIR", price);
+    label(4u, "A REVIEW B BACK CREDIT $48", 0);
     tap(UI_A);
     pane("PLACE ORDER?", 4u);
     label(1u, "REPAIR", price);
+    label(2u, "TILL $44 / CREDIT LEFT $48", 0);
     assert(sim_state()->cash == cash);
     tap(UI_B);
     focused(1u, "REPAIR", price);
@@ -574,6 +626,50 @@ static uint16_t shown_seed(void)
     const char *line = ui_menu_line(1u);
     assert(!strncmp(line, "SEED ", 5));
     return (uint16_t)strtoul(line + 5, NULL, 16);
+}
+
+static void cash_rules(void)
+{
+    const uint8_t x = WORLD_START_BOILER_X - 1u;
+    const uint8_t y = WORLD_SURFACE_Y;
+    const SimState *mine = sim_state();
+
+    start();
+    mine_sim.cash = 5u;
+    tap(UI_SELECT);
+    tap(UI_DOWN);
+    tap(UI_A);
+    denial(P_FUNDS, "TILL 5 KEEP 24 USE 0 NEED 37");
+    assert(mine->cash == 5u && !mine->debt && !mine->spent && !mine->tech);
+    mine_sim.cash = 0;
+    mine_sim.debt = 47u;
+    denial(P_FUNDS, "TILL 0 PAY DEBT 47 NEED 89");
+    assert(!mine->cash && mine->debt == 47u && !mine->spent && !mine->tech);
+    tap(UI_B);
+    tap(UI_B);
+
+    mine_sim.lift.hp -= 4u;
+    tap(UI_A);
+    denial(P_FUNDS, "TILL $0 CREDIT $1 NEED $3");
+    assert(!mine->cash && mine->debt == 47u && mine->lift.hp < mine->lift.max_hp);
+    tap(UI_B);
+
+    mine_sim.cash = 1u;
+    mine_sim.debt = 0;
+    tap(UI_A);
+    tap(UI_A);
+    label(2u, "TILL $1 + $3 ON CREDIT", 0);
+    tap(UI_A);
+    assert(!mine->cash && mine->debt == 3u && mine->spent == 1u);
+    assert(mine->lift.hp == mine->lift.max_hp);
+
+    mine_sim.cash = UINT16_MAX;
+    mine_sim.debt = 0;
+    reach(x, y);
+    tap(UI_A);
+    tap(UI_A);
+    tap(UI_A);
+    label(2u, "TILL $65535   SPENDABLE $65511", 0);
 }
 
 static void new_shift(void)
@@ -637,6 +733,7 @@ static void new_shift(void)
 int main(void)
 {
     viewport();
+    codex_navigation();
     information();
     boiler_information();
     excavation_and_build();
@@ -644,6 +741,7 @@ int main(void)
     tunnel_quote();
     research_orders();
     repair_and_recheck();
+    cash_rules();
     new_shift();
     puts("PASS compact contextual palette, mine office, order confirmation and seed controls");
     return 0;

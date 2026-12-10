@@ -4,20 +4,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { launchPreview, panelReplay, withReplay } from "./live-replay.mjs";
+import { fieldGuideReplay, launchPreview, panelReplay, withReplay } from "./live-replay.mjs";
 
 const project = fileURLToPath(new URL("../../..", import.meta.url));
 const enrichment = "acceptance/mine-enrichment";
-const receiptPath = resolve(project, enrichment, "integration/native-replay.json");
 
 function replayInputs() {
-  if (process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE || !existsSync(receiptPath)) return panelReplay;
-  const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
-  const digest = createHash("sha256").update(readFileSync(resolve(project, panelReplay.rom))).digest("hex");
-  return receipt.rom.sha256 === digest ? { ...panelReplay, acceptance: enrichment } : panelReplay;
+  if (process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE) return fieldGuideReplay;
+  const digest = createHash("sha256").update(readFileSync(resolve(project, fieldGuideReplay.rom))).digest("hex");
+  for (const acceptance of [fieldGuideReplay.acceptance, enrichment, panelReplay.acceptance]) {
+    const path = resolve(project, acceptance, "integration/native-replay.json");
+    if (existsSync(path) && JSON.parse(readFileSync(path, "utf8")).rom.sha256 === digest) {
+      return { ...fieldGuideReplay, acceptance };
+    }
+  }
+  return fieldGuideReplay;
 }
 
-test("the playtester runs three distinct shifts through the shipped keyboard handler", async () => {
+test("the playtester runs three distinct shifts through the shipped keyboard handler", async context => {
   const inputs = replayInputs();
   const preview = await launchPreview(inputs);
   try {
@@ -61,6 +65,7 @@ test("the playtester runs three distinct shifts through the shipped keyboard han
         "The cart chose depth 24",
       ];
       for (const phrase of [...expected, ...routeChecks]) assert(observed(phrase), `Missing observation: ${phrase}`);
+      if (boot.has_field_guide) assert(observed("The field guide held the shift clock and cash"));
       assert.equal(log.children.filter(row => row.textContent.includes("Depth 63 and camera offset 48 clamped")).length, 2);
       assert.equal(current().ui.session, 4);
       assert.equal(toggle.textContent, "Take control");
@@ -68,6 +73,12 @@ test("the playtester runs three distinct shifts through the shipped keyboard han
       await advanceFrame();
       assert.equal(toggle.textContent, "Start playtester");
       assert.equal(memoryWrites(), 0);
+      context.diagnostic(JSON.stringify({
+        result: "pass", romSha256: boot.rom_sha256, noiSha256: boot.noi_sha256,
+        modelSha256: boot.model_sha256, nativeReplaySha256: boot.replay_sha256, memoryWrites: memoryWrites(),
+        completedRoutes: 3, session: current().ui.session, fieldGuide: boot.has_field_guide,
+        checkpoints: [...log.children].reverse().slice(-48).map(row => row.textContent),
+      }));
     }, { inputs });
   } finally {
     await preview.close();

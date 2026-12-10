@@ -5,7 +5,7 @@ from struct import unpack
 
 from PIL import Image
 
-from animation import verify_text_tiles
+from animation import verify_bg_pixels
 from art.export import load_tiles, pack_2bpp
 from native import (CONFIRM_REPAIR, CONTEXT, FIELD, PANEL_TEXT_ROWS, PANEL_TEXT_TILES,
                     PANEL_TEXT_X, PANEL_TEXT_Y, require, rom_location)
@@ -83,7 +83,7 @@ def _survey(replay, prefix, x, y, selected_y, name, grade, stock, effect):
         screen_y = PANEL_TEXT_Y + row
         tiles = replay.panel_map(PANEL_TEXT_X, screen_y, PANEL_TEXT_TILES)
         attrs = replay.panel_map(PANEL_TEXT_X, screen_y, PANEL_TEXT_TILES, bank=1)
-        verify_text_tiles(replay, image, tiles, attrs, PANEL_TEXT_X, screen_y, colors)
+        verify_bg_pixels(replay, image, tiles, attrs, PANEL_TEXT_X, screen_y, colors)
     replay.wait_frames(20)
     require(replay.previous.mine == state.mine and replay.ore(x, y) == stock
             and replay.menu_text() == lines, "mineral Inspect did not pause the current shift")
@@ -130,8 +130,11 @@ def _foxfire_frames(replay, x, y):
                     and (sample["map_tile"], sample["bank"]) == (FOXFIRE_SLOT, FOXFIRE_BANK),
                     f"Foxfire lost its designated CGB pattern slot: {sample}")
             expected = list(range(FOXFIRE_ADDRESS, FOXFIRE_ADDRESS + 16)) if phase in (1, 2) else []
-            require([address for address, _, _ in pattern_writes] == expected
-                    and all(bank == FOXFIRE_BANK and mode != 3 for _, bank, mode in pattern_writes)
+            mineral_writes = [address for address, _, _ in pattern_writes if 0x9000 <= address < 0x9800]
+            require(mineral_writes == expected
+                    and all(bank == FOXFIRE_BANK and mode != 3
+                            and (address in expected or replay.framed_hud and 0x8800 <= address < 0x8950)
+                            for address, bank, mode in pattern_writes)
                     and not scene_map_writes,
                     f"Foxfire wrote outside its pattern or during transfer: {pattern_writes}, {scene_map_writes}")
             sample["pattern_writes"] = list(pattern_writes)

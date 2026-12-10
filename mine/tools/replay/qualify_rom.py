@@ -21,8 +21,8 @@ LINKER_FLAGS = ["-Wl-m", "-Wl-j", "-Wm-yC", "-Wm-ynONOSENDAI", "-Wm-yt0x19", "-W
 FIXED_SECTIONS = ("CODE", "HOME", "BASE", "CODE_0", "INITIALIZER", "LIT", "GSINIT", "GSFINAL")
 REQUIRED_SYMBOLS = (
     ("_main", "_game_frame", "_hal_boot", "_hal_bg_row", "_hal_sky_palette", "_vsync", "___sdcc_bcall_ehl"),
-    ("_render_init", "_mine_bg_tiles", "_mine_panel_font", "_mine_panel_bounds", "_hud_init"),
-    ("_ui_input", "_ui_menu_line"),
+    ("_render_init", "_mine_bg_tiles", "_mine_panel_font", "_mine_panel_bounds", "_hud_init", "_mine_hud_icons"),
+    ("_ui_input", "_ui_menu_line", "_ui_menu_icon"),
     ("_sim_threat_tick", "_sim_freight_tick", "_sim_research", "_settlement_update", "_settlement_row",
      "_settlement_art"),
 )

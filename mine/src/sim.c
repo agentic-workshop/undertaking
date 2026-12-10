@@ -122,10 +122,15 @@ void sim_spend(uint8_t cost)
     mine_sim.spent += cost;
 }
 
+uint8_t sim_credit_available(void)
+{
+    return CREDIT_LIMIT - mine_sim.debt;
+}
+
 static uint8_t can_charge(uint8_t amount)
 {
     if (mine_sim.cash >= amount) return 1;
-    return amount - mine_sim.cash <= CREDIT_LIMIT - mine_sim.debt;
+    return amount - mine_sim.cash <= sim_credit_available();
 }
 
 static uint8_t charge(uint8_t amount, uint8_t *owed, uint16_t *paid)
@@ -201,7 +206,7 @@ uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind)
     return cost + depth;
 }
 
-static uint8_t recovery_build(uint8_t x, uint8_t y, uint8_t kind)
+uint8_t sim_build_uses_recovery_cash(uint8_t x, uint8_t y, uint8_t kind)
 {
     /* Pay for one complete recovery route from the reserve once the starter seam runs out. */
     if (y != world_recovery_y() ||
@@ -226,7 +231,7 @@ uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
         && !find_machine(x, y)) return P_LIMIT;
     cost = sim_build_price(x, y, kind);
     if (!sim_can_spend(cost) &&
-        !(recovery_build(x, y, kind) && mine_sim.cash >= cost)) return P_FUNDS;
+        !(sim_build_uses_recovery_cash(x, y, kind) && mine_sim.cash >= cost)) return P_FUNDS;
     return P_OK;
 }
 
@@ -318,13 +323,18 @@ uint8_t sim_repair_cost(uint8_t x, uint8_t y)
     return missing ? 2u + (missing >> 1) : 0;
 }
 
+uint8_t sim_repair_uses_credit(uint8_t x, uint8_t y)
+{
+    return is_lift(x, y) || !is_turret(world_building(x, y));
+}
+
 uint8_t sim_repair_reason(uint8_t x, uint8_t y)
 {
     uint8_t cost = sim_repair_cost(x, y);
     if (!cost) {
         return is_lift(x, y) || find_machine(x, y) ? P_OCCUPIED : P_KIND;
     }
-    if (is_lift(x, y) || !is_turret(world_building(x, y))) {
+    if (sim_repair_uses_credit(x, y)) {
         return can_charge(cost) ? P_OK : P_FUNDS;
     }
     return sim_can_spend(cost) ? P_OK : P_FUNDS;

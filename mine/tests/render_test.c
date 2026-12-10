@@ -5,7 +5,9 @@
 
 #include "art_assets.h"
 #include "fake_gbdk.h"
+#include "game.h"
 #include "hal.h"
+#include "hud.h"
 #include "render.h"
 #include "sim_internal.h"
 #include "ui.h"
@@ -36,8 +38,22 @@ static void assert_panel_pair(uint8_t column, uint8_t row, char left, char right
 
 static void assert_hud_pair(uint8_t column, uint8_t row, char left, char right)
 {
+    const uint8_t *pattern = fake_gbdk.bg_data_bank_1[fake_gbdk.window_tiles[row][column]];
+    const uint8_t *frame = &mine_bg_tiles[16u * (column % 5u == 4u ? ART_HUD_EDGE : ART_HUD_FILL)];
     assert(fake_gbdk.window_attributes[row][column] == (ART_P_HUD | 0x08u));
-    assert_pair(fake_gbdk.bg_data_bank_1[fake_gbdk.window_tiles[row][column]], left, right);
+    assert(memcmp(pattern, frame, 2u) == 0);
+    for (uint8_t line = 1u; line <= ART_PANEL_FONT_ROWS; ++line) {
+        uint8_t pixels = (uint8_t)(mine_panel_font[left - ART_PANEL_FONT_FIRST][line - 1u] << 4)
+                       | mine_panel_font[right - ART_PANEL_FONT_FIRST][line - 1u];
+        assert(pattern[line * 2u] == (frame[line * 2u] | pixels));
+        assert(pattern[line * 2u + 1u] == (frame[line * 2u + 1u] | pixels));
+    }
+    assert(memcmp(pattern + 14u, frame + 14u, 2u) == 0);
+}
+
+static void assert_hud_value(uint8_t row, uint8_t start, const char *pairs)
+{
+    for (; *pairs; pairs += 2) assert_hud_pair(start++, row, pairs[0], pairs[1]);
 }
 
 static const FakeSprite *find_sprite(uint8_t x, uint8_t y, uint8_t tile)
@@ -77,6 +93,67 @@ static void settle_panel(void)
     }
 }
 
+static void pad_frame(uint8_t pressed)
+{
+    fake_gbdk.pad = pressed;
+    game_frame();
+}
+
+static void tap_pad(uint8_t button)
+{
+    pad_frame(button);
+    pad_frame(0);
+}
+
+static void codex_glyphs_and_freight(void)
+{
+    static const uint8_t icons[][2] = {
+        { ART_ICON_CASH, ART_ICON_ORE }, { ART_ICON_CREW, ART_ICON_THREAT },
+        { ART_ICON_POWER, ART_ICON_CLOCK }, { ART_ICON_ARROW, ART_ICON_WORK }
+    };
+    uint8_t original_tiles[32][32], original_attributes[32][32];
+    SimState paused;
+
+    fake_gbdk_reset();
+    game_boot();
+    for (unsigned frame = 0; frame < 1600u && !sim_state()->lift.load; ++frame)
+        pad_frame(0);
+    assert(sim_state()->lift.load && sim_state()->lift.phase == MINE_FREIGHT_RETURNING);
+    paused = *sim_state();
+    memcpy(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles);
+    memcpy(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes);
+    tap_pad(UI_START);
+    tap_pad(UI_UP);
+    tap_pad(UI_A);
+    for (unsigned frame = 0; frame < 8u; ++frame) pad_frame(0);
+    assert(ui.mode == MINE_MODE_CODEX && mine_panel_phase == MINE_PANEL_OPEN);
+    for (unsigned page = 0; page < sizeof icons / sizeof *icons; ++page) {
+        for (unsigned line = 0; line < 2u; ++line) {
+            uint8_t y = 7u + 2u * line;
+            uint8_t icon = icons[page][line];
+            assert(bg_tile(2, y) == icon);
+            assert(fake_gbdk.bg_attributes[y][2] == (0x80u | ART_P_HUD));
+            assert(memcmp(fake_gbdk.bg_data[icon], mine_bg_tiles + 16u * icon, 16u) == 0);
+        }
+        assert_panel_pair(3, 6, 'C', 'O');
+        tap_pad(UI_RIGHT);
+    }
+    assert(bg_tile(2, 7) == ART_PANEL_EMPTY && bg_tile(2, 9) == ART_PANEL_EMPTY);
+    tap_pad(UI_LEFT);
+    assert(bg_tile(2, 7) == ART_ICON_ARROW && bg_tile(2, 9) == ART_ICON_WORK);
+    for (unsigned frame = 0; frame < 60u; ++frame) pad_frame(0);
+    assert(memcmp(sim_state(), &paused, sizeof paused) == 0);
+
+    pad_frame(UI_START);
+    hal_vsync();
+    assert(mine_panel_phase == MINE_PANEL_HIDDEN && !ui_paused());
+    assert(memcmp(sim_state(), &paused, sizeof paused) == 0);
+    assert(memcmp(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles) == 0);
+    assert(memcmp(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes) == 0);
+    for (unsigned frame = 0; frame < 1600u && !sim_state()->sold; ++frame) pad_frame(0);
+    assert(sim_state()->sold);
+}
+
 static void carve_right(uint8_t y, uint8_t through)
 {
     while (world_shaft_bottom() < y) {
@@ -96,9 +173,61 @@ static void assert_view(void)
     assert(fake_gbdk.scroll_y == (uint8_t)((ui.scroll & 31u) * 8u));
     assert(fake_gbdk.window_x == 7);
     assert(fake_gbdk.window_y == UI_VIEW_ROWS * 8u);
-    assert(fake_gbdk.window_tiles[0][0] == ART_ICON_CASH);
-    assert(fake_gbdk.window_tiles[1][0] == ART_ICON_POWER);
-    assert(fake_gbdk.window_attributes[0][0] == ART_P_HUD);
+    for (uint8_t meter = 0; meter < ART_HUD_ICON_COUNT; ++meter) {
+        uint8_t row = meter / 4u, x = (meter % 4u) * 5u;
+        uint8_t tile = ART_HUD_ICON_FIRST + meter;
+        assert(fake_gbdk.window_tiles[row][x] == tile);
+        assert(fake_gbdk.window_attributes[row][x] == (ART_P_HUD | 8u));
+        assert(memcmp(fake_gbdk.bg_data_bank_1[tile], mine_hud_icons + meter * 16u, 16u) == 0);
+    }
+}
+
+static void framed_hud_values(void)
+{
+    SimState ledger = {0};
+
+    begin();
+    ledger.cash = UINT16_MAX;
+    ledger.extracted = 42781u;
+    ledger.crew = 16u;
+    ledger.power = 255u;
+    ledger.demand = 102u;
+    ledger.fuel = 140u;
+    ledger.truck_load = SIM_TRUCK_CAPACITY - 1u;
+    ledger.debt = 1u;
+    hud_draw(&ledger, 61u, 3u);
+
+    assert_hud_value(0, 2, "65535 ");
+    assert_hud_value(0, 7, "42781 ");
+    assert_hud_value(0, 13, " 16 ");
+    assert_hud_value(0, 18, "  3 ");
+    assert_hud_value(1, 1, "255/102 ");
+    assert_hud_value(1, 8, "140 ");
+    assert_hud_value(1, 13, " 61 ");
+    assert_hud_value(1, 17, "  7/8 ");
+    assert(fake_gbdk.window_tiles[0][1] == ART_HUD_WARNING);
+    assert(fake_gbdk.window_tiles[0][16] == ART_HUD_WARNING);
+    assert(fake_gbdk.window_attributes[0][1] == ART_P_COPPER);
+    assert(fake_gbdk.window_attributes[0][16] == ART_P_COPPER);
+
+    ledger.demand = 4u;
+    hud_draw(&ledger, 61u, 3u);
+    assert_hud_value(1, 1, "  255/4 ");
+
+    ledger = (SimState){0};
+    hud_draw(&ledger, 0, 0);
+    assert_hud_value(0, 2, "    0 ");
+    assert_hud_value(0, 7, "    0 ");
+    assert_hud_value(0, 13, "  0 ");
+    assert_hud_value(0, 18, "  0 ");
+    assert_hud_value(1, 1, "    0/0 ");
+    assert_hud_value(1, 8, "  0 ");
+    assert_hud_value(1, 13, "  0 ");
+    assert_hud_value(1, 17, "  0/8 ");
+    assert(fake_gbdk.window_tiles[0][1] == ART_HUD_FILL);
+    assert(fake_gbdk.window_tiles[0][16] == ART_HUD_FILL);
+    assert(fake_gbdk.window_attributes[0][1] == ART_P_HUD);
+    assert(fake_gbdk.window_attributes[0][16] == ART_P_HUD);
 }
 
 static void viewport(void)
@@ -454,13 +583,10 @@ static void freight_and_threats(void)
         if (entry->y == (8u + 2u) * 8u) ++line_sprites;
     }
     assert(line_sprites == 10);
-    assert_hud_pair(1u, 0u, ' ', '6');
-    assert_hud_pair(8u, 0u, '9', '9');
-    assert_hud_pair(18u, 0u, ' ', '3');
-    assert(fake_gbdk.window_tiles[0][19] == ART_HUD_ALERT);
-    assert(fake_gbdk.window_attributes[0][19] == ART_P_COPPER);
-    assert_hud_pair(7u, 1u, ' ', '9');
-    assert(fake_gbdk.window_tiles[1][19] == ART_HUD_ALERT);
+    assert_hud_value(0, 2, "65535 ");
+    assert_hud_value(0, 7, "65535 ");
+    assert_hud_value(0, 18, "  3 ");
+    assert_hud_value(1, 8, "120 ");
 
     mine_sim.lift.hp = 0;
     mine_sim.carts[0].tier = 3;
@@ -507,8 +633,10 @@ static void staggered_tunnels(void)
 int main(void)
 {
     viewport();
+    framed_hud_values();
     seeded_art();
     overlays();
+    codex_glyphs_and_freight();
     site_updates();
     staggered_tunnels();
     freight_and_threats();

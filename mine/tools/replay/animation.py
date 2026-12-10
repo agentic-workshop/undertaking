@@ -8,7 +8,7 @@ from struct import unpack
 
 from PIL import Image, ImageChops, ImageDraw
 
-from native import (CONTEXT, DISPATCH, FIELD, HUD_TEXT_SPANS, INFO, MINE, PANEL_PHASE_BOUNDS,
+from native import (CONTEXT, DISPATCH, FIELD, INFO, MINE, PANEL_PHASE_BOUNDS,
                     PANEL_REVEAL_BUDGET, PANEL_TEXT_ROWS, PANEL_TEXT_TILES,
                     PANEL_TEXT_X, PANEL_TEXT_Y, PANEL_FOCUS_TILE, TAP_BUDGET, Replay,
                     cursor_visible, digest, require)
@@ -91,46 +91,52 @@ def opening(replay, button, interaction):
             "title": replay.read_menu(0), "glyphs": verify_panel_pixels(replay, image)}
 
 
-def verify_text_tiles(replay, image, tiles, attrs, x, y, colors):
+def lcd_palette(replay):
+    palettes = unpack("<32H", replay.rom_span("_mine_bg_palettes", 64))
+    return [tuple(((color >> shift) & 31) * 8 for shift in (0, 5, 10)) for color in palettes]
+
+
+def verify_bg_pixels(replay, image, tiles, attrs, x, y, colors):
     for column, (tile, attr) in enumerate(zip(tiles, attrs)):
-        pattern = replay.compact_tile(tile)
+        pattern = replay.compact_tile(tile, (attr >> 3) & 1)
         for dy in range(8):
-            lo, hi = pattern[dy * 2:dy * 2 + 2]
+            row = 7 - dy if attr & 0x40 else dy
+            lo, hi = pattern[row * 2:row * 2 + 2]
             for dx in range(8):
-                shift = 7 - dx
+                shift = dx if attr & 0x20 else 7 - dx
                 shade = ((lo >> shift) & 1) + 2 * ((hi >> shift) & 1)
                 pixel = ((x + column) * 8 + dx, y * 8 + dy)
                 require(image.getpixel(pixel) == colors[(attr & 7) * 4 + shade],
-                        f"LCD text pixel {pixel} differs from its live CGB tile and palette")
+                        f"LCD pixel {pixel} differs from its live CGB tile and palette")
 
 
 def verify_panel_pixels(replay, image):
     # Reconstruct the visible text plane from VRAM and compare it to the LCD.
     # Every pixel is checked, including backgrounds over normally visible sprites.
-    palettes = unpack("<32H", replay.rom_span("_mine_bg_palettes", 64))
-    colors = [tuple(((color >> shift) & 31) * 8 for shift in (0, 5, 10)) for color in palettes]
+    colors = lcd_palette(replay)
     seen = set()
     for row in range(PANEL_TEXT_ROWS):
         y = PANEL_TEXT_Y + row
         tiles = replay.panel_map(PANEL_TEXT_X, y, PANEL_TEXT_TILES)
         attrs = replay.panel_map(PANEL_TEXT_X, y, PANEL_TEXT_TILES, bank=1)
-        verify_text_tiles(replay, image, tiles, attrs, PANEL_TEXT_X, y, colors)
+        verify_bg_pixels(replay, image, tiles, attrs, PANEL_TEXT_X, y, colors)
         seen.update(tiles)
     hud_pixels = 0
-    for row, spans in enumerate(HUD_TEXT_SPANS):
+    for row, spans in enumerate(replay.hud_text_spans):
         for x, count in spans:
             tiles = replay.hud_span(row, x, count)
             attrs = replay.hud_span(row, x, count, bank=1)
-            verify_text_tiles(replay, image, tiles, attrs, x, 16 + row, colors)
+            verify_bg_pixels(replay, image, tiles, attrs, x, 16 + row, colors)
             hud_pixels += 64 * count
     menu_text, hud_text = replay.menu_text(), replay.verify_hud()
     shared = [sorted((set("".join(menu_text)) & set("".join(row))) - {" "}) for row in hud_text]
-    require(all(shared), "expected matching compact glyphs in the menu and each HUD row")
+    if not replay.framed_hud:
+        require(all(shared), "expected matching compact glyphs in the menu and each HUD row")
     focused = replay.focused_menu_rows()
     require(len(focused) == 1, "opening did not show a unique focus marker")
     focus_y = PANEL_TEXT_Y + focused[0]
     attrs = replay.panel_map(PANEL_TEXT_X - 1, focus_y, bank=1)
-    verify_text_tiles(replay, image, [PANEL_FOCUS_TILE], attrs, PANEL_TEXT_X - 1, focus_y, colors)
+    verify_bg_pixels(replay, image, [PANEL_FOCUS_TILE], attrs, PANEL_TEXT_X - 1, focus_y, colors)
     x0, y0, x1, y1 = PANEL_PHASE_BOUNDS[-1]
     edges = ((x0 + 8, y0, x1 - 8, y0 + 8), (x0 + 8, y1 - 8, x1 - 8, y1),
              (x0, y0 + 8, x0 + 8, y1 - 8), (x1 - 8, y0 + 8, x1, y1 - 8))

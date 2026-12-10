@@ -121,14 +121,19 @@ class FeatureReplay(Stress):
         return capture
 
 
-def candidates():
+def candidates(field_guide):
     from enrichment_art import art, defence
     from enrichment_minerals import minerals
     from enrichment_plant import plant
     from enrichment_tracks import tracks
 
-    return {"living-strata": art, "defence": defence, "minerals": minerals,
-            "steam-and-investment": plant, "track-and-tunnels": tracks}
+    probes = {"living-strata": art, "defence": defence, "minerals": minerals,
+              "steam-and-investment": plant, "track-and-tunnels": tracks}
+    if field_guide:
+        from field_guide import guide
+
+        probes["mine-field-guide"] = guide
+    return probes
 
 
 def run(rom, out, name, probe):
@@ -177,7 +182,7 @@ def main():
     parser.add_argument("--feature", action="append", help="run only this named feature replay")
     options = parser.parse_args()
     require(digest(options.rom) == options.expected_sha256, "enrichment ROM SHA-256 differs from the candidate")
-    probes = candidates()
+    probes = candidates("DEF _ui_menu_icon " in options.rom.with_suffix(".noi").read_text())
     for name in options.feature or probes:
         require(name in probes, f"unknown enrichment replay {name!r}")
         run(options.rom, options.out / name, name, probes[name])

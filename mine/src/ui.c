@@ -9,10 +9,59 @@
 enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL };
 enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE };
 enum { NUMBER_PLAIN, NUMBER_PRICE, NUMBER_CREDIT };
+enum { CASH_ORDINARY, CASH_REOPENING, CASH_ESSENTIAL };
+enum { PAUSE_RESUME, PAUSE_NEW_SHIFT, PAUSE_CODEX, PAUSE_COUNT };
 
 typedef struct {
     uint8_t id, cost, reason;
 } Order;
+
+typedef struct {
+    const char *title;
+    const char *lines[4];
+    uint8_t upper_icon, lower_icon;
+} CodexPage;
+
+static const CodexPage codex_pages[] = {
+    { "CODEX / CASH AND ORE", {
+        "TILL  CASH ON HAND", "! WARNS OF OPERATING DEBT",
+        "EXTRACTED  TOTAL ORE MINED", "SELECT ECONOMY SHOWS ORE SOLD"
+    }, UI_ICON_CASH, UI_ICON_ORE },
+    { "CODEX / CREW AND THREATS", {
+        "CREW  1 WORKING / 0 IDLE", "DIGS AND HANDLES FREIGHT",
+        "THREATS  ACTIVE HOSTILES", "! WARNS OF ACTIVE HOSTILES"
+    }, UI_ICON_CREW, UI_ICON_THREAT },
+    { "CODEX / STEAM AND FUEL", {
+        "STEAM  SUPPLY / DEMAND", "8/2 = 8 SUPPLIED, 2 NEEDED",
+        "FUEL  COAL TICKS LEFT", "LONGEST BURN OF FIRING BOILERS"
+    }, UI_ICON_STEAM, UI_ICON_FUEL },
+    { "CODEX / DEPTH AND TRUCK", {
+        "DEPTH  SELECTED CURSOR ROW", "0 AT TOP OF MINE MAP",
+        "TRUCK LOAD  ORE / CAPACITY", "SELLS AT 8 ORE OR TIMEOUT"
+    }, UI_ICON_DEPTH, UI_ICON_TRUCK },
+    { "CODEX / RESERVE", {
+        "NORMAL ORDERS KEEP $24 BACK", "TILL $44 - $24 = $20 TO SPEND",
+        "DEBT BLOCKS NORMAL ORDERS", "SEE FUNDS IN SELECT ECONOMY"
+    }, UI_ICON_NONE, UI_ICON_NONE },
+    { "CODEX / CREDIT", {
+        "WAGES, FIRST ESSENTIAL COAL", "AND NON-TURRET REPAIRS CAN",
+        "USE RESERVE OR BORROW TO $48", "SALES AND SALVAGE PAY DEBT"
+    }, UI_ICON_NONE, UI_ICON_NONE },
+    { "CODEX / RECOVERY", {
+        "STARTER SEAM EMPTY?", "BACKUP ROUTE CAN USE RESERVE",
+        "TUNNEL, LAMP, RAIL AND DRILL", "CASH MUST COVER EACH ORDER"
+    }, UI_ICON_NONE, UI_ICON_NONE },
+    { "CODEX / PLACEMENT", {
+        "A OPENS ORDERS FOR THAT TILE", "SINK AT SHAFT. TUNNEL FROM",
+        "SHAFT OR SAME ROW. 2 HIGH", "WITH ROCK ABOVE AND BELOW"
+    }, UI_ICON_NONE, UI_ICON_NONE },
+    { "CODEX / FREIGHT", {
+        "LAMP SITES. LINK RAIL TO SHAFT", "DRILL > CART > LIFT > CRANE",
+        "THEN TRUCK. ONE GRADE PER LOAD", "NEXT LOAD WAITS FOR RETURN"
+    }, UI_ICON_NONE, UI_ICON_NONE }
+};
+
+#define CODEX_PAGE_COUNT (sizeof codex_pages / sizeof codex_pages[0])
 
 static const char *const building_labels[B_COUNT] = {
     "CLEAR PAD", "DRILL", "RAIL", "BOILER", "TURRET", "CRANE", "HEAVY DRILL",
@@ -42,7 +91,7 @@ MineUi ui;
 static const char *notice;
 static char text[UI_MENU_WIDTH + 1u];
 static uint8_t text_length;
-static uint8_t context_selection, pause_selection, seed_digit;
+static uint8_t context_selection, pause_selection, seed_digit, codex_page;
 static uint16_t draft_seed, seed_sequence;
 static Order site_orders[6], build_orders[6];
 static uint8_t site_count, build_count;
@@ -130,15 +179,15 @@ static uint8_t move_selection(uint8_t selection, uint8_t pressed, uint8_t count)
 
 static void pause_shift(void)
 {
-    pause_selection = 0;
+    pause_selection = PAUSE_RESUME;
     mode(MINE_MODE_PAUSE);
 }
 
 static void pause_input(uint8_t pressed)
 {
-    if ((pressed & (UI_START | UI_B)) || ((pressed & UI_A) && !pause_selection)) {
+    if ((pressed & (UI_START | UI_B)) || ((pressed & UI_A) && pause_selection == PAUSE_RESUME)) {
         mode(MINE_MODE_RESUME);
-    } else if (pressed & UI_A) {
+    } else if ((pressed & UI_A) && pause_selection == PAUSE_NEW_SHIFT) {
         uint16_t previous = seed_sequence;
         seed_sequence ^= sim_state()->tick;
         do {
@@ -147,9 +196,20 @@ static void pause_input(uint8_t pressed)
         draft_seed = seed_sequence;
         seed_digit = 0;
         mode(MINE_MODE_EDIT_SEED);
+    } else if (pressed & UI_A) {
+        codex_page = 0;
+        mode(MINE_MODE_OPEN_CODEX);
     } else {
-        pause_selection = move_selection(pause_selection, pressed, 2u);
+        pause_selection = move_selection(pause_selection, pressed, PAUSE_COUNT);
     }
+}
+
+static void codex_input(uint8_t pressed)
+{
+    if (pressed & UI_START) mode(MINE_MODE_RESUME);
+    else if (pressed & UI_B) mode(MINE_MODE_BACK_CODEX);
+    else if ((pressed & UI_LEFT) && codex_page) --codex_page;
+    else if ((pressed & UI_RIGHT) && codex_page + 1u < CODEX_PAGE_COUNT) ++codex_page;
 }
 
 static void edit_seed(uint8_t pressed)
@@ -461,6 +521,7 @@ void ui_input(uint8_t pressed) MINE_BANKED
     if (!pressed) return;
     notice = "";
     if (ui.mode == MINE_MODE_PAUSED) pause_input(pressed);
+    else if (ui.mode == MINE_MODE_CODEX) codex_input(pressed);
     else if (ui.mode == MINE_MODE_SEED_EDITOR) edit_seed(pressed);
     else if (ui.mode == MINE_MODE_RESTART_CONFIRM) confirm_restart(pressed);
     else active_input(pressed);
@@ -520,6 +581,21 @@ static void seed_line(uint16_t seed)
     put(label);
 }
 
+static void codex_line(uint8_t row)
+{
+    const CodexPage *page = &codex_pages[codex_page];
+    if (!row) {
+        put(page->title);
+        pad_to(UI_MENU_WIDTH - 3u);
+        number(codex_page + 1u, NUMBER_PLAIN);
+        metric("/", CODEX_PAGE_COUNT);
+    } else if (row == UI_MENU_MAX_ROWS - 1u) {
+        put("L/R PAGE   B BACK   START EXIT");
+    } else {
+        put(page->lines[row - 1u]);
+    }
+}
+
 static void session_line(uint8_t row)
 {
     if (ui.mode == MINE_MODE_PAUSED) {
@@ -527,9 +603,12 @@ static void session_line(uint8_t row)
         case 0: put("SHIFT PAUSED"); break;
         case 1: put("RESUME"); break;
         case 2: put("NEW SHIFT"); break;
-        case 3: seed_line(sim_state()->seed); break;
-        case 4: put("A CHOOSE    B RESUME"); break;
+        case 3: put("INFO / CODEX"); break;
+        case 4: seed_line(sim_state()->seed); break;
+        case 5: put("A CHOOSE    B RESUME"); break;
         }
+    } else if (ui.mode == MINE_MODE_CODEX) {
+        codex_line(row);
     } else if (ui.mode == MINE_MODE_SEED_EDITOR) {
         switch (row) {
         case 0: put("NEW SHIFT"); break;
@@ -571,6 +650,78 @@ static const char *denial(uint8_t id, uint8_t reason)
     if (reason == P_TIER) return "NEEDS HEAVY DRILL";
     if (reason == P_ROUTE) return "NEEDS ROUTE TO SHAFT";
     return world_reason_text(reason);
+}
+
+static uint8_t cash_rule(uint8_t id, bool research, uint8_t cost)
+{
+    if (!research) {
+        if (id == ORDER_REPAIR && sim_repair_uses_credit(ui.x, ui.y)) return CASH_ESSENTIAL;
+        if (id < B_COUNT && sim_investment_cash() < cost &&
+            sim_build_uses_recovery_cash(ui.x, ui.y, id)) return CASH_REOPENING;
+    }
+    return CASH_ORDINARY;
+}
+
+static void cash_denial(uint8_t id, bool research, uint8_t cost)
+{
+    const SimState *mine = sim_state();
+    uint8_t rule = cash_rule(id, research, cost);
+    uint16_t needed = cost;
+    const char *need_label = " NEED $";
+
+    if (rule == CASH_ESSENTIAL) {
+        uint8_t credit = sim_credit_available();
+        metric("TILL $", mine->cash);
+        metric(" CREDIT $", credit);
+        needed = needed > credit ? needed - credit : 0;
+    } else if (rule == CASH_REOPENING) {
+        metric("REOPEN TILL $", mine->cash);
+    } else {
+        needed += SIM_CASH_RESERVE + mine->debt;
+        metric("TILL ", mine->cash);
+        if (mine->debt) {
+            metric(" PAY DEBT ", mine->debt);
+        } else {
+            metric(" KEEP ", SIM_CASH_RESERVE);
+            metric(" USE ", sim_investment_cash());
+        }
+        need_label = " NEED ";
+    }
+    if (needed > mine->cash) metric(need_label, needed - mine->cash);
+}
+
+static void cash_review(uint8_t id, bool research, uint8_t cost)
+{
+    uint8_t rule = cash_rule(id, research, cost);
+
+    put("A REVIEW B BACK ");
+    if (rule == CASH_ESSENTIAL) metric("CREDIT $", sim_credit_available());
+    else if (rule == CASH_REOPENING) metric("REOPEN $", sim_state()->cash);
+    else {
+        metric("$", sim_investment_cash());
+        put(" TO USE");
+    }
+}
+
+static void cash_quote(uint8_t id, uint8_t cost)
+{
+    const SimState *mine = sim_state();
+    uint8_t rule = cash_rule(id, false, cost);
+
+    if (rule == CASH_REOPENING) {
+        metric("REOPENING / TILL $", mine->cash);
+    } else {
+        metric("TILL $", mine->cash);
+        if (rule == CASH_ORDINARY) {
+            pad_to(14u);
+            metric("SPENDABLE $", sim_investment_cash());
+        } else if (mine->cash < cost) {
+            metric(" + $", cost - mine->cash);
+            put(" ON CREDIT");
+        } else {
+            metric(" / CREDIT LEFT $", sim_credit_available());
+        }
+    }
 }
 
 static const char *order_label(uint8_t id)
@@ -657,7 +808,11 @@ static void option_line(uint8_t row, uint8_t count)
         }
     } else if (row == ui_menu_rows() - 1u) {
         order = option_order(ui.selection);
-        if (order->reason != P_OK) put(denial(order->id, order->reason));
+        if (order->reason == P_FUNDS)
+            cash_denial(order->id, ui.interaction == MINE_INTERACTION_RESEARCH, order->cost);
+        else if (order->reason != P_OK) put(denial(order->id, order->reason));
+        else if (order->cost && order->id != ORDER_SELL_DRILL)
+            cash_review(order->id, ui.interaction == MINE_INTERACTION_RESEARCH, order->cost);
         else put(order->cost ? "A REVIEW ORDER    B BACK" : "A OPEN    B BACK");
     } else {
         index = option_index(row, count);
@@ -702,7 +857,17 @@ static void confirm_line(uint8_t row)
     }
 
     if (row == ui_menu_rows() - 1u) {
-        put(ui.last_reason == P_OK ? "A CONFIRM    B CANCEL" : denial(id, ui.last_reason));
+        if (ui.last_reason == P_FUNDS) {
+            if (id == ORDER_REPAIR) cost = sim_repair_cost(ui.x, ui.y);
+            cash_denial(id, research, cost);
+        } else if (ui.last_reason != P_OK) {
+            put(denial(id, ui.last_reason));
+        } else if (research) {
+            metric("A CONFIRM B BACK $", sim_investment_cash());
+            put(" TO USE");
+        } else {
+            put("A CONFIRM    B CANCEL");
+        }
         return;
     }
     if (id == ORDER_SELL_DRILL) {
@@ -727,7 +892,7 @@ static void confirm_line(uint8_t row)
         break;
     case 2:
         if (research) put(equipment_effects[id]);
-        else price_line("CURRENT CASH", sim_state()->cash);
+        else cash_quote(id, cost);
         break;
     case 3:
         if (research) {
@@ -884,6 +1049,7 @@ static void status_line(uint8_t row)
     const SimState *mine = sim_state();
     if (!row) {
         put(ui.selection ? "ACCOUNTS" : "MINE STATUS");
+        if (ui.selection) metric("  TILL $", mine->cash);
         pad_to(UI_MENU_WIDTH - 3u);
         put(ui.selection ? "2/2" : "1/2");
     } else if (row == 5u) {
@@ -931,8 +1097,8 @@ static void status_line(uint8_t row)
             break;
         case 4:
             metric("DEBT $", mine->debt);
-            pad_to(DETAIL_COLUMN);
-            metric("INVEST $", sim_investment_cash());
+            metric(" KEEP $", SIM_CASH_RESERVE);
+            metric(" SPEND $", sim_investment_cash());
             break;
         }
     }
@@ -942,7 +1108,7 @@ uint8_t ui_menu_rows(void) MINE_BANKED
 {
     uint8_t count;
 
-    if (ui.mode == MINE_MODE_PAUSED) return 5u;
+    if (ui.mode == MINE_MODE_PAUSED || ui.mode == MINE_MODE_CODEX) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_SEED_EDITOR) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_RESTART_CONFIRM) return 4u;
     count = option_count();
@@ -997,6 +1163,14 @@ uint8_t ui_menu_style(uint8_t row) MINE_BANKED
         }
     }
     return style;
+}
+
+uint8_t ui_menu_icon(uint8_t row) MINE_BANKED
+{
+    if (ui.mode != MINE_MODE_CODEX) return UI_ICON_NONE;
+    if (row == 1u) return codex_pages[codex_page].upper_icon;
+    if (row == 3u) return codex_pages[codex_page].lower_icon;
+    return UI_ICON_NONE;
 }
 
 const char *ui_menu_line(uint8_t row) MINE_BANKED

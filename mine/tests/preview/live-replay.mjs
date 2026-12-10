@@ -16,6 +16,10 @@ export const panelReplay = {
   rom: process.env.MINE_PREVIEW_REPLAY_ROM ?? "mine/build/ono-sendai-mine.gbc",
   acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/mine-panels",
 };
+export const fieldGuideReplay = {
+  ...panelReplay,
+  acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/mine-field-guide",
+};
 const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
 
 class Element extends EventTarget {

@@ -33,7 +33,8 @@ class TelemetryMetadataTest(unittest.TestCase):
         self.model = directory / "manifest.json"
         self.definition_sha = sha(b"model definition\n")
 
-    def fixture(self, schema=3, *, panel_symbol=None, omit=(), extra_symbols=None, panel_bytes=PANEL_BYTES):
+    def fixture(self, schema=3, *, panel_symbol=None, omit=(), extra_symbols=None, panel_bytes=PANEL_BYTES,
+                field_guide=False):
         rom = bytearray(0x10000 if schema == 3 else 0x8000)
         if schema == 3:
             rom[0x147] = 0x19  # MBC5
@@ -54,8 +55,9 @@ class TelemetryMetadataTest(unittest.TestCase):
         for name in omit:
             symbols.pop(name)
         noi = "".join(f"DEF {name} 0x{address:X}\n" for name, address in symbols.items()).encode("ascii")
+        machines = {"MINE_FSM_MODE": {"states": {"MINE_MODE_CODEX": {"value": 5}}}} if field_guide else {}
         model_bytes = json.dumps({"schema_version": 1, "definition_sha256": self.definition_sha,
-                                  "machines": {}}, indent=2).encode() + b"\n"
+                                  "machines": machines}, indent=2).encode() + b"\n"
         model = {"definition_sha256": self.definition_sha}
         if schema == 3:
             model["manifest_sha256"] = sha(model_bytes)
@@ -159,7 +161,7 @@ class TelemetryMetadataTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "state model needs to match"):
                     preview.verified_model(self.rom, self.replay, self.model)
 
-    def check_http(self, replay, graph_status):
+    def check_http(self, replay, graph_status, *, field_guide=False):
         class QuietHandler(preview.PreviewHandler):
             def log_message(self, *_args):
                 pass
@@ -179,13 +181,22 @@ class TelemetryMetadataTest(unittest.TestCase):
                         self.assertEqual(response.read(), b"")
                     finally:
                         connection.close()
+                if graph_status == 200:
+                    connection = HTTPConnection(*server.server_address, timeout=5)
+                    try:
+                        connection.request("GET", "/telemetry.json")
+                        response = connection.getresponse()
+                        self.assertEqual(response.status, 200)
+                        self.assertIs(json.load(response)["has_field_guide"], field_guide)
+                    finally:
+                        connection.close()
             finally:
                 server.shutdown()
                 listener.join()
 
     def test_http_rejects_expired_receipt(self):
         self.fixture()
-        for release in ("mine-v1", "mine-works", "mine-panels"):
+        for release in ("mine-v1", "mine-works", "mine-panels", "mine-enrichment"):
             with self.subTest(release=release):
                 expired = preview.ACCEPTANCE.parent / release / "integration" / "native-replay.json"
                 self.assertTrue(expired.is_file(), "the archived native replay is missing")
@@ -195,6 +206,12 @@ class TelemetryMetadataTest(unittest.TestCase):
         self.fixture()
         self.check_http(self.replay, 200)
         self.model.write_bytes(self.model.read_bytes() + b"\n")
+        self.check_http(self.replay, 409)
+
+    def test_http_reads_field_guide_from_the_qualified_model(self):
+        self.fixture(field_guide=True)
+        self.check_http(self.replay, 200, field_guide=True)
+        self.model.write_bytes(self.model.read_bytes().replace(b"MINE_MODE_CODEX", b"STATE_REMOVED"))
         self.check_http(self.replay, 409)
 
 

@@ -7,7 +7,7 @@ import { launchPreview, withReplay } from "../../tests/preview/live-replay.mjs";
 
 const { values } = parseArgs({ options: {
   rom: { type: "string", default: "mine/build/ono-sendai-mine.gbc" },
-  "acceptance-dir": { type: "string", default: "acceptance/mine-enrichment" },
+  "acceptance-dir": { type: "string", default: "acceptance/mine-field-guide" },
   "expected-sha256": { type: "string" },
   journal: { type: "string", default: "mine/build/playtest/continuous.json" },
   cycles: { type: "string" },

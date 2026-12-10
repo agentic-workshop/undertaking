@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-10T14:41:43.682180Z
+updated_at: 2026-12-10T15:04:56.266170Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -1395,4 +1395,41 @@ features:
   status_reviewer: enrichment_release_review, independent verification of device, accepted ROM and original vendor result
   lane: deployment
   pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-035
+  title: Explain purchasing power in the mine field guide and brass gauges
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-032
+  blocks: []
+  owner_surface: field-interface
+  read_scope: []
+  write_scope:
+  - mine/src/
+  - mine/assets/
+  - mine/tools/
+  - mine/tests/
+  - mine/build/
+  - mine/README.md
+  - references/mine-field-guide-state-machine.md
+  - acceptance/mine-field-guide/
+  - ARCHITECTURE.md
+  - PRD.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-035-explain-purchasing-power-in-the-mine-field-guide-and-brass-gauges.md
+  feature_packet_path: FEATURES/ONO-035-explain-purchasing-power-in-the-mine-field-guide-and-brass-gauges.md
+  satisfies_gates:
+  - MINE-FLOATING-UI
+  evidence_refs:
+  - acceptance/mine-field-guide/ONO-035.json
+  status_updated_at: 2026-12-10T15:04:56.266048Z
+  status_source: ship
+  status_reviewer: guide_review, independent cartridge and browser QA
+  lane: field-guide
+  pillar: mine-interface
   program: project-ono-sendai

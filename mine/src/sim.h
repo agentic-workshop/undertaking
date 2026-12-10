@@ -88,6 +88,9 @@ void sim_tick_with_services(uint8_t steam_available, uint8_t freight_available,
 uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind);
+/* These queries describe the funding rule. Order validation still checks the site and equipment. */
+uint8_t sim_build_uses_recovery_cash(uint8_t x, uint8_t y, uint8_t kind);
+uint8_t sim_repair_uses_credit(uint8_t x, uint8_t y);
 uint8_t sim_retire_drill(uint8_t x, uint8_t y);
 uint8_t sim_retire_drill_reason(uint8_t x, uint8_t y);
 uint8_t sim_retire_drill_value(uint8_t x, uint8_t y);
@@ -103,6 +106,7 @@ uint8_t sim_boiler_rating(uint8_t y);
 uint8_t sim_research_cost(uint8_t research) MINE_BANKED;
 uint8_t sim_ore_price(uint8_t tier);
 uint16_t sim_investment_cash(void);
+uint8_t sim_credit_available(void);
 const SimMachine *sim_machine_at(uint8_t x, uint8_t y);
 const SimState *sim_state(void);
 

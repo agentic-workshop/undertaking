@@ -33,7 +33,7 @@ The runner writes `mine/build/coverage/summary.txt` and `gate.json` with raw cou
 
 `verify.py` builds temporary fixture programs and exercises the same public command. It confirms independent rejection for low line coverage, low branch coverage, a missing runtime file, and an extra runtime file. It stages the real mine with its steam interruption suppressed and checks that the loaded-lift assertion fails. Other runtime mutations omit the shaft extension debit, skip the panel's unfolding phase, allow cuts without rock above, and shorten a projectile's flight. Each fails its associated fixture. The outcomes and failing replay logs are saved in `mine/build/coverage-checks/`.
 
-To preserve a passing run for the enrichment build, run the gate and negative checks on stable inputs, then archive them:
+To preserve a passing run for the field guide build, run the gate and negative checks on stable inputs, then archive them:
 
 ```sh
 make -C mine coverage
@@ -41,4 +41,4 @@ python3 mine/tools/coverage/verify.py
 python3 mine/tools/coverage/archive.py
 ```
 
-The archive defaults to `acceptance/mine-enrichment/coverage`. Use `--out` to select another new directory. The command refuses to overwrite an existing archive, a failing gate, incomplete negative checks, or inputs changed since either run. Its manifest hashes every archived evidence file. Prior build archives remain intact.
+The archive defaults to `acceptance/mine-field-guide/coverage`. Use `--out` to select another new directory. The command refuses to overwrite an existing archive, a failing gate, incomplete negative checks, or inputs changed since either run. Its manifest hashes every archived evidence file. Prior build archives remain intact.

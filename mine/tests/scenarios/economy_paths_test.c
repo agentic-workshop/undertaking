@@ -1,4 +1,6 @@
 #include "scenario_checks.h"
+#include "ui.h"
+#include <string.h>
 
 enum { SEED = 3, PILOT_ORE = 48, DEPTH = 24, NEXT_DEPTH = 40 };
 
@@ -44,6 +46,14 @@ static void sink_to(const SimState *state, uint8_t y) {
     while (world_shaft_bottom() < y) order(state, SHAFT_X, world_shaft_bottom(), B_SINK);
 }
 
+static void open_site_order(uint8_t x, uint8_t y, uint8_t kind) {
+    ui_init();
+    while (ui.x != x) ui_input(ui.x > x ? UI_LEFT : UI_RIGHT);
+    while (ui.y != y) ui_input(ui.y > y ? UI_UP : UI_DOWN);
+    ui_input(UI_A);
+    assert(ui_build_kind() == kind);
+}
+
 static void first_sale_buys_fast_cart(const SimState *state) {
     sim_init(SEED);
     assert(sim_ore_price(0) == 0 && sim_ore_price(4) == 0);
@@ -62,11 +72,34 @@ static void first_sale_buys_fast_cart(const SimState *state) {
     }
     assert(sim_build(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART) == P_FUNDS);
     checkpoint("held-pilot-freight-cannot-fund-fast-cart", state);
+    open_site_order(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    unsigned cash = state->cash, spent = state->spent, tick = state->tick;
+    char budget[UI_MENU_WIDTH + 1u];
+    snprintf(budget, sizeof budget, "TILL %u KEEP 24 USE %u NEED %u",
+             cash, sim_investment_cash(), price + SIM_CASH_RESERVE - cash);
+    ui_input(UI_A);
+    assert(ui.last_reason == P_FUNDS && ui.interaction == MINE_INTERACTION_CONTEXT);
+    assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), budget));
+    assert(state->cash == cash && state->spent == spent && state->tick == tick);
+    assert(state->lift.load == SIM_CART_CAPACITY && state->lift.y == held_at);
+    ui_input(UI_B);
+
     unsigned before = next_sale(state, 80u, 1u);
     assert(before < price && sim_investment_cash() >= price);
     printf("fast cart quote=%u investable before=%u after=%u\n",
            price, before, sim_investment_cash());
-    order(state, 8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    open_site_order(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    cash = state->cash;
+    ui_input(UI_A);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_SITE);
+    char till[12];
+    snprintf(till, sizeof till, "TILL $%u", cash);
+    snprintf(budget, sizeof budget, "%-14sSPENDABLE $%u", till, sim_investment_cash());
+    assert(!strcmp(ui_menu_line(2u), budget));
+    assert(state->cash == cash && state->spent == spent);
+    ui_input(UI_A);
+    assert(!ui_paused() && state->cash == cash - price && state->spent == spent + price);
+    check_material_and_accounts(state);
     assert(world_rail_connected(8u, WORLD_FIRST_LEVEL_Y));
     checkpoint("first-pilot-receipt-bought-fast-cart", state);
     next_sale(state, 100u, 1u);
@@ -141,7 +174,15 @@ static void lower_recovery_works_under_reserve(const SimState *state, uint8_t y)
     assert(sim_investment_cash() == 1u && state->cash == SIM_CASH_RESERVE + 1u);
     assert(sim_build(6u, WORLD_SURFACE_Y, B_TURRET) == P_FUNDS);
     unsigned spent = state->spent;
-    order(state, seam, y, B_TUNNEL);
+    open_site_order(seam, y, B_TUNNEL);
+    assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), "A REVIEW B BACK REOPEN $25"));
+    ui_input(UI_A);
+    assert(ui.interaction == MINE_INTERACTION_CONFIRM_SITE);
+    assert(!strcmp(ui_menu_line(2u), "REOPENING / TILL $25"));
+    assert(state->cash == 25u && state->spent == spent);
+    ui_input(UI_A);
+    assert(!ui_paused() && state->cash == 23u && state->spent == spent + 2u);
+    check_material_and_accounts(state);
     order(state, east, y, B_LAMP);
     order(state, east, y, B_RAIL);
     order(state, seam, y, B_DRILL);

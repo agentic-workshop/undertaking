@@ -30,10 +30,15 @@ def accounts(replay, file, title):
     state = replay.previous.mine
     rows = replay.menu_text()
     invest = 0 if state["debt"] else max(0, state["cash"] - CASH_RESERVE)
+    balance = (f'DEBT ${state["debt"]} KEEP ${CASH_RESERVE} SPEND ${invest}' if replay.order_funds
+               else f'DEBT ${state["debt"]} INVEST ${invest}')
     require(rows[0].startswith("ACCOUNTS") and
             f'SOLD {state["sold"]}' in rows[1] and f'ORE SALES ${state["revenue"]}' in rows[2] and
-            f'DEBT ${state["debt"]}' in rows[4] and f'INVEST ${invest}' in rows[4],
+            " ".join(rows[4].split()) == balance,
             f"Accounts do not agree with the freight and reserve ledger: {rows}")
+    if replay.order_funds:
+        require(" ".join(rows[0].split()) == f'ACCOUNTS TILL ${state["cash"]} 2/2',
+                f"Accounts omitted the till balance: {rows}")
     if "salvage" in state:
         require(f'SALVAGE ${state["salvage"]}' in rows[1], f"Accounts omitted the salvage ledger: {rows}")
     replay.screen(file, title)

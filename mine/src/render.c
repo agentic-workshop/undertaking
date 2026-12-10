@@ -48,6 +48,7 @@ static uint8_t cached_surface_revision[UI_VIEW_ROWS];
 static uint8_t starting_surface_revision[UI_VIEW_ROWS];
 static uint8_t panel_text[UI_MENU_MAX_ROWS][PANEL_TEXT_LENGTH];
 static uint8_t panel_styles[UI_MENU_MAX_ROWS];
+static uint8_t panel_icons[UI_MENU_MAX_ROWS];
 static uint8_t packed_text[PANEL_TEXT_TILES * TILE_PIXELS];
 static uint8_t row_tiles[WORLD_W], row_attrs[WORLD_W];
 static uint8_t sprite_lines[UI_VIEW_ROWS];
@@ -354,11 +355,13 @@ static uint8_t prepare_panel_text(uint8_t first, uint8_t count, uint8_t menu_row
         uint8_t bit = 1u << (line + 1u);
         if (prepared_lines & bit) continue;
         uint8_t style = line < menu_rows ? ui_menu_style(line) : 0;
+        uint8_t icon = line < menu_rows ? ui_menu_icon(line) : UI_ICON_NONE;
         if (update_panel_text(line, line < menu_rows ? ui_menu_line(line) : "") ||
-            style != panel_styles[line]) {
+            style != panel_styles[line] || icon != panel_icons[line]) {
             changed |= bit;
         }
         panel_styles[line] = style;
+        panel_icons[line] = icon;
         prepared_lines |= bit;
     }
     return changed;
@@ -397,6 +400,12 @@ static uint8_t panel_palette(uint8_t style)
 
 static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
 {
+    static const uint8_t icon_tiles[UI_ICON_COUNT] = {
+        [UI_ICON_CASH] = ART_ICON_CASH, [UI_ICON_ORE] = ART_ICON_ORE,
+        [UI_ICON_CREW] = ART_ICON_CREW, [UI_ICON_THREAT] = ART_ICON_THREAT,
+        [UI_ICON_STEAM] = ART_ICON_POWER, [UI_ICON_FUEL] = ART_ICON_CLOCK,
+        [UI_ICON_DEPTH] = ART_ICON_ARROW, [UI_ICON_TRUCK] = ART_ICON_WORK
+    };
     uint8_t row, row_bit = 1, last = panel->height - 1u;
     uint8_t slot = ui.scroll + panel->y;
     for (row = 0; row < panel->height; ++row, ++slot, row_bit <<= 1) {
@@ -407,9 +416,14 @@ static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
         } else if (panel_phase == MINE_PANEL_OPEN) {
             uint8_t line = row - 1u;
             uint8_t style = panel_styles[line];
+            uint8_t icon = panel_icons[line];
             panel_line_tiles(line);
             row_tiles[1] = style & UI_ROW_FOCUS ? ART_PANEL_FOCUS : ART_PANEL_EMPTY;
             memset(row_attrs, PANEL_ATTR | panel_palette(style), width);
+            if (icon != UI_ICON_NONE) {
+                row_tiles[1] = icon_tiles[icon];
+                row_attrs[1] = (PANEL_ATTR & ~BG_BANK_1) | ART_P_HUD;
+            }
             frame_sides(width, style);
         } else {
             memset(row_tiles, ART_PANEL_EMPTY, width);
@@ -784,6 +798,7 @@ void render_init(void) MINE_BANKED
     memset(cached_surface_valid, 0, sizeof cached_surface_valid);
     memset(panel_text, ' ', sizeof panel_text);
     memset(panel_styles, 0, sizeof panel_styles);
+    memset(panel_icons, 0, sizeof panel_icons);
     panel_phase = mine_fsm_initial(MINE_FSM_PANEL);
     panel_hold = panel_scroll = prepared_lines = 0;
     hud_init();
