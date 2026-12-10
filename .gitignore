@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.dSYM/
+/.notespike-bin/
+
+# Keep the current cartridge and its linker outputs. Test evidence lives in acceptance/.
+/mine/build/*
+!/mine/build/ono-sendai-mine.gbc
+!/mine/build/ono-sendai-mine.ihx
+!/mine/build/ono-sendai-mine.map
+!/mine/build/ono-sendai-mine.noi
+
+# The live Mine preview uses the historical export's browser runtime.
+/SignalLostResearchStation/build/*
+!/SignalLostResearchStation/build/web/
+/SignalLostResearchStation/build/web/*
+!/SignalLostResearchStation/build/web/css/
+!/SignalLostResearchStation/build/web/js/
+/SignalLostResearchStation/artifacts/
+/SignalLostResearchStation/save-states/

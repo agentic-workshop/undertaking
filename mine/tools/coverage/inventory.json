@@ -1,0 +1,35 @@
+{
+  "runtime": [
+    "src/fsm.c",
+    "src/game.c",
+    "src/hal.c",
+    "src/main.c",
+    "src/placement.c",
+    "src/render.c",
+    "src/sim.c",
+    "src/sim_combat.c",
+    "src/sim_freight.c",
+    "src/sim_research.c",
+    "src/ui.c",
+    "src/world.c"
+  ],
+  "headers": [
+    "src/art_assets.h",
+    "src/fsm.def",
+    "src/fsm.h",
+    "src/game.h",
+    "src/hal.h",
+    "src/render.h",
+    "src/sim.h",
+    "src/sim_internal.h",
+    "src/ui.h",
+    "src/world.h"
+  ],
+  "asset_data": ["src/art_assets.c"],
+  "scenarios": [
+    "tests/scenarios/deep_exchange_test.c",
+    "tests/scenarios/drill_recovery_test.c",
+    "tests/scenarios/interruption_test.c",
+    "tests/scenarios/traffic_stress_test.c"
+  ]
+}

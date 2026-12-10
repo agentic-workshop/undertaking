@@ -1,0 +1,60 @@
+{
+  "feature_id": "ONO-014",
+  "gate": "MINE-COVERAGE-HARNESS",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Production host instrumentation and interlocking positive and negative scenarios",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage",
+    "python3 <temporary-copy>/mine/tools/coverage/verify.py"
+  ],
+  "observations": [
+    "I copied the final project inputs into a temporary project and reran the public make coverage command. All 13 host test and scenario executables passed, including the cartridge entry, VBlank, pad, UI, simulation, and tile writes through GBDK doubles. My final run matched the archived report at 2,161/2,170 executable lines (99.59%) and 1,435/1,490 branch outcomes (96.31%). All 43 coverage input hashes matched the working files. The archive records the final ROM SHA-256.",
+    "The runner instrumented 12 production code files and generated art data with Apple Clang/LLVM 21.0.0 and -fprofile-instr-generate -fcoverage-mapping. The inventory includes headers and the four scenario files. It excludes authored fixtures, GBDK doubles and SDK from denominators. Executable denominators are compared with an empty-profile baseline. Each LLVM decision outcome counts independently, and either total below 90% fails.",
+    "The interruption run held six units at row 8, rejected two concurrent orders, spent fuel and wages during 40 steam-outage ticks, and held the cargo for seven freight-outage ticks after power returned. It resumed, sold the original load for 30 once, charged 4 for the legal rail, held the clock in Status and returned to surface.",
+    "The deep scenario observed the initial grade-three drill damage, reached the three-slot cap, repaired a disabled drill and sold recovered cargo, financed the two-cell arc, and sold protected grade-three ore. The recovery scenario verified no-power, blocked, running and depleted states after repair. The traffic fixture repeated five seeds for 1,800 ticks, hitting three threats and 72 overlapping outages per seed while reconciling inventory and balances.",
+    "I independently reran all five gate-negative fixtures. The line case failed at 1/4 lines despite 2/2 branch outcomes. The branch case failed at 1/2 outcomes despite 1/1 lines. Removing or adding a runtime source failed inventory validation. Suppressing the simulated steam shutdown failed the production loaded-lift assertion and returned a nonzero gate status."
+  ],
+  "evidence": [
+    "FEATURES/ONO-014-exercise-interlocking-scenarios-and-measure-code-coverage.md",
+    "gates/MINE-COVERAGE-HARNESS.md",
+    "mine/tools/coverage/README.md",
+    "mine/tools/coverage/inventory.json",
+    "mine/tools/coverage/run.py",
+    "mine/tools/coverage/verify.py",
+    "mine/tests/host/fake_gbdk.c",
+    "mine/tests/scenarios/interruption_test.c",
+    "mine/tests/scenarios/deep_exchange_test.c",
+    "mine/tests/scenarios/drill_recovery_test.c",
+    "mine/tests/scenarios/traffic_stress_test.c",
+    "acceptance/mine-v1/coverage/test-output/08_interruption_test.log",
+    "acceptance/mine-v1/coverage/test-output/06_deep_exchange_test.log",
+    "acceptance/mine-v1/coverage/test-output/07_drill_recovery_test.log",
+    "acceptance/mine-v1/coverage/test-output/09_traffic_stress_test.log",
+    "acceptance/mine-v1/coverage/archive.json",
+    "acceptance/mine-v1/coverage/inputs.json",
+    "acceptance/mine-v1/coverage/gate.json",
+    "acceptance/mine-v1/coverage/baseline.json",
+    "acceptance/mine-v1/coverage/coverage.json",
+    "acceptance/mine-v1/coverage/coverage.lcov",
+    "acceptance/mine-v1/coverage/merged.profdata",
+    "acceptance/mine-v1/coverage/versions.json",
+    "acceptance/mine-v1/coverage/commands.log",
+    "acceptance/mine-v1/coverage/profiles/08_interruption_test.profraw",
+    "acceptance/mine-v1/coverage/gate-verification/results.json",
+    "acceptance/mine-v1/coverage/gate-verification/steam-distribution-mutation.log"
+  ],
+  "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+  "coverage": {
+    "branches": {
+      "count": 1490,
+      "covered": 1435
+    },
+    "lines": {
+      "count": 2170,
+      "covered": 2161
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "feature_id": "ONO-008",
+  "gate": "MINE-RESEARCH",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Both research paths, measurable effects and whole advanced installations",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage"
+  ],
+  "observations": [
+    "The seed-427 paired trip took 19 ticks at baseline, 15 after Haulage, and 11 with Fast Cart installed. In an 80-tick extraction window the same seed yielded 10, 12 and 14 units at baseline, with Extraction, and with Heavy Drill installed.",
+    "The combat fixture observed incoming drill damage reduce from the two-point fungus profile to one after Armour. The Armoured Lift reached 32 HP and took two HP from one isolated ooze strike whose base profile was four. Baseline turret first hit was two at range five. The researched arc moved the first hit to range eight for five, and the kill from tick 483 to 455.",
+    "The four prices are 18, 24, 34 and 32 for Haulage, Extraction, Armour and Gunnery. The paired prerequisite paths were verified across all nine reachable research flags and twelve legal paid transitions. Repeated purchases, missing prerequisites and insufficient funds preserve cash and flags. Pad fixtures showed AVAILABLE, ALREADY KNOWN, NEEDS HAULAGE, NEEDS EXTRACTION and LOW CASH at the relevant orders.",
+    "A grade-two seam at (7,24) refused a standard drill, and a heavy drill through the same route remained locked until Extraction. The (13,8)/(14,8) arc fixture charged 22 and installed both cells once, while an occupied capacitor denied both cells and preserved cash, spent and revision. The seed-2 deep run purchased Gunnery after enough sales and cleared the attacked grade-three route after its two-cell installation."
+  ],
+  "evidence": [
+    "FEATURES/ONO-008-implement-both-research-paths-and-advanced-builds.md",
+    "gates/MINE-RESEARCH.md",
+    "mine/src/sim_research.c",
+    "mine/src/sim_combat.c",
+    "mine/src/placement.c",
+    "mine/tests/research_test.c",
+    "mine/tests/combat_test.c",
+    "mine/tests/ui_test.c",
+    "mine/tests/scenarios/deep_exchange_test.c",
+    "acceptance/mine-v1/coverage/test-output/05_research_test.log",
+    "acceptance/mine-v1/coverage/test-output/00_combat_test.log",
+    "acceptance/mine-v1/coverage/test-output/11_ui_test.log",
+    "acceptance/mine-v1/coverage/test-output/06_deep_exchange_test.log"
+  ]
+}

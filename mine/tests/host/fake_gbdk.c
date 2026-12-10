@@ -1,0 +1,104 @@
+#include <assert.h>
+#include <string.h>
+
+#include "fake_gbdk.h"
+#include "gb/cgb.h"
+#include "gb/gb.h"
+
+FakeGbdk fake_gbdk;
+static void (*vblank_handler)(void);
+uint8_t LCDC_REG, VBK_REG, SCX_REG, SCY_REG, WX_REG, WY_REG;
+
+void fake_gbdk_reset(void) {
+    vblank_handler = 0;
+    memset(&fake_gbdk, 0, sizeof fake_gbdk);
+    LCDC_REG = VBK_REG = SCX_REG = SCY_REG = WX_REG = WY_REG = 0;
+}
+
+uint8_t mine_host_running(void) {
+    return fake_gbdk.frames < fake_gbdk.frame_limit;
+}
+
+uint8_t joypad(void) {
+    return fake_gbdk.pad;
+}
+
+void add_VBL(void (*handler)(void)) {
+    vblank_handler = handler;
+}
+
+void cpu_fast(void) {
+    /* Host fixtures advance by VBlank boundaries. */
+}
+
+void vsync(void) {
+    ++fake_gbdk.frames;
+    if (vblank_handler) vblank_handler();
+}
+
+void set_bkg_data(uint8_t first, uint8_t count, const uint8_t *source) {
+    assert((unsigned)first + count <= 256u);
+    memcpy(&fake_gbdk.bg_data[first], source, (unsigned)count * 16u);
+}
+
+void set_sprite_data(uint8_t first, uint8_t count, const uint8_t *source) {
+    assert((unsigned)first + count <= 256u);
+    memcpy(&fake_gbdk.obj_data[first], source, (unsigned)count * 16u);
+}
+
+void set_bkg_palette(uint8_t first, uint8_t count, const uint16_t *source) {
+    assert((unsigned)first + count <= 8u);
+    memcpy(&fake_gbdk.bg_palettes[first], source, (unsigned)count * 4u * sizeof *source);
+}
+
+void set_sprite_palette(uint8_t first, uint8_t count, const uint16_t *source) {
+    assert((unsigned)first + count <= 8u);
+    memcpy(&fake_gbdk.obj_palettes[first], source, (unsigned)count * 4u * sizeof *source);
+}
+
+static void write_tiles(uint8_t map[32][32], uint8_t x, uint8_t y,
+                        uint8_t width, uint8_t height, const uint8_t *source) {
+    for (unsigned row = 0; row < height; ++row) {
+        for (unsigned col = 0; col < width; ++col) {
+            map[(y + row) & 31u][(x + col) & 31u] = *source++;
+        }
+    }
+}
+
+void set_bkg_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source) {
+    uint8_t (*map)[32] = (VBK_REG & 1u) ? fake_gbdk.bg_attributes : fake_gbdk.bg_tiles;
+    write_tiles(map, x, y, width, height, source);
+    ++fake_gbdk.bg_writes;
+}
+
+void set_win_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source) {
+    uint8_t (*map)[32] = (VBK_REG & 1u) ? fake_gbdk.window_attributes : fake_gbdk.window_tiles;
+    write_tiles(map, x, y, width, height, source);
+    ++fake_gbdk.window_writes;
+}
+
+void move_bkg(uint8_t x, uint8_t y) {
+    SCX_REG = fake_gbdk.scroll_x = x;
+    SCY_REG = fake_gbdk.scroll_y = y;
+}
+
+void move_win(uint8_t x, uint8_t y) {
+    WX_REG = fake_gbdk.window_x = x;
+    WY_REG = fake_gbdk.window_y = y;
+}
+
+void set_sprite_tile(uint8_t index, uint8_t tile) {
+    assert(index < 40u);
+    fake_gbdk.sprites[index].tile = tile;
+}
+
+void set_sprite_prop(uint8_t index, uint8_t properties) {
+    assert(index < 40u);
+    fake_gbdk.sprites[index].prop = properties;
+}
+
+void move_sprite(uint8_t index, uint8_t x, uint8_t y) {
+    assert(index < 40u);
+    fake_gbdk.sprites[index].x = x;
+    fake_gbdk.sprites[index].y = y;
+}

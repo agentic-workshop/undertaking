@@ -1,0 +1,39 @@
+{
+  "feature_id": "ONO-009",
+  "gate": "MINE-ART",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Native editable art, compiled asset data, and 160 × 144 host-renderer visual review",
+  "commands": [
+    "python3 mine/tools/art/export.py --check",
+    "python3 mine/tools/art/capture.py <temporary-directory>",
+    "cmp <temporary-directory>/<scene>.png mine/assets/review/<scene>.png"
+  ],
+  "observations": [
+    "The exporter validated ordered asset IDs, tile and palette indexes, and lossless 2bpp conversion, then matched the stored outputs. The native payload contains 128 BG tiles, 42 OBJ tiles, and 50 ledger glyphs. The tile payload is 2,720 bytes. Eight BG and six OBJ four-entry RGB555 palettes add 112 bytes.",
+    "I independently regenerated the four 160 × 144 captures and the 2× sheet, and compared them byte for byte to the saved images. Peak OAM occupancy was 5 on the surface, 3 in the active gallery, 8 at threatened depth, and 10 in the crowded scanline fixture.",
+    "I inspected the four native-size images. The surface crane has a lattice jib and visible cargo, the headframe and cage align vertically, and carts and workers move along horizontal pads. The white corner reticle stays distinct over the shale, active gallery, and deep violet scenes. The deep scene shows a turret and three readable enemy silhouettes. The paired HUD rows show the numbers and threat signal during play.",
+    "In the deliberate overlap fixture, the cage and grade-three cart meet on adjacent tiles. Their colors and placement separate them, while the quieter gallery view exposes the freight silhouettes more clearly. The crowded composition preserves the reticle and the three threat marks.",
+    "After the final renderer changes, I reran the exporter and regenerated all four scenes and the review sheet. Their bytes and scanline totals matched the archived art compositions."
+  ],
+  "evidence": [
+    "FEATURES/ONO-009-produce-native-victorian-mine-artwork.md",
+    "gates/MINE-ART.md",
+    "mine/assets/README.md",
+    "mine/assets/reference-motifs.png",
+    "mine/assets/terrain.txt",
+    "mine/assets/sprites.txt",
+    "mine/assets/hud.txt",
+    "mine/assets/glyphs.txt",
+    "mine/assets/palettes.txt",
+    "mine/src/art_assets.c",
+    "mine/tools/art/export.py",
+    "mine/tests/art/capture.c",
+    "mine/assets/review/surface.png",
+    "mine/assets/review/active-gallery.png",
+    "mine/assets/review/threatened-depth.png",
+    "mine/assets/review/crowded-scanline.png"
+  ]
+}

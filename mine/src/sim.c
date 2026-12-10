@@ -1,0 +1,438 @@
+#include <string.h>
+#include "sim_internal.h"
+
+#define DRILL_BUFFER 8u
+#define FUEL_PRICE 2u
+#define FUEL_TICKS 32u
+#define BOILER_POWER 8u
+#define WAGE_PRICE 4u
+#define WAGE_TICKS 96u
+#define CREDIT_LIMIT 48u
+
+#define ASK_DRILL 2u
+#define ASK_LIFT 2u
+#define ASK_CRANE 2u
+#define ASK_TURRET 2u
+#define ASK_ARC 3u
+#define ASK_HEAVY 3u
+
+SimState mine_sim;
+
+static uint8_t fuel_owed, wages_owed, repairs_owed;
+static uint8_t payroll_timer, crew_work;
+
+const SimState *sim_state(void)
+{
+    return &mine_sim;
+}
+
+static uint8_t is_drill(uint8_t kind)
+{
+    return kind == B_DRILL || kind == B_HEAVY_DRILL;
+}
+
+static uint8_t is_turret(uint8_t kind)
+{
+    return kind == B_TURRET || kind == B_ARC;
+}
+
+static uint8_t machine_health(uint8_t kind)
+{
+    switch (kind) {
+    case B_DRILL: return 12;
+    case B_HEAVY_DRILL: return 18;
+    case B_BOILER: return 16;
+    case B_TURRET: return 14;
+    case B_ARC: return 20;
+    case B_CRANE: return 14;
+    default: return 0;
+    }
+}
+
+static SimMachine *find_machine(uint8_t x, uint8_t y)
+{
+    uint8_t i;
+    SimMachine *machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (machine->x == x && machine->y == y) return machine;
+    }
+    return 0;
+}
+
+const SimMachine *sim_machine_at(uint8_t x, uint8_t y)
+{
+    return find_machine(x, y);
+}
+
+static void install_machine(uint8_t x, uint8_t y, uint8_t kind)
+{
+    uint8_t hp = machine_health(kind);
+    SimMachine *machine;
+
+    if (!hp) return;
+    machine = find_machine(x, y);
+    if (!machine) {
+        machine = &mine_sim.machines[mine_sim.machine_count++];
+        machine->x = x;
+        machine->y = y;
+    }
+    machine->kind = kind;
+    machine->max_hp = hp;
+    machine->hp = hp;
+    machine->timer = 0;
+    machine->powered = 0;
+    machine->phase = MINE_DRILL_IDLE;
+    machine->tier = world_ore_tier(x, y);
+}
+
+static void refresh_routes(void)
+{
+    uint8_t i;
+    SimMachine *machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (is_drill(machine->kind)) {
+            machine->connected = world_drill_connected(machine->x, machine->y);
+        }
+    }
+}
+
+uint8_t sim_can_spend(uint8_t cost)
+{
+    return mine_sim.debt == 0 && mine_sim.cash >= cost + SIM_CASH_RESERVE;
+}
+
+void sim_spend(uint8_t cost)
+{
+    mine_sim.cash -= cost;
+    mine_sim.spent += cost;
+}
+
+static uint8_t can_charge(uint8_t amount)
+{
+    if (mine_sim.cash >= amount) return 1;
+    return amount - mine_sim.cash <= CREDIT_LIMIT - mine_sim.debt;
+}
+
+static uint8_t charge(uint8_t amount, uint8_t *owed, uint16_t *paid)
+{
+    uint8_t from_cash;
+    uint8_t shortfall;
+
+    if (!can_charge(amount)) return 0;
+    from_cash = mine_sim.cash >= amount ? amount : (uint8_t)mine_sim.cash;
+    shortfall = amount - from_cash;
+    mine_sim.cash -= from_cash;
+    *paid += from_cash;
+    *owed += shortfall;
+    mine_sim.debt += shortfall;
+    return 1;
+}
+
+static void settle(uint8_t *owed, uint16_t *paid)
+{
+    uint8_t amount = *owed;
+    if (amount > mine_sim.cash) amount = (uint8_t)mine_sim.cash;
+    mine_sim.cash -= amount;
+    mine_sim.debt -= amount;
+    *owed -= amount;
+    *paid += amount;
+}
+
+void sim_record_sale(uint8_t load, uint8_t tier)
+{
+    static const uint8_t prices[] = {0, 5, 8, 12};
+    uint8_t sales = load * prices[tier];
+
+    mine_sim.sold += load;
+    mine_sim.cash += sales;
+    mine_sim.revenue += sales;
+    if (mine_sim.debt) {
+        settle(&wages_owed, &mine_sim.wages_paid);
+        settle(&fuel_owed, &mine_sim.fuel_paid);
+        settle(&repairs_owed, &mine_sim.spent);
+    }
+}
+
+uint8_t sim_build_cost(uint8_t kind)
+{
+    static const uint8_t costs[B_COUNT] = {0, 12, 4, 22, 16, 12, 24, 22, 14, 26};
+    return kind < B_COUNT ? costs[kind] : 0;
+}
+
+static uint8_t recovery_build(uint8_t x, uint8_t y, uint8_t kind)
+{
+    /* The emergency reserve covers the guaranteed second surface seam. */
+    if (y != WORLD_FIRST_LEVEL_Y || world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) != 0) return 0;
+    if (kind == B_RAIL) return x == SHAFT_X + 1u;
+    return kind == B_DRILL && x == WORLD_BACKUP_DRILL_X;
+}
+
+uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
+{
+    uint8_t reason = world_place_reason(x, y, kind, mine_sim.tech);
+    uint8_t cost;
+
+    if (reason != P_OK) return reason;
+    if (machine_health(kind) && mine_sim.machine_count == SIM_MACHINE_CAPACITY
+        && !find_machine(x, y)) return P_LIMIT;
+    cost = sim_build_cost(kind);
+    if (!sim_can_spend(cost) &&
+        !(recovery_build(x, y, kind) && mine_sim.cash >= cost)) return P_FUNDS;
+    return P_OK;
+}
+
+uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind)
+{
+    uint8_t reason = sim_build_reason(x, y, kind);
+    uint8_t phase;
+
+    phase = mine_fsm_next(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_PENDING,
+                          reason == P_OK ? MINE_CONSTRUCTION_COMMIT : MINE_CONSTRUCTION_REFUSE);
+    if (reason != P_OK) return reason;
+    if (phase != MINE_CONSTRUCTION_ACCEPTED) return P_KIND;
+
+    reason = world_place(x, y, kind, mine_sim.tech);
+    if (reason != P_OK) return reason;
+    sim_spend(sim_build_cost(kind));
+    if (kind == B_ARMOURED_LIFT) {
+        mine_sim.lift.max_hp = 32;
+        mine_sim.lift.hp = mine_sim.lift.max_hp;
+    } else {
+        install_machine(x, y, kind);
+    }
+    refresh_routes();
+    return P_OK;
+}
+
+static uint8_t is_lift(uint8_t x, uint8_t y)
+{
+    return x == SHAFT_X && y == WORLD_SURFACE_Y;
+}
+
+uint8_t sim_repair_cost(uint8_t x, uint8_t y)
+{
+    SimMachine *machine;
+    uint8_t missing;
+    if (is_lift(x, y)) {
+        missing = mine_sim.lift.max_hp - mine_sim.lift.hp;
+    } else {
+        machine = find_machine(x, y);
+        if (!machine) return 0;
+        missing = machine->max_hp - machine->hp;
+    }
+    return missing ? 2u + (missing >> 1) : 0;
+}
+
+uint8_t sim_repair_reason(uint8_t x, uint8_t y)
+{
+    uint8_t cost = sim_repair_cost(x, y);
+    if (!cost) {
+        return is_lift(x, y) || find_machine(x, y) ? P_OCCUPIED : P_KIND;
+    }
+    if (is_lift(x, y) || !is_turret(world_building(x, y))) {
+        return can_charge(cost) ? P_OK : P_FUNDS;
+    }
+    return sim_can_spend(cost) ? P_OK : P_FUNDS;
+}
+
+uint8_t sim_repair(uint8_t x, uint8_t y)
+{
+    uint8_t reason = sim_repair_reason(x, y);
+    uint8_t cost;
+    SimMachine *machine;
+
+    if (reason != P_OK) return reason;
+    cost = sim_repair_cost(x, y);
+    charge(cost, &repairs_owed, &mine_sim.spent);
+    if (is_lift(x, y)) {
+        mine_sim.lift.hp = mine_sim.lift.max_hp;
+    } else {
+        machine = find_machine(x, y);
+        machine->hp = machine->max_hp;
+    }
+    return P_OK;
+}
+
+static uint8_t drill_event(const SimMachine *machine)
+{
+    if (!machine->hp) return MINE_DRILL_TO_DISABLED;
+    if (!mine_sim.labour_service || machine->ore >= DRILL_BUFFER
+        || !mine_sim.lift.hp) return MINE_DRILL_TO_BLOCKED;
+    if (!world_ore_remaining(machine->x, machine->y)) return MINE_DRILL_TO_IDLE;
+    if (!machine->powered) return MINE_DRILL_TO_NO_POWER;
+    return MINE_DRILL_TO_RUNNING;
+}
+
+static uint8_t drill_request(const SimMachine *machine)
+{
+    uint8_t event = drill_event(machine);
+    if (event == MINE_DRILL_TO_RUNNING || event == MINE_DRILL_TO_NO_POWER) {
+        return machine->kind == B_HEAVY_DRILL ? ASK_HEAVY : ASK_DRILL;
+    }
+    return 0;
+}
+
+static uint8_t machine_request(const SimMachine *machine, uint8_t crane)
+{
+    if (!machine->hp) return 0;
+    if (machine->kind == B_CRANE) return crane;
+    if (is_turret(machine->kind) && sim_defence_wants_power(machine)) {
+        return machine->kind == B_ARC ? ASK_ARC : ASK_TURRET;
+    }
+    if (is_drill(machine->kind)) return drill_request(machine);
+    return 0;
+}
+
+static uint8_t give_power(uint8_t *free, uint8_t requested, uint8_t service)
+{
+    if (!requested || *free < requested) return 0;
+    *free -= requested;
+    mine_sim.powered |= service;
+    return 1;
+}
+
+static void allocate_power(void)
+{
+    uint8_t i, lift, crane, free, essential;
+    uint8_t drill_floor;
+    uint8_t requests[SIM_MACHINE_CAPACITY];
+    SimMachine *machine;
+
+    lift = sim_freight_wants_lift() && mine_sim.lift.hp;
+    crane = sim_freight_wants_crane() && mine_sim.labour_service ? ASK_CRANE : 0;
+    mine_sim.power = 0;
+    mine_sim.powered = 0;
+    mine_sim.fuel = 0;
+    mine_sim.demand = lift ? ASK_LIFT : 0;
+    drill_floor = 0;
+    crew_work = sim_freight_wants_crew();
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        machine->powered = 0;
+    }
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        uint8_t request = machine_request(machine, crane);
+        requests[i] = request;
+        if (request && !drill_floor && is_drill(machine->kind)) drill_floor = request;
+        mine_sim.demand += request;
+    }
+    crew_work = mine_sim.labour_service && (crew_work || drill_floor != 0);
+    essential = crew_work || lift;
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count && mine_sim.power < mine_sim.demand; ++i, ++machine) {
+        if (machine->kind != B_BOILER || !machine->hp) continue;
+        if (!machine->timer) {
+            uint8_t credit = essential && !mine_sim.power;
+            if (!credit && mine_sim.cash < FUEL_PRICE + SIM_CASH_RESERVE) continue;
+            if (!charge(FUEL_PRICE, &fuel_owed, &mine_sim.fuel_paid)) continue;
+            machine->timer = FUEL_TICKS;
+        }
+        machine->timer--;
+        machine->powered = 1;
+        mine_sim.power += BOILER_POWER;
+        if (mine_sim.fuel < machine->timer) mine_sim.fuel = machine->timer;
+    }
+    if (!mine_sim.steam_service) mine_sim.power = 0;
+    mine_sim.crew = crew_work;
+    free = mine_sim.power;
+    give_power(&free, lift ? ASK_LIFT : 0, SIM_POWER_LIFT);
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (machine->kind == B_CRANE) machine->powered = give_power(&free, requests[i], SIM_POWER_CRANE);
+    }
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (is_turret(machine->kind)) {
+            /* Hold enough capacity for one working drill whenever possible. */
+            if (free < requests[i] + drill_floor) continue;
+            machine->powered = give_power(&free, requests[i], SIM_POWER_DEFENCE);
+        }
+    }
+    machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (is_drill(machine->kind)) machine->powered = give_power(&free, requests[i], SIM_POWER_DRILL);
+    }
+}
+
+static void tick_drills(void)
+{
+    uint8_t i, quantity, rate;
+    SimMachine *machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (!is_drill(machine->kind)) continue;
+        machine->phase = mine_fsm_next(MINE_FSM_DRILL, machine->phase, drill_event(machine));
+        if (machine->phase != MINE_DRILL_RUNNING) continue;
+        rate = mine_sim.tech & TECH_HEAVY_DRILL ? 14u : 18u;
+        if (++machine->timer < rate) continue;
+        machine->timer = 0;
+        quantity = machine->kind == B_HEAVY_DRILL ? 3 : 2;
+        if (quantity > DRILL_BUFFER - machine->ore) quantity = DRILL_BUFFER - machine->ore;
+        quantity = world_ore_take(machine->x, machine->y, quantity);
+        machine->ore += quantity;
+        mine_sim.extracted += quantity;
+    }
+}
+
+static void tick_wages(void)
+{
+    if (!crew_work) return;
+    if (payroll_timer) --payroll_timer;
+    if (!payroll_timer && charge(WAGE_PRICE, &wages_owed, &mine_sim.wages_paid)) {
+        payroll_timer = WAGE_TICKS;
+    }
+}
+
+static void tick_defence(void)
+{
+    uint8_t i;
+    SimMachine *machine = mine_sim.machines;
+    for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+        if (machine->powered && is_turret(machine->kind)) sim_defence_tick(machine);
+    }
+}
+
+void sim_init(uint16_t seed)
+{
+    memset(&mine_sim, 0, sizeof mine_sim);
+    world_init(seed);
+    mine_sim.cash = SIM_START_CASH;
+    mine_sim.seed = seed;
+    mine_sim.tech = mine_fsm_initial(MINE_FSM_RESEARCH);
+    mine_sim.steam_service = 1;
+    mine_sim.freight_service = 1;
+    mine_sim.labour_service = 1;
+    fuel_owed = 0;
+    wages_owed = 0;
+    repairs_owed = 0;
+    payroll_timer = WAGE_TICKS;
+    crew_work = 0;
+    install_machine(WORLD_START_BOILER_X, WORLD_SURFACE_Y, B_BOILER);
+    install_machine(WORLD_START_CRANE_X, WORLD_SURFACE_Y, B_CRANE);
+    install_machine(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y, B_DRILL);
+    refresh_routes();
+    sim_freight_init();
+    sim_combat_init(seed);
+}
+
+void sim_tick_with_services(uint8_t steam_available, uint8_t freight_available,
+                            uint8_t labour_available)
+{
+    mine_sim.steam_service = steam_available;
+    mine_sim.freight_service = freight_available;
+    mine_sim.labour_service = labour_available && (payroll_timer || can_charge(WAGE_PRICE));
+    ++mine_sim.tick;
+#define MINE_STAGE(function, description) function();
+#include "fsm.def"
+#undef MINE_STAGE
+}
+
+void sim_tick_with_utilities(uint8_t steam_available, uint8_t freight_available)
+{
+    sim_tick_with_services(steam_available, freight_available, 1);
+}
+
+void sim_tick(void)
+{
+    sim_tick_with_utilities(1, 1);
+}

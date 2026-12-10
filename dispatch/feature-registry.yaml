@@ -1,0 +1,704 @@
+version: 1
+program: project-ono-sendai
+updated_at: 2026-12-10T11:19:43.807641Z
+features:
+- id: NOTESPIKE-SEED-001
+  title: Strengthen product requirements document
+  status: planned
+  priority: P1
+  depends_on: []
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - PRD.md
+  - FEATURES/
+  write_scope:
+  - PRD.md
+  delegation_class: prime
+  parallel_safe: true
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md
+  feature_packet_path: FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  audit_id: framework-evaluate
+  framework_action: core-prd-populated
+  lane: self-healing
+  origin: notespike_framework_evaluate
+  pillar: framework-stewardship
+  program: project-ono-sendai
+  repair_reason: core-prd-populated
+- id: NOTESPIKE-SEED-002
+  title: Document system architecture
+  status: planned
+  priority: P1
+  depends_on:
+  - NOTESPIKE-SEED-001
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - ARCHITECTURE.md
+  delegation_class: prime
+  parallel_safe: true
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md
+  feature_packet_path: FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  audit_id: framework-evaluate
+  framework_action: core-architecture-populated
+  lane: self-healing
+  origin: notespike_framework_evaluate
+  pillar: framework-stewardship
+  program: project-ono-sendai
+  repair_reason: core-architecture-populated
+- id: NOTESPIKE-SEED-003
+  title: Establish feature decomposition map
+  status: planned
+  priority: P1
+  depends_on:
+  - NOTESPIKE-SEED-001
+  - NOTESPIKE-SEED-002
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - dispatch/feature-registry.yaml
+  - dispatch/dependency-graph.yaml
+  - FEATURES/
+  write_scope:
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: prime
+  parallel_safe: true
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md
+  feature_packet_path: FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  audit_id: framework-evaluate
+  framework_action: feature-decomposition-populated
+  lane: self-healing
+  origin: notespike_framework_evaluate
+  pillar: framework-stewardship
+  program: project-ono-sendai
+  repair_reason: feature-decomposition-populated
+- id: NOTESPIKE-SEED-004
+  title: Define acceptance gates
+  status: planned
+  priority: P1
+  depends_on:
+  - NOTESPIKE-SEED-003
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - PRD.md
+  - FEATURES/
+  write_scope:
+  - gates/
+  delegation_class: prime
+  parallel_safe: true
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md
+  feature_packet_path: FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  audit_id: framework-evaluate
+  framework_action: gates-populated
+  lane: self-healing
+  origin: notespike_framework_evaluate
+  pillar: framework-stewardship
+  program: project-ono-sendai
+  repair_reason: gates-populated
+- id: NOTESPIKE-SEED-005
+  title: Populate reference corpus
+  status: planned
+  priority: P1
+  depends_on:
+  - NOTESPIKE-SEED-001
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - references/
+  delegation_class: prime
+  parallel_safe: true
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md
+  feature_packet_path: FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  audit_id: framework-evaluate
+  framework_action: references-populated
+  lane: self-healing
+  origin: notespike_framework_evaluate
+  pillar: framework-stewardship
+  program: project-ono-sendai
+  repair_reason: references-populated
+- id: ONO-001
+  title: Establish project records and the ModRetro knowledge wiki
+  status: completed
+  priority: P2
+  depends_on: []
+  blocks: []
+  owner_surface: framework
+  read_scope:
+  - PRD.md
+  write_scope:
+  - AGENTS.md
+  - llm-wiki/
+  - .notespike-bin/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  - gates/ONO-RECORDS.md
+  - acceptance/
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/ONO-001-establish-project-records-and-the-modretro-knowledge-wiki.md
+  feature_packet_path: FEATURES/ONO-001-establish-project-records-and-the-modretro-knowledge-wiki.md
+  satisfies_gates:
+  - ONO-RECORDS
+  evidence_refs:
+  - acceptance/ONO-001-records.json
+  status_updated_at: 2026-12-10T10:03:22.071963Z
+  status_source: ship
+  status_reviewer: Codex independent setup reviewer (setup_review)
+  program: project-ono-sendai
+- id: ONO-002
+  title: Explore underground mining screen concepts
+  status: completed
+  priority: P1
+  depends_on: []
+  blocks: []
+  owner_surface: product
+  read_scope:
+  - PRD.md
+  write_scope:
+  - references/mine-screen-studies/
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: low
+  prime_only: true
+  packet_path: FEATURES/ONO-002-explore-underground-mining-screen-concepts.md
+  feature_packet_path: FEATURES/ONO-002-explore-underground-mining-screen-concepts.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/ONO-002-screen-review.json
+  status_updated_at: 2026-12-10T10:25:37.261905Z
+  status_source: ship
+  status_reviewer: Codex independent visual reviewer (mine_screen_qa)
+- id: ONO-003
+  title: Specify the mine prototype and architecture
+  status: completed
+  priority: P0
+  depends_on:
+  - ONO-002
+  blocks: []
+  owner_surface: product
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - references/mine-screen-studies/
+  - llm-wiki/wiki/
+  write_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/mine-v1/ONO-003.json
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: medium
+  prime_only: true
+  packet_path: FEATURES/ONO-003-specify-the-mine-prototype-and-architecture.md
+  feature_packet_path: FEATURES/ONO-003-specify-the-mine-prototype-and-architecture.md
+  satisfies_gates:
+  - MINE-CONTRACT
+  evidence_refs:
+  - acceptance/mine-v1/ONO-003.json
+  status_updated_at: 2026-12-10T10:51:35.549916Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-004
+  title: Generate the seeded mine section
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: world
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/tests/world_test.c
+  - acceptance/mine-v1/ONO-004.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-004-generate-the-seeded-mine-section.md
+  feature_packet_path: FEATURES/ONO-004-generate-the-seeded-mine-section.md
+  satisfies_gates:
+  - MINE-WORLD
+  evidence_refs:
+  - acceptance/mine-v1/ONO-004.json
+  status_updated_at: 2026-12-10T10:58:59.252524Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-005
+  title: Validate construction and placement atomically
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: world
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/world.h
+  - mine/src/world.c
+  - mine/src/sim.h
+  - mine/src/sim.c
+  - mine/src/fsm.def
+  write_scope:
+  - mine/src/placement.c
+  - mine/tests/placement_test.c
+  - acceptance/mine-v1/ONO-005.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-005-validate-construction-and-placement-atomically.md
+  feature_packet_path: FEATURES/ONO-005-validate-construction-and-placement-atomically.md
+  satisfies_gates:
+  - MINE-PLACEMENT
+  evidence_refs:
+  - acceptance/mine-v1/ONO-005.json
+  status_updated_at: 2026-12-10T10:51:36.270891Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-006
+  title: Run freight and the surface economy
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: simulation
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/src/fsm.def
+  write_scope:
+  - mine/src/sim.c
+  - mine/src/sim.h
+  - mine/src/sim_internal.h
+  - mine/src/sim_freight.c
+  - mine/tests/sim_test.c
+  - acceptance/mine-v1/ONO-006.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-006-run-freight-and-the-surface-economy.md
+  feature_packet_path: FEATURES/ONO-006-run-freight-and-the-surface-economy.md
+  satisfies_gates:
+  - MINE-FREIGHT
+  evidence_refs:
+  - acceptance/mine-v1/ONO-006.json
+  status_updated_at: 2026-12-10T10:51:36.633487Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-007
+  title: Run capped deep threats and mine defence
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: simulation
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/world.h
+  - mine/src/sim.h
+  - mine/src/fsm.def
+  write_scope:
+  - mine/src/sim_combat.c
+  - mine/tests/combat_test.c
+  - acceptance/mine-v1/ONO-007.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-007-run-capped-deep-threats-and-mine-defence.md
+  feature_packet_path: FEATURES/ONO-007-run-capped-deep-threats-and-mine-defence.md
+  satisfies_gates:
+  - MINE-DEFENCE
+  evidence_refs:
+  - acceptance/mine-v1/ONO-007.json
+  status_updated_at: 2026-12-10T10:51:37.017234Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-008
+  title: Implement both research paths and advanced builds
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: simulation
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/world.h
+  - mine/src/sim.h
+  - mine/src/fsm.def
+  write_scope:
+  - mine/src/sim_research.c
+  - mine/tests/research_test.c
+  - acceptance/mine-v1/ONO-008.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-008-implement-both-research-paths-and-advanced-builds.md
+  feature_packet_path: FEATURES/ONO-008-implement-both-research-paths-and-advanced-builds.md
+  satisfies_gates:
+  - MINE-RESEARCH
+  evidence_refs:
+  - acceptance/mine-v1/ONO-008.json
+  status_updated_at: 2026-12-10T10:51:37.377177Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-009
+  title: Produce native Victorian mine artwork
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-002
+  blocks: []
+  owner_surface: art
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - references/mine-screen-studies/
+  - llm-wiki/wiki/native-art.md
+  write_scope:
+  - mine/assets/
+  - mine/src/art_assets.h
+  - mine/src/art_assets.c
+  - mine/tools/art/
+  - mine/tests/art/
+  - acceptance/mine-v1/ONO-009.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-009-produce-native-victorian-mine-artwork.md
+  feature_packet_path: FEATURES/ONO-009-produce-native-victorian-mine-artwork.md
+  satisfies_gates:
+  - MINE-ART
+  evidence_refs:
+  - acceptance/mine-v1/ONO-009.json
+  status_updated_at: 2026-12-10T10:58:59.617656Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-010
+  title: Build pad-only controls and the scrolling renderer
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: interface
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/world.h
+  - mine/src/sim.h
+  - mine/assets/
+  - mine/src/fsm.def
+  write_scope:
+  - mine/src/ui.c
+  - mine/src/ui.h
+  - mine/src/render.c
+  - mine/src/render.h
+  - mine/tests/ui_test.c
+  - mine/tests/render_test.c
+  - acceptance/mine-v1/ONO-010.json
+  - acceptance/mine-v1/renderer/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-010-build-pad-only-controls-and-the-scrolling-renderer.md
+  feature_packet_path: FEATURES/ONO-010-build-pad-only-controls-and-the-scrolling-renderer.md
+  satisfies_gates:
+  - MINE-INTERFACE
+  evidence_refs:
+  - acceptance/mine-v1/ONO-010.json
+  status_updated_at: 2026-12-10T10:58:30.520126Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-011
+  title: Integrate the mine ROM and functional replay
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-004
+  - ONO-005
+  - ONO-006
+  - ONO-007
+  - ONO-008
+  - ONO-009
+  - ONO-010
+  - ONO-013
+  - ONO-014
+  blocks: []
+  owner_surface: integration
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/
+  - mine/assets/
+  - mine/tests/
+  - gates/
+  - mine/src/fsm.def
+  - references/mine-v1-state-machine.md
+  write_scope:
+  - mine/src/main.c
+  - mine/Makefile
+  - mine/README.md
+  - mine/tools/replay/
+  - mine/build/
+  - acceptance/mine-v1/ONO-011.json
+  - acceptance/mine-v1/integration/
+  - acceptance/mine-v1/coverage/
+  - mine/src/hal.c
+  - mine/src/hal.h
+  - mine/src/game.c
+  - mine/src/game.h
+  - mine/tools/preview/
+  - acceptance/mine-v1/stress/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-011-integrate-the-mine-rom-and-functional-replay.md
+  feature_packet_path: FEATURES/ONO-011-integrate-the-mine-rom-and-functional-replay.md
+  satisfies_gates:
+  - MINE-ROM
+  - MINE-COVERAGE
+  evidence_refs:
+  - acceptance/mine-v1/ONO-011.json
+  status_updated_at: 2026-12-10T10:58:59.983747Z
+  status_source: ship
+  status_reviewer: Codex independent integrated candidate reviewer (mine_candidate_review)
+  program: project-ono-sendai
+- id: ONO-012
+  title: Qualify the exact mine ROM on Chromatic
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-011
+  blocks: []
+  owner_surface: qualification
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/build/ono-sendai-mine.gbc
+  - acceptance/mine-v1/
+  - llm-wiki/wiki/
+  write_scope:
+  - mine/tools/cartridge/
+  - acceptance/mine-v1/ONO-012.json
+  - acceptance/mine-v1/hardware/
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: medium
+  prime_only: true
+  packet_path: FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md
+  feature_packet_path: FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md
+  satisfies_gates:
+  - MINE-CHROMATIC
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  program: project-ono-sendai
+- id: ONO-013
+  title: Keep the runtime state machines graphable
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: model
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/fsm.h
+  - mine/src/fsm.c
+  - mine/src/fsm.def
+  - mine/tools/fsm_graph.py
+  - mine/tests/fsm_test.c
+  - references/mine-v1-state-machine.md
+  - acceptance/mine-v1/ONO-013.json
+  - mine/tools/model/
+  - mine/tools/inspect/
+  - acceptance/mine-v1/model/
+  - acceptance/mine-v1/model-snapshots/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-013-keep-the-runtime-state-machines-graphable.md
+  feature_packet_path: FEATURES/ONO-013-keep-the-runtime-state-machines-graphable.md
+  satisfies_gates:
+  - MINE-MODEL
+  evidence_refs:
+  - acceptance/mine-v1/ONO-013.json
+  status_updated_at: 2026-12-10T10:58:30.877743Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-014
+  title: Exercise interlocking scenarios and measure code coverage
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-003
+  blocks: []
+  owner_surface: test
+  read_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/tests/scenarios/
+  - mine/tests/host/
+  - mine/tools/coverage/
+  - mine/build/coverage/
+  - acceptance/mine-v1/ONO-014.json
+  - mine/build/coverage-checks/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-014-exercise-interlocking-scenarios-and-measure-code-coverage.md
+  feature_packet_path: FEATURES/ONO-014-exercise-interlocking-scenarios-and-measure-code-coverage.md
+  satisfies_gates:
+  - MINE-COVERAGE-HARNESS
+  evidence_refs:
+  - acceptance/mine-v1/ONO-014.json
+  status_updated_at: 2026-12-10T10:58:31.235021Z
+  status_source: ship
+  status_reviewer: Codex independent code and evidence reviewer (mine_acceptance)
+  program: project-ono-sendai
+- id: ONO-015
+  title: Follow a live ore shipment alongside the cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-011
+  - ONO-013
+  blocks: []
+  owner_surface: browser-preview
+  read_scope:
+  - mine/src/
+  - mine/build/
+  write_scope:
+  - mine/tools/preview/
+  - mine/tests/preview/
+  - acceptance/live-freight/
+  - mine/README.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-015-follow-a-live-ore-shipment-alongside-the-cartridge.md
+  feature_packet_path: FEATURES/ONO-015-follow-a-live-ore-shipment-alongside-the-cartridge.md
+  satisfies_gates:
+  - MINE-LIVE-FREIGHT
+  evidence_refs:
+  - acceptance/live-freight/ONO-015.json
+  status_updated_at: 2026-12-10T11:09:10.226244Z
+  status_source: ship
+  status_reviewer: Codex independent integration agent (freight_validation) and Codex in-app browser verification
+  program: project-ono-sendai
+- id: ONO-016
+  title: Highlight ore holders in the mine and step through freight handoffs
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-015
+  blocks: []
+  owner_surface: browser-preview
+  read_scope:
+  - mine/src/
+  - mine/build/
+  write_scope:
+  - mine/tools/preview/
+  - mine/tests/preview/
+  - acceptance/handoff-view/
+  - gates/MINE-HANDOFF-STEP.md
+  - mine/README.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-016-highlight-ore-holders-in-the-mine-and-step-through-freight-handoffs.md
+  feature_packet_path: FEATURES/ONO-016-highlight-ore-holders-in-the-mine-and-step-through-freight-handoffs.md
+  satisfies_gates:
+  - MINE-HANDOFF-STEP
+  evidence_refs:
+  - acceptance/handoff-view/ONO-016.json
+  status_updated_at: 2026-12-10T11:19:43.807502Z
+  status_source: ship
+  status_reviewer: Codex independent integration agent (handoff_verify) and Codex in-app browser review
+  program: project-ono-sendai

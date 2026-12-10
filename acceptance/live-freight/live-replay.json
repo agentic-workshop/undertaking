@@ -1,0 +1,218 @@
+{
+  "feature": "ONO-015",
+  "result": "pass",
+  "tester": "Codex independent integration agent (freight_validation)",
+  "environment": {
+    "node": "v25.9.0",
+    "engine": "Binjgb WebAssembly",
+    "browserHost": "Node VM with DOM and RAF shims"
+  },
+  "assets": {
+    "/": "70b81a9c7122015c5444840578f6c3a05a1c9a4628c1d1890b498a5dc1c71eed",
+    "/bridge.js": "8afe0eb3de82ba8c2d59fdaf31cc784158516dff98e10619f147b225a06de5ef",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/current.gbc": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+    "/freight-tracker.js": "870ae9b294bc0a9085210c646376b06b95a9a80338dc00f5551ff1632fa967e2",
+    "/freight-view.js": "58648543d53704bf3c5bf057cee936d9844efa063c63a2270638c7dfce9178bc",
+    "/freight.css": "fae58acb494d9a71cd86d11742b236d78b4794214a0ddaa10bea90fdffd82f99",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/machine-model.js": "508da20ae689f7e5d9f29f3b954aed1cd8b4dba267d1e3a6b7c8b3788a5ec393",
+    "/state-model.json": "ee493eab48d8887793b9a91e43f333a279916e579ff88b2014b2e51ce2c957bc",
+    "/telemetry.json": "6c3aaedf5df044c2b807f61379736bff20cc33c466e21efe92c0b37d0dc00b28",
+    "mine/build/ono-sendai-mine.noi": "11cf4cc5bf6989b1f33ccfb40a96abac780bafd94d5ab3db256a941c124bf59d",
+    "mine/tests/preview/live-replay.mjs": "6e5ceb6eb9516fcadfc8c3f72ff876df60b13f4773727c61e965be62dce7ff72"
+  },
+  "frames": 1810,
+  "snapshotCount": 1777,
+  "frozenMenu": {
+    "tick": 87,
+    "frames": 90,
+    "settledSamples": 90
+  },
+  "memoryWrites": 0,
+  "machineGraph": {
+    "widePanel": true,
+    "compactPanel": true,
+    "truckDepartureHighlighted": true
+  },
+  "milestones": [
+    {
+      "stage": "drill",
+      "frame": 269,
+      "tick": 18,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 42,
+      "fuel_paid": 2,
+      "wages_paid": 0,
+      "drill": 2,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "cart",
+      "frame": 974,
+      "tick": 65,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 38,
+      "fuel_paid": 6,
+      "wages_paid": 0,
+      "drill": 0,
+      "cart": 6,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "lift",
+      "frame": 1304,
+      "tick": 87,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 38,
+      "fuel_paid": 6,
+      "wages_paid": 0,
+      "drill": 2,
+      "cart": 0,
+      "lift": 6,
+      "crane": 0,
+      "truck": 0
+    },
+    {
+      "stage": "crane",
+      "frame": 1575,
+      "tick": 98,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 32,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 4,
+      "cart": 0,
+      "lift": 0,
+      "crane": 4,
+      "truck": 2
+    },
+    {
+      "stage": "truck",
+      "frame": 1665,
+      "tick": 104,
+      "sold": 0,
+      "revenue": 0,
+      "cash": 32,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 4,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 6
+    },
+    {
+      "stage": "sale",
+      "frame": 1740,
+      "tick": 109,
+      "sold": 6,
+      "revenue": 30,
+      "cash": 62,
+      "fuel_paid": 8,
+      "wages_paid": 4,
+      "drill": 6,
+      "cart": 0,
+      "lift": 0,
+      "crane": 0,
+      "truck": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "to": "drill",
+      "tick": 18,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Drill buffer began filling."
+    },
+    {
+      "from": "drill",
+      "to": "cart",
+      "tick": 65,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Cart loaded at x 8, y 8."
+    },
+    {
+      "from": "cart",
+      "to": "lift",
+      "tick": 87,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift loaded at gallery y 8."
+    },
+    {
+      "from": "lift",
+      "to": "crane",
+      "tick": 98,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift discharged into the crane buffer."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 98,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 101,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 104,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "truck",
+      "to": "sale",
+      "tick": 109,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Truck sold 6 ore for $30 in total."
+    }
+  ],
+  "receipt": {
+    "tier": 1,
+    "shipmentQuantity": 6,
+    "shipmentRevenue": 30,
+    "unitPrice": 5,
+    "tick": 109,
+    "quantity": 6,
+    "quantityMax": 6,
+    "revenue": 30,
+    "revenueMax": 30
+  },
+  "restart": {
+    "seed": 24999,
+    "tick": 0,
+    "cash": 44,
+    "receiptCleared": true
+  }
+}

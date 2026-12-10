@@ -1,0 +1,301 @@
+/* X-macro source shared by the cartridge, host tests and graph generator. */
+#ifndef MINE_MACHINE
+#define MINE_MACHINE(id, value, title, owner, initial)
+#define MINE_MACHINE_DEFAULT
+#endif
+#ifndef MINE_MACHINE_END
+#define MINE_MACHINE_END()
+#define MINE_MACHINE_END_DEFAULT
+#endif
+#ifndef MINE_STATE
+#define MINE_STATE(machine, id, value, title, policy)
+#define MINE_STATE_DEFAULT
+#endif
+#ifndef MINE_EVENT
+#define MINE_EVENT(machine, id, value)
+#define MINE_EVENT_DEFAULT
+#endif
+#ifndef MINE_EDGE
+#define MINE_EDGE(machine, id, source, event, target, guard, outcome)
+#define MINE_EDGE_DEFAULT
+#endif
+#ifndef MINE_ANY_EDGE
+#define MINE_ANY_EDGE(machine, id, event, target, guard, outcome)
+#define MINE_ANY_EDGE_DEFAULT
+#endif
+#ifndef MINE_RULE
+#define MINE_RULE(machine, description)
+#define MINE_RULE_DEFAULT
+#endif
+#ifndef MINE_LINK
+#define MINE_LINK(source_machine, event, target_machine, target_event, condition)
+#define MINE_LINK_DEFAULT
+#endif
+#ifndef MINE_STAGE
+#define MINE_STAGE(function, description)
+#define MINE_STAGE_DEFAULT
+#endif
+
+MINE_MACHINE(MINE_FSM_FREIGHT, 0, "Freight", "sim_freight.c", MINE_FREIGHT_IDLE)
+MINE_STATE(MINE_FSM_FREIGHT, MINE_FREIGHT_IDLE, 0, "Idle", NORMAL)
+MINE_STATE(MINE_FSM_FREIGHT, MINE_FREIGHT_OUTBOUND, 1, "Outbound", NORMAL)
+MINE_STATE(MINE_FSM_FREIGHT, MINE_FREIGHT_LOADING, 2, "Loading", NORMAL)
+MINE_STATE(MINE_FSM_FREIGHT, MINE_FREIGHT_RETURNING, 3, "Returning", NORMAL)
+MINE_STATE(MINE_FSM_FREIGHT, MINE_FREIGHT_UNLOADING, 4, "Unloading", NORMAL)
+MINE_EVENT(MINE_FSM_FREIGHT, MINE_FREIGHT_DISPATCH, 0)
+MINE_EVENT(MINE_FSM_FREIGHT, MINE_FREIGHT_ARRIVE, 1)
+MINE_EVENT(MINE_FSM_FREIGHT, MINE_FREIGHT_LOAD, 2)
+MINE_EVENT(MINE_FSM_FREIGHT, MINE_FREIGHT_UNLOAD, 3)
+MINE_EDGE(MINE_FSM_FREIGHT, freight_dispatch, MINE_FREIGHT_IDLE, MINE_FREIGHT_DISPATCH, MINE_FREIGHT_OUTBOUND, "Cart finds a connected drill with a full load, or buffer ore after disablement or depletion. Lift finds a loaded cart with an elapsed unload timer", "Set freight destination using round-robin selection")
+MINE_EDGE(MINE_FSM_FREIGHT, freight_pickup, MINE_FREIGHT_OUTBOUND, MINE_FREIGHT_ARRIVE, MINE_FREIGHT_LOADING, "Movement timer elapsed and position reaches pickup", "Start load timer")
+MINE_EDGE(MINE_FSM_FREIGHT, freight_depart, MINE_FREIGHT_LOADING, MINE_FREIGHT_LOAD, MINE_FREIGHT_RETURNING, "Load timer elapsed and labour available", "Cart collects up to cart capacity from drill buffer. Lift takes the selected cart batch")
+MINE_EDGE(MINE_FSM_FREIGHT, freight_dock, MINE_FREIGHT_RETURNING, MINE_FREIGHT_ARRIVE, MINE_FREIGHT_UNLOADING, "Movement timer elapsed and position reaches transfer point", "Start unload timer")
+MINE_EDGE(MINE_FSM_FREIGHT, freight_transfer, MINE_FREIGHT_UNLOADING, MINE_FREIGHT_UNLOAD, MINE_FREIGHT_IDLE, "Lift collects waiting cart, or lift unload timer expires and powered crane has compatible tier and sufficient capacity", "Transfer the full batch and release freight for next dispatch")
+MINE_RULE(MINE_FSM_FREIGHT, "One machine instance per cart and one for the lift. Freight service gates all freight updates. Labour gates cart updates and lift pickup. Allocated lift power gates lift travel and timers.")
+MINE_RULE(MINE_FSM_FREIGHT, "Each service tick visits carts in ascending gallery order, then lift, crane and truck. Cart and lift phase can remain unchanged while moving, waiting or held by a service guard.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_TRUCK, 1, "Surface truck", "sim_freight.c", MINE_TRUCK_DOCKED)
+MINE_STATE(MINE_FSM_TRUCK, MINE_TRUCK_DOCKED, 0, "Docked", NORMAL)
+MINE_STATE(MINE_FSM_TRUCK, MINE_TRUCK_AWAY, 1, "Away", NORMAL)
+MINE_EVENT(MINE_FSM_TRUCK, MINE_TRUCK_DEPART, 0)
+MINE_EVENT(MINE_FSM_TRUCK, MINE_TRUCK_RETURN, 1)
+MINE_EDGE(MINE_FSM_TRUCK, truck_depart, MINE_TRUCK_DOCKED, MINE_TRUCK_DEPART, MINE_TRUCK_AWAY, "Truck carries ore and reaches capacity or loading deadline", "Sell load, credit cash and start return timer")
+MINE_EDGE(MINE_FSM_TRUCK, truck_return, MINE_TRUCK_AWAY, MINE_TRUCK_RETURN, MINE_TRUCK_DOCKED, "Return timer expires", "Receive ore from crane again")
+MINE_RULE(MINE_FSM_TRUCK, "While docked, powered cranes move ore in batches into the truck, limited by room and matching grade. While away, cranes retain their buffers and the return timer advances when freight service runs.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_THREAT, 2, "Threat slot", "sim_combat.c", MINE_THREAT_IDLE)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_IDLE, 0, "Idle", NORMAL)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_ENTERING, 1, "Entering", NORMAL)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_ADVANCING, 2, "Advancing", NORMAL)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_ATTACKING, 3, "Attacking", NORMAL)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_DESTROYED, 4, "Destroyed", NORMAL)
+MINE_STATE(MINE_FSM_THREAT, MINE_THREAT_RETREATING, 5, "Retreating", NORMAL)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_SPAWN, 0)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_ACTIVATE, 1)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_REACHED_TARGET, 2)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_LOST_TARGET, 3)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_KILLED, 4)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_RETIRE, 5)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_DISABLED_TARGET, 6)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_EXITED, 7)
+MINE_EVENT(MINE_FSM_THREAT, MINE_THREAT_NO_TARGET, 8)
+MINE_EDGE(MINE_FSM_THREAT, threat_spawn, MINE_THREAT_IDLE, MINE_THREAT_SPAWN, MINE_THREAT_ENTERING, "Wave due and slot unoccupied", "Create a threat at the deep entrance")
+MINE_EDGE(MINE_FSM_THREAT, threat_activate, MINE_THREAT_ENTERING, MINE_THREAT_ACTIVATE, MINE_THREAT_ADVANCING, "Alive and activation timer expires", "Choose an operational target")
+MINE_EDGE(MINE_FSM_THREAT, threat_engage, MINE_THREAT_ADVANCING, MINE_THREAT_REACHED_TARGET, MINE_THREAT_ATTACKING, "Alive and adjacent to operational target", "Start attack wind-up")
+MINE_EDGE(MINE_FSM_THREAT, threat_retarget, MINE_THREAT_ATTACKING, MINE_THREAT_LOST_TARGET, MINE_THREAT_ADVANCING, "Alive and target goes offline or out of reach", "Seek another target")
+MINE_EDGE(MINE_FSM_THREAT, threat_destroy_entering, MINE_THREAT_ENTERING, MINE_THREAT_KILLED, MINE_THREAT_DESTROYED, "Turret damage reduces HP to zero", "Start retirement timer")
+MINE_EDGE(MINE_FSM_THREAT, threat_destroy_advancing, MINE_THREAT_ADVANCING, MINE_THREAT_KILLED, MINE_THREAT_DESTROYED, "Turret damage reduces HP to zero", "Start retirement timer")
+MINE_EDGE(MINE_FSM_THREAT, threat_destroy_attacking, MINE_THREAT_ATTACKING, MINE_THREAT_KILLED, MINE_THREAT_DESTROYED, "Turret damage reduces HP to zero", "Start retirement timer")
+MINE_EDGE(MINE_FSM_THREAT, threat_destroy_retreating, MINE_THREAT_RETREATING, MINE_THREAT_KILLED, MINE_THREAT_DESTROYED, "Turret damage reduces HP to zero", "Start retirement timer")
+MINE_EDGE(MINE_FSM_THREAT, threat_recycle, MINE_THREAT_DESTROYED, MINE_THREAT_RETIRE, MINE_THREAT_IDLE, "Six-tick retirement timer expires", "Release threat slot")
+MINE_EDGE(MINE_FSM_THREAT, threat_disable, MINE_THREAT_ATTACKING, MINE_THREAT_DISABLED_TARGET, MINE_THREAT_RETREATING, "Own attack reduces target HP to zero", "Return to deep entrance")
+MINE_EDGE(MINE_FSM_THREAT, threat_abandon, MINE_THREAT_ADVANCING, MINE_THREAT_NO_TARGET, MINE_THREAT_RETREATING, "Alive and no operational drill, turret or lift available", "Return to deep entrance")
+MINE_EDGE(MINE_FSM_THREAT, threat_exit, MINE_THREAT_RETREATING, MINE_THREAT_EXITED, MINE_THREAT_IDLE, "Alive and position reaches deep entrance", "Release threat slot")
+MINE_RULE(MINE_FSM_THREAT, "Turret damage resolves before threat movement. A surviving threat pursues the deepest live drill or turret, preferring the nearest shaft offset at the same depth, or the surface lift when neither exists.")
+MINE_RULE(MINE_FSM_THREAT, "The wave timer starts at FIRST_WAVE_TICKS. Active slots update first. At zero, the first free slot is admitted and resets the timer to the current gap plus seeded jitter. A full pool leaves the timer due and retries next tick.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_DRILL, 3, "Drill availability", "sim.c", MINE_DRILL_IDLE)
+MINE_STATE(MINE_FSM_DRILL, MINE_DRILL_IDLE, 0, "Idle", NORMAL)
+MINE_STATE(MINE_FSM_DRILL, MINE_DRILL_RUNNING, 1, "Running", NORMAL)
+MINE_STATE(MINE_FSM_DRILL, MINE_DRILL_BLOCKED, 2, "Blocked", NORMAL)
+MINE_STATE(MINE_FSM_DRILL, MINE_DRILL_NO_POWER, 3, "No power", NORMAL)
+MINE_STATE(MINE_FSM_DRILL, MINE_DRILL_DISABLED, 4, "Disabled", NORMAL)
+MINE_EVENT(MINE_FSM_DRILL, MINE_DRILL_TO_IDLE, 0)
+MINE_EVENT(MINE_FSM_DRILL, MINE_DRILL_TO_RUNNING, 1)
+MINE_EVENT(MINE_FSM_DRILL, MINE_DRILL_TO_BLOCKED, 2)
+MINE_EVENT(MINE_FSM_DRILL, MINE_DRILL_TO_NO_POWER, 3)
+MINE_EVENT(MINE_FSM_DRILL, MINE_DRILL_TO_DISABLED, 4)
+MINE_ANY_EDGE(MINE_FSM_DRILL, drill_idle, MINE_DRILL_TO_IDLE, MINE_DRILL_IDLE, "Live drill and lift, labour available, buffer has room and deposit is depleted", "Hold extraction")
+MINE_ANY_EDGE(MINE_FSM_DRILL, drill_start, MINE_DRILL_TO_RUNNING, MINE_DRILL_RUNNING, "Live drill and lift, labour and allocated steam available, with ore and buffer room", "Advance drill timer and extract ore when due")
+MINE_ANY_EDGE(MINE_FSM_DRILL, drill_block, MINE_DRILL_TO_BLOCKED, MINE_DRILL_BLOCKED, "Live drill with labour unavailable, buffer full or lift disabled", "Hold extraction")
+MINE_ANY_EDGE(MINE_FSM_DRILL, drill_starve, MINE_DRILL_TO_NO_POWER, MINE_DRILL_NO_POWER, "Other work guards pass and no power allocated", "Hold extraction")
+MINE_ANY_EDGE(MINE_FSM_DRILL, drill_disable, MINE_DRILL_TO_DISABLED, MINE_DRILL_DISABLED, "HP zero", "Hold extraction until repair")
+MINE_RULE(MINE_FSM_DRILL, "Classify in the order disabled, blocked, idle, no power, running. The first applicable classification wins. Resource counters form extended state and update at their normal service stages.")
+MINE_RULE(MINE_FSM_DRILL, "Construction guarantees a connected rail route. Cart dispatch checks connectivity. A freight interruption can leave the drill running until its buffer fills. Crane power and capacity gate lift unloading.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_MODE, 4, "Session mode", "game.c and ui.c", MINE_MODE_BOOT)
+MINE_STATE(MINE_FSM_MODE, MINE_MODE_BOOT, 0, "Boot", NORMAL)
+MINE_STATE(MINE_FSM_MODE, MINE_MODE_ACTIVE, 1, "Active", NORMAL)
+MINE_STATE(MINE_FSM_MODE, MINE_MODE_PAUSED, 2, "Paused", NORMAL)
+MINE_STATE(MINE_FSM_MODE, MINE_MODE_SEED_EDITOR, 3, "Seed editor", NORMAL)
+MINE_STATE(MINE_FSM_MODE, MINE_MODE_RESTART_CONFIRM, 4, "Confirm restart", NORMAL)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_PAUSE, 0)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_RESUME, 1)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_START, 2)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_EDIT_SEED, 3)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_REVIEW_SEED, 4)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_BACK_SEED, 5)
+MINE_EVENT(MINE_FSM_MODE, MINE_MODE_RESTART, 6)
+MINE_EDGE(MINE_FSM_MODE, session_start, MINE_MODE_BOOT, MINE_MODE_START, MINE_MODE_ACTIVE, "World, simulation and interface initialized", "Start operating the seeded mine")
+MINE_EDGE(MINE_FSM_MODE, session_pause, MINE_MODE_ACTIVE, MINE_MODE_PAUSE, MINE_MODE_PAUSED, "Start pressed or Pause confirmed from context", "Hold simulation and remember menu")
+MINE_EDGE(MINE_FSM_MODE, session_resume, MINE_MODE_PAUSED, MINE_MODE_RESUME, MINE_MODE_ACTIVE, "B or Start pressed, or Resume Shift confirmed", "Restore active mode at the prior interaction")
+MINE_EDGE(MINE_FSM_MODE, session_enter_seed, MINE_MODE_PAUSED, MINE_MODE_EDIT_SEED, MINE_MODE_SEED_EDITOR, "Edit seed selected", "Edit draft seed with simulation held")
+MINE_EDGE(MINE_FSM_MODE, session_review_seed, MINE_MODE_SEED_EDITOR, MINE_MODE_REVIEW_SEED, MINE_MODE_RESTART_CONFIRM, "Draft seed accepted for review", "Ask for restart confirmation")
+MINE_EDGE(MINE_FSM_MODE, session_cancel_seed, MINE_MODE_SEED_EDITOR, MINE_MODE_BACK_SEED, MINE_MODE_PAUSED, "Back pressed", "Discard draft and keep current mine")
+MINE_EDGE(MINE_FSM_MODE, session_cancel_restart, MINE_MODE_RESTART_CONFIRM, MINE_MODE_BACK_SEED, MINE_MODE_SEED_EDITOR, "Back pressed", "Return to draft without restarting")
+MINE_EDGE(MINE_FSM_MODE, session_restart, MINE_MODE_RESTART_CONFIRM, MINE_MODE_RESTART, MINE_MODE_BOOT, "Restart confirmed with draft seed", "Initialize a new mine, resetting other machine instances")
+MINE_RULE(MINE_FSM_MODE, "Simulation ticks require both Active mode and Field interaction. Seed digits update only during editing. Current mine state changes on confirmed restart.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_INTERACTION, 5, "Player interaction", "ui.c", MINE_INTERACTION_FIELD)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_FIELD, 0, "Field", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_CONTEXT, 1, "Context", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_BUILD, 2, "Build", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_RESEARCH, 3, "Research", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_INSPECT, 4, "Inspect", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_STATUS, 5, "Status", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_CONFIRM_BUILD, 6, "Confirm build", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_CONFIRM_RESEARCH, 7, "Confirm research", NORMAL)
+MINE_STATE(MINE_FSM_INTERACTION, MINE_INTERACTION_CONFIRM_REPAIR, 8, "Confirm repair", NORMAL)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_CONTEXT, 0)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_BUILD, 1)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_RESEARCH, 2)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_INSPECT, 3)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_STATUS, 4)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_CONFIRM, 5)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_REPAIR, 6)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, 7)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_BACK, 8)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_RETURN_SURFACE, 9)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_REFUSE, 10)
+MINE_EDGE(MINE_FSM_INTERACTION, menu_open, MINE_INTERACTION_FIELD, MINE_INTERACTION_OPEN_CONTEXT, MINE_INTERACTION_CONTEXT, "A or Select pressed", "Open context actions")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_open_build, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_BUILD, MINE_INTERACTION_BUILD, "Build selected", "Show construction choices")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_open_research, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_RESEARCH, MINE_INTERACTION_RESEARCH, "Research selected", "Show research choices")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_open_inspect, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_INSPECT, MINE_INTERACTION_INSPECT, "Inspect selected", "Show focused tile and machine")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_open_status, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_STATUS, MINE_INTERACTION_STATUS, "Status selected", "Show mine status")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_build_confirm, MINE_INTERACTION_BUILD, MINE_INTERACTION_OPEN_CONFIRM, MINE_INTERACTION_CONFIRM_BUILD, "Build selected and placement reason is P_OK", "Show cost and request confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_research_confirm, MINE_INTERACTION_RESEARCH, MINE_INTERACTION_OPEN_CONFIRM, MINE_INTERACTION_CONFIRM_RESEARCH, "Research selected and research reason is P_OK", "Show cost and request confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_repair_confirm, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_REPAIR, MINE_INTERACTION_CONFIRM_REPAIR, "Repair selected and repair permitted", "Show cost and request confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_build_commit, MINE_INTERACTION_CONFIRM_BUILD, MINE_INTERACTION_SUCCESS, MINE_INTERACTION_FIELD, "Confirmed construction succeeds", "Resume field interaction")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_repair_commit, MINE_INTERACTION_CONFIRM_REPAIR, MINE_INTERACTION_SUCCESS, MINE_INTERACTION_FIELD, "Confirmed repair succeeds", "Resume field interaction")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_research_commit, MINE_INTERACTION_CONFIRM_RESEARCH, MINE_INTERACTION_SUCCESS, MINE_INTERACTION_RESEARCH, "Confirmed research succeeds", "Show updated research choices")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_build_refused, MINE_INTERACTION_CONFIRM_BUILD, MINE_INTERACTION_REFUSE, MINE_INTERACTION_CONFIRM_BUILD, "Confirmed construction fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_repair_refused, MINE_INTERACTION_CONFIRM_REPAIR, MINE_INTERACTION_REFUSE, MINE_INTERACTION_CONFIRM_REPAIR, "Confirmed repair fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_research_refused, MINE_INTERACTION_CONFIRM_RESEARCH, MINE_INTERACTION_REFUSE, MINE_INTERACTION_CONFIRM_RESEARCH, "Confirmed research fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_build_unavailable, MINE_INTERACTION_BUILD, MINE_INTERACTION_REFUSE, MINE_INTERACTION_BUILD, "Selected build fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_research_unavailable, MINE_INTERACTION_RESEARCH, MINE_INTERACTION_REFUSE, MINE_INTERACTION_RESEARCH, "Selected research fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_repair_unavailable, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_REFUSE, MINE_INTERACTION_CONTEXT, "Selected repair fails its current guard", "Show rejection")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_build_confirm, MINE_INTERACTION_CONFIRM_BUILD, MINE_INTERACTION_BACK, MINE_INTERACTION_BUILD, "Back pressed", "Cancel build confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_research_confirm, MINE_INTERACTION_CONFIRM_RESEARCH, MINE_INTERACTION_BACK, MINE_INTERACTION_RESEARCH, "Back pressed", "Cancel research confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_repair_confirm, MINE_INTERACTION_CONFIRM_REPAIR, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Cancel repair confirmation")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_build, MINE_INTERACTION_BUILD, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Return to context actions")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_research, MINE_INTERACTION_RESEARCH, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Return to context actions")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_inspect, MINE_INTERACTION_INSPECT, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Return to context actions")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_back_status, MINE_INTERACTION_STATUS, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Return to context actions")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_close, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_BACK, MINE_INTERACTION_FIELD, "Back pressed", "Resume field interaction")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_surface, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_RETURN_SURFACE, MINE_INTERACTION_FIELD, "Return to surface selected", "Move cursor and viewport to surface")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_VIEWPORT, 6, "Viewport", "ui.c", MINE_VIEWPORT_TOP)
+MINE_STATE(MINE_FSM_VIEWPORT, MINE_VIEWPORT_TOP, 0, "Top", NORMAL)
+MINE_STATE(MINE_FSM_VIEWPORT, MINE_VIEWPORT_MIDDLE, 1, "Middle", NORMAL)
+MINE_STATE(MINE_FSM_VIEWPORT, MINE_VIEWPORT_BOTTOM, 2, "Bottom", NORMAL)
+MINE_EVENT(MINE_FSM_VIEWPORT, MINE_VIEWPORT_SCROLL_TOP, 0)
+MINE_EVENT(MINE_FSM_VIEWPORT, MINE_VIEWPORT_SCROLL_MIDDLE, 1)
+MINE_EVENT(MINE_FSM_VIEWPORT, MINE_VIEWPORT_SCROLL_BOTTOM, 2)
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_down, MINE_VIEWPORT_TOP, MINE_VIEWPORT_SCROLL_MIDDLE, MINE_VIEWPORT_MIDDLE, "Cursor drives offset from 0 into 1 through 47", "Scroll into mine")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_middle, MINE_VIEWPORT_MIDDLE, MINE_VIEWPORT_SCROLL_MIDDLE, MINE_VIEWPORT_MIDDLE, "Cursor changes offset within 1 through 47", "Advance scrolling window")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_top, MINE_VIEWPORT_MIDDLE, MINE_VIEWPORT_SCROLL_TOP, MINE_VIEWPORT_TOP, "Offset reaches 0 by cursor or return to surface", "Show surface edge")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_bottom, MINE_VIEWPORT_MIDDLE, MINE_VIEWPORT_SCROLL_BOTTOM, MINE_VIEWPORT_BOTTOM, "Offset reaches 48", "Show deepest edge")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_up, MINE_VIEWPORT_BOTTOM, MINE_VIEWPORT_SCROLL_MIDDLE, MINE_VIEWPORT_MIDDLE, "Cursor drives offset from 48 into 1 through 47", "Scroll toward surface")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_surface_from_bottom, MINE_VIEWPORT_BOTTOM, MINE_VIEWPORT_SCROLL_TOP, MINE_VIEWPORT_TOP, "Return to surface selected", "Show surface edge")
+MINE_RULE(MINE_FSM_VIEWPORT, "Offset spans 0 through 48 and changes only to retain cursor visibility or return to surface. The visible interval contains sixteen world rows and keeps two HUD rows fixed.")
+MINE_MACHINE_END()
+
+MINE_MACHINE(MINE_FSM_CONSTRUCTION, 7, "Construction attempt", "sim.c", MINE_CONSTRUCTION_PENDING)
+MINE_STATE(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_PENDING, 0, "Pending validation", NORMAL)
+MINE_STATE(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_ACCEPTED, 1, "Committed", TERMINAL)
+MINE_STATE(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_REJECTED, 2, "Rejected", TERMINAL)
+MINE_EVENT(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_COMMIT, 0)
+MINE_EVENT(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_REFUSE, 1)
+MINE_EDGE(MINE_FSM_CONSTRUCTION, construction_commit, MINE_CONSTRUCTION_PENDING, MINE_CONSTRUCTION_COMMIT, MINE_CONSTRUCTION_ACCEPTED, "Placement P_OK, equipment slot available and cash requirement satisfied", "Commit map, equipment and cash changes once")
+MINE_EDGE(MINE_FSM_CONSTRUCTION, construction_refuse, MINE_CONSTRUCTION_PENDING, MINE_CONSTRUCTION_REFUSE, MINE_CONSTRUCTION_REJECTED, "Placement, equipment slot or cash guard fails", "Return reason without map, equipment or cash changes")
+MINE_RULE(MINE_FSM_CONSTRUCTION, "Normal spending requires zero debt and enough cash to retain SIM_CASH_RESERVE. At depletion of the starting seam, the designated backup rail and drill may use that reserve when cash covers the price.")
+MINE_MACHINE_END()
+
+/* Research state values are the persisted technology mask from world.h. */
+MINE_MACHINE(MINE_FSM_RESEARCH, 8, "Research", "sim_research.c", MINE_TECH_NONE)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_NONE, 0, "None", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_EXTRACTION, 1, "Extraction", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_EXTRACTION_GUNNERY, 3, "Extraction + Gunnery", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_HAULAGE, 4, "Haulage", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_HAULAGE_EXTRACTION, 5, "Haulage + Extraction", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_HAULAGE_EXTRACTION_GUNNERY, 7, "Haulage + Extraction + Gunnery", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_HAULAGE_ARMOUR, 12, "Haulage + Armour", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_HAULAGE_EXTRACTION_ARMOUR, 13, "Haulage + Extraction + Armour", NORMAL)
+MINE_STATE(MINE_FSM_RESEARCH, MINE_TECH_ALL, 15, "All researched", TERMINAL)
+MINE_EVENT(MINE_FSM_RESEARCH, MINE_RESEARCH_HAULAGE, 0)
+MINE_EVENT(MINE_FSM_RESEARCH, MINE_RESEARCH_EXTRACTION, 1)
+MINE_EVENT(MINE_FSM_RESEARCH, MINE_RESEARCH_ARMOUR, 2)
+MINE_EVENT(MINE_FSM_RESEARCH, MINE_RESEARCH_GUNNERY, 3)
+MINE_EDGE(MINE_FSM_RESEARCH, research_haulage_first, MINE_TECH_NONE, MINE_RESEARCH_HAULAGE, MINE_TECH_HAULAGE, "Research purchase guards pass", "Unlock fast cart")
+MINE_EDGE(MINE_FSM_RESEARCH, research_extraction_first, MINE_TECH_NONE, MINE_RESEARCH_EXTRACTION, MINE_TECH_EXTRACTION, "Research purchase guards pass", "Unlock heavy drill")
+MINE_EDGE(MINE_FSM_RESEARCH, research_haulage_after_extraction, MINE_TECH_EXTRACTION, MINE_RESEARCH_HAULAGE, MINE_TECH_HAULAGE_EXTRACTION, "Research purchase guards pass", "Unlock fast cart")
+MINE_EDGE(MINE_FSM_RESEARCH, research_haulage_after_gunnery, MINE_TECH_EXTRACTION_GUNNERY, MINE_RESEARCH_HAULAGE, MINE_TECH_HAULAGE_EXTRACTION_GUNNERY, "Research purchase guards pass", "Unlock fast cart")
+MINE_EDGE(MINE_FSM_RESEARCH, research_extraction_after_haulage, MINE_TECH_HAULAGE, MINE_RESEARCH_EXTRACTION, MINE_TECH_HAULAGE_EXTRACTION, "Research purchase guards pass", "Unlock heavy drill")
+MINE_EDGE(MINE_FSM_RESEARCH, research_extraction_after_armour, MINE_TECH_HAULAGE_ARMOUR, MINE_RESEARCH_EXTRACTION, MINE_TECH_HAULAGE_EXTRACTION_ARMOUR, "Research purchase guards pass", "Unlock heavy drill")
+MINE_EDGE(MINE_FSM_RESEARCH, research_armour_after_haulage, MINE_TECH_HAULAGE, MINE_RESEARCH_ARMOUR, MINE_TECH_HAULAGE_ARMOUR, "Haulage researched and purchase guards pass", "Unlock armoured lift")
+MINE_EDGE(MINE_FSM_RESEARCH, research_armour_after_extraction, MINE_TECH_HAULAGE_EXTRACTION, MINE_RESEARCH_ARMOUR, MINE_TECH_HAULAGE_EXTRACTION_ARMOUR, "Haulage researched and purchase guards pass", "Unlock armoured lift")
+MINE_EDGE(MINE_FSM_RESEARCH, research_armour_final, MINE_TECH_HAULAGE_EXTRACTION_GUNNERY, MINE_RESEARCH_ARMOUR, MINE_TECH_ALL, "Haulage researched and purchase guards pass", "Unlock armoured lift")
+MINE_EDGE(MINE_FSM_RESEARCH, research_gunnery_after_extraction, MINE_TECH_EXTRACTION, MINE_RESEARCH_GUNNERY, MINE_TECH_EXTRACTION_GUNNERY, "Extraction researched and purchase guards pass", "Unlock arc turret")
+MINE_EDGE(MINE_FSM_RESEARCH, research_gunnery_after_haulage, MINE_TECH_HAULAGE_EXTRACTION, MINE_RESEARCH_GUNNERY, MINE_TECH_HAULAGE_EXTRACTION_GUNNERY, "Extraction researched and purchase guards pass", "Unlock arc turret")
+MINE_EDGE(MINE_FSM_RESEARCH, research_gunnery_final, MINE_TECH_HAULAGE_EXTRACTION_ARMOUR, MINE_RESEARCH_GUNNERY, MINE_TECH_ALL, "Extraction researched and purchase guards pass", "Unlock arc turret")
+MINE_RULE(MINE_FSM_RESEARCH, "The state number equals the technology bit mask. A purchase requires a valid, available technology, zero debt and enough cash for the price plus SIM_CASH_RESERVE. Success debits cash and records the unlocked bit.")
+MINE_MACHINE_END()
+
+MINE_LINK(MINE_FSM_FREIGHT, MINE_FREIGHT_UNLOAD, MINE_FSM_FREIGHT, MINE_FREIGHT_LOAD, "A lift picks up a cart batch, unloading the cart and then setting the lift to return")
+MINE_LINK(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_COMMIT, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Construction was requested from UI confirmation")
+MINE_LINK(MINE_FSM_CONSTRUCTION, MINE_CONSTRUCTION_REFUSE, MINE_FSM_INTERACTION, MINE_INTERACTION_REFUSE, "Construction was requested from UI confirmation")
+MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_RETURN_SURFACE, MINE_FSM_VIEWPORT, MINE_VIEWPORT_SCROLL_TOP, "Current scroll offset is above zero")
+MINE_LINK(MINE_FSM_RESEARCH, MINE_RESEARCH_HAULAGE, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Haulage purchase was requested from UI confirmation")
+MINE_LINK(MINE_FSM_RESEARCH, MINE_RESEARCH_EXTRACTION, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Extraction purchase was requested from UI confirmation")
+MINE_LINK(MINE_FSM_RESEARCH, MINE_RESEARCH_ARMOUR, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Armour purchase was requested from UI confirmation")
+MINE_LINK(MINE_FSM_RESEARCH, MINE_RESEARCH_GUNNERY, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Gunnery purchase was requested from UI confirmation")
+
+MINE_STAGE(allocate_power, "Allocate labour and steam against the tick's starting snapshot")
+MINE_STAGE(tick_drills, "Classify drill availability and extract ore")
+MINE_STAGE(sim_freight_tick, "Move carts and lift, transfer to crane, then dispatch truck")
+MINE_STAGE(tick_wages, "Apply periodic payroll")
+MINE_STAGE(tick_defence, "Resolve powered turret fire")
+MINE_STAGE(sim_threat_tick, "Advance surviving threats and then admit any due wave")
+
+#ifdef MINE_STAGE_DEFAULT
+#undef MINE_STAGE_DEFAULT
+#undef MINE_STAGE
+#endif
+#ifdef MINE_LINK_DEFAULT
+#undef MINE_LINK_DEFAULT
+#undef MINE_LINK
+#endif
+#ifdef MINE_RULE_DEFAULT
+#undef MINE_RULE_DEFAULT
+#undef MINE_RULE
+#endif
+#ifdef MINE_ANY_EDGE_DEFAULT
+#undef MINE_ANY_EDGE_DEFAULT
+#undef MINE_ANY_EDGE
+#endif
+#ifdef MINE_EDGE_DEFAULT
+#undef MINE_EDGE_DEFAULT
+#undef MINE_EDGE
+#endif
+#ifdef MINE_EVENT_DEFAULT
+#undef MINE_EVENT_DEFAULT
+#undef MINE_EVENT
+#endif
+#ifdef MINE_STATE_DEFAULT
+#undef MINE_STATE_DEFAULT
+#undef MINE_STATE
+#endif
+#ifdef MINE_MACHINE_DEFAULT
+#undef MINE_MACHINE_DEFAULT
+#undef MINE_MACHINE
+#endif
+#ifdef MINE_MACHINE_END_DEFAULT
+#undef MINE_MACHINE_END_DEFAULT
+#undef MINE_MACHINE_END
+#endif

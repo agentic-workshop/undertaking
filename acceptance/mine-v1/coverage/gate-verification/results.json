@@ -1,0 +1,73 @@
+{
+  "low-branch-coverage": {
+    "failure": "coverage below 90% (branches: 1/2)",
+    "files": {
+      "src/fixture.c": {
+        "branches": {
+          "count": 2,
+          "covered": 1
+        },
+        "lines": {
+          "count": 1,
+          "covered": 1
+        }
+      }
+    },
+    "passed": false,
+    "threshold_percent": 90,
+    "totals": {
+      "branches": {
+        "count": 2,
+        "covered": 1
+      },
+      "lines": {
+        "count": 1,
+        "covered": 1
+      }
+    }
+  },
+  "low-line-coverage": {
+    "failure": "coverage below 90% (lines: 1/4)",
+    "files": {
+      "src/fixture.c": {
+        "branches": {
+          "count": 2,
+          "covered": 2
+        },
+        "lines": {
+          "count": 4,
+          "covered": 1
+        }
+      }
+    },
+    "passed": false,
+    "threshold_percent": 90,
+    "totals": {
+      "branches": {
+        "count": 2,
+        "covered": 2
+      },
+      "lines": {
+        "count": 4,
+        "covered": 1
+      }
+    }
+  },
+  "missing-runtime": {
+    "failure": "production inventory mismatch (unlisted: [], missing: ['src/fixture.c'])",
+    "passed": false
+  },
+  "steam-distribution-mutation": {
+    "after": "if (!mine_sim.steam_service) mine_sim.power |= 0u;",
+    "before": "if (!mine_sim.steam_service) mine_sim.power = 0;",
+    "source": "src/sim.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-4za_b7rz/mutation/build/coverage/executables/01_interruption_test",
+      "passed": false
+    }
+  },
+  "unlisted-runtime": {
+    "failure": "production inventory mismatch (unlisted: ['src/unlisted.c'], missing: [])",
+    "passed": false
+  }
+}

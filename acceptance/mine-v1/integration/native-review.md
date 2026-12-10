@@ -1,0 +1,17 @@
+# Native functional replay
+
+The functional replay passed on the 32,768-byte CGB cartridge with SHA-256 `f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed`. A second cold boot played the recorded pad timeline without adaptation and reproduced all 21 checkpoints and all 20 native framebuffers. PyBoy 2.7.0 ran both passes. [Replay trace](native-replay.json) · [Independent input verification](independent-input-verification.json) · [Native contact sheet](native-contact-sheet.png)
+
+| Check | Native observation |
+| --- | --- |
+| Cold boot and controls | The first shift started at seed `51A7` with 44 cash. The pad opened site inspection, confirmed the shaft reservation, cancelled a valid rail order, opened mine status, and restarted at seed `0002`. The new shift presented tick 0 and waited a full interval before tick 1. |
+| Surface freight and accounts | Six units passed through the drill, loaded cart, lift, crane and docked truck. The truck departed at tick 109 with six units sold, 30 revenue, 8 coal spend, 4 wages and 62 cash. Both material and cash accounts balanced through the replay. |
+| Camera and HUD | The run visited offsets 0 through 48 and returned directly from 48 to 0. All 99 observed scroll positions matched the native scroll register by the first settled frame. The fixed HUD retained its row and matched the cursor depth in the sampled field views. |
+| Research and construction | An early heavy-drill order hit the technology prerequisite. A later order hit the missing route rule. The paid deep rail and advanced drill connected the grade-three seam at tick 166. Extraction, Gunnery, Haulage and Armour were all purchased, with paid upgrades for the heavy drill, arc turret and armoured lift. |
+| Pressure and recovery | Three live threats occupied the starter shift at tick 572. In the second shift the deep drill took damage at tick 290, became disabled at tick 399 and delivered a grade-three sale after its repair at tick 438. The arc turret fired on the next wave at tick 564. At tick 588 all hostile HP reached zero and the drill retained its prior condition. One six-tick retirement marker was still rendering. The repaired, defended line made another grade-three sale at tick 676. |
+| State-model comparison | The settled observations matched 59 of 98 modeled transitions. The native sampled transitions contained no unexplained state changes. [Model check](model-check.txt) · [Transition manifest](transition-manifest.json) |
+| Cadence | Across 1,217 steady field intervals, p95 was 15 LCD frames and the longest interval was 16. The cadence limit is 24 LCD frames at p95. |
+| Visible input timing | Typical cursor movement and cursor movement with three active threats completed in 3 LCD frames. Both deep returns to surface completed in 5. Across 104 visible sampled taps, 103 completed within 6 LCD frames. The explicit seed-replacement confirmation changed pixels after 4 and finished after 8. |
+| Functional scene occupancy | The functional replay used a maximum of five machines and three live threats. Peak sampled OAM was eight sprites and five sprites on one scanline. Lowest frame-sampled stack pointer was `0xDFC3`. |
+
+The full-capacity workload is a separate native stress record. Physical Chromatic qualification requires a cartridge and device check. [Runner and measurement method](../../../mine/tools/replay/README.md) · [ROM identity](rom-identity.json)

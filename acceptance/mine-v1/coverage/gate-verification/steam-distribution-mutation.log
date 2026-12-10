@@ -1,0 +1,8 @@
+Assertion failed: (state->lift.y == before->y && state->lift.target == before->target), function check_lift, file interruption_test.c, line 40.
+FAIL command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-4za_b7rz/mutation/build/coverage/executables/01_interruption_test
+PASS tests/host/hal_test.c
+scenario=interruption seed=20903 boot_frames=34 held_right x=15
+first-grade-one-load-on-lift tick=87 cash=38 extracted=8 sold=0 revenue=0 fuel=6 wages=0 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=0 wave=0 debt=0
+orders-refused x=9 y=8 menu=2 selection=1 reason=5 wx=7 wy=32
+invalid-drill-and-duplicate-rail-unchanged-during-loaded-haul tick=88 cash=38 extracted=8 sold=0 revenue=0 fuel=6 wages=0 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=0 wave=0 debt=0
+inject steam=0 freight=1 ticks=40 load=6 tier=1

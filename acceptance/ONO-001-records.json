@@ -1,0 +1,44 @@
+{
+  "feature_id": "ONO-001",
+  "gates": ["ONO-RECORDS"],
+  "date": "2026-12-10",
+  "verdict": "accepted",
+  "reviewer": "Codex independent setup reviewer (setup_review)",
+  "scope": "Workspace record ownership, wiki ingest and local setup validation",
+  "evidence": [
+    "AGENTS.md",
+    "PRD.md",
+    "ARCHITECTURE.md",
+    "FEATURE_DECOMPOSITION.md",
+    "llm-wiki/AGENTS.md",
+    "llm-wiki/wiki/index.md",
+    "llm-wiki/wiki/log.md",
+    "llm-wiki/raw/seeded-probe-2026-12-10.md"
+  ],
+  "verification": [
+    {
+      "command": "./.notespike-bin/notespike doctor .",
+      "observed": "Notespike 1.1.0, six checks, zero failures, verified source manifest."
+    },
+    {
+      "command": "./.notespike-bin/notespike validate .",
+      "observed": "Registry, graph and gate claims validated with zero warnings."
+    },
+    {
+      "command": "./.notespike-bin/notespike graph validate .",
+      "observed": "Six nodes, five edges, zero findings."
+    },
+    {
+      "command": "python3 llm-wiki/lint.py",
+      "observed": "Six topics and six raw records passed index, citation and local link checks."
+    },
+    {
+      "method": "Independent routing review",
+      "observed": "Seeded geometry research belongs in the wiki. Adopting hex movement would require a PRD entry and an architecture decision. Named build membership, tested artifact identity and acceptance belong in Notespike."
+    },
+    {
+      "method": "Rebuild the C block and run the Python block from the archived hex probe in a temporary directory.",
+      "observed": "ROM SHA-256 e4457687bc35474a821f2316c313b0b942ee6f0ea47924082031c689c657f0b5. Output matched 40 visits, 20 revisits and 26 shared edges under PyBoy."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "feature_id": "ONO-003",
+  "gate": "MINE-CONTRACT",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Final product and common runtime contract",
+  "commands": [
+    "sed -n '1,120p' PRD.md",
+    "sed -n '1,145p' ARCHITECTURE.md",
+    "rg -n 'MINE_STAGE|MINE_LINK|^MINE_MACHINE' mine/src/fsm.def",
+    "rg -n 'MINE_DEFAULT_SEED|MINE_FRAMES_PER_TICK' mine/src/game.h",
+    "make -C <temporary-copy>/mine coverage"
+  ],
+  "observations": [
+    "The PRD specifies the operating-mine opening, physical ore sale, seeded expansion, paid orders, three threats, research, repair, open-ended success, stranded-shift restart, first-playable checkpoint and native CGB-mode Chromatic target.",
+    "The architecture agrees with the production headers and services on the 20 × 64 section and shaft column 10, screen split of 20 × 16 and 20 × 2 with offsets 0–48, seeded geology, supported equipment pads, connected rails, one paid commit, three hostile slots and distinct state ownership. The shared stage list orders power, drills, freight, wages, defences and threats.",
+    "The contract gives owners, geometry, six simulation stages, 15 eligible frames per tick, pad repeat after 14 and then every five frames, caller-owned guards, trace row format, native tile and palette limits, static memory and timing budgets, and a host HAL and coverage inventory with reproducible commands. Campaign, audio, persistence and broader compatibility are deferred.",
+    "JC owns product adoption and commissioned the selected projection, pad controls, freight and economy, defence, research scope and art direction, as well as graphable runtime state and coverage requirements. The implementation team recorded GBDK C, the tuned numeric rules and engineering thresholds as working decisions within that scope."
+  ],
+  "sequencing_deviation": "The coordinator reports that the basic header shapes, 20 × 64 geometry and source ownership were agreed at early dispatch. The complete common contract and detailed guards were refined during implementation and integration. This review checks the final records against the assembled runtime. The workspace evidence cannot establish that every final detail was frozen before subsystem work began.",
+  "evidence": [
+    "FEATURES/ONO-003-specify-the-mine-prototype-and-architecture.md",
+    "gates/MINE-CONTRACT.md",
+    "PRD.md",
+    "ARCHITECTURE.md",
+    "dispatch/build-scopes.json",
+    "mine/src/world.h",
+    "mine/src/sim.h",
+    "mine/src/fsm.def",
+    "mine/src/game.h",
+    "mine/src/ui.h",
+    "mine/src/hal.h",
+    "mine/src/art_assets.h",
+    "mine/tools/coverage/inventory.json",
+    "mine/tools/coverage/README.md"
+  ]
+}

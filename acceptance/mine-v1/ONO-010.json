@@ -1,0 +1,45 @@
+{
+  "feature_id": "ONO-010",
+  "gate": "MINE-INTERFACE",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Pad-only field, transactional menus, fixed HUD and native tile streaming",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage",
+    "sha256sum mine/build/ono-sendai-mine.gbc",
+    "Run acceptance/mine-v1/renderer/probe.py with PyBoy 2.7.0 against mine/build/ono-sendai-mine.gbc using --output <temporary-directory>.",
+    "Compare the five 160 × 144 PNGs and probe-results.json to the archived renderer evidence."
+  ],
+  "observations": [
+    "The controller fixture visited every y coordinate from 0 to 63, clamped x at 0 and 19, checked all offsets from 0 to 48 and returned to the top. The production renderer fixture held x scroll at zero, checked modulo-32 ring scroll and fixed HUD content at each descent step, and verified the visible cursor, surface headframe, both edge columns and far corners of row 63.",
+    "The field runs at 160 × 144 with 16 world rows and two HUD rows, anchored at y=128. I independently reran the exact-ROM renderer probe. All PNGs and result JSON reproduced byte for byte. The first scrolled row completed on sample frame 3, with zero mixed frames in an eight-frame sample. The run held Down to offset 48 then returned to 0. One-frame and three-frame input pulse trials each reached the bottom in 59 presses. The integrated native replay visited all 49 camera offsets.",
+    "The UI fixture navigated inspect, status, build, research, repair, pause, reset, and return to surface using only pad actions. Focus persisted across a cancel, costs were visible before confirmation, and a rejected pending order preserved cash and returned OCCUPIED. Seed editing and restart required confirmation. Holding the pad in the production loop triggered repeat, and the status screen held the simulation tick.",
+    "I examined the native images of the surface, menu, middle, lower gallery and first threat. The reticle and lower ledger remain recognizable across these views. The crowded renderer fixture kept 10 OAM entries on its peak line with all three enemy species, freight and 12 staged machine records. The cursor and freight priority assertions passed.",
+    "The exact-ROM stress replay filled the 24-machine registry with three threats, active freight and powered defence, reaching 10 objects on a scanline. It observed a maximum visible field response of five LCD frames across 24 stress samples. A separate native seeded-shift confirmation changed its first pixel at frame four and completed the rebuild at frame eight. The latter is a full mine reset outside the field-response workload."
+  ],
+  "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+  "evidence": [
+    "FEATURES/ONO-010-build-pad-only-controls-and-the-scrolling-renderer.md",
+    "gates/MINE-INTERFACE.md",
+    "mine/src/ui.c",
+    "mine/src/render.c",
+    "mine/src/hal.c",
+    "mine/tests/ui_test.c",
+    "mine/tests/render_test.c",
+    "mine/tests/scenarios/interruption_test.c",
+    "acceptance/mine-v1/coverage/test-output/11_ui_test.log",
+    "acceptance/mine-v1/coverage/test-output/04_render_test.log",
+    "acceptance/mine-v1/coverage/test-output/08_interruption_test.log",
+    "acceptance/mine-v1/renderer/probe.py",
+    "acceptance/mine-v1/renderer/probe-results.json",
+    "acceptance/mine-v1/renderer/surface.png",
+    "acceptance/mine-v1/renderer/site-orders.png",
+    "acceptance/mine-v1/renderer/middle-gallery.png",
+    "acceptance/mine-v1/renderer/deep-gallery.png",
+    "acceptance/mine-v1/renderer/first-threat.png",
+    "acceptance/mine-v1/integration/native-replay.json",
+    "acceptance/mine-v1/stress/stress-results.json"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "feature_id": "ONO-007",
+  "gate": "MINE-DEFENCE",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Deterministic waves, occupancy backpressure, retaliation and recovery",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage",
+    "Run the embedded production combat probe with seed 427."
+  ],
+  "observations": [
+    "Seed 427 repeated the same undefended hash and seed 428 produced a different one. The first three admissions were fungus at tick 240, ooze at 415 and vine at 577. The independently computed fourth due time was tick 717. All three slots stayed occupied for 57 overdue ticks and the new fungus entered at (10,63) at 774. The 1,800-tick probe counted 293 ticks at the three-slot cap and observed retreats clearing slots for subsequent waves.",
+    "The combat fixture verified eligible coordinates, the fungus, vine and ooze profiles, retreat, damage, repair and cleanup. In the undefended fixture the starter drill stopped at 546 and the lift stopped at 821. A powered baseline turret first hit for 2 at range 5 and killed at 483. A powered researched arc first hit for 5 at range 8 and killed at 455. The fixture checked six ticks to release a destroyed slot and continued spawning after the displayed wave counter reached 255.",
+    "Combat hit a live grade-three drill at (12,56) for two HP, then disabled it with six units still in transit. The scenario repaired it, sold the recovered grade-three load and financed an arc installation. Repair preserved buffered ore and lift cargo. The host renderer asserted three species and three threats in the HUD, damage tint and a destroyed-threat frame. Status and the site inspection expose threat and equipment conditions."
+  ],
+  "seeded_admissions": {
+    "seed": 427,
+    "columns": [
+      "wave",
+      "due_tick",
+      "admitted_tick",
+      "species_1_fungus_2_vine_3_ooze",
+      "occupied_slots"
+    ],
+    "rows": [
+      [
+        1,
+        240,
+        240,
+        1,
+        1
+      ],
+      [
+        2,
+        415,
+        415,
+        3,
+        2
+      ],
+      [
+        3,
+        577,
+        577,
+        2,
+        3
+      ],
+      [
+        4,
+        717,
+        774,
+        1,
+        3
+      ],
+      [
+        5,
+        916,
+        916,
+        2,
+        3
+      ],
+      [
+        6,
+        1046,
+        1046,
+        3,
+        2
+      ],
+      [
+        7,
+        1156,
+        1156,
+        1,
+        2
+      ],
+      [
+        8,
+        1253,
+        1253,
+        2,
+        1
+      ],
+      [
+        9,
+        1348,
+        1348,
+        3,
+        1
+      ],
+      [
+        10,
+        1429,
+        1429,
+        1,
+        1
+      ],
+      [
+        11,
+        1506,
+        1506,
+        2,
+        1
+      ],
+      [
+        12,
+        1585,
+        1585,
+        3,
+        1
+      ],
+      [
+        13,
+        1658,
+        1658,
+        1,
+        1
+      ],
+      [
+        14,
+        1734,
+        1734,
+        3,
+        1
+      ]
+    ]
+  },
+  "independent_probe": {
+    "instructions": "Write c_source to the temporary path $probe. Compile from the project root, then run $binary.",
+    "commands": [
+      "cc -std=c99 -O0 -Wall -Wextra -Werror -Imine/src \"$probe\" mine/src/{world,placement,sim,sim_combat,sim_freight,sim_research,fsm}.c -o \"$binary\"",
+      "\"$binary\""
+    ],
+    "c_source": [
+      "#include <assert.h>",
+      "#include <stdint.h>",
+      "#include <stdio.h>",
+      "#include <string.h>",
+      "#include \"sim_internal.h\"",
+      "",
+      "static unsigned wave_random(unsigned seed) {",
+      "    seed ^= (seed << 7) & 65535u;",
+      "    seed ^= seed >> 9;",
+      "    seed ^= (seed << 8) & 65535u;",
+      "    return seed;",
+      "}",
+      "",
+      "static void wave_probe(void) {",
+      "    const SimState *s = sim_state();",
+      "    unsigned rng = 427, due = 240, gap = 164, blocks = 0, total_blocks = 0, last_wave = 0;",
+      "    unsigned counts[4] = {0}, prior = 0;",
+      "    sim_init(rng);",
+      "    for (unsigned t = 1; t <= 1800; t++) {",
+      "        sim_tick();",
+      "        unsigned occupied = 0;",
+      "        const SimEnemy *newest = 0;",
+      "        for (unsigned i = 0; i < SIM_ENEMY_CAPACITY; i++) {",
+      "            const SimEnemy *e = &s->enemies[i];",
+      "            if (e->phase != MINE_THREAT_IDLE) occupied++;",
+      "            if (e->phase == MINE_THREAT_ENTERING && e->timer == 6) newest = e;",
+      "        }",
+      "        assert(t < due || occupied == 3 || s->wave != last_wave);",
+      "        if (s->wave != last_wave) {",
+      "            assert(newest && t == due + blocks);",
+      "            assert(newest->x == 10 && newest->y == 63 && newest->kind > 0 && newest->kind <= 3);",
+      "            printf(\"wave admission %u %u %u %u %u\\n\", s->wave, due, t, newest->kind, occupied);",
+      "            if ((last_wave % 3u) == 0) rng = wave_random(rng);",
+      "            rng = wave_random(rng);",
+      "            due = t + gap + (rng & 15u);",
+      "            gap = gap > 76 ? gap - 12 : 64;",
+      "            blocks = 0;",
+      "            last_wave = s->wave;",
+      "        } else if (t >= due) {",
+      "            blocks++;",
+      "            total_blocks++;",
+      "        }",
+      "        if (prior != occupied && occupied < prior) printf(\"wave cleanup %u %u\\n\", t, occupied);",
+      "        prior = occupied;",
+      "        counts[occupied]++;",
+      "    }",
+      "    assert(total_blocks && counts[3]);",
+      "    printf(\"cap blocked %u ticks; three occupied %u ticks\\n\", total_blocks, counts[3]);",
+      "}",
+      "",
+      "int main(void) { wave_probe(); return 0; }"
+    ]
+  },
+  "evidence": [
+    "FEATURES/ONO-007-run-capped-deep-threats-and-mine-defence.md",
+    "gates/MINE-DEFENCE.md",
+    "mine/src/sim_combat.c",
+    "mine/src/fsm.def",
+    "mine/tests/combat_test.c",
+    "mine/tests/render_test.c",
+    "mine/tests/scenarios/deep_exchange_test.c",
+    "acceptance/mine-v1/coverage/test-output/00_combat_test.log",
+    "acceptance/mine-v1/coverage/test-output/06_deep_exchange_test.log",
+    "acceptance/mine-v1/coverage/test-output/04_render_test.log"
+  ]
+}

@@ -1,0 +1,48 @@
+# Inspect a running mine
+
+From the project root, use Python 3 and a C99 host compiler. Set `HOST_CC` to
+choose a compiler. The capture runs the production game, world, simulation, UI,
+renderer and HAL with the same fake GBDK boundary as the host tests.
+
+```sh
+python3 mine/tools/inspect/snapshot.py --seed 0x51a7 --tick 250 \
+  --json /tmp/mine-state.json --graph /tmp/mine-state.md
+```
+
+Use `--tick` for the first frame that reaches a simulation tick. Use `--frame`
+for a specific frame, including a point when a menu holds the simulation.
+Frame zero is the end of boot. The inspector seeds the initial mine via the
+production simulator initializer, then runs each frame through `game_frame`.
+The JSON goes to standard output if you omit `--json`.
+
+`--input FRAME:BUTTON[+BUTTON][:FRAMES]` holds one or more buttons for one frame
+by default. The first input frame is 1. Unspecified frames release all
+buttons. Insert a release frame between separate presses of the same button.
+The supported buttons are `RIGHT`, `LEFT`, `UP`, `DOWN`, `A`, `B`, `SELECT` and
+`START`. For example, this opens the seed editor on frame 3.
+
+```sh
+python3 mine/tools/inspect/snapshot.py --seed 0xbeef --frame 4 \
+  --input 1:START --input 2:DOWN --input 3:A --graph /tmp/mine-seed-editor.md
+```
+
+Each instance has a symbolic machine and state ID from [fsm.def](../../src/fsm.def),
+the runtime state number, and relevant fields. Keys identify a role or site
+within a mine session. `cart:8` identifies the level at world row 8,
+`drill:7,8` identifies a drill at world column 7 and row 8, and `threat:0`
+identifies a reusable threat slot. The snapshot also records the effective
+seed, capture frame, simulation tick, session ordinal, raw game session counter,
+and the input schedule. The seed and session can change through a confirmed
+restart. Game codes in context fields use [sim.h](../../src/sim.h),
+[world.h](../../src/world.h) and the owning production module. Cart and
+threat target indexes refer to equipment slots where applicable.
+
+Construction runs within one frame, so the graph marks its last observed
+result as history. The existing host trace hook supplies its transition,
+source state and result. A confirmed restart starts a new construction history.
+The JSON reports `null` when the current session has no completed attempt.
+
+The canonical [state machine reference](../../../references/mine-v1-state-machine.md)
+explains tick order, cross-machine links and transition guards. See the
+[snapshot evidence](../../../acceptance/mine-v1/model-snapshots/README.md)
+for reproduced captures.

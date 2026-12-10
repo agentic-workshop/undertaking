@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Validate and pack the mine's indexed 8x8 source art for the CGB."""
+import argparse
+import io
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+MINE = Path(__file__).resolve().parents[2]
+ASSETS = MINE / "assets"
+GLYPHS = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/:-+.?!%=<>()"
+TILE_SIZE = 8
+ATLAS_COLUMNS = 16
+# HAL uses signed BG addressing and loads OBJ tiles from the other end of VRAM.
+BG_SIGNED_POSITIVE_LIMIT = 128
+OBJ_TILE_LIMIT = 256
+PALETTE_LIMIT = 8
+
+
+@dataclass(frozen=True)
+class Tile:
+    name: str
+    palette: str
+    rows: tuple[str, ...]
+
+
+def lines(name):
+    source = ASSETS / name
+    for number, raw in enumerate(source.read_text().splitlines(), 1):
+        line = raw.split("#", 1)[0].strip()
+        if line:
+            yield number, line
+
+
+def load_palettes():
+    palettes = {"BG": {}, "OBJ": {}}
+    for number, line in lines("palettes.txt"):
+        layer, name, *tokens = line.split()
+        colors = tuple(tuple(map(int, token.split(","))) for token in tokens)
+        if len(colors) != 4 or any(
+            len(color) != 3 or any(c < 0 or c > 31 for c in color) for color in colors
+        ):
+            raise ValueError(f"palettes.txt:{number}: expected four RGB555 triples")
+        if name in palettes[layer]:
+            raise ValueError(f"palettes.txt:{number}: duplicate palette {name}")
+        palettes[layer][name] = colors
+    for layer, items in palettes.items():
+        if not 1 <= len(items) <= PALETTE_LIMIT:
+            raise ValueError(f"{layer}: {len(items)} palettes exceeds the hardware budget")
+        if len({colors[0] for colors in items.values()}) != 1:
+            raise ValueError(f"{layer}: palette backgrounds differ")
+    return palettes
+
+
+def load_tiles(name):
+    tiles = {}
+    pattern = re.compile(r"\[([A-Z0-9_]+) ([A-Z_]+)\]")
+    entries = list(lines(name))
+    while entries:
+        number, heading = entries.pop(0)
+        match = pattern.fullmatch(heading)
+        if not match:
+            raise ValueError(f"{name}:{number}: expected [NAME PALETTE]")
+        tile_name, palette = match.groups()
+        if tile_name in tiles:
+            raise ValueError(f"{name}:{number}: duplicate tile {tile_name}")
+        if entries and entries[0][1].startswith("MIRROR "):
+            _, mirror = entries.pop(0)
+            base = tiles[mirror.split()[1]]
+            rows = tuple(row[::-1] for row in base.rows)
+        else:
+            rows = tuple(line for _, line in entries[:TILE_SIZE])
+            del entries[:TILE_SIZE]
+            if len(rows) != TILE_SIZE or any(not re.fullmatch(r"[0-3]{8}", row) for row in rows):
+                raise ValueError(f"{name}:{number}: expected eight rows of eight CGB indices")
+        tiles[tile_name] = Tile(tile_name, palette, rows)
+    return list(tiles.values())
+
+
+def load_glyphs():
+    glyphs = {}
+    for number, line in lines("glyphs.txt"):
+        key, *rows = line.split()
+        char = " " if key == "SPACE" else key
+        if char in glyphs or len(char) != 1 or len(rows) != 7:
+            raise ValueError(f"glyphs.txt:{number}: expected one unique character and seven rows")
+        if any(not re.fullmatch(r"[01]{1,5}", row) or len(row) != len(rows[0]) for row in rows):
+            raise ValueError(f"glyphs.txt:{number}: expected fixed-width binary rows")
+        width = len(rows[0])
+        left = (TILE_SIZE - width) // 2
+        pixels = tuple("0" * left + row.replace("1", "3") + "0" * (8 - width - left) for row in rows)
+        glyphs[char] = Tile(repr(char), "HUD", pixels + ("00000000",))
+    if "".join(glyphs) != GLYPHS:
+        raise ValueError("glyphs.txt order differs from the renderer character ABI")
+    return list(glyphs.values())
+
+
+def pack_2bpp(tile):
+    result = []
+    for row in tile.rows:
+        colors = [int(pixel) for pixel in row]
+        for plane in (0, 1):
+            value = 0
+            for color in colors:
+                value = (value << 1) | ((color >> plane) & 1)
+            result.append(value)
+    return result
+
+
+def unpack_2bpp(data):
+    rows = []
+    for low, high in zip(data[0::2], data[1::2]):
+        pixels = [str(((low >> bit) & 1) | (((high >> bit) & 1) << 1)) for bit in range(7, -1, -1)]
+        rows.append("".join(pixels))
+    return tuple(rows)
+
+
+def check_abi(bg, obj, palettes):
+    header = (MINE / "src/art_assets.h").read_text()
+
+    def members(enum, prefix):
+        body = re.search(rf"enum {enum} {{([^}}]+)}}", header).group(1)
+        return re.findall(rf"\b{prefix}(\w+)\b", body)
+
+    if members("MineBgTile", "ART_")[:-3] != [tile.name for tile in bg]:
+        raise ValueError("background tile order disagrees with art_assets.h")
+    if members("MineObjTile", "ART_S_") != [tile.name for tile in obj]:
+        raise ValueError("object tile order disagrees with art_assets.h")
+    if members("MineBgPalette", "ART_P_") != list(palettes["BG"]):
+        raise ValueError("background palette order disagrees with art_assets.h")
+    if members("MineObjPalette", "ART_O_") != list(palettes["OBJ"]):
+        raise ValueError("object palette order disagrees with art_assets.h")
+    if f"ART_GLYPH_FIRST + {len(GLYPHS)}" not in header:
+        raise ValueError("glyph count disagrees with art_assets.h")
+
+
+def validate(tiles, palettes, objects=False):
+    limit = OBJ_TILE_LIMIT if objects else BG_SIGNED_POSITIVE_LIMIT
+    if len(tiles) > limit:
+        raise ValueError(f"tile count {len(tiles)} exceeds the current VRAM budget of {limit}")
+    for tile in tiles:
+        if tile.palette not in palettes:
+            raise ValueError(f"{tile.name}: undefined palette {tile.palette}")
+        if objects and not any("0" in row for row in tile.rows):
+            raise ValueError(f"{tile.name}: object lacks transparent pixels")
+        if unpack_2bpp(pack_2bpp(tile)) != tile.rows:
+            raise ValueError(f"{tile.name}: 2bpp round-trip mismatch")
+
+
+def c_tiles(layer, tiles):
+    rows = []
+    for tile in tiles:
+        data = ", ".join(f"0x{byte:02x}" for byte in pack_2bpp(tile))
+        rows.append(f"    {data}, /* {tile.name} */")
+    body = "\n".join(rows)
+    return f"const uint8_t mine_{layer.lower()}_tiles[ART_{layer}_COUNT * 16] = {{\n{body}\n}};"
+
+
+def c_palettes(layer, palettes):
+    rows = []
+    for name, colors in palettes.items():
+        data = ", ".join(f"0x{r | (g << 5) | (b << 10):04x}" for r, g, b in colors)
+        rows.append(f"    {data}, /* {name} */")
+    body = "\n".join(rows)
+    return f"const uint16_t mine_{layer.lower()}_palettes[ART_{layer}_PALETTE_COUNT * 4] = {{\n{body}\n}};"
+
+
+def c_defaults(layer, tiles, palettes):
+    keys = list(palettes)
+    entries = [str(keys.index(tile.palette)) for tile in tiles]
+    body = "\n".join("    " + ", ".join(entries[i:i + 16]) + "," for i in range(0, len(entries), 16))
+    return f"const uint8_t mine_{layer.lower()}_default_palettes[ART_{layer}_COUNT] = {{\n{body}\n}};"
+
+
+def tile_image(tile, palette, clear=False):
+    rgb = [tuple((channel * 255 + 15) // 31 for channel in color) for color in palette]
+    rgba = [(*color, 0 if clear and index == 0 else 255) for index, color in enumerate(rgb)]
+    result = Image.new("RGBA", (TILE_SIZE, TILE_SIZE))
+    result.putdata([rgba[int(pixel)] for row in tile.rows for pixel in row])
+    return result
+
+
+def atlas(tiles, palettes, clear=False):
+    rows = (len(tiles) + ATLAS_COLUMNS - 1) // ATLAS_COLUMNS
+    sheet = Image.new("RGBA", (ATLAS_COLUMNS * TILE_SIZE, rows * TILE_SIZE))
+    for index, tile in enumerate(tiles):
+        x, y = index % ATLAS_COLUMNS * TILE_SIZE, index // ATLAS_COLUMNS * TILE_SIZE
+        sheet.paste(tile_image(tile, palettes[tile.palette], clear=clear), (x, y))
+    return sheet
+
+
+def contact_sheet(bg, obj, glyphs, palettes):
+    groups = [
+        ("BACKGROUND AND HUD", bg, palettes["BG"], False, 0),
+        ("OBJECT SPRITES", obj, palettes["OBJ"], True, 0),
+        ("LEDGER GLYPHS", glyphs, palettes["BG"], False, len(bg)),
+    ]
+    columns, cell_width, cell_height = 8, 112, 61
+    height = 62 + sum(24 + (len(tiles) + columns - 1) // columns * cell_height for _, tiles, _, _, _ in groups)
+    sheet = Image.new("RGBA", (columns * cell_width + 32, height + 16), "#101521")
+    draw = ImageDraw.Draw(sheet)
+    title = ImageFont.load_default(size=18)
+    label = ImageFont.load_default(size=10)
+    draw.text((16, 14), "ONO SENDAI / NATIVE CARTRIDGE ATLAS", font=title, fill="#f1daab")
+    draw.text((16, 36), "8 × 8 source pixels · 4× display · RGB555 palette preview", font=label, fill="#b3a78e")
+    top = 62
+    for heading, tiles, colors, clear, offset in groups:
+        draw.text((16, top), heading, font=label, fill="#f1daab")
+        top += 20
+        for index, tile in enumerate(tiles):
+            x = 16 + index % columns * cell_width
+            y = top + index // columns * cell_height
+            draw.rectangle((x, y, x + cell_width - 6, y + cell_height - 6), fill="#181f2c")
+            pixels = tile_image(tile, colors[tile.palette], clear=clear).resize((32, 32), Image.Resampling.NEAREST)
+            sheet.alpha_composite(pixels, (x + 5, y + 4))
+            draw.text((x + 43, y + 12), f"{index + offset:02X}  {tile.palette}", font=label, fill="#d4c4a4")
+            draw.text((x + 5, y + 39), tile.name, font=label, fill="#c1c3c4")
+        top += (len(tiles) + columns - 1) // columns * cell_height + 4
+    return sheet.convert("RGB")
+
+
+def png_bytes(image):
+    output = io.BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="verify sources and compare generated outputs")
+    args = parser.parse_args()
+
+    palettes = load_palettes()
+    bg = load_tiles("terrain.txt") + load_tiles("hud.txt")
+    obj = load_tiles("sprites.txt")
+    glyphs = load_glyphs()
+    check_abi(bg, obj, palettes)
+    all_bg = bg + glyphs
+    validate(all_bg, palettes["BG"])
+    validate(obj, palettes["OBJ"], objects=True)
+    c_parts = ["/* Generated by tools/art/export.py from the indexed asset sources. */\n#include \"art_assets.h\""]
+    for layer, tiles in (("BG", all_bg), ("OBJ", obj)):
+        colors = palettes[layer]
+        c_parts.extend((c_tiles(layer, tiles), c_palettes(layer, colors), c_defaults(layer, tiles, colors)))
+    c_parts.append(f"const char mine_glyphs[{len(GLYPHS) + 1}] = {json.dumps(GLYPHS)};")
+    outputs = {
+        MINE / "src/art_assets.c": ("\n\n".join(c_parts) + "\n").encode(),
+        ASSETS / "bg-atlas.png": png_bytes(atlas(all_bg, palettes["BG"])),
+        ASSETS / "obj-atlas.png": png_bytes(atlas(obj, palettes["OBJ"], clear=True)),
+        ASSETS / "art-contact-sheet.png": png_bytes(contact_sheet(bg, obj, glyphs, palettes)),
+    }
+    for path, content in outputs.items():
+        if args.check:
+            if not path.is_file() or path.read_bytes() != content:
+                raise SystemExit(f"Stale exported asset: {path.relative_to(MINE)}")
+        else:
+            path.write_bytes(content)
+    print(f"BG {len(all_bg)} × 8×8 tiles / {len(palettes['BG'])} palettes, "
+          f"OBJ {len(obj)} × 8×8 tiles / {len(palettes['OBJ'])} palettes, "
+          f"{16 * (len(all_bg) + len(obj))} tile bytes, {len(GLYPHS)} binary glyphs")
+
+
+if __name__ == "__main__":
+    main()

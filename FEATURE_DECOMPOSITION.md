@@ -1,0 +1,67 @@
+# Project Ono Sendai feature decomposition
+
+`mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
+
+## Dependency map
+
+The common contract and native art can start in parallel. Once the contract is ready, world generation, placement, freight, combat, research, interface, model tooling and the coverage harness can each start from the declared interfaces and fixtures. Each owner writes their own module and coordinates transitions in the shared executable model owned by ONO-013. Integration binds the production modules, checks their shared transitions and runs the full source coverage and ROM replay.
+
+```mermaid
+flowchart LR
+    study["ONO-002 Screen studies"]
+    contract["ONO-003 Mine contract"]
+    art["ONO-009 Native art"]
+    world["ONO-004 World"]
+    placement["ONO-005 Placement"]
+    freight["ONO-006 Freight"]
+    combat["ONO-007 Combat"]
+    research["ONO-008 Research"]
+    pad["ONO-010 Pad and viewport"]
+    model["ONO-013 State models"]
+    coverage["ONO-014 Coverage harness"]
+    rom["ONO-011 Integrated ROM"]
+    device["ONO-012 Physical qualification"]
+    study --> contract & art
+    contract --> world & placement & freight & combat & research & pad & model & coverage
+    art & world & placement & freight & combat & research & pad & model & coverage --> rom
+    rom --> device
+```
+
+| Feature | Work and owner boundary | Acceptance gate |
+| --- | --- | --- |
+| [ONO-003 Mine contract](FEATURES/ONO-003-specify-the-mine-prototype-and-architecture.md) | PRD, architecture and common interfaces for simulation, models, rendering, and measurement | [MINE-CONTRACT](gates/MINE-CONTRACT.md) |
+| [ONO-004 Seeded section](FEATURES/ONO-004-generate-the-seeded-mine-section.md) | Deterministic shaft, strata, deposits, starting facilities and generator fixtures | [MINE-WORLD](gates/MINE-WORLD.md) |
+| [ONO-005 Construction](FEATURES/ONO-005-validate-construction-and-placement-atomically.md) | Collision, support, route and unlock validation with atomic placement and rejection fixtures | [MINE-PLACEMENT](gates/MINE-PLACEMENT.md) |
+| [ONO-006 Freight and economy](FEATURES/ONO-006-run-freight-and-the-surface-economy.md) | Cargo custody through cart, crane and lift, surface sale, labour, steam and money | [MINE-FREIGHT](gates/MINE-FREIGHT.md) |
+| [ONO-007 Threat and defence](FEATURES/ONO-007-run-capped-deep-threats-and-mine-defence.md) | Scheduled capped threats, combat, effects on infrastructure, defence and failure | [MINE-DEFENCE](gates/MINE-DEFENCE.md) |
+| [ONO-008 Research](FEATURES/ONO-008-implement-both-research-paths-and-advanced-builds.md) | Movement and extraction, armour and firepower, and advanced construction | [MINE-RESEARCH](gates/MINE-RESEARCH.md) |
+| [ONO-009 Native art](FEATURES/ONO-009-produce-native-victorian-mine-artwork.md) | Cartridge-ready tiles, sprites and HUD with native capture and visual review | [MINE-ART](gates/MINE-ART.md) |
+| [ONO-010 Pad and viewport](FEATURES/ONO-010-build-pad-only-controls-and-the-scrolling-renderer.md) | Context actions and the 16-row viewport with fixed two-row HUD across offsets 0 through 48 | [MINE-INTERFACE](gates/MINE-INTERFACE.md) |
+| [ONO-013 State models](FEATURES/ONO-013-keep-the-runtime-state-machines-graphable.md) | Fragment schema, graph generation and comparison to runtime traces | [MINE-MODEL](gates/MINE-MODEL.md) |
+| [ONO-014 Coverage harness](FEATURES/ONO-014-exercise-interlocking-scenarios-and-measure-code-coverage.md) | Host HAL fixtures, seeded state scenarios and coverage threshold checks | [MINE-COVERAGE-HARNESS](gates/MINE-COVERAGE-HARNESS.md) |
+| [ONO-011 Integrated ROM](FEATURES/ONO-011-integrate-the-mine-rom-and-functional-replay.md) | Exact candidate, aggregate state model, functional replay, budgets and at least 90% each for executable lines and branches taken | [MINE-ROM](gates/MINE-ROM.md), [MINE-COVERAGE](gates/MINE-COVERAGE.md) |
+| [ONO-012 Physical qualification](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) | Exact ROM proof on a Chromatic cartridge and device session | [MINE-CHROMATIC](gates/MINE-CHROMATIC.md) |
+
+## First playable and evidence
+
+[ONO-015](FEATURES/ONO-015-follow-a-live-ore-shipment-alongside-the-cartridge.md) follows the accepted ROM and state model. It delivers the browser freight observer alongside the playable mine, with its own [acceptance gate](gates/MINE-LIVE-FREIGHT.md).
+
+[ONO-016](FEATURES/ONO-016-highlight-ore-holders-in-the-mine-and-step-through-freight-handoffs.md) adds the on-mine cargo markers and handoff playback. Its [gate](gates/MINE-HANDOFF-STEP.md) checks that the stopped cartridge, displayed graph and highlighted holders agree.
+
+All 11 members of `mine-v1@r1` have passed their emulator-build gates. The accepted cartridge, build instructions and native evidence are available through the [play guide](mine/README.md), [candidate acceptance](acceptance/mine-v1/ONO-011.json) and [state graph](references/mine-v1-state-machine.md). Physical qualification is the separate ONO-012 packet.
+
+The first playable checkpoint is a ROM the reviewer can boot and drive with the pad through a recognizable vertical mine. Capture its exact binary, seed and tested interactions in `acceptance/mine-v1/`. A checkpoint can record results for the behaviours already present. Candidate acceptance under ONO-011 requires every member’s gate, the complete mock-driven state scenarios, the aggregate state graph, emulator replay and both coverage thresholds. ONO-012 records physical observations against that exact candidate.
+
+Use each packet for write scope, validation and evidence requirements. Record commands, observed outcomes and the actual reviewer. Bind runtime evidence to the source inputs or exact ROM SHA-256 as appropriate.
+
+## Program records
+
+[ONO-001](FEATURES/ONO-001-establish-project-records-and-the-modretro-knowledge-wiki.md) owns the setup and wiki boundary. The framework seed packets track Notespike document health. They sit outside `mine-v1@r1`.
+
+The [registry](dispatch/feature-registry.yaml) and [dependency graph](dispatch/dependency-graph.yaml) are canonical. The [named build record](dispatch/build-scopes.json) gives cohort membership.
+
+```sh
+./.notespike-bin/notespike build show . mine-v1
+./.notespike-bin/notespike build progress . mine-v1 --revision 1
+./.notespike-bin/notespike next .
+```

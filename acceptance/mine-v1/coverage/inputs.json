@@ -1,0 +1,103 @@
+{
+  "compile_flags": [
+    "-std=c99",
+    "-O0",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-DMINE_HOST=1",
+    "-I",
+    "src",
+    "-I",
+    "tests/host"
+  ],
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "instrumentation_flags": [
+    "-fprofile-instr-generate",
+    "-fcoverage-mapping"
+  ],
+  "inventory": {
+    "asset_data": [
+      "src/art_assets.c"
+    ],
+    "headers": [
+      "src/art_assets.h",
+      "src/fsm.def",
+      "src/fsm.h",
+      "src/game.h",
+      "src/hal.h",
+      "src/render.h",
+      "src/sim.h",
+      "src/sim_internal.h",
+      "src/ui.h",
+      "src/world.h"
+    ],
+    "runtime": [
+      "src/fsm.c",
+      "src/game.c",
+      "src/hal.c",
+      "src/main.c",
+      "src/placement.c",
+      "src/render.c",
+      "src/sim.c",
+      "src/sim_combat.c",
+      "src/sim_freight.c",
+      "src/sim_research.c",
+      "src/ui.c",
+      "src/world.c"
+    ],
+    "scenarios": [
+      "tests/scenarios/deep_exchange_test.c",
+      "tests/scenarios/drill_recovery_test.c",
+      "tests/scenarios/interruption_test.c",
+      "tests/scenarios/traffic_stress_test.c"
+    ]
+  },
+  "sha256": {
+    "src/art_assets.c": "0658affa100e9c2a0dbe98461e3058982672eea4212bb94319067e96968fe42a",
+    "src/art_assets.h": "527bb36d71d16e474b210dbb8b725679e06e12853bf92d5f8f1c08f5df5bd7d1",
+    "src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "src/fsm.def": "7c1cd534c6c85f90959743ed129bcb7d2466ca03b26c518fa37ca6eac4de57bd",
+    "src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "src/game.c": "4a99842b97a51bc37c387db99b5e05a03ae2b658920b1abdcfaee1159ec92492",
+    "src/game.h": "17348f97676f7b5ad4d34634022072b70aa74e3708db0311a618266c142553d3",
+    "src/hal.c": "0be696aa688c8a6dc3b7120669052016e1f063d0ebee5213da8d251ca3675f0b",
+    "src/hal.h": "66ab1eaf5f1726079806b728f4c83b9ff6290b057ab02ca65f73ba71b0e152c3",
+    "src/main.c": "a34cc68612c7750d62c4c435492bafe74d8a2955624b2df967a7dd6a623654dc",
+    "src/placement.c": "6f66a1f3bf65f9b63a9e7f7196da302490ab857899641f2bc81d14b7e4533cb0",
+    "src/render.c": "5ae3651b527c4c41dc0aa3a641fb716eb800eb67ce78bdc1d4f0a908a37b3108",
+    "src/render.h": "e83be748e7d30aa790a1c40435ea4b8e0f13bf3d99315f6296ad7c3c3aa22a63",
+    "src/sim.c": "aeab392370aa8fa1be08745d1e7799e9d0f49b627b6002a8be476fddf07be3aa",
+    "src/sim.h": "5c59c78ccb6d4797c20c445df6bbfdab59dceed173221799db7cf65de4f7023b",
+    "src/sim_combat.c": "2d9fddf60bacd5bc640e508b6ba8e3548a85e9c68131fd5b99e459d47aaca255",
+    "src/sim_freight.c": "f2fc82d52198e1026ba949e89f510bed492433ad7357a38fb1040c41094244cf",
+    "src/sim_internal.h": "f2ab362e65fc2de75552d6af62d41c3d581e33b3c265f72899c215249652774a",
+    "src/sim_research.c": "7fe60c8589dd1b1f2d93fc85e6b22168e15a0b46601b42dbdeca4c698f843666",
+    "src/ui.c": "21e94edd620aee877ce02baf65383a6612de3e6f3d230b3a507b8eafdd4c9b9b",
+    "src/ui.h": "31e0c8d7f0171ce1e5ce5807789aca10db30d2b87a855d0f9d2acbc63f0f7bed",
+    "src/world.c": "fd7d3dc7830341010116146e7674c9246ccd16be486fcb0a2ca74c5d43a793e3",
+    "src/world.h": "766c0bdf03a2acee7ce997fde516c719de153677b72e322786ac46a49ba7de23",
+    "tests/combat_test.c": "d3d477937ed2c2368690266a7f96f067b070569def99a6e10ef2ce12d330991f",
+    "tests/fsm_test.c": "da54de5b8406a0feee5f12e83a1005042c7e036716f30180a33be0209254064a",
+    "tests/host/fake_gbdk.c": "3ec3b561fb54dfe90d32595c6cd5104bc4321adfcc507927b8a11299ca09ab3d",
+    "tests/host/fake_gbdk.h": "0f7d006cceab106f289424d36866938da685c534c92b7b7943a86e59037e3ba6",
+    "tests/host/gb/cgb.h": "81788ddcf3fa89c1c46221cf965c6de39ef482734e8590d2eaea7c9d61df7229",
+    "tests/host/gb/gb.h": "68962e442a0068d1abef24b42462a062255988b37642ba51c7573cc659957c31",
+    "tests/host/hal_test.c": "7a5f060369ce8c665af2cf81c40f2cc3009bf28ea4218f9b98ff46b56b1ca7f9",
+    "tests/placement_test.c": "b523e977bb0e22514d612e8193faadf5505ff04cdb0a0bc96a29666f74958a55",
+    "tests/render_test.c": "f8f75e8c250d984777c3104511b8062a084e23eb580a58aa0aec813a06c2819f",
+    "tests/research_test.c": "49dc653045098a0abdaefcf2e111ab442e27c34b7c75dcaec59b47588080c992",
+    "tests/scenarios/deep_exchange_test.c": "96b3841585b7d3727f812b74c68f5548f7c45e05a9daaf7e3f8281f3a083c074",
+    "tests/scenarios/drill_recovery_test.c": "51685e4074b3cde15cac7913df7b4f905b2b3d9aad812f1aa6b6ca97859eeeb4",
+    "tests/scenarios/interruption_test.c": "743534bd25242ac918b05788fc8be926240fe86677b4412e44610d3f8a7c7832",
+    "tests/scenarios/scenario_checks.h": "2dc29e1a8ebd4515b0c36cd43f72ba4479b392a7a731cc86c40d023187e6fc4a",
+    "tests/scenarios/traffic_stress_test.c": "009d624c7e542d8590bbb117ea9fd48c9949b53a99cc8f3f5da7cb6041753965",
+    "tests/sim_test.c": "ede76c1dd11cefaa9d052dd61e1560793e338ef31ebc8e4c1f54847b0fd4b4df",
+    "tests/ui_test.c": "f4e2d94acdcfcda336d0661c23bff6686c09d441adc54670fd73ea38d1c16134",
+    "tests/world_test.c": "eb63a21e4fb895f0ec13982c06bfaef4e0038d16a3ee3dd3a3a907cdc7a0e606",
+    "tools/coverage/inventory.json": "835844bd0f98dbf9bfa6d42f13d67b65b922d094cb21f30ee7702ef81ec610df",
+    "tools/coverage/run.py": "7de177e2dd7946bd467338f8a6dae89fe7bd64272f7c654d90aa85dfcc9a1d8c"
+  }
+}

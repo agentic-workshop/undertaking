@@ -1,0 +1,290 @@
+{
+  "feature_id": "ONO-004",
+  "gate": "MINE-WORLD",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Seeded world generation and production world interface",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage",
+    "Run the embedded seeded-world C probe against the production source.",
+    "Build and run the embedded native GBDK world fixture using PyBoy 2.7.0."
+  ],
+  "observations": [
+    "The production fixture checked 512 seeded sections for a contiguous shaft, terrain and support, starting facilities and starter connectivity. Galleries at rows 8, 24, 40 and 56 have grade maxima 1, 2, 2 and 3 and deposits on both sides of the shaft. The fixture checked deterministic replay after extraction and construction, and distinct seed 42 and 43 deposits.",
+    "The independent probe traversed all 1,280 cells per seed, including x=0, x=19, y=0 and y=63. The two observations of seed 42 reproduced all signatures, all recorded seeds shared the starting fixture signature, and seeds 0 and 65,535 exercised both seed boundaries. sim_init retained each original 16-bit seed and exposed an empty docked dispatch truck.",
+    "On seed 51A7 the quantity across all deposits was 2,057 before and 2,055 after extracting two units. Placing the recovery rail at (11,8) changed no other deposit quantity and retained seed 51A7. The fixed arrays contain 1,280 terrain cells, 100 footprint cells and 80 ore counters. Generation uses fixed loops and no dynamic allocation.",
+    "I linked the identical production world and placement source into a temporary 32 KiB CGB fixture with GBDK. PyBoy read the fixture's results from native work RAM after 2,890 LCD frames. All nine seed rows matched the host signatures byte for byte, including both seed endpoints and the repeated seed 42."
+  ],
+  "signatures": {
+    "algorithm": "FNV-1a 32-bit, offset basis 2166136261, prime 16777619. Hash each queried byte separately in row-major order.",
+    "columns": [
+      "seed_hex",
+      "terrain",
+      "footprints",
+      "remaining_ore"
+    ],
+    "rows": [
+      [
+        "0000",
+        "1bba932b",
+        "619ae5b6",
+        "c658670a"
+      ],
+      [
+        "0001",
+        "96f52074",
+        "619ae5b6",
+        "b474ae0c"
+      ],
+      [
+        "0002",
+        "c7e8b4d1",
+        "619ae5b6",
+        "7488b249"
+      ],
+      [
+        "002a",
+        "0d23a181",
+        "619ae5b6",
+        "65f8d685"
+      ],
+      [
+        "002b",
+        "c4423d3a",
+        "619ae5b6",
+        "8a9b5120"
+      ],
+      [
+        "01ab",
+        "73e94eb4",
+        "619ae5b6",
+        "601ac90b"
+      ],
+      [
+        "51a7",
+        "abc89d6b",
+        "619ae5b6",
+        "5af63538"
+      ],
+      [
+        "ffff",
+        "6f765b39",
+        "619ae5b6",
+        "d685860d"
+      ],
+      [
+        "002a",
+        "0d23a181",
+        "619ae5b6",
+        "65f8d685"
+      ]
+    ]
+  },
+  "representative_map": {
+    "seed_hex": "51a7",
+    "legend": ". air, # rock, 1/2/3 ore tiers, | shaft, = surface floor, b boiler, c crane, d drill, r rail",
+    "rows": [
+      [
+        "00",
+        "..........|........."
+      ],
+      [
+        "04",
+        "........b.|c........"
+      ],
+      [
+        "05",
+        "==========|========="
+      ],
+      [
+        "07",
+        "##........|........#"
+      ],
+      [
+        "08",
+        "##.....drr|........#"
+      ],
+      [
+        "09",
+        "##11#1#1##|#111#1###"
+      ],
+      [
+        "24",
+        "##........|........#"
+      ],
+      [
+        "25",
+        "##21111###|#1###2###"
+      ],
+      [
+        "40",
+        "##........|........#"
+      ],
+      [
+        "41",
+        "##11##211#|#111#12##"
+      ],
+      [
+        "56",
+        "##........|........#"
+      ],
+      [
+        "57",
+        "#####11###|#1##3####"
+      ],
+      [
+        "63",
+        "##########|#########"
+      ]
+    ]
+  },
+  "independent_probe": {
+    "instructions": "Write c_source to the temporary path $probe. Compile from the project root, then run $binary.",
+    "commands": [
+      "cc -std=c99 -O0 -Wall -Wextra -Werror -Imine/src \"$probe\" mine/src/{world,placement,sim,sim_combat,sim_freight,sim_research,fsm}.c -o \"$binary\"",
+      "\"$binary\""
+    ],
+    "c_source": [
+      "#include <assert.h>",
+      "#include <stdint.h>",
+      "#include <stdio.h>",
+      "#include <string.h>",
+      "#include \"sim_internal.h\"",
+      "",
+      "static void world_probe(void) {",
+      "    const uint16_t seeds[] = {0, 1, 2, 42, 43, 427, 0x51a7, 65535, 42};",
+      "    const unsigned map_rows[] = {0, 4, 5, 7, 8, 9, 24, 25, 40, 41, 56, 57, 63};",
+      "    unsigned i, x, y, part;",
+      "    for (i = 0; i < sizeof seeds / sizeof seeds[0]; i++) {",
+      "        uint32_t h[] = {2166136261u, 2166136261u, 2166136261u};",
+      "        sim_init(seeds[i]);",
+      "        assert(sim_state()->seed == seeds[i]);",
+      "        assert(!sim_state()->truck_away && !sim_state()->truck_load);",
+      "        for (y = 0; y < WORLD_H; y++) {",
+      "            assert(world_terrain(SHAFT_X, y) == TERRAIN_SHAFT);",
+      "            for (x = 0; x < WORLD_W; x++) {",
+      "                uint8_t values[] = {world_terrain(x,y), world_building(x,y), world_ore_remaining(x,y)};",
+      "                for (part = 0; part < 3; part++) h[part] = (h[part] ^ values[part]) * 16777619u;",
+      "            }",
+      "        }",
+      "        printf(\"signature %04x %08x %08x %08x\\n\", seeds[i], h[0], h[1], h[2]);",
+      "        if (seeds[i] != 0x51a7) continue;",
+      "        for (unsigned row = 0; row < sizeof map_rows / sizeof map_rows[0]; row++) {",
+      "            static const char terrain_chars[] = \".#123|=\";",
+      "            static const char building_chars[] = \" drbtchafl\";",
+      "            y = map_rows[row];",
+      "            printf(\"slice %02u \", y);",
+      "            for (x = 0; x < WORLD_W; x++) {",
+      "                uint8_t b = world_building(x,y);",
+      "                putchar(b ? building_chars[b] : terrain_chars[world_terrain(x,y)]);",
+      "            }",
+      "            putchar('\\n');",
+      "        }",
+      "        assert(world_building(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) == B_DRILL);",
+      "        unsigned ore_sum = 0, ore_left = 0;",
+      "        for (y = 0; y < WORLD_H; y++)",
+      "            for (x = 0; x < WORLD_W; x++)",
+      "                ore_sum += world_ore_remaining(x,y);",
+      "        assert(world_ore_take(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y, 2) == 2);",
+      "        assert(sim_build(11, 8, B_RAIL) == P_OK);",
+      "        for (y = 0; y < WORLD_H; y++)",
+      "            for (x = 0; x < WORLD_W; x++)",
+      "                ore_left += world_ore_remaining(x,y);",
+      "        assert(ore_left + 2 == ore_sum && sim_state()->seed == seeds[i]);",
+      "        printf(\"initial and edited ore %u %u seed %04x\\n\", ore_sum, ore_left, sim_state()->seed);",
+      "    }",
+      "}",
+      "",
+      "int main(void) { world_probe(); return 0; }"
+    ]
+  },
+  "evidence": [
+    "FEATURES/ONO-004-generate-the-seeded-mine-section.md",
+    "gates/MINE-WORLD.md",
+    "mine/src/world.h",
+    "mine/src/world.c",
+    "mine/src/sim.c",
+    "mine/tests/world_test.c",
+    "acceptance/mine-v1/coverage/test-output/12_world_test.log"
+  ],
+  "native_fixture": {
+    "rom_sha256": "5ee0d514a7e9443b880ae506dbee017174cba88f084b2c25c5fca544c9ab3aff",
+    "lcd_frames_to_completion": 2890,
+    "instructions": "Write c_source and python_driver to native.c and check.py in a temporary directory. Set $sdk to the installed GBDK root, $interpreter to a Python environment with PyBoy 2.7.0, and $scratch to the temporary directory. Run from the project root.",
+    "commands": [
+      "\"$sdk/bin/lcc\" -Wl-j -Wm-yC -Wm-ynONOWORLD -Imine/src -o \"$scratch/native.gbc\" \"$scratch/native.c\" mine/src/world.c mine/src/placement.c",
+      "\"$interpreter\" \"$scratch/check.py\" \"$scratch/native.gbc\" acceptance/mine-v1/ONO-004.json"
+    ],
+    "c_source": [
+      "#include <stdint.h>",
+      "",
+      "#include \"world.h\"",
+      "",
+      "volatile uint32_t signatures[9][3];",
+      "volatile uint8_t finished;",
+      "",
+      "static uint32_t update(uint32_t hash, uint8_t value)",
+      "{",
+      "    return (hash ^ value) * 16777619UL;",
+      "}",
+      "",
+      "void main(void)",
+      "{",
+      "    const uint16_t seeds[] = {0u, 1u, 2u, 42u, 43u, 427u, 0x51a7u, 65535u, 42u};",
+      "    uint8_t row, x, y;",
+      "    finished = 0;",
+      "    for (row = 0; row < 9u; row++) {",
+      "        uint32_t terrain = 2166136261UL;",
+      "        uint32_t footprints = 2166136261UL;",
+      "        uint32_t ore = 2166136261UL;",
+      "        world_init(seeds[row]);",
+      "        for (y = 0; y < WORLD_H; y++) {",
+      "            for (x = 0; x < WORLD_W; x++) {",
+      "                terrain = update(terrain, world_terrain(x, y));",
+      "                footprints = update(footprints, world_building(x, y));",
+      "                ore = update(ore, world_ore_remaining(x, y));",
+      "            }",
+      "        }",
+      "        signatures[row][0] = terrain;",
+      "        signatures[row][1] = footprints;",
+      "        signatures[row][2] = ore;",
+      "    }",
+      "    finished = 1;",
+      "    for (;;) {}",
+      "}"
+    ],
+    "python_driver": [
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import sys",
+      "from pyboy import PyBoy",
+      "",
+      "rom = Path(sys.argv[1])",
+      "record = json.loads(Path(sys.argv[2]).read_text())",
+      "symbols = {}",
+      "for line in rom.with_suffix(\".noi\").read_text().splitlines():",
+      "    fields = line.split()",
+      "    if len(fields) == 3 and fields[0] == \"DEF\":",
+      "        symbols[fields[1]] = int(fields[2], 16)",
+      "emulator = PyBoy(str(rom), window=\"null\", sound_emulated=False)",
+      "emulator.set_emulation_speed(0)",
+      "for frames in range(1, 12001):",
+      "    emulator.tick(1, False, False)",
+      "    if emulator.memory[symbols[\"_finished\"]] == 1:",
+      "        break",
+      "else:",
+      "    raise AssertionError(\"native fixture did not finish\")",
+      "start = symbols[\"_signatures\"]",
+      "result = bytearray(emulator.memory[start:start + 108])",
+      "rows = [[f\"{int.from_bytes(result[i+j:i+j+4], 'little'):08x}\"",
+      "         for j in (0, 4, 8)] for i in range(0, 108, 12)]",
+      "assert rows == [row[1:] for row in record[\"signatures\"][\"rows\"]]",
+      "emulator.stop(save=False)",
+      "print(f\"PASS {len(rows)} native SM83 signature rows matched in {frames} LCD frames\")",
+      "print(\"fixture sha256\", hashlib.sha256(rom.read_bytes()).hexdigest())"
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "blocked_features": [
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-002",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Document system architecture",
+      "write_scope": [
+        "ARCHITECTURE.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-003",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Establish feature decomposition map",
+      "write_scope": [
+        "FEATURE_DECOMPOSITION.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-004",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Define acceptance gates",
+      "write_scope": [
+        "gates/"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-005",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Populate reference corpus",
+      "write_scope": [
+        "references/"
+      ]
+    }
+  ],
+  "completed_feature_ids": [
+    "ONO-001",
+    "ONO-002",
+    "ONO-003",
+    "ONO-004",
+    "ONO-005",
+    "ONO-006",
+    "ONO-007",
+    "ONO-008",
+    "ONO-009",
+    "ONO-010",
+    "ONO-011",
+    "ONO-013",
+    "ONO-014",
+    "ONO-015",
+    "ONO-016"
+  ],
+  "generated_at": "2026-12-10T11:19:43.808125Z",
+  "parallel_batches": [],
+  "program": "project-ono-sendai",
+  "proposal_features": [],
+  "ready_dispatch_features": [],
+  "ready_features": [
+    {
+      "delegation_class": "prime",
+      "depends_on": [],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-001",
+      "incomplete_dependencies": [],
+      "lane": "self-healing",
+      "missing_dependencies": [],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Strengthen product requirements document",
+      "write_scope": [
+        "PRD.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "ONO-011"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
+      "gate_blocked": false,
+      "id": "ONO-012",
+      "incomplete_dependencies": [],
+      "lane": null,
+      "missing_dependencies": [],
+      "owner_surface": "qualification",
+      "packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
+      "parallel_safe": false,
+      "pillar": null,
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [
+        "MINE-CHROMATIC"
+      ],
+      "status": "planned",
+      "title": "Qualify the exact mine ROM on Chromatic",
+      "write_scope": [
+        "mine/tools/cartridge/",
+        "acceptance/mine-v1/ONO-012.json",
+        "acceptance/mine-v1/hardware/"
+      ]
+    }
+  ],
+  "source_graph": "dispatch/dependency-graph.yaml",
+  "source_registry": "dispatch/feature-registry.yaml",
+  "warnings": []
+}

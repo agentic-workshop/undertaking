@@ -1,0 +1,699 @@
+{
+  "rom": {
+    "path": "ono-sendai-mine.gbc",
+    "sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+    "noi_sha256": "11cf4cc5bf6989b1f33ccfb40a96abac780bafd94d5ab3db256a941c124bf59d",
+    "bytes": 32768
+  },
+  "pyboy": "2.7.0",
+  "key1_register": "0x80",
+  "method": {
+    "setup": "Cold boot and public pad events only. WRAM reads use same-build symbols.",
+    "cadence": "LCD frames between consecutive tick changes observed inside the cartridge VBlank wait.",
+    "latency": "Unmodified in-memory checkpoint from the real run. Sweep 24 successive LCD phase offsets and match six cursor pixels at destination while checking that the old cursor has disappeared.",
+    "oam": "Hardware OAM sampled per LCD frame. Sprite scanline selection counted by Y extent.",
+    "stack": "Frame-end CPU SP plus PyBoy code-hook samples. The measured floor is an observed high-water mark.",
+    "vram": "Read LCD mode at GBDK map writer's LD (BC),A after its STAT poll, including CGB tile and attribute map writes."
+  },
+  "workload": {
+    "frame": 36110,
+    "ui": {
+      "x": 9,
+      "y": 56,
+      "scroll": 48,
+      "selection": 3,
+      "mode": 1,
+      "interaction": 0,
+      "viewport": 2,
+      "last_reason": 0,
+      "session": 2
+    },
+    "mine": {
+      "cash": 46,
+      "extracted": 164,
+      "sold": 136,
+      "revenue": 992,
+      "fuel_paid": 130,
+      "wages_paid": 84,
+      "spent": 776,
+      "tick": 2055,
+      "seed": 2,
+      "debt": 0,
+      "power": 8,
+      "demand": 4,
+      "powered": 5,
+      "fuel": 25,
+      "tech": 13,
+      "wave": 10,
+      "machine_count": 24,
+      "steam_service": 1,
+      "freight_service": 1,
+      "labour_service": 1,
+      "crew": 1,
+      "truck_load": 0,
+      "truck_tier": 0,
+      "truck_timer": 0,
+      "truck_away": 0,
+      "crane_load": 0,
+      "crane_tier": 1
+    },
+    "machines": [
+      {
+        "x": 8,
+        "y": 4,
+        "kind": 3,
+        "hp": 16,
+        "max_hp": 16,
+        "timer": 25,
+        "ore": 0,
+        "powered": 1,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 11,
+        "y": 4,
+        "kind": 5,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 3,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 7,
+        "y": 8,
+        "kind": 1,
+        "hp": 12,
+        "max_hp": 12,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 0,
+        "connected": 1
+      },
+      {
+        "x": 12,
+        "y": 56,
+        "kind": 6,
+        "hp": 14,
+        "max_hp": 18,
+        "timer": 0,
+        "ore": 8,
+        "powered": 0,
+        "tier": 3,
+        "phase": 2,
+        "connected": 1
+      },
+      {
+        "x": 12,
+        "y": 8,
+        "kind": 1,
+        "hp": 9,
+        "max_hp": 12,
+        "timer": 0,
+        "ore": 8,
+        "powered": 0,
+        "tier": 1,
+        "phase": 2,
+        "connected": 1
+      },
+      {
+        "x": 8,
+        "y": 24,
+        "kind": 1,
+        "hp": 0,
+        "max_hp": 12,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 4,
+        "connected": 1
+      },
+      {
+        "x": 15,
+        "y": 8,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "kind": 3,
+        "hp": 16,
+        "max_hp": 16,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 15,
+        "y": 40,
+        "kind": 6,
+        "hp": 0,
+        "max_hp": 18,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 2,
+        "phase": 4,
+        "connected": 1
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 12,
+        "y": 4,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 2,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 3,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 4,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 5,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 1,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 17,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 18,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 2,
+        "phase": 0,
+        "connected": 0
+      },
+      {
+        "x": 9,
+        "y": 56,
+        "kind": 4,
+        "hp": 14,
+        "max_hp": 14,
+        "timer": 6,
+        "ore": 0,
+        "powered": 1,
+        "tier": 0,
+        "phase": 0,
+        "connected": 0
+      }
+    ],
+    "carts": [
+      {
+        "x": 10,
+        "y": 8,
+        "load": 6,
+        "tier": 1,
+        "phase": 4,
+        "timer": 0,
+        "target": 2
+      },
+      {
+        "x": 10,
+        "y": 24,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "target": 5
+      },
+      {
+        "x": 10,
+        "y": 40,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "target": 8
+      },
+      {
+        "x": 10,
+        "y": 56,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "target": 3
+      }
+    ],
+    "lift": {
+      "y": 56,
+      "target": 4,
+      "load": 6,
+      "tier": 3,
+      "phase": 3,
+      "timer": 1,
+      "hp": 32,
+      "max_hp": 32
+    },
+    "enemies": [
+      {
+        "x": 11,
+        "y": 56,
+        "kind": 1,
+        "hp": 4,
+        "timer": 5,
+        "phase": 3,
+        "target": 3
+      },
+      {
+        "x": 11,
+        "y": 56,
+        "kind": 2,
+        "hp": 5,
+        "timer": 2,
+        "phase": 3,
+        "target": 3
+      },
+      {
+        "x": 10,
+        "y": 58,
+        "kind": 3,
+        "hp": 10,
+        "timer": 3,
+        "phase": 5,
+        "target": 254
+      }
+    ]
+  },
+  "captures": [
+    {
+      "file": "surface.png",
+      "sha256": "86ff7c2cd6ae879dc254afa56d4b3a704890abcd38de3946d75114f42ccf7c33",
+      "frame": 889,
+      "tick": 54,
+      "offset": 0,
+      "scroll_y_register": 0,
+      "machine_count": 3,
+      "hostile_hp": [
+        0,
+        0,
+        0
+      ],
+      "powered_defence": [],
+      "cart_loads": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cart_phases": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "lift_y": 4,
+      "lift_phase": 0,
+      "lift_load": 0,
+      "crane_load": 0,
+      "truck_load": 0,
+      "truck_away": 0,
+      "cash": 40,
+      "full_workload": false,
+      "sprites": 6,
+      "max_scanline_sprites": 4,
+      "stack_pointer_at_sample": "0xdff8"
+    },
+    {
+      "file": "bottom-full-workload.png",
+      "sha256": "4476f0abc366a2e783d016ea414b5e484ca8b4563cd315a41089f8c6ca0c4d31",
+      "frame": 36110,
+      "tick": 2055,
+      "offset": 48,
+      "scroll_y_register": 128,
+      "machine_count": 24,
+      "hostile_hp": [
+        4,
+        5,
+        10
+      ],
+      "powered_defence": [
+        [
+          9,
+          56,
+          6
+        ]
+      ],
+      "cart_loads": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cart_phases": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "lift_y": 56,
+      "lift_phase": 3,
+      "lift_load": 6,
+      "crane_load": 0,
+      "truck_load": 0,
+      "truck_away": 0,
+      "cash": 46,
+      "full_workload": true,
+      "sprites": 11,
+      "max_scanline_sprites": 10,
+      "stack_pointer_at_sample": "0xdff8"
+    },
+    {
+      "file": "surface-full-registry.png",
+      "sha256": "da688b2e97d1aa7b42185c9fea1b16442268481b2e910c7be2a706dce9e18e85",
+      "frame": 37221,
+      "tick": 2119,
+      "offset": 0,
+      "scroll_y_register": 0,
+      "machine_count": 24,
+      "hostile_hp": [
+        0,
+        1,
+        0
+      ],
+      "powered_defence": [
+        [
+          5,
+          56,
+          12
+        ],
+        [
+          9,
+          56,
+          2
+        ]
+      ],
+      "cart_loads": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cart_phases": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "lift_y": 7,
+      "lift_phase": 3,
+      "lift_load": 6,
+      "crane_load": 0,
+      "truck_load": 6,
+      "truck_away": 0,
+      "cash": 38,
+      "full_workload": false,
+      "sprites": 16,
+      "max_scanline_sprites": 10,
+      "stack_pointer_at_sample": "0xdff8"
+    }
+  ],
+  "budgets": {
+    "steady_p95_frames": 24,
+    "input_frames": 6,
+    "sprites": 40,
+    "sprites_per_scanline": 10
+  },
+  "verdicts": {
+    "paid_simultaneous_workload": true,
+    "steady_p95": true,
+    "visible_pad_latency": true,
+    "sprites": true,
+    "work_ram": true,
+    "sampled_map_writes": true
+  },
+  "cadence": {
+    "starter_surface": {
+      "samples": 49,
+      "p95_lcd_frames": 15,
+      "max_lcd_frames": 15,
+      "histogram": {
+        "15": 49
+      }
+    },
+    "bottom_full_registry": {
+      "samples": 63,
+      "p95_lcd_frames": 18,
+      "max_lcd_frames": 18,
+      "histogram": {
+        "16": 17,
+        "17": 36,
+        "18": 10
+      }
+    },
+    "surface_full_registry": {
+      "samples": 39,
+      "p95_lcd_frames": 17,
+      "max_lcd_frames": 17,
+      "histogram": {
+        "16": 36,
+        "17": 3
+      }
+    },
+    "bottom_full_simultaneous": {
+      "samples": 18,
+      "p95_lcd_frames": 18,
+      "max_lcd_frames": 18,
+      "histogram": {
+        "16": 3,
+        "17": 12,
+        "18": 3
+      }
+    }
+  },
+  "latency": {
+    "starter_surface": {
+      "samples": 24,
+      "p95_lcd_frames": 3,
+      "max_lcd_frames": 3,
+      "histogram": {
+        "3": 24
+      }
+    },
+    "bottom_full_simultaneous": {
+      "samples": 24,
+      "p95_lcd_frames": 4,
+      "max_lcd_frames": 5,
+      "histogram": {
+        "3": 21,
+        "4": 2,
+        "5": 1
+      }
+    }
+  },
+  "oam": {
+    "peak": 16,
+    "peak_per_scanline": 10,
+    "by_workload": {
+      "starter_surface": {
+        "peak": 8,
+        "peak_per_scanline": 5
+      },
+      "bottom_full_registry": {
+        "peak": 12,
+        "peak_per_scanline": 10
+      },
+      "surface_full_registry": {
+        "peak": 16,
+        "peak_per_scanline": 10
+      }
+    }
+  },
+  "ram": {
+    "shadow_oam_start": "0xc000",
+    "data_start": "0xc0a0",
+    "static_end_exclusive": "0xcd0c",
+    "fixed_bank_margin_bytes": 756,
+    "linked_stack_top": "0xe000",
+    "lowest_sp": "0xdfc3",
+    "lowest_frame_sp": "0xdfd0",
+    "lowest_breakpoint_sp": "0xdfc3",
+    "frame_sp_samples": 3306,
+    "breakpoint_sp_samples": 32828,
+    "stack_bytes_observed": 61,
+    "stack_bank_margin_bytes": 4035
+  },
+  "vram_map_writes": {
+    "write_pc": "0x59e3",
+    "by_lcd_mode": {
+      "0": 7253,
+      "1": 1196,
+      "2": 1551
+    },
+    "mode_3_frames": []
+  }
+}

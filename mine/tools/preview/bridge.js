@@ -1,0 +1,347 @@
+/* Observe the GB Studio preview's own Binjgb instance. Load before js/script.js. */
+(() => {
+  "use strict";
+
+  // GBDK field order and widths from the native replay reader.
+  const words = "cash extracted sold revenue fuel_paid wages_paid spent tick seed".split(" ");
+  const bytes = ("debt power demand powered fuel tech wave machine_count steam_service " +
+    "freight_service labour_service crew truck_load truck_tier truck_timer truck_away crane_load crane_tier").split(" ");
+  const machineFields = "x y kind hp max_hp timer ore powered tier phase connected".split(" ");
+  const cartFields = "x y load tier phase timer target".split(" ");
+  const liftFields = "y target load tier phase timer hp max_hp".split(" ");
+  const enemyFields = "x y kind hp timer phase target".split(" ");
+  const uiFields = "x y scroll selection mode interaction viewport last_reason session".split(" ");
+  const machineSlots = 24;
+  const cartRows = [8, 24, 40, 56];
+  const enemySlots = 3;
+  const simSize = words.length * 2 + bytes.length + machineSlots * machineFields.length +
+    cartRows.length * cartFields.length + liftFields.length + enemySlots * enemyFields.length;
+  const awaitingLimit = 180;
+  const staleAfterMs = 1500;
+  const newFrame = 1;
+  const audioBufferFull = 2;
+  const untilTicks = 4;
+  const clocksPerFrame = 70224;
+  const framesPerSeek = 8;
+  const wramStart = 0xc000;
+  const wramEnd = 0xe000;
+
+  let current;
+  let nextRunId = 0;
+  let lastStatus;
+  let handoffClock;
+  let listenersReady = document.readyState === "complete";
+  let draining = false;
+  const events = [];
+
+  function flush() {
+    if (!listenersReady || draining || !events.length) return;
+    draining = true;
+    queueMicrotask(() => {
+      draining = false;
+      for (const [type, detail] of events.splice(0)) {
+        window.dispatchEvent(new CustomEvent(`mine:${type}`, { detail }));
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    listenersReady = true;
+    flush();
+  }, { once: true });
+
+  function publish(type, detail) {
+    events.push([type, detail]);
+    flush();
+  }
+
+  function status(type, detail) {
+    if (detail === lastStatus) return;
+    lastStatus = detail;
+    publish(type, detail);
+  }
+
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function resumeLive() {
+    const clock = handoffClock;
+    if (!clock) return;
+    handoffClock = null;
+    if (clock.animation != null) cancelAnimationFrame(clock.animation);
+    const { player } = clock;
+    if (emulator !== player || player.isRewinding) return;
+    player.windowBlur();
+    player.resume();
+  }
+
+  async function seekFrames(clock) {
+    clock.animation = null;
+    const { player, run } = clock;
+    if (handoffClock !== clock) return;
+    if (emulator !== player || current !== run || player.isRewinding || !player.isPaused) {
+      fail(run, new Error("The cartridge clock changed while advancing to a handoff."));
+      return;
+    }
+    try {
+      for (let index = 0; index < framesPerSeek && handoffClock === clock && clock.seeking; index++) {
+        player.runUntil(player.ticks + clocksPerFrame);
+        // Let the settled snapshot reach the tracker before another LCD frame runs.
+        await Promise.resolve();
+      }
+      if (emulator === player) player.video.renderTexture();
+      if (handoffClock === clock && clock.seeking) {
+        clock.animation = requestAnimationFrame(() => seekFrames(clock));
+      }
+    } catch (error) {
+      fail(run, error);
+    }
+  }
+
+  window.MineHandoffClock = {
+    seek() {
+      const run = current;
+      const player = emulator;
+      if (!run?.verified || run.failed || player?.e !== run.handle || player.isRewinding ||
+          (player.isPaused && !handoffClock)) return false;
+      if (!handoffClock) {
+        // Emulator.pause() enters rewind. Keep its current CPU and joypad callback.
+        player.cancelAnimationFrame();
+        handoffClock = { player, run, animation: null, seeking: false };
+      }
+      player.audio.pause();
+      player.windowBlur();
+      const clock = handoffClock;
+      clock.seeking = true;
+      if (clock.animation == null) clock.animation = requestAnimationFrame(() => seekFrames(clock));
+      return true;
+    },
+    hold(snapshot) {
+      const clock = handoffClock;
+      if (!clock || clock.run !== current || current.previous !== snapshot ||
+          clock.player.ticks !== snapshot.ticks) return false;
+      clock.seeking = false;
+      return true;
+    },
+    resume: resumeLive,
+  };
+
+  async function metadata() {
+    const response = await fetch("/telemetry.json", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    check(response.status !== 409, "The ROM and symbols need a matching native replay record.");
+    check(response.ok, `Build metadata is unavailable (HTTP ${response.status}).`);
+    const data = await response.json();
+    const isDigest = value => typeof value === "string" && /^[\da-f]{64}$/.test(value);
+    check(data?.schema_version === 1 && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
+      Number.isInteger(data.rom_bytes) && data.rom_bytes >= 0x8000,
+    "The preview returned an unsupported build identity.");
+
+    const { _mine_sim: sim, _ui: ui, _vsync: waitStart, ".remove_VBL": waitEnd,
+      s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
+    check([sim, ui, waitStart, waitEnd, dataStart, dataSize].every(Number.isInteger) &&
+      waitStart >= 0x100 && waitStart < waitEnd && waitEnd <= 0x4000 &&
+      dataStart >= wramStart && dataSize > 0 && dataStart + dataSize <= 0xd000 &&
+      sim >= dataStart && sim + simSize <= ui && ui + uiFields.length <= dataStart + dataSize,
+    "The linked symbols do not fit the native replay layout.");
+    return { ...data, sim, ui, waitStart, waitEnd };
+  }
+
+  function settled(read, module, handle, build) {
+    let pc = module._emulator_get_PC(handle);
+    // Binjgb can report the new frame after interrupt entry. The stacked
+    // return address identifies the exact code that VBlank interrupted.
+    if (pc === 0x40 && read(0xff44) === 144 && (read(0xff41) & 3) === 1) {
+      const sp = module._emulator_get_SP(handle);
+      if (sp < wramStart || sp + 1 >= wramEnd) return false;
+      pc = read(sp) | (read(sp + 1) << 8);
+    }
+    return pc >= build.waitStart && pc < build.waitEnd;
+  }
+
+  function decode(read, build) {
+    let address = build.ui;
+    const record = fields => {
+      const values = {};
+      for (const field of fields) values[field] = read(address++);
+      return values;
+    };
+    const ui = record(uiFields);
+    if (ui.mode === 0) return null;
+    address = build.sim;
+    const ledger = {};
+    for (const field of words) ledger[field] = read(address++) | (read(address++) << 8);
+    const mine = Object.assign(ledger, record(bytes));
+    const machines = Array.from({ length: machineSlots }, () => record(machineFields))
+      .slice(0, mine.machine_count);
+    const carts = cartRows.map(() => record(cartFields));
+    const lift = record(liftFields);
+    const enemies = Array.from({ length: enemySlots }, () => record(enemyFields));
+
+    check(ui.mode <= 4 && ui.interaction <= 8 && ui.x < 20 && ui.y < 64 &&
+      mine.machine_count <= machineSlots && mine.truck_away <= 1 &&
+      mine.truck_load <= 8 && mine.truck_tier <= 3 && mine.crane_load <= 8 && mine.crane_tier <= 3 &&
+      machines.every(machine => machine.kind >= 1 && machine.kind <= 9 && machine.x < 20 && machine.y < 64) &&
+      carts.every((cart, slot) => cart.y === cartRows[slot] && cart.x < 20 && cart.phase <= 4 &&
+        cart.load <= 6 && cart.tier <= 3 && (cart.phase === 0 || cart.target < machines.length)) &&
+      lift.phase <= 4 && lift.y < 64 && lift.target < 64 && lift.load <= 6 && lift.tier <= 3,
+    "Readback is outside the native replay layout.");
+    const stored = mine.truck_load + mine.crane_load + lift.load +
+      carts.reduce((total, cart) => total + cart.load, 0) +
+      machines.reduce((total, machine) => total + machine.ore, 0);
+    check(((mine.extracted - mine.sold - stored) & 0xffff) === 0 &&
+      ((44 + mine.revenue - mine.cash - mine.spent - mine.fuel_paid - mine.wages_paid) & 0xffff) === 0,
+    "The ore or cash ledger does not balance in the settled readback.");
+    const display = { scrollY: read(0xff42), windowY: read(0xff4a), windowX: read(0xff4b),
+      lcdControl: read(0xff40), sprites: [] };
+    for (let address = 0xfe00; address < 0xfea0; address += 4) {
+      const y = read(address);
+      const x = read(address + 1);
+      if (x > 0 && x < 168 && y > 0 && y < 160) {
+        display.sprites.push({ x: x - 8, y: y - 16, tile: read(address + 2) });
+      }
+    }
+    return { ui, mine, machines, carts, lift, enemies, display, paused: ui.mode !== 1 || ui.interaction !== 0 };
+  }
+
+  function fail(run, error) {
+    run.failed = true;
+    run.awaiting.length = 0;
+    if (run === current) {
+      resumeLive();
+      status("telemetry-error", error.message);
+    }
+  }
+
+  function present(snapshot) {
+    lastStatus = null;
+    publish("snapshot", snapshot);
+  }
+
+  function watchFrame(run, module, build, frameEvent) {
+    const { handle } = run;
+    const ticks = module._emulator_get_ticks_f64(handle);
+    if (ticks < run.lastClock) {
+      run.previous = null;
+      run.awaiting.length = 0;
+      status("telemetry-error", "The emulator clock moved backwards. Freight observation restarted.");
+    }
+    run.lastClock = ticks;
+    if (!frameEvent) return;
+    run.frame += 1;
+    if (emulator?.isRewinding || (emulator?.isPaused && handoffClock?.run !== run)) return;
+    const read = address => module._emulator_read_mem(handle, address);
+    if (!settled(read, module, handle, build)) return;
+    const state = decode(read, build);
+    if (!state) return;
+
+    const prior = run.previous;
+    if (prior && state.ui.session === prior.ui.session) {
+      check(state.mine.seed === prior.mine.seed, "The mine seed changed within the same session.");
+      if (((state.mine.tick - prior.mine.tick) & 0xffff) > 1) {
+        status("telemetry-error", "A simulation tick was missed. Freight observation restarted.");
+        run.awaiting.length = 0;
+      }
+    }
+    const snapshot = { ...state, run_id: run.id, frame: run.frame, ticks,
+      rom_sha256: build.rom_sha256, noi_sha256: build.noi_sha256 };
+    run.previous = snapshot;
+    run.lastSampleAt = performance.now();
+    if (run.verified) {
+      present(snapshot);
+    } else {
+      check(run.awaiting.length < awaitingLimit, "The ROM could not be verified before freight sampling began.");
+      run.awaiting.push(snapshot);
+    }
+    return run.verified;
+  }
+
+  function instrument(module, build) {
+    const required = ["_emulator_new_simple", "_emulator_run_until_f64", "_emulator_get_PC",
+      "_emulator_get_SP", "_emulator_get_ticks_f64", "_emulator_read_mem"];
+    check(required.every(name => typeof module[name] === "function") && module.HEAP8,
+      "This Binjgb runtime does not support read-only freight telemetry.");
+    const create = module._emulator_new_simple;
+    const runUntil = module._emulator_run_until_f64;
+
+    module._emulator_new_simple = function (data, size, ...args) {
+      const handle = create.call(this, data, size, ...args);
+      if (current) {
+        resumeLive();
+        status("telemetry-error", "The emulator was replaced. Freight observation restarted.");
+      }
+      const run = { handle, id: ++nextRunId, frame: 0, lastClock: -1,
+        lastSampleAt: performance.now(), awaiting: [] };
+      current = run;
+      (async () => {
+        check(handle && size === build.rom_bytes, "The running ROM size differs from its build identity.");
+        // Slice copies the exact ROM bytes at the pointer given to Binjgb.
+        const rom = module.HEAP8.slice(data, data + size);
+        check(rom.byteLength === size, "The running ROM could not be read back from Binjgb.");
+        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", rom));
+        const hex = Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+        check(hex === build.rom_sha256, "The running ROM SHA-256 differs from its linked symbol record.");
+        if (run !== current || run.failed) return;
+        run.verified = true;
+        for (const snapshot of run.awaiting.splice(0)) present(snapshot);
+      })().catch(error => fail(run, error));
+      return handle;
+    };
+
+    module._emulator_run_until_f64 = function (handle, ...args) {
+      let result = runUntil.call(this, handle, ...args);
+      const run = current;
+      if (run?.handle === handle && !run.failed) {
+        try {
+          const settledFrame = watchFrame(run, module, build, result & newFrame);
+          if (handoffClock?.run === run) {
+            result &= ~audioBufferFull;
+            // The web runtime's runUntil loop returns on this flag after uploading the frame.
+            if (settledFrame) result |= untilTicks;
+          }
+        } catch (error) {
+          fail(run, error);
+        }
+      }
+      return result;
+    };
+
+    setInterval(() => {
+      const run = current;
+      if (!run || run.failed || !run.verified) return;
+      if (!emulator || emulator.e !== run.handle) {
+        fail(run, new Error("The live emulator stopped. Freight observation ended."));
+      } else if (handoffClock?.run === run && !handoffClock.seeking) {
+        return;
+      } else if (emulator.isRewinding || (emulator.isPaused && handoffClock?.run !== run)) {
+        status("telemetry-hold", "The emulator is paused. Freight telemetry is frozen.");
+      } else if (performance.now() - run.lastSampleAt > staleAfterMs) {
+        status("telemetry-hold", "Waiting for a settled cartridge frame.");
+      }
+    }, 200);
+  }
+
+  const createModule = Binjgb;
+  Binjgb = async (...args) => {
+    const buildReady = metadata().catch(error => {
+      status("telemetry-error", error.message);
+      return null;
+    });
+    const moduleReady = createModule(...args).catch(error => {
+      status("telemetry-error", "The Binjgb runtime could not start.");
+      throw error;
+    });
+    const [module, build] = await Promise.all([moduleReady, buildReady]);
+    if (build) {
+      try {
+        instrument(module, build);
+      } catch (error) {
+        status("telemetry-error", error.message);
+      }
+    }
+    return module;
+  };
+})();

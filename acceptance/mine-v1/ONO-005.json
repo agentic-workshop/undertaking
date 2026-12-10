@@ -1,0 +1,78 @@
+{
+  "feature_id": "ONO-005",
+  "gate": "MINE-PLACEMENT",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Preview and commit, world footprint atomicity, price and capacity checks",
+  "commands": [
+    "make -C <temporary-copy>/mine coverage",
+    "Run the embedded capacity probe using the production validator and paid build API."
+  ],
+  "observations": [
+    "The world fixture snapshots all 1,280 cells for terrain, fixture and ore before each denial. It exercises map bounds, invalid kinds, missing unlock, shaft reservation, occupancy, solid or invalid pads, absent support, no ore, wrong grade, disconnected route, missing base item and recovery-pad reservation. Legal fixtures cover all nine build-menu kinds across placement and paid simulation tests.",
+    "Two-cell arc validation rejects an out-of-range or obstructed capacitor and protects the reserved recovery pad. At (13,8), preview preserved both cells and the revision, the accepted commit wrote the turret upgrade at x=13 and capacitor at x=14 while incrementing the revision exactly once. A blocker at x=14 preserved both turrets, money and revision. The architecture treats travelling sprites as overlays that do not reserve ground.",
+    "The paid simulation fixture checked P_FUNDS and P_OCCUPIED against cash, spent, registry and world. An isolated capacity probe stocked fixture cash and used the paid API to grow the initial registry from three to 24 by building 21 turrets. It used preview and commit at 54 further legally shaped sites and got P_LIMIT every time, with byte-identical SimState and unchanged footprints and revision.",
+    "During an active haul at tick 88, pad orders at (9,8) returned P_OCCUPIED. Cash 38, spent 0, installed rail and the six-unit lift load stayed unchanged. The legal pad build at (11,8) subsequently charged exactly four once. UI assertions observed actionable SHAFT RESERVED, OCCUPIED and research reasons."
+  ],
+  "independent_probe": {
+    "instructions": "Write c_source to the temporary path $probe. Compile from the project root, then run $binary.",
+    "commands": [
+      "cc -std=c99 -O0 -Wall -Wextra -Werror -Imine/src \"$probe\" mine/src/{world,placement,sim,sim_combat,sim_freight,sim_research,fsm}.c -o \"$binary\"",
+      "\"$binary\""
+    ],
+    "c_source": [
+      "#include <assert.h>",
+      "#include <stdint.h>",
+      "#include <stdio.h>",
+      "#include <string.h>",
+      "#include \"sim_internal.h\"",
+      "",
+      "static void placement_probe(void) {",
+      "    const uint8_t rows[] = {4,8,24,40,56};",
+      "    SimState snapshot;",
+      "    unsigned y, x, tested = 0, filled = 0;",
+      "    sim_init(427);",
+      "    mine_sim.cash = 4096;",
+      "    for (y = 0; y < sizeof rows; y++) {",
+      "        for (x = 0; x < WORLD_W; x++) {",
+      "            if (world_place_reason(x, rows[y], B_TURRET, 0) != P_OK) continue;",
+      "            if (sim_state()->machine_count < SIM_MACHINE_CAPACITY) {",
+      "                assert(sim_build_reason(x, rows[y], B_TURRET) == P_OK);",
+      "                assert(sim_build(x, rows[y], B_TURRET) == P_OK);",
+      "                filled++;",
+      "            } else {",
+      "                uint8_t revision = world_render_revision();",
+      "                snapshot = *sim_state();",
+      "                assert(sim_build_reason(x, rows[y], B_TURRET) == P_LIMIT);",
+      "                assert(sim_build(x, rows[y], B_TURRET) == P_LIMIT);",
+      "                assert(!memcmp(&snapshot, sim_state(), sizeof snapshot));",
+      "                assert(world_building(x, rows[y]) == B_NONE && world_render_revision() == revision);",
+      "                tested++;",
+      "            }",
+      "        }",
+      "    }",
+      "    printf(\"capacity built %u, machine cap %u, valid sites declined %u\\n\", filled, sim_state()->machine_count, tested);",
+      "}",
+      "",
+      "int main(void) { placement_probe(); return 0; }"
+    ]
+  },
+  "evidence": [
+    "FEATURES/ONO-005-validate-construction-and-placement-atomically.md",
+    "gates/MINE-PLACEMENT.md",
+    "mine/src/placement.c",
+    "mine/src/world.c",
+    "mine/src/sim.c",
+    "mine/tests/placement_test.c",
+    "mine/tests/sim_test.c",
+    "mine/tests/ui_test.c",
+    "mine/tests/scenarios/interruption_test.c",
+    "acceptance/mine-v1/coverage/test-output/03_placement_test.log",
+    "acceptance/mine-v1/coverage/test-output/10_sim_test.log",
+    "acceptance/mine-v1/coverage/test-output/05_research_test.log",
+    "acceptance/mine-v1/coverage/test-output/11_ui_test.log",
+    "acceptance/mine-v1/coverage/test-output/08_interruption_test.log"
+  ]
+}

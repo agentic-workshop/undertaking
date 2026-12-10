@@ -1,0 +1,53 @@
+{
+  "feature_id": "ONO-013",
+  "gate": "MINE-MODEL",
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent code and evidence reviewer (mine_acceptance)",
+  "verdict": "accepted",
+  "scope": "Executable transition declaration, generated model, runtime and negative trace checks",
+  "commands": [
+    "python3 mine/tools/model/replay.py --check",
+    "python3 mine/tools/fsm_graph.py --check --self-test --manifest <temporary-manifest>",
+    "Run both commands in acceptance/mine-v1/model-snapshots/README.md into a temporary directory and compare checkpoint JSON.",
+    "python3 mine/tools/fsm_graph.py --check --trace acceptance/mine-v1/integration/observed-model.trace"
+  ],
+  "observations": [
+    "The generator and production C consume the same nine-machine declaration. It declares each implementation owner, initial state, events, stable transition IDs, guards, outcomes and cross-machine links. The production stage list also compiles from the declaration.",
+    "The generator verified deterministic graph and manifest output. Its negative fixtures rejected duplicated, dangling, invalid initial, terminal departure, unreachable, conflicting and unknown cross-machine declarations. Trace negatives rejected an unknown transition ID and a wrong resulting state. The model's table fixture queried disallowed events and preserved prior state.",
+    "The archived traced-host replay reproduced byte for byte. Twelve host suites emitted 167,839 production transition records, all consistent with the declared current state, event, actual returned state and ID. It observed 76 of 78 IDs and 95 of 98 expanded edges. The separate table fixture observed all 98 edges in 2,912 queries, including 2,807 denied events.",
+    "Research, construction and pause fixture assertions cover refused state/event combinations. Production tests also assert caller-owned guards through real prerequisite, affordability, cargo and service conditions. The trace checker validates transition observations at the executable table boundary. The scripted scenario assertions verify the retained simulation and UI state that consumes those results.",
+    "The inspector replays joypad input against the production host runtime and exports each live model state. Both checkpoint JSON files reproduced byte for byte. The active capture records seed 51A7 at tick 250 with a returning lift, advancing threat and committed paid rail order. The BEEF seed editor holds the simulation at tick zero. Rendered graph output matches after normalizing the relative source link for the temporary destination.",
+    "All 44 archived replay input hashes match the final working inputs. The exact-ROM pad replay projected 59 distinct expanded model edges from observed emulator state changes. The checker matched all 59 transition records and listed the edges the workload did not visit."
+  ],
+  "runtime_unobserved_edges": [
+    "drill_idle[3]",
+    "threat_destroy_entering[1]",
+    "threat_destroy_retreating[5]"
+  ],
+  "evidence": [
+    "FEATURES/ONO-013-keep-the-runtime-state-machines-graphable.md",
+    "gates/MINE-MODEL.md",
+    "mine/src/fsm.def",
+    "mine/src/fsm.c",
+    "mine/tools/fsm_graph.py",
+    "mine/tools/model/replay.py",
+    "mine/tests/fsm_test.c",
+    "mine/tests/research_test.c",
+    "references/mine-v1-state-machine.md",
+    "acceptance/mine-v1/model/manifest.json",
+    "acceptance/mine-v1/model/runtime.tsv.gz",
+    "acceptance/mine-v1/model/table-fixture.tsv.gz",
+    "acceptance/mine-v1/model/summary.json",
+    "mine/tools/inspect/snapshot.py",
+    "acceptance/mine-v1/model-snapshots/README.md",
+    "acceptance/mine-v1/model-snapshots/active.json",
+    "acceptance/mine-v1/model-snapshots/active.md",
+    "acceptance/mine-v1/model-snapshots/seed-editor.json",
+    "acceptance/mine-v1/model-snapshots/seed-editor.md",
+    "acceptance/mine-v1/integration/native-replay.json",
+    "acceptance/mine-v1/integration/observed-model.trace",
+    "acceptance/mine-v1/integration/model-check.txt"
+  ],
+  "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed"
+}

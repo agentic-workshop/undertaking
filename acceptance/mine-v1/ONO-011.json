@@ -1,0 +1,173 @@
+{
+  "feature_id": "ONO-011",
+  "gate": [
+    "MINE-ROM",
+    "MINE-COVERAGE"
+  ],
+  "build": "mine-v1@r1",
+  "date": "2026-12-10",
+  "scope": "Emulator qualification of the native CGB cartridge",
+  "reviewer": "Codex independent integrated candidate reviewer (mine_candidate_review)",
+  "verdict": "accepted",
+  "cartridge": {
+    "rom": "ono-sendai-mine.gbc",
+    "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+    "bytes": 32768,
+    "gbdk_version_code": "450",
+    "sdcc": "SDCC : z80/sm83/mos6502/mos65c02 TD- 4.5.1 #15267 (Mac OS X ppc)",
+    "cgb_flag": 192,
+    "cart_type": 0,
+    "ram_size_flag": 0,
+    "independent_empty_build_identical": true
+  },
+  "emulator": "2.7.0",
+  "commands": [
+    "make -C mine rom",
+    "make -C mine test art",
+    "make -C mine -j3 qualify",
+    "python3 mine/tools/model/replay.py --check",
+    "python3 mine/tools/replay/playtest.py --check-existing --evidence acceptance/mine-v1",
+    "python3 mine/tools/replay/qualify_rom.py --out acceptance/mine-v1/integration/rom-identity.json"
+  ],
+  "functional_evidence": {
+    "method": "Cold boot, pad-only commands, read-only snapshots using matching link symbols. Independent blind playback on a second cold boot.",
+    "state_checkpoints": 21,
+    "pixel_identical_screens": 20,
+    "observed_scroll_offsets": [
+      0,
+      48
+    ],
+    "distinct_offsets": 49,
+    "viewport_latch_changes": 99,
+    "opening_sale": "Six ore units at tick 109. Revenue 30, fuel 8, wages 4 and closing cash 62.",
+    "scenario": "Refused and cancelled orders preserved cargo and funds. The deep drill lost condition and stopped, then delivered a grade-three sale after repair. All four research purchases and the heavy drill, powered arc and armoured lift were observed."
+  },
+  "state_model": {
+    "production_host_trace": {
+      "records": 167839,
+      "undefined_events": 0,
+      "observed_transition_ids": 76,
+      "transition_ids": 78,
+      "observed_edges": 95,
+      "modeled_edges": 98,
+      "unobserved_edges": [
+        "drill_idle[3]",
+        "threat_destroy_entering[1]",
+        "threat_destroy_retreating[5]"
+      ]
+    },
+    "table_domain": {
+      "records": 2912,
+      "undefined_events": 2807,
+      "observed_transition_ids": 78,
+      "transition_ids": 78,
+      "observed_edges": 98,
+      "modeled_edges": 98,
+      "unobserved_edges": []
+    },
+    "distinct_edges_from_settled_native_samples": 59,
+    "unmapped_sampled_state_changes": [],
+    "constraint": "Several fast transitions can complete in one LCD sample. Host dispatcher events and native settled observations have distinct evidence streams."
+  },
+  "coverage": {
+    "host_executables": 13,
+    "threshold_percent_each": 90,
+    "branches": {
+      "count": 1490,
+      "covered": 1435
+    },
+    "lines": {
+      "count": 2170,
+      "covered": 2161
+    },
+    "fault_check": "Suppressing the steam interruption in a temporary production build failed the loaded-lift state check. Independent line, branch, missing-source and unlisted-source probes each failed as expected."
+  },
+  "stress": {
+    "method": "Full registry and attack reached by public pad with sale-funded construction. Actual frame/register/stack observations in PyBoy.",
+    "active_machines_in_registry": 24,
+    "live_hostiles": 3,
+    "camera_offset": 48,
+    "full_overlap_intervals": {
+      "samples": 18,
+      "p95_lcd_frames": 18,
+      "max_lcd_frames": 18,
+      "histogram": {
+        "16": 3,
+        "17": 12,
+        "18": 3
+      }
+    },
+    "deep_cursor_latency": {
+      "samples": 24,
+      "p95_lcd_frames": 4,
+      "max_lcd_frames": 5,
+      "histogram": {
+        "3": 21,
+        "4": 2,
+        "5": 1
+      }
+    },
+    "peak_frame_oam": 16,
+    "peak_scanline_oam": 10,
+    "fixed_wram_margin_bytes": 756,
+    "sampled_stack_high_water_bytes": 61,
+    "verdicts": {
+      "paid_simultaneous_workload": true,
+      "steady_p95": true,
+      "visible_pad_latency": true,
+      "sprites": true,
+      "work_ram": true,
+      "sampled_map_writes": true
+    }
+  },
+  "timing_note": "One of 104 visible taps took more than six frames to reach its complete reference image. Confirmed seed replacement first changed pixels after four LCD frames and fully settled after eight. All sampled initial responses met the six-frame budget.",
+  "device_status": "Physical Chromatic remains untested under separate ONO-012. Audio and persistence are outside this build.",
+  "accepted_dependencies": [
+    "ONO-004",
+    "ONO-005",
+    "ONO-006",
+    "ONO-007",
+    "ONO-008",
+    "ONO-009",
+    "ONO-010",
+    "ONO-013",
+    "ONO-014"
+  ],
+  "evidence": [
+    "acceptance/mine-v1/integration/rom-identity.json",
+    "acceptance/mine-v1/integration/native-review.md",
+    "acceptance/mine-v1/integration/native-replay.json",
+    "acceptance/mine-v1/integration/independent-input-verification.json",
+    "acceptance/mine-v1/integration/native-contact-sheet.png",
+    "acceptance/mine-v1/integration/observed-model.trace",
+    "acceptance/mine-v1/renderer/probe-results.json",
+    "acceptance/mine-v1/coverage/archive.json",
+    "acceptance/mine-v1/coverage/gate.json",
+    "acceptance/mine-v1/coverage/gate-verification/results.json",
+    "acceptance/mine-v1/model/summary.json",
+    "acceptance/mine-v1/model/manifest.json",
+    "acceptance/mine-v1/model-snapshots/active.md",
+    "acceptance/mine-v1/stress/stress-results.json",
+    "acceptance/mine-v1/stress/stress-raw.json",
+    "acceptance/mine-v1/stress/bottom-full-workload.png"
+  ],
+  "receipt_sha256": {
+    "acceptance/mine-v1/integration/rom-identity.json": "34af761b7c77b0bcc8f727a0f0393a60c9d51e7118aa898b833f4e18c438cb13",
+    "acceptance/mine-v1/integration/native-review.md": "5c9b21cfe893ad5233d2ba20c78d10756628efca834f73bfc183742bc189c125",
+    "acceptance/mine-v1/integration/native-replay.json": "e1e7b1cb05aa6b4050f2c4180035203e960b31f27b171703d926642dd83949dc",
+    "acceptance/mine-v1/integration/independent-input-verification.json": "a02a2e15a37e69107c214fe2e99995e33aa859da0ccb281e6ca9eae2a7ef920e",
+    "acceptance/mine-v1/integration/native-contact-sheet.png": "6e807726a9eb3ddebb3b61a55e20aa3b69fa23d29f4d769daaa08d4483648a32",
+    "acceptance/mine-v1/integration/observed-model.trace": "9a8158de4d4977a5da771986d360d6fc1540d4b7257bb2544e81534872c4c182",
+    "acceptance/mine-v1/renderer/probe-results.json": "bd32b7dff2cb6fbaa774fac90bd9fae4a78af9787a1855e8751ecbe3fb9ce745",
+    "acceptance/mine-v1/coverage/archive.json": "fbc2e560838352f097aee700882594ec737449aadf0ef113c2690022dc1137de",
+    "acceptance/mine-v1/coverage/gate.json": "54fb5bcafff2d6d11840688d2ef113fd953c2133a635d4826c63d3cc07462c02",
+    "acceptance/mine-v1/coverage/gate-verification/results.json": "8675f928e8c10530712a5a6a04fd42629a4affd450d15584852fa7d732602766",
+    "acceptance/mine-v1/model/summary.json": "1baee93012b95e85a103452f2963d78e8158a27543b9e7458c5c85d5096720e0",
+    "acceptance/mine-v1/model/manifest.json": "ee493eab48d8887793b9a91e43f333a279916e579ff88b2014b2e51ce2c957bc",
+    "acceptance/mine-v1/model-snapshots/active.md": "2e44ce9fdeab3b24be21a18414b1d63ee2722880864e6dde5481826364230c6e",
+    "acceptance/mine-v1/stress/stress-results.json": "495dc3a6bfa4ed24e9e8e4b599328727b4661c5483bacf7e57218dd86ff9e41d",
+    "acceptance/mine-v1/stress/stress-raw.json": "edc1cfbe03b1d793772012b501cc13f3e1e6d9a1627b0c14cfa7f1c70ac09c5d",
+    "acceptance/mine-v1/stress/bottom-full-workload.png": "4476f0abc366a2e783d016ea414b5e484ca8b4563cd315a41089f8c6ca0c4d31"
+  },
+  "review_result": "Independent review verified all 16 supporting receipt hashes, the source input manifest and the exact cartridge, the native input and pixel replay, the model and coverage results, and the occupied-mine stress test. Emulator candidate accepted."
+}

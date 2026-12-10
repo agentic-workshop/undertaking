@@ -1,0 +1,33 @@
+{
+  "feature_id": "ONO-015",
+  "gate": "MINE-LIVE-FREIGHT",
+  "verdict": "accepted",
+  "date": "2026-12-10",
+  "reviewer": "Codex independent integration agent (freight_validation) and Codex in-app browser verification",
+  "build": "Browser companion to mine-v1@r1",
+  "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+  "commands": [
+    "node mine/tests/preview/live-replay.mjs",
+    "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-include=**/freight-tracker.js mine/tests/preview/freight-tracker.test.js",
+    "python3 -B -m unittest discover -s mine/tests/preview -p 'test_*.py'",
+    "make -C mine coverage"
+  ],
+  "observations": [
+    "The Binjgb replay receipt reproduced byte-for-byte on an independent rerun. The actual ROM, live JS telemetry, tracker, UI and state diagram shared one emulator instance.",
+    "The in-app window at 1280 by 720 showed the entire mine including the HUD, controls and the six-node graph side by side. During play the drill held two ore at tick 18. The gallery cart held six ore at tick 66. The sale receipt recorded six units at five credits each on tick 109.",
+    "Opening Site Orders changed the live status to Mine held; B returned to Cartridge live. Expanding Machine state graph showed the live truck Away, with freight receipt retained, then truck_return at tick 131. Follow next load rearmed the tracker and focus returned to the canvas.",
+    "At 569 CSS pixels the canvas measured 320 by 288. The route and expanded state diagram occupied the adjacent column at x=370. Document width was 569 pixels. The ordinary viewport was restored after verification.",
+    "The six tracker scenarios passed with 100% line and 96.74% branch coverage for freight-tracker.js. Two symbol-record tests passed. The native C inventory retained 99.59% executable line coverage and 96.31% branch coverage.",
+    "The replay reports eight transitions, 1777 coherent snapshots, zero memory writes and 90 frames held inside Mine Status. The receipt survived later ticks and cleared on new shift."
+  ],
+  "limits": [
+    "Settled state sampling can omit intermediate internal states and self-transitions. When same-grade ore mixes, the tracker displays quantities it can establish as bounds."
+  ],
+  "evidence": [
+    "acceptance/live-freight/live-replay.json",
+    "acceptance/live-freight/automated-replay.md",
+    "mine/tests/preview/freight-tracker.test.js",
+    "mine/tests/preview/test_symbols.py"
+  ],
+  "replay_sha256": "01edc8191ec563ea27d9440002c6bc06d1345110de9a849d18f31cd75c6f1d6e"
+}

@@ -1,0 +1,95 @@
+#ore-overlay {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ore-marker {
+  --marker-ink: #baffc8;
+  --marker-fill: #9bffc526;
+  --marker-edge: #baffc87a;
+  position: absolute;
+  width: 5%;
+  height: calc(100% / 18);
+  color: var(--marker-ink);
+}
+
+.ore-marker::after {
+  position: absolute;
+  inset: 0 0 1px;
+  border: 1px solid var(--marker-edge);
+  background: var(--marker-fill);
+  content: "";
+}
+
+.ore-marker::before {
+  position: absolute;
+  inset: auto 0 1px;
+  z-index: 1;
+  height: clamp(1px, .4cqi, 2px);
+  background: currentColor;
+  box-shadow: 0 0 0 1px #081611;
+  content: "";
+}
+
+.ore-marker-amount {
+  position: absolute;
+  inset-block-start: 50%;
+  right: calc(100% + 2px);
+  transform: translateY(-50%);
+  min-width: 1.25em;
+  padding: 0 .2em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: #0a1713;
+  box-shadow: 0 0 0 1px #081611;
+  font: 700 clamp(10px, 3.5cqi, 14px)/1.15 var(--mono);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ore-marker[data-side="right"] .ore-marker-amount {
+  left: calc(100% + 2px);
+  right: auto;
+}
+
+.ore-marker[data-row="top"] .ore-marker-amount {
+  inset-block-start: 0;
+  transform: none;
+}
+
+.ore-marker[data-row="bottom"] .ore-marker-amount {
+  inset-block: auto 0;
+  transform: none;
+}
+
+.ore-marker[data-state="uncertain"] {
+  --marker-ink: #ffdb9f;
+  --marker-fill: #ffd58226;
+  --marker-edge: #ffdb9f8c;
+}
+
+.ore-marker[data-state="uncertain"] .ore-marker-amount,
+.ore-marker[data-presentation="site"] .ore-marker-amount {
+  border-style: dashed;
+}
+
+@container (max-width: 150px) {
+  .ore-marker[data-holder="truck"] .ore-marker-amount {
+    inset-block: auto calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ore-marker[data-holder="truck"][data-row="top"] .ore-marker-amount {
+    inset-block: calc(100% + 2px) auto;
+  }
+}
+
+#ore-location {
+  margin: 7px 0 0;
+  color: var(--cream);
+  font: 500 clamp(11px, 1vw, 13px)/1.35 var(--mono);
+}

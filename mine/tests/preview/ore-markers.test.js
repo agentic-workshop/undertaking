@@ -1,0 +1,224 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const { project, attach } = require("../../tools/preview/ore-markers");
+
+function stage(id, quantity = 6, quantityMax = quantity, state = "active") {
+  return { id, quantity, quantityMax, state };
+}
+
+function sprite(tile, x, y) {
+  return { tile, x: x * 8, y: y * 8 };
+}
+
+function sample(stages) {
+  return {
+    status: "tracking",
+    load: { source: { slot: 1, x: 7, y: 8 }, tier: 1, quantity: 6 },
+    stages,
+    snapshot: {
+      ui: { scroll: 0, mode: 1, interaction: 0 },
+      display: { scrollY: 0, windowY: 128, windowX: 7, lcdControl: 0xe3, sprites: [] },
+      machines: [{ x: 8, y: 8, kind: 1, tier: 1 }, { x: 7, y: 8, kind: 6, tier: 1 }],
+      carts: [{ x: 8, y: 8, tier: 1, target: 1, load: 6 }],
+      lift: { y: 7, load: 6, tier: 1 },
+    },
+  };
+}
+
+function coordinates(result) {
+  return result.markers.map(({ id, x, y, worldX, worldY }) => [id, x, y, worldX, worldY]);
+}
+
+test("marks the source drill by its verified slot, kind, grade and cell", () => {
+  const view = sample([stage("drill", 2), stage("cart", 6, 6, "complete")]);
+  const { display, machines } = view.snapshot;
+  display.sprites = [sprite(4, 8, 8), sprite(7, 7, 8)];
+  const result = project(view);
+  assert.deepEqual(coordinates(result), [["drill", 56, 64, 7, 8]]);
+  assert.equal(result.description, "Source drill · 2 ore.");
+  assert.equal(result.markers[0].presentation, "sprite");
+
+  display.sprites.pop();
+  assert.equal(project(view).markers[0].presentation, "site");
+  for (const replacement of [undefined, { kind: 5 }, { tier: 2 }, { x: 8 }, { y: 9 }]) {
+    machines[1] = replacement && { x: 7, y: 8, kind: 6, tier: 1, ...replacement };
+    const unavailable = project(view);
+    assert.deepEqual(unavailable.markers, []);
+    assert.match(unavailable.description, /location unavailable/);
+  }
+});
+
+test("projects the actual cart and lift sprites while their logical positions update", () => {
+  const view = sample([stage("cart")]);
+  const { carts, display, lift } = view.snapshot;
+  display.sprites = [sprite(9, 9, 8), sprite(11, 10, 7), sprite(9, 10, 10), sprite(24, 8, 8)];
+  assert.deepEqual(coordinates(project(view)), [["cart", 72, 64, 9, 8]]);
+  display.sprites[0] = sprite(9, 8, 8);
+  assert.deepEqual(coordinates(project(view)), [["cart", 64, 64, 8, 8]]);
+
+  const cart = carts[0];
+  for (const replacement of [{ y: 24 }, { tier: 2 }, { target: 2 }, { load: 0 }]) {
+    carts[0] = { ...cart, ...replacement };
+    assert.equal(project(view).markers.length, 0);
+  }
+
+  view.stages = [stage("lift")];
+  lift.y = 6;
+  assert.deepEqual(coordinates(project(view)), [["lift", 80, 56, 10, 7]]);
+  display.sprites[1] = sprite(13, 10, 6);
+  assert.deepEqual(coordinates(project(view)), [["lift", 80, 48, 10, 6]]);
+  display.sprites[1] = sprite(13, 9, 6);
+  assert.match(project(view).description, /waiting for the mine view/);
+});
+
+test("the wrapped camera, actual window edge and hardware display control gate markers", () => {
+  const view = sample([stage("cart")]);
+  const { display, ui, carts } = view.snapshot;
+  view.load.source.y = 40;
+  carts[0].y = 40;
+  assert.match(project(view).description, /below the view/);
+  ui.scroll = 32;
+  display.sprites = [sprite(9, 8, 8)];
+  assert.deepEqual(coordinates(project(view)), [["cart", 64, 64, 8, 40]]);
+
+  ui.scroll = 36;
+  ui.interaction = 1;
+  display.windowY = 40;
+  display.sprites = [sprite(9, 8, 4)];
+  assert.match(project(view).description, /waiting for the mine view/);
+  display.scrollY = 32;
+  assert.equal(project(view).markers[0].labelRow, "bottom");
+  ui.interaction = 5;
+  display.windowY = 0;
+  assert.match(project(view).description, /behind the cartridge menu/);
+  assert.equal(project(view).markers.length, 0);
+
+  ui.scroll = 40;
+  ui.interaction = 0;
+  display.windowY = 128;
+  display.scrollY = 64;
+  display.sprites = [sprite(9, 8, 0)];
+  assert.equal(project(view).markers[0].labelRow, "top");
+  for (const field of [{ windowY: 136 }, { lcdControl: 0x63 }, { windowX: 8 }]) {
+    view.snapshot.display = { ...display, ...field };
+    assert.equal(project(view).markers.length, 0);
+  }
+  delete view.snapshot.display;
+  assert.equal(project(view).markers.length, 0);
+
+  view.snapshot.display = display;
+  ui.scroll = 41;
+  display.scrollY = 72;
+  display.sprites = [];
+  assert.match(project(view).description, /above the view/);
+});
+
+test("does not mistake a wrapped camera return for its old window", () => {
+  const view = sample([stage("drill")]);
+  const { ui, display } = view.snapshot;
+  display.windowY = 40; // The preceding context window at camera offset 32.
+  assert.equal(project(view).markers.length, 0);
+  display.windowY = 128;
+  assert.deepEqual(coordinates(project(view)), [["drill", 56, 64, 7, 8]]);
+
+  ui.mode = 2;
+  display.windowY = 72;
+  assert.equal(project(view).markers.length, 1);
+  for (const mode of [3, 4]) {
+    ui.mode = mode;
+    display.windowY = 80;
+    assert.equal(project(view).markers.length, 1);
+  }
+});
+
+test("split and uncertain quantities get separate labels at the hook and truck", () => {
+  const view = sample([stage("crane", 4, 4, "split"), stage("truck", 1, 2, "unknown")]);
+  view.snapshot.display.sprites = [sprite(29, 15, 4), sprite(32, 16, 4), sprite(0, 11, 4)];
+  const result = project(view);
+  assert.deepEqual(coordinates(result), [["crane", 120, 32, 15, 4], ["truck", 128, 32, 16, 4]]);
+  assert.deepEqual(result.markers.map(marker => [marker.labelSide, marker.amount, marker.uncertain]),
+    [["left", "4", false], ["right", "1–2", true]]);
+  assert.match(result.description, /Crane hook · 4 ore\. Truck · 1–2 ore \(uncertain\)/);
+
+  view.snapshot.display.sprites.shift();
+  const pendingCraneSprite = project(view);
+  assert.deepEqual(coordinates(pendingCraneSprite), coordinates(result));
+  assert.equal(pendingCraneSprite.markers[0].presentation, "site");
+  assert.match(pendingCraneSprite.description, /Crane hook · 4 ore · machine site/);
+
+  view.stages = [stage("crane", 0, 2, "unknown"), stage("truck", 0, 0, "complete")];
+  assert.equal(project(view).markers[0].amount, "0–2");
+  assert.equal(project(view).markers.length, 1);
+});
+
+test("a selected intermediate at a shared frame can identify a visible machine site", () => {
+  const view = sample([stage("crane")]);
+  view.step = { state: "held", sharedFrame: true, edge: { from: "lift", to: "crane" } };
+  assert.equal(project(view).markers[0].presentation, "site");
+  assert.match(project(view).description, /shared frame at the machine site/);
+  view.stages = [stage("truck")];
+  assert.equal(project(view).markers.length, 0);
+  view.step.edge = { from: "crane", to: "truck" };
+  assert.equal(project(view).markers[0].presentation, "site");
+  view.step.sharedFrame = false;
+  assert.equal(project(view).markers.length, 0);
+});
+
+test("sales, passed holders, telemetry gaps and a new follow never leave a false marker", () => {
+  const view = sample([stage("crane", 4, 4, "complete"), stage("sale", 2)]);
+  view.snapshot.display.sprites = [sprite(29, 15, 4), sprite(32, 16, 4)];
+  assert.deepEqual(project(view).markers, []);
+  view.status = "complete";
+  assert.equal(project(view).description, "All 6 ore sold.");
+  assert.equal(project(view).markers.length, 0);
+  for (const status of ["lost", "offline"]) {
+    view.status = status;
+    assert.equal(project(view).description, "Ore location unavailable.");
+    assert.equal(project(view).markers.length, 0);
+  }
+  assert.equal(project({ status: "waiting" }).description, "");
+  assert.deepEqual(project({ status: "tracking" }).markers, []);
+  assert.equal(project({ status: "tracking" }).description, "Ore location unavailable.");
+});
+
+test("the renderer preserves positioned nodes and clears them on follow-next", () => {
+  class Element {
+    style = {};
+    dataset = {};
+    textContent = "";
+    children = [];
+    append(child) { this.children.push(child); }
+    replaceChildren(...children) { this.children = children; }
+  }
+
+  const overlay = new Element();
+  const location = new Element();
+  const document = {
+    getElementById: id => id === "ore-overlay" ? overlay : location,
+    createElement: () => new Element(),
+  };
+  const window = new EventTarget();
+  const render = detail => window.dispatchEvent(new CustomEvent("mine:freight", { detail }));
+  attach(document, window);
+
+  const view = sample([stage("crane", 1, 4, "unknown")]);
+  view.snapshot.display.sprites = [sprite(29, 15, 4)];
+  render(view);
+  const [marker] = overlay.children;
+  assert.equal(marker.className, "ore-marker");
+  assert.equal(marker.style.left, "75%");
+  assert.equal(parseFloat(marker.style.top), 32 / 144 * 100);
+  assert.equal(marker.dataset.quantity, 1);
+  assert.equal(marker.dataset.quantityMax, 4);
+  assert.equal(marker.dataset.state, "uncertain");
+  assert.equal(marker.children[0].textContent, "1–4");
+  assert.equal(overlay.style.clipPath, `inset(0 0 ${16 / 144 * 100}% 0)`);
+  assert.equal(location.hidden, false);
+  render(view);
+  assert.equal(overlay.children[0], marker);
+  render({ status: "waiting" });
+  assert.equal(location.hidden, true);
+  assert.equal(overlay.children.length, 0);
+});

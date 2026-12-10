@@ -1,0 +1,29 @@
+{
+  "feature_id": "ONO-016",
+  "gate": "MINE-HANDOFF-STEP",
+  "date": "2026-12-10",
+  "verdict": "accepted",
+  "reviewer": "Codex independent integration agent (handoff_verify) and Codex in-app browser review",
+  "rom_sha256": "f8b2a6d86377399aed1d20d551a5fcdc6abc9b0b6f165426593b9631ffae26ed",
+  "evidence": [
+    "acceptance/handoff-view/handoff-replay.json",
+    "acceptance/handoff-view/live-regression.json",
+    "acceptance/handoff-view/automated-replay.md"
+  ],
+  "receipt_hashes": {
+    "handoff-replay.json": "f78809d3fbd3dd775274712950523c1b82328194a0ff6eb0177d3ab4b9a1a9e9",
+    "live-regression.json": "50381b2e3ef73aa96bc1896200e9539fc7b42fc86ba3a06c4e8f1fa43ecb3606",
+    "automated-replay.md": "52e1cdcbb18bfa47d71de7054b39786e6e0658ebda2c9279036f3fe3a1cab742"
+  },
+  "observations": [
+    "Two cold native browser-emulator replays reproduced their archive receipts byte for byte. Handoff playback checked eight stops, the unchanged clock and framebuffer while held, the default live preview, menu clipping, offscreen holders, a new seed, seeking cancellation and fresh telemetry after timeout.",
+    "In the in-app browser the screen highlight and graph identified the source drill with two ore at tick 18, the cart with six ore at tick 65 and the lift with six at tick 87. Both a pointer click and the Enter key stepped the shipment.",
+    "The two steps at tick 98 used one native picture. The first showed six at the crane. The next showed two mint markers with the caption Crane hook \u00b7 4 ore. Truck \u00b7 2 ore. The graph displayed exactly those amounts. The receipt at tick 109 showed 6 ore \u00d7 $5 = $30. The markers cleared, and Resume live restored the live cartridge status.",
+    "A fresh visible in-app tab was left paused at the source drill for the player.",
+    "Fourteen preview unit cases and two symbol checks passed. Freight tracking and marker projection together measured 100% lines and 97.15% branches. The qualified cartridge retains 99.59% executable lines and 96.31% branches."
+  ],
+  "design_notes": [
+    "The crane discharge and first truck batch occur between the same two rendered game frames. Step mode exposes the two custody changes on that one native image and labels them accordingly.",
+    "Handoff mode runs in the browser preview using the qualified cartridge."
+  ]
+}
