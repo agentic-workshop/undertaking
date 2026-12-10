@@ -11,7 +11,7 @@ static void check_material_and_accounts(const SimState *state) {
     for (unsigned i = 0; i < state->machine_count; ++i) buffered += state->machines[i].ore;
     for (unsigned i = 0; i < SIM_CART_COUNT; ++i) buffered += state->carts[i].load;
     assert(state->extracted == state->sold + buffered);
-    assert(SIM_START_CASH + state->revenue ==
+    assert(SIM_START_CASH + state->revenue + state->salvage ==
            (unsigned)state->cash + state->fuel_paid + state->wages_paid + state->spent);
 }
 

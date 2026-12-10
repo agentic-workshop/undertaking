@@ -37,3 +37,13 @@ Use a second cold boot to replay the recorded input timeline. This verifier neve
 ```
 
 Historical Mine v1 receipts remain in `acceptance/mine-v1/`. Their fixed input and checkpoint format is still supported by the verifier when given the matching cartridge and symbols.
+
+The enrichment cartridge adds five cold-boot replays under `build/playtest/features/`. Each replay records the capture and state checkpoints, then a second cold boot reproduces their exact LCD pixels, OAM and settled state from the archived pad timeline. The replay checks the same-build symbol file and transition manifest hashes.
+
+- `living-strata` compares two seeds and a same-seed revisit, verifies movement in the native ambient sprites and checks that a panel freezes the field.
+- `defence` uses paid turret and Arc orders to record aim, visible shot travel, impact, target damage and return to rest.
+- `minerals` surveys and ships both distinctive deposits, measures their cutting behaviour and samples LCD-safe Foxfire pattern writes.
+- `steam-and-investment` checks operating accounts, research, installation, salvage and the player-paid recovery of damaged exposed steam plant.
+- `track-and-tunnels` follows both drills on the shared track to paid sales, then uses staggered excavation and a second shipment at an arbitrary depth.
+
+For one enrichment fixture, call `enrichment.py --expected-sha256 <sha256> --feature <name> --out <directory>` using the same PyBoy interpreter. Without `--feature`, it runs all five fixtures. To check a saved qualification directory against its cartridge use `playtest.py --rom <cartridge> --evidence <directory> --check-existing`.

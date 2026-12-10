@@ -2,11 +2,15 @@
 #define MINE_SIM_H
 
 #include <stdint.h>
+#include "banking.h"
 #include "world.h"
 #include "fsm.h"
 
-#define SIM_CART_COUNT WORLD_LEVEL_COUNT
+#define SIM_CART_COUNT 4u
+#define SIM_CART_UNASSIGNED_Y WORLD_H
 #define SIM_ENEMY_CAPACITY 3
+#define SIM_DEFENCE_LOCK_MASK 3u
+#define SIM_DEFENCE_CONTACT_SHIFT 2u
 #define SIM_MACHINE_CAPACITY 24
 #define SIM_CART_CAPACITY 6
 #define SIM_LIFT_CAPACITY SIM_CART_CAPACITY
@@ -43,6 +47,8 @@ typedef enum {
 } SimPhase;
 
 typedef struct {
+    /* Defences use connected for a one-based threat slot. During impact its high
+     * bits hold the contact column and tier holds the contact row. */
     uint8_t x, y, kind, hp, max_hp, timer, ore, powered, tier, phase, connected;
 } SimMachine;
 
@@ -69,6 +75,8 @@ typedef struct {
     SimCart carts[SIM_CART_COUNT];
     SimLift lift;
     SimEnemy enemies[SIM_ENEMY_CAPACITY];
+    uint16_t salvage;
+    uint8_t drill_basis[SIM_MACHINE_CAPACITY];
 } SimState;
 
 void sim_init(uint16_t seed);
@@ -80,14 +88,21 @@ void sim_tick_with_services(uint8_t steam_available, uint8_t freight_available,
 uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind);
 uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind);
+uint8_t sim_retire_drill(uint8_t x, uint8_t y);
+uint8_t sim_retire_drill_reason(uint8_t x, uint8_t y);
+uint8_t sim_retire_drill_value(uint8_t x, uint8_t y);
 uint8_t sim_repair(uint8_t x, uint8_t y);
 uint8_t sim_repair_reason(uint8_t x, uint8_t y);
-uint8_t sim_research(uint8_t research);
-uint8_t sim_research_reason(uint8_t research);
+uint8_t sim_research(uint8_t research) MINE_BANKED;
+uint8_t sim_research_reason(uint8_t research) MINE_BANKED;
 /* Base prices for callers that do not have a construction site. */
 uint8_t sim_build_cost(uint8_t kind);
 uint8_t sim_repair_cost(uint8_t x, uint8_t y);
-uint8_t sim_research_cost(uint8_t research);
+/* Common steam supplied per firing tick at this construction depth. */
+uint8_t sim_boiler_rating(uint8_t y);
+uint8_t sim_research_cost(uint8_t research) MINE_BANKED;
+uint8_t sim_ore_price(uint8_t tier);
+uint16_t sim_investment_cash(void);
 const SimMachine *sim_machine_at(uint8_t x, uint8_t y);
 const SimState *sim_state(void);
 

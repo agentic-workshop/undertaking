@@ -1,12 +1,14 @@
 #include "ui.h"
+#include "minerals.h"
 #include "sim.h"
 
 #define SCROLL_MAX (WORLD_H - UI_VIEW_ROWS)
 #define VISIBLE_OPTIONS (UI_MENU_MAX_ROWS - 2u)
 #define DETAIL_COLUMN 17u
 
-enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR };
+enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL };
 enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE };
+enum { NUMBER_PLAIN, NUMBER_PRICE, NUMBER_CREDIT };
 
 typedef struct {
     uint8_t id, cost, reason;
@@ -22,8 +24,17 @@ static const char *const research_labels[SIM_RESEARCH_COUNT] = {
 static const uint8_t research_unlocks[SIM_RESEARCH_COUNT] = {
     B_FAST_CART, B_HEAVY_DRILL, B_ARMOURED_LIFT, B_ARC
 };
+static const char *const research_effects[SIM_RESEARCH_COUNT] = {
+    "CART TICKS/CELL 4 TO 3", "DRILL CYCLE 18 TO 14T",
+    "1 LESS DAMAGE IF ABOVE 1", "TURRET SHOTS ADD 1 DAMAGE"
+};
+static const char *const equipment_effects[SIM_RESEARCH_COUNT] = {
+    "FAST CART 2 TICKS/CELL", "HEAVY DRILL GRADES 1-3",
+    "LIFT 32 HP / 1 TICK/ROW", "ARC RANGE 8 / 3 STEAM"
+};
 static const char *const terrain_labels[TERRAIN_COUNT] = {
-    "AIR", "ROCK", "GRADE 1 ORE", "GRADE 2 ORE", "GRADE 3 ORE", "SHAFT", "SURFACE"
+    "AIR", "ROCK", "IRONSTONE", "COPPER ORE", "VIOLET ORE", "SHAFT", "SURFACE",
+    "CLEAVABLE COPPER", "FOXFIRE"
 };
 static const char *const dispatch_labels[] = { "ECONOMY", "RESEARCH", "SURFACE" };
 
@@ -33,7 +44,7 @@ static char text[UI_MENU_WIDTH + 1u];
 static uint8_t text_length;
 static uint8_t context_selection, pause_selection, seed_digit;
 static uint16_t draft_seed, seed_sequence;
-static Order site_orders[4], build_orders[6];
+static Order site_orders[6], build_orders[6];
 static uint8_t site_count, build_count;
 
 static void interaction(uint8_t event)
@@ -65,7 +76,7 @@ static void focus_surface(void)
     update_scroll(0);
 }
 
-void ui_init(void)
+void ui_init(void) MINE_BANKED
 {
     ui.mode = mine_fsm_initial(MINE_FSM_MODE);
     ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
@@ -80,15 +91,17 @@ void ui_init(void)
     mode(MINE_MODE_START);
 }
 
-bool ui_paused(void)
+bool ui_paused(void) MINE_BANKED
 {
     return ui.mode != MINE_MODE_ACTIVE || ui.interaction != MINE_INTERACTION_FIELD;
 }
 
+#ifndef MINE_BANKED_ROM
 const char *ui_notice(void)
 {
     return notice;
 }
+#endif
 
 static void move_cursor(uint8_t pressed)
 {
@@ -183,6 +196,9 @@ static void add_order(Order *order, uint8_t kind)
     } else if (kind == ORDER_REPAIR) {
         order->cost = sim_repair_cost(ui.x, ui.y);
         order->reason = sim_repair_reason(ui.x, ui.y);
+    } else if (kind == ORDER_SELL_DRILL) {
+        order->cost = sim_retire_drill_value(ui.x, ui.y);
+        order->reason = sim_retire_drill_reason(ui.x, ui.y);
     }
 }
 
@@ -196,14 +212,7 @@ static bool is_truck(void)
     return ui.x == WORLD_TRUCK_X && ui.y == WORLD_SURFACE_Y;
 }
 
-static bool is_gallery_pad(void)
-{
-    return ui.x >= WORLD_GALLERY_LEFT && ui.x <= WORLD_GALLERY_RIGHT &&
-           ui.x != SHAFT_X && world_is_service_row(ui.y) &&
-           world_terrain(ui.x, ui.y) == TERRAIN_AIR;
-}
-
-static void build_palette(bool gallery, bool unlit)
+static void build_palette(bool gallery, bool unlit, BuildingKind rail)
 {
     bool shaft_neighbor = ui.x == SHAFT_X - 1u || ui.x == SHAFT_X + 1u;
     if (ui.y == WORLD_SURFACE_Y) {
@@ -213,30 +222,32 @@ static void build_palette(bool gallery, bool unlit)
         add_order(&build_orders[build_count++], B_TURRET);
     } else if (gallery) {
         uint8_t tier = world_ore_tier(ui.x, ui.y);
-        bool recovery_drill = ui.y == WORLD_FIRST_LEVEL_Y && ui.x == WORLD_BACKUP_DRILL_X;
-        bool recovery_route = recovery_drill || (ui.y == WORLD_FIRST_LEVEL_Y && ui.x == SHAFT_X + 1u);
-        if (!recovery_drill) add_order(&build_orders[build_count++], B_RAIL);
+        bool recovery_drill = ui.x == WORLD_BACKUP_DRILL_X && ui.y == world_recovery_y();
+        bool recovery_route = recovery_drill || (ui.x == SHAFT_X + 1u && ui.y == world_recovery_y());
+        if (!rail && !recovery_drill) add_order(&build_orders[build_count++], B_RAIL);
         if (tier == 1u) add_order(&build_orders[build_count++], B_DRILL);
         if (!recovery_route) add_order(&build_orders[build_count++], B_TURRET);
-        if (!unlit && !world_has_lamp(ui.x, ui.y))
+        if (!rail && !unlit && !world_has_lamp(ui.x, ui.y))
             add_order(&build_orders[build_count++], B_LAMP);
         if (tier) add_order(&build_orders[build_count++], B_HEAVY_DRILL);
         if (!recovery_route) add_order(&build_orders[build_count++], B_BOILER);
+        if (!rail && recovery_drill) add_order(&build_orders[build_count++], B_RAIL);
     }
 }
 
 static void site_palette(void)
 {
     BuildingKind kind = world_building(ui.x, ui.y);
+    BuildingKind rail = world_rail_kind(ui.x, ui.y);
     const SimMachine *machine = sim_machine_at(ui.x, ui.y);
-    bool gallery = is_gallery_pad();
+    bool gallery = world_is_gallery_pad(ui.x, ui.y);
     bool unlit = gallery && !world_is_lit(ui.x, ui.y);
 
     site_count = 0;
     build_count = 0;
     if (world_shaft_frontier(ui.x, ui.y)) {
         add_order(&site_orders[site_count++], B_SINK);
-    } else if (world_tunnel_frontier(ui.x, ui.y)) {
+    } else if (world_tunnel_face(ui.x, ui.y)) {
         add_order(&site_orders[site_count++], B_TUNNEL);
     } else {
         if ((machine && machine->hp < machine->max_hp) ||
@@ -245,20 +256,25 @@ static void site_palette(void)
         if (unlit)
             add_order(&site_orders[site_count++], B_LAMP);
         switch (kind) {
-        case B_RAIL: add_order(&site_orders[site_count++], B_FAST_CART); break;
         case B_DRILL: add_order(&site_orders[site_count++], B_HEAVY_DRILL); break;
         case B_TURRET: add_order(&site_orders[site_count++], B_ARC); break;
+        case B_RAIL:
+        case B_FAST_CART:
         case B_NONE:
             if (is_lift()) {
                 add_order(&site_orders[site_count++], B_ARMOURED_LIFT);
             } else {
-                build_palette(gallery, unlit);
+                build_palette(gallery, unlit, rail);
             }
             break;
         default: break;
         }
+        if (gallery && (rail == B_RAIL || (!rail && kind != B_NONE)))
+            add_order(&site_orders[site_count++], rail == B_RAIL ? B_FAST_CART : B_RAIL);
         if (gallery && kind != B_NONE && !unlit && !world_has_lamp(ui.x, ui.y))
             add_order(&site_orders[site_count++], B_LAMP);
+        if ((kind == B_DRILL || kind == B_HEAVY_DRILL) && !world_ore_remaining(ui.x, ui.y))
+            add_order(&site_orders[site_count++], ORDER_SELL_DRILL);
         if (build_count) add_order(&site_orders[site_count++], ORDER_BUILD);
     }
     add_order(&site_orders[site_count++], ORDER_INFO);
@@ -328,7 +344,7 @@ static void back(void)
     interaction(MINE_INTERACTION_BACK);
 }
 
-uint8_t ui_build_kind(void)
+uint8_t ui_build_kind(void) MINE_BANKED
 {
     if (ui.interaction == MINE_INTERACTION_BUILD || ui.interaction == MINE_INTERACTION_CONFIRM_BUILD)
         return build_orders[ui.selection].id;
@@ -344,8 +360,14 @@ static void commit(void)
     uint8_t reason, kind;
 
     switch (ui.interaction) {
-    case MINE_INTERACTION_CONFIRM_BUILD:
     case MINE_INTERACTION_CONFIRM_SITE:
+        if (site_orders[ui.selection].id == ORDER_SELL_DRILL) {
+            reason = sim_retire_drill(ui.x, ui.y);
+            success = "DRILL SOLD";
+            break;
+        }
+        /* Fall through for site construction orders. */
+    case MINE_INTERACTION_CONFIRM_BUILD:
         kind = ui_build_kind();
         reason = sim_build(ui.x, ui.y, kind);
         if (kind == B_SINK) success = "SHAFT DEEPER";
@@ -434,7 +456,7 @@ static void active_input(uint8_t pressed)
     }
 }
 
-void ui_input(uint8_t pressed)
+void ui_input(uint8_t pressed) MINE_BANKED
 {
     if (!pressed) return;
     notice = "";
@@ -456,7 +478,7 @@ static void pad_to(uint8_t column)
     while (text_length < column) put(" ");
 }
 
-static void number(uint16_t value, bool price)
+static void number(uint16_t value, uint8_t format)
 {
     char digits[6];
     uint8_t index = sizeof digits - 1u;
@@ -466,9 +488,9 @@ static void number(uint16_t value, bool price)
         digits[--index] = '0' + value % 10u;
         value /= 10u;
     } while (value);
-    if (price) {
-        pad_to(UI_MENU_WIDTH - (sizeof digits - index));
-        put("$");
+    if (format != NUMBER_PLAIN) {
+        pad_to(UI_MENU_WIDTH - (sizeof digits - index) - (format == NUMBER_CREDIT));
+        put(format == NUMBER_CREDIT ? "+$" : "$");
     }
     put(&digits[index]);
 }
@@ -476,13 +498,13 @@ static void number(uint16_t value, bool price)
 static void metric(const char *label, uint16_t value)
 {
     put(label);
-    number(value, false);
+    number(value, NUMBER_PLAIN);
 }
 
 static void price_line(const char *label, uint16_t cost)
 {
     put(label);
-    number(cost, true);
+    number(cost, NUMBER_PRICE);
 }
 
 static void seed_line(uint16_t seed)
@@ -557,6 +579,7 @@ static const char *order_label(uint8_t id)
     case ORDER_INFO: return "INFO";
     case ORDER_BUILD: return "BUILD";
     case ORDER_REPAIR: return "REPAIR";
+    case ORDER_SELL_DRILL: return "SELL DRILL";
     default: return building_labels[id];
     }
 }
@@ -569,8 +592,8 @@ static const char *site_label(void)
     if (is_lift()) return "LIFT";
     if (is_truck()) return "TRUCK";
     if (world_shaft_frontier(ui.x, ui.y)) return "SHAFT TIP";
-    if (world_tunnel_frontier(ui.x, ui.y)) return "DIG FACE";
-    if (is_gallery_pad()) return world_is_lit(ui.x, ui.y) ? "GALLERY" : "DARK GALLERY";
+    if (world_tunnel_face(ui.x, ui.y)) return "DIG FACE";
+    if (world_is_gallery_pad(ui.x, ui.y)) return world_is_lit(ui.x, ui.y) ? "GALLERY" : "DARK GALLERY";
     if (ui.y == WORLD_SURFACE_Y) return "SURFACE";
     return terrain_labels[world_terrain(ui.x, ui.y)];
 }
@@ -644,25 +667,29 @@ static void option_line(uint8_t row, uint8_t count)
             put(research_labels[index]);
             pad_to(12u);
             label = building_labels[research_unlocks[index]];
+            if (order->reason == P_OCCUPIED) {
+                put(label);
+                pad_to(UI_MENU_WIDTH - 4u);
+                put("DONE");
+                return;
+            }
         }
         else label = order_label(order->id);
-        if (order->cost) price_line(label, order->cost);
+        if (order->id == ORDER_SELL_DRILL && ui.interaction == MINE_INTERACTION_CONTEXT) {
+            put(label);
+            number(order->cost, NUMBER_CREDIT);
+        } else if (order->cost) price_line(label, order->cost);
         else put(label);
     }
-}
-
-static bool chooses_landing(void)
-{
-    return ui.interaction == MINE_INTERACTION_CONFIRM_SITE && ui_build_kind() == B_TUNNEL &&
-           !world_level_chosen(world_level_index(ui.y));
 }
 
 static void confirm_line(uint8_t row)
 {
     uint8_t id, cost;
     const char *label;
+    bool research = ui.interaction == MINE_INTERACTION_CONFIRM_RESEARCH;
 
-    if (ui.interaction == MINE_INTERACTION_CONFIRM_RESEARCH) {
+    if (research) {
         id = ui.selection;
         cost = sim_research_cost(ui.selection);
         label = research_labels[ui.selection];
@@ -678,16 +705,42 @@ static void confirm_line(uint8_t row)
         put(ui.last_reason == P_OK ? "A CONFIRM    B CANCEL" : denial(id, ui.last_reason));
         return;
     }
+    if (id == ORDER_SELL_DRILL) {
+        switch (row) {
+        case 0: put("SELL DRILL?"); break;
+        case 1: metric("PROCEEDS +$", cost); break;
+        case 2: put("HALF INSTALLED VALUE"); break;
+        }
+        return;
+    }
     switch (row) {
     case 0: put("PLACE ORDER?"); break;
-    case 1: price_line(label, cost); break;
-    case 2: price_line("CURRENT CASH", sim_state()->cash); break;
-    case 3: {
-        uint8_t deep = world_level_y(world_level_index(ui.y));
-        metric("LANDING ", ui.y);
-        metric(" / CLOSES DEPTH ", ui.y == deep ? deep - WORLD_SHALLOW_OFFSET : deep);
+    case 1:
+        if (id == B_BOILER && ui.interaction == MINE_INTERACTION_CONFIRM_BUILD) {
+            put(ui.y == WORLD_SURFACE_Y ? "SHELTERED BOILER " : "EXPOSED BOILER ");
+            number(sim_boiler_rating(ui.y), NUMBER_PLAIN);
+            put(" STEAM");
+            number(cost, NUMBER_PRICE);
+        } else {
+            price_line(label, cost);
+        }
         break;
-    }
+    case 2:
+        if (research) put(equipment_effects[id]);
+        else price_line("CURRENT CASH", sim_state()->cash);
+        break;
+    case 3:
+        if (research) {
+            put(research_effects[id]);
+        } else {
+            metric("TWO HIGH / DEPTH ", ui.y);
+        }
+        break;
+    case 4:
+        id = research_unlocks[id];
+        put(building_labels[id]);
+        price_line(" BASE", sim_build_cost(id));
+        break;
     }
 }
 
@@ -697,34 +750,113 @@ static void health(uint8_t hp, uint8_t maximum)
     metric("/", maximum);
 }
 
+static void boiler_info(const SimMachine *machine, uint8_t row)
+{
+    if (row == 2u) {
+        put(machine->y == WORLD_SURFACE_Y ? "SURFACE / SHELTERED" : "GALLERY / EXPOSED");
+    } else if (row == 3u) {
+        health(machine->hp, machine->max_hp);
+        pad_to(DETAIL_COLUMN);
+        metric("STEAM ", sim_boiler_rating(machine->y));
+    } else {
+        const SimState *mine = sim_state();
+
+        metric("COAL TICKS ", machine->timer);
+        pad_to(DETAIL_COLUMN);
+        if (!machine->hp) put("DISABLED");
+        else if (!mine->steam_service) put("STEAM CUT");
+        else if (machine->powered) put("FIRING");
+        else if (!machine->timer && mine->demand > mine->power) put("NO COAL");
+        else put("STANDBY");
+    }
+}
+
+static uint8_t survey_floor(void)
+{
+    /* A visible ore tile is surveyed before looking for stock beneath the reticle. */
+    return world_ore_remaining(ui.x, ui.y - 1u) ? ui.y - 1u : ui.y;
+}
+
+static void mineral_line(uint8_t row, uint8_t floor, Terrain kind, const SimMachine *machine)
+{
+    switch (row) {
+    case 0: put(machine ? site_label() : "ORE SURVEY"); break;
+    case 1:
+        metric("X ", ui.x);
+        metric(machine ? " D" : "  DRILL ROW ", floor);
+        if (machine) {
+            put(" ");
+            health(machine->hp, machine->max_hp);
+            metric(" L", machine->ore);
+            put(machine->powered ? " STEAM ON" : " STEAM OFF");
+        }
+        break;
+    case 2: put(terrain_labels[kind]); break;
+    case 3: {
+        uint8_t tier = world_ore_tier(ui.x, floor);
+        metric("GRADE ", tier);
+        metric(" ", world_ore_remaining(ui.x, floor));
+        metric(" LEFT $", sim_ore_price(tier));
+        put("/ORE");
+        break;
+    }
+    case 4:
+        if (kind == TERRAIN_ORE_CLEAVABLE) {
+            metric("HEAVY: ", MINE_CLEAVABLE_HEAVY_QUANTITY);
+            put(" ORE PER CUT");
+        } else if (kind == TERRAIN_ORE_FOXFIRE) {
+            metric("+", MINE_FOXFIRE_STOCK_BONUS);
+            metric(" STOCK / +", MINE_FOXFIRE_EXTRA_TICKS);
+            put(" TICKS");
+        } else {
+            put(kind == TERRAIN_ORE1 ? "DRILL OR HEAVY DRILL" : "NEEDS HEAVY DRILL");
+        }
+        break;
+    }
+}
+
 static void inspect_line(uint8_t row)
 {
     const SimState *mine = sim_state();
     const SimMachine *machine = sim_machine_at(ui.x, ui.y);
-    uint8_t tier = world_ore_tier(ui.x, ui.y);
+    uint8_t floor = survey_floor();
+    Terrain kind = world_ore_kind(ui.x, floor);
 
     if (row == ui_menu_rows() - 1u) {
         put("B BACK");
         return;
     }
+    if (machine && (machine->kind == B_DRILL || machine->kind == B_HEAVY_DRILL) &&
+        !world_ore_remaining(ui.x, ui.y)) {
+        if (row == 2u) {
+            put("SEAM DEPLETED");
+            return;
+        }
+        if (row == 4u) {
+            put(sim_retire_drill_reason(ui.x, ui.y) == P_FREIGHT_PENDING ?
+                "WAIT FOR ORE HAULAGE" : "SELL DRILL IN SITE ORDERS");
+            return;
+        }
+    }
+    if (kind != TERRAIN_ROCK &&
+        (!machine || machine->kind == B_DRILL || machine->kind == B_HEAVY_DRILL)) {
+        mineral_line(row, floor, kind, machine);
+        return;
+    }
+    if (machine && machine->kind == B_BOILER && row >= 2u) {
+        boiler_info(machine, row);
+        return;
+    }
     switch (row) {
     case 0: put(site_label()); break;
     case 1: site_position(); break;
-    case 2:
-        if (tier) {
-            metric("GRADE ", tier);
-            metric(" ORE    ", world_ore_remaining(ui.x, ui.y));
-            put(" REMAINING");
-        } else {
-            put(terrain_labels[world_terrain(ui.x, ui.y)]);
-        }
-        break;
+    case 2: put(terrain_labels[world_terrain(ui.x, ui.y)]); break;
     case 3:
         if (machine) health(machine->hp, machine->max_hp);
         else if (is_lift()) health(mine->lift.hp, mine->lift.max_hp);
         else if (is_truck()) metric("ORE LOAD ", mine->truck_load);
         else if (world_building(ui.x, ui.y) == B_ARC_CAPACITOR) put("PART OF ARC TURRET");
-        else if (is_gallery_pad()) put(world_is_lit(ui.x, ui.y) ? "LIT GALLERY" : "NEEDS A LAMP");
+        else if (world_is_gallery_pad(ui.x, ui.y)) put(world_is_lit(ui.x, ui.y) ? "LIT GALLERY" : "NEEDS A LAMP");
         break;
     case 4:
         if (machine) {
@@ -783,9 +915,9 @@ static void status_line(uint8_t row)
     } else {
         switch (row) {
         case 1:
-            metric("ORE MINED ", mine->extracted);
-            pad_to(DETAIL_COLUMN);
-            metric("SOLD ", mine->sold);
+            metric("ORE SOLD ", mine->sold);
+            pad_to(DETAIL_COLUMN - 1u);
+            metric("SALVAGE $", mine->salvage);
             break;
         case 2:
             metric("ORE SALES $", mine->revenue);
@@ -797,12 +929,16 @@ static void status_line(uint8_t row)
             pad_to(DETAIL_COLUMN);
             metric("ORDERS $", mine->spent);
             break;
-        case 4: metric("TOTAL DEBT $", mine->debt); break;
+        case 4:
+            metric("DEBT $", mine->debt);
+            pad_to(DETAIL_COLUMN);
+            metric("INVEST $", sim_investment_cash());
+            break;
         }
     }
 }
 
-uint8_t ui_menu_rows(void)
+uint8_t ui_menu_rows(void) MINE_BANKED
 {
     uint8_t count;
 
@@ -814,21 +950,23 @@ uint8_t ui_menu_rows(void)
     switch (ui.interaction) {
     case MINE_INTERACTION_INSPECT:
         if (is_lift() || sim_machine_at(ui.x, ui.y)) return UI_MENU_MAX_ROWS;
-        if (is_truck() || world_building(ui.x, ui.y) == B_ARC_CAPACITOR || is_gallery_pad()) return 5u;
+        if (world_ore_remaining(ui.x, survey_floor())) return UI_MENU_MAX_ROWS;
+        if (is_truck() || world_building(ui.x, ui.y) == B_ARC_CAPACITOR || world_is_gallery_pad(ui.x, ui.y)) return 5u;
         return 4u;
     case MINE_INTERACTION_STATUS:
         return UI_MENU_MAX_ROWS;
     case MINE_INTERACTION_CONFIRM_SITE:
-        return chooses_landing() ? 5u : 4u;
-    case MINE_INTERACTION_CONFIRM_BUILD:
+        return ui_build_kind() == B_TUNNEL ? 5u : 4u;
     case MINE_INTERACTION_CONFIRM_RESEARCH:
+        return UI_MENU_MAX_ROWS;
+    case MINE_INTERACTION_CONFIRM_BUILD:
     case MINE_INTERACTION_CONFIRM_REPAIR:
         return 4u;
     default: return 0;
     }
 }
 
-uint8_t ui_menu_style(uint8_t row)
+uint8_t ui_menu_style(uint8_t row) MINE_BANKED
 {
     uint8_t rows = ui_menu_rows();
     uint8_t count, style = 0;
@@ -861,12 +999,12 @@ uint8_t ui_menu_style(uint8_t row)
     return style;
 }
 
-const char *ui_menu_line(uint8_t row)
+const char *ui_menu_line(uint8_t row) MINE_BANKED
 {
     uint8_t count;
-    if (row >= ui_menu_rows()) return "";
     text_length = 0;
     text[0] = '\0';
+    if (row >= ui_menu_rows()) return text;
     count = option_count();
 
     if (ui.mode != MINE_MODE_ACTIVE) session_line(row);

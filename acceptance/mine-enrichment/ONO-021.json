@@ -1,0 +1,38 @@
+{
+  "feature_id": "ONO-021",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "artifact": "references/enrichment/visuals.md",
+  "baseline": "mine-panels@r1",
+  "target": "CGB-only, fixed 32 KiB",
+  "baseline_fixed_rom_free_bytes": 1568,
+  "baseline_fixed_wram_free_bytes": 281,
+  "planned_obj_patterns": 49,
+  "planned_obj_palettes": 7,
+  "planned_maximum_ambient_obj_per_frame": 3,
+  "planned_rom_const_reclamation_bytes": 943,
+  "checks": [
+    "Read accepted native-size source fixtures and index/palette data.",
+    "Read the linked map and traced compact-font, legacy glyph, signed background tile, and object palette callers.",
+    "Specified pattern families, a deterministic stateless visual mix, precedence, panel pause and a seed A/B/A native replay.",
+    "Composed and visually reviewed native-indexed provisional seed 51A7 and 51A8 studies at 160 \u00d7 144 against the panel-era fixture.",
+    "Scoped measurements and new visual evidence to ONO-022 after implementation."
+  ],
+  "evidence_sha256": {
+    "references/enrichment/visuals.md": "a00258eb050a53638665e9979465d9d228001d920620ae736e7fe4252ed00f66",
+    "mine/build/ono-sendai-mine.gbc": "91df14a710e3402166a6c1f2d53c3c3174285416d205f0b9000bdd284b1cd301",
+    "mine/build/ono-sendai-mine.map": "5239adc940f78fe3ae341fc39c3a0033d864700b19c045853d5aa0de048b2bd8",
+    "mine/src/art_assets.h": "48b1c259c2fd5492d58889020ee0e86d3a99d0fbb3ea0d235ccee9a562699ee2",
+    "mine/src/render.c": "2c8e74f4700ee894e36de15ee15381206619a196fdc0b062d33f4d566bb7c263",
+    "mine/tools/art/export.py": "b5b8e338d19f249ca5fb4ec1e1af2481d375105e2c785b2d25aa4decfb3c285b",
+    "mine/assets/reference-motifs.png": "d75a9101430dd4ee3964724e9d7f42d50a567fae5a2479939726dcb2bc8437ee",
+    "mine/assets/review/surface.png": "bfdc4c86cc15706280c78c96eeb7f09abbd7c39ebf441c315b2053ffc59b618e",
+    "mine/assets/review/active-gallery.png": "51f71ee1fea597ab89ede8deaa3607a095bf2b2574b36ca3038eda95cf086e88",
+    "mine/assets/review/threatened-depth.png": "c0ff9c80efa90ee08cfd91f60b5cb1fc2ba6e39a6258bc7f90d618242f58fe1e",
+    "references/enrichment/visual-studies.png": "bde2786aaf03fc5398d12eafc84635ca3f93d2fa80ee5c19a05b45fc4da7a5c1"
+  },
+  "planned_bank0_bg_patterns": 86,
+  "reviewer": "Independent Notespike design reviewer (plan_geology)",
+  "verdict": "accepted",
+  "review": "Verified study and design hashes, seed/stream and cache rules, inventory, precedence, and proposed budgets. Native runtime and full-load verification remain with ONO-022."
+}

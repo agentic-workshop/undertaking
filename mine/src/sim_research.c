@@ -11,18 +11,18 @@ static uint8_t research_flag(uint8_t research)
     }
 }
 
-uint8_t sim_research_cost(uint8_t research)
+uint8_t sim_research_cost(uint8_t research) MINE_BANKED
 {
     switch (research) {
     case SIM_HAULAGE: return 18;
     case SIM_EXTRACTION: return 24;
-    case SIM_ARMOUR: return 34;
-    case SIM_GUNNERY: return 32;
+    case SIM_ARMOUR: return 28;
+    case SIM_GUNNERY: return 28;
     default: return 0;
     }
 }
 
-uint8_t sim_research_reason(uint8_t research)
+uint8_t sim_research_reason(uint8_t research) MINE_BANKED
 {
     uint8_t flag = research_flag(research);
 
@@ -33,7 +33,7 @@ uint8_t sim_research_reason(uint8_t research)
     return P_OK;
 }
 
-uint8_t sim_research(uint8_t research)
+uint8_t sim_research(uint8_t research) MINE_BANKED
 {
     uint8_t reason = sim_research_reason(research);
 

@@ -7,11 +7,13 @@
     freight: "MINE_FSM_FREIGHT",
     drill: "MINE_FSM_DRILL",
     truck: "MINE_FSM_TRUCK",
+    defence: "MINE_FSM_DEFENCE",
   };
   const layouts = {
     freight: { width: 360, height: 129, points: [[53, 23], [180, 23], [307, 23], [307, 103], [180, 103]] },
     drill: { width: 360, height: 150, points: [[53, 23], [180, 23], [307, 23], [70, 124], [290, 124]], hub: [180, 79] },
     truck: { width: 360, height: 76, points: [[90, 38], [270, 38]] },
+    defence: { width: 360, height: 158, points: [[77, 39], [283, 39], [283, 119], [77, 119]] },
   };
 
   function element(tag, className, value = "") {
@@ -42,17 +44,26 @@
 
   function readInstances(sample) {
     const instances = new Map();
+    const dynamicCarts = sample.schema_version >= 3;
     const add = (id, label, type, state, kind = type) => {
       instances.set(id, { id, label, type, state, kind });
     };
     for (const [slot, cart] of sample.carts.entries()) {
-      if (cart.landing) add(`cart:${cart.y}`, `Gallery ${slot + 1} cart`, "freight", cart.phase);
+      if (dynamicCarts) {
+        const assignment = cart.landing ? `row ${cart.y}` : "unassigned";
+        add(`cart:slot:${slot}`, `Cart ${slot + 1} (${assignment})`, "freight", cart.phase);
+      } else if (cart.landing) {
+        add(`cart:${cart.y}`, `Gallery ${slot + 1} cart`, "freight", cart.phase);
+      }
     }
     add("lift", "Shaft lift", "freight", sample.lift.phase);
-    for (const drill of sample.machines) {
-      if (drill.kind === 1 || drill.kind === 6) {
-        const label = drill.kind === 6 ? "Heavy drill" : "Drill";
-        add(`drill:${drill.x},${drill.y}`, `${label} (${drill.x}, ${drill.y})`, "drill", drill.phase, drill.kind);
+    for (const { x, y, kind, phase } of sample.machines) {
+      if (kind === 1 || kind === 6) {
+        const label = kind === 6 ? "Heavy drill" : "Drill";
+        add(`drill:${x},${y}`, `${label} (${x}, ${y})`, "drill", phase, kind);
+      } else if (dynamicCarts && (kind === 4 || kind === 7)) {
+        const label = kind === 7 ? "Arc turret" : "Turret";
+        add(`defence:${x},${y}`, `${label} (${x}, ${y})`, "defence", phase, kind);
       }
     }
     add("truck", "Surface truck", "truck", sample.mine.truck_away);
@@ -79,7 +90,7 @@
 
   function drawGraph(model, type, compact) {
     const layout = layouts[type];
-    const nodeWidth = compact ? 96 : 98;
+    const nodeWidth = type === "defence" ? 112 : compact ? 96 : 98;
     const width = compact ? 150 : layout.width;
     const height = compact ? 49 * (model.states.length + Number(Boolean(layout.hub))) : layout.height;
     const points = new Map(model.states.map((state, index) => [state.id,
@@ -101,7 +112,7 @@
       const target = points.get(edge.target);
       const reverse = model.edges.some(other => edge.source === other.target && edge.target === other.source);
       let path;
-      if (compact && (edge.source === "*" || type === "freight" && target[1] < source[1])) {
+      if (compact && (edge.source === "*" || ["freight", "defence"].includes(type) && target[1] < source[1])) {
         const rail = edge.source === "*" ? 133 : 129;
         path = `M ${source[0] + nodeWidth / 2 + 2} ${source[1]} H ${rail} V ${target[1]} H ${target[0] + nodeWidth / 2 + 4}`;
       } else {
@@ -151,6 +162,7 @@
   let freight;
   let models;
   let definitionDigest;
+  let modelDigest;
   let modelFailed = false;
   let telemetryFailed = false;
   let held = false;
@@ -163,11 +175,14 @@
   let renderPending = false;
 
   function automaticInstance() {
-    const source = freight?.load?.source;
+    const { source, cartSlot } = freight?.load ?? {};
     if (source && freight.seed === snapshot?.mine.seed && freight.tick === snapshot?.mine.tick) {
       const stage = freight.stages.findLast(item => item.quantity > 0 &&
         (item.state === "active" || item.state === "split"));
-      if (stage?.id === "cart") return machines.get(`cart:${source.y}`);
+      if (stage?.id === "cart") {
+        const id = snapshot.schema_version >= 3 ? `cart:slot:${cartSlot}` : `cart:${source.y}`;
+        return machines.get(id);
+      }
       if (stage?.id === "lift") return machines.get("lift");
       if (["crane", "truck", "sale"].includes(stage?.id) || freight.status === "complete") return machines.get("truck");
       return machines.get(`drill:${source.x},${source.y}`);
@@ -202,16 +217,17 @@
     }
     const instance = machines.get(selected) ?? automaticInstance();
     picker.value = machines.has(selected) ? selected : "";
-    const mismatch = snapshot && definitionDigest && snapshot.fsm_sha256 !== definitionDigest;
-    const ready = Boolean(models && instance && !telemetryFailed && !mismatch);
+    const mismatch = snapshot && definitionDigest && (snapshot.fsm_sha256 !== definitionDigest ||
+      snapshot.model_sha256 != null && snapshot.model_sha256 !== modelDigest);
+    const model = models?.[instance?.type];
+    const ready = Boolean(model && !telemetryFailed && !mismatch);
     picker.disabled = graphSlot.hidden = recent.hidden = edges.hidden = !ready;
     if (!ready) {
-      current.textContent = modelFailed || mismatch ? "Machine model unavailable." : telemetryFailed ? "Machine telemetry unavailable." :
+      current.textContent = modelFailed || mismatch || (models && instance) ? "Machine model unavailable." : telemetryFailed ? "Machine telemetry unavailable." :
         !models ? "Loading machine model." : "Waiting for cartridge state.";
       return;
     }
 
-    const model = models[instance.type];
     const compact = graphSlot.clientWidth < 290;
     if (drawnType !== instance.type || drawnCompact !== compact) {
       graph = drawGraph(model, instance.type, compact);
@@ -243,7 +259,8 @@
 
   window.addEventListener("mine:snapshot", ({ detail }) => {
     const tick = detail.mine.tick;
-    const reset = !snapshot || snapshot.ui.session !== detail.ui.session || snapshot.mine.seed !== detail.mine.seed ||
+    const reset = !snapshot || snapshot.run_id !== detail.run_id || snapshot.ui.session !== detail.ui.session ||
+      snapshot.mine.seed !== detail.mine.seed ||
       snapshot.rom_sha256 !== detail.rom_sha256 || detail.frame < snapshot.frame || detail.ticks < snapshot.ticks;
     const steps = reset ? 0 : (tick - snapshot.mine.tick + 65536) % 65536;
     const next = readInstances(detail);
@@ -291,14 +308,19 @@
   new ResizeObserver(scheduleRender).observe(graphSlot);
 
   fetch("/state-model.json")
-    .then(response => {
+    .then(async response => {
       if (!response.ok) throw new Error("The machine model could not be loaded.");
-      return response.json();
+      const bytes = await response.arrayBuffer();
+      const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+      modelDigest = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
+      return JSON.parse(new TextDecoder().decode(bytes));
     })
     .then(manifest => {
       if (manifest.schema_version !== 1) throw new Error("The machine model schema is unsupported.");
       definitionDigest = manifest.definition_sha256;
-      models = Object.fromEntries(Object.entries(modelIds).map(([type, id]) => [type, compileModel(manifest.machines[id])]));
+      models = Object.fromEntries(Object.entries(modelIds)
+        .filter(([type, id]) => type !== "defence" || manifest.machines[id])
+        .map(([type, id]) => [type, compileModel(manifest.machines[id])]));
     })
     .catch(() => { modelFailed = true; })
     .finally(scheduleRender);

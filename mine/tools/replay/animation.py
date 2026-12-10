@@ -107,7 +107,7 @@ def verify_text_tiles(replay, image, tiles, attrs, x, y, colors):
 def verify_panel_pixels(replay, image):
     # Reconstruct the visible text plane from VRAM and compare it to the LCD.
     # Every pixel is checked, including backgrounds over normally visible sprites.
-    palettes = unpack("<32H", bytes(replay.read("_mine_bg_palettes", 64)))
+    palettes = unpack("<32H", replay.rom_span("_mine_bg_palettes", 64))
     colors = [tuple(((color >> shift) & 31) * 8 for shift in (0, 5, 10)) for color in palettes]
     seen = set()
     for row in range(PANEL_TEXT_ROWS):
@@ -217,7 +217,8 @@ def main():
         openings = {"a": opening(replay, "a", CONTEXT)}
         require(openings["a"]["title"].startswith("LIFT"), "A did not open site-specific actions")
         priced = replay.read_menu(1, trim=False)
-        require(len(priced) == 30 and priced.startswith("ARMOUR LIFT ") and priced[27:] == "$26",
+        lift_price = "$22" if replay.packed_world else "$26"
+        require(len(priced) == 30 and priced.startswith("ARMOUR LIFT ") and priced[27:] == lift_price,
                 "the first contextual price is not aligned to the rightmost character")
         before = replay.previous
         world = replay.topology()

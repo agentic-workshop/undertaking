@@ -1,0 +1,360 @@
+{
+  "cohort": "mine-enrichment@r1",
+  "complete_production_gate": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412,
+      "display_percentage": "93.06%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468,
+      "display_percentage": "99.00%"
+    },
+    "passed": true,
+    "passing_executables": 23,
+    "threshold_percent_each": 90
+  },
+  "coverage_gate": "../coverage/gate.json",
+  "feature_id": "ONO-028",
+  "files": {
+    "src/placement.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 140,
+          "covered": 137,
+          "display_percentage": "97.86%"
+        },
+        "lines": {
+          "count": 153,
+          "covered": 151,
+          "display_percentage": "98.69%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 140,
+          "covered": 135,
+          "display_percentage": "96.43%"
+        },
+        "lines": {
+          "count": 153,
+          "covered": 151,
+          "display_percentage": "98.69%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 150,
+          "covered": 146,
+          "display_percentage": "97.33%"
+        },
+        "lines": {
+          "count": 165,
+          "covered": 163,
+          "display_percentage": "98.79%"
+        }
+      }
+    },
+    "src/render.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 552,
+          "covered": 511,
+          "display_percentage": "92.57%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 713,
+          "display_percentage": "99.58%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 552,
+          "covered": 355,
+          "display_percentage": "64.31%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 569,
+          "display_percentage": "79.47%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 420,
+          "covered": 398,
+          "display_percentage": "94.76%"
+        },
+        "lines": {
+          "count": 530,
+          "covered": 526,
+          "display_percentage": "99.25%"
+        }
+      }
+    },
+    "src/sim_freight.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 180,
+          "covered": 170,
+          "display_percentage": "94.44%"
+        },
+        "lines": {
+          "count": 285,
+          "covered": 283,
+          "display_percentage": "99.30%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 180,
+          "covered": 131,
+          "display_percentage": "72.78%"
+        },
+        "lines": {
+          "count": 285,
+          "covered": 258,
+          "display_percentage": "90.53%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 152,
+          "covered": 143,
+          "display_percentage": "94.08%"
+        },
+        "lines": {
+          "count": 244,
+          "covered": 242,
+          "display_percentage": "99.18%"
+        }
+      }
+    },
+    "src/ui.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 732,
+          "covered": 659,
+          "display_percentage": "90.03%"
+        },
+        "lines": {
+          "count": 844,
+          "covered": 824,
+          "display_percentage": "97.63%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 732,
+          "covered": 607,
+          "display_percentage": "82.92%"
+        },
+        "lines": {
+          "count": 844,
+          "covered": 765,
+          "display_percentage": "90.64%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 616,
+          "covered": 562,
+          "display_percentage": "91.23%"
+        },
+        "lines": {
+          "count": 722,
+          "covered": 709,
+          "display_percentage": "98.20%"
+        }
+      }
+    },
+    "src/world_sites.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 60,
+          "covered": 58,
+          "display_percentage": "96.67%"
+        },
+        "lines": {
+          "count": 78,
+          "covered": 78,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 60,
+          "covered": 57,
+          "display_percentage": "95.00%"
+        },
+        "lines": {
+          "count": 78,
+          "covered": 78,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_panels_all": null
+    }
+  },
+  "focused_calculation": "Merge the listed raw fixture profiles with llvm-profdata and read line and branch counts with the same instrumented LLVM map and denominators as the full gate.",
+  "focused_fixtures": {
+    "06_placement_test": {
+      "executable_sha256": "76174046b2680038d053b0b15f08ccb9d7d4b79e2778224a85d3a77d034df44f",
+      "log": "../coverage/test-output/06_placement_test.log",
+      "profile": "../coverage/profiles/06_placement_test.profraw",
+      "source": "tests/placement_test.c",
+      "transition_trace": {
+        "records": 0,
+        "transition_counts": {}
+      }
+    },
+    "17_shared_rail_test": {
+      "executable_sha256": "a6f1c096f53640d8fa76720c0f94dcfbde31bb1a2a3c0a08cbaef7177cd32ba3",
+      "log": "../coverage/test-output/17_shared_rail_test.log",
+      "profile": "../coverage/profiles/17_shared_rail_test.profraw",
+      "source": "tests/scenarios/shared_rail_test.c",
+      "transition_trace": {
+        "records": 667,
+        "transition_counts": {
+          "construction_commit": 8,
+          "drill_block": 70,
+          "drill_start": 443,
+          "freight_depart": 12,
+          "freight_dispatch": 13,
+          "freight_dock": 11,
+          "freight_pickup": 12,
+          "freight_transfer": 11,
+          "menu_back_build_confirm": 1,
+          "menu_back_research": 1,
+          "menu_back_site_confirm": 1,
+          "menu_build_commit": 4,
+          "menu_build_confirm": 5,
+          "menu_office": 1,
+          "menu_office_close": 1,
+          "menu_open": 8,
+          "menu_open_build": 4,
+          "menu_open_research": 1,
+          "menu_research_commit": 1,
+          "menu_research_confirm": 1,
+          "menu_site_commit": 4,
+          "menu_site_confirm": 5,
+          "panel_abort_expand": 3,
+          "panel_abort_unfold": 2,
+          "panel_begin": 9,
+          "panel_close": 4,
+          "panel_expand": 7,
+          "panel_open": 4,
+          "panel_unfold": 9,
+          "research_haulage_first": 1,
+          "session_start": 1,
+          "truck_depart": 5,
+          "truck_return": 4
+        }
+      }
+    },
+    "21_ui_test": {
+      "executable_sha256": "2d1409e3d023dc7bd1b80c1339af34122010b8ca7a623771b46bc504913771fa",
+      "log": "../coverage/test-output/21_ui_test.log",
+      "profile": "../coverage/profiles/21_ui_test.profraw",
+      "source": "tests/ui_test.c",
+      "transition_trace": {
+        "records": 344,
+        "transition_counts": {
+          "construction_commit": 26,
+          "construction_refuse": 1,
+          "drill_start": 1,
+          "drill_starve": 2,
+          "menu_back_build": 4,
+          "menu_back_build_confirm": 3,
+          "menu_back_inspect": 3,
+          "menu_back_repair_confirm": 1,
+          "menu_back_research": 1,
+          "menu_back_research_confirm": 3,
+          "menu_back_site_confirm": 2,
+          "menu_back_status": 1,
+          "menu_build_commit": 3,
+          "menu_build_confirm": 7,
+          "menu_build_refused": 1,
+          "menu_build_unavailable": 3,
+          "menu_close": 10,
+          "menu_office": 6,
+          "menu_office_close": 3,
+          "menu_open": 22,
+          "menu_open_build": 8,
+          "menu_open_inspect": 5,
+          "menu_open_research": 1,
+          "menu_open_status": 1,
+          "menu_quick_exit": 2,
+          "menu_repair_commit": 1,
+          "menu_repair_confirm": 2,
+          "menu_repair_refused": 1,
+          "menu_research_commit": 2,
+          "menu_research_confirm": 5,
+          "menu_research_unavailable": 4,
+          "menu_site_commit": 5,
+          "menu_site_confirm": 7,
+          "menu_site_unavailable": 4,
+          "menu_surface": 1,
+          "research_extraction_after_haulage": 1,
+          "research_haulage_first": 1,
+          "session_cancel_restart": 1,
+          "session_cancel_seed": 1,
+          "session_enter_seed": 3,
+          "session_pause": 4,
+          "session_restart": 2,
+          "session_resume": 2,
+          "session_review_seed": 3,
+          "session_start": 11,
+          "viewport_scroll_bottom": 2,
+          "viewport_scroll_down": 4,
+          "viewport_scroll_middle": 154,
+          "viewport_scroll_top": 1,
+          "viewport_scroll_up": 1,
+          "viewport_surface_from_bottom": 1
+        }
+      }
+    }
+  },
+  "focused_totals_on_complete_inventory": {
+    "branches": {
+      "count": 2592,
+      "covered": 1811,
+      "display_percentage": "69.87%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 2789,
+      "display_percentage": "79.62%"
+    }
+  },
+  "focused_totals_on_listed_production_files": {
+    "branches": {
+      "count": 1664,
+      "covered": 1285,
+      "display_percentage": "77.22%"
+    },
+    "lines": {
+      "count": 2076,
+      "covered": 1821,
+      "display_percentage": "87.72%"
+    }
+  },
+  "model_evidence": "../model/summary.json",
+  "noi_sha256": "ab89d7207ae95e1cd2b23456c6bb8ba019ec1527c2086842ba9c6582a9b87073",
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "source_evidence": "../coverage/inputs.json",
+  "source_revision_manifest": "source-916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7.json",
+  "source_revision_sha256": "916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7",
+  "source_sha256": {
+    "src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "src/render.c": "3d5c829b1a928ad2168129838615dc3824e5401e0909a01a0a280f42967971a0",
+    "src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "src/ui.c": "56a6343920510519a4077a678ea998c3ce08f601bf745d8b4c551e626aebd5d1",
+    "src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "tests/placement_test.c": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+    "tests/scenarios/shared_rail_test.c": "791d7e105d1e179655b0939016a71f41a36d228ef1d5a254b03b5f0616a48809"
+  }
+}

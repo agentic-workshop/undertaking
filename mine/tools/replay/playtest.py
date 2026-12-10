@@ -9,10 +9,31 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 MINE = TOOLS.parents[1]
+FEATURE_REPLAYS = ("living-strata", "defence", "minerals", "steam-and-investment", "track-and-tunnels")
 
 
 def load(path):
     return json.loads(path.read_text())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def feature_passed(path, rom_identity, noi_identity):
+    result = load(path / "feature-results.json")
+    recording = path / "native-replay.json"
+    verification = path / "independent-input-verification.json"
+    verified = load(verification)
+    return (
+        result["feature"] == path.name and bool(result["observed"])
+        and result["result"] == verified["result"] == "pass"
+        and result["rom_sha256"] == verified["rom_sha256"] == rom_identity
+        and result["noi_sha256"] == noi_identity
+        and result["input_record_sha256"] == verified["input_record_sha256"] == digest(recording)
+        and result["verification_sha256"] == digest(verification)
+        and bool(verified["state_checkpoints"]) and bool(verified["native_images"])
+    )
 
 
 def main():
@@ -21,14 +42,17 @@ def main():
     parser.add_argument("--evidence", type=Path, default=MINE / "build/playtest")
     parser.add_argument("--check-existing", action="store_true")
     args = parser.parse_args()
-    identity = hashlib.sha256(args.rom.read_bytes()).hexdigest()
+    identity = digest(args.rom)
     common = ["--rom", str(args.rom), "--expected-sha256", identity]
     functional = args.evidence / "integration"
     stress = args.evidence / "stress"
     animation = args.evidence / "animation"
     recording = functional / "native-replay.json"
     verification = functional / "independent-input-verification.json"
-    floating_panel = "DEF _mine_panel_phase " in args.rom.with_suffix(".noi").read_text()
+    noi = args.rom.with_suffix(".noi")
+    labels = noi.read_text()
+    floating_panel = "DEF _mine_panel_phase " in labels
+    enriched = "DEF _world_surface_buildings " in labels
     if not args.check_existing:
         subprocess.run([sys.executable, TOOLS / "native.py", *common, "--out", functional], check=True)
         subprocess.run([sys.executable, TOOLS / "verify_input.py", recording,
@@ -39,6 +63,9 @@ def main():
                             "--rom", args.rom, "--report",
                             animation / "independent-input-verification.json"], check=True)
         subprocess.run([sys.executable, TOOLS / "stress.py", *common, "--out", stress], check=True)
+        if enriched:
+            subprocess.run([sys.executable, TOOLS / "enrichment.py", *common,
+                            "--out", args.evidence / "features"], check=True)
 
     session = load(recording)
     replay = load(verification)
@@ -57,7 +84,7 @@ def main():
     built = {(item["action"], item["x"], item["y"], item["charge"]) for item in orders if item["result"] == "built"}
     checks = {
         "ROM identity": identity == session["rom"]["sha256"] == replay["rom_sha256"] == load_test["rom"]["sha256"],
-        "fixed-input recording identity": hashlib.sha256(recording.read_bytes()).hexdigest() == replay["input_record_sha256"],
+        "fixed-input recording identity": digest(recording) == replay["input_record_sha256"],
         "functional state assertions": session["first_failure"] is None and replay["result"] == "pass",
         "paid expansion route": {("SINK", 10, 8, 8), ("TUNNEL", 11, 8, 2), ("TUNNEL", 12, 8, 2),
                                  ("LAMP", 11, 8, 3), ("RAIL", 11, 8, 4), ("DRILL", 12, 8, 12)} <= built,
@@ -86,12 +113,21 @@ def main():
             duration is not None and duration <= budget for duration in focus)
         motion = load(animation / "animation-results.json")
         motion_replay = load(animation / "independent-input-verification.json")
-        motion_digest = hashlib.sha256((animation / "native-replay.json").read_bytes()).hexdigest()
+        motion_digest = digest(animation / "native-replay.json")
         checks["native floating panel and fixed HUD"] = (
             identity == motion["rom_sha256"] == motion_replay["rom_sha256"]
             and motion_replay["input_record_sha256"] == motion_digest
             and motion["result"] == motion_replay["result"] == "pass"
         )
+    if enriched:
+        noi_identity = digest(noi)
+        checks["candidate symbols and transition manifest"] = (
+            session["rom"]["noi_sha256"] == load_test["rom"]["noi_sha256"] == noi_identity
+            and session["model"]["manifest_sha256"] == digest(functional / "transition-manifest.json")
+        )
+        for feature in FEATURE_REPLAYS:
+            checks[f"enrichment replay {feature}"] = feature_passed(
+                args.evidence / "features" / feature, identity, noi_identity)
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'} {name}")
     return int(not all(checks.values()))

@@ -25,7 +25,7 @@
   };
 
   function worldPosition(id, snapshot, load) {
-    const { source, tier } = load;
+    const { source, tier, cartSlot } = load;
     switch (id) {
     case "drill": {
       const machine = snapshot.machines[source.slot];
@@ -33,9 +33,11 @@
           machine.x === source.x && machine.y === source.y) return machine;
       break;
     }
-    case "cart":
-      return snapshot.carts.find(cart => cart.y === source.y && cart.tier === tier &&
-        cart.target === source.slot && cart.load > 0);
+    case "cart": {
+      const cart = snapshot.carts[cartSlot];
+      if (cart?.y === source.y && cart.tier === tier && cart.target === source.slot && cart.load > 0) return cart;
+      break;
+    }
     case "lift":
       return { x: shaftX, y: snapshot.lift.y };
     case "crane":
@@ -57,7 +59,7 @@
   function spritePosition(id, x, y, display) {
     return display.sprites.find(sprite => {
       if (!spriteTiles[id].includes(sprite.tile)) return false;
-      // A cart has one instance per gallery row. The only shaft lift can
+      // Freight dispatch allows at most one active cart per row. The lift may
       // still be drawn on its preceding row while its new position is in RAM.
       if (id === "cart") return sprite.y === y;
       if (id === "lift") return sprite.x === x;

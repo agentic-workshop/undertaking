@@ -15,7 +15,7 @@ function sprite(tile, x, y) {
 function sample(stages) {
   return {
     status: "tracking",
-    load: { source: { slot: 1, x: 7, y: 8 }, tier: 1, quantity: 6 },
+    load: { source: { slot: 1, x: 7, y: 8 }, cartSlot: 0, tier: 1, quantity: 6 },
     stages,
     snapshot: {
       ui: { scroll: 0, mode: 1, interaction: 0 },
@@ -71,6 +71,23 @@ test("projects the actual cart and lift sprites while their logical positions up
   assert.deepEqual(coordinates(project(view)), [["lift", 80, 48, 10, 6]]);
   display.sprites[1] = sprite(13, 9, 6);
   assert.match(project(view).description, /waiting for the mine view/);
+});
+
+test("uses the assigned cart slot on a deep row and removes the marker when it releases the row", () => {
+  const view = sample([stage("cart")]);
+  const { carts, display, ui } = view.snapshot;
+  view.load.source.y = 47;
+  view.load.cartSlot = 2;
+  carts[2] = { ...carts[0], y: 47 };
+  Object.assign(carts[0], { y: 46 });
+  Object.assign(ui, { scroll: 35 });
+  Object.assign(display, { viewScroll: 35, scrollY: 24, sprites: [sprite(9, 8, 11), sprite(9, 9, 12)] });
+  assert.deepEqual(coordinates(project(view)), [["cart", 72, 96, 9, 47]]);
+
+  carts[0].y = 47;
+  carts[2].y = 64;
+  assert.deepEqual(project(view).markers, []);
+  assert.match(project(view).description, /location unavailable/);
 });
 
 test("the wrapped camera, actual window edge and hardware display control gate markers", () => {

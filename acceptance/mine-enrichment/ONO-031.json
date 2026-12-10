@@ -1,0 +1,52 @@
+{
+  "feature_id": "ONO-031",
+  "build": "mine-enrichment@r1",
+  "verdict": "pass",
+  "design": "references/enrichment/boilers.md",
+  "source_base": {
+    "branch": "main",
+    "commit": "af2912f3931a821c7ce82aa651e1c552c748591e",
+    "workspace": "dirty with the enrichment candidate and unrelated pre-existing Mine Panels hardware evidence"
+  },
+  "validation": {
+    "command": "make -C mine coverage",
+    "snapshot": "Pre-settlement mine-enrichment milestone",
+    "report": "acceptance/mine-enrichment/measurement/ONO-031.json",
+    "coverage_gate": "acceptance/mine-enrichment/coverage-lanes/gate.json",
+    "negative_checks": "acceptance/mine-enrichment/coverage-lanes/gate-verification/results.json",
+    "passing_host_executables": 22,
+    "executable_lines": {"covered": 3276, "total": 3309, "percent": 99.00},
+    "branch_outcomes": {"covered": 2296, "total": 2454, "percent": 93.56},
+    "targeted": [
+      "Strict C99 combat and complete pad UI executables passed with AddressSanitizer and UndefinedBehaviorSanitizer.",
+      "The local GBDK compiler built sim.c, sim_combat.c and ui.c.",
+      "git diff --check passed. Notespike graph validated."
+    ]
+  },
+  "exercised": [
+    {
+      "source": "mine/tests/combat_test.c",
+      "results": [
+        "For demand of nine or ten, a gallery boiler supplied ten steam with one $2 charge. The surface-only comparison supplied sixteen with two $2 charges.",
+        "Low demand selected sheltered capacity first. After gallery loss, the essential surface boiler resumed with credit and preserved lift, crane and an available drill allocation. Supplemental coal purchases preserved the cash reserve.",
+        "The nearest firing boiler won within six tiles and installation order broke ties. No new boiler target was selected during a steam cut. A committed target remained selected through the cut. Disabled targets were replaced.",
+        "At two separately opened arbitrary shaft rows, the hostile passed the boiler seven columns away at y22 and entered attack against the reachable boiler at y18.",
+        "Powered defence cleared a hostile that acquired the gallery boiler. The plant survived with fourteen of sixteen HP.",
+        "With a controlled starter-plant fault and a real hostile disabling the sole working plant, the lift held six grade-one ore. A $10 credit repair restored production and the same load sold once for $30, clearing the debt."
+      ]
+    },
+    {
+      "source": "mine/tests/ui_test.c",
+      "results": [
+        "Surface and gallery construction confirmations display risk, steam rating and installed price.",
+        "Boiler Info reads condition, rating and the remaining coal burn, with standby, firing, external steam cut, no coal and disabled messages."
+      ]
+    }
+  ],
+  "independent_qa": {
+    "reviewer": "boiler_runtime_qa (gpt-6-luna)",
+    "verdict": "pass",
+    "review": "Independently compiled and passed the full strict C99 ASan/UBSan combat test. Reviewed allocation and costs, live reachable enemy priority and locked attack, credit repair and cargo hold, and purchase and operating diagnostics. Confirmed follow-up verification of two distinct arbitrary-depth gallery junctions."
+  },
+  "qualification": "Exact-ROM pad and endurance checks belong to ONO-032. The controlled dual fault is a host scenario. In ordinary play the sheltered starter can preserve essential freight during a gallery loss."
+}

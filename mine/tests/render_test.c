@@ -111,12 +111,15 @@ static void viewport(void)
     assert(memcmp(fake_gbdk.bg_data, mine_bg_tiles, sizeof mine_bg_tiles) == 0);
     assert(memcmp(fake_gbdk.bg_data_bank_1, mine_panel_tiles, sizeof mine_panel_tiles) == 0);
     assert(memcmp(fake_gbdk.obj_data, mine_obj_tiles, sizeof mine_obj_tiles) == 0);
-    assert(memcmp(fake_gbdk.bg_palettes, mine_bg_palettes, sizeof mine_bg_palettes) == 0);
+    assert(memcmp(fake_gbdk.bg_palettes, mine_bg_palettes, ART_P_VIOLET * 8u) == 0);
+    assert(memcmp(fake_gbdk.bg_palettes[ART_P_HUD], &mine_bg_palettes[ART_P_HUD*4u], 8u) == 0);
     assert(memcmp(fake_gbdk.obj_palettes, mine_obj_palettes, sizeof mine_obj_palettes) == 0);
     assert(bg_tile(SHAFT_X, WORLD_SURFACE_Y) == ART_SHAFT_HEAD);
-    assert(bg_tile(SHAFT_X, 1) == ART_HEADFRAME_TOP_R);
-    assert(bg_tile(0, WORLD_SURFACE_Y + 1u) == ART_SURFACE_FLOOR);
-    assert(bg_tile(WORLD_W - 1u, WORLD_SURFACE_Y + 1u) == ART_SURFACE_FLOOR);
+    assert((fake_gbdk.bg_attributes[1][SHAFT_X] & 7u) == ART_P_VIOLET);
+    assert(bg_tile(0, WORLD_SURFACE_Y + 1u) == ART_SOIL_A ||
+           bg_tile(0, WORLD_SURFACE_Y + 1u) == ART_SOIL_B);
+    assert(bg_tile(WORLD_W - 1u, WORLD_SURFACE_Y + 1u) == ART_SOIL_A ||
+           bg_tile(WORLD_W - 1u, WORLD_SURFACE_Y + 1u) == ART_SOIL_B);
     assert(find_sprite(SHAFT_X, WORLD_SURFACE_Y, ART_S_CURSOR));
     assert(find_sprite(WORLD_TRUCK_X, WORLD_SURFACE_Y, ART_S_TRUCK));
     assert_view();
@@ -150,8 +153,59 @@ static void viewport(void)
         assert(find_sprite(ui.x, ui.y, ART_S_CURSOR));
     }
     assert(ui.scroll == 0 && ui.y == 0);
-    assert(bg_tile(SHAFT_X, 1) == ART_HEADFRAME_TOP_R);
+    assert((fake_gbdk.bg_attributes[1][SHAFT_X] & 7u) == ART_P_VIOLET);
     assert(bg_tile(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y) == ART_RAIL_LIT);
+}
+
+static void read_ground_sample(uint8_t *sample)
+{
+    static const uint8_t rows[] = { 5, 6, 10, 11, 12 };
+    for (unsigned i = 0; i < sizeof rows; ++i) {
+        uint8_t y = rows[i];
+        for (uint8_t x = 0; x < 7u; ++x) {
+            *sample++ = bg_tile(x, y);
+            *sample++ = fake_gbdk.bg_attributes[y & 31u][x];
+        }
+    }
+}
+
+static void seeded_art(void)
+{
+    uint8_t original[70], current[70];
+    begin();
+    read_ground_sample(original);
+    assert(find_sprite(18, 0, ART_S_ROOK0));
+    assert(find_sprite(9, 7, ART_S_BAT0));
+    mine_sim.tick = 1;
+    render_frame();
+    assert(find_sprite(18, 0, ART_S_ROOK1));
+    assert(find_sprite(9, 7, ART_S_BAT1));
+    read_ground_sample(current);
+    assert(memcmp(original, current, sizeof original) == 0);
+
+    ui.scroll = WORLD_H - UI_VIEW_ROWS;
+    render_frame();
+    assert(!find_sprite(18, 0, ART_S_ROOK1));
+    ui.scroll = 0;
+    render_frame();
+    read_ground_sample(current);
+    assert(memcmp(original, current, sizeof original) == 0);
+
+    sim_init(0x1985);
+    ui_init();
+    render_frame();
+    read_ground_sample(current);
+    assert(memcmp(original, current, sizeof original) != 0);
+    assert(find_sprite(18, 0, ART_S_ROOK1));
+    assert(find_sprite(9, 7, ART_S_BAT1));
+
+    sim_init(0x1984);
+    ui_init();
+    render_frame();
+    read_ground_sample(current);
+    assert(memcmp(original, current, sizeof original) == 0);
+    assert(find_sprite(18, 0, ART_S_ROOK0));
+    assert(find_sprite(9, 7, ART_S_BAT0));
 }
 
 static void assert_panel_geometry(uint8_t phase)
@@ -163,7 +217,8 @@ static void assert_panel_geometry(uint8_t phase)
         for (uint8_t x = 0; x < WORLD_W; ++x) {
             bool inside = x >= panel->x && x < panel->x + panel->width &&
                           y >= panel->y && y < panel->y + panel->height;
-            assert((bool)(fake_gbdk.bg_attributes[slot][x] & 0x08u) == inside);
+            assert((bool)(fake_gbdk.bg_attributes[slot][x] & 0x80u) == inside);
+            if (inside) assert(fake_gbdk.bg_attributes[slot][x] & 0x08u);
         }
     }
     if (phase == MINE_PANEL_HIDDEN) return;
@@ -358,6 +413,7 @@ static void freight_and_threats(void)
     mine_sim.lift.load = 4;
     mine_sim.lift.y = 7;
     mine_sim.carts[0].x = 8;
+    mine_sim.carts[0].y = WORLD_FIRST_LEVEL_Y;
     mine_sim.carts[0].load = 3;
     mine_sim.carts[0].tier = 1;
     mine_sim.enemies[0] = (SimEnemy){2, 8, SIM_THREAT_FUNGUS, 4, 0, MINE_THREAT_ADVANCING, 0};
@@ -370,6 +426,8 @@ static void freight_and_threats(void)
     mine_sim.machines[0].kind = B_HEAVY_DRILL;
     mine_sim.machines[0].phase = MINE_DRILL_RUNNING;
     mine_sim.machines[1].kind = B_ARC;
+    mine_sim.machines[2].phase = MINE_DEFENCE_FIRING;
+    mine_sim.machines[2].connected = 2;
     mine_sim.machines[2].timer = 1;
     mine_sim.machines[2].powered = 1;
     mine_sim.machines[3].kind = B_DRILL;
@@ -386,7 +444,8 @@ static void freight_and_threats(void)
     assert(find_sprite(14, 8, ART_S_OOZE1));
     assert(find_sprite(3, 8, ART_S_DRILL_R1));
     assert(find_sprite(4, 8, ART_S_ARC_R));
-    assert(find_sprite(5, 8, ART_S_TURRET_FIRE_R));
+    sprite = find_sprite(5, 8, ART_S_TURRET_RAISED_R);
+    assert(sprite && sprite->prop == ART_O_COPPER);
     assert(find_sprite(6, 8, ART_S_DRILL_R0));
     sprite = find_sprite(7, 8, ART_S_TURRET_R);
     assert(sprite && sprite->prop == ART_O_CORAL);
@@ -416,14 +475,42 @@ static void freight_and_threats(void)
     assert(find_sprite(2, 8, ART_S_ENEMY_HIT));
     assert(find_sprite(15, 8, ART_S_DRILL_L1));
     assert(find_sprite(16, 8, ART_S_ARC_L));
-    assert(find_sprite(17, 8, ART_S_TURRET_FIRE_L));
+    sprite = find_sprite(17, 8, ART_S_TURRET_RAISED_R);
+    assert(sprite && sprite->prop == (0x20u | ART_O_COPPER));
+}
+
+static void staggered_tunnels(void)
+{
+    const uint8_t x = SHAFT_X + 1u;
+    const uint8_t shallow = WORLD_FIRST_LEVEL_Y;
+    const uint8_t deep = shallow + 2u;
+    begin();
+    assert(world_place(SHAFT_X, shallow, B_SINK, 0u) == P_OK);
+    render_frame();
+    assert(bg_tile(x, shallow) == ART_ROCK_SOFT);
+    assert(bg_tile(x, deep) == ART_ROCK_SOFT);
+
+    assert(world_place(x, deep, B_TUNNEL, 0u) == P_OK);
+    render_frame();
+    assert(bg_tile(x, shallow) != ART_ROCK_SOFT);
+    assert(bg_tile(x, deep - 1u) == ART_GALLERY_BEAM);
+    assert(bg_tile(x, deep) == ART_GALLERY_FLOOR);
+
+    assert(world_place(x, deep, B_LAMP, 0u) == P_OK);
+    assert(world_place(x, deep, B_RAIL, 0u) == P_OK);
+    render_frame();
+    assert(bg_tile(x, deep - 1u) == ART_GALLERY_LAMP);
+    assert(bg_tile(x, deep) == ART_RAIL_LIT);
+    assert(bg_tile(x, deep + 1u) != ART_GALLERY_FLOOR);
 }
 
 int main(void)
 {
     viewport();
+    seeded_art();
     overlays();
     site_updates();
+    staggered_tunnels();
     freight_and_threats();
     puts("render: ring, HUD, menu, construction and sprite budgets passed");
     return 0;

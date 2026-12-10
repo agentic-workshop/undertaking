@@ -1,0 +1,316 @@
+{
+  "build": "mine-enrichment",
+  "executable_count": 15,
+  "executables": [
+    {
+      "archive_log": "test-output/00_combat_test.log",
+      "archived_raw_profile": "profiles/00_combat_test.profraw",
+      "bytes": 375584,
+      "local_executable": "mine/build/coverage/executables/00_combat_test",
+      "local_raw_profile_sha256": "eae79ffeb4646aa9016cb25c5fb050a0d3daf051245d46a80f89bad5eb93efe4",
+      "name": "00_combat_test",
+      "sha256": "b8fff8ff35ea0ef4a414c465a6c5483b9c9d0202790f4b2e765ac583b5703288",
+      "source": "tests/combat_test.c"
+    },
+    {
+      "archive_log": "test-output/01_fsm_test.log",
+      "archived_raw_profile": "profiles/01_fsm_test.profraw",
+      "bytes": 375288,
+      "local_executable": "mine/build/coverage/executables/01_fsm_test",
+      "local_raw_profile_sha256": "cd9d77b0cc024828a48a4aae4ec75b8bdd1600454efadbb537661c931d8f13e3",
+      "name": "01_fsm_test",
+      "sha256": "03878383a83a7ff029f25ce42dce7f0473e4442fb78b1f4cf2c85beb1ca0b674",
+      "source": "tests/fsm_test.c"
+    },
+    {
+      "archive_log": "test-output/02_hal_test.log",
+      "archived_raw_profile": "profiles/02_hal_test.profraw",
+      "bytes": 374472,
+      "local_executable": "mine/build/coverage/executables/02_hal_test",
+      "local_raw_profile_sha256": "d891a5d442abb54bdbff5b4815e7bde9bf219d23a2d20dc92da4695f97541aa6",
+      "name": "02_hal_test",
+      "sha256": "d6845d19de8fcd8f1f3e0c818248473721dd354c14683d8cf94831ab4141c845",
+      "source": "tests/host/hal_test.c"
+    },
+    {
+      "archive_log": "test-output/03_panel_model_test.log",
+      "archived_raw_profile": "profiles/03_panel_model_test.profraw",
+      "bytes": 375360,
+      "local_executable": "mine/build/coverage/executables/03_panel_model_test",
+      "local_raw_profile_sha256": "836b769ea448fed10cf6f8e54a830e72b0cb9dbc81b89041dc8f5b9a9d02bf7e",
+      "name": "03_panel_model_test",
+      "sha256": "9629c38b9302ff88dfbafb2168d38f9789de2391aeafcfcb72c6ffcefb111fd2",
+      "source": "tests/host/panel_model_test.c"
+    },
+    {
+      "archive_log": "test-output/04_placement_test.log",
+      "archived_raw_profile": "profiles/04_placement_test.profraw",
+      "bytes": 458784,
+      "local_executable": "mine/build/coverage/executables/04_placement_test",
+      "local_raw_profile_sha256": "27f81b6dfc0b6913864119a69e0d176cafd969dd70abcf1b81c5c09aa84f5f47",
+      "name": "04_placement_test",
+      "sha256": "cfa7b5ed7d6171c5cc6d646a7887bff99fc9146fba1f9e11dcca86d7b6633998",
+      "source": "tests/placement_test.c"
+    },
+    {
+      "archive_log": "test-output/05_render_test.log",
+      "archived_raw_profile": "profiles/05_render_test.profraw",
+      "bytes": 442992,
+      "local_executable": "mine/build/coverage/executables/05_render_test",
+      "local_raw_profile_sha256": "b168ffa42b6d9b5a2db39fd7a402c750bb07595e1e678e07764fc9c8b34796b7",
+      "name": "05_render_test",
+      "sha256": "a100f02c7513bd1cbebf579e86a987fe6bc53f85af59974e5f02dc853041b552",
+      "source": "tests/render_test.c"
+    },
+    {
+      "archive_log": "test-output/06_research_test.log",
+      "archived_raw_profile": "profiles/06_research_test.profraw",
+      "bytes": 392544,
+      "local_executable": "mine/build/coverage/executables/06_research_test",
+      "local_raw_profile_sha256": "6cb28ba6b1d649d2310afea6a81a8a9c04627b9ba58c291631ea1338fc1d0976",
+      "name": "06_research_test",
+      "sha256": "7297e257953d3b9a68ad985be53f3c1287f4e82ce0eab7e6ec3bc0e99d59fcae",
+      "source": "tests/research_test.c"
+    },
+    {
+      "archive_log": "test-output/07_deep_exchange_test.log",
+      "archived_raw_profile": "profiles/07_deep_exchange_test.profraw",
+      "bytes": 392456,
+      "local_executable": "mine/build/coverage/executables/07_deep_exchange_test",
+      "local_raw_profile_sha256": "ed6dcf77485660c5f454ff0ba449e495da6ddcd2bdd40966fbda539be227fc0b",
+      "name": "07_deep_exchange_test",
+      "sha256": "522499afb3aa42f4669d2edf2654cf479df50c31c5c92cf812ee54b068f5b515",
+      "source": "tests/scenarios/deep_exchange_test.c"
+    },
+    {
+      "archive_log": "test-output/08_development_test.log",
+      "archived_raw_profile": "profiles/08_development_test.profraw",
+      "bytes": 409520,
+      "local_executable": "mine/build/coverage/executables/08_development_test",
+      "local_raw_profile_sha256": "e104233948f99d0ed97d0732436eb555559d9c3442cf68ebf3703dc13c1cf35e",
+      "name": "08_development_test",
+      "sha256": "f93b8d5bd2b202f2c4cf517ec22e91aeb99f4e51ea640c0a3deb4aec6322661d",
+      "source": "tests/scenarios/development_test.c"
+    },
+    {
+      "archive_log": "test-output/09_drill_recovery_test.log",
+      "archived_raw_profile": "profiles/09_drill_recovery_test.profraw",
+      "bytes": 375544,
+      "local_executable": "mine/build/coverage/executables/09_drill_recovery_test",
+      "local_raw_profile_sha256": "5805c076cb10c3906777061aba312b81887ecbd3b098636471420fd31002ae5d",
+      "name": "09_drill_recovery_test",
+      "sha256": "8b64621fb3ee3b07f7d29004afd0ef65ac10a0c2f3539a086d2062cc361f8bf9",
+      "source": "tests/scenarios/drill_recovery_test.c"
+    },
+    {
+      "archive_log": "test-output/10_interruption_test.log",
+      "archived_raw_profile": "profiles/10_interruption_test.profraw",
+      "bytes": 409704,
+      "local_executable": "mine/build/coverage/executables/10_interruption_test",
+      "local_raw_profile_sha256": "7d3c4b65580630d9bc11c2192a4695c363479667d4f99d7a9bbeeef18c17a308",
+      "name": "10_interruption_test",
+      "sha256": "7f498ee1db72c9dccae43fdffeff44a9ce6a93529ff926d667f4f1b10be12f9c",
+      "source": "tests/scenarios/interruption_test.c"
+    },
+    {
+      "archive_log": "test-output/11_traffic_stress_test.log",
+      "archived_raw_profile": "profiles/11_traffic_stress_test.profraw",
+      "bytes": 375320,
+      "local_executable": "mine/build/coverage/executables/11_traffic_stress_test",
+      "local_raw_profile_sha256": "87f060bb27eb94393b06ee6f073014c0dd52bd5d9d419b92a7ba4376658b2a62",
+      "name": "11_traffic_stress_test",
+      "sha256": "e22ee53cf4af8b75400878f89b7baf9d75c4dac6f7ea933b36608e207a49876c",
+      "source": "tests/scenarios/traffic_stress_test.c"
+    },
+    {
+      "archive_log": "test-output/12_sim_test.log",
+      "archived_raw_profile": "profiles/12_sim_test.profraw",
+      "bytes": 426168,
+      "local_executable": "mine/build/coverage/executables/12_sim_test",
+      "local_raw_profile_sha256": "30e38d26304c868c4f04e7f273418eaad1bb7d6eef807fd7b68b55527020561c",
+      "name": "12_sim_test",
+      "sha256": "e43ff03f7cbcd8db59b62ad1e037638a1439dff8580fe83b886fda8d8364c52e",
+      "source": "tests/sim_test.c"
+    },
+    {
+      "archive_log": "test-output/13_ui_test.log",
+      "archived_raw_profile": "profiles/13_ui_test.profraw",
+      "bytes": 410536,
+      "local_executable": "mine/build/coverage/executables/13_ui_test",
+      "local_raw_profile_sha256": "bdfd8abf43088cb917ef2e91dc42ff2e59321fb3d841dcbdd93c11006e39269a",
+      "name": "13_ui_test",
+      "sha256": "8352623c3d53d0859e5b8fff5cc9d2f0e729fe983795bcad1500cd4026d850dd",
+      "source": "tests/ui_test.c"
+    },
+    {
+      "archive_log": "test-output/14_world_test.log",
+      "archived_raw_profile": "profiles/14_world_test.profraw",
+      "bytes": 391808,
+      "local_executable": "mine/build/coverage/executables/14_world_test",
+      "local_raw_profile_sha256": "9207ba9b53d81f57d8e4aab8f39376847d5c3eeedce5dd71a7e3aabd31db7d43",
+      "name": "14_world_test",
+      "sha256": "3eb69b0a4965e949ce9d05dbfa918e1b5e4ec19e80623ecfab5c53170d8ac450",
+      "source": "tests/world_test.c"
+    }
+  ],
+  "historical_archive": {
+    "empty_profile_sha256": "0b3164424113c7148451b9431a6baba0a9846e76e36b3053032b4663c6afbfc5",
+    "gate_sha256": "8822b8994adda13b0291ed1d3bf3e62fc68ff008cc4c4b1d44cd37457a050bb9",
+    "inputs_sha256": "ea86f2137bf09c49dce523f1b6d2ca9f6ec205a988582970f90eb2a2981174e2",
+    "manifest_sha256": "2569d3e8cdad4f785442c1ae2d8acadb0353e142675414348e98dc8eca6c738f",
+    "merged_profile_sha256": "66a53fe790eaaa8c7c68e63830963ed616a69d9876e0cdf7029c75adcabe5f84",
+    "path": "acceptance/mine-panels/coverage",
+    "verified_manifest_files": 50
+  },
+  "inventory": {
+    "asset_data": [
+      "src/art_assets.c"
+    ],
+    "headers": [
+      "src/art_assets.h",
+      "src/fsm.def",
+      "src/fsm.h",
+      "src/game.h",
+      "src/hal.h",
+      "src/hud.h",
+      "src/render.h",
+      "src/sim.h",
+      "src/sim_internal.h",
+      "src/ui.h",
+      "src/world.h"
+    ],
+    "runtime": [
+      "src/fsm.c",
+      "src/game.c",
+      "src/hal.c",
+      "src/hud.c",
+      "src/main.c",
+      "src/placement.c",
+      "src/render.c",
+      "src/sim.c",
+      "src/sim_combat.c",
+      "src/sim_freight.c",
+      "src/sim_research.c",
+      "src/ui.c",
+      "src/world.c"
+    ],
+    "scenarios": [
+      "tests/scenarios/deep_exchange_test.c",
+      "tests/scenarios/development_test.c",
+      "tests/scenarios/drill_recovery_test.c",
+      "tests/scenarios/interruption_test.c",
+      "tests/scenarios/traffic_stress_test.c"
+    ]
+  },
+  "measurement": {
+    "calculation": "Sum covered and total counts independently for executable lines and branch outcomes. 100 * covered >= 90 * total for each unrounded ratio. Display 100 * covered / total to two decimal places as Python fixed-point; display n/a for per-file zero denominators.",
+    "denominator": "The complete first-party production inventory. Use LLVM source-based coverage and the empty-profile executable map to verify denominators. Match line and branch counts per measured path before summing. One conditional yields two outcomes, including each decision evaluated within short-circuit expressions.",
+    "exclusions": {
+      "asset_data": "Const-only generated art bytes, compiled with instrumentation and exempt only with no executable map.",
+      "declarations": "Files on the header inventory without executable coverage mapping do not contribute counts.",
+      "target_specific": "The native HAL loop sentinel and any other target-only preprocessor branches cannot contribute to the host map. The suite uses the production cartridge entry renamed to mine_cartridge_main and MINE_HOST for the finite host loop.",
+      "test_support": "Test programs, host doubles, authoring and build tools, and external SDK."
+    },
+    "threshold_percent_each": 90
+  },
+  "mine_source_tree_clean_at_freeze": true,
+  "model_predecessor_sha256": {
+    "acceptance/mine-panels/model/manifest.json": "efe73eb6cb6dc8bfaef7d72e70c9f8a047ca3958c2846e5d74ae81b0172eee85",
+    "acceptance/mine-panels/model/runtime.tsv.gz": "6e0260c9b5c54973ac041a64066e00893b340870391fb62bcc6a56036430060f",
+    "acceptance/mine-panels/model/summary.json": "2d8cc0e09023d0db9665e7b445a255cbaa6d09b3705d5613333064cd373391c3",
+    "acceptance/mine-panels/model/table-fixture.tsv.gz": "dfbbb87746a3462b1129d4f6b55218b9fb17aa58d87a63df8719e800ef4bfb0e",
+    "references/mine-panels-state-machine.md": "ca1ae8440747aac29ad54f1d63134ee3896b6b104d8bcd09bbc33edddaac7375"
+  },
+  "results": {
+    "branches": {
+      "count": 2086,
+      "covered": 1954
+    },
+    "lines": {
+      "count": 2863,
+      "covered": 2835
+    }
+  },
+  "schema": 1,
+  "source_branch": "main",
+  "source_inputs_sha256": {
+    "src/art_assets.c": "d1d2ad83dda068d63498ddbf4bce49f91585678beb0d21ded46d29e4e43cf62c",
+    "src/art_assets.h": "48b1c259c2fd5492d58889020ee0e86d3a99d0fbb3ea0d235ccee9a562699ee2",
+    "src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "src/fsm.def": "fbb3f83e8d9b31552e594bafbe8e9127938a7286dd41f4f5118349608917bf2d",
+    "src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "src/game.c": "7f53e39fb97607927f1eba9508fc15b8260a49d656ff4d577bfb300ea99455b8",
+    "src/game.h": "17348f97676f7b5ad4d34634022072b70aa74e3708db0311a618266c142553d3",
+    "src/hal.c": "286b5d5901942f94922b34f93c864e6161def2600b97b3547e741b7ba778b087",
+    "src/hal.h": "51d8f7e088f482c46f2aa6264a1140ee62f06b17f4ddf05db44a6564e65d9f98",
+    "src/hud.c": "f252c7a610090ca7f95618e1f3a48792bc7707e2fd626b45b04c9e50e805f102",
+    "src/hud.h": "8f78820cc243f67b923f535cc09deebfa1cdd2073107df9addb99a2d10010e40",
+    "src/main.c": "a34cc68612c7750d62c4c435492bafe74d8a2955624b2df967a7dd6a623654dc",
+    "src/placement.c": "5470237934308fd39331e666bd22c57515dd0473c250767cb93d3676fb7dd304",
+    "src/render.c": "2c8e74f4700ee894e36de15ee15381206619a196fdc0b062d33f4d566bb7c263",
+    "src/render.h": "b84ca568ac153823715c11ac7bc22e24926cb373415be267dcf41057b42e6c46",
+    "src/sim.c": "d0fa45dd5337a9bf109ac08c028680882dd39f0553d58b42f89e4e014a46b15d",
+    "src/sim.h": "31b42a81d9cb2dd49b2aae8d9362016954f93705b4e91cfb1efd56b379d0e3fe",
+    "src/sim_combat.c": "a3ea538abc23f20c0d4f7cbe3544acb1470284e93c38eadef3a71d099a75ad1e",
+    "src/sim_freight.c": "59a144704a1d45e7dc181d09975ea3cf4345d36b42cb494eca271abb37bef9b0",
+    "src/sim_internal.h": "edd823626c5da8bd12ee95a4b2c8f7f94c57234ecaad53030f6e666ca7de4bab",
+    "src/sim_research.c": "7fe60c8589dd1b1f2d93fc85e6b22168e15a0b46601b42dbdeca4c698f843666",
+    "src/ui.c": "6f8f6d4437bc465f794a56295f145b1f563a4006a0863f78e90417ef1d851d3f",
+    "src/ui.h": "c6d15fabb395afdaed911e6700d066234915868c8db6a28826e547048110f6e2",
+    "src/world.c": "edece51a1f69a0dd5b7970c64eb8f58096bf0f211828ed27c2af809779eed3b0",
+    "src/world.h": "7f385fc4be9d798931ef3dc0929109373784a8b384d86d524aa8b981e3e68341",
+    "tests/combat_test.c": "bfb65fc53626b66f5652982aaff437ec4436164e241c3a198ca638f2fcbb9279",
+    "tests/fsm_test.c": "26d8309d4fa31f810409b250f55a30d417c3fa5b23d75c4a017de5e3cdc14459",
+    "tests/host/fake_gbdk.c": "6f9fa04e79a5183c53fc65815bee3a4ba78bb0a4e7302644658af9e3997f7b69",
+    "tests/host/fake_gbdk.h": "2ae31c95a0c6811fd7a0f507f01328ca8fb417c09043e62f8f7baf4d8eb5df1a",
+    "tests/host/gb/cgb.h": "81788ddcf3fa89c1c46221cf965c6de39ef482734e8590d2eaea7c9d61df7229",
+    "tests/host/gb/gb.h": "b639318bf5134e31ee31a3265cca5e3053e47c032765a0dd4382719fafad10db",
+    "tests/host/hal_test.c": "95c5576f95b2668fe7148923960c48a26c14f24db0df624a06819d852c4b6696",
+    "tests/host/panel_model_test.c": "042daa3c1a775980cd659ac9429ac1bfa5d1ea454172cc8e991d1e88b60c7f2c",
+    "tests/placement_test.c": "368df6838b3aac8101be3039d0e69cf691c1bcedf85ec0da5b701f7bb4bfb019",
+    "tests/render_test.c": "a6e0437a2a49959ebf837d587f20cf811e7c593ac9466b2636c235e2cbc606e0",
+    "tests/research_test.c": "250cc80d669f0067a6971d39907894ec8032fb04d046b361f6bc3a3be7d18b08",
+    "tests/scenarios/deep_exchange_test.c": "b8316ee2aa3b6d82548cfa3e86a1fd1e36d3dfb61fa1561dd3ccad4b5b23a098",
+    "tests/scenarios/development_test.c": "5800c3c17574aa802d63be3a146eca81c8f51e446805e9f8692c6c58dfd38b99",
+    "tests/scenarios/drill_recovery_test.c": "99997c8a73b919f392660882864e7435ad7a768abea55e6cc13f5d4917af0846",
+    "tests/scenarios/interruption_test.c": "dcf0d00866fbcef844a34e39e858b12edcbb2ac1fbb240b73c2b1c81e4003c72",
+    "tests/scenarios/scenario_checks.h": "2dc29e1a8ebd4515b0c36cd43f72ba4479b392a7a731cc86c40d023187e6fc4a",
+    "tests/scenarios/traffic_stress_test.c": "86d92e4fb70998109e956eec6c2f785b7651647094974f4b94756f22406bdcee",
+    "tests/sim_test.c": "3cd0b66184cba5e4f61f2f84717695cba550ceaf148f9edcee61efca835744bd",
+    "tests/ui_test.c": "57531cec4d81929f676f9f6c0fb7c6a196ef8b4d9b1d79e7429342c8ac44d445",
+    "tests/world_test.c": "948f3a355370c864e1667a0a673d765caf41d3c309ec7851f17fc890f33a4119",
+    "tools/coverage/inventory.json": "31f48f7a75b29061ec5ffeddedff7cc79237520452217c4b1000246457732f7e",
+    "tools/coverage/run.py": "7de177e2dd7946bd467338f8a6dae89fe7bd64272f7c654d90aa85dfcc9a1d8c"
+  },
+  "source_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "toolchain": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "compile_flags": [
+      "-std=c99",
+      "-O0",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-DMINE_HOST=1",
+      "-I",
+      "src",
+      "-I",
+      "tests/host"
+    ],
+    "files_sha256": {
+      "Makefile": "6c5e61a20ba2c551451f002fc6f9869000de26a1c6a7412e69b596a25a3d936d",
+      "tools/coverage/archive.py": "2949ef991c74bf8aa216a8d639453fad7f63f666fdf77bf22592cd5f0d1613b6",
+      "tools/coverage/inventory.json": "31f48f7a75b29061ec5ffeddedff7cc79237520452217c4b1000246457732f7e",
+      "tools/coverage/run.py": "7de177e2dd7946bd467338f8a6dae89fe7bd64272f7c654d90aa85dfcc9a1d8c",
+      "tools/coverage/verify.py": "6e1d8568eaf63605c335eaa8149e13880755847ade3600448e8e9196ea0a923b"
+    },
+    "instrumentation_flags": [
+      "-fprofile-instr-generate",
+      "-fcoverage-mapping"
+    ],
+    "llvm_cov": "Apple LLVM version 21.0.0\n  Optimized build.",
+    "llvm_profdata": "Apple LLVM version 21.0.0\n  Optimized build."
+  }
+}

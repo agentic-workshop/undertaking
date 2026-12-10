@@ -1,0 +1,37 @@
+{
+  "feature_id": "ONO-025",
+  "gate": "MINE-ENRICHMENT",
+  "baseline_build": "mine-panels@r1",
+  "source_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "rom_sha256": "91df14a710e3402166a6c1f2d53c3c3174285416d205f0b9000bdd284b1cd301",
+  "verdict": "accepted",
+  "reviewer": "economy_baseline_review (independent source, replay and arithmetic review)",
+  "observations": [
+    "The historical opening's first six grade-one ore sold for $30 at tick 109, leaving $62 cash after $12 fuel and wages. The paid emergency east route totals $23 against a $24 reserve.",
+    "Four fresh host runs reproduced all four archived test logs byte for byte. The same matched workloads distinguish immediate research benefits from installed upgrades.",
+    "The compared depth-20 and depth-24 routes cost $83 and $107 with the necessary research, and yielded first-batch margins of $16 and $36 after observed operating charges.",
+    "The repaired depth-56 route shipped six grade-three ore for $72 and recorded a $41 post-disablement cash margin. Its original trace could already afford defence before that sale. The implementation scenario will test an actual before-and-after funding threshold.",
+    "The proposed prices preserve grade rates and starter charges. They lower attached field upgrades and give the standard drill a replacement credit. Row 9/10 recovery is a proposed compatibility requirement for ONO-034. The historical result establishes row 8 recovery."
+  ],
+  "validation": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cwd": "mine",
+    "compile_template": "xcrun clang -std=c99 -Wall -Wextra -Werror -pedantic -DMINE_HOST=1 -Isrc src/fsm.c src/world.c src/placement.c src/sim.c src/sim_freight.c src/sim_combat.c src/sim_research.c {test_path} -o {temporary_executable}",
+    "tests": [
+      "tests/research_test.c",
+      "tests/scenarios/development_test.c",
+      "tests/scenarios/deep_exchange_test.c",
+      "tests/scenarios/drill_recovery_test.c"
+    ],
+    "result": "All passed, stdout hashes identical to archived predecessor logs"
+  },
+  "evidence_sha256": {
+    "references/enrichment/economy.md": "c6cc12c5ab08f102303f3fce5439b4bcdedef0178884eb52877a14ed68c30cca",
+    "acceptance/mine-panels/coverage/test-output/06_research_test.log": "e7e3c36643d21823df4c0f69c291586ac452de6dfa9187ef1c550d7d21ef077e",
+    "acceptance/mine-panels/coverage/test-output/07_deep_exchange_test.log": "f95cff48ab6162c8cf18e8dbf69c099513e4513f04ea44bcad81ab0fb758ae44",
+    "acceptance/mine-panels/coverage/test-output/08_development_test.log": "70c6d0610306c59da71b7b75cd37da66e4789dd27d5aa0866caa84004f958d13",
+    "acceptance/mine-panels/coverage/test-output/09_drill_recovery_test.log": "f7961b274ca89a0e1f2d401d41bfdcb9d332348b2e43d1a3059171e19d1afa98",
+    "acceptance/mine-panels/coverage/test-output/10_interruption_test.log": "5a2c6a811849408c34f74e19595af63bc373d4273219620fea0e7a30423ee9d1",
+    "acceptance/mine-panels/integration/rom-identity.json": "7795ae23d1ef05a78777a40b0ef1bf9445a8e339cd4e691adbdd7b4ee0b1c15c"
+  }
+}

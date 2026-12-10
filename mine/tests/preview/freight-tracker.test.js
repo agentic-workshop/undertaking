@@ -21,8 +21,8 @@ class Shift {
         crane_load: 0, crane_tier: 0, truck_load: 0, truck_tier: 0, truck_away: 0,
       },
       machines: [
-        { kind: 5, ore: 0, timer: 0, powered: 1 },
-        { kind: 5, ore: 0, timer: 0, powered: 1 },
+        { x: 9, y: 4, kind: 5, ore: 0, timer: 0, powered: 1 },
+        { x: 11, y: 4, kind: 5, ore: 0, timer: 0, powered: 1 },
         { ...SOURCE },
         { ...OTHER_DRILL },
       ],
@@ -156,6 +156,78 @@ test("same-gallery freight and unrelated truck sales do not claim the followed s
   assert.equal(lift.stages[2].state, "active");
   assert.equal(lift.load.sold, 0);
   assert.deepEqual(lift.receipts, []);
+});
+
+test("an assigned slot keeps custody on an arbitrary row until the lift releases it", () => {
+  const shift = new Shift();
+  shift.snapshot.machines[2].y = 31;
+  for (const cart of shift.snapshot.carts) cart.y = 64;
+  shift.observe();
+  shift.extract(2);
+  shift.extract(2);
+  shift.extract(2);
+  const slot = 2;
+  shift.next(({ carts }) => Object.assign(carts[slot], { y: 31, phase: 1, target: 2 }));
+  shift.next(({ carts }) => Object.assign(carts[slot], { x: 8, phase: 2 }));
+  const loaded = shift.next(({ carts, machines }) => {
+    machines[2].ore = 0;
+    Object.assign(carts[slot], { phase: 3, load: 6, tier: 1 });
+  });
+  assert.equal(loaded.load.cartSlot, slot);
+  assert.match(loaded.stages[1].detail, /Gallery y 31 · x 8 · Returning/);
+  shift.next(({ carts, lift }) => {
+    Object.assign(carts[slot], { x: 10, phase: 4 });
+    Object.assign(lift, { phase: 1, target: 31 });
+  });
+  shift.next(({ lift }) => Object.assign(lift, { y: 31, phase: 2 }));
+
+  const inspectOther = new MineFreightTracker();
+  inspectOther.snapshot = shift.snapshot;
+  inspectOther.trace = structuredClone(shift.tracker.trace);
+  const changedSlot = structuredClone(shift.snapshot);
+  ++changedSlot.mine.tick;
+  [changedSlot.carts[0], changedSlot.carts[slot]] = [changedSlot.carts[slot], changedSlot.carts[0]];
+  assert.equal(inspectOther.update(changedSlot).status, "lost");
+
+  const lifted = shift.next(({ carts, lift }) => {
+    Object.assign(carts[slot], { y: 64, phase: 0, load: 0, tier: 0 });
+    Object.assign(lift, { phase: 3, load: 6, tier: 1, target: 4 });
+  });
+  assert.equal(lifted.status, "tracking");
+  assert.equal(lifted.stages[2].state, "active");
+  assert.equal(lifted.transitions.at(-1).detail, "Lift loaded at gallery y 31.");
+  assert.equal(lifted.load.cartSlot, undefined);
+});
+
+test("compacting the machine table keeps a load with its physical drill site", () => {
+  const shift = new Shift();
+  shift.snapshot.machines.splice(2, 0, { x: 12, y: 24, kind: 1, ore: 0 });
+  shift.observe();
+  shift.extract(2, 3);
+  shift.extract(2, 3);
+  shift.extract(2, 3);
+  shift.next(({ carts }) => Object.assign(carts[0], { phase: 1, target: 3 }));
+  shift.next(({ carts }) => Object.assign(carts[0], { x: 8, phase: 2 }));
+  const loaded = shift.next(({ carts, machines }) => {
+    machines.splice(2, 1);
+    machines[2].ore = 0;
+    Object.assign(carts[0], { target: 2, phase: 3, load: 6, tier: 1 });
+  });
+  assert.equal(loaded.status, "tracking");
+  assert.deepEqual(loaded.load.source, { slot: 2, x: 7, y: 8 });
+  assert.equal(loaded.load.cartSlot, 0);
+  assert.equal(shift.loadLift(6).stages[2].state, "active");
+});
+
+test("observes a heavy drill's four-unit extraction from a cleavable seam", () => {
+  const shift = new Shift();
+  Object.assign(shift.snapshot.machines[2], { kind: 6, tier: 2 });
+  shift.observe();
+  const view = shift.extract(4);
+  assert.equal(view.status, "tracking");
+  assert.equal(view.load.tier, 2);
+  assert.equal(view.load.quantity, 4);
+  assert.equal(view.transitions[0].quantity, 4);
 });
 
 test("capacity can sell two followed units immediately and four on the next truck", () => {

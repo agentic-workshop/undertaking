@@ -1,0 +1,968 @@
+{
+  "result": "pass",
+  "feature": "minerals",
+  "rom_sha256": "93e03d6f1f29842640f6fa16afe4447b00cfade73484ce6b3794d8ef18dda0f4",
+  "noi_sha256": "db50c982b1d5493d00ed0cf8f67573d368c700ab26318fb61f07f747f86d47ff",
+  "input_record_sha256": "b8482e67b617c0ea0a50328db80d471d1afa4ed3b78c23772851b3ba6739e720",
+  "verification_sha256": "f22191f4db3fb9c3a96637adab1fecb30014ee5b8c3e073827235193279eed2e",
+  "observed": {
+    "cleavable_copper": {
+      "seed": 3,
+      "buried_tile": {
+        "tick": 11,
+        "map_tile": 86,
+        "bank": 0,
+        "attributes": 2,
+        "pattern": "ff00ef10ef38d77cb55eed3adf20ff00",
+        "lcd_crop_sha256": "fe9549da87d865a55c34e99ff37bfef6dc956d958e2d7e9d13bc0009fe2d6fee"
+      },
+      "exposed_tile": {
+        "tick": 516,
+        "map_tile": 86,
+        "bank": 0,
+        "attributes": 5,
+        "pattern": "ff00ef10ef38d77cb55eed3adf20ff00",
+        "lcd_crop_sha256": "b82fb9e592abd9d5d28d0339e9a267ff4049b3504c7791c765115f04849d6600"
+      },
+      "depleted_tile": {
+        "tick": 1008,
+        "map_tile": 9,
+        "bank": 0,
+        "attributes": 2,
+        "pattern": "21dede21fd02e318c700fd02dc22bf40",
+        "lcd_crop_sha256": "f440a715d41f91eb3d23c8d9ff5bd63f6a069b3a0d49a8d575dae068f4c9422a"
+      },
+      "legacy_survey": {
+        "capture": "cleavable-legacy-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 14  DRILL ROW 24",
+          "CLEAVABLE COPPER",
+          "GRADE 2 61 LEFT $8/ORE",
+          "HEAVY: 4 ORE PER CUT",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "buried_survey": {
+        "capture": "cleavable-buried-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 13  DRILL ROW 29",
+          "CLEAVABLE COPPER",
+          "GRADE 2 23 LEFT $8/ORE",
+          "HEAVY: 4 ORE PER CUT",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "exposed_survey": {
+        "capture": "cleavable-lit-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 13  DRILL ROW 29",
+          "CLEAVABLE COPPER",
+          "GRADE 2 23 LEFT $8/ORE",
+          "HEAVY: 4 ORE PER CUT",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "live_survey": {
+        "capture": "cleavable-live-inspect.png",
+        "lines": [
+          "HEAVY DRILL",
+          "X 13 D29 HP 18/18 L4 STEAM ON",
+          "CLEAVABLE COPPER",
+          "GRADE 2 19 LEFT $8/ORE",
+          "HEAVY: 4 ORE PER CUT",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "stroke": {
+        "grade": 2,
+        "drill": [
+          13,
+          29
+        ],
+        "powered_ticks": 14,
+        "elapsed_ticks": 14,
+        "units": 4,
+        "before_stock": 23,
+        "after_stock": 19,
+        "samples": [
+          [
+            518,
+            1,
+            1,
+            1
+          ],
+          [
+            519,
+            1,
+            1,
+            2
+          ],
+          [
+            520,
+            1,
+            1,
+            3
+          ],
+          [
+            521,
+            1,
+            1,
+            4
+          ],
+          [
+            522,
+            1,
+            1,
+            5
+          ],
+          [
+            523,
+            1,
+            1,
+            6
+          ],
+          [
+            524,
+            1,
+            1,
+            7
+          ],
+          [
+            525,
+            1,
+            1,
+            8
+          ],
+          [
+            526,
+            1,
+            1,
+            9
+          ],
+          [
+            527,
+            1,
+            1,
+            10
+          ],
+          [
+            528,
+            1,
+            1,
+            11
+          ],
+          [
+            529,
+            1,
+            1,
+            12
+          ],
+          [
+            530,
+            1,
+            1,
+            13
+          ],
+          [
+            531,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "freight": {
+        "grade": 2,
+        "dollars_per_unit": 8,
+        "stock_changes": [
+          {
+            "tick": 545,
+            "units": 4,
+            "left": 15,
+            "drill_buffer": 8
+          },
+          {
+            "tick": 570,
+            "units": 4,
+            "left": 11,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 584,
+            "units": 2,
+            "left": 9,
+            "drill_buffer": 8
+          },
+          {
+            "tick": 646,
+            "units": 4,
+            "left": 5,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 660,
+            "units": 2,
+            "left": 3,
+            "drill_buffer": 8
+          },
+          {
+            "tick": 753,
+            "units": 3,
+            "left": 0,
+            "drill_buffer": 5
+          }
+        ],
+        "freight": {
+          "cart": {
+            "tick": 556,
+            "units": 6
+          },
+          "lift": {
+            "tick": 620,
+            "units": 6
+          },
+          "crane": {
+            "tick": 673,
+            "units": 6
+          },
+          "truck": {
+            "tick": 675,
+            "units": 2
+          }
+        },
+        "sales": [
+          {
+            "tick": 686,
+            "units": 6,
+            "revenue": 48
+          },
+          {
+            "tick": 793,
+            "units": 6,
+            "revenue": 48
+          },
+          {
+            "tick": 900,
+            "units": 6,
+            "revenue": 48
+          },
+          {
+            "tick": 1007,
+            "units": 5,
+            "revenue": 40
+          }
+        ],
+        "remaining": 0,
+        "units_paid": 23
+      }
+    },
+    "foxfire": {
+      "seed": 58,
+      "stroke": {
+        "grade": 3,
+        "drill": [
+          12,
+          56
+        ],
+        "powered_ticks": 16,
+        "elapsed_ticks": 19,
+        "units": 3,
+        "before_stock": 113,
+        "after_stock": 110,
+        "samples": [
+          [
+            463,
+            1,
+            1,
+            2
+          ],
+          [
+            464,
+            1,
+            1,
+            3
+          ],
+          [
+            465,
+            1,
+            1,
+            4
+          ],
+          [
+            466,
+            1,
+            1,
+            5
+          ],
+          [
+            467,
+            1,
+            1,
+            6
+          ],
+          [
+            468,
+            1,
+            1,
+            7
+          ],
+          [
+            469,
+            1,
+            1,
+            8
+          ],
+          [
+            470,
+            3,
+            0,
+            8
+          ],
+          [
+            471,
+            3,
+            0,
+            8
+          ],
+          [
+            472,
+            3,
+            0,
+            8
+          ],
+          [
+            473,
+            1,
+            1,
+            9
+          ],
+          [
+            474,
+            1,
+            1,
+            10
+          ],
+          [
+            475,
+            1,
+            1,
+            11
+          ],
+          [
+            476,
+            1,
+            1,
+            12
+          ],
+          [
+            477,
+            1,
+            1,
+            13
+          ],
+          [
+            478,
+            1,
+            1,
+            14
+          ],
+          [
+            479,
+            1,
+            1,
+            15
+          ],
+          [
+            480,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "freight": {
+        "grade": 3,
+        "dollars_per_unit": 12,
+        "stock_changes": [
+          {
+            "tick": 498,
+            "units": 3,
+            "left": 107,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 567,
+            "units": 3,
+            "left": 104,
+            "drill_buffer": 3
+          },
+          {
+            "tick": 583,
+            "units": 3,
+            "left": 101,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 599,
+            "units": 2,
+            "left": 99,
+            "drill_buffer": 8
+          },
+          {
+            "tick": 664,
+            "units": 3,
+            "left": 96,
+            "drill_buffer": 5
+          },
+          {
+            "tick": 680,
+            "units": 3,
+            "left": 93,
+            "drill_buffer": 8
+          }
+        ],
+        "freight": {
+          "cart": {
+            "tick": 505,
+            "units": 6
+          },
+          "lift": {
+            "tick": 640,
+            "units": 6
+          },
+          "crane": {
+            "tick": 747,
+            "units": 6
+          },
+          "truck": {
+            "tick": 749,
+            "units": 2
+          }
+        },
+        "sales": [
+          {
+            "tick": 760,
+            "units": 6,
+            "revenue": 72
+          }
+        ],
+        "remaining": 93,
+        "units_paid": 6
+      },
+      "glint": {
+        "deposit": [
+          12,
+          56
+        ],
+        "frames": [
+          {
+            "tick": 24,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": [],
+            "capture": "foxfire-base.png"
+          },
+          {
+            "tick": 25,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24ff28db3caf7cc93ee718ff00",
+            "lcd_crop_sha256": "491beca6b91f6696fca039c47e56037d3bd7343dee665962e19f381390bfbf67",
+            "pattern_writes": [
+              [
+                36976,
+                1,
+                0
+              ],
+              [
+                36977,
+                1,
+                0
+              ],
+              [
+                36978,
+                1,
+                0
+              ],
+              [
+                36979,
+                1,
+                0
+              ],
+              [
+                36980,
+                1,
+                0
+              ],
+              [
+                36981,
+                1,
+                2
+              ],
+              [
+                36982,
+                1,
+                0
+              ],
+              [
+                36983,
+                1,
+                0
+              ],
+              [
+                36984,
+                1,
+                0
+              ],
+              [
+                36985,
+                1,
+                0
+              ],
+              [
+                36986,
+                1,
+                0
+              ],
+              [
+                36987,
+                1,
+                0
+              ],
+              [
+                36988,
+                1,
+                2
+              ],
+              [
+                36989,
+                1,
+                0
+              ],
+              [
+                36990,
+                1,
+                0
+              ],
+              [
+                36991,
+                1,
+                0
+              ]
+            ],
+            "capture": "foxfire-glint.png"
+          },
+          {
+            "tick": 26,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": [
+              [
+                36976,
+                1,
+                0
+              ],
+              [
+                36977,
+                1,
+                0
+              ],
+              [
+                36978,
+                1,
+                0
+              ],
+              [
+                36979,
+                1,
+                0
+              ],
+              [
+                36980,
+                1,
+                0
+              ],
+              [
+                36981,
+                1,
+                2
+              ],
+              [
+                36982,
+                1,
+                0
+              ],
+              [
+                36983,
+                1,
+                0
+              ],
+              [
+                36984,
+                1,
+                0
+              ],
+              [
+                36985,
+                1,
+                0
+              ],
+              [
+                36986,
+                1,
+                0
+              ],
+              [
+                36987,
+                1,
+                0
+              ],
+              [
+                36988,
+                1,
+                0
+              ],
+              [
+                36989,
+                1,
+                0
+              ],
+              [
+                36990,
+                1,
+                0
+              ],
+              [
+                36991,
+                1,
+                0
+              ]
+            ],
+            "capture": "foxfire-restored.png"
+          },
+          {
+            "tick": 27,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": []
+          },
+          {
+            "tick": 28,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": []
+          },
+          {
+            "tick": 29,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": []
+          },
+          {
+            "tick": 30,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": []
+          },
+          {
+            "tick": 31,
+            "map_tile": 7,
+            "bank": 1,
+            "attributes": 14,
+            "pattern": "ff00db24f728df38af7cc93ee718ff00",
+            "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7",
+            "pattern_writes": []
+          }
+        ],
+        "paused_glint_tick": 25,
+        "pattern_writer": {
+          "rom_bank": 0,
+          "pc": "0x296e"
+        },
+        "map_writer": {
+          "rom_bank": 0,
+          "pc": "0x2a59"
+        },
+        "pattern_writes_fields": [
+          "vram_address",
+          "vram_bank",
+          "lcd_mode"
+        ],
+        "scene_map_writes_during_sampled_ticks": 0
+      },
+      "buried_survey": {
+        "capture": "foxfire-buried-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 12  DRILL ROW 56",
+          "FOXFIRE",
+          "GRADE 3 113 LEFT $12/ORE",
+          "+8 STOCK / +2 TICKS",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "exposed_survey": {
+        "capture": "foxfire-exposed-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 12  DRILL ROW 56",
+          "FOXFIRE",
+          "GRADE 3 113 LEFT $12/ORE",
+          "+8 STOCK / +2 TICKS",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "exposed_tile": {
+        "tick": 461,
+        "map_tile": 7,
+        "bank": 1,
+        "attributes": 14,
+        "pattern": "ff00db24f728df38af7cc93ee718ff00",
+        "lcd_crop_sha256": "aff1550ef10186b9567108fb9fc24a2005d4ff0f7f17a500d3a6d6d43263f9d7"
+      }
+    },
+    "ordinary_violet": {
+      "seed": 2,
+      "stroke": {
+        "grade": 3,
+        "drill": [
+          12,
+          56
+        ],
+        "powered_ticks": 14,
+        "elapsed_ticks": 17,
+        "units": 3,
+        "before_stock": 115,
+        "after_stock": 112,
+        "samples": [
+          [
+            463,
+            1,
+            1,
+            2
+          ],
+          [
+            464,
+            1,
+            1,
+            3
+          ],
+          [
+            465,
+            1,
+            1,
+            4
+          ],
+          [
+            466,
+            1,
+            1,
+            5
+          ],
+          [
+            467,
+            1,
+            1,
+            6
+          ],
+          [
+            468,
+            1,
+            1,
+            7
+          ],
+          [
+            469,
+            1,
+            1,
+            8
+          ],
+          [
+            470,
+            3,
+            0,
+            8
+          ],
+          [
+            471,
+            3,
+            0,
+            8
+          ],
+          [
+            472,
+            3,
+            0,
+            8
+          ],
+          [
+            473,
+            1,
+            1,
+            9
+          ],
+          [
+            474,
+            1,
+            1,
+            10
+          ],
+          [
+            475,
+            1,
+            1,
+            11
+          ],
+          [
+            476,
+            1,
+            1,
+            12
+          ],
+          [
+            477,
+            1,
+            1,
+            13
+          ],
+          [
+            478,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "freight": {
+        "grade": 3,
+        "dollars_per_unit": 12,
+        "stock_changes": [
+          {
+            "tick": 494,
+            "units": 3,
+            "left": 109,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 521,
+            "units": 3,
+            "left": 106,
+            "drill_buffer": 3
+          },
+          {
+            "tick": 535,
+            "units": 3,
+            "left": 103,
+            "drill_buffer": 6
+          },
+          {
+            "tick": 549,
+            "units": 2,
+            "left": 101,
+            "drill_buffer": 8
+          },
+          {
+            "tick": 637,
+            "units": 3,
+            "left": 98,
+            "drill_buffer": 5
+          },
+          {
+            "tick": 651,
+            "units": 3,
+            "left": 95,
+            "drill_buffer": 8
+          }
+        ],
+        "freight": {
+          "cart": {
+            "tick": 501,
+            "units": 6
+          },
+          "lift": {
+            "tick": 615,
+            "units": 6
+          },
+          "crane": {
+            "tick": 722,
+            "units": 6
+          },
+          "truck": {
+            "tick": 724,
+            "units": 2
+          }
+        },
+        "sales": [
+          {
+            "tick": 735,
+            "units": 6,
+            "revenue": 72
+          }
+        ],
+        "remaining": 95,
+        "units_paid": 6
+      },
+      "glint": null,
+      "buried_survey": {
+        "capture": "violet-buried-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 12  DRILL ROW 56",
+          "VIOLET ORE",
+          "GRADE 3 115 LEFT $12/ORE",
+          "NEEDS HEAVY DRILL",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "exposed_survey": {
+        "capture": "violet-exposed-inspect.png",
+        "lines": [
+          "ORE SURVEY",
+          "X 12  DRILL ROW 56",
+          "VIOLET ORE",
+          "GRADE 3 115 LEFT $12/ORE",
+          "NEEDS HEAVY DRILL",
+          "B BACK"
+        ],
+        "paused_ticks": 0
+      },
+      "exposed_tile": {
+        "tick": 461,
+        "map_tile": 47,
+        "bank": 0,
+        "attributes": 6,
+        "pattern": "ff007f90bf50cf38c73cef1ef10eff00",
+        "lcd_crop_sha256": "32af570f0fc4f73d9f71ce787b1cd92efbd997fccaf0f30eaf8fa7bb7b50dfde"
+      }
+    }
+  }
+}

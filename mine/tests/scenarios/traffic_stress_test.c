@@ -102,8 +102,8 @@ static Outcome run_shift(uint16_t seed, bool trace) {
     assert(outcome.overlaps && outcome.paused_loaded_lift && outcome.peak_threats == SIM_ENEMY_CAPACITY);
     assert(outcome.paid_orders == sizeof orders / sizeof *orders && outcome.blocked_orders);
     assert(outcome.repairs && outcome.sold >= 4u * SIM_CART_CAPACITY);
-    assert(world_level_y(WORLD_LEVEL_COUNT - 1u) == 52);
-    assert(state->carts[WORLD_LEVEL_COUNT - 1u].y == 52 && world_rail_connected(9, 52));
+    assert(world_gallery_open(52) && world_is_gallery_pad(9, 52));
+    assert(world_rail_connected(9, 52));
     if (trace) {
         printf("stress seed=%u overlaps=%u loaded_lift_pauses=%u peak_threats=%u orders=%u unaffordable_ticks=%u repairs=%u\n",
                seed, outcome.overlaps, outcome.paused_loaded_lift, outcome.peak_threats,

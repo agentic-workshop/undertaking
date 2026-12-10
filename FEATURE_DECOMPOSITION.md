@@ -2,6 +2,22 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Enrichment and tactical workings
+
+The adopted cohort is `mine-enrichment@r1`. The five design packets establish the accepted enrichment direction; implementation and exact-ROM qualification remain governed by their individual records. Each lane has a separate critic before implementation and before closure. The [integration gate](gates/MINE-ENRICHMENT.md) ties their outputs to one ROM.
+
+| Lane | Design | Implementation and proof |
+| --- | --- | --- |
+| Procedural art | ONO-021, visual vocabulary | ONO-022, seeded rock, topsoil, smoke, creature varieties and animation |
+| Mineral properties | ONO-023, ore catalogue and frequency | ONO-024, recognition at native scale, rare behavior, inspection and depletion |
+| Economy and research | ONO-025, investment paths | ONO-026, visible capabilities, commissioning costs and two viable paths to deeper workings |
+| Tactical layout | ONO-027, layout diagrams and occupancy rules | ONO-028, rails through plant and multi-drill freight. ONO-029, raised turrets, moving shots and arcs. ONO-034, free-depth tunnels and a rock buffer on both sides of each two-cell cut |
+| Steam plant | ONO-030, boiler siting and threat policy | ONO-031, plant dispatch, readable output, hostile targeting, breakdown and recovery |
+
+Free-row galleries and drill retirement extend this cohort: retirement pays half the actual installation basis after final assigned cart service, preserves rail, lamp and downstream cargo, and cannot duplicate ore or refund. The settlement follows gross sales, research and installed boilers. [Settlement](references/enrichment/settlement.md) · [State model](references/mine-enrichment-state-machine.md)
+
+ONO-032 qualifies the combined ROM on host, native emulator and browser. ONO-033 reflashes that exact cartridge image into Player 01. [Feature packets](FEATURES/) · [Named build](dispatch/build-scopes.json)
+
 ## Mine development revision
 
 The emulator-qualified presentation revision, `mine-panels@r1`, delivers [ONO-020](FEATURES/ONO-020-open-centred-brass-framed-menus-in-compact-pixel-type.md). The engraved window opens over the field, the HUD and menus share one font, and the runtime models the reveal. [Opening sequence](acceptance/mine-panels/animation/opening-contact-sheet.png) · [Qualification](acceptance/mine-panels/ONO-020.json)
@@ -14,7 +30,7 @@ The emulator-qualified presentation revision, `mine-panels@r1`, delivers [ONO-02
 | [ONO-018](FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md) | Contextual A orders and a Select Mine Office for Economy and Research, drawn on the cartridge. |
 | [ONO-019](FEATURES/ONO-019-qualify-the-developed-mine-and-contextual-overlays.md) | Native pad playthrough, menu timing, budget and model measurements, coverage and browser replay for the exact new revision. |
 
-All three packets passed independent review on the 32 KiB revision. The [play guide](mine/README.md), [native playthrough](acceptance/mine-works/integration/native-review.md) and [qualification record](acceptance/mine-works/ONO-019.json) identify the current game and its evidence. The earlier Player 01 build has a [player-confirmed boot](acceptance/mine-v1/hardware/player-01-boot-observation.json). Physical gameplay checks remain open.
+All three packets passed independent review on the 32 KiB revision. The [play guide](mine/README.md), [native playthrough](acceptance/mine-works/integration/native-review.md) and [qualification record](acceptance/mine-works/ONO-019.json) identify that historical revision and its evidence. The earlier Player 01 build has a [player-confirmed boot](acceptance/mine-v1/hardware/player-01-boot-observation.json). Physical gameplay checks remain open.
 
 ## Dependency map
 

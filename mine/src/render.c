@@ -6,8 +6,11 @@
 #include "art_assets.h"
 #include "hal.h"
 #include "hud.h"
+#include "minerals.h"
 #include "sim.h"
+#include "settlement.h"
 #include "ui.h"
+#include "world_internal.h"
 
 enum {
     TILE_PIXELS = 8,
@@ -16,10 +19,12 @@ enum {
     PANEL_TEXT_LENGTH = PANEL_TEXT_TILES * 2,
     FLIP_X = 0x20,
     FLIP_Y = 0x40,
+    BG_BANK_1 = 0x08,
     PANEL_ATTR = 0x88,
     CRANE_HOOK_X = 15,
     SPRITES = 40,
-    SPRITES_PER_LINE = 10
+    SPRITES_PER_LINE = 10,
+    DEFENCE_EFFECT_SPRITES = 6
 };
 
 typedef struct {
@@ -40,6 +45,7 @@ static uint8_t bg_revisions[RING_ROWS];
 static TerrainRow cached_surface[UI_VIEW_ROWS];
 static uint8_t cached_surface_valid[UI_VIEW_ROWS];
 static uint8_t cached_surface_revision[UI_VIEW_ROWS];
+static uint8_t starting_surface_revision[UI_VIEW_ROWS];
 static uint8_t panel_text[UI_MENU_MAX_ROWS][PANEL_TEXT_LENGTH];
 static uint8_t panel_styles[UI_MENU_MAX_ROWS];
 static uint8_t packed_text[PANEL_TEXT_TILES * TILE_PIXELS];
@@ -47,167 +53,173 @@ static uint8_t row_tiles[WORLD_W], row_attrs[WORLD_W];
 static uint8_t sprite_lines[UI_VIEW_ROWS];
 static uint8_t panel_phase, panel_hold, panel_scroll;
 static uint8_t prepared_lines;
+static uint8_t foxfire_phase;
 static uint8_t sprite_count, previous_sprites, session;
+static uint16_t art_seed;
 
-/* The cabin and headframe have fixed silhouettes above the buildable floor. */
-static const uint8_t skyline[WORLD_SURFACE_Y][WORLD_W] = {
-    [0] = { [5] = ART_CHIMNEY_TOP },
-    [1] = {
-        [5] = ART_CHIMNEY, [9] = ART_HEADFRAME_TOP_L,
-        [10] = ART_HEADFRAME_TOP_R, [11] = ART_CRANE_L,
-        [12] = ART_CRANE_M, [13] = ART_CRANE_M, [14] = ART_CRANE_M,
-        [CRANE_HOOK_X] = ART_CRANE_R
-    },
-    [2] = {
-        [1] = ART_CABIN_ROOF_L, [2] = ART_CABIN_ROOF, [3] = ART_CABIN_ROOF,
-        [4] = ART_CABIN_ROOF, [5] = ART_CABIN_ROOF, [6] = ART_CABIN_ROOF_R,
-        [8] = ART_CHIMNEY_TOP, [9] = ART_HEADFRAME_L, [10] = ART_HEADFRAME_R,
-        [11] = ART_CRANE_POST, [CRANE_HOOK_X] = ART_CRANE_WINCH
-    },
-    [3] = {
-        [1] = ART_CABIN_WALL, [2] = ART_CABIN_WINDOW, [3] = ART_CABIN_WALL,
-        [4] = ART_CABIN_WINDOW, [5] = ART_CABIN_WINDOW, [6] = ART_CABIN_WALL,
-        [8] = ART_CHIMNEY, [9] = ART_HEADFRAME_L, [10] = ART_HEADFRAME_R,
-        [11] = ART_CRANE_POST, [CRANE_HOOK_X] = ART_CRANE_HOOK,
-        [18] = ART_CABIN_ROOF_L, [19] = ART_CABIN_ROOF
-    }
-};
-
+enum { CABLE_HEAD = 157u, CABLE_EVEN = 158u, CABLE_ODD = 159u };
+static uint8_t cable_end;
 static uint8_t stratum_palette(uint8_t y)
 {
     static const uint8_t palette[] = { ART_P_SHALE, ART_P_SLATE, ART_P_IRON, ART_P_VIOLET };
     return palette[y / WORLD_LEVEL_STRIDE];
 }
 
-static uint8_t sky_tile(uint8_t x, uint8_t y, uint8_t pattern)
+static uint8_t building_tile(uint8_t building, uint8_t rail)
 {
-    if (y < WORLD_SURFACE_Y && skyline[y][x] != ART_AIR) {
-        return skyline[y][x];
-    }
-    if (pattern < 2u && y < WORLD_SURFACE_Y) {
-        return ART_SURFACE_STAR;
-    }
-    if (y == WORLD_SURFACE_Y) {
-        switch (x) {
-            case 1:
-            case 4:
-            case 6: return ART_CABIN_WALL;
-            case 3: return ART_CABIN_DOOR;
-            case 2:
-            case 5:
-            case 19: return ART_CABIN_WINDOW;
-            case 7: return ART_PIPE;
-            case 9: return ART_BOILER_R;
-            case 0:
-            case 13: return ART_LAMP;
-            case 17: return ART_SURFACE_POST;
-            case 18: return ART_CABIN_WALL;
-            default: break;
-        }
-    }
-    return ART_SURFACE_SKY;
-}
-
-static uint8_t building_tile(uint8_t building, uint8_t pattern, uint8_t lit)
-{
+    uint8_t fast = rail == WORLD_PAD_FAST ? ART_FAST_TRACK_DRILL - ART_TRACK_DRILL : 0u;
     switch (building) {
         case B_DRILL:
-        case B_HEAVY_DRILL: return ART_BUILD_DRILL;
-        case B_RAIL: return lit ? ART_RAIL_LIT : ART_RAIL_A + (pattern & 1u);
+        case B_HEAVY_DRILL: return rail ? ART_TRACK_DRILL + fast : ART_BUILD_DRILL;
+        case B_RAIL: return ART_RAIL_LIT;
         case B_FAST_CART: return ART_RAIL_SWITCH;
-        case B_BOILER: return ART_BOILER_L;
+        case B_BOILER: return rail ? ART_TRACK_BOILER + fast : ART_BOILER_L;
         case B_CRANE: return ART_CRANE_POST;
         case B_TURRET:
-        case B_ARC: return ART_TURRET_PAD;
-        case B_ARC_CAPACITOR: return ART_BUILD_CAPACITOR;
+        case B_ARC: return rail ? ART_TRACK_TURRET + fast : ART_TURRET_PAD;
+        case B_ARC_CAPACITOR: return rail ? ART_TRACK_ARC_CAP + fast : ART_BUILD_CAPACITOR;
         case B_ARMOURED_LIFT: return ART_SHAFT_HEAD;
         default: return ART_AIR;
     }
 }
 
+static void yard_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
+{
+    uint8_t x;
+    settlement_row(y, tiles, attrs);
+    if (y != WORLD_SURFACE_Y) return;
+    for (x = 0; x < WORLD_W; ++x) {
+        uint8_t machine = world_building(x, y);
+        if (x == SHAFT_X) {
+            tiles[x] = cable_end > y ? CABLE_HEAD : ART_SHAFT_HEAD;
+            attrs[x] = (cable_end > y ? BG_BANK_1 : 0u) |
+                       (machine == B_ARMOURED_LIFT ? ART_P_IRON : ART_P_BRASS);
+        } else if (machine != B_NONE && !(machine == B_CRANE && x == WORLD_START_CRANE_X)) {
+            tiles[x] = building_tile(machine, 0u);
+            attrs[x] = mine_bg_default_palettes[tiles[x]];
+        }
+    }
+}
+
 static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
 {
-    const Terrain *terrain = world_terrain_row(y);
-    const Terrain *above = y ? world_terrain_row(y - 1u) : terrain;
+    uint8_t above_y = y ? y - 1u : 0u;
+    const uint8_t *terrain = world_terrain_cells[y];
+    const uint8_t *above = world_terrain_cells[above_y];
     uint8_t bottom = world_shaft_bottom();
     uint8_t stratum = stratum_palette(y);
-    uint8_t gallery = y <= bottom && y > WORLD_SURFACE_Y && world_is_service_row(y);
-    uint8_t ceiling = y < bottom && y > WORLD_SURFACE_Y && world_is_service_row(y + 1u);
+    uint8_t left_face = SHAFT_X, right_face = SHAFT_X;
     uint8_t shaft_frontier = y == bottom + 1u && bottom < WORLD_LAST_LEVEL_Y;
     uint8_t bedrock = y == WORLD_H - 1u;
-    const BuildingKind *buildings = (gallery || y == WORLD_SURFACE_Y) ?
-                                    world_building_row(y) : NULL;
     uint8_t phase = y * 5u, depth_pattern = y >> 1u;
+    uint8_t seed_low = (uint8_t)art_seed, seed_high = art_seed >> 8u;
+    uint8_t layer = y / WORLD_LEVEL_STRIDE;
+    uint8_t course = seed_low + seed_high + layer;
+    uint8_t bedding = ((y + course) & 7u) == 0u;
     uint8_t x;
+    if (y <= WORLD_SURFACE_Y) {
+        yard_row(y, tiles, attrs);
+        return;
+    }
+    phase += seed_low ^ seed_high;
+    if (y >= WORLD_FIRST_LEVEL_Y && y <= bottom) {
+        left_face = SHAFT_X - 1u;
+        right_face = SHAFT_X + 1u;
+        while (left_face > WORLD_GALLERY_LEFT &&
+               (terrain[left_face] & WORLD_CELL_TAG) == WORLD_CELL_FLOOR) --left_face;
+        while (right_face < WORLD_GALLERY_RIGHT &&
+               (terrain[right_face] & WORLD_CELL_TAG) == WORLD_CELL_FLOOR) ++right_face;
+        if (!world_tunnel_frontier(left_face, y)) left_face = SHAFT_X;
+        if (!world_tunnel_frontier(right_face, y)) right_face = SHAFT_X;
+    }
     for (x = 0; x < WORLD_W; ++x, phase += 13u) {
-        uint8_t pattern = (phase ^ (x >> 1u) ^ depth_pattern) & 15u;
+        uint8_t pattern = (phase ^ (phase >> 3u) ^ (x >> 1u) ^ depth_pattern) & 15u;
         uint8_t tile, attr = ART_BG_PALETTE_COUNT;
-        uint8_t kind = terrain[x];
+        uint8_t cell = terrain[x];
+        bool gallery = (cell & WORLD_CELL_TAG) == WORLD_CELL_FLOOR;
+        uint8_t top = above[x];
+        bool open_above = (top & WORLD_CELL_TAG) == WORLD_CELL_FLOOR ||
+                          top == WORLD_CELL_HEADROOM;
         uint8_t building;
-        if (kind == TERRAIN_ROCK) {
+        if (cell == 0u) {
             /* Solid cells cannot hold machinery. Most of each row follows this path. */
             attr = stratum;
             if (shaft_frontier && x == SHAFT_X) {
                 tile = ART_SHAFT_FRONTIER;
                 attr = ART_P_BRASS;
-            } else if (gallery && world_tunnel_frontier(x, y)) {
+            } else if (x != SHAFT_X && (x == left_face || x == right_face)) {
                 tile = ART_ROCK_SOFT;
                 attr = ART_P_BRASS | (x < SHAFT_X ? FLIP_X : 0);
             } else if (bedrock) {
                 tile = ART_ROCK_BEDROCK;
-            } else if (above[x] == TERRAIN_AIR) {
+            } else if (open_above) {
                 tile = ART_ROCK_CAP_A + (pattern & 1u);
+            } else if (y == WORLD_SURFACE_Y + 2u) {
+                tile = ART_SUBSOIL_A + (pattern & 1u);
+            } else if (bedding) {
+                tile = ART_BEDDING_A + ((x + course) & 3u);
             } else {
                 tile = ART_ROCK_A + (pattern & 3u);
+                if (layer && (pattern & 4u)) {
+                    tile = ART_SLATE_FACE_A + (layer - 1u) * 2u + (pattern & 1u);
+                }
                 if (pattern & 8u) attr |= FLIP_X;
             }
             tiles[x] = tile;
             attrs[x] = attr;
             continue;
         }
-        building = buildings ? buildings[x] : B_NONE;
+        building = gallery ? world_building(x, y) : B_NONE;
         if (building != B_NONE) {
-            tile = building_tile(building, pattern, building == B_RAIL && gallery &&
-                                                   world_is_lit(x, y));
-            if (building == B_ARMOURED_LIFT) attr = ART_P_IRON;
-        } else if (y < WORLD_SURFACE_Y || (y == WORLD_SURFACE_Y && kind == TERRAIN_AIR)) {
-            tile = sky_tile(x, y, pattern);
-        } else if (kind == TERRAIN_AIR) {
-            if (gallery) {
-                tile = world_is_lit(x, y) ? ART_GALLERY_LIT : ART_GALLERY_FLOOR;
-            } else if (ceiling) {
-                if (world_has_lamp(x, y + 1u)) {
-                    tile = ART_GALLERY_LAMP;
-                } else {
-                    tile = ART_GALLERY_BEAM;
-                    if (!world_is_lit(x, y + 1u)) attr = ART_P_SLATE;
-                }
+            tile = building_tile(building, gallery ? cell & WORLD_PAD_TRACK : 0u);
+        } else if (gallery) {
+            tile = world_is_lit(x, y) ? ART_GALLERY_LIT : ART_GALLERY_FLOOR;
+        } else if (cell == WORLD_CELL_HEADROOM) {
+            if (world_has_lamp(x, y + 1u)) {
+                tile = ART_GALLERY_LAMP;
             } else {
-                tile = pattern < 2u ? ART_AIR_DUST : ART_AIR;
+                tile = ART_GALLERY_BEAM;
+                if (!world_is_lit(x, y + 1u)) attr = ART_P_SLATE;
             }
-        } else if (kind == TERRAIN_SHAFT) {
-            if (y == WORLD_SURFACE_Y) tile = ART_SHAFT_HEAD;
+        } else if (cell == WORLD_CELL_SHAFT) {
+            if (y < cable_end) {
+                tile = CABLE_EVEN + (y & 1u);
+                attr = BG_BANK_1 | ART_P_BRASS;
+            }
             else if (y == bottom) tile = ART_SHAFT_BASE;
             else tile = ART_SHAFT_A + (y & 1u);
-        } else if (kind == TERRAIN_SURFACE) {
-            tile = ART_SURFACE_FLOOR;
+        } else if (cell == WORLD_CELL_SURFACE) {
+            tile = ART_SOIL_A + (pattern & 1u);
         } else {
+            Terrain kind = world_solid_terrain(x, y);
             if (kind == TERRAIN_ORE1) {
                 tile = ART_ORE_LOW_A + (pattern & 1u);
                 attr = ART_P_BRASS;
             } else if (kind == TERRAIN_ORE2) {
                 tile = ART_ORE_HIGH_A + (pattern & 1u);
                 attr = ART_P_COPPER;
+            } else if (kind == TERRAIN_ORE_CLEAVABLE) {
+                tile = ART_ORE_CLEAVABLE;
+                attr = ART_P_COPPER;
+            } else if (kind == TERRAIN_ORE_FOXFIRE) {
+                tile = MINE_FOXFIRE_BG_TILE;
+                attr = ART_P_VIOLET | BG_BANK_1;
             } else {
                 tile = ART_ORE_RICH;
                 attr = ART_P_VIOLET;
                 if (pattern & 1u) attr |= FLIP_X;
             }
-            if (above[x] != TERRAIN_AIR) attr = (attr & FLIP_X) | stratum;
+            if (!open_above) attr = (attr & (FLIP_X | BG_BANK_1)) | stratum;
         }
         tiles[x] = tile;
         attrs[x] = attr == ART_BG_PALETTE_COUNT ? mine_bg_default_palettes[tile] : attr;
     }
+}
+
+static uint8_t draw_revision(uint8_t y)
+{
+    return (y < WORLD_FIRST_LEVEL_Y - 1u && y != WORLD_SURFACE_Y) ?
+           0u : world_row_revision(y);
 }
 
 static void draw_world(const PanelBounds *panel)
@@ -218,8 +230,7 @@ static void draw_world(const PanelBounds *panel)
     if (end > WORLD_H) end = WORLD_H;
     for (y = ui.scroll; y < end; ++y) {
         slot = y & (RING_ROWS - 1u);
-        revision = (y < WORLD_FIRST_LEVEL_Y - 1u && y != WORLD_SURFACE_Y) ?
-                   0u : world_row_revision(y);
+        revision = draw_revision(y);
         if (bg_world_rows[slot] == y && bg_revisions[slot] == revision) {
             continue;
         }
@@ -248,34 +259,28 @@ static void draw_world(const PanelBounds *panel)
     }
 }
 
-static void reset_seed_rows(void)
+static void reset_seed_rows(uint16_t seed)
 {
     uint8_t slot, y;
+    uint8_t same_seed = art_seed == seed;
 
-    /* The skyline and the first two stone rows do not depend on the seed. */
+    /* The skyline is fixed. Seeded material and excavated terrain start below it. */
     for (slot = 0; slot < RING_ROWS; ++slot) {
-        y = bg_world_rows[slot];
-        if (y >= UI_VIEW_ROWS || y == WORLD_SURFACE_Y ||
-            (y >= WORLD_FIRST_LEVEL_Y - 1u && y <= WORLD_FIRST_LEVEL_Y + 1u)) {
-            bg_world_rows[slot] = 0xff;
-        }
+        if (bg_world_rows[slot] >= UI_VIEW_ROWS) bg_world_rows[slot] = 0xff;
     }
-    cached_surface_valid[WORLD_SURFACE_Y] = 0;
-    memset(&cached_surface_valid[WORLD_FIRST_LEVEL_Y - 1u], 0, 3u);
-
-    /* Below the starter seam and above the next band, only the shaft changes.
-     * Keep the cached stone and put its center column back in the new shift. */
-    for (y = WORLD_FIRST_LEVEL_Y + 2u; y < UI_VIEW_ROWS; ++y) {
-        uint8_t pattern = ((SHAFT_X * 13u + y * 5u) ^ (SHAFT_X >> 1u) ^ (y >> 1u)) & 15u;
-        cached_surface[y].tiles[SHAFT_X] = ART_ROCK_A + (pattern & 3u);
-        cached_surface[y].attrs[SHAFT_X] = ART_P_SHALE | (pattern & 8u ? FLIP_X : 0);
-        cached_surface_revision[y] = world_row_revision(y);
-        slot = y & (RING_ROWS - 1u);
-        if (bg_world_rows[slot] == y) {
-            hal_bg_cell(SHAFT_X, slot, cached_surface[y].tiles[SHAFT_X], cached_surface[y].attrs[SHAFT_X]);
-            bg_revisions[slot] = cached_surface_revision[y];
+    for (y = WORLD_SURFACE_Y; y < UI_VIEW_ROWS; ++y) {
+        uint8_t revision = draw_revision(y);
+        if ((same_seed || y == WORLD_SURFACE_Y) && cached_surface_valid[y] &&
+            cached_surface_revision[y] == starting_surface_revision[y]) {
+            cached_surface_revision[y] = revision;
+            if (bg_world_rows[y] == y) bg_revisions[y] = revision;
+        } else {
+            cached_surface_valid[y] = 0;
+            if (bg_world_rows[y] == y) bg_world_rows[y] = 0xff;
         }
+        starting_surface_revision[y] = revision;
     }
+    art_seed = seed;
 }
 
 static const uint8_t *compact_glyph(uint8_t ch)
@@ -426,7 +431,7 @@ static void restore_panel_rows(const PanelBounds *previous)
         } else {
             const uint8_t *tiles = row_tiles, *attrs = row_attrs;
             if (y < UI_VIEW_ROWS && cached_surface_valid[y] &&
-                cached_surface_revision[y] == bg_revisions[slot]) {
+                cached_surface_revision[y] == draw_revision(y)) {
                 tiles = cached_surface[y].tiles;
                 attrs = cached_surface[y].attrs;
             } else {
@@ -435,6 +440,15 @@ static void restore_panel_rows(const PanelBounds *previous)
             hal_panel_row(x, slot, previous->width, &tiles[x], &attrs[x]);
         }
     }
+}
+
+static void acknowledge_restart(const PanelBounds *panel)
+{
+    uint8_t width = panel->width - 2u;
+    uint8_t slot = (panel_scroll + panel->y + 1u) & (RING_ROWS - 1u);
+    memset(row_tiles, ART_PANEL_EMPTY, width);
+    memset(row_attrs, PANEL_ATTR, width);
+    hal_bg_row(panel->x + 1u, slot, width, row_tiles, row_attrs);
 }
 
 static void step_panel(uint8_t menu_rows)
@@ -457,16 +471,38 @@ static void step_panel(uint8_t menu_rows)
     panel_hold = 1;
 }
 
+static void sprite_at(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
+{
+    /* Inputs use quarter cells, so the shot moves in two-pixel increments. */
+    uint8_t relative_y = y - ui.scroll * 4u;
+    uint8_t top, bottom;
+    const PanelBounds *panel = &mine_panel_bounds[panel_phase];
+
+    if (relative_y > (UI_VIEW_ROWS - 1u) * 4u || sprite_count == SPRITES) return;
+    top = relative_y >> 2u;
+    bottom = (relative_y + 3u) >> 2u;
+    if (sprite_lines[top] == SPRITES_PER_LINE ||
+        sprite_lines[bottom] == SPRITES_PER_LINE) return;
+    /* Any object that overlaps a panel cell must stay out of OAM. */
+    if (panel->width &&
+        (x >> 2u) < panel->x + panel->width && ((x + 3u) >> 2u) >= panel->x &&
+        top < panel->y + panel->height && bottom >= panel->y) return;
+
+    ++sprite_lines[top];
+    if (bottom != top) ++sprite_lines[bottom];
+    hal_sprite(sprite_count++, (x + 4u) * 2u, (relative_y + 8u) * 2u, tile, attr);
+}
+
 static void sprite(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
 {
     uint8_t row = y - ui.scroll;
     const PanelBounds *panel = &mine_panel_bounds[panel_phase];
-    /* A CGB BG pixel of color zero does not mask sprites even with priority. */
-    if (row >= UI_VIEW_ROWS || sprite_lines[row] == SPRITES_PER_LINE ||
+
+    if (row >= UI_VIEW_ROWS || sprite_count == SPRITES ||
+        sprite_lines[row] == SPRITES_PER_LINE ||
         ((uint8_t)(x - panel->x) < panel->width &&
-         (uint8_t)(row - panel->y) < panel->height)) {
-        return;
-    }
+         (uint8_t)(row - panel->y) < panel->height)) return;
+
     ++sprite_lines[row];
     hal_sprite(sprite_count++, (x + 1u) * TILE_PIXELS, (row + 2u) * TILE_PIXELS, tile, attr);
 }
@@ -519,7 +555,7 @@ static void freight_sprites(const SimState *sim)
     for (i = 0; i < SIM_CART_COUNT; ++i) {
         const SimCart *cart = &sim->carts[i];
         uint8_t terrain;
-        if (!world_level_chosen(i) || cart->y != world_level_y(i)) continue;
+        if (cart->y >= WORLD_H) continue;
         terrain = world_terrain(cart->x, cart->y);
         if (terrain != TERRAIN_AIR && terrain != TERRAIN_SHAFT) continue;
         tile = ART_S_CART;
@@ -543,6 +579,7 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
     uint8_t i, tile, palette;
     for (i = 0; i < sim->machine_count; ++i) {
         const SimMachine *machine = &sim->machines[i];
+        if ((uint8_t)(machine->y - ui.scroll) >= UI_VIEW_ROWS) continue;
         uint8_t left = machine->x > SHAFT_X;
 
         switch (machine->kind) {
@@ -556,12 +593,21 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
                 break;
             case B_TURRET:
             case B_ARC:
-                tile = left ? ART_S_TURRET_L : ART_S_TURRET_R;
-                palette = machine->kind == B_ARC ? ART_O_ICE : ART_O_COPPER;
-                if (machine->timer && machine->powered) {
-                    tile = left ? ART_S_TURRET_FIRE_L : ART_S_TURRET_FIRE_R;
-                } else if (machine->kind == B_ARC) {
+                if (machine->kind == B_ARC) {
                     tile = left ? ART_S_ARC_L : ART_S_ARC_R;
+                    palette = ART_O_ICE;
+                } else {
+                    tile = left ? ART_S_TURRET_L : ART_S_TURRET_R;
+                    palette = ART_O_COPPER;
+                }
+                if (machine->connected && machine->hp) {
+                    uint8_t target_x = machine->phase == MINE_DEFENCE_IMPACT
+                        ? machine->connected >> SIM_DEFENCE_CONTACT_SHIFT
+                        : sim->enemies[machine->connected - 1u].x;
+                    if (target_x != machine->x) left = target_x < machine->x;
+                    tile = (machine->kind == B_ARC ? ART_S_ARC_LIFT_R : ART_S_TURRET_LIFT_R)
+                         + (machine->phase != MINE_DEFENCE_RISING);
+                    if (left) palette |= FLIP_X;
                 }
                 break;
             case B_CRANE:
@@ -577,6 +623,67 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
     }
 }
 
+static void defence_effects(const SimState *sim, uint8_t animation)
+{
+    uint8_t i;
+    uint8_t limit = sprite_count + DEFENCE_EFFECT_SPRITES;
+    const SimMachine *machine = sim->machines;
+
+    for (i = 0; i < sim->machine_count && sprite_count < limit; ++i, ++machine) {
+        uint8_t arc = machine->kind == B_ARC;
+
+        if (!arc && machine->kind != B_TURRET) continue;
+        if (machine->phase == MINE_DEFENCE_IMPACT) {
+            sprite(machine->connected >> SIM_DEFENCE_CONTACT_SHIFT, machine->tier,
+                   ART_S_SPARK0 + animation, arc ? ART_O_ICE : ART_O_BRASS);
+        } else if (machine->phase == MINE_DEFENCE_FIRING) {
+            const SimEnemy *enemy = &sim->enemies[machine->connected - 1u];
+            uint8_t late = machine->timer == 1u;
+            uint8_t x = machine->x + enemy->x;
+            uint8_t y = machine->y + enemy->y;
+            uint8_t attr = arc ? ART_O_ICE : ART_O_BONE;
+            uint8_t tile = arc ? ART_S_ARC_PULSE0 : ART_S_SHOT0;
+
+            if (enemy->x < machine->x) attr |= FLIP_X;
+            if (enemy->y > machine->y) attr |= FLIP_Y;
+            /* Move the leading pulse to the quarter and three-quarter points. */
+            sprite_at(x + (late ? enemy->x : machine->x) * 2u,
+                      y + (late ? enemy->y : machine->y) * 2u, tile + late, attr);
+            if (arc && late && sprite_count < limit) {
+                sprite_at(x * 2u, y * 2u, ART_S_ARC_PULSE0, attr);
+            }
+        }
+    }
+}
+
+static void ambient_sprites(const SimState *sim)
+{
+    uint8_t variant = (sim->seed >> 8u) & 1u;
+    uint8_t wing = (sim->tick + (uint8_t)sim->seed) & 1u;
+    uint8_t bat_x = WORLD_START_DRILL_X + (variant << 1u);
+    uint8_t bat_y = WORLD_FIRST_LEVEL_Y - 1u;
+
+    if (ui.scroll <= WORLD_SURFACE_Y) {
+        static const uint8_t puff[] = { ART_S_PLUME0, ART_S_PLUME1, ART_S_PLUME2, ART_S_PLUME1 };
+        const SimMachine *boiler = &sim->machines[0];
+        if (boiler->powered && boiler->hp) {
+            uint8_t phase = sim->tick & 3u;
+            sprite(WORLD_START_BOILER_X, settlement_stage == SETTLEMENT_CAMP ? 2u : 1u,
+                   puff[phase], ART_O_SOOT);
+            if (settlement_stage == SETTLEMENT_TOWN) {
+                uint8_t wind = (sim->tick >> 1u) & 3u;
+                sprite_at(31u - wind, 2u, puff[(phase + 1u) & 3u], ART_O_SOOT);
+                sprite_at(25u - wind, 1u, puff[(phase + 2u) & 3u], ART_O_SOOT);
+            }
+        }
+        sprite(17u + variant, 0u, ART_S_ROOK0 + wing, ART_O_SOOT);
+    }
+    if (world_terrain_cells[bat_y][bat_x] == WORLD_CELL_HEADROOM &&
+        !world_has_lamp(bat_x, bat_y + 1u)) {
+        sprite(bat_x, bat_y, ART_S_BAT0 + wing, ART_O_SOOT);
+    }
+}
+
 static uint8_t draw_sprites(const SimState *sim)
 {
     uint8_t threats, i, animation = sim->tick & 1u;
@@ -587,9 +694,8 @@ static uint8_t draw_sprites(const SimState *sim)
     threats = threat_sprites(sim, animation);
     freight_sprites(sim);
     machine_sprites(sim, animation);
-    if (sim->power && animation) {
-        sprite(WORLD_START_BOILER_X, 1, ART_S_SMOKE, ART_O_BONE);
-    }
+    defence_effects(sim, animation);
+    ambient_sprites(sim);
 
     for (i = sprite_count; i < previous_sprites; ++i) {
         hal_sprite(i, 0, 0, 0, 0);
@@ -598,11 +704,79 @@ static uint8_t draw_sprites(const SimState *sim)
     return threats;
 }
 
-void render_init(void)
+static void upload_foxfire(uint8_t glint)
+{
+    uint8_t tile = glint ? ART_ORE_FOXFIRE_GLINT : ART_ORE_FOXFIRE;
+    hal_panel_tiles(MINE_FOXFIRE_BG_TILE, 1u, &mine_bg_tiles[(uint16_t)tile * 16u]);
+    foxfire_phase = glint;
+}
+
+static void load_cable(void)
+{
+    static const uint8_t guides[] = { ART_SHAFT_HEAD, ART_SHAFT_A, ART_SHAFT_B };
+    uint8_t art[16], i, row;
+    for (i = 0; i < 3u; ++i) {
+        memcpy(art, &mine_bg_tiles[(uint16_t)guides[i] * 16u], sizeof art);
+        for (row = 0; row < 16u; ++row) art[row] |= 0x08u;
+        hal_panel_tiles(CABLE_HEAD + i, 1u, art);
+    }
+}
+
+static void prepare_landscape(const SimState *sim, uint8_t reset)
+{
+    uint8_t y, changed = 0u, next = sim->lift.y;
+    if (ui.scroll <= WORLD_SURFACE_Y || panel_scroll <= WORLD_SURFACE_Y || reset) {
+        changed = settlement_update(sim, ui.scroll, reset);
+        if (changed & YARD_RESTORE_PALETTE) {
+            hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+        }
+        if (changed & YARD_SKY) {
+            if (bg_world_rows[0] == 0u) bg_world_rows[0] = 255u;
+            cached_surface_valid[0] = 0;
+        }
+        if (changed & YARD_LAYOUT) {
+            for (y = 0; y <= WORLD_SURFACE_Y; ++y) {
+                if (bg_world_rows[y] == y) bg_world_rows[y] = 255u;
+                cached_surface_valid[y] = 0;
+            }
+        }
+    }
+    if (next != cable_end) {
+        uint8_t end = next > cable_end ? next : cable_end;
+        uint8_t tile;
+        for (y = next < cable_end ? next : cable_end; y < end; ++y) {
+            uint8_t slot = y & (RING_ROWS - 1u);
+            if (y < UI_VIEW_ROWS) cached_surface_valid[y] = 0;
+            if (bg_world_rows[slot] != y) continue;
+            if (reset || y < ui.scroll || y >= ui.scroll + UI_VIEW_ROWS) {
+                bg_world_rows[slot] = 255u;
+                continue;
+            }
+            /* The clock pauses inside panels. Only the crossed shaft cell
+             * changes when the cage moves. */
+            if (y == WORLD_SURFACE_Y) {
+                uint8_t armoured = world_building(SHAFT_X, y) == B_ARMOURED_LIFT;
+                tile = y < next ? CABLE_HEAD : ART_SHAFT_HEAD;
+                hal_bg_cell(SHAFT_X, slot, tile, (y < next ? BG_BANK_1 : 0u) |
+                            (armoured ? ART_P_IRON : ART_P_BRASS));
+            } else if (y < next) {
+                hal_bg_cell(SHAFT_X, slot, CABLE_EVEN + (y & 1u), BG_BANK_1 | ART_P_BRASS);
+            } else {
+                tile = ART_SHAFT_A + (y & 1u);
+                hal_bg_cell(SHAFT_X, slot, tile, mine_bg_default_palettes[tile]);
+            }
+        }
+        cable_end = next;
+    }
+}
+
+void render_init(void) MINE_BANKED
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
     hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
+    upload_foxfire(0u);
+    load_cable();
     hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
     hal_bg_palettes(ART_BG_PALETTE_COUNT, mine_bg_palettes);
     hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
@@ -614,13 +788,19 @@ void render_init(void)
     panel_hold = panel_scroll = prepared_lines = 0;
     hud_init();
     session = ui.session;
+    art_seed = sim_state()->seed;
+    cable_end = sim_state()->lift.y;
+    settlement_update(sim_state(), ui.scroll, 2u);
     previous_sprites = 0;
+    for (i = WORLD_SURFACE_Y; i < UI_VIEW_ROWS; ++i) {
+        starting_surface_revision[i] = draw_revision(i);
+    }
     for (i = 0; i < SPRITES; ++i) {
         hal_sprite(i, 0, 0, 0, 0);
     }
 }
 
-uint8_t render_animating(void)
+uint8_t render_animating(void) MINE_BANKED
 {
     return panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN;
 }
@@ -646,13 +826,32 @@ static void render_update(uint8_t redraw)
     panel = &mine_panel_bounds[panel_phase];
     const PanelBounds *prior_panel = &mine_panel_bounds[camera_changed ? MINE_PANEL_HIDDEN : previous];
     if (camera_changed) restore_panel_rows(&mine_panel_bounds[previous]);
-    if (session != ui.session) {
+    uint8_t restarted = session != ui.session;
+    if (restarted) {
         session = ui.session;
-        reset_seed_rows();
+        if (previous == MINE_PANEL_OPEN) acknowledge_restart(&mine_panel_bounds[previous]);
+        reset_seed_rows(sim->seed);
+    }
+    if (!restarted && !camera_changed && !menu_rows && previous != MINE_PANEL_HIDDEN) {
+        /* Stage the visible menu dismissal before unrelated dirty scene rows. */
+        restore_panel_rows(prior_panel);
+        uint8_t threats = draw_sprites(sim);
+        hal_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase);
+        if (redraw) {
+            draw_world(prior_panel);
+            hud_draw(sim, ui.y, threats);
+        }
+        return;
     }
     if (redraw) {
+        uint8_t glint = (sim->tick & 7u) == 1u;
         prepared_lines = 0;
+        prepare_landscape(sim, restarted);
         draw_world(prior_panel);
+        if (ui.scroll + UI_VIEW_ROWS > WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET &&
+            glint != foxfire_phase) {
+            upload_foxfire(glint);
+        }
     }
     if (!menu_rows && !camera_changed) restore_panel_rows(prior_panel);
     if (panel_phase != previous || camera_changed) dirty_rows = 0xff;
@@ -667,12 +866,12 @@ static void render_update(uint8_t redraw)
     if (render_animating()) preload_reveal_line(previous, menu_rows);
 }
 
-void render_frame(void)
+void render_frame(void) MINE_BANKED
 {
     render_update(1);
 }
 
-void render_animate(void)
+void render_animate(void) MINE_BANKED
 {
     render_update(0);
 }

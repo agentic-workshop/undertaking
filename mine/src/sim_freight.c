@@ -10,22 +10,22 @@
 #define CRANE_BATCH_SIZE 2u
 #define CRANE_BUFFER 8u
 
-static uint8_t drill_cursor[SIM_CART_COUNT];
-static uint8_t lift_cursor, lift_level;
+static uint8_t drill_order[SIM_MACHINE_CAPACITY];
+static uint8_t lift_cursor, lift_cart;
 
-void sim_freight_init(void)
+void sim_freight_init(void) MINE_BANKED
 {
-    uint8_t level;
-    uint8_t y = WORLD_FIRST_LEVEL_Y;
-    for (level = 0; level != SIM_CART_COUNT; ++level, y += WORLD_LEVEL_STRIDE) {
-        SimCart *cart = &mine_sim.carts[level];
+    uint8_t slot;
+    for (slot = 0; slot != SIM_CART_COUNT; ++slot) {
+        SimCart *cart = &mine_sim.carts[slot];
         cart->x = SHAFT_X;
-        cart->y = y;
+        cart->y = SIM_CART_UNASSIGNED_Y;
         cart->phase = MINE_FREIGHT_IDLE;
-        drill_cursor[level] = 0;
     }
+    /* New machine slots join the end of the dispatch order as they are built. */
+    for (slot = 0; slot != SIM_MACHINE_CAPACITY; ++slot) drill_order[slot] = slot;
     lift_cursor = 0;
-    lift_level = 0;
+    lift_cart = 0;
     mine_sim.lift.y = WORLD_SURFACE_Y;
     mine_sim.lift.phase = MINE_FREIGHT_IDLE;
     mine_sim.lift.hp = 20;
@@ -33,11 +33,33 @@ void sim_freight_init(void)
     mine_sim.truck_away = MINE_TRUCK_DOCKED;
 }
 
-void sim_freight_sync_landing(uint8_t y)
+uint8_t sim_freight_drill_busy(uint8_t target) MINE_BANKED
 {
-    /* The first cut fixes this landing before a cart can start hauling here. */
-    uint8_t level = world_level_index(y);
-    mine_sim.carts[level].y = world_level_y(level);
+    uint8_t slot;
+    for (slot = 0; slot != SIM_CART_COUNT; ++slot) {
+        const SimCart *cart = &mine_sim.carts[slot];
+        if (cart->phase != MINE_FREIGHT_IDLE && cart->target == target) return 1;
+    }
+    return 0;
+}
+
+void sim_freight_remove_drill(uint8_t target) MINE_BANKED
+{
+    uint8_t index, write = 0;
+
+    for (index = 0; index != mine_sim.machine_count; ++index) {
+        uint8_t slot = drill_order[index];
+        if (slot != target) drill_order[write++] = slot > target ? slot - 1u : slot;
+    }
+    drill_order[write] = write;
+    for (index = 0; index != SIM_CART_COUNT; ++index) {
+        SimCart *cart = &mine_sim.carts[index];
+        if (cart->target == target) {
+            cart->target = SIM_MACHINE_CAPACITY;
+        } else if (cart->target > target && cart->target < mine_sim.machine_count) {
+            --cart->target;
+        }
+    }
 }
 
 static uint8_t wait_ticks(uint8_t *timer)
@@ -73,42 +95,59 @@ static uint8_t cart_move_ticks(const SimCart *cart)
     left = x < SHAFT_X ? x : SHAFT_X;
     right = x > SHAFT_X ? x : SHAFT_X;
     for (x = left; x <= right; ++x) {
-        if (world_building(x, cart->y) == B_FAST_CART) return BASE_CART_TICKS - 2u;
+        if (world_rail_kind(x, cart->y) == B_FAST_CART) return BASE_CART_TICKS - 2u;
     }
     return BASE_CART_TICKS - 1u;
 }
 
-static void cart_dispatch(SimCart *cart, uint8_t level)
+static uint8_t available_row(uint8_t row, const uint8_t *occupied, uint8_t count)
 {
-    uint8_t checked;
-    uint8_t slot = drill_cursor[level];
+    uint8_t i;
+    for (i = 0; i != count; ++i) {
+        if (occupied[i] == row) return 0;
+    }
+    return 1;
+}
 
-    for (checked = 0; checked != mine_sim.machine_count; ++checked) {
-        const SimMachine *machine = &mine_sim.machines[slot];
-        uint8_t next = slot + 1u;
-        if (next == mine_sim.machine_count) next = 0;
-        if (machine->y == cart->y && machine->connected && machine->ore &&
+static void dispatch_carts(const uint8_t *idle, uint8_t idle_count,
+                           uint8_t *occupied, uint8_t occupied_count)
+{
+    uint8_t index = 0;
+    uint8_t checked = mine_sim.machine_count;
+    uint8_t assigned = 0;
+    while (checked && assigned != idle_count) {
+        uint8_t target = drill_order[index];
+        const SimMachine *machine = &mine_sim.machines[target];
+        --checked;
+        if (machine->ore && machine->connected &&
+            available_row(machine->y, occupied, occupied_count) &&
             (machine->ore >= SIM_CART_CAPACITY || !machine->hp ||
              !world_ore_remaining(machine->x, machine->y))) {
-            cart->target = slot;
+            uint8_t next;
+            SimCart *cart = &mine_sim.carts[idle[assigned++]];
+            cart->y = machine->y;
+            occupied[occupied_count++] = cart->y;
+            cart->target = target;
             cart->timer = cart_move_ticks(cart);
-            drill_cursor[level] = next;
             freight_event(&cart->phase, MINE_FREIGHT_DISPATCH);
-            return;
+
+            /* A dispatched machine goes to the back so waiting drills get the next opening. */
+            for (next = index + 1u; next != mine_sim.machine_count; ++next) {
+                drill_order[next - 1u] = drill_order[next];
+            }
+            drill_order[next - 1u] = target;
+        } else {
+            ++index;
         }
-        slot = next;
     }
 }
 
-static void cart_tick(SimCart *cart, uint8_t level)
+static void cart_tick(SimCart *cart)
 {
     SimMachine *drill;
     if (wait_ticks(&cart->timer)) return;
 
     switch (cart->phase) {
-    case MINE_FREIGHT_IDLE:
-        cart_dispatch(cart, level);
-        break;
     case MINE_FREIGHT_OUTBOUND:
         drill = &mine_sim.machines[cart->target];
         if (move_one(&cart->x, drill_dock(drill))) {
@@ -145,27 +184,27 @@ static uint8_t waiting_for_lift(const SimCart *cart)
     return cart->phase == MINE_FREIGHT_UNLOADING && !cart->timer;
 }
 
-uint8_t sim_freight_wants_lift(void)
+uint8_t sim_freight_wants_lift(void) MINE_BANKED
 {
-    uint8_t level;
+    uint8_t slot;
     if (mine_sim.lift.phase != MINE_FREIGHT_IDLE) return 1;
-    for (level = 0; level != SIM_CART_COUNT; ++level) {
-        if (waiting_for_lift(&mine_sim.carts[level])) return 1;
+    for (slot = 0; slot != SIM_CART_COUNT; ++slot) {
+        if (waiting_for_lift(&mine_sim.carts[slot])) return 1;
     }
     return 0;
 }
 
-uint8_t sim_freight_wants_crane(void)
+uint8_t sim_freight_wants_crane(void) MINE_BANKED
 {
     return mine_sim.crane_load != 0 || mine_sim.lift.phase == MINE_FREIGHT_UNLOADING;
 }
 
-uint8_t sim_freight_wants_crew(void)
+uint8_t sim_freight_wants_crew(void) MINE_BANKED
 {
-    uint8_t level;
+    uint8_t slot;
     if (mine_sim.lift.phase != MINE_FREIGHT_IDLE || mine_sim.crane_load) return 1;
-    for (level = 0; level != SIM_CART_COUNT; ++level) {
-        if (mine_sim.carts[level].phase != MINE_FREIGHT_IDLE) return 1;
+    for (slot = 0; slot != SIM_CART_COUNT; ++slot) {
+        if (mine_sim.carts[slot].phase != MINE_FREIGHT_IDLE) return 1;
     }
     return 0;
 }
@@ -179,28 +218,29 @@ static uint8_t lift_move_ticks(void)
 static void lift_dispatch(SimLift *lift)
 {
     uint8_t i;
-    uint8_t level = lift_cursor;
+    uint8_t slot = lift_cursor;
     for (i = 0; i != SIM_CART_COUNT; ++i) {
-        if (waiting_for_lift(&mine_sim.carts[level])) {
-            lift_level = level;
-            lift->target = mine_sim.carts[level].y;
+        if (waiting_for_lift(&mine_sim.carts[slot])) {
+            lift_cart = slot;
+            lift->target = mine_sim.carts[slot].y;
             lift->timer = lift_move_ticks();
-            lift_cursor = (level + 1u) & (SIM_CART_COUNT - 1u);
+            lift_cursor = (slot + 1u) & (SIM_CART_COUNT - 1u);
             freight_event(&lift->phase, MINE_FREIGHT_DISPATCH);
             return;
         }
-        level = (level + 1u) & (SIM_CART_COUNT - 1u);
+        slot = (slot + 1u) & (SIM_CART_COUNT - 1u);
     }
 }
 
 static void lift_pick_up(SimLift *lift)
 {
-    SimCart *cart = &mine_sim.carts[lift_level];
+    SimCart *cart = &mine_sim.carts[lift_cart];
 
     lift->load = cart->load;
     lift->tier = cart->tier;
     cart->load = 0;
     cart->tier = 0;
+    cart->y = SIM_CART_UNASSIGNED_Y;
     freight_event(&cart->phase, MINE_FREIGHT_UNLOAD);
     lift->target = WORLD_SURFACE_Y;
     lift->timer = lift_move_ticks();
@@ -293,15 +333,23 @@ static void truck_tick(void)
     mine_sim.truck_timer = TRUCK_TRIP_TICKS;
 }
 
-void sim_freight_tick(void)
+void sim_freight_tick(void) MINE_BANKED
 {
-    uint8_t level;
+    uint8_t slot;
     if (!mine_sim.freight_service) return;
     if (mine_sim.labour_service) {
-        uint8_t bottom = world_shaft_bottom();
-        for (level = 0; level != SIM_CART_COUNT && mine_sim.carts[level].y <= bottom; ++level) {
-            cart_tick(&mine_sim.carts[level], level);
+        uint8_t occupied[SIM_CART_COUNT], idle[SIM_CART_COUNT];
+        uint8_t occupied_count = 0, idle_count = 0;
+        for (slot = 0; slot != SIM_CART_COUNT; ++slot) {
+            SimCart *cart = &mine_sim.carts[slot];
+            if (cart->phase == MINE_FREIGHT_IDLE) {
+                idle[idle_count++] = slot;
+            } else {
+                occupied[occupied_count++] = cart->y;
+                cart_tick(cart);
+            }
         }
+        if (idle_count) dispatch_carts(idle, idle_count, occupied, occupied_count);
     }
     lift_tick();
     crane_tick();

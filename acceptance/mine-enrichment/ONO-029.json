@@ -1,0 +1,183 @@
+{
+  "feature_id": "ONO-029",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "verdict": "pass",
+  "source_base": {
+    "branch": "main",
+    "commit": "af2912f3931a821c7ce82aa651e1c552c748591e",
+    "workspace": "Enrichment changes were uncommitted at the scoped check. Identified source hashes bind the evidence to the measured snapshot."
+  },
+  "scope": {
+    "source": [
+      "mine/src/sim_combat.c",
+      "mine/src/sim.c",
+      "mine/src/sim.h",
+      "mine/src/sim_internal.h",
+      "mine/src/render.c",
+      "mine/src/fsm.def"
+    ],
+    "fixtures": [
+      "mine/tests/defence_fx_test.c",
+      "mine/tests/render_test.c"
+    ],
+    "art": [
+      "mine/assets/defence.txt",
+      "mine/assets/sprites.txt",
+      "mine/src/art_assets.c"
+    ],
+    "runtime_graph": "references/mine-enrichment-state-machine.md"
+  },
+  "validation": {
+    "seed": "51A7",
+    "commands": [
+      "Strict C99 with -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined over defence_fx_test, combat_test and render_test linked to production and fake GBDK",
+      "make -C mine rom coverage model-replay",
+      "python3 mine/tools/art/export.py --check",
+      "python3 mine/tools/replay/qualify_rom.py",
+      "PyBoy: mine/tools/replay/enrichment.py --rom mine/build/ono-sendai-mine.gbc --expected-sha256 3af36ebf21ebe04a19c5a75445fffb2ce29cd44c1c46e8424fe44a73e64635a6 --feature defence",
+      "git diff --check"
+    ],
+    "coverage": {
+      "executable_lines": {
+        "covered": 3276,
+        "total": 3309,
+        "percent": 99.0
+      },
+      "branch_outcomes": {
+        "covered": 2296,
+        "total": 2454,
+        "percent": 93.56
+      },
+      "combat_executable_lines": {
+        "covered": 350,
+        "total": 356,
+        "percent": 98.31
+      },
+      "combat_branch_outcomes": {
+        "covered": 202,
+        "total": 214,
+        "percent": 94.39
+      },
+      "report": "acceptance/mine-enrichment/node-defence/coverage.json",
+      "focused_report": "acceptance/mine-enrichment/measurement/ONO-029.json"
+    },
+    "model": {
+      "records": 189564,
+      "undefined_runtime_events": 0,
+      "runtime_edges": 119,
+      "exhaustive_fixture_edges": 131,
+      "observed_in_defence_fx_test": {
+        "defence_acquire": 18,
+        "defence_fire": 13,
+        "defence_hit": 6,
+        "defence_settle": 4,
+        "defence_abort_raise": 1,
+        "defence_abort_flight": 6
+      },
+      "report": "acceptance/mine-enrichment/node-defence/model-summary.json"
+    }
+  },
+  "host_outcomes": [
+    "Both quality fixtures used starter sales to build x13 y8. A fixed tie resolved to the first threat slot. A decoy that moved closer after acquisition left the original threat locked.",
+    "Impact occurred at tick 331, three ticks after acquisition for both types. The basic shot dealt two damage. The Arc with Gunnery dealt five. The spark stayed at x10 y9 while the damaged threat advanced to x10 y8 that same tick.",
+    "Loss of steam during either active phase, target exit followed by same-tick slot reuse, simultaneous lethal fire, emplacement destruction, and equipment replacement cancelled or settled the effect. Repair restarted from the lowered pose.",
+    "Opening a panel held the active effect and hid overlapping pixels. A saturated row retained ten actors per scanline. A full-screen fixture admitted 40 OAM entries with effects present."
+  ],
+  "native_node": {
+    "rom_sha256": "3af36ebf21ebe04a19c5a75445fffb2ce29cd44c1c46e8424fe44a73e64635a6",
+    "noi_sha256": "39519fbd213ae55ba8f61bf460037dedcc8ecf1cebf05924e06a81596d9f3450",
+    "bytes": 65536,
+    "fixed_wram_bytes_free": 409,
+    "clean_rebuild_identical": true,
+    "pad_checkpoints": 15,
+    "verified_160x144_lcd_images": 13,
+    "basic": {
+      "acquire_tick": 451,
+      "launch_tick": 452,
+      "travel_tick": 453,
+      "impact_tick": 454,
+      "repeat_impact_tick": 466,
+      "target_hp_before_after": [
+        6,
+        4
+      ],
+      "luminous_impact_pixels": 4
+    },
+    "arc": {
+      "acquire_tick": 783,
+      "launch_tick": 784,
+      "travel_tick": 785,
+      "impact_tick": 786,
+      "repeat_impact_tick": 794,
+      "target_hp_before_after": [
+        12,
+        7
+      ],
+      "luminous_impact_pixels": 6
+    },
+    "feature_report": "acceptance/mine-enrichment/node-defence/feature-results.json",
+    "rom_identity": "acceptance/mine-enrichment/node-defence/rom-identity.json",
+    "native_frames": [
+      "acceptance/mine-enrichment/node-defence/arc-impact.png",
+      "acceptance/mine-enrichment/node-defence/arc-launch.png",
+      "acceptance/mine-enrichment/node-defence/arc-lowered.png",
+      "acceptance/mine-enrichment/node-defence/arc-recovery.png",
+      "acceptance/mine-enrichment/node-defence/arc-rising.png",
+      "acceptance/mine-enrichment/node-defence/arc-travel.png",
+      "acceptance/mine-enrichment/node-defence/native-contact-sheet.png",
+      "acceptance/mine-enrichment/node-defence/turret-impact.png",
+      "acceptance/mine-enrichment/node-defence/turret-launch.png",
+      "acceptance/mine-enrichment/node-defence/turret-lowered.png",
+      "acceptance/mine-enrichment/node-defence/turret-recovery.png",
+      "acceptance/mine-enrichment/node-defence/turret-rising.png",
+      "acceptance/mine-enrichment/node-defence/turret-shot-covered.png",
+      "acceptance/mine-enrichment/node-defence/turret-travel.png"
+    ]
+  },
+  "independent_qa": {
+    "reviewer": "review_fire (GPT-6 Luna, independent scoped QA)",
+    "verdict": "accept",
+    "review": "Confirmed acquisition and contact, unique damage, slot reuse, interruption integrity, and sprite limits against the packet and production paths. The fixture now directly asserts the three-tick interval as suggested."
+  },
+  "qualification": "This scoped build predates final settlement integration. Final exact-ROM native evidence belongs under acceptance/mine-enrichment/features/defence/ in ONO-032. Physical confirmation remains in ONO-033.",
+  "source_sha256": {
+    "mine/src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "mine/src/sim.c": "7543995eda8955d0d6bc2a076ae76b268f9cba4499fb2b5837fb1a073680506e",
+    "mine/src/sim.h": "06a3eb9c915b0d4d3c6642402204b72280873e711fa2207d7270b6a1ce53d781",
+    "mine/src/sim_internal.h": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+    "mine/src/render.c": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+    "mine/src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "mine/tests/defence_fx_test.c": "a065c7095451489780c9e8f446699f79821aefa19f124e09053e10ebb90b7b1a",
+    "mine/tests/render_test.c": "2bb2ba82c6aa966ee8141d0a2590028cc48ad054bb5a02fef0ca0311025d788f",
+    "mine/assets/defence.txt": "10b48c17c96b7153e045753abdfa3f9f5a586257490e51be3451195b433e92d7",
+    "mine/assets/sprites.txt": "61fbe16d4deb052aaa5c94aafb28f1e843c7fa228ace75a6271314df68206014",
+    "mine/src/art_assets.c": "93570d616b3e97ff8f54b1299bef4262f12fb63ef9d5884af510c9742117fd2b"
+  },
+  "evidence_sha256": {
+    "acceptance/mine-enrichment/node-defence/arc-impact.png": "bd0e1b9f948fc6321cbb54e18d0cba437ceaa91f195806ab94f70df5b7a66e8d",
+    "acceptance/mine-enrichment/node-defence/arc-launch.png": "4312992a8c21835f54a5c4e0c58ac6eda14a4dd6c7302a04dcaf161f983e88fb",
+    "acceptance/mine-enrichment/node-defence/arc-lowered.png": "81c032f833cd7219b505150225165912f3809c8ce6f0fcd64ba2d7629435b3a2",
+    "acceptance/mine-enrichment/node-defence/arc-recovery.png": "661f98025cd788796a4513e9d9ce2dd6121bbf2e48912b932c740f4818012a72",
+    "acceptance/mine-enrichment/node-defence/arc-rising.png": "9f6d6f0c9e2ac4fb1849ca9e1ddcf2977f1cc88fc7fc19e0559e56186e4ddb8a",
+    "acceptance/mine-enrichment/node-defence/arc-travel.png": "3ca3bba7a99442c25fe480cd95653fa95aac0a4f4b51e960b21bb5abda6d3cec",
+    "acceptance/mine-enrichment/node-defence/coverage.json": "018c27252a78b57d3c14ba90f9af797ea74e844255302cffe1269bed85e7457e",
+    "acceptance/mine-enrichment/node-defence/feature-results.json": "13b6ae2c62a5005a3d53ee78478a064dd8cb2f44c54b313c00f7c9dc9777288c",
+    "acceptance/mine-enrichment/node-defence/independent-input-verification.json": "43866af9dd7304151bc6671ec1c845bcba914c4b200fa9ea3b1bc23dfcc11d00",
+    "acceptance/mine-enrichment/node-defence/inputs.json": "8c3f5c00a572785ab885cfe7c2d3e87adb703721909582ca513ff0c916b05093",
+    "acceptance/mine-enrichment/node-defence/model-summary.json": "3c7524355cce06e558c24cc7140b85e775f71a3f43f465fec394d7d55a87afcf",
+    "acceptance/mine-enrichment/node-defence/native-contact-sheet.png": "a1ee08d71e4630e4d23bacab29a70ef753593b5aec099beda32ee6c44fd2d06e",
+    "acceptance/mine-enrichment/node-defence/native-replay.json": "5e36760af9724fd7352c3d36d0d10c7b76a8183ed0a1354ea08e074d5108bd73",
+    "acceptance/mine-enrichment/node-defence/observed-model.trace": "1e2b949ff577b1a9e9a109146af9245a799bacfa73f7488382d7d2108c55a5b7",
+    "acceptance/mine-enrichment/node-defence/rom-identity.json": "54539f17ae82c9310966a9d7c2450750efeabd240117a2074f933a4d42109e0b",
+    "acceptance/mine-enrichment/node-defence/summary.txt": "ad75dd12cd51311cf53f0b2ac8121269dd5a69e059798aae4cbfc070007819e1",
+    "acceptance/mine-enrichment/node-defence/transition-manifest.json": "b76c9648a2e80d7f4333fbebce82a197d023e07b8f7bf262291360f7c27bee5a",
+    "acceptance/mine-enrichment/node-defence/turret-impact.png": "94f1b69b1be89a68848bfcf66e9f52ec41bc1163fd305ceedfc71f472109ab5b",
+    "acceptance/mine-enrichment/node-defence/turret-launch.png": "d174d1257113ee6d8276d38bd0fc37277233de8dee28f9e3a41394e4e762f24d",
+    "acceptance/mine-enrichment/node-defence/turret-lowered.png": "f242fc59f5b80165004519c4a1a013e406bf59b77402c2ea136a0e0c4bcc474b",
+    "acceptance/mine-enrichment/node-defence/turret-recovery.png": "199a206e8565c98e0e47a7bbefdb4cf5a4831a7dcb4e57ad9ee956670d3804f2",
+    "acceptance/mine-enrichment/node-defence/turret-rising.png": "f1595f7d12ef80b16ff6c67cc1f6951c5efb733c23b5598b722cfcfb4376a8e9",
+    "acceptance/mine-enrichment/node-defence/turret-shot-covered.png": "073d3ba30ca2006455273b9bffe8073992b856b3cec023b0e5a4051e33fbb338",
+    "acceptance/mine-enrichment/node-defence/turret-travel.png": "0c16f3bfd0b37c0a12f285d9d9643f910bc7d6d553e5bf75a28a6c400ed7e8cb"
+  }
+}

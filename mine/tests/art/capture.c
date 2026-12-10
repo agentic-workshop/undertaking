@@ -139,6 +139,7 @@ static void gallery(void)
     }
     mine_sim.tick = 1;
     mine_sim.carts[floor].x = 11;
+    mine_sim.carts[floor].y = ui.y;
     mine_sim.carts[floor].load = 5;
     mine_sim.carts[floor].tier = 2;
     mine_sim.lift.y = ui.y - 1;
@@ -172,6 +173,7 @@ static void threatened_depth(uint8_t crowded)
         mine_sim.enemies[i] = (SimEnemy){.x = 3u + i, .y = y, .kind = i + 1u, .hp = 2u};
     }
     mine_sim.carts[floor].x = 11;
+    mine_sim.carts[floor].y = y;
     mine_sim.carts[floor].load = 6;
     mine_sim.carts[floor].tier = 3;
     mine_sim.lift.y = y;

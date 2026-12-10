@@ -86,7 +86,7 @@ static void commit_site(uint8_t kind, const char *name)
     focused(1u, name, price);
     tap(UI_A);
     assert(ui.interaction == MINE_INTERACTION_CONFIRM_SITE);
-    pane("PLACE ORDER?", 4u);
+    pane("PLACE ORDER?", kind == B_TUNNEL ? 5u : 4u);
     label(1u, name, price);
     assert(sim_state()->cash == cash && sim_state()->spent == spent);
     tap(UI_A);
@@ -193,7 +193,9 @@ static void information(void)
     tap(UI_A);
     pane("BOILER", 3u);
     tap(UI_A);
-    label(4u, "LOAD 0           STEAM OFF", 0);
+    label(2u, "SURFACE / SHELTERED", 0);
+    label(3u, "HP 16/16         STEAM 8", 0);
+    label(4u, "COAL TICKS 0     STANDBY", 0);
     tap(UI_B);
     tap(UI_B);
 
@@ -208,17 +210,20 @@ static void information(void)
     label(4u, "LIFT LOAD 0      TRUCK LOAD 0", 0);
     tap(UI_RIGHT);
     pane("ACCOUNTS                   2/2", 6u);
-    label(1u, "ORE MINED 0      SOLD 0", 0);
+    label(1u, "ORE SOLD 0      SALVAGE $0", 0);
     label(2u, "ORE SALES $0     WAGES $0", 0);
     label(3u, "COAL PAID $0     ORDERS $0", 0);
-    label(4u, "TOTAL DEBT $0", 0);
-    mine_sim.extracted = UINT16_MAX;
+    label(4u, "DEBT $0          INVEST $20", 0);
+    mine_sim.debt = 2u;
+    label(4u, "DEBT $2          INVEST $0", 0);
+    mine_sim.debt = 0;
     mine_sim.sold = UINT16_MAX;
+    mine_sim.salvage = UINT16_MAX;
     mine_sim.revenue = UINT16_MAX;
     mine_sim.wages_paid = UINT16_MAX;
     mine_sim.fuel_paid = UINT16_MAX;
     mine_sim.spent = UINT16_MAX;
-    label(1u, "ORE MINED 65535  SOLD 65535", 0);
+    label(1u, "ORE SOLD 65535  SALVAGE $65535", 0);
     label(2u, "ORE SALES $65535 WAGES $65535", 0);
     label(3u, "COAL PAID $65535 ORDERS $65535", 0);
     tap(UI_RIGHT);
@@ -228,6 +233,63 @@ static void information(void)
     focused(1u, "ECONOMY", 0);
     tap(UI_B);
     assert(!ui_paused());
+}
+
+static void boiler_information(void)
+{
+    const uint8_t y = WORLD_FIRST_LEVEL_Y;
+    const uint8_t x = SHAFT_X + 3u;
+    SimMachine *plant;
+    uint8_t cell;
+
+    start();
+    mine_sim.cash = 100u;
+    reach(WORLD_START_BOILER_X - 1u, WORLD_SURFACE_Y);
+    tap(UI_A);
+    tap(UI_A);
+    tap(UI_A);
+    label(1u, "SHELTERED BOILER 8 STEAM", 22u);
+    tap(UI_B);
+    tap(UI_B);
+    tap(UI_B);
+
+    for (cell = SHAFT_X + 1u; cell <= x; ++cell)
+        assert(sim_build(cell, y, B_TUNNEL) == P_OK);
+    assert(sim_build(x, y, B_LAMP) == P_OK);
+    reach(x, y);
+    tap(UI_A);
+    tap(UI_A);
+    tap(UI_UP);
+    assert(ui_build_kind() == B_BOILER);
+    tap(UI_A);
+    label(1u, "EXPOSED BOILER 10 STEAM", 22u);
+    tap(UI_A);
+    assert(!ui_paused());
+    plant = &mine_sim.machines[mine_sim.machine_count - 1u];
+    assert(plant->kind == B_BOILER && plant->x == x && plant->y == y);
+
+    tap(UI_A);
+    select_last();
+    tap(UI_A);
+    pane("BOILER", 6u);
+    label(2u, "GALLERY / EXPOSED", 0);
+    label(3u, "HP 16/16         STEAM 10", 0);
+    label(4u, "COAL TICKS 0     STANDBY", 0);
+
+    mine_sim.machines[0].hp = 0;
+    sim_tick_with_utilities(0, 1);
+    label(4u, "COAL TICKS 31    STEAM CUT", 0);
+    sim_tick();
+    label(4u, "COAL TICKS 30    FIRING", 0);
+
+    plant->timer = 0;
+    mine_sim.cash = 0;
+    mine_sim.debt = 48u;
+    sim_tick();
+    label(4u, "COAL TICKS 0     NO COAL", 0);
+    plant->hp = 0;
+    label(3u, "HP 0/16          STEAM 10", 0);
+    label(4u, "COAL TICKS 0     DISABLED", 0);
 }
 
 static void excavation_and_build(void)
@@ -316,7 +378,7 @@ static void excavation_and_build(void)
     tap(UI_A);
     assert(world_building(drill, y) == B_DRILL && !ui_paused());
     tap(UI_A);
-    pane("DRILL", 5u);
+    pane("DRILL", 6u);
     denial(P_LOCKED, "NEEDS EXTRACTION RESEARCH");
     tap(UI_B);
 }
@@ -356,12 +418,13 @@ static void scrolling_options(void)
     tap(UI_B);
 }
 
-static void landing_quote(void)
+static void tunnel_quote(void)
 {
     const uint8_t x = SHAFT_X + 1u;
-    const uint8_t deep = WORLD_FIRST_LEVEL_Y + WORLD_LEVEL_STRIDE;
-    const uint8_t shallow = deep - WORLD_SHALLOW_OFFSET;
+    const uint8_t shallow = 21u;
+    const uint8_t deep = 24u;
     uint16_t cash;
+    uint8_t cost;
 
     start();
     mine_sim.cash = 500u;
@@ -372,25 +435,29 @@ static void landing_quote(void)
     tap(UI_A);
     tap(UI_A);
     pane("PLACE ORDER?", 5u);
-    label(3u, "LANDING 20 / CLOSES DEPTH 24", 0);
+    label(3u, "TWO HIGH / DEPTH 21", 0);
     tap(UI_B);
     tap(UI_B);
-    assert(!world_level_chosen(1u) && sim_state()->cash == cash);
+    assert(!world_gallery_open(shallow) && sim_state()->cash == cash);
     assert(world_tunnel_frontier(x, shallow) && world_tunnel_frontier(x, deep));
+
     reach(x, deep);
     tap(UI_A);
     tap(UI_A);
     pane("PLACE ORDER?", 5u);
-    label(3u, "LANDING 24 / CLOSES DEPTH 20", 0);
+    label(3u, "TWO HIGH / DEPTH 24", 0);
+    cost = sim_build_price(x, deep, B_TUNNEL);
     tap(UI_A);
-    assert(world_level_chosen(1u) && world_level_y(1u) == deep);
-    assert(!world_tunnel_frontier(x, shallow));
-    reach(SHAFT_X - 1u, deep);
+    assert(world_is_gallery_pad(x, deep) && sim_state()->cash == cash - cost);
+
+    reach(x, deep - 2u);
     tap(UI_A);
-    tap(UI_A);
-    pane("PLACE ORDER?", 4u);
+    pane("DIG FACE", 4u);
+    denial(P_TUNNEL_FLOOR, "NEEDS ROCK BELOW");
     tap(UI_B);
-    tap(UI_B);
+    assert(sim_state()->cash == cash - cost);
+    assert(world_tunnel_frontier(x, shallow));
+    assert(world_tunnel_frontier(SHAFT_X - 1u, deep - 2u));
 }
 
 static void research_orders(void)
@@ -411,8 +478,11 @@ static void research_orders(void)
     tap(UI_DOWN);
     focused(1u, "HAULAGE     FAST CART", sim_research_cost(SIM_HAULAGE));
     tap(UI_A);
-    pane("PLACE ORDER?", 4u);
+    pane("PLACE ORDER?", 6u);
     label(1u, "HAULAGE", sim_research_cost(SIM_HAULAGE));
+    label(2u, "FAST CART 2 TICKS/CELL", 0);
+    label(3u, "CART TICKS/CELL 4 TO 3", 0);
+    label(4u, "FAST CART BASE", 10u);
     tap(UI_B);
     assert(sim_state()->tech == 0 && sim_state()->cash == cash);
     tap(UI_A);
@@ -420,9 +490,32 @@ static void research_orders(void)
     assert(ui.interaction == MINE_INTERACTION_RESEARCH && ui.selection == SIM_HAULAGE);
     assert(sim_state()->tech & TECH_FAST_CART);
     assert(!strcmp(ui_notice(), "RESEARCH COMPLETE"));
+    label(1u, "HAULAGE     FAST CART     DONE", 0);
     denial(P_OCCUPIED, "ALREADY KNOWN");
     tap(UI_DOWN);
     denial(P_FUNDS, "LOW CASH");
+    mine_sim.cash = 60u;
+    tap(UI_A);
+    pane("PLACE ORDER?", 6u);
+    label(2u, "HEAVY DRILL GRADES 1-3", 0);
+    label(3u, "DRILL CYCLE 18 TO 14T", 0);
+    label(4u, "HEAVY DRILL BASE", 24u);
+    tap(UI_A);
+    mine_sim.cash = 60u;
+    tap(UI_DOWN);
+    tap(UI_A);
+    pane("PLACE ORDER?", 6u);
+    label(2u, "LIFT 32 HP / 1 TICK/ROW", 0);
+    label(3u, "1 LESS DAMAGE IF ABOVE 1", 0);
+    label(4u, "ARMOUR LIFT BASE", 22u);
+    tap(UI_B);
+    tap(UI_DOWN);
+    tap(UI_A);
+    pane("PLACE ORDER?", 6u);
+    label(2u, "ARC RANGE 8 / 3 STEAM", 0);
+    label(3u, "TURRET SHOTS ADD 1 DAMAGE", 0);
+    label(4u, "ARC TURRET BASE", 18u);
+    tap(UI_B);
     tap(UI_B);
     focused(2u, "RESEARCH", 0);
     tap(UI_B);
@@ -545,9 +638,10 @@ int main(void)
 {
     viewport();
     information();
+    boiler_information();
     excavation_and_build();
     scrolling_options();
-    landing_quote();
+    tunnel_quote();
     research_orders();
     repair_and_recheck();
     new_shift();

@@ -289,7 +289,6 @@ async function runHandoff(url) {
       environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
       fsmDefinitionSha256: current().fsm_sha256,
       assets: Object.fromEntries(Object.entries({ ...hashes,
-        "mine/build/ono-sendai-mine.noi": current().noi_sha256,
         "mine/tests/preview/handoff-replay.mjs": digest(readFileSync(new URL(import.meta.url))),
         "mine/tests/preview/live-replay.mjs": digest(readFileSync(new URL("./live-replay.mjs", import.meta.url))),
       }).sort()),

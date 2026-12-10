@@ -1,0 +1,1559 @@
+{
+  "schema_version": 1,
+  "definition_sha256": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+  "machines": {
+    "MINE_FSM_FREIGHT": {
+      "id": "MINE_FSM_FREIGHT",
+      "value": 0,
+      "title": "Freight",
+      "owner": "sim_freight.c",
+      "initial": "MINE_FREIGHT_IDLE",
+      "states": {
+        "MINE_FREIGHT_IDLE": {
+          "value": 0,
+          "label": "Idle",
+          "terminal": false
+        },
+        "MINE_FREIGHT_OUTBOUND": {
+          "value": 1,
+          "label": "Outbound",
+          "terminal": false
+        },
+        "MINE_FREIGHT_LOADING": {
+          "value": 2,
+          "label": "Loading",
+          "terminal": false
+        },
+        "MINE_FREIGHT_RETURNING": {
+          "value": 3,
+          "label": "Returning",
+          "terminal": false
+        },
+        "MINE_FREIGHT_UNLOADING": {
+          "value": 4,
+          "label": "Unloading",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_FREIGHT_DISPATCH": 0,
+        "MINE_FREIGHT_ARRIVE": 1,
+        "MINE_FREIGHT_LOAD": 2,
+        "MINE_FREIGHT_UNLOAD": 3
+      },
+      "edges": [
+        {
+          "id": "freight_dispatch",
+          "source": "MINE_FREIGHT_IDLE",
+          "event": "MINE_FREIGHT_DISPATCH",
+          "target": "MINE_FREIGHT_OUTBOUND",
+          "guard": "Cart can serve a connected drill on an unreserved row, with a full load or buffer ore after disablement or depletion. Lift finds a loaded cart with an elapsed unload timer",
+          "outcome": "Assign the cart to the least recently dispatched eligible drill, or select the lift destination in cart slot order"
+        },
+        {
+          "id": "freight_pickup",
+          "source": "MINE_FREIGHT_OUTBOUND",
+          "event": "MINE_FREIGHT_ARRIVE",
+          "target": "MINE_FREIGHT_LOADING",
+          "guard": "Movement timer elapsed and position reaches pickup",
+          "outcome": "Start load timer"
+        },
+        {
+          "id": "freight_depart",
+          "source": "MINE_FREIGHT_LOADING",
+          "event": "MINE_FREIGHT_LOAD",
+          "target": "MINE_FREIGHT_RETURNING",
+          "guard": "Load timer elapsed and labour available",
+          "outcome": "Cart collects up to cart capacity from drill buffer. Lift takes the selected cart batch"
+        },
+        {
+          "id": "freight_dock",
+          "source": "MINE_FREIGHT_RETURNING",
+          "event": "MINE_FREIGHT_ARRIVE",
+          "target": "MINE_FREIGHT_UNLOADING",
+          "guard": "Movement timer elapsed and position reaches transfer point",
+          "outcome": "Start unload timer"
+        },
+        {
+          "id": "freight_transfer",
+          "source": "MINE_FREIGHT_UNLOADING",
+          "event": "MINE_FREIGHT_UNLOAD",
+          "target": "MINE_FREIGHT_IDLE",
+          "guard": "Lift collects waiting cart, or lift unload timer expires and powered crane has compatible tier and sufficient capacity",
+          "outcome": "Transfer the full batch. Release the gallery reservation when the cart hands over its load"
+        }
+      ],
+      "rules": [
+        "One machine instance per cart and one for the lift. Freight service gates all freight updates. Labour gates cart updates and lift pickup. Allocated lift power gates lift travel and timers.",
+        "Each service tick advances active carts in slot order, assigns available slots to eligible drills on unreserved rows, and then visits the lift, crane and truck. A cart keeps its assigned gallery until handoff. Phase can stay the same during movement, waiting or interruptions."
+      ]
+    },
+    "MINE_FSM_TRUCK": {
+      "id": "MINE_FSM_TRUCK",
+      "value": 1,
+      "title": "Surface truck",
+      "owner": "sim_freight.c",
+      "initial": "MINE_TRUCK_DOCKED",
+      "states": {
+        "MINE_TRUCK_DOCKED": {
+          "value": 0,
+          "label": "Docked",
+          "terminal": false
+        },
+        "MINE_TRUCK_AWAY": {
+          "value": 1,
+          "label": "Away",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_TRUCK_DEPART": 0,
+        "MINE_TRUCK_RETURN": 1
+      },
+      "edges": [
+        {
+          "id": "truck_depart",
+          "source": "MINE_TRUCK_DOCKED",
+          "event": "MINE_TRUCK_DEPART",
+          "target": "MINE_TRUCK_AWAY",
+          "guard": "Truck carries ore and reaches capacity or loading deadline",
+          "outcome": "Sell load, credit cash and start return timer"
+        },
+        {
+          "id": "truck_return",
+          "source": "MINE_TRUCK_AWAY",
+          "event": "MINE_TRUCK_RETURN",
+          "target": "MINE_TRUCK_DOCKED",
+          "guard": "Return timer expires",
+          "outcome": "Receive ore from crane again"
+        }
+      ],
+      "rules": [
+        "While docked, powered cranes move ore in batches into the truck, limited by room and matching grade. While away, cranes retain their buffers and the return timer advances when freight service runs."
+      ]
+    },
+    "MINE_FSM_THREAT": {
+      "id": "MINE_FSM_THREAT",
+      "value": 2,
+      "title": "Threat slot",
+      "owner": "sim_combat.c",
+      "initial": "MINE_THREAT_IDLE",
+      "states": {
+        "MINE_THREAT_IDLE": {
+          "value": 0,
+          "label": "Idle",
+          "terminal": false
+        },
+        "MINE_THREAT_ENTERING": {
+          "value": 1,
+          "label": "Entering",
+          "terminal": false
+        },
+        "MINE_THREAT_ADVANCING": {
+          "value": 2,
+          "label": "Advancing",
+          "terminal": false
+        },
+        "MINE_THREAT_ATTACKING": {
+          "value": 3,
+          "label": "Attacking",
+          "terminal": false
+        },
+        "MINE_THREAT_DESTROYED": {
+          "value": 4,
+          "label": "Destroyed",
+          "terminal": false
+        },
+        "MINE_THREAT_RETREATING": {
+          "value": 5,
+          "label": "Retreating",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_THREAT_SPAWN": 0,
+        "MINE_THREAT_ACTIVATE": 1,
+        "MINE_THREAT_REACHED_TARGET": 2,
+        "MINE_THREAT_LOST_TARGET": 3,
+        "MINE_THREAT_KILLED": 4,
+        "MINE_THREAT_RETIRE": 5,
+        "MINE_THREAT_DISABLED_TARGET": 6,
+        "MINE_THREAT_EXITED": 7,
+        "MINE_THREAT_NO_TARGET": 8
+      },
+      "edges": [
+        {
+          "id": "threat_spawn",
+          "source": "MINE_THREAT_IDLE",
+          "event": "MINE_THREAT_SPAWN",
+          "target": "MINE_THREAT_ENTERING",
+          "guard": "Wave due and slot unoccupied",
+          "outcome": "Create a threat at the deep entrance"
+        },
+        {
+          "id": "threat_activate",
+          "source": "MINE_THREAT_ENTERING",
+          "event": "MINE_THREAT_ACTIVATE",
+          "target": "MINE_THREAT_ADVANCING",
+          "guard": "Alive and activation timer expires",
+          "outcome": "Choose an operational target"
+        },
+        {
+          "id": "threat_engage",
+          "source": "MINE_THREAT_ADVANCING",
+          "event": "MINE_THREAT_REACHED_TARGET",
+          "target": "MINE_THREAT_ATTACKING",
+          "guard": "Alive and adjacent to operational target",
+          "outcome": "Start attack wind-up"
+        },
+        {
+          "id": "threat_retarget",
+          "source": "MINE_THREAT_ATTACKING",
+          "event": "MINE_THREAT_LOST_TARGET",
+          "target": "MINE_THREAT_ADVANCING",
+          "guard": "Alive and target goes offline or out of reach",
+          "outcome": "Seek another target"
+        },
+        {
+          "id": "threat_destroy_entering",
+          "source": "MINE_THREAT_ENTERING",
+          "event": "MINE_THREAT_KILLED",
+          "target": "MINE_THREAT_DESTROYED",
+          "guard": "Turret damage reduces HP to zero",
+          "outcome": "Start retirement timer"
+        },
+        {
+          "id": "threat_destroy_advancing",
+          "source": "MINE_THREAT_ADVANCING",
+          "event": "MINE_THREAT_KILLED",
+          "target": "MINE_THREAT_DESTROYED",
+          "guard": "Turret damage reduces HP to zero",
+          "outcome": "Start retirement timer"
+        },
+        {
+          "id": "threat_destroy_attacking",
+          "source": "MINE_THREAT_ATTACKING",
+          "event": "MINE_THREAT_KILLED",
+          "target": "MINE_THREAT_DESTROYED",
+          "guard": "Turret damage reduces HP to zero",
+          "outcome": "Start retirement timer"
+        },
+        {
+          "id": "threat_destroy_retreating",
+          "source": "MINE_THREAT_RETREATING",
+          "event": "MINE_THREAT_KILLED",
+          "target": "MINE_THREAT_DESTROYED",
+          "guard": "Turret damage reduces HP to zero",
+          "outcome": "Start retirement timer"
+        },
+        {
+          "id": "threat_recycle",
+          "source": "MINE_THREAT_DESTROYED",
+          "event": "MINE_THREAT_RETIRE",
+          "target": "MINE_THREAT_IDLE",
+          "guard": "Six-tick retirement timer expires",
+          "outcome": "Release threat slot"
+        },
+        {
+          "id": "threat_disable",
+          "source": "MINE_THREAT_ATTACKING",
+          "event": "MINE_THREAT_DISABLED_TARGET",
+          "target": "MINE_THREAT_RETREATING",
+          "guard": "Own attack reduces target HP to zero",
+          "outcome": "Return to deep entrance"
+        },
+        {
+          "id": "threat_abandon",
+          "source": "MINE_THREAT_ADVANCING",
+          "event": "MINE_THREAT_NO_TARGET",
+          "target": "MINE_THREAT_RETREATING",
+          "guard": "Alive with no nearby firing boiler or surviving drill, turret or lift available",
+          "outcome": "Return to deep entrance"
+        },
+        {
+          "id": "threat_exit",
+          "source": "MINE_THREAT_RETREATING",
+          "event": "MINE_THREAT_EXITED",
+          "target": "MINE_THREAT_IDLE",
+          "guard": "Alive and position reaches deep entrance",
+          "outcome": "Release threat slot"
+        }
+      ],
+      "rules": [
+        "Turret damage resolves before threat movement. For a new target or upon entering a new gallery row, a surviving threat favours a live boiler firing on that row within six horizontal tiles when steam service is available. The closest boiler wins, then installation order. An acquired boiler is pursued while it survives.",
+        "Without a nearby firing boiler for initial acquisition or retargeting, follow the deepest live drill or turret, preferring the nearest shaft offset at the same depth, or the surface lift when neither exists.",
+        "The wave timer starts at FIRST_WAVE_TICKS. Active slots update first. At zero, the first free slot is admitted and resets the timer to the current gap plus seeded jitter. A full pool leaves the timer due and retries next tick."
+      ]
+    },
+    "MINE_FSM_DRILL": {
+      "id": "MINE_FSM_DRILL",
+      "value": 3,
+      "title": "Drill availability",
+      "owner": "sim.c",
+      "initial": "MINE_DRILL_IDLE",
+      "states": {
+        "MINE_DRILL_IDLE": {
+          "value": 0,
+          "label": "Idle",
+          "terminal": false
+        },
+        "MINE_DRILL_RUNNING": {
+          "value": 1,
+          "label": "Running",
+          "terminal": false
+        },
+        "MINE_DRILL_BLOCKED": {
+          "value": 2,
+          "label": "Blocked",
+          "terminal": false
+        },
+        "MINE_DRILL_NO_POWER": {
+          "value": 3,
+          "label": "No power",
+          "terminal": false
+        },
+        "MINE_DRILL_DISABLED": {
+          "value": 4,
+          "label": "Disabled",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_DRILL_TO_IDLE": 0,
+        "MINE_DRILL_TO_RUNNING": 1,
+        "MINE_DRILL_TO_BLOCKED": 2,
+        "MINE_DRILL_TO_NO_POWER": 3,
+        "MINE_DRILL_TO_DISABLED": 4
+      },
+      "edges": [
+        {
+          "id": "drill_idle",
+          "source": "*",
+          "event": "MINE_DRILL_TO_IDLE",
+          "target": "MINE_DRILL_IDLE",
+          "guard": "Live drill and lift, labour available, buffer has room and deposit is depleted",
+          "outcome": "Hold extraction"
+        },
+        {
+          "id": "drill_start",
+          "source": "*",
+          "event": "MINE_DRILL_TO_RUNNING",
+          "target": "MINE_DRILL_RUNNING",
+          "guard": "Live drill and lift, labour and allocated steam available, with ore and buffer room",
+          "outcome": "Advance drill timer and extract ore when due"
+        },
+        {
+          "id": "drill_block",
+          "source": "*",
+          "event": "MINE_DRILL_TO_BLOCKED",
+          "target": "MINE_DRILL_BLOCKED",
+          "guard": "Live drill with labour unavailable, buffer full or lift disabled",
+          "outcome": "Hold extraction"
+        },
+        {
+          "id": "drill_starve",
+          "source": "*",
+          "event": "MINE_DRILL_TO_NO_POWER",
+          "target": "MINE_DRILL_NO_POWER",
+          "guard": "Other work guards pass and no power allocated",
+          "outcome": "Hold extraction"
+        },
+        {
+          "id": "drill_disable",
+          "source": "*",
+          "event": "MINE_DRILL_TO_DISABLED",
+          "target": "MINE_DRILL_DISABLED",
+          "guard": "HP zero",
+          "outcome": "Hold extraction until repair"
+        }
+      ],
+      "rules": [
+        "Classify in the order disabled, blocked, idle, no power, running. The first applicable classification wins. Resource counters form extended state and update at their normal service stages.",
+        "Construction guarantees a connected rail route. Cart dispatch checks connectivity. A freight interruption can leave the drill running until its buffer fills. Crane power and capacity gate lift unloading."
+      ]
+    },
+    "MINE_FSM_MODE": {
+      "id": "MINE_FSM_MODE",
+      "value": 4,
+      "title": "Session mode",
+      "owner": "game.c and ui.c",
+      "initial": "MINE_MODE_BOOT",
+      "states": {
+        "MINE_MODE_BOOT": {
+          "value": 0,
+          "label": "Boot",
+          "terminal": false
+        },
+        "MINE_MODE_ACTIVE": {
+          "value": 1,
+          "label": "Active",
+          "terminal": false
+        },
+        "MINE_MODE_PAUSED": {
+          "value": 2,
+          "label": "Paused",
+          "terminal": false
+        },
+        "MINE_MODE_SEED_EDITOR": {
+          "value": 3,
+          "label": "Seed editor",
+          "terminal": false
+        },
+        "MINE_MODE_RESTART_CONFIRM": {
+          "value": 4,
+          "label": "Confirm restart",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_MODE_PAUSE": 0,
+        "MINE_MODE_RESUME": 1,
+        "MINE_MODE_START": 2,
+        "MINE_MODE_EDIT_SEED": 3,
+        "MINE_MODE_REVIEW_SEED": 4,
+        "MINE_MODE_BACK_SEED": 5,
+        "MINE_MODE_RESTART": 6
+      },
+      "edges": [
+        {
+          "id": "session_start",
+          "source": "MINE_MODE_BOOT",
+          "event": "MINE_MODE_START",
+          "target": "MINE_MODE_ACTIVE",
+          "guard": "World, simulation and interface initialized",
+          "outcome": "Start operating the seeded mine"
+        },
+        {
+          "id": "session_pause",
+          "source": "MINE_MODE_ACTIVE",
+          "event": "MINE_MODE_PAUSE",
+          "target": "MINE_MODE_PAUSED",
+          "guard": "Start pressed",
+          "outcome": "Hold simulation and remember menu"
+        },
+        {
+          "id": "session_resume",
+          "source": "MINE_MODE_PAUSED",
+          "event": "MINE_MODE_RESUME",
+          "target": "MINE_MODE_ACTIVE",
+          "guard": "B or Start pressed, or Resume Shift confirmed",
+          "outcome": "Restore active mode at the prior interaction"
+        },
+        {
+          "id": "session_enter_seed",
+          "source": "MINE_MODE_PAUSED",
+          "event": "MINE_MODE_EDIT_SEED",
+          "target": "MINE_MODE_SEED_EDITOR",
+          "guard": "New Shift selected",
+          "outcome": "Offer a fresh draft seed and hold simulation"
+        },
+        {
+          "id": "session_review_seed",
+          "source": "MINE_MODE_SEED_EDITOR",
+          "event": "MINE_MODE_REVIEW_SEED",
+          "target": "MINE_MODE_RESTART_CONFIRM",
+          "guard": "Draft seed accepted for review",
+          "outcome": "Ask for restart confirmation"
+        },
+        {
+          "id": "session_cancel_seed",
+          "source": "MINE_MODE_SEED_EDITOR",
+          "event": "MINE_MODE_BACK_SEED",
+          "target": "MINE_MODE_PAUSED",
+          "guard": "Back pressed",
+          "outcome": "Discard draft and keep current mine"
+        },
+        {
+          "id": "session_cancel_restart",
+          "source": "MINE_MODE_RESTART_CONFIRM",
+          "event": "MINE_MODE_BACK_SEED",
+          "target": "MINE_MODE_SEED_EDITOR",
+          "guard": "Back pressed",
+          "outcome": "Return to draft without restarting"
+        },
+        {
+          "id": "session_restart",
+          "source": "MINE_MODE_RESTART_CONFIRM",
+          "event": "MINE_MODE_RESTART",
+          "target": "MINE_MODE_BOOT",
+          "guard": "Restart confirmed with draft seed",
+          "outcome": "Initialize a new mine, resetting other machine instances"
+        }
+      ],
+      "rules": [
+        "Simulation ticks require both Active mode and Field interaction. New Shift advances a seed sequence mixed with elapsed shift ticks. Select during seed editing copies the running seed. Only confirmed restart changes the current mine."
+      ]
+    },
+    "MINE_FSM_INTERACTION": {
+      "id": "MINE_FSM_INTERACTION",
+      "value": 5,
+      "title": "Player interaction",
+      "owner": "ui.c",
+      "initial": "MINE_INTERACTION_FIELD",
+      "states": {
+        "MINE_INTERACTION_FIELD": {
+          "value": 0,
+          "label": "Field",
+          "terminal": false
+        },
+        "MINE_INTERACTION_CONTEXT": {
+          "value": 1,
+          "label": "Context",
+          "terminal": false
+        },
+        "MINE_INTERACTION_BUILD": {
+          "value": 2,
+          "label": "Build",
+          "terminal": false
+        },
+        "MINE_INTERACTION_RESEARCH": {
+          "value": 3,
+          "label": "Research",
+          "terminal": false
+        },
+        "MINE_INTERACTION_INSPECT": {
+          "value": 4,
+          "label": "Inspect",
+          "terminal": false
+        },
+        "MINE_INTERACTION_STATUS": {
+          "value": 5,
+          "label": "Status",
+          "terminal": false
+        },
+        "MINE_INTERACTION_CONFIRM_BUILD": {
+          "value": 6,
+          "label": "Confirm build",
+          "terminal": false
+        },
+        "MINE_INTERACTION_CONFIRM_RESEARCH": {
+          "value": 7,
+          "label": "Confirm research",
+          "terminal": false
+        },
+        "MINE_INTERACTION_CONFIRM_REPAIR": {
+          "value": 8,
+          "label": "Confirm repair",
+          "terminal": false
+        },
+        "MINE_INTERACTION_DISPATCH": {
+          "value": 9,
+          "label": "Mine office",
+          "terminal": false
+        },
+        "MINE_INTERACTION_CONFIRM_SITE": {
+          "value": 10,
+          "label": "Confirm site order",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_INTERACTION_OPEN_CONTEXT": 0,
+        "MINE_INTERACTION_OPEN_BUILD": 1,
+        "MINE_INTERACTION_OPEN_RESEARCH": 2,
+        "MINE_INTERACTION_OPEN_INSPECT": 3,
+        "MINE_INTERACTION_OPEN_STATUS": 4,
+        "MINE_INTERACTION_OPEN_CONFIRM": 5,
+        "MINE_INTERACTION_OPEN_REPAIR": 6,
+        "MINE_INTERACTION_SUCCESS": 7,
+        "MINE_INTERACTION_BACK": 8,
+        "MINE_INTERACTION_RETURN_SURFACE": 9,
+        "MINE_INTERACTION_REFUSE": 10,
+        "MINE_INTERACTION_OPEN_DISPATCH": 11,
+        "MINE_INTERACTION_OPEN_SITE_ORDER": 12,
+        "MINE_INTERACTION_EXIT": 13
+      },
+      "edges": [
+        {
+          "id": "menu_open",
+          "source": "MINE_INTERACTION_FIELD",
+          "event": "MINE_INTERACTION_OPEN_CONTEXT",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "A pressed",
+          "outcome": "Offer orders for the site under the reticle"
+        },
+        {
+          "id": "menu_office",
+          "source": "*",
+          "event": "MINE_INTERACTION_OPEN_DISPATCH",
+          "target": "MINE_INTERACTION_DISPATCH",
+          "guard": "Select pressed in the field or an active palette other than Mine Office",
+          "outcome": "Discard pending order and show mine-wide economy, research and surface navigation"
+        },
+        {
+          "id": "menu_open_build",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_OPEN_BUILD",
+          "target": "MINE_INTERACTION_BUILD",
+          "guard": "Build selected",
+          "outcome": "Show construction choices"
+        },
+        {
+          "id": "menu_open_research",
+          "source": "MINE_INTERACTION_DISPATCH",
+          "event": "MINE_INTERACTION_OPEN_RESEARCH",
+          "target": "MINE_INTERACTION_RESEARCH",
+          "guard": "Research selected",
+          "outcome": "Show research choices"
+        },
+        {
+          "id": "menu_open_inspect",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_OPEN_INSPECT",
+          "target": "MINE_INTERACTION_INSPECT",
+          "guard": "Inspect selected",
+          "outcome": "Show focused tile and machine"
+        },
+        {
+          "id": "menu_open_status",
+          "source": "MINE_INTERACTION_DISPATCH",
+          "event": "MINE_INTERACTION_OPEN_STATUS",
+          "target": "MINE_INTERACTION_STATUS",
+          "guard": "Status selected",
+          "outcome": "Show mine status"
+        },
+        {
+          "id": "menu_build_confirm",
+          "source": "MINE_INTERACTION_BUILD",
+          "event": "MINE_INTERACTION_OPEN_CONFIRM",
+          "target": "MINE_INTERACTION_CONFIRM_BUILD",
+          "guard": "Build selected and placement reason is P_OK",
+          "outcome": "Show cost and request confirmation"
+        },
+        {
+          "id": "menu_research_confirm",
+          "source": "MINE_INTERACTION_RESEARCH",
+          "event": "MINE_INTERACTION_OPEN_CONFIRM",
+          "target": "MINE_INTERACTION_CONFIRM_RESEARCH",
+          "guard": "Research selected and research reason is P_OK",
+          "outcome": "Show cost and request confirmation"
+        },
+        {
+          "id": "menu_repair_confirm",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_OPEN_REPAIR",
+          "target": "MINE_INTERACTION_CONFIRM_REPAIR",
+          "guard": "Repair selected and repair permitted",
+          "outcome": "Show cost and request confirmation"
+        },
+        {
+          "id": "menu_build_commit",
+          "source": "MINE_INTERACTION_CONFIRM_BUILD",
+          "event": "MINE_INTERACTION_SUCCESS",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Confirmed construction succeeds",
+          "outcome": "Resume field interaction"
+        },
+        {
+          "id": "menu_repair_commit",
+          "source": "MINE_INTERACTION_CONFIRM_REPAIR",
+          "event": "MINE_INTERACTION_SUCCESS",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Confirmed repair succeeds",
+          "outcome": "Resume field interaction"
+        },
+        {
+          "id": "menu_research_commit",
+          "source": "MINE_INTERACTION_CONFIRM_RESEARCH",
+          "event": "MINE_INTERACTION_SUCCESS",
+          "target": "MINE_INTERACTION_RESEARCH",
+          "guard": "Confirmed research succeeds",
+          "outcome": "Show updated research choices"
+        },
+        {
+          "id": "menu_build_refused",
+          "source": "MINE_INTERACTION_CONFIRM_BUILD",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_CONFIRM_BUILD",
+          "guard": "Confirmed construction fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_repair_refused",
+          "source": "MINE_INTERACTION_CONFIRM_REPAIR",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_CONFIRM_REPAIR",
+          "guard": "Confirmed repair fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_research_refused",
+          "source": "MINE_INTERACTION_CONFIRM_RESEARCH",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_CONFIRM_RESEARCH",
+          "guard": "Confirmed research fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_build_unavailable",
+          "source": "MINE_INTERACTION_BUILD",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_BUILD",
+          "guard": "Selected build fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_research_unavailable",
+          "source": "MINE_INTERACTION_RESEARCH",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_RESEARCH",
+          "guard": "Selected research fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_site_unavailable",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "Selected site order or repair fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_back_build_confirm",
+          "source": "MINE_INTERACTION_CONFIRM_BUILD",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_BUILD",
+          "guard": "Back pressed",
+          "outcome": "Cancel build confirmation"
+        },
+        {
+          "id": "menu_back_research_confirm",
+          "source": "MINE_INTERACTION_CONFIRM_RESEARCH",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_RESEARCH",
+          "guard": "Back pressed",
+          "outcome": "Cancel research confirmation"
+        },
+        {
+          "id": "menu_back_repair_confirm",
+          "source": "MINE_INTERACTION_CONFIRM_REPAIR",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "Back pressed",
+          "outcome": "Cancel repair confirmation"
+        },
+        {
+          "id": "menu_back_build",
+          "source": "MINE_INTERACTION_BUILD",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "Back pressed",
+          "outcome": "Return to context actions"
+        },
+        {
+          "id": "menu_back_research",
+          "source": "MINE_INTERACTION_RESEARCH",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_DISPATCH",
+          "guard": "Back pressed",
+          "outcome": "Restore focus to Research in the mine office"
+        },
+        {
+          "id": "menu_back_inspect",
+          "source": "MINE_INTERACTION_INSPECT",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "Back pressed",
+          "outcome": "Return to context actions"
+        },
+        {
+          "id": "menu_back_status",
+          "source": "MINE_INTERACTION_STATUS",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_DISPATCH",
+          "guard": "Back pressed",
+          "outcome": "Restore focus to Economy in the mine office"
+        },
+        {
+          "id": "menu_close",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Back pressed",
+          "outcome": "Resume field interaction"
+        },
+        {
+          "id": "menu_surface",
+          "source": "MINE_INTERACTION_DISPATCH",
+          "event": "MINE_INTERACTION_RETURN_SURFACE",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Return to surface selected",
+          "outcome": "Move cursor and viewport to surface"
+        },
+        {
+          "id": "menu_office_close",
+          "source": "MINE_INTERACTION_DISPATCH",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Back pressed",
+          "outcome": "Resume field interaction"
+        },
+        {
+          "id": "menu_site_confirm",
+          "source": "MINE_INTERACTION_CONTEXT",
+          "event": "MINE_INTERACTION_OPEN_SITE_ORDER",
+          "target": "MINE_INTERACTION_CONFIRM_SITE",
+          "guard": "Site order selected and its construction guard permits it",
+          "outcome": "Show price and request confirmation"
+        },
+        {
+          "id": "menu_site_commit",
+          "source": "MINE_INTERACTION_CONFIRM_SITE",
+          "event": "MINE_INTERACTION_SUCCESS",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Confirmed site order succeeds",
+          "outcome": "Refresh field map and resume"
+        },
+        {
+          "id": "menu_site_refused",
+          "source": "MINE_INTERACTION_CONFIRM_SITE",
+          "event": "MINE_INTERACTION_REFUSE",
+          "target": "MINE_INTERACTION_CONFIRM_SITE",
+          "guard": "Confirmed site order fails its current guard",
+          "outcome": "Show rejection"
+        },
+        {
+          "id": "menu_back_site_confirm",
+          "source": "MINE_INTERACTION_CONFIRM_SITE",
+          "event": "MINE_INTERACTION_BACK",
+          "target": "MINE_INTERACTION_CONTEXT",
+          "guard": "Back pressed",
+          "outcome": "Cancel order and restore site focus"
+        },
+        {
+          "id": "menu_quick_exit",
+          "source": "MINE_INTERACTION_DISPATCH",
+          "event": "MINE_INTERACTION_EXIT",
+          "target": "MINE_INTERACTION_FIELD",
+          "guard": "Select pressed in Mine Office",
+          "outcome": "Close Mine Office and restore the field"
+        }
+      ],
+      "rules": [
+        "An open palette holds the simulation. Site and build choices read the selected coordinate and current map. Each option retains its price and denial until the player leaves the palette. Pressing A on a denied choice keeps focus. Paid orders recheck guards at confirmation. A four-row window tracks the selection of longer lists."
+      ]
+    },
+    "MINE_FSM_VIEWPORT": {
+      "id": "MINE_FSM_VIEWPORT",
+      "value": 6,
+      "title": "Viewport",
+      "owner": "ui.c",
+      "initial": "MINE_VIEWPORT_TOP",
+      "states": {
+        "MINE_VIEWPORT_TOP": {
+          "value": 0,
+          "label": "Top",
+          "terminal": false
+        },
+        "MINE_VIEWPORT_MIDDLE": {
+          "value": 1,
+          "label": "Middle",
+          "terminal": false
+        },
+        "MINE_VIEWPORT_BOTTOM": {
+          "value": 2,
+          "label": "Bottom",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_VIEWPORT_SCROLL_TOP": 0,
+        "MINE_VIEWPORT_SCROLL_MIDDLE": 1,
+        "MINE_VIEWPORT_SCROLL_BOTTOM": 2
+      },
+      "edges": [
+        {
+          "id": "viewport_scroll_down",
+          "source": "MINE_VIEWPORT_TOP",
+          "event": "MINE_VIEWPORT_SCROLL_MIDDLE",
+          "target": "MINE_VIEWPORT_MIDDLE",
+          "guard": "Cursor drives offset from 0 into 1 through 47",
+          "outcome": "Scroll into mine"
+        },
+        {
+          "id": "viewport_scroll_middle",
+          "source": "MINE_VIEWPORT_MIDDLE",
+          "event": "MINE_VIEWPORT_SCROLL_MIDDLE",
+          "target": "MINE_VIEWPORT_MIDDLE",
+          "guard": "Cursor changes offset within 1 through 47",
+          "outcome": "Advance scrolling window"
+        },
+        {
+          "id": "viewport_scroll_top",
+          "source": "MINE_VIEWPORT_MIDDLE",
+          "event": "MINE_VIEWPORT_SCROLL_TOP",
+          "target": "MINE_VIEWPORT_TOP",
+          "guard": "Offset reaches 0 by cursor or return to surface",
+          "outcome": "Show surface edge"
+        },
+        {
+          "id": "viewport_scroll_bottom",
+          "source": "MINE_VIEWPORT_MIDDLE",
+          "event": "MINE_VIEWPORT_SCROLL_BOTTOM",
+          "target": "MINE_VIEWPORT_BOTTOM",
+          "guard": "Offset reaches 48",
+          "outcome": "Show deepest edge"
+        },
+        {
+          "id": "viewport_scroll_up",
+          "source": "MINE_VIEWPORT_BOTTOM",
+          "event": "MINE_VIEWPORT_SCROLL_MIDDLE",
+          "target": "MINE_VIEWPORT_MIDDLE",
+          "guard": "Cursor drives offset from 48 into 1 through 47",
+          "outcome": "Scroll toward surface"
+        },
+        {
+          "id": "viewport_surface_from_bottom",
+          "source": "MINE_VIEWPORT_BOTTOM",
+          "event": "MINE_VIEWPORT_SCROLL_TOP",
+          "target": "MINE_VIEWPORT_TOP",
+          "guard": "Return to surface selected",
+          "outcome": "Show surface edge"
+        }
+      ],
+      "rules": [
+        "The field offset spans 0 through 48 and retains the cursor within sixteen world rows. A floating menu overlays the field without moving the viewport or fixed HUD."
+      ]
+    },
+    "MINE_FSM_CONSTRUCTION": {
+      "id": "MINE_FSM_CONSTRUCTION",
+      "value": 7,
+      "title": "Construction attempt",
+      "owner": "sim.c",
+      "initial": "MINE_CONSTRUCTION_PENDING",
+      "states": {
+        "MINE_CONSTRUCTION_PENDING": {
+          "value": 0,
+          "label": "Pending validation",
+          "terminal": false
+        },
+        "MINE_CONSTRUCTION_ACCEPTED": {
+          "value": 1,
+          "label": "Committed",
+          "terminal": true
+        },
+        "MINE_CONSTRUCTION_REJECTED": {
+          "value": 2,
+          "label": "Rejected",
+          "terminal": true
+        }
+      },
+      "events": {
+        "MINE_CONSTRUCTION_COMMIT": 0,
+        "MINE_CONSTRUCTION_REFUSE": 1
+      },
+      "edges": [
+        {
+          "id": "construction_commit",
+          "source": "MINE_CONSTRUCTION_PENDING",
+          "event": "MINE_CONSTRUCTION_COMMIT",
+          "target": "MINE_CONSTRUCTION_ACCEPTED",
+          "guard": "Placement P_OK, equipment slot available and cash requirement satisfied",
+          "outcome": "Commit map, equipment and cash changes once"
+        },
+        {
+          "id": "construction_refuse",
+          "source": "MINE_CONSTRUCTION_PENDING",
+          "event": "MINE_CONSTRUCTION_REFUSE",
+          "target": "MINE_CONSTRUCTION_REJECTED",
+          "guard": "Placement, equipment slot or cash guard fails",
+          "outcome": "Return reason without map, equipment or cash changes"
+        }
+      ],
+      "rules": [
+        "Normal spending requires zero debt and enough cash to retain SIM_CASH_RESERVE. At depletion of the starting seam, tunnel, lamp, rail and drill orders on the designated recovery route may use that reserve when cash covers the price."
+      ]
+    },
+    "MINE_FSM_RESEARCH": {
+      "id": "MINE_FSM_RESEARCH",
+      "value": 8,
+      "title": "Research",
+      "owner": "sim_research.c",
+      "initial": "MINE_TECH_NONE",
+      "states": {
+        "MINE_TECH_NONE": {
+          "value": 0,
+          "label": "None",
+          "terminal": false
+        },
+        "MINE_TECH_EXTRACTION": {
+          "value": 1,
+          "label": "Extraction",
+          "terminal": false
+        },
+        "MINE_TECH_EXTRACTION_GUNNERY": {
+          "value": 3,
+          "label": "Extraction + Gunnery",
+          "terminal": false
+        },
+        "MINE_TECH_HAULAGE": {
+          "value": 4,
+          "label": "Haulage",
+          "terminal": false
+        },
+        "MINE_TECH_HAULAGE_EXTRACTION": {
+          "value": 5,
+          "label": "Haulage + Extraction",
+          "terminal": false
+        },
+        "MINE_TECH_HAULAGE_EXTRACTION_GUNNERY": {
+          "value": 7,
+          "label": "Haulage + Extraction + Gunnery",
+          "terminal": false
+        },
+        "MINE_TECH_HAULAGE_ARMOUR": {
+          "value": 12,
+          "label": "Haulage + Armour",
+          "terminal": false
+        },
+        "MINE_TECH_HAULAGE_EXTRACTION_ARMOUR": {
+          "value": 13,
+          "label": "Haulage + Extraction + Armour",
+          "terminal": false
+        },
+        "MINE_TECH_ALL": {
+          "value": 15,
+          "label": "All researched",
+          "terminal": true
+        }
+      },
+      "events": {
+        "MINE_RESEARCH_HAULAGE": 0,
+        "MINE_RESEARCH_EXTRACTION": 1,
+        "MINE_RESEARCH_ARMOUR": 2,
+        "MINE_RESEARCH_GUNNERY": 3
+      },
+      "edges": [
+        {
+          "id": "research_haulage_first",
+          "source": "MINE_TECH_NONE",
+          "event": "MINE_RESEARCH_HAULAGE",
+          "target": "MINE_TECH_HAULAGE",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock fast cart"
+        },
+        {
+          "id": "research_extraction_first",
+          "source": "MINE_TECH_NONE",
+          "event": "MINE_RESEARCH_EXTRACTION",
+          "target": "MINE_TECH_EXTRACTION",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock heavy drill"
+        },
+        {
+          "id": "research_haulage_after_extraction",
+          "source": "MINE_TECH_EXTRACTION",
+          "event": "MINE_RESEARCH_HAULAGE",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock fast cart"
+        },
+        {
+          "id": "research_haulage_after_gunnery",
+          "source": "MINE_TECH_EXTRACTION_GUNNERY",
+          "event": "MINE_RESEARCH_HAULAGE",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION_GUNNERY",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock fast cart"
+        },
+        {
+          "id": "research_extraction_after_haulage",
+          "source": "MINE_TECH_HAULAGE",
+          "event": "MINE_RESEARCH_EXTRACTION",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock heavy drill"
+        },
+        {
+          "id": "research_extraction_after_armour",
+          "source": "MINE_TECH_HAULAGE_ARMOUR",
+          "event": "MINE_RESEARCH_EXTRACTION",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION_ARMOUR",
+          "guard": "Research purchase guards pass",
+          "outcome": "Unlock heavy drill"
+        },
+        {
+          "id": "research_armour_after_haulage",
+          "source": "MINE_TECH_HAULAGE",
+          "event": "MINE_RESEARCH_ARMOUR",
+          "target": "MINE_TECH_HAULAGE_ARMOUR",
+          "guard": "Haulage researched and purchase guards pass",
+          "outcome": "Unlock armoured lift"
+        },
+        {
+          "id": "research_armour_after_extraction",
+          "source": "MINE_TECH_HAULAGE_EXTRACTION",
+          "event": "MINE_RESEARCH_ARMOUR",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION_ARMOUR",
+          "guard": "Haulage researched and purchase guards pass",
+          "outcome": "Unlock armoured lift"
+        },
+        {
+          "id": "research_armour_final",
+          "source": "MINE_TECH_HAULAGE_EXTRACTION_GUNNERY",
+          "event": "MINE_RESEARCH_ARMOUR",
+          "target": "MINE_TECH_ALL",
+          "guard": "Haulage researched and purchase guards pass",
+          "outcome": "Unlock armoured lift"
+        },
+        {
+          "id": "research_gunnery_after_extraction",
+          "source": "MINE_TECH_EXTRACTION",
+          "event": "MINE_RESEARCH_GUNNERY",
+          "target": "MINE_TECH_EXTRACTION_GUNNERY",
+          "guard": "Extraction researched and purchase guards pass",
+          "outcome": "Unlock arc turret"
+        },
+        {
+          "id": "research_gunnery_after_haulage",
+          "source": "MINE_TECH_HAULAGE_EXTRACTION",
+          "event": "MINE_RESEARCH_GUNNERY",
+          "target": "MINE_TECH_HAULAGE_EXTRACTION_GUNNERY",
+          "guard": "Extraction researched and purchase guards pass",
+          "outcome": "Unlock arc turret"
+        },
+        {
+          "id": "research_gunnery_final",
+          "source": "MINE_TECH_HAULAGE_EXTRACTION_ARMOUR",
+          "event": "MINE_RESEARCH_GUNNERY",
+          "target": "MINE_TECH_ALL",
+          "guard": "Extraction researched and purchase guards pass",
+          "outcome": "Unlock arc turret"
+        }
+      ],
+      "rules": [
+        "The state number equals the technology bit mask. A purchase requires a valid, available technology, zero debt and enough cash for the price plus SIM_CASH_RESERVE. Success debits cash and records the unlocked bit."
+      ]
+    },
+    "MINE_FSM_PANEL": {
+      "id": "MINE_FSM_PANEL",
+      "value": 9,
+      "title": "Menu panel presentation",
+      "owner": "render.c",
+      "initial": "MINE_PANEL_HIDDEN",
+      "states": {
+        "MINE_PANEL_HIDDEN": {
+          "value": 0,
+          "label": "Hidden",
+          "terminal": false
+        },
+        "MINE_PANEL_SEED": {
+          "value": 1,
+          "label": "Seed",
+          "terminal": false
+        },
+        "MINE_PANEL_UNFOLD": {
+          "value": 2,
+          "label": "Unfold",
+          "terminal": false
+        },
+        "MINE_PANEL_EXPAND": {
+          "value": 3,
+          "label": "Expand",
+          "terminal": false
+        },
+        "MINE_PANEL_OPEN": {
+          "value": 4,
+          "label": "Open",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_PANEL_BEGIN": 0,
+        "MINE_PANEL_ADVANCE": 1,
+        "MINE_PANEL_CLOSE": 2
+      },
+      "edges": [
+        {
+          "id": "panel_begin",
+          "source": "MINE_PANEL_HIDDEN",
+          "event": "MINE_PANEL_BEGIN",
+          "target": "MINE_PANEL_SEED",
+          "guard": "Session or interaction starts displaying a menu",
+          "outcome": "Stage the centred seed frame"
+        },
+        {
+          "id": "panel_unfold",
+          "source": "MINE_PANEL_SEED",
+          "event": "MINE_PANEL_ADVANCE",
+          "target": "MINE_PANEL_UNFOLD",
+          "guard": "The seed frame was presented and the menu remains visible",
+          "outcome": "Stage the wider unfolding frame"
+        },
+        {
+          "id": "panel_expand",
+          "source": "MINE_PANEL_UNFOLD",
+          "event": "MINE_PANEL_ADVANCE",
+          "target": "MINE_PANEL_EXPAND",
+          "guard": "The unfolding frame was presented and the menu remains visible",
+          "outcome": "Stage the expanded frame"
+        },
+        {
+          "id": "panel_open",
+          "source": "MINE_PANEL_EXPAND",
+          "event": "MINE_PANEL_ADVANCE",
+          "target": "MINE_PANEL_OPEN",
+          "guard": "The expanded frame was presented and the menu remains visible",
+          "outcome": "Stage the settled frame and current menu text"
+        },
+        {
+          "id": "panel_abort_seed",
+          "source": "MINE_PANEL_SEED",
+          "event": "MINE_PANEL_CLOSE",
+          "target": "MINE_PANEL_HIDDEN",
+          "guard": "Session and interaction return to a field without a menu",
+          "outcome": "Clear the seed frame and reveal the field"
+        },
+        {
+          "id": "panel_abort_unfold",
+          "source": "MINE_PANEL_UNFOLD",
+          "event": "MINE_PANEL_CLOSE",
+          "target": "MINE_PANEL_HIDDEN",
+          "guard": "Session and interaction return to a field without a menu",
+          "outcome": "Clear the unfolding frame and reveal the field"
+        },
+        {
+          "id": "panel_abort_expand",
+          "source": "MINE_PANEL_EXPAND",
+          "event": "MINE_PANEL_CLOSE",
+          "target": "MINE_PANEL_HIDDEN",
+          "guard": "Session and interaction return to a field without a menu",
+          "outcome": "Clear the expanded frame and reveal the field"
+        },
+        {
+          "id": "panel_close",
+          "source": "MINE_PANEL_OPEN",
+          "event": "MINE_PANEL_CLOSE",
+          "target": "MINE_PANEL_HIDDEN",
+          "guard": "Session and interaction return to a field without a menu",
+          "outcome": "Clear the settled frame and menu text and reveal the field"
+        }
+      ],
+      "rules": [
+        "Presentation follows the current session and interaction. Input handlers keep their normal guards. Opening a submenu or replacing a visible menu continues the current reveal or uses the settled frame. The renderer publishes the staged phase at VBlank."
+      ]
+    },
+    "MINE_FSM_DEFENCE": {
+      "id": "MINE_FSM_DEFENCE",
+      "value": 10,
+      "title": "Defence emplacement",
+      "owner": "sim_combat.c",
+      "initial": "MINE_DEFENCE_DOWN",
+      "states": {
+        "MINE_DEFENCE_DOWN": {
+          "value": 0,
+          "label": "Lowered",
+          "terminal": false
+        },
+        "MINE_DEFENCE_RISING": {
+          "value": 1,
+          "label": "Raising",
+          "terminal": false
+        },
+        "MINE_DEFENCE_FIRING": {
+          "value": 2,
+          "label": "Shot travelling",
+          "terminal": false
+        },
+        "MINE_DEFENCE_IMPACT": {
+          "value": 3,
+          "label": "Impact",
+          "terminal": false
+        }
+      },
+      "events": {
+        "MINE_DEFENCE_ACQUIRE": 0,
+        "MINE_DEFENCE_FIRE": 1,
+        "MINE_DEFENCE_HIT": 2,
+        "MINE_DEFENCE_SETTLE": 3,
+        "MINE_DEFENCE_ABORT": 4
+      },
+      "edges": [
+        {
+          "id": "defence_acquire",
+          "source": "MINE_DEFENCE_DOWN",
+          "event": "MINE_DEFENCE_ACQUIRE",
+          "target": "MINE_DEFENCE_RISING",
+          "guard": "Emplacement has steam and HP, cooldown elapsed, and a live threat is in range",
+          "outcome": "Lock the nearest eligible threat and start raising the barrel"
+        },
+        {
+          "id": "defence_fire",
+          "source": "MINE_DEFENCE_RISING",
+          "event": "MINE_DEFENCE_FIRE",
+          "target": "MINE_DEFENCE_FIRING",
+          "guard": "Next tick with the same live target, steam and HP",
+          "outcome": "Launch the shot for two ticks of travel"
+        },
+        {
+          "id": "defence_hit",
+          "source": "MINE_DEFENCE_FIRING",
+          "event": "MINE_DEFENCE_HIT",
+          "target": "MINE_DEFENCE_IMPACT",
+          "guard": "Flight timer expires with the locked target live and the emplacement intact and powered",
+          "outcome": "Record contact and apply damage once, then start the remaining cooldown"
+        },
+        {
+          "id": "defence_settle",
+          "source": "MINE_DEFENCE_IMPACT",
+          "event": "MINE_DEFENCE_SETTLE",
+          "target": "MINE_DEFENCE_DOWN",
+          "guard": "Next tick or emplacement is replaced",
+          "outcome": "Lower the barrel and clear the contact"
+        },
+        {
+          "id": "defence_abort_raise",
+          "source": "MINE_DEFENCE_RISING",
+          "event": "MINE_DEFENCE_ABORT",
+          "target": "MINE_DEFENCE_DOWN",
+          "guard": "Steam or HP lost, emplacement replaced, or locked threat dies or exits",
+          "outcome": "Cancel the pending shot and release the lock"
+        },
+        {
+          "id": "defence_abort_flight",
+          "source": "MINE_DEFENCE_FIRING",
+          "event": "MINE_DEFENCE_ABORT",
+          "target": "MINE_DEFENCE_DOWN",
+          "guard": "Steam or HP lost, emplacement replaced, or locked threat dies or exits",
+          "outcome": "Clear the unspent shot and release the lock"
+        }
+      ],
+      "rules": [
+        "One instance per turret or Arc emplacement. Lock the nearest live threat in the current Manhattan range, breaking ties by threat slot. Retain that threat through travel. Round travel positions to two-pixel steps and hold the contact cell for the impact tick.",
+        "Hit cadence remains twelve powered ticks for a standard turret and eight for Arc. The first impact follows acquisition by three ticks. Pausing holds the simulation and every live shot."
+      ]
+    },
+    "MINE_FSM_RETIREMENT": {
+      "id": "MINE_FSM_RETIREMENT",
+      "value": 11,
+      "title": "Drill retirement attempt",
+      "owner": "sim.c",
+      "initial": "MINE_RETIREMENT_PENDING",
+      "states": {
+        "MINE_RETIREMENT_PENDING": {
+          "value": 0,
+          "label": "Pending validation",
+          "terminal": false
+        },
+        "MINE_RETIREMENT_ACCEPTED": {
+          "value": 1,
+          "label": "Retired",
+          "terminal": true
+        },
+        "MINE_RETIREMENT_REJECTED": {
+          "value": 2,
+          "label": "Rejected",
+          "terminal": true
+        }
+      },
+      "events": {
+        "MINE_RETIREMENT_COMMIT": 0,
+        "MINE_RETIREMENT_REFUSE": 1
+      },
+      "edges": [
+        {
+          "id": "retirement_commit",
+          "source": "MINE_RETIREMENT_PENDING",
+          "event": "MINE_RETIREMENT_COMMIT",
+          "target": "MINE_RETIREMENT_ACCEPTED",
+          "guard": "Installed drill stands over a depleted seam, its ore buffer is empty, and no active cart targets it",
+          "outcome": "Credit half the installed cost and remove the drill while retaining rail and lamps"
+        },
+        {
+          "id": "retirement_refuse",
+          "source": "MINE_RETIREMENT_PENDING",
+          "event": "MINE_RETIREMENT_REFUSE",
+          "target": "MINE_RETIREMENT_REJECTED",
+          "guard": "No drill exists or its deposit, buffer or cart dependency is active",
+          "outcome": "Return the reason and preserve cash, equipment, paths and ore"
+        }
+      ],
+      "rules": [
+        "Ore already handed to the lift remains in downstream custody. The salvage ledger is separate from ore revenue."
+      ]
+    }
+  },
+  "links": [
+    [
+      "MINE_FSM_FREIGHT",
+      "MINE_FREIGHT_UNLOAD",
+      "MINE_FSM_FREIGHT",
+      "MINE_FREIGHT_LOAD",
+      "A lift picks up a cart batch, unloading the cart and then setting the lift to return"
+    ],
+    [
+      "MINE_FSM_DEFENCE",
+      "MINE_DEFENCE_HIT",
+      "MINE_FSM_THREAT",
+      "MINE_THREAT_KILLED",
+      "Defence impact reduces the locked threat's HP to zero"
+    ],
+    [
+      "MINE_FSM_RETIREMENT",
+      "MINE_RETIREMENT_COMMIT",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Drill retirement was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_RETIREMENT",
+      "MINE_RETIREMENT_REFUSE",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_REFUSE",
+      "Drill retirement was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_CONSTRUCTION",
+      "MINE_CONSTRUCTION_COMMIT",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Construction was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_CONSTRUCTION",
+      "MINE_CONSTRUCTION_REFUSE",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_REFUSE",
+      "Construction was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_RETURN_SURFACE",
+      "MINE_FSM_VIEWPORT",
+      "MINE_VIEWPORT_SCROLL_TOP",
+      "Current scroll offset is above zero"
+    ],
+    [
+      "MINE_FSM_RESEARCH",
+      "MINE_RESEARCH_HAULAGE",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Haulage purchase was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_RESEARCH",
+      "MINE_RESEARCH_EXTRACTION",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Extraction purchase was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_RESEARCH",
+      "MINE_RESEARCH_ARMOUR",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Armour purchase was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_RESEARCH",
+      "MINE_RESEARCH_GUNNERY",
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "Gunnery purchase was requested from UI confirmation"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_OPEN_CONTEXT",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_BEGIN",
+      "A opens the first menu from the field"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_OPEN_DISPATCH",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_BEGIN",
+      "Select opens Mine Office from the field"
+    ],
+    [
+      "MINE_FSM_MODE",
+      "MINE_MODE_PAUSE",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_BEGIN",
+      "Start pauses from the field"
+    ],
+    [
+      "MINE_FSM_MODE",
+      "MINE_MODE_RESUME",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "The resumed interaction is the field"
+    ],
+    [
+      "MINE_FSM_MODE",
+      "MINE_MODE_RESTART",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "Confirmed restart returns to a new field"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_BACK",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "B returns to the field from a menu"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_EXIT",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "Select closes Mine Office and returns to the field"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_RETURN_SURFACE",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "Mine Office returns to the surface field"
+    ],
+    [
+      "MINE_FSM_INTERACTION",
+      "MINE_INTERACTION_SUCCESS",
+      "MINE_FSM_PANEL",
+      "MINE_PANEL_CLOSE",
+      "A successful order returns to the field"
+    ]
+  ],
+  "stages": [
+    [
+      "allocate_power",
+      "Allocate labour and steam against the tick's starting snapshot"
+    ],
+    [
+      "tick_drills",
+      "Classify drill availability and extract ore"
+    ],
+    [
+      "sim_freight_tick",
+      "Move carts and lift, transfer to crane, then dispatch truck"
+    ],
+    [
+      "tick_wages",
+      "Apply periodic payroll"
+    ],
+    [
+      "tick_defence",
+      "Advance turret deployment and shot travel, apply impacts or cancel an interrupted shot"
+    ],
+    [
+      "sim_threat_tick",
+      "Advance surviving threats and then admit any due wave"
+    ]
+  ],
+  "presentation": {
+    "settlement": {
+      "source": "mine/src/settlement.h",
+      "source_sha256": "c95a45987a1af78b5990e3e2fc98fecca10fdb39bebf0d7251a7329d12516fa4",
+      "states": {
+        "camp": 0,
+        "workshop": 1,
+        "town": 2
+      },
+      "workshop_revenue": 30,
+      "town_revenue": 120,
+      "town_boilers": 2,
+      "light_ticks": 64
+    }
+  }
+}

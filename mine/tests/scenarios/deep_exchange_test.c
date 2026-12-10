@@ -122,7 +122,9 @@ int main(void) {
     }
     assert(state->spent == spent + depth_price && world_shaft_bottom() == DEEP_Y);
     assert(world_terrain(DEEP_X, DEEP_Y) == TERRAIN_ROCK);
-    assert(state->carts[WORLD_LEVEL_COUNT - 1].phase == SIM_IDLE);
+    for (unsigned i = 0; i < SIM_CART_COUNT; ++i) {
+        assert(state->carts[i].y != DEEP_Y);
+    }
     paid_order(state, east, DEEP_Y, B_TUNNEL);
     paid_order(state, DEEP_X, DEEP_Y, B_TUNNEL);
     assert(sim_build(DEEP_X, DEEP_Y, B_HEAVY_DRILL) == P_DARK);

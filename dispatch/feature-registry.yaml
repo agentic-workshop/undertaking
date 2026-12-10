@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-10T13:26:40.667519Z
+updated_at: 2026-12-10T14:39:07.391754Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -854,4 +854,544 @@ features:
   status_updated_at: 2026-12-10T13:26:40.667379Z
   status_source: ship
   status_reviewer: Codex independent code, framebuffer and evidence reviewer (panel_review)
+  program: project-ono-sendai
+- id: ONO-021
+  title: Seed the visual vocabulary of the mine
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-020
+  blocks: []
+  owner_surface: procedural-art-21
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - references/enrichment/visuals.md
+  - references/enrichment/visual-studies.png
+  - acceptance/mine-enrichment/ONO-021.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-021-seed-the-visual-vocabulary-of-the-mine.md
+  feature_packet_path: FEATURES/ONO-021-seed-the-visual-vocabulary-of-the-mine.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-021.json
+  status_updated_at: 2026-12-10T14:00:23.311749Z
+  status_source: ship
+  status_reviewer: plan_geology, independent design and pixel review
+  lane: procedural-art
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-022
+  title: Render living strata, soil, smoke and creatures
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-021
+  blocks: []
+  owner_surface: procedural-art-22
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/assets/
+  - mine/tools/art/
+  - mine/src/art_assets.c
+  - mine/src/art_assets.h
+  - mine/src/render.c
+  - mine/tests/art/
+  - mine/tests/render_test.c
+  - mine/assets/settlement/
+  - mine/tools/art/settlement.py
+  - mine/src/settlement.c
+  - mine/src/settlement.h
+  - mine/src/settlement_art.c
+  - mine/src/settlement_art.h
+  - mine/src/hal.c
+  - mine/src/hal.h
+  - mine/tests/settlement_test.c
+  - references/enrichment/settlement.md
+  - acceptance/mine-enrichment/surface/
+  - mine/tests/art/capture.c
+  - acceptance/mine-enrichment/ONO-022.json
+  - acceptance/mine-enrichment/art/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-022-render-living-strata-soil-smoke-and-creatures.md
+  feature_packet_path: FEATURES/ONO-022-render-living-strata-soil-smoke-and-creatures.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-022.json
+  status_updated_at: 2026-12-10T14:36:10.658670Z
+  status_source: ship
+  status_reviewer: Independent procedural art and native evidence reviewer (art_design_qa)
+  lane: procedural-art
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-023
+  title: Design a readable catalogue of mineral properties
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-020
+  blocks: []
+  owner_surface: mineral-properties-23
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - references/enrichment/minerals.md
+  - references/enrichment/minerals-contact.png
+  - acceptance/mine-enrichment/ONO-023.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-023-design-a-readable-catalogue-of-mineral-properties.md
+  feature_packet_path: FEATURES/ONO-023-design-a-readable-catalogue-of-mineral-properties.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-023.json
+  status_updated_at: 2026-12-10T14:00:25.078204Z
+  status_source: ship
+  status_reviewer: plan_geology, independent mineral and exhaustive seed review
+  lane: mineral-properties
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-024
+  title: Mine and inspect distinctive rare deposits
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-023
+  blocks: []
+  owner_surface: mineral-properties-24
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/world_ore.c
+  - mine/src/minerals.h
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/src/ui.c
+  - mine/src/render.c
+  - mine/src/sim.c
+  - mine/tests/world_test.c
+  - mine/tests/minerals_test.c
+  - mine/assets/minerals.txt
+  - acceptance/mine-enrichment/minerals/
+  - acceptance/mine-enrichment/ONO-024.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-024-mine-and-inspect-distinctive-rare-deposits.md
+  feature_packet_path: FEATURES/ONO-024-mine-and-inspect-distinctive-rare-deposits.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-024.json
+  status_updated_at: 2026-12-10T14:25:42.318998Z
+  status_source: ship
+  status_reviewer: Codex runtime_review
+  lane: mineral-properties
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-025
+  title: Measure the investment paths from ore to new plant
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-020
+  blocks: []
+  owner_surface: economy-research-25
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - references/enrichment/economy.md
+  - acceptance/mine-enrichment/ONO-025.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-025-measure-the-investment-paths-from-ore-to-new-plant.md
+  feature_packet_path: FEATURES/ONO-025-measure-the-investment-paths-from-ore-to-new-plant.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-025.json
+  status_updated_at: 2026-12-10T13:57:45.806335Z
+  status_source: ship
+  status_reviewer: economy_baseline_review and enrich_design_qa, independent source and gameplay review
+  lane: economy-research
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-026
+  title: Balance depth progression and show upgrade capabilities
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-025
+  blocks: []
+  owner_surface: economy-research-26
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/sim_research.c
+  - mine/src/sim.c
+  - mine/src/ui.c
+  - mine/tests/research_test.c
+  - mine/tests/scenarios/economy_paths_test.c
+  - mine/src/sim.h
+  - mine/tests/ui_test.c
+  - mine/src/fsm.def
+  - mine/src/sim_internal.h
+  - mine/src/sim_combat.c
+  - mine/src/sim_freight.c
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/src/placement.c
+  - mine/tests/sim_test.c
+  - mine/tests/scenarios/drill_retirement_test.c
+  - mine/tests/scenarios/scenario_checks.h
+  - acceptance/mine-enrichment/ONO-026.json
+  - acceptance/mine-enrichment/node-economy/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-026-balance-depth-progression-and-show-upgrade-capabilities.md
+  feature_packet_path: FEATURES/ONO-026-balance-depth-progression-and-show-upgrade-capabilities.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-026.json
+  status_updated_at: 2026-12-10T14:30:57.698233Z
+  status_source: ship
+  status_reviewer: economy_baseline_review, independent source, scenario, telemetry and retirement review
+  lane: economy-research
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-027
+  title: Map legal layouts for tunnels, machines and shared track
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-020
+  blocks: []
+  owner_surface: tactical-layout-27
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - references/enrichment/layouts.md
+  - references/enrichment/tunnels.md
+  - acceptance/mine-enrichment/ONO-027.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-027-map-legal-layouts-for-tunnels-machines-and-shared-track.md
+  feature_packet_path: FEATURES/ONO-027-map-legal-layouts-for-tunnels-machines-and-shared-track.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-027.json
+  status_updated_at: 2026-12-10T14:00:44.621423Z
+  status_source: ship
+  status_reviewer: enrich_design_qa, independent re-review of layout matrix and symmetric rock support
+  lane: tactical-layout
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-028
+  title: Build continuous rail through working machinery
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-027
+  blocks: []
+  owner_surface: tactical-layout-28
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/world_sites.c
+  - mine/src/placement.c
+  - mine/src/sim_freight.c
+  - mine/src/ui.c
+  - mine/src/render.c
+  - mine/tests/placement_test.c
+  - mine/tests/scenarios/shared_rail_test.c
+  - mine/src/world.h
+  - mine/src/world_internal.h
+  - mine/assets/enrichment-rails.txt
+  - mine/tests/ui_test.c
+  - mine/tests/scenarios/interruption_test.c
+  - acceptance/mine-enrichment/ONO-028.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-028-build-continuous-rail-through-working-machinery.md
+  feature_packet_path: FEATURES/ONO-028-build-continuous-rail-through-working-machinery.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-028.json
+  status_updated_at: 2026-12-10T14:25:13.145080Z
+  status_source: ship
+  status_reviewer: rail_critic, independent source and sanitized scenario review
+  lane: tactical-layout
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-029
+  title: Animate turret elevation, shot travel and arc impact
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-027
+  blocks: []
+  owner_surface: tactical-layout-29
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/sim_combat.c
+  - mine/src/sim.c
+  - mine/src/render.c
+  - mine/src/fsm.def
+  - mine/tests/defence_fx_test.c
+  - mine/assets/defence.txt
+  - mine/assets/sprites.txt
+  - mine/src/sim.h
+  - mine/src/sim_internal.h
+  - mine/tests/render_test.c
+  - acceptance/mine-enrichment/ONO-029.json
+  - acceptance/mine-enrichment/node-defence/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-029-animate-turret-elevation-shot-travel-and-arc-impact.md
+  feature_packet_path: FEATURES/ONO-029-animate-turret-elevation-shot-travel-and-arc-impact.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-029.json
+  status_updated_at: 2026-12-10T14:25:14.918419Z
+  status_source: ship
+  status_reviewer: review_fire, independent source and native review
+  lane: tactical-layout
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-030
+  title: Define why a mine needs and defends boilers
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-020
+  blocks: []
+  owner_surface: boiler-plant-30
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - references/enrichment/boilers.md
+  - acceptance/mine-enrichment/ONO-030.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-030-define-why-a-mine-needs-and-defends-boilers.md
+  feature_packet_path: FEATURES/ONO-030-define-why-a-mine-needs-and-defends-boilers.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-030.json
+  status_updated_at: 2026-12-10T13:57:47.650502Z
+  status_source: ship
+  status_reviewer: boiler_design_qa, independent design review
+  lane: boiler-plant
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-031
+  title: Operate, defend and recover exposed steam plant
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-030
+  blocks: []
+  owner_surface: boiler-plant-31
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/sim.c
+  - mine/src/sim.h
+  - mine/src/sim_combat.c
+  - mine/src/ui.c
+  - mine/src/fsm.def
+  - mine/tests/combat_test.c
+  - mine/tests/ui_test.c
+  - mine/src/sim_internal.h
+  - acceptance/mine-enrichment/ONO-031.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-031-operate-defend-and-recover-exposed-steam-plant.md
+  feature_packet_path: FEATURES/ONO-031-operate-defend-and-recover-exposed-steam-plant.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-031.json
+  status_updated_at: 2026-12-10T14:25:16.678752Z
+  status_source: ship
+  status_reviewer: boiler_runtime_qa, independent source and scenario review
+  lane: boiler-plant
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-034
+  title: Open two-cell tunnels at any supported shaft depth
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-027
+  blocks: []
+  owner_surface: tactical-layout-34
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/src/world.c
+  - mine/src/world.h
+  - mine/src/world_internal.h
+  - mine/src/placement.c
+  - mine/src/sim_freight.c
+  - mine/src/sim_combat.c
+  - mine/src/render.c
+  - mine/tests/world_test.c
+  - mine/tests/scenarios/free_tunnels_test.c
+  - mine/src/ui.c
+  - mine/src/sim.c
+  - mine/src/sim.h
+  - mine/tests/placement_test.c
+  - mine/tests/sim_test.c
+  - mine/tests/scenarios/
+  - mine/tests/render_test.c
+  - acceptance/mine-enrichment/ONO-034.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-034-open-two-cell-tunnels-at-any-supported-shaft-depth.md
+  feature_packet_path: FEATURES/ONO-034-open-two-cell-tunnels-at-any-supported-shaft-depth.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-034.json
+  status_updated_at: 2026-12-10T14:25:18.425836Z
+  status_source: ship
+  status_reviewer: geometry_review, independent topology source review and strict C99 reproduction
+  lane: tactical-layout
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-032
+  title: Qualify the enriched mine on the cartridge and browser
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-022
+  - ONO-024
+  - ONO-026
+  - ONO-028
+  - ONO-029
+  - ONO-031
+  - ONO-034
+  blocks: []
+  owner_surface: qualification-32
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - mine/Makefile
+  - mine/build/
+  - mine/tools/replay/
+  - mine/tools/preview/
+  - mine/tools/model/
+  - mine/tools/inspect/
+  - mine/tools/coverage/
+  - mine/tools/fsm_graph.py
+  - mine/tests/preview/
+  - mine/README.md
+  - references/mine-enrichment-state-machine.md
+  - acceptance/mine-enrichment/integration/
+  - acceptance/mine-enrichment/animation/
+  - acceptance/mine-enrichment/stress/
+  - acceptance/mine-enrichment/features/
+  - acceptance/mine-enrichment/model/
+  - acceptance/mine-enrichment/coverage/
+  - acceptance/mine-enrichment/browser/
+  - acceptance/mine-enrichment/measurement/
+  - mine/tools/art/
+  - ARCHITECTURE.md
+  - PRD.md
+  - mine/tests/scenarios/
+  - mine/src/
+  - acceptance/mine-enrichment/ONO-032.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-032-qualify-the-enriched-mine-on-the-cartridge-and-browser.md
+  feature_packet_path: FEATURES/ONO-032-qualify-the-enriched-mine-on-the-cartridge-and-browser.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs:
+  - acceptance/mine-enrichment/ONO-032.json
+  status_updated_at: 2026-12-10T14:39:07.391641Z
+  status_source: ship
+  status_reviewer: enrichment_release_review, independent integrated cartridge and browser QA
+  lane: qualification
+  pillar: mine-enrichment
+  program: project-ono-sendai
+- id: ONO-033
+  title: Reflash the qualified enrichment ROM to Player 01
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-032
+  blocks: []
+  owner_surface: deployment-33
+  read_scope:
+  - ARCHITECTURE.md
+  - mine/src/
+  write_scope:
+  - acceptance/mine-enrichment/hardware/
+  - acceptance/mine-enrichment/ONO-033.json
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: medium
+  prime_only: true
+  packet_path: FEATURES/ONO-033-reflash-the-qualified-enrichment-rom-to-player-01.md
+  feature_packet_path: FEATURES/ONO-033-reflash-the-qualified-enrichment-rom-to-player-01.md
+  satisfies_gates:
+  - MINE-ENRICHMENT
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: deployment
+  pillar: mine-enrichment
   program: project-ono-sendai

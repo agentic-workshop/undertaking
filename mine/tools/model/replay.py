@@ -2,6 +2,7 @@
 """Build traced host tests and archive their checked runtime transition records."""
 
 import argparse
+from collections import Counter
 import gzip
 import hashlib
 import io
@@ -15,14 +16,15 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/mine-panels/model"
+ARCHIVE = MINE.parent / "acceptance/mine-enrichment/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
-from fsm_graph import DEFINITION, GRAPH, load_definition, render, trace_matches  # noqa: E402
+from fsm_graph import DEFINITION, GRAPH, SETTLEMENT, load_definition, render, settlement_projection, trace_matches  # noqa: E402
 
 
 FLAGS = ["-std=c99", "-O0", "-Wall", "-Wextra", "-Werror", "-pedantic", "-DMINE_HOST=1",
          "-DMINE_FSM_TRACE", "-Isrc", "-Itests/host"]
+RUNTIME_REQUIRED_MACHINES = ("MINE_FSM_PANEL", "MINE_FSM_DEFENCE", "MINE_FSM_RETIREMENT")
 
 
 def call(command, **kwargs):
@@ -42,11 +44,17 @@ def pack(trace):
 
 def summary(model, trace):
     count, rejected, seen, missing = trace_matches(model, trace)
-    matched_ids = {line.split()[4] for line in trace.splitlines() if line.split()[4] != "-"}
+    matched_ids = transition_counts(trace)
     return {"records": count, "undefined_events": rejected,
             "observed_transition_ids": len(matched_ids),
             "transition_ids": sum(len(machine.edges) for machine in model.machines.values()),
-            "observed_edges": seen, "modeled_edges": seen + len(missing), "unobserved_edges": missing}
+            "observed_edges": seen, "modeled_edges": seen + len(missing), "unobserved_edges": missing,
+            "transition_counts": matched_ids}
+
+
+def transition_counts(trace):
+    tokens = (line.split() for line in trace.splitlines())
+    return dict(sorted(Counter(row[4] for row in tokens if row[4] != "-").items()))
 
 
 def build_replay(temporary, compiler, sources, source_tests, model):
@@ -73,18 +81,22 @@ def build_replay(temporary, compiler, sources, source_tests, model):
         call([str(binary)], env={**os.environ, "MINE_FSM_TRACE_PATH": str(output)}, capture_output=True)
         trace = output.read_text(encoding="ascii") if output.is_file() else ""
         sections.append(trace)
-        runs[identity] = len(trace.splitlines())
-        print(f"PASS {identity} ({runs[identity]} trace records)")
+        records = len(trace.splitlines())
+        runs[identity] = {"records": records, "transition_counts": transition_counts(trace)}
+        print(f"PASS {identity} ({records} trace records)")
 
     runtime = "".join(sections)
     report = {"runtime_tests": runs, "runtime": summary(model, runtime), "table_fixture": summary(model, fixture)}
     if report["table_fixture"]["unobserved_edges"] or not report["table_fixture"]["undefined_events"]:
         raise ValueError("table fixture must exercise each declared edge and undefined events")
-    panel_edges = {edge.id for edge in model.machines["MINE_FSM_PANEL"].edges}
-    missing_panel_edges = [edge for edge in report["runtime"]["unobserved_edges"]
-                           if edge.partition("[")[0] in panel_edges]
-    if missing_panel_edges:
-        raise ValueError("panel replay must observe each runtime transition: " + ", ".join(missing_panel_edges))
+    if report["runtime"]["undefined_events"]:
+        raise ValueError("runtime emitted undefined state and event pairs")
+    required_edges = {edge.id for name in RUNTIME_REQUIRED_MACHINES for edge in model.machines[name].edges}
+    missing = [edge for edge in report["runtime"]["unobserved_edges"]
+               if edge.partition("[")[0] in required_edges]
+    if missing:
+        raise ValueError("runtime replay must observe each required transition: " + ", ".join(missing))
+    report["required_runtime_machines"] = list(RUNTIME_REQUIRED_MACHINES)
     return runtime, fixture, report
 
 
@@ -104,7 +116,8 @@ def snapshot(temporary, compiler):
     definition = DEFINITION.read_text(encoding="utf-8")
     model = load_definition(definition)
     graph = GRAPH.read_text(encoding="utf-8")
-    if graph != render(model):
+    settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
+    if graph != render(model, settlement):
         raise ValueError("generated FSM graph is stale")
     manifest = temporary / "manifest.json"
     call([sys.executable, "tools/fsm_graph.py", "--check", "--self-test", "--manifest", str(manifest)])

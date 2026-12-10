@@ -1,0 +1,934 @@
+{
+  "browser_evidence": {
+    "handoff-replay.json": "ed43ca2b3230089ed691ea0a3a32825955ada5c64c3bd011175fcc0d329cde82",
+    "live-replay.json": "cb21a8ac3dc279320f5ec55607c65a9b136e24715bf38e5b8beef99c3ca1e6c4"
+  },
+  "cohort": "mine-enrichment@r1",
+  "complete_production_gate": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412,
+      "display_percentage": "93.06%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468,
+      "display_percentage": "99.00%"
+    },
+    "passed": true,
+    "passing_executables": 23,
+    "threshold_percent_each": 90
+  },
+  "coverage_gate": "../coverage/gate.json",
+  "feature_id": "ONO-032",
+  "files": {
+    "src/fsm.def": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/render.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 552,
+          "covered": 511,
+          "display_percentage": "92.57%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 713,
+          "display_percentage": "99.58%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 552,
+          "covered": 511,
+          "display_percentage": "92.57%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 713,
+          "display_percentage": "99.58%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 420,
+          "covered": 398,
+          "display_percentage": "94.76%"
+        },
+        "lines": {
+          "count": 530,
+          "covered": 526,
+          "display_percentage": "99.25%"
+        }
+      }
+    },
+    "src/settlement.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 60,
+          "covered": 55,
+          "display_percentage": "91.67%"
+        },
+        "lines": {
+          "count": 73,
+          "covered": 73,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 60,
+          "covered": 55,
+          "display_percentage": "91.67%"
+        },
+        "lines": {
+          "count": 73,
+          "covered": 73,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_panels_all": null
+    }
+  },
+  "focused_calculation": "Merge the listed raw fixture profiles with llvm-profdata and read line and branch counts with the same instrumented LLVM map and denominators as the full gate.",
+  "focused_fixtures": {
+    "00_combat_test": {
+      "executable_sha256": "c3836de246d20bd90335a3ff329265db8d4dcb33e2e9357e314448444bd7dd98",
+      "log": "../coverage/test-output/00_combat_test.log",
+      "profile": "../coverage/profiles/00_combat_test.profraw",
+      "source": "tests/combat_test.c",
+      "transition_trace": {
+        "records": 32690,
+        "transition_counts": {
+          "construction_commit": 142,
+          "defence_acquire": 8,
+          "defence_fire": 8,
+          "defence_hit": 8,
+          "defence_settle": 7,
+          "drill_block": 71,
+          "drill_disable": 24779,
+          "drill_idle": 1334,
+          "drill_start": 4073,
+          "drill_starve": 4,
+          "freight_depart": 145,
+          "freight_dispatch": 147,
+          "freight_dock": 144,
+          "freight_pickup": 145,
+          "freight_transfer": 142,
+          "research_armour_after_haulage": 1,
+          "research_extraction_first": 3,
+          "research_gunnery_after_extraction": 1,
+          "research_haulage_first": 1,
+          "threat_abandon": 326,
+          "threat_activate": 347,
+          "threat_destroy_advancing": 1,
+          "threat_destroy_attacking": 2,
+          "threat_disable": 11,
+          "threat_engage": 18,
+          "threat_exit": 336,
+          "threat_recycle": 2,
+          "threat_retarget": 3,
+          "threat_spawn": 342,
+          "truck_depart": 71,
+          "truck_return": 68
+        }
+      }
+    },
+    "01_defence_fx_test": {
+      "executable_sha256": "8df5b980ec2237facd74da51572f050d16bfe07323de7923a8f8a8e4986b970c",
+      "log": "../coverage/test-output/01_defence_fx_test.log",
+      "profile": "../coverage/profiles/01_defence_fx_test.profraw",
+      "source": "tests/defence_fx_test.c",
+      "transition_trace": {
+        "records": 3835,
+        "transition_counts": {
+          "construction_commit": 60,
+          "defence_abort_flight": 6,
+          "defence_abort_raise": 1,
+          "defence_acquire": 18,
+          "defence_fire": 13,
+          "defence_hit": 6,
+          "defence_settle": 4,
+          "drill_block": 4,
+          "drill_idle": 19,
+          "drill_start": 3095,
+          "drill_starve": 3,
+          "freight_depart": 98,
+          "freight_dispatch": 103,
+          "freight_dock": 96,
+          "freight_pickup": 99,
+          "freight_transfer": 94,
+          "menu_office": 1,
+          "menu_office_close": 1,
+          "panel_begin": 1,
+          "panel_close": 1,
+          "panel_expand": 1,
+          "panel_open": 1,
+          "panel_unfold": 1,
+          "research_extraction_first": 5,
+          "research_gunnery_after_extraction": 5,
+          "session_start": 9,
+          "threat_destroy_entering": 1,
+          "threat_disable": 1,
+          "threat_exit": 2,
+          "threat_spawn": 1,
+          "truck_depart": 47,
+          "truck_return": 38
+        }
+      }
+    },
+    "02_fsm_test": {
+      "executable_sha256": "455c23ad175e1c0e241a429d1accb4a71f3f315c35a4963fdef6e7ddb3cd5818",
+      "log": "../coverage/test-output/02_fsm_test.log",
+      "profile": "../coverage/profiles/02_fsm_test.profraw",
+      "source": "tests/fsm_test.c",
+      "transition_trace": null
+    },
+    "03_hal_test": {
+      "executable_sha256": "35f719785ee09e11d8a36b536fa3e19de8dcbae3a40de475a82c640fdd24b2c1",
+      "log": "../coverage/test-output/03_hal_test.log",
+      "profile": "../coverage/profiles/03_hal_test.profraw",
+      "source": "tests/host/hal_test.c",
+      "transition_trace": {
+        "records": 0,
+        "transition_counts": {}
+      }
+    },
+    "04_panel_model_test": {
+      "executable_sha256": "3c9ab76b4f272517a749ae02753dfe64418affa227c33e05eb247ecb3e712946",
+      "log": "../coverage/test-output/04_panel_model_test.log",
+      "profile": "../coverage/profiles/04_panel_model_test.profraw",
+      "source": "tests/host/panel_model_test.c",
+      "transition_trace": {
+        "records": 916,
+        "transition_counts": {
+          "drill_start": 784,
+          "freight_depart": 18,
+          "freight_dispatch": 18,
+          "freight_dock": 9,
+          "freight_pickup": 18,
+          "freight_transfer": 9,
+          "menu_close": 5,
+          "menu_office": 4,
+          "menu_office_close": 4,
+          "menu_open": 5,
+          "panel_abort_expand": 2,
+          "panel_abort_seed": 2,
+          "panel_abort_unfold": 2,
+          "panel_begin": 9,
+          "panel_close": 3,
+          "panel_expand": 5,
+          "panel_open": 3,
+          "panel_unfold": 7,
+          "session_start": 9
+        }
+      }
+    },
+    "05_minerals_test": {
+      "executable_sha256": "1763d1764ac15cbe16119f95c776ee96c22cb1e5a4e4556d62951206d745771c",
+      "log": "../coverage/test-output/05_minerals_test.log",
+      "profile": "../coverage/profiles/05_minerals_test.profraw",
+      "source": "tests/minerals_test.c",
+      "transition_trace": {
+        "records": 4442,
+        "transition_counts": {
+          "construction_commit": 84,
+          "construction_refuse": 10,
+          "drill_block": 2274,
+          "drill_idle": 852,
+          "drill_start": 912,
+          "drill_starve": 6,
+          "freight_depart": 40,
+          "freight_dispatch": 42,
+          "freight_dock": 38,
+          "freight_pickup": 40,
+          "freight_transfer": 38,
+          "menu_back_inspect": 1,
+          "menu_close": 1,
+          "menu_open": 1,
+          "menu_open_inspect": 1,
+          "panel_begin": 1,
+          "panel_close": 1,
+          "panel_expand": 1,
+          "panel_open": 1,
+          "panel_unfold": 1,
+          "research_extraction_first": 5,
+          "session_start": 1,
+          "threat_activate": 5,
+          "threat_engage": 5,
+          "threat_spawn": 5,
+          "truck_depart": 18,
+          "truck_return": 16,
+          "viewport_scroll_down": 1,
+          "viewport_scroll_middle": 41
+        }
+      }
+    },
+    "06_placement_test": {
+      "executable_sha256": "76174046b2680038d053b0b15f08ccb9d7d4b79e2778224a85d3a77d034df44f",
+      "log": "../coverage/test-output/06_placement_test.log",
+      "profile": "../coverage/profiles/06_placement_test.profraw",
+      "source": "tests/placement_test.c",
+      "transition_trace": {
+        "records": 0,
+        "transition_counts": {}
+      }
+    },
+    "07_render_test": {
+      "executable_sha256": "7d12417bc3b48635a050d2ea473260506aa51536898b46cc0bf2dcc26971f629",
+      "log": "../coverage/test-output/07_render_test.log",
+      "profile": "../coverage/profiles/07_render_test.profraw",
+      "source": "tests/render_test.c",
+      "transition_trace": {
+        "records": 221,
+        "transition_counts": {
+          "menu_back_status": 1,
+          "menu_close": 3,
+          "menu_office": 1,
+          "menu_office_close": 1,
+          "menu_open": 4,
+          "menu_open_build": 1,
+          "menu_open_status": 1,
+          "panel_begin": 6,
+          "panel_close": 5,
+          "panel_expand": 6,
+          "panel_open": 6,
+          "panel_unfold": 6,
+          "session_pause": 1,
+          "session_resume": 1,
+          "session_start": 10,
+          "viewport_scroll_bottom": 2,
+          "viewport_scroll_down": 2,
+          "viewport_scroll_middle": 161,
+          "viewport_scroll_top": 1,
+          "viewport_scroll_up": 2
+        }
+      }
+    },
+    "08_research_test": {
+      "executable_sha256": "5843804702acbf335f7f5f230e7b888504e70ebf1bbc77bd6cb7df397a3b77dd",
+      "log": "../coverage/test-output/08_research_test.log",
+      "profile": "../coverage/profiles/08_research_test.profraw",
+      "source": "tests/research_test.c",
+      "transition_trace": {
+        "records": 16627,
+        "transition_counts": {
+          "construction_commit": 39,
+          "construction_refuse": 7,
+          "drill_block": 3,
+          "drill_start": 13987,
+          "freight_depart": 413,
+          "freight_dispatch": 453,
+          "freight_dock": 410,
+          "freight_pickup": 452,
+          "freight_transfer": 405,
+          "research_armour_after_extraction": 10,
+          "research_armour_after_haulage": 5,
+          "research_armour_final": 1,
+          "research_extraction_after_armour": 1,
+          "research_extraction_after_haulage": 18,
+          "research_extraction_first": 16,
+          "research_gunnery_after_extraction": 7,
+          "research_gunnery_after_haulage": 5,
+          "research_gunnery_final": 6,
+          "research_haulage_after_extraction": 1,
+          "research_haulage_after_gunnery": 1,
+          "research_haulage_first": 28,
+          "threat_activate": 2,
+          "threat_spawn": 2,
+          "truck_depart": 200,
+          "truck_return": 155
+        }
+      }
+    },
+    "09_deep_exchange_test": {
+      "executable_sha256": "8cfcf199532f581ca5b73010955466957a6f2fa9bf21e297b9316808ae2d4fc1",
+      "log": "../coverage/test-output/09_deep_exchange_test.log",
+      "profile": "../coverage/profiles/09_deep_exchange_test.profraw",
+      "source": "tests/scenarios/deep_exchange_test.c",
+      "transition_trace": {
+        "records": 3315,
+        "transition_counts": {
+          "construction_commit": 27,
+          "construction_refuse": 5,
+          "defence_acquire": 4,
+          "defence_fire": 4,
+          "defence_hit": 4,
+          "defence_settle": 4,
+          "drill_block": 597,
+          "drill_disable": 812,
+          "drill_idle": 788,
+          "drill_start": 794,
+          "drill_starve": 29,
+          "freight_depart": 37,
+          "freight_dispatch": 38,
+          "freight_dock": 37,
+          "freight_pickup": 37,
+          "freight_transfer": 36,
+          "research_extraction_first": 1,
+          "research_gunnery_after_extraction": 1,
+          "threat_activate": 5,
+          "threat_destroy_attacking": 1,
+          "threat_destroy_entering": 1,
+          "threat_disable": 4,
+          "threat_engage": 5,
+          "threat_exit": 3,
+          "threat_recycle": 2,
+          "threat_spawn": 6,
+          "truck_depart": 17,
+          "truck_return": 16
+        }
+      }
+    },
+    "10_development_test": {
+      "executable_sha256": "fe5de85a53d9786e5d71f2c27fcc692d562a848ec24246a80b54b128aed3c7c9",
+      "log": "../coverage/test-output/10_development_test.log",
+      "profile": "../coverage/profiles/10_development_test.profraw",
+      "source": "tests/scenarios/development_test.c",
+      "transition_trace": {
+        "records": 2892,
+        "transition_counts": {
+          "construction_commit": 37,
+          "construction_refuse": 45,
+          "drill_block": 85,
+          "drill_disable": 350,
+          "drill_idle": 312,
+          "drill_start": 1702,
+          "freight_depart": 57,
+          "freight_dispatch": 60,
+          "freight_dock": 57,
+          "freight_pickup": 57,
+          "freight_transfer": 54,
+          "research_extraction_first": 1,
+          "threat_activate": 6,
+          "threat_disable": 3,
+          "threat_engage": 6,
+          "threat_exit": 3,
+          "threat_spawn": 6,
+          "truck_depart": 27,
+          "truck_return": 24
+        }
+      }
+    },
+    "11_drill_recovery_test": {
+      "executable_sha256": "1871dddd42a7bdcc9a4df2b35f3dc023b487c983d58a41f992eed4d0a3e35ef7",
+      "log": "../coverage/test-output/11_drill_recovery_test.log",
+      "profile": "../coverage/profiles/11_drill_recovery_test.profraw",
+      "source": "tests/scenarios/drill_recovery_test.c",
+      "transition_trace": {
+        "records": 2324,
+        "transition_counts": {
+          "construction_commit": 9,
+          "construction_refuse": 3,
+          "drill_block": 5,
+          "drill_disable": 4,
+          "drill_idle": 104,
+          "drill_start": 433,
+          "drill_starve": 1654,
+          "freight_depart": 16,
+          "freight_dispatch": 16,
+          "freight_dock": 16,
+          "freight_pickup": 16,
+          "freight_transfer": 16,
+          "threat_activate": 4,
+          "threat_disable": 4,
+          "threat_engage": 4,
+          "threat_spawn": 4,
+          "truck_depart": 8,
+          "truck_return": 8
+        }
+      }
+    },
+    "12_drill_retirement_test": {
+      "executable_sha256": "7cc0a4c9ac6690a9fd4916d32a984ca5007c6817bab3a6da773ba2885c270d4c",
+      "log": "../coverage/test-output/12_drill_retirement_test.log",
+      "profile": "../coverage/profiles/12_drill_retirement_test.profraw",
+      "source": "tests/scenarios/drill_retirement_test.c",
+      "transition_trace": {
+        "records": 3503,
+        "transition_counts": {
+          "construction_commit": 40,
+          "defence_acquire": 2,
+          "defence_fire": 2,
+          "defence_hit": 2,
+          "defence_settle": 2,
+          "drill_block": 62,
+          "drill_disable": 17,
+          "drill_idle": 583,
+          "drill_start": 2171,
+          "drill_starve": 57,
+          "freight_depart": 86,
+          "freight_dispatch": 86,
+          "freight_dock": 84,
+          "freight_pickup": 86,
+          "freight_transfer": 82,
+          "menu_back_inspect": 1,
+          "menu_back_site_confirm": 1,
+          "menu_close": 1,
+          "menu_open": 3,
+          "menu_open_inspect": 1,
+          "menu_site_commit": 1,
+          "menu_site_confirm": 2,
+          "menu_site_unavailable": 1,
+          "research_armour_after_extraction": 1,
+          "research_extraction_after_haulage": 1,
+          "research_extraction_first": 2,
+          "research_gunnery_final": 1,
+          "research_haulage_first": 1,
+          "retirement_commit": 3,
+          "retirement_refuse": 29,
+          "session_start": 3,
+          "threat_activate": 4,
+          "threat_disable": 1,
+          "threat_engage": 4,
+          "threat_exit": 1,
+          "threat_retarget": 2,
+          "threat_spawn": 4,
+          "truck_depart": 38,
+          "truck_return": 35
+        }
+      }
+    },
+    "13_economy_paths_test": {
+      "executable_sha256": "f66925a2948f263272f63e8bdf36cb851c0f13b3864f418879d687f012641c1b",
+      "log": "../coverage/test-output/13_economy_paths_test.log",
+      "profile": "../coverage/profiles/13_economy_paths_test.profraw",
+      "source": "tests/scenarios/economy_paths_test.c",
+      "transition_trace": {
+        "records": 2785,
+        "transition_counts": {
+          "construction_commit": 39,
+          "construction_refuse": 7,
+          "drill_block": 72,
+          "drill_idle": 556,
+          "drill_start": 1714,
+          "freight_depart": 64,
+          "freight_dispatch": 66,
+          "freight_dock": 64,
+          "freight_pickup": 64,
+          "freight_transfer": 60,
+          "research_armour_after_extraction": 3,
+          "research_extraction_after_haulage": 2,
+          "research_extraction_first": 1,
+          "research_gunnery_final": 2,
+          "research_haulage_after_extraction": 1,
+          "research_haulage_first": 3,
+          "threat_activate": 4,
+          "threat_engage": 3,
+          "threat_spawn": 4,
+          "truck_depart": 30,
+          "truck_return": 26
+        }
+      }
+    },
+    "14_free_tunnels_test": {
+      "executable_sha256": "fd9a59c10bafc4ed3012d831f64f475e114092e7310d8ed9f5f7be2c7b6b908a",
+      "log": "../coverage/test-output/14_free_tunnels_test.log",
+      "profile": "../coverage/profiles/14_free_tunnels_test.profraw",
+      "source": "tests/scenarios/free_tunnels_test.c",
+      "transition_trace": {
+        "records": 928,
+        "transition_counts": {
+          "construction_commit": 37,
+          "construction_refuse": 8,
+          "drill_disable": 60,
+          "drill_idle": 104,
+          "drill_start": 604,
+          "freight_depart": 19,
+          "freight_dispatch": 19,
+          "freight_dock": 18,
+          "freight_pickup": 19,
+          "freight_transfer": 18,
+          "threat_activate": 1,
+          "threat_disable": 1,
+          "threat_engage": 1,
+          "threat_exit": 1,
+          "threat_spawn": 1,
+          "truck_depart": 9,
+          "truck_return": 8
+        }
+      }
+    },
+    "15_interruption_test": {
+      "executable_sha256": "38815e58807c9afccf64881ef2b5473536561e0fe0592fe83d3eb9a4f3a4acfe",
+      "log": "../coverage/test-output/15_interruption_test.log",
+      "profile": "../coverage/profiles/15_interruption_test.profraw",
+      "source": "tests/scenarios/interruption_test.c",
+      "transition_trace": {
+        "records": 244,
+        "transition_counts": {
+          "construction_commit": 3,
+          "construction_refuse": 2,
+          "drill_start": 128,
+          "drill_starve": 40,
+          "freight_depart": 3,
+          "freight_dispatch": 3,
+          "freight_dock": 3,
+          "freight_pickup": 3,
+          "freight_transfer": 2,
+          "menu_back_status": 1,
+          "menu_build_commit": 1,
+          "menu_build_confirm": 1,
+          "menu_close": 1,
+          "menu_office": 1,
+          "menu_open": 4,
+          "menu_open_build": 1,
+          "menu_open_status": 1,
+          "menu_site_commit": 2,
+          "menu_site_confirm": 2,
+          "menu_site_unavailable": 1,
+          "menu_surface": 1,
+          "panel_abort_expand": 1,
+          "panel_abort_unfold": 3,
+          "panel_begin": 6,
+          "panel_close": 2,
+          "panel_expand": 3,
+          "panel_open": 2,
+          "panel_unfold": 6,
+          "session_enter_seed": 1,
+          "session_pause": 1,
+          "session_restart": 1,
+          "session_review_seed": 1,
+          "session_start": 2,
+          "truck_depart": 1,
+          "viewport_scroll_down": 1,
+          "viewport_scroll_middle": 8,
+          "viewport_scroll_top": 1
+        }
+      }
+    },
+    "16_shared_freight_test": {
+      "executable_sha256": "76d905e8910f9252be0de1e01f7ee80f67abea894ea510a8aa06bd6f60e83414",
+      "log": "../coverage/test-output/16_shared_freight_test.log",
+      "profile": "../coverage/profiles/16_shared_freight_test.profraw",
+      "source": "tests/scenarios/shared_freight_test.c",
+      "transition_trace": {
+        "records": 203,
+        "transition_counts": {
+          "construction_commit": 59,
+          "freight_depart": 24,
+          "freight_dispatch": 24,
+          "freight_dock": 24,
+          "freight_pickup": 24,
+          "freight_transfer": 24,
+          "research_extraction_first": 1,
+          "truck_depart": 12,
+          "truck_return": 11
+        }
+      }
+    },
+    "17_shared_rail_test": {
+      "executable_sha256": "a6f1c096f53640d8fa76720c0f94dcfbde31bb1a2a3c0a08cbaef7177cd32ba3",
+      "log": "../coverage/test-output/17_shared_rail_test.log",
+      "profile": "../coverage/profiles/17_shared_rail_test.profraw",
+      "source": "tests/scenarios/shared_rail_test.c",
+      "transition_trace": {
+        "records": 667,
+        "transition_counts": {
+          "construction_commit": 8,
+          "drill_block": 70,
+          "drill_start": 443,
+          "freight_depart": 12,
+          "freight_dispatch": 13,
+          "freight_dock": 11,
+          "freight_pickup": 12,
+          "freight_transfer": 11,
+          "menu_back_build_confirm": 1,
+          "menu_back_research": 1,
+          "menu_back_site_confirm": 1,
+          "menu_build_commit": 4,
+          "menu_build_confirm": 5,
+          "menu_office": 1,
+          "menu_office_close": 1,
+          "menu_open": 8,
+          "menu_open_build": 4,
+          "menu_open_research": 1,
+          "menu_research_commit": 1,
+          "menu_research_confirm": 1,
+          "menu_site_commit": 4,
+          "menu_site_confirm": 5,
+          "panel_abort_expand": 3,
+          "panel_abort_unfold": 2,
+          "panel_begin": 9,
+          "panel_close": 4,
+          "panel_expand": 7,
+          "panel_open": 4,
+          "panel_unfold": 9,
+          "research_haulage_first": 1,
+          "session_start": 1,
+          "truck_depart": 5,
+          "truck_return": 4
+        }
+      }
+    },
+    "18_traffic_stress_test": {
+      "executable_sha256": "8672c8cd7d329905d4318d32d20ea8f9ff85ca6827b8a7894fe051c61f925e29",
+      "log": "../coverage/test-output/18_traffic_stress_test.log",
+      "profile": "../coverage/profiles/18_traffic_stress_test.profraw",
+      "source": "tests/scenarios/traffic_stress_test.c",
+      "transition_trace": {
+        "records": 37084,
+        "transition_counts": {
+          "construction_commit": 210,
+          "drill_block": 2578,
+          "drill_disable": 13472,
+          "drill_idle": 8632,
+          "drill_start": 8028,
+          "drill_starve": 1940,
+          "freight_depart": 304,
+          "freight_dispatch": 304,
+          "freight_dock": 304,
+          "freight_pickup": 304,
+          "freight_transfer": 304,
+          "research_haulage_first": 10,
+          "threat_abandon": 50,
+          "threat_activate": 80,
+          "threat_disable": 30,
+          "threat_engage": 60,
+          "threat_exit": 80,
+          "threat_retarget": 30,
+          "threat_spawn": 80,
+          "truck_depart": 142,
+          "truck_return": 142
+        }
+      }
+    },
+    "19_settlement_test": {
+      "executable_sha256": "187f091b5d292cdb0cd3a600b8c4749c432309f94e7832bcbb464da2b08614e6",
+      "log": "../coverage/test-output/19_settlement_test.log",
+      "profile": "../coverage/profiles/19_settlement_test.profraw",
+      "source": "tests/settlement_test.c",
+      "transition_trace": {
+        "records": 624,
+        "transition_counts": {
+          "construction_commit": 2,
+          "drill_start": 518,
+          "freight_depart": 17,
+          "freight_dispatch": 17,
+          "freight_dock": 16,
+          "freight_pickup": 17,
+          "freight_transfer": 16,
+          "research_extraction_after_haulage": 1,
+          "research_extraction_first": 1,
+          "research_gunnery_after_extraction": 1,
+          "research_haulage_first": 1,
+          "session_start": 3,
+          "truck_depart": 8,
+          "truck_return": 6
+        }
+      }
+    },
+    "20_sim_test": {
+      "executable_sha256": "9e15e8eb484d7e8e7b7e418273d0d87718ac794f10d5d7118ae9824df81bb31c",
+      "log": "../coverage/test-output/20_sim_test.log",
+      "profile": "../coverage/profiles/20_sim_test.profraw",
+      "source": "tests/sim_test.c",
+      "transition_trace": {
+        "records": 77930,
+        "transition_counts": {
+          "construction_commit": 39,
+          "construction_refuse": 9,
+          "defence_acquire": 3,
+          "defence_fire": 3,
+          "defence_hit": 3,
+          "defence_settle": 3,
+          "drill_block": 1615,
+          "drill_disable": 67115,
+          "drill_idle": 1694,
+          "drill_start": 2994,
+          "drill_starve": 37,
+          "freight_depart": 111,
+          "freight_dispatch": 114,
+          "freight_dock": 110,
+          "freight_pickup": 112,
+          "freight_transfer": 107,
+          "research_armour_after_extraction": 1,
+          "research_extraction_after_haulage": 1,
+          "research_extraction_first": 1,
+          "research_gunnery_final": 1,
+          "research_haulage_first": 1,
+          "threat_abandon": 928,
+          "threat_activate": 939,
+          "threat_destroy_attacking": 1,
+          "threat_disable": 5,
+          "threat_engage": 11,
+          "threat_exit": 933,
+          "threat_recycle": 1,
+          "threat_spawn": 939,
+          "truck_depart": 52,
+          "truck_return": 47
+        }
+      }
+    },
+    "21_ui_test": {
+      "executable_sha256": "2d1409e3d023dc7bd1b80c1339af34122010b8ca7a623771b46bc504913771fa",
+      "log": "../coverage/test-output/21_ui_test.log",
+      "profile": "../coverage/profiles/21_ui_test.profraw",
+      "source": "tests/ui_test.c",
+      "transition_trace": {
+        "records": 344,
+        "transition_counts": {
+          "construction_commit": 26,
+          "construction_refuse": 1,
+          "drill_start": 1,
+          "drill_starve": 2,
+          "menu_back_build": 4,
+          "menu_back_build_confirm": 3,
+          "menu_back_inspect": 3,
+          "menu_back_repair_confirm": 1,
+          "menu_back_research": 1,
+          "menu_back_research_confirm": 3,
+          "menu_back_site_confirm": 2,
+          "menu_back_status": 1,
+          "menu_build_commit": 3,
+          "menu_build_confirm": 7,
+          "menu_build_refused": 1,
+          "menu_build_unavailable": 3,
+          "menu_close": 10,
+          "menu_office": 6,
+          "menu_office_close": 3,
+          "menu_open": 22,
+          "menu_open_build": 8,
+          "menu_open_inspect": 5,
+          "menu_open_research": 1,
+          "menu_open_status": 1,
+          "menu_quick_exit": 2,
+          "menu_repair_commit": 1,
+          "menu_repair_confirm": 2,
+          "menu_repair_refused": 1,
+          "menu_research_commit": 2,
+          "menu_research_confirm": 5,
+          "menu_research_unavailable": 4,
+          "menu_site_commit": 5,
+          "menu_site_confirm": 7,
+          "menu_site_unavailable": 4,
+          "menu_surface": 1,
+          "research_extraction_after_haulage": 1,
+          "research_haulage_first": 1,
+          "session_cancel_restart": 1,
+          "session_cancel_seed": 1,
+          "session_enter_seed": 3,
+          "session_pause": 4,
+          "session_restart": 2,
+          "session_resume": 2,
+          "session_review_seed": 3,
+          "session_start": 11,
+          "viewport_scroll_bottom": 2,
+          "viewport_scroll_down": 4,
+          "viewport_scroll_middle": 154,
+          "viewport_scroll_top": 1,
+          "viewport_scroll_up": 1,
+          "viewport_surface_from_bottom": 1
+        }
+      }
+    },
+    "22_world_test": {
+      "executable_sha256": "56a6a085d2a0cd6b87b2e4244cdf15a7b1c7741073f0bf68ffb26ea7849ebb80",
+      "log": "../coverage/test-output/22_world_test.log",
+      "profile": "../coverage/profiles/22_world_test.profraw",
+      "source": "tests/world_test.c",
+      "transition_trace": {
+        "records": 0,
+        "transition_counts": {}
+      }
+    }
+  },
+  "focused_totals_on_complete_inventory": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412,
+      "display_percentage": "93.06%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468,
+      "display_percentage": "99.00%"
+    }
+  },
+  "focused_totals_on_listed_production_files": {
+    "branches": {
+      "count": 612,
+      "covered": 566,
+      "display_percentage": "92.48%"
+    },
+    "lines": {
+      "count": 789,
+      "covered": 786,
+      "display_percentage": "99.62%"
+    }
+  },
+  "inspector_manifest_sha256": "6ae506e5665f6b4a645fb540caab73d8cdc4f14e8dc47f5178edb6bd0e1bdb6b",
+  "model_evidence": "../model/summary.json",
+  "model_manifest_sha256": "53b3ab8cb96e418345f2958efdbb7877548a5518bf7e0aee789eb7472f26d2a4",
+  "noi_sha256": "ab89d7207ae95e1cd2b23456c6bb8ba019ec1527c2086842ba9c6582a9b87073",
+  "rom_rebuild": {
+    "commands": [
+      "make -C mine -j6 rom",
+      "python3 mine/tools/replay/qualify_rom.py"
+    ],
+    "fixed_wram_bytes_free": 288,
+    "matches_rom_and_noi": true,
+    "rom_identity": "../integration/rom-identity.json",
+    "rom_identity_sha256": "f37b0ed71023d5a1a963df10f00d1e1260919def0a0cabc16c5606d75e0b31c1",
+    "standalone_harness": {
+      "files_sha256": {
+        "mine/tools/replay/qualify_rom.py": "6398342eda2f0d7781764cc1d7163bfb64f9ad15066c622a392d8cf44ab163be"
+      },
+      "path": "rom-build-tool.tar.gz",
+      "sha256": "94b18df2b2c236a2a3093247b1fb3c071308b235dcf8b44ac8290d47280d25c0"
+    }
+  },
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "source_evidence": "../coverage/inputs.json",
+  "source_revision_manifest": "source-916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7.json",
+  "source_revision_sha256": "916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7",
+  "source_sha256": {
+    "Makefile": "9f3cd696f71be155f250a0eb798d056bb372db578411ca53e7fc36627fa00425",
+    "src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "src/render.c": "3d5c829b1a928ad2168129838615dc3824e5401e0909a01a0a280f42967971a0",
+    "src/settlement.c": "425b1f079fb46e16dd2b6e4ade4dad4de1c0623e946d5a4641f9ea18f97d6a6c",
+    "tools/coverage/inventory.json": "5ccfa6aaf73f1394c4866935771577aa83dfdf3d31af7b47d4901c67c5bd51d2",
+    "tools/coverage/run.py": "c5ecc46de54895f19a1c1f3a92d933b6427dec034423ddab5b06209ae1a1c3e2",
+    "tools/coverage/verify.py": "e63af9821d120d784f25cd20c7d903324494871f5e7f0e972dd654bb502b4c62",
+    "tools/fsm_graph.py": "b2ed6bd416ff327a54ee8040d0cf4737cf27f8f184dd2439aa473b7a6ccde259",
+    "tools/inspect/capture.c": "0c99ecd2b709491721d39a5795999c6c279c45732197a7cb28dfc86bf4163187",
+    "tools/inspect/snapshot.py": "5ca1ea9936187a5d83c486c1ddb775d86f42e091950d1329efb311d6053de3ae",
+    "tools/model/replay.py": "6b46673fdee9e7f84333432c25b2bd0d3f550aab6e9f61d2fc0a7ffcdb8cefd6"
+  }
+}

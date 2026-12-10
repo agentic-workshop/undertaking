@@ -6,7 +6,9 @@
 #include "fake_gbdk.h"
 #include "game.h"
 #include "hal.h"
+#include "minerals.h"
 #include "render.h"
+#include "settlement.h"
 #include "sim.h"
 #include "ui.h"
 
@@ -19,34 +21,43 @@ typedef struct {
 
 typedef struct {
     uint32_t ordinal, frame;
-    uint16_t tick, cash_before, spent_before;
+    uint16_t tick, cash_before, spent_before, salvage_before;
     uint8_t x, y, kind, from, event, to;
     uint8_t price, shaft_bottom_before;
     const char *transition;
-} Construction;
+} Attempt;
 
-static Construction construction;
+static Attempt construction, retirement;
 
 void mine_fsm_trace(uint8_t machine, uint8_t current, uint8_t event,
                     uint8_t result, const char *transition)
 {
+    Attempt *attempt;
     const SimState *sim;
-    if (machine != MINE_FSM_CONSTRUCTION) return;
+    if (machine == MINE_FSM_CONSTRUCTION) attempt = &construction;
+    else if (machine == MINE_FSM_RETIREMENT) attempt = &retirement;
+    else return;
     sim = sim_state();
-    ++construction.ordinal;
-    construction.frame = fake_gbdk.frames;
-    construction.tick = sim->tick;
-    construction.cash_before = sim->cash;
-    construction.spent_before = sim->spent;
-    construction.x = ui.x;
-    construction.y = ui.y;
-    construction.kind = ui_build_kind();
-    construction.price = sim_build_price(ui.x, ui.y, construction.kind);
-    construction.shaft_bottom_before = world_shaft_bottom();
-    construction.from = current;
-    construction.event = event;
-    construction.to = result;
-    construction.transition = transition;
+    ++attempt->ordinal;
+    attempt->frame = fake_gbdk.frames;
+    attempt->tick = sim->tick;
+    attempt->cash_before = sim->cash;
+    attempt->spent_before = sim->spent;
+    attempt->salvage_before = sim->salvage;
+    attempt->x = ui.x;
+    attempt->y = ui.y;
+    if (attempt == &construction) {
+        attempt->kind = ui_build_kind();
+        attempt->price = sim_build_price(ui.x, ui.y, attempt->kind);
+    } else {
+        attempt->kind = world_building(ui.x, ui.y);
+        attempt->price = sim_retire_drill_value(ui.x, ui.y);
+    }
+    attempt->shaft_bottom_before = world_shaft_bottom();
+    attempt->from = current;
+    attempt->event = event;
+    attempt->to = result;
+    attempt->transition = transition;
 }
 
 static void value(const char *key, uint32_t number)
@@ -82,6 +93,8 @@ static void snapshot_world(const SimState *sim, uint32_t session)
     FIELD(sim, fuel_paid);
     FIELD(sim, wages_paid);
     FIELD(sim, spent);
+    FIELD(sim, salvage);
+    value("available_cash", sim_investment_cash());
     FIELD(sim, power);
     FIELD(sim, demand);
     FIELD(sim, powered);
@@ -94,7 +107,11 @@ static void snapshot_world(const SimState *sim, uint32_t session)
     FIELD(sim, labour_service);
     FIELD(sim, crane_load);
     FIELD(sim, crane_tier);
+    FIELD(sim, truck_load);
+    FIELD(sim, truck_tier);
     value("shaft_bottom", world_shaft_bottom());
+    value("settlement_stage", settlement_stage);
+    value("surface_visible", mine_view_scroll <= WORLD_SURFACE_Y);
     putchar('\n');
 }
 
@@ -114,8 +131,11 @@ static void snapshot_ui(const SimState *sim)
     value("last_reason", ui.last_reason);
     value("terrain", world_terrain(ui.x, ui.y));
     value("building", world_building(ui.x, ui.y));
+    value("ore_kind", world_ore_kind(ui.x, ui.y));
     value("ore_tier", world_ore_tier(ui.x, ui.y));
     value("ore_remaining", world_ore_remaining(ui.x, ui.y));
+    value("gallery_pad", world_is_gallery_pad(ui.x, ui.y));
+    value("rail", world_rail_kind(ui.x, ui.y));
     value("lit", world_is_lit(ui.x, ui.y));
     value("lamp", world_has_lamp(ui.x, ui.y));
     value("shaft_frontier", world_shaft_frontier(ui.x, ui.y));
@@ -130,6 +150,11 @@ static void snapshot_ui(const SimState *sim)
 
     instance("research", MINE_FSM_RESEARCH, sim->tech);
     putchar('\n');
+
+    const uint8_t menu_rows = ui_menu_rows();
+    for (uint8_t row = 0; row < menu_rows; ++row) {
+        printf("menu_line\t%s\n", ui_menu_line(row));
+    }
 }
 
 static void snapshot_panel(void)
@@ -156,10 +181,11 @@ static void snapshot_freight(const SimState *sim)
 
     for (unsigned i = 0; i < SIM_CART_COUNT; ++i) {
         const SimCart *cart = &sim->carts[i];
-        snprintf(key, sizeof key, "cart:%u", (unsigned)cart->y);
+        snprintf(key, sizeof key, "cart:%u", i);
         instance(key, MINE_FSM_FREIGHT, cart->phase);
         value("slot", i);
-        value("landing_open", cart->y <= world_shaft_bottom() && world_level_chosen(i));
+        value("assigned", cart->y != SIM_CART_UNASSIGNED_Y);
+        value("landing_open", world_gallery_open(cart->y));
         FIELD(cart, x);
         FIELD(cart, y);
         FIELD(cart, load);
@@ -197,7 +223,18 @@ static void snapshot_equipment(const SimState *sim)
             snprintf(key, sizeof key, "drill:%u,%u", (unsigned)machine->x, (unsigned)machine->y);
             instance(key, MINE_FSM_DRILL, machine->phase);
             FIELD(machine, connected);
+            value("book_cost", sim->drill_basis[slot]);
+            value("salvage_quote", sim_retire_drill_value(machine->x, machine->y));
+            value("ore_kind", world_ore_kind(machine->x, machine->y));
             value("ore_remaining", world_ore_remaining(machine->x, machine->y));
+        } else if (machine->kind == B_TURRET || machine->kind == B_ARC) {
+            snprintf(key, sizeof key, "defence:%u,%u", (unsigned)machine->x, (unsigned)machine->y);
+            instance(key, MINE_FSM_DEFENCE, machine->phase);
+            value("lock_slot_plus_one", machine->connected & SIM_DEFENCE_LOCK_MASK);
+            if (machine->phase == MINE_DEFENCE_IMPACT) {
+                value("impact_x", machine->connected >> SIM_DEFENCE_CONTACT_SHIFT);
+                value("impact_y", machine->tier);
+            }
         } else {
             printf("equipment\t%u,%u", (unsigned)machine->x, (unsigned)machine->y);
         }
@@ -210,7 +247,12 @@ static void snapshot_equipment(const SimState *sim)
         FIELD(machine, timer);
         FIELD(machine, ore);
         FIELD(machine, powered);
-        FIELD(machine, tier);
+        if (machine->kind != B_TURRET && machine->kind != B_ARC) FIELD(machine, tier);
+        if (machine->kind == B_BOILER) {
+            value("steam_rating", sim_boiler_rating(machine->y));
+            value("steam_output", machine->powered && sim->steam_service ? sim_boiler_rating(machine->y) : 0);
+            value("repair_cost", sim_repair_cost(machine->x, machine->y));
+        }
         putchar('\n');
     }
 }
@@ -232,24 +274,25 @@ static void snapshot_threats(const SimState *sim)
     }
 }
 
-static void snapshot_construction(void)
+static void snapshot_attempt(const char *name, uint8_t machine, const Attempt *attempt)
 {
-    if (!construction.ordinal) return;
-    printf("construction\tconstruction:%" PRIu32, construction.ordinal);
-    value("machine", MINE_FSM_CONSTRUCTION);
-    value("state", construction.to);
-    value("from", construction.from);
-    value("event", construction.event);
-    FIELD((&construction), frame);
-    FIELD((&construction), tick);
-    FIELD((&construction), x);
-    FIELD((&construction), y);
-    FIELD((&construction), kind);
-    FIELD((&construction), price);
-    FIELD((&construction), cash_before);
-    FIELD((&construction), spent_before);
-    FIELD((&construction), shaft_bottom_before);
-    printf("\ttransition=%s\n", construction.transition ? construction.transition : "-");
+    if (!attempt->ordinal) return;
+    printf("%s\t%s:%" PRIu32, name, name, attempt->ordinal);
+    value("machine", machine);
+    value("state", attempt->to);
+    FIELD(attempt, from);
+    FIELD(attempt, event);
+    FIELD(attempt, frame);
+    FIELD(attempt, tick);
+    FIELD(attempt, x);
+    FIELD(attempt, y);
+    FIELD(attempt, kind);
+    value(machine == MINE_FSM_RETIREMENT ? "salvage_quote" : "price", attempt->price);
+    FIELD(attempt, cash_before);
+    FIELD(attempt, spent_before);
+    FIELD(attempt, salvage_before);
+    FIELD(attempt, shaft_bottom_before);
+    printf("\ttransition=%s\n", attempt->transition ? attempt->transition : "-");
 }
 
 int main(int argc, char **argv)
@@ -298,6 +341,7 @@ int main(int argc, char **argv)
         if (previous_session != ui.session) {
             ++session;
             memset(&construction, 0, sizeof construction);
+            memset(&retirement, 0, sizeof retirement);
         }
     }
     free(inputs);
@@ -308,6 +352,7 @@ int main(int argc, char **argv)
     snapshot_freight(sim);
     snapshot_equipment(sim);
     snapshot_threats(sim);
-    snapshot_construction();
+    snapshot_attempt("construction", MINE_FSM_CONSTRUCTION, &construction);
+    snapshot_attempt("retirement", MINE_FSM_RETIREMENT, &retirement);
     return fflush(stdout) == EOF ? EXIT_FAILURE : EXIT_SUCCESS;
 }

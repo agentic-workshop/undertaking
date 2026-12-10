@@ -1,4 +1,5 @@
 #include "hal.h"
+#include "art_assets.h"
 #include <gb/gb.h>
 #include <gb/cgb.h>
 #include <string.h>
@@ -57,6 +58,8 @@ uint8_t hal_running(void) {
 }
 
 void hal_load_bg(uint8_t count, const uint8_t *data) { set_bkg_data(0, count, data); }
+void hal_extra_bg(uint8_t first, uint8_t count, const uint8_t *data) { set_bkg_data(first, count, data); }
+void hal_sky_palette(const uint16_t *colors) { set_bkg_palette(ART_P_VIOLET, 1u, colors); }
 void hal_panel_tiles(uint8_t first, uint8_t count, const uint8_t *data) {
     VBK_REG = 1;
     set_bkg_data(first, count, data);

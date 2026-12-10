@@ -3,7 +3,7 @@
 
 #include "scenario_checks.h"
 
-enum { SEED = 3, OTHER_SEED = 4, PILOT_UNITS = 48, SECOND_BAND = 1 };
+enum { SEED = 3, OTHER_SEED = 4, PILOT_UNITS = 48 };
 
 typedef struct {
     const char *name;
@@ -50,9 +50,8 @@ static uint32_t site_digest(bool geology_only) {
     }
     if (!geology_only) {
         digest = digest_byte(digest, world_shaft_bottom());
-        for (uint8_t i = 0; i < WORLD_LEVEL_COUNT; ++i) {
-            digest = digest_byte(digest, world_level_y(i));
-            digest = digest_byte(digest, world_level_chosen(i));
+        for (uint8_t y = 0; y < WORLD_H; ++y) {
+            digest = digest_byte(digest, world_gallery_open(y));
         }
     }
     return digest;
@@ -100,7 +99,7 @@ static void pilot_shift(const SimState *state) {
     assert(world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) == PILOT_UNITS);
     assert(world_ore_remaining(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y) >= SIM_CART_CAPACITY);
     assert(world_terrain(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y) == TERRAIN_ROCK);
-    assert(!world_level_chosen(SECOND_BAND));
+    assert(!world_gallery_open(20) && !world_gallery_open(24));
     assert(world_terrain(SHAFT_X, 20) == TERRAIN_ROCK);
     assert(world_terrain(SHAFT_X, 24) == TERRAIN_ROCK);
     refuse(SHAFT_X, WORLD_FIRST_LEVEL_Y + WORLD_SINK_STEP, B_SINK, P_FRONTIER);
@@ -145,18 +144,17 @@ static void develop(const SimState *state, const Plan *plan, const Plan *other) 
     unsigned cut = 0;
     for (int x = apron; x != plan->drill_x + direction; x += direction) {
         assert(world_terrain(x, plan->y) == TERRAIN_ROCK);
-        assert(world_terrain(x, plan->y - 1u) == TERRAIN_ROCK);
+        assert(world_terrain(x, plan->y - 1u) != TERRAIN_AIR);
         assert(cut < sizeof plan->tunnel_prices / sizeof *plan->tunnel_prices);
         build(x, plan->y, B_TUNNEL, plan->tunnel_prices[cut++]);
         assert(world_terrain(x, plan->y) == TERRAIN_AIR);
         assert(world_terrain(x, plan->y - 1u) == TERRAIN_AIR);
         assert(world_building(x, plan->y) == B_NONE);
         assert(!world_is_lit(x, plan->y));
-        assert(world_level_chosen(SECOND_BAND) && world_level_y(SECOND_BAND) == plan->y);
-        assert(state->carts[SECOND_BAND].y == plan->y);
+        assert(world_gallery_open(plan->y) && world_is_gallery_pad(x, plan->y));
     }
     refuse(apron, plan->y, B_TUNNEL, P_OCCUPIED);
-    refuse(SHAFT_X - direction, other->y, B_TUNNEL, P_STATION);
+    refuse(apron, plan->y - 2u, B_TUNNEL, P_TUNNEL_FLOOR);
     assert(world_ore_remaining(plan->drill_x, plan->y) == deposit);
     refuse(apron, plan->y, B_RAIL, P_DARK);
     build(plan->lamp_x, plan->y, B_LAMP, plan->lamp_price);
@@ -198,7 +196,7 @@ static void develop(const SimState *state, const Plan *plan, const Plan *other) 
 
 static void first_shipment(const SimState *state, const Plan *plan, Outcome *result) {
     const uint8_t dock = plan->drill_x < SHAFT_X ? plan->drill_x + 1u : plan->drill_x - 1u;
-    const SimCart *cart = &state->carts[SECOND_BAND];
+    const SimCart *cart = NULL;
     const SimLift *lift = &state->lift;
     const unsigned deposit = world_ore_remaining(plan->drill_x, plan->y);
     const unsigned funded = state->cash;
@@ -208,8 +206,16 @@ static void first_shipment(const SimState *state, const Plan *plan, Outcome *res
 
     while (state->sold == PILOT_UNITS && state->tick < 800u) {
         step(state);
-        assert(cart->y == plan->y && !state->carts[0].load && lift->y <= world_shaft_bottom());
-        if (!result->tick[CART] && cart->load) {
+        assert(lift->y <= world_shaft_bottom());
+        if (!result->tick[CART]) {
+            for (unsigned i = 0; i < SIM_CART_COUNT; ++i) {
+                if (state->carts[i].load && state->carts[i].y == plan->y) {
+                    cart = &state->carts[i];
+                    break;
+                }
+            }
+        }
+        if (!result->tick[CART] && cart) {
             const SimMachine *drill = sim_machine_at(plan->drill_x, plan->y);
             assert(cart->x == dock && cart->load == SIM_CART_CAPACITY && cart->tier == plan->tier);
             assert(&state->machines[cart->target] == drill);
@@ -218,7 +224,7 @@ static void first_shipment(const SimState *state, const Plan *plan, Outcome *res
         }
         if (!result->tick[LIFT] && lift->load) {
             assert(lift->y == plan->y && lift->target == WORLD_SURFACE_Y);
-            assert(lift->load == SIM_CART_CAPACITY && lift->tier == plan->tier && !cart->load);
+            assert(lift->load == SIM_CART_CAPACITY && lift->tier == plan->tier && cart && !cart->load);
             result->tick[LIFT] = state->tick;
         }
         if (!result->tick[CRANE] && state->crane_load) {

@@ -7,3 +7,7 @@ acceptance/mine-v1/coverage/** -text
 acceptance/mine-works/coverage/** -text
 acceptance/mine-panels/coverage/** -text
 acceptance/mine-panels/coverage/llvm-lines.txt whitespace=-blank-at-eof
+
+# Retain the emitted bytes of the qualified enrichment image and measurements.
+acceptance/mine-enrichment/**/llvm-lines.txt -text whitespace=-blank-at-eof
+acceptance/mine-enrichment/**/*.map -text whitespace=-trailing-space

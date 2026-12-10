@@ -1,0 +1,59 @@
+{
+  "feature_id": "ONO-028",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "source_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "verdict": "accepted",
+  "reviewer": "rail_critic (independent source and sanitized scenario review, GPT-6 Luna)",
+  "observations": [
+    "The site packs machine, track and lamp flags separately. Track can pass through either Arc cell, a boiler and working drills. Basic and Fast Cart track remain visible through static composite art.",
+    "The placement fixture exercises track-first and equipment-first construction, Arc and heavy upgrades, out-of-bounds and shaft reservations, the east recovery drill and track continuation, duplicate and conflicting orders, and atomic rejection.",
+    "Starting from default seed 51A7, controller-only play funded the west extension from the first two pilot sales. The player paid $34 across seven orders. Cancelling and reopening the rail and drill quotes preserved cursor, selection, site and cash before one debit each.",
+    "Cart 0 loaded the pilot at x8, crossed the pilot drill at x7 over shared track, and loaded six ore from x5 at dock x6 on tick 269. The isolated load transferred from this cart to an empty lift and through the crane and truck and sold on tick 323 for $30. Material and cash reconciliation passed on every frame.",
+    "Controller orders bought Haulage and spent $10 on a Fast Cart upgrade under the pilot drill. The outer cart crossed x7 at two ticks per cell on tick 340. The tile map showed both basic tracked drills and the later fast-track variant while the drill and route remained operational."
+  ],
+  "validation": {
+    "compiler": "Apple clang strict C99 with -fsanitize=address,undefined",
+    "tests": [
+      "mine/tests/placement_test.c",
+      "mine/tests/scenarios/shared_rail_test.c",
+      "mine/tests/scenarios/interruption_test.c",
+      "mine/tests/ui_test.c"
+    ],
+    "result": "All four focused fixtures passed under strict C99 with ASan and UBSan. The independent reviewer reproduced placement and controller shared-rail.",
+    "coverage": {
+      "command": "make -C mine coverage",
+      "input_revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031",
+      "measurement": "acceptance/mine-enrichment/measurement/ONO-028.json",
+      "gate": "acceptance/mine-enrichment/coverage-lanes/gate.json",
+      "branches": {
+        "count": 2454,
+        "covered": 2296,
+        "display_percentage": "93.56%"
+      },
+      "lines": {
+        "count": 3309,
+        "covered": 3276,
+        "display_percentage": "99.00%"
+      },
+      "passed": true,
+      "passing_executables": 22,
+      "threshold_percent_each": 90
+    },
+    "note": "The pad scenario uses the production game frame, mocked GBDK registers and active freight simulation. Exact-ROM/native timing and cartridge qualification are separate."
+  },
+  "evidence_sha256": {
+    "mine/src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "mine/src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "mine/src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "mine/src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "mine/src/ui.c": "a0d7b5f5545bbcd24467c84880bf91336046f6ac5b1728e8d6f21b2704ef8875",
+    "mine/src/render.c": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+    "mine/assets/enrichment-rails.txt": "48584c91be450347b3cc87d8c899f9d98ad1adbdca2e6a8afa7c9b845840ec99",
+    "mine/tests/placement_test.c": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+    "mine/tests/scenarios/shared_rail_test.c": "791d7e105d1e179655b0939016a71f41a36d228ef1d5a254b03b5f0616a48809",
+    "acceptance/mine-enrichment/measurement/ONO-028.json": "32a3e3b544f5945a899c00e3538202061f6cb580e092b839c7ab39910445b6e9",
+    "acceptance/mine-enrichment/coverage-lanes/gate.json": "13f5f8d128e32440a4fc736943a36c08b89bc9e4d0f80be2ab958bc6332fa7e9",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/17_shared_rail_test.log": "21d93a84aab5eb59d66c551955bb60b88c614336a471af6b83c76eda12d1f354"
+  }
+}

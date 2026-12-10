@@ -12,7 +12,8 @@ from pathlib import Path
 from PIL import ImageChops
 
 from native import (BUILD_ACTIONS, CONTEXT, FIELD, MINE, PANEL_PHASE_BOUNDS,
-                    PANEL_REVEAL_BUDGET, Replay, cursor_visible, digest, p95, require)
+                    PANEL_REVEAL_BUDGET, Replay, cursor_visible, digest, p95, require,
+                    open_rows, ore_stock, rom_location)
 
 FIXED_BANK_END = 0xD000
 MAX_OBJECTS = 40
@@ -74,6 +75,7 @@ class Stress(Replay):
         self.stack_call_samples = 0
         self.vram_modes = Counter()
         self.vram_mode3_frames = []
+        self.invalid_map_targets = []
         self.pattern_modes = Counter()
         self.pattern_mode3_frames = []
         self.invalid_pattern_targets = []
@@ -81,12 +83,15 @@ class Stress(Replay):
         self.workload_checkpoint = None
         self.gameplay_trace = None
         self.speed_register = None
+        self.breakpoints = []
 
-    def tap(self, button, label=None, measure=False):
+    def tap(self, button, label=None, measure=False, on_settle=None):
         # Keep pad scheduling independent of the functional replay's video probes.
         require(self.ready() and not self.held, "pad event queued before the previous action settled")
         self.button(button, label or f"press {button.upper()}")
         result = self.settle()
+        if on_settle:
+            on_settle()
         self.button("", "release")
         self.settle()
         self.settle_panel(self.frame_advance)
@@ -107,7 +112,7 @@ class Stress(Replay):
         # Map uploads use this same instruction for BG tiles, window tiles and
         # both CGB attribute planes. Startup tile/palette transfers run LCD-off.
         start = self.labels[".set_xy_tt"]
-        routine = self.rom.read_bytes()[start:start + 68]
+        routine = self.rom_span(".set_xy_tt", 68)
         pattern = bytes.fromhex("f0 41 e6 02 20 fa 7b 02 23")
         require(routine.count(pattern) == 1, "unexpected GBDK map write sequence")
         self.vram_write_pc = start + routine.index(pattern) + 7
@@ -115,7 +120,7 @@ class Stress(Replay):
 
         if self.floating_panel:
             start = self.labels["_set_bkg_1bpp_data"]
-            routine = self.rom.read_bytes()[start:start + 96]
+            routine = self.rom_span("_set_bkg_1bpp_data", 96)
             pattern = bytes.fromhex("f0 41 e6 02 20 fa 71 2c 70 23")
             require(routine.count(pattern) == 1, "unexpected GBDK 1bpp tile write sequence")
             first = start + routine.index(pattern) + 6
@@ -126,12 +131,19 @@ class Stress(Replay):
         prefixes = ("_sim_", "_world_", "_ui_", "_hal_", "_mine_fsm_")
         names = ("_render_frame", "_set_bkg_tiles", "_set_win_tiles", "_memcmp")
         addresses = {address for name, address in self.labels.items()
-                     if name.startswith(prefixes) or name in names}
+                     if (name.startswith(prefixes) or name in names) and (address & 0xFFFF) < 0x8000}
         for address in sorted(addresses):
             self.hook(address, self.observe_call_stack)
 
     def hook(self, address, callback):
-        self.boy.hook_register(address // 0x4000, address, callback, None)
+        bank, pc = rom_location(address)
+        self.boy.hook_register(bank, pc, callback, None)
+        self.breakpoints.append((bank, pc))
+
+    def deregister_breakpoints(self):
+        while self.breakpoints:
+            bank, pc = self.breakpoints.pop()
+            self.boy.hook_deregister(bank, pc)
 
     def observe_call_stack(self, _):
         if self.stack_probe_active:
@@ -143,8 +155,8 @@ class Stress(Replay):
             return
         registers = self.boy.register_file
         target = (registers.B << 8) | registers.C
-        require(0x9800 <= target < 0xA000, f"map write outside native map range: {target:#x}")
-        require(self.boy.memory[0xFF40] & 0x80, "stress workload unexpectedly disabled LCD")
+        if not 0x9800 <= target < 0xA000 or not self.boy.memory[0xFF40] & 0x80:
+            self.invalid_map_targets.append([self.frame + 1, hex(target)])
         mode = self.boy.memory[0xFF41] & 3
         self.vram_modes[mode] += 1
         self.observe_call_stack(None)
@@ -233,6 +245,9 @@ class Stress(Replay):
                 last = current
 
     def branch_input(self, name, require_full=False):
+        # PyBoy patches instructions to install execution hooks. Finish each
+        # save-state sweep before patching the currently executing ROM banks.
+        require(not self.breakpoints, "save-state input sweep requires unpatched ROM banks")
         require(self.ready() and not self.held, "input trial needs a settled pad-free checkpoint")
         checkpoint = BytesIO()
         self.boy.save_state(checkpoint)
@@ -396,7 +411,7 @@ class Stress(Replay):
             if not machine or machine["hp"] > 3:
                 continue
             topology = self.topology()
-            if topology["ore"][topology["chosen_levels"].index(y)][x]:
+            if ore_stock(topology, x, y):
                 self.repair(x, y)
                 self.record_budget("repair", x=x, y=y)
                 return True
@@ -429,14 +444,15 @@ class Stress(Replay):
                 f"freight line at ({drill_x},{y}) is not operational")
 
 
-def choose_seed(replay):
-    replay.tap("start", "pause to select seed 0002")
+def choose_seed(replay, seed=STRESS_SEED):
+    value = f"{seed:04X}"
+    replay.tap("start", f"pause to select seed {value}")
     replay.tap("down")
     replay.tap("a", "open seed editor")
     draft = replay.read_menu(1).removeprefix("SEED ").split()[0]
     require(len(draft) == 4 and all(digit in "0123456789ABCDEF" for digit in draft),
             f"could not read four-digit seed draft: {draft!r}")
-    for index, (before, after) in enumerate(zip(draft, f"{STRESS_SEED:04X}")):
+    for index, (before, after) in enumerate(zip(draft, value)):
         if index:
             replay.tap("right")
         delta = (int(after, 16) - int(before, 16)) % 16
@@ -444,9 +460,11 @@ def choose_seed(replay):
         for _ in range(count):
             replay.tap(button)
     replay.tap("a", "review shift replacement")
-    state = replay.tap("a", "confirm shift seed 0002")
-    require(state.mine["seed"] == STRESS_SEED and state.mine["spent"] == 0 and state.ui["session"] == 2,
-            "pad restart did not produce a fresh seed 0002 shift")
+    prior_session = replay.previous.ui["session"]
+    state = replay.tap("a", f"confirm shift seed {value}")
+    require(state.mine["seed"] == seed and state.mine["spent"] == state.mine["tick"] == 0
+            and state.ui["session"] == prior_session + 1,
+            f"pad restart did not produce a fresh seed {value} shift")
 
 
 def paid_setup(replay):
@@ -461,8 +479,8 @@ def paid_setup(replay):
     replay.descend(40)
     replay.open_freight_line(40, 15, 13, heavy=True)
     replay.purchase(0, bit=4, price=18)
-    replay.purchase(2, bit=8, price=34)
-    replay.order(SHAFT_X, SURFACE_Y, ARMOURED_LIFT, 26)
+    replay.purchase(2, bit=8, price=28 if replay.packed_world else 34)
+    replay.order(SHAFT_X, SURFACE_Y, ARMOURED_LIFT, 22 if replay.packed_world else 26)
     replay.descend(BOTTOM_Y)
     replay.open_freight_line(BOTTOM_Y, 12, 12, heavy=True)
     replay.open_gallery(BOTTOM_Y, 9, 9)
@@ -529,7 +547,8 @@ def save_report(replay, captures):
             "sprites": peak_oam <= MAX_OBJECTS and peak_line <= MAX_OBJECTS_PER_SCANLINE,
             "full_scanline_exercised": surface_peak_line == MAX_OBJECTS_PER_SCANLINE,
             "work_ram": static_end < FIXED_BANK_END < min_observed_sp <= stack_top,
-            "sampled_map_writes": bool(replay.vram_modes) and not replay.vram_mode3_frames,
+            "sampled_map_writes": bool(replay.vram_modes) and not replay.vram_mode3_frames
+                                  and not replay.invalid_map_targets,
         },
         "cadence": cadence,
         "latency": latency,
@@ -546,7 +565,8 @@ def save_report(replay, captures):
                 "stack_bytes_observed": stack_top - min_observed_sp,
                 "stack_bank_margin_bytes": min_observed_sp - FIXED_BANK_END},
         "vram_map_writes": {"write_pc": hex(replay.vram_write_pc), "by_lcd_mode": vram_modes,
-                            "mode_3_frames": replay.vram_mode3_frames},
+                            "mode_3_frames": replay.vram_mode3_frames,
+                            "invalid_targets": replay.invalid_map_targets},
     }
     if replay.floating_panel:
         report["budgets"]["full_workload_reveal_lcd_frames"] = PANEL_REVEAL_BUDGET
@@ -584,25 +604,27 @@ def main():
     symbols_sha256 = digest(replay.noi)
     try:
         replay.settle()
-        replay.register_breakpoints()
         replay.speed_register = replay.boy.memory[0xFF4D]
         replay.until_tick(54)
-        replay.stack_probe_active = True
         surface = replay.capture("surface.png")
         replay.branch_input("starter_surface")
+        replay.register_breakpoints()
+        replay.stack_probe_active = True
         replay.cadence("starter_surface", 50)
         replay.stack_probe_active = False
+        replay.deregister_breakpoints()
 
         paid_setup(replay)
         replay.advance(full_workload, 3500, "24 machines, 3 hostiles, powered deep defence, loaded cart and returning lift")
-        replay.stack_probe_active = True
         bottom = replay.capture("bottom-full-workload.png")
         require(bottom["full_workload"], f"native screenshot missed simultaneous workload: {bottom}")
         topology = replay.topology()
-        require(topology["shaft_bottom"] == BOTTOM_Y and topology["chosen_levels"] == [8, 24, 40, 56],
+        require(topology["shaft_bottom"] == BOTTOM_Y and open_rows(topology) == [8, 24, 40, 56],
                 "stress did not commission all four nominal freight levels")
         replay.workload_checkpoint = {"frame": replay.frame, **asdict(replay.previous), "topology": topology}
         replay.branch_input("bottom_full_simultaneous", require_full=True)
+        replay.register_breakpoints()
+        replay.stack_probe_active = True
         if replay.floating_panel:
             replay.loaded_panel = replay.panel_under_load()
         replay.cadence("bottom_full_registry", 64)

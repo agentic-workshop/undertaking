@@ -1,0 +1,146 @@
+{
+  "feature_id": "ONO-026",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "verdict": "pass",
+  "reviewer": "economy_baseline_review (independent source, scenario, telemetry and retirement review)",
+  "independent_review": {
+    "verdict": "pass",
+    "scope": "Core investment and price paths, reserve recovery, controller readouts, complete retirement transaction, freight and hostile consistency, model transitions and append-only native/browser telemetry layout",
+    "retirement_fixture_sha256": "b723b4415f4ddc6d147af30d1c13c4cabf2df67a64b7b8856ac782f46a3785dc"
+  },
+  "observations": [
+    "The cart move workload measured 19 ticks with basic rail, 15 after Haulage and 11 after Fast Cart. The matched extraction window produced 10, 12 and 14 ore at baseline, with research and with the installed heavy drill.",
+    "On seed 3, a 36-tick freight hold left the first six ore in the lift. Investable cash was $0 before settlement and $18 after the $30 receipt. The $10 upgraded track charged exactly once and the mine sold its next load.",
+    "The extraction path paid for a grade-two route at depth 24 and sunk the next shaft stage to depth 40. Investable cash was $45 just before the first $48 grade-two receipt and $93 after it, funding the full $68 Haulage, Armour and installed lift package. The heavy drill then received a paid $7 repair after live damage and the route delivered another $48 receipt.",
+    "On both alternative recovery rows, an already-cut east pad left a $21 route after the pilot ran out. The reserve exemption allowed commissioning at $25 cash, leaving $4. The first $30 rescue shipment restored cash to the $24 reserve after running costs.",
+    "Research displays immediate effects, installed abilities and base prices. Site orders show site-specific quotes. Accounts display settled ore sales, gross drill salvage, wages, coal, paid orders, debt and cash available to invest. An installed standard drill earns a $10 replacement credit while keeping buffered ore and its freight registration.",
+    "A depleted upgraded starter drill returned $13 from an imputed $12 original base and its paid $14 replacement. Its cart and drill buffer first had to release their ore. Cancel preserved the exact quote and state. Confirmation preserved installed rail, lamp, a loaded lift and another cart, then the same gallery shipped from its replacement route.",
+    "A depth-18 drill paid $13 initially and $15 for its upgrade, then retired for $14 with the round-down applied once to the combined basis. Reusing the vacated pad retained its route and released the active attack target. A separate shift retired the exhausted starter for $6 at $0 cash and $7 operating debt. The proceeds reduced debt to $1 while keeping cash, held lift cargo and gross ore revenue unchanged."
+  ],
+  "validation": [
+    "xcrun clang -std=c99 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -DMINE_HOST=1 -Isrc src/fsm.c src/world.c src/world_ore.c src/world_sites.c src/placement.c src/sim.c src/sim_freight.c src/sim_combat.c src/sim_research.c src/ui.c {test_path} -o {temporary_executable} (run from mine)",
+    "make -C mine coverage",
+    "node --test mine/tests/preview/freight-tracker.test.js",
+    "python3 -m unittest discover -s mine/tests/preview -p test_symbols.py",
+    "PyBoy: mine/tools/replay/enrichment.py --feature steam-and-investment --expected-sha256 5774f8fb42db9c5baa94a4c45dcaf49cb9f460a363747655ffc4d2e78a37f906"
+  ],
+  "targeted_tests": [
+    "mine/tests/research_test.c",
+    "mine/tests/ui_test.c",
+    "mine/tests/scenarios/economy_paths_test.c",
+    "mine/tests/scenarios/drill_retirement_test.c"
+  ],
+  "coverage_checkpoint": {
+    "report": "acceptance/mine-enrichment/measurement/ONO-026.json",
+    "source_revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031",
+    "lines": {
+      "covered": 3276,
+      "count": 3309,
+      "percentage": "99.00%"
+    },
+    "branches": {
+      "covered": 2296,
+      "count": 2454,
+      "percentage": "93.56%"
+    },
+    "passing_executables": 22,
+    "modeled_retirement": {
+      "runtime_commits": 2,
+      "runtime_refusals": 29,
+      "table_edges_tested": 2
+    }
+  },
+  "targeted_supplement": {
+    "verdict": "Four strict C99 targeted executables passed with AddressSanitizer and UndefinedBehaviorSanitizer. The three unchanged traces were byte-identical to the coverage checkpoint. Later retirement assertions cover the credit format, real debt settlement and all six available Site Orders for a damaged, depleted starter drill with its original pad.",
+    "ui_source_sha256": "56a6343920510519a4077a678ea998c3ce08f601bf745d8b4c551e626aebd5d1",
+    "retirement_fixture_sha256": "b723b4415f4ddc6d147af30d1c13c4cabf2df67a64b7b8856ac782f46a3785dc",
+    "retirement_stdout_sha256": "d45b4e75b74d849f0c3870c5011277e41c7e5cf7e4dc9a0ca2d7061ab2923c38",
+    "freight_tracker_tests_passed": 9,
+    "symbol_schema_tests_passed": 10,
+    "additional_checkpoints": [
+      "retirement settled operating credit $7 to $1",
+      "damaged depleted starter presents six distinct orders without pad-local track or lamp"
+    ]
+  },
+  "evidence_sha256": {
+    "acceptance/mine-enrichment/measurement/ONO-026.json": "ccc1e81be07135bba6f5a9d6ed4cc5e07b64437a8444d9d60e9a32f98b75bdfb",
+    "acceptance/mine-enrichment/coverage-lanes/gate.json": "13f5f8d128e32440a4fc736943a36c08b89bc9e4d0f80be2ab958bc6332fa7e9",
+    "acceptance/mine-enrichment/model-lanes/summary.json": "91da6ce1148929124c6de066c9180ca8cdeada91b017d768d844556ecf30dfc5",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/08_research_test.log": "22b436f3197acb80b49b172e68632fd1a5f418b79ab3467060d951817455ec05",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/12_drill_retirement_test.log": "2027818dab7635fec6c6c9afda4be4a38e2e8475ff8699fec07f25cb72a45d79",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/13_economy_paths_test.log": "4531ac9b81f9cd9eb4256b2857a7d63e0c8fd77e0cf7ea0930ba2e50099b08f7",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/20_ui_test.log": "1315bb381b9d34f9eb7fba60e24e2eb1e64a35feb52ba1a23c238e417e0e1127",
+    "acceptance/mine-enrichment/node-economy/drill-retirement.log": "d45b4e75b74d849f0c3870c5011277e41c7e5cf7e4dc9a0ca2d7061ab2923c38",
+    "acceptance/mine-enrichment/node-economy/feature-results.json": "30848ef2f5b6b867fe7ee8b19a23668be38015f401e5be568dd407f756377bee",
+    "acceptance/mine-enrichment/node-economy/host-gate.json": "f7a0c3a477a768c0810cafbc4bb88af1ca53175eb49ee0bd14f477989f12bab4",
+    "acceptance/mine-enrichment/node-economy/host-inputs.json": "c94e403f021639c72528528eb44e18de3d51023701e2267e1c15d13e29215818",
+    "acceptance/mine-enrichment/node-economy/host-instrument.json": "c2809cd1b31a4e461ea7cb87d7c2f023c892ec462a4be69c8bd70684cafbb645",
+    "acceptance/mine-enrichment/node-economy/host-summary.txt": "fb103398fb4c0ffc89b945688f6e39c6a9992ddc33e1e459089c799639ac2c54",
+    "acceptance/mine-enrichment/node-economy/independent-input-verification.json": "10286637a686b66a50081309e8841e936ff765e0d757277a7e322ab852f1401d",
+    "acceptance/mine-enrichment/node-economy/native-contact-sheet.png": "20c0e190cd70f6a9527d349ac66673e35ad7cd671cadc9a3a60eb25caaf3bacf",
+    "acceptance/mine-enrichment/node-economy/native-replay.json": "f7468c0987e726469de988a46955aad87afd9a9aef93fab6a8ea89b21a51dc7f",
+    "acceptance/mine-enrichment/node-economy/observed-model.trace": "f88bdd28d484c7c12c0c0c1642d5cd37ea30875f706db4999fb434629cd426ab",
+    "acceptance/mine-enrichment/node-economy/boiler-fallback-freight.png": "19a13acc29f9bc86f0ab71fc6b3954ea4118205046e13f2cd2dc195e7195dce7",
+    "acceptance/mine-enrichment/node-economy/boiler-gallery-disabled.png": "743c2e41b1cbb4ee7ab0649fa876768884583163b2d57bacdb0933850d573a87",
+    "acceptance/mine-enrichment/node-economy/boiler-gallery-firing.png": "25a4ed8c23e929850db00f8776c74d7caaa7926806883add8bc33354024c0fa2",
+    "acceptance/mine-enrichment/node-economy/boiler-gallery-quote.png": "b83879f9076614c37368c08faee41e14e53ee964d5b9d835611f1b644edde584",
+    "acceptance/mine-enrichment/node-economy/boiler-gallery-standby.png": "afa494e58e4cafe01df2991519a21aeba509ef33cf7816fd61dc923f38968407",
+    "acceptance/mine-enrichment/node-economy/boiler-hostile-damage.png": "175427f3b9635e2a75bc4535a13ba1f410579a32be0432e1ad95852dbf60bed7",
+    "acceptance/mine-enrichment/node-economy/boiler-sheltered-info.png": "1776f379e64ee5b3347f3509faa17a96f5b14397bf86d451befe042891e4c529",
+    "acceptance/mine-enrichment/node-economy/economy-extraction-quote.png": "ea4950fffe845057ebd5ddff567ac00d70eba0a2b40a31f0a7eb9a3143aa5689",
+    "acceptance/mine-enrichment/node-economy/economy-fast-cart-quote.png": "68f08d81b59aef29bc3f4e44a288f39cbfb10f2cbdbc841cf65704afd2a6e7d7",
+    "acceptance/mine-enrichment/node-economy/economy-first-sale-accounts.png": "9636649cf76dae5295d1d6c6678a6cf4062a13cb3a590d903ef0c8bffcd73648",
+    "acceptance/mine-enrichment/node-economy/economy-haulage-quote.png": "14de20077932e53a12e4b6bccb43a01ece7b828a581cdb62a388471d0180a6c5",
+    "acceptance/mine-enrichment/node-economy/economy-heavy-drill.png": "c0e7c3c38d52d858848920835e3b0884199e63cd3262b5164e3cb8305bfd5275",
+    "acceptance/mine-enrichment/node-economy/economy-salvage-accounts.png": "32f3f318919cdb84a126178eec2e394315628f4c85564a1634e73f5876fccccc",
+    "acceptance/mine-enrichment/node-economy/economy-salvage-freight-pending.png": "1fb6dfcda63cdf6edc32dce6cc475c2a73f13bc4d06feb199270c52bb4eed268",
+    "acceptance/mine-enrichment/node-economy/economy-salvage-ore-remains.png": "e0a9d869f687466180dda9438b7517abc65f315ffcaffd203de7d07ee4ad2d83",
+    "acceptance/mine-enrichment/node-economy/economy-salvage-quote.png": "f7540345c14526330fde6f6f81f8843f88b32928f00e8345bf37730b48d7405a",
+    "acceptance/mine-enrichment/node-economy/economy-sheltered-boiler-quote.png": "d60f73054b7185505ab35b56325166b46b177546e9d61ca50d56ab6d38bd0f2d",
+    "acceptance/mine-enrichment/node-economy/economy-starting-accounts.png": "21ea7a02cfcb27362fb64a7456c66a6da5fbd637d84f3735d3f339c897b9906f",
+    "acceptance/mine-enrichment/node-economy/transition-manifest.json": "b76c9648a2e80d7f4333fbebce82a197d023e07b8f7bf262291360f7c27bee5a"
+  },
+  "native_node": {
+    "rom_sha256": "5774f8fb42db9c5baa94a4c45dcaf49cb9f460a363747655ffc4d2e78a37f906",
+    "noi_sha256": "559851b5585194c0346c9a3837f0dd261ba453a091df7d7d02863b68bc1c436e",
+    "feature_report": "acceptance/mine-enrichment/node-economy/feature-results.json",
+    "replay": "acceptance/mine-enrichment/node-economy/native-replay.json",
+    "verification": "acceptance/mine-enrichment/node-economy/independent-input-verification.json",
+    "cold_verified_pad_checkpoints": 42,
+    "cold_verified_lcd_captures": 18,
+    "cart_ticks_per_cell": [
+      4,
+      3,
+      2
+    ],
+    "first_grade_one_receipt": 30,
+    "grade_two_receipt": 48,
+    "starter_basis": 26,
+    "starter_salvage": 13,
+    "qualification": "Scoped PyBoy pad and cold replay on the identified 64 KiB banked ROM. Final combined cartridge verification is owned by ONO-032."
+  },
+  "integrated_source_coverage": {
+    "gate": "acceptance/mine-enrichment/node-economy/host-gate.json",
+    "inputs": "acceptance/mine-enrichment/node-economy/host-inputs.json",
+    "instrument_versions": "acceptance/mine-enrichment/node-economy/host-instrument.json",
+    "command": "make -C mine coverage in an isolated source snapshot with the settlement runtime and test included",
+    "passing_executables": 23,
+    "lines": {
+      "covered": 3465,
+      "count": 3500,
+      "percentage": "99.00%"
+    },
+    "branches": {
+      "covered": 2405,
+      "count": 2586,
+      "percentage": "93.00%"
+    },
+    "scope": "Includes signed retirement quotes, debt settlement, six-order regression and model check. Timing changes for the final integrated ROM are measured under ONO-032."
+  },
+  "source_base": {
+    "branch": "main",
+    "commit": "af2912f3931a821c7ce82aa651e1c552c748591e",
+    "workspace": "Feature and parallel build work are uncommitted. The source inputs and scoped ROM and symbol hashes bind the checks."
+  }
+}

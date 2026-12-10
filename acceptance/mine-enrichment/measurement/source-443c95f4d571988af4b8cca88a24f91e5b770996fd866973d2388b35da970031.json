@@ -1,0 +1,256 @@
+{
+  "base_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "file_sha256": {
+    "mine/Makefile": "7a164f71875f86eec425dc885c41b001b02b4e526705973ea596d697e6a2f336",
+    "mine/src/art_assets.c": "24bcda0fc8b0bf0cfbf417da1ad47d91d275eb5f88e9429fa51edc5d6b60f7d1",
+    "mine/src/art_assets.h": "68b2367aca5b7daa53367dd1d52b1f712ff8245fd1d616811789379cb03c73ca",
+    "mine/src/banking.h": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+    "mine/src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "mine/src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "mine/src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "mine/src/game.c": "7f53e39fb97607927f1eba9508fc15b8260a49d656ff4d577bfb300ea99455b8",
+    "mine/src/game.h": "17348f97676f7b5ad4d34634022072b70aa74e3708db0311a618266c142553d3",
+    "mine/src/hal.c": "286b5d5901942f94922b34f93c864e6161def2600b97b3547e741b7ba778b087",
+    "mine/src/hal.h": "51d8f7e088f482c46f2aa6264a1140ee62f06b17f4ddf05db44a6564e65d9f98",
+    "mine/src/hud.c": "f252c7a610090ca7f95618e1f3a48792bc7707e2fd626b45b04c9e50e805f102",
+    "mine/src/hud.h": "8f78820cc243f67b923f535cc09deebfa1cdd2073107df9addb99a2d10010e40",
+    "mine/src/main.c": "a34cc68612c7750d62c4c435492bafe74d8a2955624b2df967a7dd6a623654dc",
+    "mine/src/minerals.h": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+    "mine/src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "mine/src/render.c": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+    "mine/src/render.h": "4d0235537144876cd6042194dfece23a5132202d9ac9538ccb01900fc3f224f6",
+    "mine/src/sim.c": "7543995eda8955d0d6bc2a076ae76b268f9cba4499fb2b5837fb1a073680506e",
+    "mine/src/sim.h": "06a3eb9c915b0d4d3c6642402204b72280873e711fa2207d7270b6a1ce53d781",
+    "mine/src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "mine/src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "mine/src/sim_internal.h": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+    "mine/src/sim_research.c": "4a702e6c048fd4fe92b5339fdadba1f914c79b0fcae5f9648a0c69d39ae6dca6",
+    "mine/src/ui.c": "a0d7b5f5545bbcd24467c84880bf91336046f6ac5b1728e8d6f21b2704ef8875",
+    "mine/src/ui.h": "5636bfccf2c07c36b26265fb3fa79b949fabc207e992ad2deeb7e33abc301b74",
+    "mine/src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "mine/src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "mine/src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "mine/src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "mine/src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "mine/tests/art/capture.c": "0e2d549d81311d7787d88516e25000fcc7275caf55acca59b22d1f13c1f4b296",
+    "mine/tests/combat_test.c": "76fd5e75c17128f848a75d6179218566d3272f092656a13dd278287d53fc4ee5",
+    "mine/tests/defence_fx_test.c": "ff117cca52bdf6b723ed05be65c1a5d1292a344a616fbb64a231ed5e47361101",
+    "mine/tests/fsm_test.c": "26d8309d4fa31f810409b250f55a30d417c3fa5b23d75c4a017de5e3cdc14459",
+    "mine/tests/host/fake_gbdk.c": "6f9fa04e79a5183c53fc65815bee3a4ba78bb0a4e7302644658af9e3997f7b69",
+    "mine/tests/host/fake_gbdk.h": "2ae31c95a0c6811fd7a0f507f01328ca8fb417c09043e62f8f7baf4d8eb5df1a",
+    "mine/tests/host/gb/cgb.h": "81788ddcf3fa89c1c46221cf965c6de39ef482734e8590d2eaea7c9d61df7229",
+    "mine/tests/host/gb/gb.h": "b639318bf5134e31ee31a3265cca5e3053e47c032765a0dd4382719fafad10db",
+    "mine/tests/host/hal_test.c": "95c5576f95b2668fe7148923960c48a26c14f24db0df624a06819d852c4b6696",
+    "mine/tests/host/panel_model_test.c": "042daa3c1a775980cd659ac9429ac1bfa5d1ea454172cc8e991d1e88b60c7f2c",
+    "mine/tests/minerals_test.c": "bf7aa6a9f5bc27271120b06f455ff5b5d309003d5a29f277dccaf24a54ff4386",
+    "mine/tests/placement_test.c": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+    "mine/tests/preview/enrichment-replay.mjs": "d7a1ebfa2a476a485723cc2fefd6f3745eaa9e24d991512825cbafef02d5deeb",
+    "mine/tests/preview/freight-tracker.test.js": "b0dab96125a3358d5e6cc0386d5f98e68c32f64fcc27ec33f338543c0fadbc35",
+    "mine/tests/preview/handoff-replay.mjs": "65c99f413d0eab42c7393454503a294324ed1644bb58b81d0b55d535a84314ef",
+    "mine/tests/preview/live-replay.mjs": "dc9da38fee2ce44b1ca2900f8e89c79c0fbcde108759558570c5ee911b4f90b7",
+    "mine/tests/preview/ore-markers.test.js": "cb6d58fbf4f6c6da99cfc2d20eea9ce66c7fc39ca64e9b7ab22f6468b53a076a",
+    "mine/tests/preview/prime-playtester-replay.mjs": "4f20e162d5beeb38a86253b4c0ab17384b771b20f8ecc30ba4500dfceb5f74dc",
+    "mine/tests/preview/prime-playtester.test.js": "c35bb9840fe90b7638d223899f9b0b7cd7765a4dccb6bd0cc3dc9821532dc4e4",
+    "mine/tests/preview/test_symbols.py": "0b92f06f032b2785fd5f56690fd79c7ce81771d8bb483ce166d446b79b9745fe",
+    "mine/tests/render_test.c": "2bb2ba82c6aa966ee8141d0a2590028cc48ad054bb5a02fef0ca0311025d788f",
+    "mine/tests/research_test.c": "f63d4ed89c527cf4fba750b44c527469b2c3570a73aa2e6451cc88bfd52283c0",
+    "mine/tests/scenarios/deep_exchange_test.c": "1bf19dfb5554b60b5354056bdb4d67bff1cf1fb82f72c7fe1c6ccc91d3a0c9cf",
+    "mine/tests/scenarios/development_test.c": "5da1a5d4386e835a94e38a0833d6b344c64056f913396d18428b16c18f8a6f55",
+    "mine/tests/scenarios/drill_recovery_test.c": "99997c8a73b919f392660882864e7435ad7a768abea55e6cc13f5d4917af0846",
+    "mine/tests/scenarios/drill_retirement_test.c": "2371cedc4996a468deea0da1c629c4fb0112b4179af3239308a90ab59ba77392",
+    "mine/tests/scenarios/economy_paths_test.c": "896a041d9407486f7962ac21aa555a4335a56a1f6091b568bde374b2f86d1ac0",
+    "mine/tests/scenarios/free_tunnels_test.c": "3139c0d3b4739fdbb962b6e6696db792a80773def45580cd02d2671d24febe78",
+    "mine/tests/scenarios/interruption_test.c": "78f41a74e5b1f155ae4f9df042d6a536137809ddcd7176ab8c5c7893eea53d9e",
+    "mine/tests/scenarios/scenario_checks.h": "73f0d10511047c0b1be03e9f14bc0c91afed65b14dad4ac0c40565e99ca0b7e0",
+    "mine/tests/scenarios/shared_freight_test.c": "d778244b0648869a1c7e08b9c7ab8f41afd7290125add6daadc564c5e883399a",
+    "mine/tests/scenarios/shared_rail_test.c": "791d7e105d1e179655b0939016a71f41a36d228ef1d5a254b03b5f0616a48809",
+    "mine/tests/scenarios/traffic_stress_test.c": "be6bf3feaf42abb118940aaa5d61591f239246bcc1d7d6a6981af3bb3f054f58",
+    "mine/tests/sim_test.c": "c8cfe4fc9ebdca271fd4e0729dc966637713813f83ca9a34ec3e3c30705306c6",
+    "mine/tests/ui_test.c": "246e412c5a580a9f229a94feb5de07e1080d5563b65d4780029c15fed07bac1d",
+    "mine/tests/world_test.c": "fbf2397778a318c242cfaf0e485ecada906ac6b1f9f4c9e41d2aaa245960359c",
+    "mine/tools/coverage/README.md": "d0f5d0c8c5a54a060f36d913c69997c5ad533d5a5f9e6123cff2b4af21fb7ce8",
+    "mine/tools/coverage/archive.py": "884a2802fc434d0f44ed3218b4853ed0d968659426c8273e3f501146452846f6",
+    "mine/tools/coverage/inventory.json": "c85f44a58a18dc5888482c535b6af06764cbe98a084eb16523efc5375e5ec8e9",
+    "mine/tools/coverage/run.py": "33c92d8c2e96edfa47dc46dace252418b7cedf71db970bfa92d7b6b4b2a62828",
+    "mine/tools/coverage/verify.py": "e63af9821d120d784f25cd20c7d903324494871f5e7f0e972dd654bb502b4c62",
+    "mine/tools/fsm_graph.py": "2b6891d6117f1e4088b95863d2a85de6cf1790aff74e68ea64ead5a074659247",
+    "mine/tools/inspect/README.md": "1888b4deb16e70067e4bdc440f71c2cf2e3da653f62fe57e806e981433c3185a",
+    "mine/tools/inspect/capture.c": "de2f3308341c4ab366189bc7d099fdec655f7761a48dc53a344baa892147a859",
+    "mine/tools/inspect/snapshot.py": "144473a7679e71ff1bfee06fe2c457702e09901de8f1f0137b3f4c7ac877b525",
+    "mine/tools/model/replay.py": "a9be5210f4c7761135eb5f36570e5dce6f81e9762e40d8fa268a16dba6b7a5ca",
+    "mine/tools/model/trace_sink.c": "2b7ded938c14730b8c3b4217e1eaf5407715868e288eba4c9fcc878ba6031e90",
+    "references/mine-enrichment-state-machine.md": "09459a3dd7ceafa0721c18bdbc3945413be97059061b5c18c82fa7680a78faf6",
+    "references/mine-panels-state-machine.md": "ca1ae8440747aac29ad54f1d63134ee3896b6b104d8bcd09bbc33edddaac7375"
+  },
+  "modified_measured_inputs": {
+    "src/art_assets.c": {
+      "current_sha256": "24bcda0fc8b0bf0cfbf417da1ad47d91d275eb5f88e9429fa51edc5d6b60f7d1",
+      "mine_panels_sha256": "d1d2ad83dda068d63498ddbf4bce49f91585678beb0d21ded46d29e4e43cf62c"
+    },
+    "src/art_assets.h": {
+      "current_sha256": "68b2367aca5b7daa53367dd1d52b1f712ff8245fd1d616811789379cb03c73ca",
+      "mine_panels_sha256": "48b1c259c2fd5492d58889020ee0e86d3a99d0fbb3ea0d235ccee9a562699ee2"
+    },
+    "src/banking.h": {
+      "current_sha256": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+      "mine_panels_sha256": null
+    },
+    "src/fsm.def": {
+      "current_sha256": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+      "mine_panels_sha256": "fbb3f83e8d9b31552e594bafbe8e9127938a7286dd41f4f5118349608917bf2d"
+    },
+    "src/minerals.h": {
+      "current_sha256": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+      "mine_panels_sha256": null
+    },
+    "src/placement.c": {
+      "current_sha256": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+      "mine_panels_sha256": "5470237934308fd39331e666bd22c57515dd0473c250767cb93d3676fb7dd304"
+    },
+    "src/render.c": {
+      "current_sha256": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+      "mine_panels_sha256": "2c8e74f4700ee894e36de15ee15381206619a196fdc0b062d33f4d566bb7c263"
+    },
+    "src/render.h": {
+      "current_sha256": "4d0235537144876cd6042194dfece23a5132202d9ac9538ccb01900fc3f224f6",
+      "mine_panels_sha256": "b84ca568ac153823715c11ac7bc22e24926cb373415be267dcf41057b42e6c46"
+    },
+    "src/sim.c": {
+      "current_sha256": "7543995eda8955d0d6bc2a076ae76b268f9cba4499fb2b5837fb1a073680506e",
+      "mine_panels_sha256": "d0fa45dd5337a9bf109ac08c028680882dd39f0553d58b42f89e4e014a46b15d"
+    },
+    "src/sim.h": {
+      "current_sha256": "06a3eb9c915b0d4d3c6642402204b72280873e711fa2207d7270b6a1ce53d781",
+      "mine_panels_sha256": "31b42a81d9cb2dd49b2aae8d9362016954f93705b4e91cfb1efd56b379d0e3fe"
+    },
+    "src/sim_combat.c": {
+      "current_sha256": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+      "mine_panels_sha256": "a3ea538abc23f20c0d4f7cbe3544acb1470284e93c38eadef3a71d099a75ad1e"
+    },
+    "src/sim_freight.c": {
+      "current_sha256": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+      "mine_panels_sha256": "59a144704a1d45e7dc181d09975ea3cf4345d36b42cb494eca271abb37bef9b0"
+    },
+    "src/sim_internal.h": {
+      "current_sha256": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+      "mine_panels_sha256": "edd823626c5da8bd12ee95a4b2c8f7f94c57234ecaad53030f6e666ca7de4bab"
+    },
+    "src/sim_research.c": {
+      "current_sha256": "4a702e6c048fd4fe92b5339fdadba1f914c79b0fcae5f9648a0c69d39ae6dca6",
+      "mine_panels_sha256": "7fe60c8589dd1b1f2d93fc85e6b22168e15a0b46601b42dbdeca4c698f843666"
+    },
+    "src/ui.c": {
+      "current_sha256": "a0d7b5f5545bbcd24467c84880bf91336046f6ac5b1728e8d6f21b2704ef8875",
+      "mine_panels_sha256": "6f8f6d4437bc465f794a56295f145b1f563a4006a0863f78e90417ef1d851d3f"
+    },
+    "src/ui.h": {
+      "current_sha256": "5636bfccf2c07c36b26265fb3fa79b949fabc207e992ad2deeb7e33abc301b74",
+      "mine_panels_sha256": "c6d15fabb395afdaed911e6700d066234915868c8db6a28826e547048110f6e2"
+    },
+    "src/world.c": {
+      "current_sha256": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+      "mine_panels_sha256": "edece51a1f69a0dd5b7970c64eb8f58096bf0f211828ed27c2af809779eed3b0"
+    },
+    "src/world.h": {
+      "current_sha256": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+      "mine_panels_sha256": "7f385fc4be9d798931ef3dc0929109373784a8b384d86d524aa8b981e3e68341"
+    },
+    "src/world_internal.h": {
+      "current_sha256": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+      "mine_panels_sha256": null
+    },
+    "src/world_ore.c": {
+      "current_sha256": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+      "mine_panels_sha256": null
+    },
+    "src/world_sites.c": {
+      "current_sha256": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+      "mine_panels_sha256": null
+    },
+    "tests/combat_test.c": {
+      "current_sha256": "76fd5e75c17128f848a75d6179218566d3272f092656a13dd278287d53fc4ee5",
+      "mine_panels_sha256": "bfb65fc53626b66f5652982aaff437ec4436164e241c3a198ca638f2fcbb9279"
+    },
+    "tests/defence_fx_test.c": {
+      "current_sha256": "ff117cca52bdf6b723ed05be65c1a5d1292a344a616fbb64a231ed5e47361101",
+      "mine_panels_sha256": null
+    },
+    "tests/minerals_test.c": {
+      "current_sha256": "bf7aa6a9f5bc27271120b06f455ff5b5d309003d5a29f277dccaf24a54ff4386",
+      "mine_panels_sha256": null
+    },
+    "tests/placement_test.c": {
+      "current_sha256": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+      "mine_panels_sha256": "368df6838b3aac8101be3039d0e69cf691c1bcedf85ec0da5b701f7bb4bfb019"
+    },
+    "tests/render_test.c": {
+      "current_sha256": "2bb2ba82c6aa966ee8141d0a2590028cc48ad054bb5a02fef0ca0311025d788f",
+      "mine_panels_sha256": "a6e0437a2a49959ebf837d587f20cf811e7c593ac9466b2636c235e2cbc606e0"
+    },
+    "tests/research_test.c": {
+      "current_sha256": "f63d4ed89c527cf4fba750b44c527469b2c3570a73aa2e6451cc88bfd52283c0",
+      "mine_panels_sha256": "250cc80d669f0067a6971d39907894ec8032fb04d046b361f6bc3a3be7d18b08"
+    },
+    "tests/scenarios/deep_exchange_test.c": {
+      "current_sha256": "1bf19dfb5554b60b5354056bdb4d67bff1cf1fb82f72c7fe1c6ccc91d3a0c9cf",
+      "mine_panels_sha256": "b8316ee2aa3b6d82548cfa3e86a1fd1e36d3dfb61fa1561dd3ccad4b5b23a098"
+    },
+    "tests/scenarios/development_test.c": {
+      "current_sha256": "5da1a5d4386e835a94e38a0833d6b344c64056f913396d18428b16c18f8a6f55",
+      "mine_panels_sha256": "5800c3c17574aa802d63be3a146eca81c8f51e446805e9f8692c6c58dfd38b99"
+    },
+    "tests/scenarios/drill_retirement_test.c": {
+      "current_sha256": "2371cedc4996a468deea0da1c629c4fb0112b4179af3239308a90ab59ba77392",
+      "mine_panels_sha256": null
+    },
+    "tests/scenarios/economy_paths_test.c": {
+      "current_sha256": "896a041d9407486f7962ac21aa555a4335a56a1f6091b568bde374b2f86d1ac0",
+      "mine_panels_sha256": null
+    },
+    "tests/scenarios/free_tunnels_test.c": {
+      "current_sha256": "3139c0d3b4739fdbb962b6e6696db792a80773def45580cd02d2671d24febe78",
+      "mine_panels_sha256": null
+    },
+    "tests/scenarios/interruption_test.c": {
+      "current_sha256": "78f41a74e5b1f155ae4f9df042d6a536137809ddcd7176ab8c5c7893eea53d9e",
+      "mine_panels_sha256": "dcf0d00866fbcef844a34e39e858b12edcbb2ac1fbb240b73c2b1c81e4003c72"
+    },
+    "tests/scenarios/scenario_checks.h": {
+      "current_sha256": "73f0d10511047c0b1be03e9f14bc0c91afed65b14dad4ac0c40565e99ca0b7e0",
+      "mine_panels_sha256": "2dc29e1a8ebd4515b0c36cd43f72ba4479b392a7a731cc86c40d023187e6fc4a"
+    },
+    "tests/scenarios/shared_freight_test.c": {
+      "current_sha256": "d778244b0648869a1c7e08b9c7ab8f41afd7290125add6daadc564c5e883399a",
+      "mine_panels_sha256": null
+    },
+    "tests/scenarios/shared_rail_test.c": {
+      "current_sha256": "791d7e105d1e179655b0939016a71f41a36d228ef1d5a254b03b5f0616a48809",
+      "mine_panels_sha256": null
+    },
+    "tests/scenarios/traffic_stress_test.c": {
+      "current_sha256": "be6bf3feaf42abb118940aaa5d61591f239246bcc1d7d6a6981af3bb3f054f58",
+      "mine_panels_sha256": "86d92e4fb70998109e956eec6c2f785b7651647094974f4b94756f22406bdcee"
+    },
+    "tests/sim_test.c": {
+      "current_sha256": "c8cfe4fc9ebdca271fd4e0729dc966637713813f83ca9a34ec3e3c30705306c6",
+      "mine_panels_sha256": "3cd0b66184cba5e4f61f2f84717695cba550ceaf148f9edcee61efca835744bd"
+    },
+    "tests/ui_test.c": {
+      "current_sha256": "246e412c5a580a9f229a94feb5de07e1080d5563b65d4780029c15fed07bac1d",
+      "mine_panels_sha256": "57531cec4d81929f676f9f6c0fb7c6a196ef8b4d9b1d79e7429342c8ac44d445"
+    },
+    "tests/world_test.c": {
+      "current_sha256": "fbf2397778a318c242cfaf0e485ecada906ac6b1f9f4c9e41d2aaa245960359c",
+      "mine_panels_sha256": "948f3a355370c864e1667a0a673d765caf41d3c309ec7851f17fc890f33a4119"
+    },
+    "tools/coverage/inventory.json": {
+      "current_sha256": "c85f44a58a18dc5888482c535b6af06764cbe98a084eb16523efc5375e5ec8e9",
+      "mine_panels_sha256": "31f48f7a75b29061ec5ffeddedff7cc79237520452217c4b1000246457732f7e"
+    },
+    "tools/coverage/run.py": {
+      "current_sha256": "33c92d8c2e96edfa47dc46dace252418b7cedf71db970bfa92d7b6b4b2a62828",
+      "mine_panels_sha256": "7de177e2dd7946bd467338f8a6dae89fe7bd64272f7c654d90aa85dfcc9a1d8c"
+    }
+  },
+  "revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031"
+}

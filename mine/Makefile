@@ -4,20 +4,43 @@ HOST_CC ?= cc
 PYTHON ?= python3
 REPLAY_PYTHON ?= $(GBDK_HOME)/../pyboy-venv/bin/python
 ROM := build/ono-sendai-mine.gbc
+ROM_QUALIFIER := tools/replay/qualify_rom.py
 SOURCES := $(sort $(wildcard src/*.c))
 OBJECTS := $(patsubst src/%.c,build/obj/%.o,$(SOURCES))
 HEADERS := $(wildcard src/*.h src/*.def)
+ROM_LINK_FLAGS := -Wl-m -Wl-j -Wm-yC -Wm-ynONOSENDAI -Wm-yt0x19 -Wm-yo4
+
+# Bank 0 holds the entry point, interrupts and shared runtime. Rendering stays
+# with its art tables in bank 1, so tile and font pointers are directly usable.
+BANK1_OBJECTS := $(addprefix build/obj/,art_assets.o hud.o render.o)
+BANK2_OBJECTS := build/obj/ui.o
+BANK3_OBJECTS := $(addprefix build/obj/,sim_combat.o sim_freight.o sim_research.o settlement.o settlement_art.o)
 
 .PHONY: all rom test coverage model model-check model-replay art check preview playtest qualify
+.DELETE_ON_ERROR:
 all: rom
 rom: model-check $(ROM)
 
-$(ROM): $(OBJECTS)
-	"$(LCC)" -Wl-m -Wl-j -Wm-yC -Wm-ynONOSENDAI -o "$@" $(OBJECTS)
+$(ROM): $(OBJECTS) $(ROM_QUALIFIER)
+	@set -eu; \
+	stage=$$(mktemp -d "$(@D)/.rom-link.XXXXXX"); \
+	trap 'rm -r "$$stage"' EXIT; \
+	mkdir "$$stage/build"; \
+	ln -s ../../obj "$$stage/build/obj"; \
+	lcc="$(LCC)"; \
+	case "$$lcc" in /*) ;; *) lcc="$$PWD/$$lcc";; esac; \
+	(cd "$$stage" && "$$lcc" $(ROM_LINK_FLAGS) -o "$@" $(OBJECTS)); \
+	"$(PYTHON)" $(ROM_QUALIFIER) --layout-only --rom "$$stage/$@" --objects $(OBJECTS); \
+	mv "$$stage/$(@:.gbc=.ihx)" "$$stage/$(@:.gbc=.map)" "$$stage/$(@:.gbc=.noi)" "$(@D)"; \
+	mv "$$stage/$@" "$@"
 
-build/obj/%.o: src/%.c $(HEADERS)
+$(BANK1_OBJECTS): BANK_FLAGS := -Wf-bo1
+$(BANK2_OBJECTS): BANK_FLAGS := -Wf-bo2
+$(BANK3_OBJECTS): BANK_FLAGS := -Wf-bo3
+
+build/obj/%.o: src/%.c $(HEADERS) Makefile
 	@mkdir -p build/obj
-	"$(LCC)" -Isrc -c -o "$@" "$<"
+	"$(LCC)" -DMINE_BANKED_ROM $(BANK_FLAGS) -Isrc -c -o "$@" "$<"
 
 test: model
 	$(PYTHON) tools/coverage/run.py --test-only
@@ -39,6 +62,7 @@ model-replay: model-check
 
 art:
 	$(PYTHON) tools/art/export.py --check
+	$(PYTHON) tools/art/settlement.py --check
 
 check: rom model model-replay art coverage
 	$(PYTHON) tools/coverage/verify.py

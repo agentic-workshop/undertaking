@@ -1,0 +1,356 @@
+{
+  "cohort": "mine-enrichment@r1",
+  "complete_production_gate": {
+    "branches": {
+      "count": 2454,
+      "covered": 2296,
+      "display_percentage": "93.56%"
+    },
+    "lines": {
+      "count": 3309,
+      "covered": 3276,
+      "display_percentage": "99.00%"
+    },
+    "passed": true,
+    "passing_executables": 22,
+    "threshold_percent_each": 90
+  },
+  "coverage_gate": "../coverage-lanes/gate.json",
+  "feature_id": "ONO-031",
+  "files": {
+    "src/fsm.def": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/sim.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 332,
+          "covered": 306,
+          "display_percentage": "92.17%"
+        },
+        "lines": {
+          "count": 429,
+          "covered": 429,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 332,
+          "covered": 240,
+          "display_percentage": "72.29%"
+        },
+        "lines": {
+          "count": 429,
+          "covered": 382,
+          "display_percentage": "89.04%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 286,
+          "covered": 260,
+          "display_percentage": "90.91%"
+        },
+        "lines": {
+          "count": 360,
+          "covered": 359,
+          "display_percentage": "99.72%"
+        }
+      }
+    },
+    "src/sim.h": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/sim_combat.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 214,
+          "covered": 202,
+          "display_percentage": "94.39%"
+        },
+        "lines": {
+          "count": 356,
+          "covered": 350,
+          "display_percentage": "98.31%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 214,
+          "covered": 185,
+          "display_percentage": "86.45%"
+        },
+        "lines": {
+          "count": 356,
+          "covered": 333,
+          "display_percentage": "93.54%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 154,
+          "covered": 144,
+          "display_percentage": "93.51%"
+        },
+        "lines": {
+          "count": 262,
+          "covered": 258,
+          "display_percentage": "98.47%"
+        }
+      }
+    },
+    "src/ui.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 726,
+          "covered": 653,
+          "display_percentage": "89.94%"
+        },
+        "lines": {
+          "count": 839,
+          "covered": 819,
+          "display_percentage": "97.62%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 726,
+          "covered": 603,
+          "display_percentage": "83.06%"
+        },
+        "lines": {
+          "count": 839,
+          "covered": 762,
+          "display_percentage": "90.82%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 616,
+          "covered": 562,
+          "display_percentage": "91.23%"
+        },
+        "lines": {
+          "count": 722,
+          "covered": 709,
+          "display_percentage": "98.20%"
+        }
+      }
+    }
+  },
+  "focused_calculation": "Merge the listed raw fixture profiles with llvm-profdata and read line and branch counts with the same instrumented LLVM map and denominators as the full gate.",
+  "focused_fixtures": {
+    "00_combat_test": {
+      "executable_sha256": "721f9711fdd430598dbdd0295d7598ddb80459a3392c0b9922ffa83eea2c1900",
+      "log": "../coverage-lanes/test-output/00_combat_test.log",
+      "profile": "../coverage-lanes/profiles/00_combat_test.profraw",
+      "source": "tests/combat_test.c",
+      "transition_trace": {
+        "records": 32690,
+        "transition_counts": {
+          "construction_commit": 142,
+          "defence_acquire": 8,
+          "defence_fire": 8,
+          "defence_hit": 8,
+          "defence_settle": 7,
+          "drill_block": 71,
+          "drill_disable": 24779,
+          "drill_idle": 1334,
+          "drill_start": 4073,
+          "drill_starve": 4,
+          "freight_depart": 145,
+          "freight_dispatch": 147,
+          "freight_dock": 144,
+          "freight_pickup": 145,
+          "freight_transfer": 142,
+          "research_armour_after_haulage": 1,
+          "research_extraction_first": 3,
+          "research_gunnery_after_extraction": 1,
+          "research_haulage_first": 1,
+          "threat_abandon": 326,
+          "threat_activate": 347,
+          "threat_destroy_advancing": 1,
+          "threat_destroy_attacking": 2,
+          "threat_disable": 11,
+          "threat_engage": 18,
+          "threat_exit": 336,
+          "threat_recycle": 2,
+          "threat_retarget": 3,
+          "threat_spawn": 342,
+          "truck_depart": 71,
+          "truck_return": 68
+        }
+      }
+    },
+    "20_ui_test": {
+      "executable_sha256": "3232fbf5ec8932031ffca32a7a046effed50fb3538ca17d7fd25001e96cc8df1",
+      "log": "../coverage-lanes/test-output/20_ui_test.log",
+      "profile": "../coverage-lanes/profiles/20_ui_test.profraw",
+      "source": "tests/ui_test.c",
+      "transition_trace": {
+        "records": 344,
+        "transition_counts": {
+          "construction_commit": 26,
+          "construction_refuse": 1,
+          "drill_start": 1,
+          "drill_starve": 2,
+          "menu_back_build": 4,
+          "menu_back_build_confirm": 3,
+          "menu_back_inspect": 3,
+          "menu_back_repair_confirm": 1,
+          "menu_back_research": 1,
+          "menu_back_research_confirm": 3,
+          "menu_back_site_confirm": 2,
+          "menu_back_status": 1,
+          "menu_build_commit": 3,
+          "menu_build_confirm": 7,
+          "menu_build_refused": 1,
+          "menu_build_unavailable": 3,
+          "menu_close": 10,
+          "menu_office": 6,
+          "menu_office_close": 3,
+          "menu_open": 22,
+          "menu_open_build": 8,
+          "menu_open_inspect": 5,
+          "menu_open_research": 1,
+          "menu_open_status": 1,
+          "menu_quick_exit": 2,
+          "menu_repair_commit": 1,
+          "menu_repair_confirm": 2,
+          "menu_repair_refused": 1,
+          "menu_research_commit": 2,
+          "menu_research_confirm": 5,
+          "menu_research_unavailable": 4,
+          "menu_site_commit": 5,
+          "menu_site_confirm": 7,
+          "menu_site_unavailable": 4,
+          "menu_surface": 1,
+          "research_extraction_after_haulage": 1,
+          "research_haulage_first": 1,
+          "session_cancel_restart": 1,
+          "session_cancel_seed": 1,
+          "session_enter_seed": 3,
+          "session_pause": 4,
+          "session_restart": 2,
+          "session_resume": 2,
+          "session_review_seed": 3,
+          "session_start": 11,
+          "viewport_scroll_bottom": 2,
+          "viewport_scroll_down": 4,
+          "viewport_scroll_middle": 154,
+          "viewport_scroll_top": 1,
+          "viewport_scroll_up": 1,
+          "viewport_surface_from_bottom": 1
+        }
+      }
+    }
+  },
+  "focused_totals_on_complete_inventory": {
+    "branches": {
+      "count": 2454,
+      "covered": 1501,
+      "display_percentage": "61.17%"
+    },
+    "lines": {
+      "count": 3309,
+      "covered": 2250,
+      "display_percentage": "68.00%"
+    }
+  },
+  "focused_totals_on_listed_production_files": {
+    "branches": {
+      "count": 1272,
+      "covered": 1028,
+      "display_percentage": "80.82%"
+    },
+    "lines": {
+      "count": 1624,
+      "covered": 1477,
+      "display_percentage": "90.95%"
+    }
+  },
+  "model_evidence": "../model-lanes/summary.json",
+  "source_evidence": "../coverage-lanes/inputs.json",
+  "source_revision_manifest": "source-443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031.json",
+  "source_revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031",
+  "source_sha256": {
+    "src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "src/sim.c": "7543995eda8955d0d6bc2a076ae76b268f9cba4499fb2b5837fb1a073680506e",
+    "src/sim.h": "06a3eb9c915b0d4d3c6642402204b72280873e711fa2207d7270b6a1ce53d781",
+    "src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "src/ui.c": "a0d7b5f5545bbcd24467c84880bf91336046f6ac5b1728e8d6f21b2704ef8875",
+    "tests/combat_test.c": "76fd5e75c17128f848a75d6179218566d3272f092656a13dd278287d53fc4ee5",
+    "tests/ui_test.c": "246e412c5a580a9f229a94feb5de07e1080d5563b65d4780029c15fed07bac1d"
+  }
+}

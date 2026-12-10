@@ -1,0 +1,29 @@
+{
+  "feature_id": "ONO-030",
+  "build": "mine-enrichment@r1",
+  "artifact": "references/enrichment/boilers.md",
+  "sha256": "208cfd5063a55b05739fcddcdfe9b80752962f2821cc4c5800bda64f46908efd",
+  "source_base": {
+    "branch": "main",
+    "commit": "af2912f3931a821c7ce82aa651e1c552c748591e",
+    "workspace": "dirty, including parallel mine-enrichment work and an unrelated pre-existing mine-panels hardware record"
+  },
+  "evidence": {
+    "existing_sources": [
+      "mine/src/placement.c",
+      "mine/src/sim.c",
+      "mine/src/sim_combat.c",
+      "mine/src/ui.c",
+      "mine/src/fsm.def"
+    ],
+    "command": "cc -std=c99 -Wall -Wextra -Werror -pedantic -Imine/src mine/src/fsm.c mine/src/sim.c mine/src/sim_combat.c mine/src/sim_freight.c mine/src/sim_research.c mine/src/world.c mine/src/placement.c mine/tests/combat_test.c -o /tmp/ono-enrichment-boiler-combat-baseline && /tmp/ono-enrichment-boiler-combat-baseline",
+    "baseline_result": "PASS. Seed 427 first spawn 436, drill shutdown 714, lift shutdown 987, maximum three active threats. Baseline turret first hit at range 5, arc first hit at range 7.",
+    "scope": "Design only. The runtime, coverage and cartridge verification belong to the implementation and qualification nodes."
+  },
+  "independent_qa": {
+    "reviewer": "boiler_design_qa (gpt-6-luna)",
+    "verdict": "accept",
+    "review": "The design defines local, reachable acquisition and diversion; deterministic ties; current-tick firing and steam eligibility; and a depth premium supported by existing pricing. It preserves demand priorities, wages, credit and recovery rules.",
+    "follow_up": "Explicitly retained a live acquired boiler target during a later external steam cut."
+  }
+}

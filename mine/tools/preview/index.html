@@ -18,6 +18,7 @@
   <script defer src="freight-view.js"></script>
   <script defer src="machine-model.js"></script>
   <script defer src="ore-markers.js"></script>
+  <script defer src="prime-playtester.js"></script>
 </head>
 <body class="mine-preview">
   <main class="console">
@@ -41,6 +42,14 @@
           <div id="ore-overlay" aria-hidden="true"></div>
         </div>
         <p id="ore-location" class="ore-location">Waiting for the first load.</p>
+        <div class="playtester" id="prime-playtester">
+          <button type="button" id="prime-playtester-toggle" disabled>Start playtester</button>
+          <span id="prime-playtester-status" role="status"></span>
+          <details id="prime-playtester-details" hidden>
+            <summary>Playtest log</summary>
+            <ol id="prime-playtester-log"></ol>
+          </details>
+        </div>
         <div id="controller" aria-label="Touch controls">
           <div id="controller_dpad" aria-label="Directional pad">
             <div id="controller_left"></div><div id="controller_right"></div>

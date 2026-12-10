@@ -1,0 +1,228 @@
+{
+  "cohort": "mine-enrichment@r1",
+  "complete_production_gate": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412,
+      "display_percentage": "93.06%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468,
+      "display_percentage": "99.00%"
+    },
+    "passed": true,
+    "passing_executables": 23,
+    "threshold_percent_each": 90
+  },
+  "coverage_gate": "../coverage/gate.json",
+  "feature_id": "ONO-022",
+  "files": {
+    "src/fsm.def": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/render.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 552,
+          "covered": 511,
+          "display_percentage": "92.57%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 713,
+          "display_percentage": "99.58%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 552,
+          "covered": 474,
+          "display_percentage": "85.87%"
+        },
+        "lines": {
+          "count": 716,
+          "covered": 689,
+          "display_percentage": "96.23%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 420,
+          "covered": 398,
+          "display_percentage": "94.76%"
+        },
+        "lines": {
+          "count": 530,
+          "covered": 526,
+          "display_percentage": "99.25%"
+        }
+      }
+    },
+    "src/settlement.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 60,
+          "covered": 55,
+          "display_percentage": "91.67%"
+        },
+        "lines": {
+          "count": 73,
+          "covered": 73,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 60,
+          "covered": 54,
+          "display_percentage": "90.00%"
+        },
+        "lines": {
+          "count": 73,
+          "covered": 73,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_panels_all": null
+    }
+  },
+  "focused_calculation": "Merge the listed raw fixture profiles with llvm-profdata and read line and branch counts with the same instrumented LLVM map and denominators as the full gate.",
+  "focused_fixtures": {
+    "07_render_test": {
+      "executable_sha256": "7d12417bc3b48635a050d2ea473260506aa51536898b46cc0bf2dcc26971f629",
+      "log": "../coverage/test-output/07_render_test.log",
+      "profile": "../coverage/profiles/07_render_test.profraw",
+      "source": "tests/render_test.c",
+      "transition_trace": {
+        "records": 221,
+        "transition_counts": {
+          "menu_back_status": 1,
+          "menu_close": 3,
+          "menu_office": 1,
+          "menu_office_close": 1,
+          "menu_open": 4,
+          "menu_open_build": 1,
+          "menu_open_status": 1,
+          "panel_begin": 6,
+          "panel_close": 5,
+          "panel_expand": 6,
+          "panel_open": 6,
+          "panel_unfold": 6,
+          "session_pause": 1,
+          "session_resume": 1,
+          "session_start": 10,
+          "viewport_scroll_bottom": 2,
+          "viewport_scroll_down": 2,
+          "viewport_scroll_middle": 161,
+          "viewport_scroll_top": 1,
+          "viewport_scroll_up": 2
+        }
+      }
+    },
+    "19_settlement_test": {
+      "executable_sha256": "187f091b5d292cdb0cd3a600b8c4749c432309f94e7832bcbb464da2b08614e6",
+      "log": "../coverage/test-output/19_settlement_test.log",
+      "profile": "../coverage/profiles/19_settlement_test.profraw",
+      "source": "tests/settlement_test.c",
+      "transition_trace": {
+        "records": 624,
+        "transition_counts": {
+          "construction_commit": 2,
+          "drill_start": 518,
+          "freight_depart": 17,
+          "freight_dispatch": 17,
+          "freight_dock": 16,
+          "freight_pickup": 17,
+          "freight_transfer": 16,
+          "research_extraction_after_haulage": 1,
+          "research_extraction_first": 1,
+          "research_gunnery_after_extraction": 1,
+          "research_haulage_first": 1,
+          "session_start": 3,
+          "truck_depart": 8,
+          "truck_return": 6
+        }
+      }
+    }
+  },
+  "focused_totals_on_complete_inventory": {
+    "branches": {
+      "count": 2592,
+      "covered": 1504,
+      "display_percentage": "58.02%"
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 2446,
+      "display_percentage": "69.83%"
+    }
+  },
+  "focused_totals_on_listed_production_files": {
+    "branches": {
+      "count": 612,
+      "covered": 528,
+      "display_percentage": "86.27%"
+    },
+    "lines": {
+      "count": 789,
+      "covered": 762,
+      "display_percentage": "96.58%"
+    }
+  },
+  "model_evidence": "../model/summary.json",
+  "noi_sha256": "ab89d7207ae95e1cd2b23456c6bb8ba019ec1527c2086842ba9c6582a9b87073",
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "source_evidence": "../coverage/inputs.json",
+  "source_revision_manifest": "source-916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7.json",
+  "source_revision_sha256": "916367dfc381e838870a32624e91d3e6764a15c994f2b7c946e952dd2f50dff7",
+  "source_sha256": {
+    "src/art_assets.c": "eaf4cccc2214ed680cc12d669a30cec5ab171ffaaaaaee02a99e16d2d67bdb1c",
+    "src/art_assets.h": "68b2367aca5b7daa53367dd1d52b1f712ff8245fd1d616811789379cb03c73ca",
+    "src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "src/render.c": "3d5c829b1a928ad2168129838615dc3824e5401e0909a01a0a280f42967971a0",
+    "src/render.h": "4d0235537144876cd6042194dfece23a5132202d9ac9538ccb01900fc3f224f6",
+    "src/settlement.c": "425b1f079fb46e16dd2b6e4ade4dad4de1c0623e946d5a4641f9ea18f97d6a6c",
+    "src/settlement.h": "c95a45987a1af78b5990e3e2fc98fecca10fdb39bebf0d7251a7329d12516fa4",
+    "src/settlement_art.c": "deb54a9aad300cc88ec76a286efc142c59d2e328415038ff0f3855ddb0530ddf",
+    "src/settlement_art.h": "406b09ddaa5b733aa1ca4262b5dab71c6f82aeeebeded579d19e6ab541c9190f",
+    "tests/art/capture.c": "0e2d549d81311d7787d88516e25000fcc7275caf55acca59b22d1f13c1f4b296",
+    "tests/render_test.c": "d8fe4282ebd224bdb9db79ee5bae709cc65975607a9cd276006a5ce2335f243b",
+    "tests/settlement_test.c": "f6a636cf60924e9e4f2ef8e29af1fc3882a4b20be309f14655a70e85380e198d"
+  }
+}

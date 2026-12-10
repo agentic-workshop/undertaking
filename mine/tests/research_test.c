@@ -33,8 +33,8 @@ static void branches(void)
     sim_init(427);
     assert(sim_research_cost(SIM_HAULAGE) == 18);
     assert(sim_research_cost(SIM_EXTRACTION) == 24);
-    assert(sim_research_cost(SIM_ARMOUR) == 34);
-    assert(sim_research_cost(SIM_GUNNERY) == 32);
+    assert(sim_research_cost(SIM_ARMOUR) == 28);
+    assert(sim_research_cost(SIM_GUNNERY) == 28);
     assert(sim_research_cost(255) == 0);
     assert(sim_research(255) == P_KIND);
     assert(sim_research(SIM_ARMOUR) == P_LOCKED);
@@ -157,6 +157,37 @@ static void tier_two(void)
     assert(world_ore_remaining(7, 24) < ore);
 }
 
+static void replace_working_drill(void)
+{
+    const SimState *state = sim_state();
+    const SimMachine *drill;
+    unsigned i;
+    uint16_t cash, spent;
+    uint8_t ore, buffered, count;
+
+    sim_init(427);
+    advance(280);
+    buy_research(SIM_EXTRACTION);
+    drill = sim_machine_at(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y);
+    for (i = 0; i < 100u && !drill->ore; ++i) sim_tick();
+    assert(drill->ore && drill->connected && drill->kind == B_DRILL);
+    assert(sim_build_price(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_HEAVY_DRILL) == 24u);
+    assert(sim_build_price(drill->x, drill->y, B_HEAVY_DRILL) == 14u);
+    buffered = drill->ore;
+    ore = world_ore_remaining(drill->x, drill->y);
+    cash = state->cash;
+    spent = state->spent;
+    count = state->machine_count;
+    assert(sim_build(drill->x, drill->y, B_HEAVY_DRILL) == P_OK);
+    assert(state->cash == cash - 14u && state->spent == spent + 14u);
+    assert(drill == sim_machine_at(drill->x, drill->y) && state->machine_count == count);
+    assert(drill->kind == B_HEAVY_DRILL && drill->ore == buffered && drill->connected);
+    assert(world_ore_remaining(drill->x, drill->y) == ore);
+    assert(sim_build(drill->x, drill->y, B_HEAVY_DRILL) == P_OCCUPIED);
+    assert(state->cash == cash - 14u && state->spent == spent + 14u);
+    puts("Heavy Drill replacement: $10 reuse credit, ore and freight registration retained");
+}
+
 static void arc_footprint(uint8_t blocked)
 {
     uint8_t revision;
@@ -206,6 +237,7 @@ int main(void)
     assert(drill1 > drill0 && drill2 > drill1);
     tier_two();
     tier_two(); /* The same seed reaches and extracts the same stratum again. */
+    replace_working_drill();
     arc_footprint(0);
     arc_footprint(1);
     return 0;

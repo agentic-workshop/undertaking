@@ -11,12 +11,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 MINE = Path(__file__).resolve().parents[2]
 SCENES = ("surface", "active-gallery", "threatened-depth", "crowded-scanline", "site-palette")
-SOURCES = (
-    "art_assets", "fsm", "hal", "hud", "placement", "render", "sim", "sim_combat",
-    "sim_freight", "sim_research", "ui", "world",
-)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="directory for 160×144 PNGs and comparison sheet")
@@ -30,7 +24,8 @@ def main():
             os.environ.get("CC", "cc"), "-std=c99", "-Wall", "-Wextra", "-Werror",
             "-I", str(MINE / "src"), "-I", str(host), str(host / "fake_gbdk.c"),
             str(MINE / "tests/art/capture.c"),
-            *[str(MINE / "src" / f"{name}.c") for name in SOURCES], "-o", str(binary),
+            *[str(source) for source in sorted((MINE / "src").glob("*.c"))
+              if source.name != "main.c"], "-o", str(binary),
         ], check=True)
         captures = []
         for scene in SCENES:

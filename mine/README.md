@@ -1,12 +1,16 @@
 # Ono Sendai Mine
 
-Operate a Victorian steam mine from the surface down to the fourth gallery. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
+Operate a Victorian steam mine from the surface to the deepest workings. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
 
-[Play the local cartridge](http://127.0.0.1:8769/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
+[Play the local cartridge](http://127.0.0.1:8770/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
 
-**Follow an ore load.** The [live freight preview](http://127.0.0.1:8769/) opens a fresh shift with the mine and its graph together. Leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8769` from the mine directory.
+**Follow an ore load.** The [live freight preview](http://127.0.0.1:8770/) opens a fresh shift with the mine and its graph together. Leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8770` from the mine directory.
 
-**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8769/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
+**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8770/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
+
+**Watch the playtester.** Choose **Start playtester** below the mine view. It can start a new shift and runs repeated commerce, construction and seed-replay routes using the cartridge controls. Expand **Playtest log** to see the seed, frame, tick and inputs for each result. Choose **Take control**, use the keyboard, or touch the game to resume manual play. The playtester stops when the tab is hidden.
+
+**Play independently.** From the project root, run `node mine/tools/preview/continuous-playtest.mjs --expected-sha256 <qualified-ROM-digest>`. This uses a private Binjgb session and writes its recent route results to `mine/build/playtest/continuous.json`. Run `node mine/tools/preview/continuous-playtest.mjs --stop` to release the controller and close that session. Pass `--rom`, `--acceptance-dir` and `--journal` to select a frozen copy or a different journal.
 
 ## First shift
 
@@ -24,7 +28,11 @@ Press **A** on a shaft tip to open its framed site menu. **Select** takes you to
 
 **Extend the opening.** After the first sale, go to row 8, one cell right of the shaft. Press A and choose **Tunnel**. Cut one more cell to the right. Hang a **Lamp** in the first cut, install **Rail** there, and fit a **Drill** in the second cut over the seam. The five orders cost $23 in total. The cart must bring this ore back to the shaft before it can earn money.
 
-**Choose a landing.** Select the bottom of the shaft with the reticle. A → **Sink** extends the shaft by four cells. The first extension costs $8. In each lower band, your first tunnel cut fixes the cart landing at one of two elevations: 20 or 24, 36 or 40, then 52 or 56. You can branch on either side of the shaft at the chosen elevation. Inspect the visible ore before buying a cut.
+**Choose a gallery.** Select the bottom of the shaft. A → **Sink** extends it four cells; the first extension costs $8. Cut a reachable gallery at your chosen row, leaving rock above and below its two-cell opening. Inspect the ore and plan the rail and lamp before fitting a drill.
+
+**Retire an exhausted drill.** Open its A menu and choose **Sell Drill**. The refund is half its actual installation cost, including its paid upgrade. The starter drill has a $12 base value. Its assigned cart finishes final service before the drill is released. Its rail, lamp and cargo already downstream remain in place.
+
+**Watch the surface.** A workshop appears after $30 gross sales and any research. A town follows at $120 gross, two research flags and a second installed boiler. The sky changes through four 64-tick phases. Smoke and smog show the working plant.
 
 **Develop the lower works.** Research Haulage to move carts faster, then Armour for protection and the armoured lift. Research Extraction to reach richer ore with a heavy drill, then Gunnery for stronger shots and arc emplacements. Before committing to a deep seam, check the rail route, steam demand and turret coverage. Repairs can return a disabled machine and its waiting cargo to service.
 
@@ -49,4 +57,4 @@ Use the linked map when changing behavior. Edit `src/fsm.def`, apply the event g
 
 To see a particular mine, run `python3 tools/inspect/snapshot.py --seed 0x51a7 --tick 250 --json build/shift.json --graph build/shift.md`. You can supply a frame number and button presses to inspect a paused menu, a construction order or a new shift. The output identifies the individual cart, drill, lift and threat slots in their current states and includes the cargo, money and timer values that explain them.
 
-[State diagrams](../references/mine-panels-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/mine-panels/model/README.md) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)
+[State diagrams](../references/mine-enrichment-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/mine-panels/model/README.md) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)

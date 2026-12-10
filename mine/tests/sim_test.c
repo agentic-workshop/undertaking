@@ -27,7 +27,7 @@ static uint16_t unsold_ore(const SimState *state)
 static void check_ledger(const SimState *state)
 {
     assert(state->sold + unsold_ore(state) == state->extracted);
-    assert(SIM_START_CASH + state->revenue ==
+    assert(SIM_START_CASH + state->revenue + state->salvage ==
            state->cash + state->fuel_paid + state->wages_paid + state->spent);
 }
 
@@ -79,26 +79,25 @@ static void test_priced_terrain(void)
     assert(sim_build_reason(SHAFT_X, 16, B_SINK) == P_FUNDS);
     assert(sim_build(SHAFT_X, 16, B_SINK) == P_FUNDS);
     assert(state->cash == cash && state->spent == 17 && world_render_revision() == revision);
-    assert(world_shaft_bottom() == 16 && state->carts[1].y == 24);
+    assert(world_shaft_bottom() == 16 && !world_gallery_open(20));
     while (!state->sold && state->tick < 120) sim_tick();
     assert(state->sold == SIM_CART_CAPACITY);
 
     paid_build(SHAFT_X, 16, B_SINK);
-    assert(world_shaft_bottom() == 20 && state->carts[1].y == 24);
-    assert(!world_level_chosen(1));
+    assert(world_shaft_bottom() == 20 && !world_gallery_open(20));
     assert(sim_build(8, 20, B_TUNNEL) != P_OK);
     paid_build(9, 20, B_TUNNEL);
-    assert(world_level_chosen(1) && world_level_y(1) == 20 && state->carts[1].y == 20);
-    assert(state->carts[1].phase == SIM_IDLE && !state->carts[1].load);
+    assert(world_gallery_open(20) && world_is_gallery_pad(9, 20));
     assert(sim_build(9, 20, B_RAIL) == P_DARK);
     paid_build(9, 20, B_LAMP);
     while (state->sold == SIM_CART_CAPACITY && state->tick < 180) sim_tick();
     assert(state->sold == 2u * SIM_CART_CAPACITY);
     paid_build(9, 20, B_RAIL);
     for (y = 20; y < 24; y += WORLD_SINK_STEP) paid_build(SHAFT_X, y, B_SINK);
-    assert(sim_build(9, 24, B_TUNNEL) != P_OK);
-    assert(world_terrain(9, 24) == TERRAIN_ROCK && state->carts[1].y == 20);
-    puts("Paid shaft and continuous excavation choose a single cart landing; quotes remain atomic");
+    paid_build(9, 24, B_TUNNEL);
+    assert(world_gallery_open(20) && world_gallery_open(24));
+    assert(world_is_gallery_pad(9, 20) && world_is_gallery_pad(9, 24));
+    puts("Paid shaft and continuous excavation open multiple galleries; quotes remain atomic");
 }
 
 static void test_starter_sales(void)
@@ -247,10 +246,11 @@ static void test_emergency_seam(void)
     assert(sim_build(3, 4, B_BOILER) == P_OK);
     assert(sim_build(4, 4, B_BOILER) == P_OK);
     assert(sim_build(8, 8, B_FAST_CART) == P_OK);
+    assert(sim_build(9, 4, B_CRANE) == P_OK);
+    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
     assert(state->cash == SIM_CASH_RESERVE);
     assert(sim_build(6, 4, B_TURRET) == P_FUNDS);
     assert(sim_build(SHAFT_X, 8, B_SINK) == P_FUNDS);
-    paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
     paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_TUNNEL);
     paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_LAMP);
     assert(sim_build_reason(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_LAMP) == P_FUNDS);
@@ -258,14 +258,14 @@ static void test_emergency_seam(void)
     assert(!world_has_lamp(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y));
     paid_build(SHAFT_X + 1u, WORLD_FIRST_LEVEL_Y, B_RAIL);
     paid_build(WORLD_BACKUP_DRILL_X, WORLD_FIRST_LEVEL_Y, B_DRILL);
-    assert(state->cash == SIM_CASH_RESERVE - 23);
+    assert(state->cash == SIM_CASH_RESERVE - 21);
     sold = state->sold;
     for (i = 0; i != 200 && state->sold == sold; ++i) {
         sim_tick();
         check_ledger(state);
     }
     assert(state->sold > sold);
-    assert(state->cash > SIM_CASH_RESERVE - 23);
+    assert(state->cash > SIM_CASH_RESERVE - 21);
     printf("Cash reserve funds backup seam; next sale tick %u\n", state->tick);
 }
 

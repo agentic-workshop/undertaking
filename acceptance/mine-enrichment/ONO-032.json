@@ -1,0 +1,90 @@
+{
+  "feature_id": "ONO-032",
+  "cohort": "mine-enrichment@r1",
+  "qualification": "pass",
+  "reviewer": "enrichment_release_review, independent source and integrated evidence review",
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "noi_sha256": "ab89d7207ae95e1cd2b23456c6bb8ba019ec1527c2086842ba9c6582a9b87073",
+  "byte_size": 65536,
+  "canonical_command": "make -C mine qualify",
+  "native_gate_checks": 23,
+  "host_executables": 23,
+  "host_coverage": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468
+    }
+  },
+  "model": {
+    "records": 191574,
+    "undefined_events": 0,
+    "observed_edges": 119,
+    "modeled_edges": 131
+  },
+  "exact_feature_replays": {
+    "living-strata": {
+      "checkpoints": 17,
+      "native_lcd_images": 25
+    },
+    "defence": {
+      "checkpoints": 15,
+      "native_lcd_images": 13
+    },
+    "minerals": {
+      "checkpoints": 31,
+      "native_lcd_images": 17
+    },
+    "steam-and-investment": {
+      "checkpoints": 42,
+      "native_lcd_images": 18
+    },
+    "track-and-tunnels": {
+      "checkpoints": 34,
+      "native_lcd_images": 6
+    }
+  },
+  "stress": {
+    "loaded_tick_p95_lcd_frames": 18,
+    "oam": 18,
+    "scanline_peak": 10,
+    "fixed_wram_free_bytes": 288
+  },
+  "browser": {
+    "visible_session": "Final ROM running in in-app browser with mine, ore custody graph, expanded live machine graph and running playtester",
+    "live_samples": 7120,
+    "stepped_samples": 7102,
+    "emulator_memory_writes": 0
+  },
+  "evidence_sha256": {
+    "integration/rom-identity.json": "f37b0ed71023d5a1a963df10f00d1e1260919def0a0cabc16c5606d75e0b31c1",
+    "integration/native-replay.json": "7336ba801146de95453c1500e4607f30f12e5559993047d86abc0d8ba869fe25",
+    "integration/independent-input-verification.json": "5cee7819bd638f1333138e5555aa5ccf63d6f9a5ae01212e61c24bda0c780c97",
+    "integration/transition-manifest.json": "53b3ab8cb96e418345f2958efdbb7877548a5518bf7e0aee789eb7472f26d2a4",
+    "animation/independent-input-verification.json": "7a39fd5120a4151e22f9bd9bd76ee78e6982c8ab3b00b18720b185e0025fadb2",
+    "stress/stress-results.json": "bbc2149dc989d870eeb49426dc86b909ef8091179a0b140ef817ca5f3ea34027",
+    "coverage/gate.json": "526bb87aea2fc86c2421e20979ecc2c037f5b868c159dfdded8be4e6a4a6c7dd",
+    "coverage/gate-verification/results.json": "ff9c81015a3a1c26bbfa614ed59d83cdbcd13787a352e2dc22054b3df5ecc805",
+    "model/manifest.json": "53b3ab8cb96e418345f2958efdbb7877548a5518bf7e0aee789eb7472f26d2a4",
+    "model/summary.json": "d5e40a72e575784afd350c4c207c98d9245e2a50bfa0c1741300d926991b46da",
+    "model-snapshots/manifest.json": "6ae506e5665f6b4a645fb540caab73d8cdc4f14e8dc47f5178edb6bd0e1bdb6b",
+    "browser/live-replay.json": "cb21a8ac3dc279320f5ec55607c65a9b136e24715bf38e5b8beef99c3ca1e6c4",
+    "browser/handoff-replay.json": "ed43ca2b3230089ed691ea0a3a32825955ada5c64c3bd011175fcc0d329cde82",
+    "measurement/ONO-032.json": "ee43727e3064f0a0fde25e40d8f4a857fcfff0ed2e3e0e74d69caca9766881b5",
+    "surface/sources.json": "2ff8a4b42e6ff6d8fb2204b022ced489df7d36019c48ebd867337f1c1500330f",
+    "surface/winding-yard.png": "7180923ee08c7fb68485c4d4cbc3d6ed62f49d33d2ef8a542eb3eeef3a0b60bf",
+    "features/living-strata/feature-results.json": "9a60bbc29835c617b0523d29460aa2e4a29b28a8dd7acebc8829f0b4a441e28f",
+    "features/living-strata/independent-input-verification.json": "d7b46c0c953495ebf7a0c7c3225c6a77080b83b3c3867642ff107349310f52f4",
+    "features/defence/feature-results.json": "8e1d97154c5b3253694721064840c7e15ac4b99985bf3478cdc5cc7830666225",
+    "features/defence/independent-input-verification.json": "dd77d16072ff9e714e4fee672c4fafb8676ed9ed3d90bebe8afdb28ec72e784c",
+    "features/minerals/feature-results.json": "fe7f22a9cda5dd8e28adf2eae761d45cac6da1e1bc43ea563fc886d38ed0a8ad",
+    "features/minerals/independent-input-verification.json": "0c533e385de326c55f0434e92e31e796b0b191d3affaff0606639b0ee6fd9908",
+    "features/steam-and-investment/feature-results.json": "966d3dc0807a2329c61f024723c55468e6ba24f19eea6bdc341471177b53ab46",
+    "features/steam-and-investment/independent-input-verification.json": "6a81792c0f84b35b7c508c27c08634e73d05652eb9304b145b1a12537519087d",
+    "features/track-and-tunnels/feature-results.json": "5b07aca7849f331f6ad1dab4e16a6a72b64e6538f45e7d19fe03ba0a129ce86c",
+    "features/track-and-tunnels/independent-input-verification.json": "b60003ed5eb9d57c694ce8186ca8f1fa2356d6287d5bf1e7d353301615c0c3e4"
+  }
+}

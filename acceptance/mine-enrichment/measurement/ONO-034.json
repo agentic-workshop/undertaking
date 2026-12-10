@@ -1,0 +1,446 @@
+{
+  "cohort": "mine-enrichment@r1",
+  "complete_production_gate": {
+    "branches": {
+      "count": 2454,
+      "covered": 2296,
+      "display_percentage": "93.56%"
+    },
+    "lines": {
+      "count": 3309,
+      "covered": 3276,
+      "display_percentage": "99.00%"
+    },
+    "passed": true,
+    "passing_executables": 22,
+    "threshold_percent_each": 90
+  },
+  "coverage_gate": "../coverage-lanes/gate.json",
+  "feature_id": "ONO-034",
+  "files": {
+    "src/fsm.def": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/placement.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 140,
+          "covered": 137,
+          "display_percentage": "97.86%"
+        },
+        "lines": {
+          "count": 153,
+          "covered": 151,
+          "display_percentage": "98.69%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 140,
+          "covered": 54,
+          "display_percentage": "38.57%"
+        },
+        "lines": {
+          "count": 153,
+          "covered": 57,
+          "display_percentage": "37.25%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 150,
+          "covered": 146,
+          "display_percentage": "97.33%"
+        },
+        "lines": {
+          "count": 165,
+          "covered": 163,
+          "display_percentage": "98.79%"
+        }
+      }
+    },
+    "src/render.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 480,
+          "covered": 458,
+          "display_percentage": "95.42%"
+        },
+        "lines": {
+          "count": 602,
+          "covered": 601,
+          "display_percentage": "99.83%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 480,
+          "covered": 0,
+          "display_percentage": "0.00%"
+        },
+        "lines": {
+          "count": 602,
+          "covered": 0,
+          "display_percentage": "0.00%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 420,
+          "covered": 398,
+          "display_percentage": "94.76%"
+        },
+        "lines": {
+          "count": 530,
+          "covered": 526,
+          "display_percentage": "99.25%"
+        }
+      }
+    },
+    "src/sim_combat.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 214,
+          "covered": 202,
+          "display_percentage": "94.39%"
+        },
+        "lines": {
+          "count": 356,
+          "covered": 350,
+          "display_percentage": "98.31%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 214,
+          "covered": 95,
+          "display_percentage": "44.39%"
+        },
+        "lines": {
+          "count": 356,
+          "covered": 214,
+          "display_percentage": "60.11%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 154,
+          "covered": 144,
+          "display_percentage": "93.51%"
+        },
+        "lines": {
+          "count": 262,
+          "covered": 258,
+          "display_percentage": "98.47%"
+        }
+      }
+    },
+    "src/sim_freight.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 180,
+          "covered": 170,
+          "display_percentage": "94.44%"
+        },
+        "lines": {
+          "count": 285,
+          "covered": 283,
+          "display_percentage": "99.30%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 180,
+          "covered": 130,
+          "display_percentage": "72.22%"
+        },
+        "lines": {
+          "count": 285,
+          "covered": 250,
+          "display_percentage": "87.72%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 152,
+          "covered": 143,
+          "display_percentage": "94.08%"
+        },
+        "lines": {
+          "count": 244,
+          "covered": 242,
+          "display_percentage": "99.18%"
+        }
+      }
+    },
+    "src/world.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 108,
+          "covered": 101,
+          "display_percentage": "93.52%"
+        },
+        "lines": {
+          "count": 166,
+          "covered": 164,
+          "display_percentage": "98.80%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 108,
+          "covered": 70,
+          "display_percentage": "64.81%"
+        },
+        "lines": {
+          "count": 166,
+          "covered": 137,
+          "display_percentage": "82.53%"
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 198,
+          "covered": 194,
+          "display_percentage": "97.98%"
+        },
+        "lines": {
+          "count": 318,
+          "covered": 316,
+          "display_percentage": "99.37%"
+        }
+      }
+    },
+    "src/world.h": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      },
+      "mine_panels_all": {
+        "branches": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        },
+        "lines": {
+          "count": 0,
+          "covered": 0,
+          "display_percentage": null
+        }
+      }
+    },
+    "src/world_ore.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 104,
+          "covered": 104,
+          "display_percentage": "100.00%"
+        },
+        "lines": {
+          "count": 139,
+          "covered": 139,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 104,
+          "covered": 101,
+          "display_percentage": "97.12%"
+        },
+        "lines": {
+          "count": 139,
+          "covered": 139,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_panels_all": null
+    },
+    "src/world_sites.c": {
+      "mine_enrichment_all": {
+        "branches": {
+          "count": 60,
+          "covered": 58,
+          "display_percentage": "96.67%"
+        },
+        "lines": {
+          "count": 78,
+          "covered": 78,
+          "display_percentage": "100.00%"
+        }
+      },
+      "mine_enrichment_focused": {
+        "branches": {
+          "count": 60,
+          "covered": 50,
+          "display_percentage": "83.33%"
+        },
+        "lines": {
+          "count": 78,
+          "covered": 75,
+          "display_percentage": "96.15%"
+        }
+      },
+      "mine_panels_all": null
+    }
+  },
+  "focused_calculation": "Merge the listed raw fixture profiles with llvm-profdata and read line and branch counts with the same instrumented LLVM map and denominators as the full gate.",
+  "focused_fixtures": {
+    "14_free_tunnels_test": {
+      "executable_sha256": "85cae57069bb64cabec79e0d1262ab5c6d562a0f74989a4e3f8e9a4fc7f44e8c",
+      "log": "../coverage-lanes/test-output/14_free_tunnels_test.log",
+      "profile": "../coverage-lanes/profiles/14_free_tunnels_test.profraw",
+      "source": "tests/scenarios/free_tunnels_test.c",
+      "transition_trace": {
+        "records": 928,
+        "transition_counts": {
+          "construction_commit": 37,
+          "construction_refuse": 8,
+          "drill_disable": 60,
+          "drill_idle": 104,
+          "drill_start": 604,
+          "freight_depart": 19,
+          "freight_dispatch": 19,
+          "freight_dock": 18,
+          "freight_pickup": 19,
+          "freight_transfer": 18,
+          "threat_activate": 1,
+          "threat_disable": 1,
+          "threat_engage": 1,
+          "threat_exit": 1,
+          "threat_spawn": 1,
+          "truck_depart": 9,
+          "truck_return": 8
+        }
+      }
+    },
+    "16_shared_freight_test": {
+      "executable_sha256": "bfa9693e69b120aac7a83953a88a2ab460804175b29e5a34282f8a4adcd1059e",
+      "log": "../coverage-lanes/test-output/16_shared_freight_test.log",
+      "profile": "../coverage-lanes/profiles/16_shared_freight_test.profraw",
+      "source": "tests/scenarios/shared_freight_test.c",
+      "transition_trace": {
+        "records": 203,
+        "transition_counts": {
+          "construction_commit": 59,
+          "freight_depart": 24,
+          "freight_dispatch": 24,
+          "freight_dock": 24,
+          "freight_pickup": 24,
+          "freight_transfer": 24,
+          "research_extraction_first": 1,
+          "truck_depart": 12,
+          "truck_return": 11
+        }
+      }
+    },
+    "21_world_test": {
+      "executable_sha256": "a5297085e2e086a1d7141462d31703331855e25007b607b385a82d7b560af0af",
+      "log": "../coverage-lanes/test-output/21_world_test.log",
+      "profile": "../coverage-lanes/profiles/21_world_test.profraw",
+      "source": "tests/world_test.c",
+      "transition_trace": {
+        "records": 0,
+        "transition_counts": {}
+      }
+    }
+  },
+  "focused_totals_on_complete_inventory": {
+    "branches": {
+      "count": 2454,
+      "covered": 707,
+      "display_percentage": "28.81%"
+    },
+    "lines": {
+      "count": 3309,
+      "covered": 1238,
+      "display_percentage": "37.41%"
+    }
+  },
+  "focused_totals_on_listed_production_files": {
+    "branches": {
+      "count": 1286,
+      "covered": 500,
+      "display_percentage": "38.88%"
+    },
+    "lines": {
+      "count": 1779,
+      "covered": 872,
+      "display_percentage": "49.02%"
+    }
+  },
+  "model_evidence": "../model-lanes/summary.json",
+  "source_evidence": "../coverage-lanes/inputs.json",
+  "source_revision_manifest": "source-443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031.json",
+  "source_revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031",
+  "source_sha256": {
+    "src/fsm.def": "ff52597360a48d90a34a74a8987a0c12c570d701f6c9342be7d7199c9084fb6e",
+    "src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "src/render.c": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+    "src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "tests/scenarios/free_tunnels_test.c": "3139c0d3b4739fdbb962b6e6696db792a80773def45580cd02d2671d24febe78",
+    "tests/scenarios/shared_freight_test.c": "d778244b0648869a1c7e08b9c7ab8f41afd7290125add6daadc564c5e883399a",
+    "tests/world_test.c": "fbf2397778a318c242cfaf0e485ecada906ac6b1f9f4c9e41d2aaa245960359c"
+  }
+}

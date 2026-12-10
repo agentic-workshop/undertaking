@@ -6,6 +6,8 @@
 enum {
     TARGET_NONE = 254,
     TARGET_LIFT = 255,
+    SHOT_FLIGHT_TICKS = 2,
+    SHOT_APPROACH_TICKS = SHOT_FLIGHT_TICKS + 1,
     THREAT_ENTRY_TICKS = 6,
     THREAT_RETIRE_TICKS = 6,
     FIRST_WAVE_TICKS = 240,
@@ -14,6 +16,8 @@ enum {
     MIN_WAVE_GAP = 64,
     WAVE_GAP_REDUCTION = 12
 };
+
+#define BOILER_ATTRACTION_RANGE 6u
 
 typedef struct {
     uint8_t hp;
@@ -78,19 +82,84 @@ static void set_enemy_state(SimEnemy *enemy, uint8_t event, uint8_t ticks)
     enemy->timer = ticks;
 }
 
+void sim_combat_remove_machine(uint8_t slot) MINE_BANKED
+{
+    uint8_t i;
+    for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) {
+        SimEnemy *enemy = &mine_sim.enemies[i];
+
+        if (enemy->target == slot) {
+            enemy->target = TARGET_NONE;
+            if (enemy->phase == MINE_THREAT_ATTACKING)
+                set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, 0);
+        } else if (enemy->target > slot && enemy->target < mine_sim.machine_count) {
+            --enemy->target;
+        }
+    }
+}
+
 static uint8_t timer_elapsed(uint8_t *timer)
 {
     if (*timer) --*timer;
     return *timer == 0;
 }
 
-static uint8_t choose_threat_target(void)
+static void set_defence_state(SimMachine *machine, uint8_t event)
+{
+    machine->phase = mine_fsm_next(MINE_FSM_DEFENCE, machine->phase, event);
+}
+
+static void abort_defence(SimMachine *machine)
+{
+    if (machine->kind != B_TURRET && machine->kind != B_ARC) return;
+    if (machine->phase != MINE_DEFENCE_RISING &&
+        machine->phase != MINE_DEFENCE_FIRING) return;
+
+    set_defence_state(machine, MINE_DEFENCE_ABORT);
+    machine->connected = machine->timer = 0;
+}
+
+static void release_defence_targets(uint8_t lock)
+{
+    uint8_t i;
+    SimMachine *machine = mine_sim.machines;
+
+    for (i = 0; i < mine_sim.machine_count; ++i, ++machine) {
+        if (machine->connected == lock) abort_defence(machine);
+    }
+}
+
+static uint8_t nearby_firing_boiler(const SimEnemy *enemy)
 {
     uint8_t best = TARGET_NONE;
+    uint8_t closest = BOILER_ATTRACTION_RANGE + 1u;
+    uint8_t i;
+
+    if (!mine_sim.steam_service || enemy->y <= WORLD_SURFACE_Y) return TARGET_NONE;
+    for (i = 0; i < mine_sim.machine_count; ++i) {
+        const SimMachine *machine = &mine_sim.machines[i];
+        uint8_t offset;
+
+        if (machine->kind != B_BOILER || machine->y != enemy->y ||
+            !machine->hp || !machine->powered) continue;
+        /* Installed boilers share a continuous gallery row with the shaft. */
+        offset = distance(machine->x, enemy->x);
+        if (offset < closest) {
+            best = i;
+            closest = offset;
+        }
+    }
+    return best;
+}
+
+static uint8_t choose_threat_target(const SimEnemy *enemy)
+{
+    uint8_t best = nearby_firing_boiler(enemy);
     uint8_t deepest_y = 0;
     uint8_t shaft_distance = WORLD_W;
     uint8_t i;
 
+    if (best != TARGET_NONE) return best;
     for (i = 0; i < mine_sim.machine_count; ++i) {
         const SimMachine *machine = &mine_sim.machines[i];
         uint8_t offset;
@@ -141,7 +210,7 @@ static void advance_enemy(SimEnemy *enemy, const ThreatProfile *profile)
     uint8_t x, y;
 
     if (!live_target(enemy->target, &x, &y)) {
-        enemy->target = choose_threat_target();
+        enemy->target = choose_threat_target(enemy);
         if (!live_target(enemy->target, &x, &y)) {
             set_enemy_state(enemy, MINE_THREAT_NO_TARGET, profile->step_ticks);
             return;
@@ -149,8 +218,17 @@ static void advance_enemy(SimEnemy *enemy, const ThreatProfile *profile)
     }
 
     if (enemy_distance(enemy, x, y) > 1 && timer_elapsed(&enemy->timer)) {
+        uint8_t previous_y = enemy->y;
         move_enemy(enemy, x, y);
         enemy->timer = profile->step_ticks;
+        if (enemy->y != previous_y && world_gallery_open(enemy->y)) {
+            uint8_t boiler = nearby_firing_boiler(enemy);
+            if (boiler != TARGET_NONE) {
+                enemy->target = boiler;
+                x = mine_sim.machines[boiler].x;
+                y = enemy->y;
+            }
+        }
     }
 
     if (enemy_distance(enemy, x, y) <= 1) {
@@ -182,6 +260,7 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
         enemy->timer = profile->attack_ticks;
     } else {
         *hp = 0;
+        if (enemy->target != TARGET_LIFT) abort_defence(&mine_sim.machines[enemy->target]);
         enemy->target = TARGET_NONE;
         set_enemy_state(enemy, MINE_THREAT_DISABLED_TARGET, profile->step_ticks);
     }
@@ -189,6 +268,10 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
 
 static void retire_enemy(SimEnemy *enemy, uint8_t event)
 {
+    /* Release pending shots before the wave stage can reuse this slot. */
+    if (event == MINE_THREAT_EXITED) {
+        release_defence_targets((uint8_t)(enemy - mine_sim.enemies) + 1u);
+    }
     set_enemy_state(enemy, event, 0);
     enemy->kind = SIM_THREAT_NONE;
     enemy->target = TARGET_NONE;
@@ -209,7 +292,7 @@ static void update_enemy(SimEnemy *enemy)
     switch (enemy->phase) {
     case MINE_THREAT_ENTERING:
         if (timer_elapsed(&enemy->timer)) {
-            enemy->target = choose_threat_target();
+            enemy->target = choose_threat_target(enemy);
             set_enemy_state(enemy, MINE_THREAT_ACTIVATE, profile->step_ticks);
         }
         break;
@@ -288,9 +371,9 @@ static const DefenceProfile *defence_profile(const SimMachine *machine)
     return NULL;
 }
 
-static SimEnemy *nearest_enemy(const SimMachine *machine, uint8_t range)
+static uint8_t nearest_enemy(const SimMachine *machine, uint8_t range)
 {
-    SimEnemy *nearest = NULL;
+    uint8_t nearest = 0;
     uint8_t closest = range + 1;
     uint8_t i;
 
@@ -301,14 +384,14 @@ static SimEnemy *nearest_enemy(const SimMachine *machine, uint8_t range)
         if (!enemy->hp) continue;
         offset = enemy_distance(enemy, machine->x, machine->y);
         if (offset < closest) {
-            nearest = enemy;
+            nearest = i + 1u;
             closest = offset;
         }
     }
     return nearest;
 }
 
-void sim_combat_init(uint16_t seed)
+void sim_combat_init(uint16_t seed) MINE_BANKED
 {
     uint8_t i;
 
@@ -330,7 +413,7 @@ void sim_combat_init(uint16_t seed)
     }
 }
 
-void sim_threat_tick(void)
+void sim_threat_tick(void) MINE_BANKED
 {
     uint8_t i;
 
@@ -342,27 +425,36 @@ void sim_threat_tick(void)
     spawn_threat();
 }
 
-uint8_t sim_defence_wants_power(const SimMachine *machine)
+uint8_t sim_defence_wants_power(const SimMachine *machine) MINE_BANKED
 {
     const DefenceProfile *profile = defence_profile(machine);
 
     if (!profile || !machine->hp) return 0;
-    return machine->timer || nearest_enemy(machine, profile->range);
+    return machine->timer || machine->connected || nearest_enemy(machine, profile->range);
 }
 
-void sim_defence_tick(SimMachine *machine)
+static void settle_defence(SimMachine *machine)
 {
-    const DefenceProfile *profile = defence_profile(machine);
-    SimEnemy *enemy;
-    uint8_t damage;
+    set_defence_state(machine, MINE_DEFENCE_SETTLE);
+    machine->connected = machine->tier = 0;
+}
 
-    if (!profile || !machine->hp || !machine->powered ||
-        !timer_elapsed(&machine->timer)) return;
+void sim_defence_reset(SimMachine *machine) MINE_BANKED
+{
+    if (machine->phase == MINE_DEFENCE_IMPACT) settle_defence(machine);
+    else abort_defence(machine);
+}
 
-    enemy = nearest_enemy(machine, profile->range);
-    if (!enemy) return;
+static void hit_enemy(SimMachine *machine, SimEnemy *enemy, const DefenceProfile *profile)
+{
+    uint8_t lock = machine->connected;
+    uint8_t damage = profile->damage;
 
-    damage = profile->damage;
+    /* Save the point of contact before the threat can move or retire. */
+    machine->connected |= enemy->x << SIM_DEFENCE_CONTACT_SHIFT;
+    machine->tier = enemy->y;
+    machine->timer = profile->shot_ticks - SHOT_APPROACH_TICKS;
+    set_defence_state(machine, MINE_DEFENCE_HIT);
     if (mine_sim.tech & TECH_ARC) ++damage;
     if (enemy->hp > damage) {
         enemy->hp -= damage;
@@ -371,6 +463,38 @@ void sim_defence_tick(SimMachine *machine)
         enemy->target = TARGET_NONE;
         /* The threat stage also consumes a timer tick on the killing frame. */
         set_enemy_state(enemy, MINE_THREAT_KILLED, THREAT_RETIRE_TICKS + 1);
+        release_defence_targets(lock);
     }
-    machine->timer = profile->shot_ticks;
+}
+
+void sim_defence_tick(SimMachine *machine) MINE_BANKED
+{
+    const DefenceProfile *profile = defence_profile(machine);
+    SimEnemy *enemy;
+
+    if (machine->phase == MINE_DEFENCE_IMPACT) {
+        settle_defence(machine);
+        if (machine->powered) --machine->timer;
+        return;
+    }
+    /* Allocation clears powered whenever machine HP is zero. */
+    if (!machine->powered) {
+        abort_defence(machine);
+        return;
+    }
+    if (machine->phase == MINE_DEFENCE_DOWN) {
+        if (!timer_elapsed(&machine->timer)) return;
+        machine->connected = nearest_enemy(machine, profile->range);
+        if (machine->connected) set_defence_state(machine, MINE_DEFENCE_ACQUIRE);
+        return;
+    }
+
+    enemy = &mine_sim.enemies[machine->connected - 1u];
+    /* Threat death and retirement cancel every pending lock at the source. */
+    if (machine->phase == MINE_DEFENCE_RISING) {
+        machine->timer = SHOT_FLIGHT_TICKS;
+        set_defence_state(machine, MINE_DEFENCE_FIRE);
+    } else if (timer_elapsed(&machine->timer)) {
+        hit_enemy(machine, enemy, profile);
+    }
 }

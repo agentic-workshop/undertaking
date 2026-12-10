@@ -1,0 +1,163 @@
+#include "scenario_checks.h"
+
+enum { SEED = 3, PILOT_ORE = 48, DEPTH = 24, NEXT_DEPTH = 40 };
+
+static void work(const SimState *state, bool freight) {
+    sim_tick_with_utilities(true, freight);
+    check_material_and_accounts(state);
+}
+
+static void order(const SimState *state, uint8_t x, uint8_t y, uint8_t kind) {
+    unsigned quote = sim_build_price(x, y, kind);
+    unsigned paid = state->spent, cash = state->cash;
+    uint8_t reason = sim_build_reason(x, y, kind);
+    if (reason != P_OK)
+        fprintf(stderr, "Order kind=%u (%u,%u) quote=%u cash=%u reason=%u\n",
+                kind, x, y, quote, cash, reason);
+    assert(quote && reason == P_OK);
+    assert(sim_build(x, y, kind) == P_OK);
+    assert(state->spent == paid + quote && state->cash == cash - quote);
+    check_material_and_accounts(state);
+}
+
+static void study(const SimState *state, uint8_t id) {
+    unsigned cost = sim_research_cost(id);
+    unsigned paid = state->spent, cash = state->cash;
+    assert(sim_research_reason(id) == P_OK && sim_research(id) == P_OK);
+    assert(state->spent == paid + cost && state->cash == cash - cost);
+    assert(sim_research(id) == P_OCCUPIED && state->spent == paid + cost);
+    check_material_and_accounts(state);
+}
+
+static unsigned next_sale(const SimState *state, unsigned limit, uint8_t grade) {
+    unsigned sold = state->sold, gross = state->revenue, pre_sale = 0;
+    for (unsigned ticks = 0; ticks < limit && state->sold == sold; ++ticks) {
+        pre_sale = sim_investment_cash();
+        work(state, true);
+    }
+    assert(state->sold == sold + SIM_CART_CAPACITY);
+    assert(state->revenue == gross + SIM_CART_CAPACITY * sim_ore_price(grade));
+    return pre_sale;
+}
+
+static void sink_to(const SimState *state, uint8_t y) {
+    while (world_shaft_bottom() < y) order(state, SHAFT_X, world_shaft_bottom(), B_SINK);
+}
+
+static void first_sale_buys_fast_cart(const SimState *state) {
+    sim_init(SEED);
+    assert(sim_ore_price(0) == 0 && sim_ore_price(4) == 0);
+    assert(sim_ore_price(1) == 5 && sim_ore_price(2) == 8 && sim_ore_price(3) == 12);
+    assert(sim_investment_cash() == 20u && sim_research_reason(SIM_EXTRACTION) == P_FUNDS);
+    study(state, SIM_HAULAGE);
+    unsigned price = sim_build_price(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    assert(price == 10u && sim_build(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART) == P_FUNDS);
+    for (unsigned i = 0; i < 100u && !state->lift.load; ++i) work(state, true);
+    assert(state->lift.load == SIM_CART_CAPACITY && state->lift.tier == 1u);
+    uint8_t held_at = state->lift.y;
+    for (unsigned i = 0; i < 36u; ++i) {
+        work(state, false);
+        assert(state->lift.y == held_at && state->lift.load == SIM_CART_CAPACITY);
+        assert(!state->sold && !state->revenue);
+    }
+    assert(sim_build(8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART) == P_FUNDS);
+    checkpoint("held-pilot-freight-cannot-fund-fast-cart", state);
+    unsigned before = next_sale(state, 80u, 1u);
+    assert(before < price && sim_investment_cash() >= price);
+    printf("fast cart quote=%u investable before=%u after=%u\n",
+           price, before, sim_investment_cash());
+    order(state, 8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    assert(world_rail_connected(8u, WORLD_FIRST_LEVEL_Y));
+    checkpoint("first-pilot-receipt-bought-fast-cart", state);
+    next_sale(state, 100u, 1u);
+    checkpoint("fast-cart-shipped-again", state);
+}
+
+static void grade_two_sale_buys_lift(const SimState *state) {
+    const uint8_t east = SHAFT_X + 1u, seam = east + 1u;
+    sim_init(SEED);
+    assert(sim_research(SIM_EXTRACTION) == P_FUNDS);
+    next_sale(state, 150u, 1u);
+    study(state, SIM_EXTRACTION);
+    while (state->sold < PILOT_ORE) next_sale(state, 100u, 1u);
+    assert(state->sold == PILOT_ORE && state->tech == TECH_HEAVY_DRILL);
+
+    sink_to(state, DEPTH);
+    order(state, east, DEPTH, B_TUNNEL);
+    order(state, seam, DEPTH, B_TUNNEL);
+    order(state, east, DEPTH, B_LAMP);
+    order(state, east, DEPTH, B_RAIL);
+    assert(sim_build(seam, DEPTH, B_DRILL) == P_TIER);
+    order(state, seam, DEPTH, B_HEAVY_DRILL);
+    assert(world_ore_tier(seam, DEPTH) == 2u);
+    sink_to(state, NEXT_DEPTH);
+    checkpoint("grade-two-route-and-next-shaft-stage-paid", state);
+
+    unsigned haulage = sim_research_cost(SIM_HAULAGE);
+    unsigned armour = sim_research_cost(SIM_ARMOUR);
+    unsigned lift = sim_build_price(SHAFT_X, WORLD_SURFACE_Y, B_ARMOURED_LIFT);
+    unsigned package = haulage + armour + lift;
+    assert(package == 68u && sim_research(SIM_ARMOUR) == P_LOCKED);
+    unsigned before = next_sale(state, 270u, 2u);
+    assert(before < package && sim_investment_cash() >= package);
+    printf("armoured lift package=%u investable before=%u after=%u\n",
+           package, before, sim_investment_cash());
+    study(state, SIM_HAULAGE);
+    study(state, SIM_ARMOUR);
+    order(state, SHAFT_X, WORLD_SURFACE_Y, B_ARMOURED_LIFT);
+    assert(state->lift.hp == 32u && state->lift.max_hp == 32u);
+    checkpoint("grade-two-receipt-financed-full-armoured-lift-package", state);
+
+    const SimMachine *heavy = sim_machine_at(seam, DEPTH);
+    for (unsigned i = 0; i < 450u && heavy->hp == heavy->max_hp; ++i) work(state, true);
+    assert(heavy->hp < heavy->max_hp);
+    unsigned cost = sim_repair_cost(seam, DEPTH);
+    unsigned spent = state->spent;
+    assert(sim_repair(seam, DEPTH) == P_OK && heavy->hp == heavy->max_hp);
+    assert(state->spent == spent + cost);
+    next_sale(state, 240u, 2u);
+    checkpoint("repaired-heavy-plant-resumed-grade-two-shipments", state);
+}
+
+static void lower_recovery_works_under_reserve(const SimState *state, uint8_t y) {
+    const uint8_t east = SHAFT_X + 1u, seam = WORLD_BACKUP_DRILL_X;
+    sim_init(SEED);
+    sink_to(state, y);
+    order(state, east, y, B_TUNNEL);
+    assert(world_recovery_y() == y);
+    assert(sim_build(east, WORLD_FIRST_LEVEL_Y, B_TUNNEL) != P_OK);
+    assert(world_ore_tier(seam, y) == 1u);
+    next_sale(state, 140u, 1u);
+    while (state->sold < PILOT_ORE) next_sale(state, 100u, 1u);
+    assert(!world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y));
+
+    study(state, SIM_HAULAGE);
+    study(state, SIM_EXTRACTION);
+    study(state, SIM_ARMOUR);
+    study(state, SIM_GUNNERY);
+    for (uint8_t x = 1u; x <= 4u; ++x) order(state, x, WORLD_SURFACE_Y, B_BOILER);
+    order(state, 8u, WORLD_FIRST_LEVEL_Y, B_FAST_CART);
+    order(state, 9u, WORLD_FIRST_LEVEL_Y, B_LAMP);
+    assert(sim_investment_cash() == 1u && state->cash == SIM_CASH_RESERVE + 1u);
+    assert(sim_build(6u, WORLD_SURFACE_Y, B_TURRET) == P_FUNDS);
+    unsigned spent = state->spent;
+    order(state, seam, y, B_TUNNEL);
+    order(state, east, y, B_LAMP);
+    order(state, east, y, B_RAIL);
+    order(state, seam, y, B_DRILL);
+    assert(state->spent == spent + 21u && !sim_investment_cash());
+    printf("recovery landing=%u\n", y);
+    checkpoint("lower-east-recovery-commissioned-below-reserve", state);
+    next_sale(state, 230u, 1u);
+    checkpoint("lower-east-recovery-restored-sales", state);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    const SimState *state = sim_state();
+    first_sale_buys_fast_cart(state);
+    grade_two_sale_buys_lift(state);
+    lower_recovery_works_under_reserve(state, WORLD_FIRST_LEVEL_Y + 1u);
+    lower_recovery_works_under_reserve(state, WORLD_FIRST_LEVEL_Y + 2u);
+    return 0;
+}

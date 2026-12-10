@@ -2,6 +2,7 @@
 #define MINE_RENDER_H
 
 #include <stdint.h>
+#include "banking.h"
 #include "fsm.h"
 
 typedef struct {
@@ -12,10 +13,10 @@ typedef struct {
 extern const PanelBounds mine_panel_bounds[MINE_PANEL_OPEN + 1u];
 
 /* Call with the LCD disabled at startup. The first frame draws the initial view. */
-void render_init(void);
-void render_frame(void);
-uint8_t render_animating(void);
-void render_animate(void);
+void render_init(void) MINE_BANKED;
+void render_frame(void) MINE_BANKED;
+uint8_t render_animating(void) MINE_BANKED;
+void render_animate(void) MINE_BANKED;
 /* Pack two ASCII characters per tile using the shared cartridge typeface. */
 void render_pack_text(const uint8_t *characters, uint8_t count, uint8_t *packed);
 

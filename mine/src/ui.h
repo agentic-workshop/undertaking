@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "banking.h"
 #include "fsm.h"
 
 /* These masks match the GBDK joypad driver. Input contains new press edges. */
@@ -28,14 +29,17 @@ typedef struct {
 
 extern MineUi ui;
 
-void ui_init(void);
-void ui_input(uint8_t pressed);
-bool ui_paused(void);
-uint8_t ui_menu_rows(void);
-/* The result is valid until the next call. Rows are zero-based. */
-const char *ui_menu_line(uint8_t row);
-uint8_t ui_menu_style(uint8_t row);
-uint8_t ui_build_kind(void);
+void ui_init(void) MINE_BANKED;
+void ui_input(uint8_t pressed) MINE_BANKED;
+bool ui_paused(void) MINE_BANKED;
+uint8_t ui_menu_rows(void) MINE_BANKED;
+/* A WRAM string valid until the next call. Rows are zero-based. */
+const char *ui_menu_line(uint8_t row) MINE_BANKED;
+uint8_t ui_menu_style(uint8_t row) MINE_BANKED;
+uint8_t ui_build_kind(void) MINE_BANKED;
+#ifndef MINE_BANKED_ROM
+/* Host inspection of a string owned by the UI bank. */
 const char *ui_notice(void);
+#endif
 
 #endif

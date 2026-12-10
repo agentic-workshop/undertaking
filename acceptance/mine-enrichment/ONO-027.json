@@ -1,0 +1,66 @@
+{
+  "feature_id": "ONO-027",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "source_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "verdict": "pending independent review",
+  "observations": [
+    "Four coordinate fixtures cover a west pilot extension, west defended boiler and Arc footprint, east recovery and extension, and an independently positioned lower drift with adjacent grades.",
+    "The compatibility matrix specifies support, light, inward continuity, both equipment/track construction orders, independent Fast Cart and machine upgrades, footprint clearance, and protected shaft and recovery purposes.",
+    "The terrain contract defines a two-cell cut, a solid ceiling and floor in each column, legal rows three apart on one side, and independent elevations across the shaft."
+  ],
+  "validation": {
+    "compiler": "Apple clang strict C99",
+    "result": "Seed 51A7 source probe validated every marked drill deposit, starter equipment and lamp, and capacitor direction. git diff --check passed.",
+    "seed": "51A7",
+    "deposits": [
+      {
+        "x": 2,
+        "depth": 8,
+        "grade": 1,
+        "amount": 37
+      },
+      {
+        "x": 5,
+        "depth": 8,
+        "grade": 1,
+        "amount": 32
+      },
+      {
+        "x": 7,
+        "depth": 8,
+        "grade": 1,
+        "amount": 48
+      },
+      {
+        "x": 12,
+        "depth": 8,
+        "grade": 1,
+        "amount": 45
+      },
+      {
+        "x": 16,
+        "depth": 8,
+        "grade": 1,
+        "amount": 37
+      },
+      {
+        "x": 13,
+        "depth": 20,
+        "grade": 1,
+        "amount": 45
+      },
+      {
+        "x": 14,
+        "depth": 20,
+        "grade": 2,
+        "amount": 48
+      }
+    ],
+    "scope": "Design specification. The controller, coverage and cartridge behavior are verified by ONO-028, ONO-034 and ONO-032."
+  },
+  "evidence_sha256": {
+    "references/enrichment/layouts.md": "c77f0bc16d1d08164ef7c9cc96c92e67e8eecd5b9cbcdf51b49f4df3e70c6e25",
+    "references/enrichment/tunnels.md": "a48b6791a6bd66cc3b1150b26e8eb0beaf57878b884111900a359a3ce3a4cf22"
+  }
+}

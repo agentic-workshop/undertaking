@@ -1,0 +1,40 @@
+{
+  "feature_id": "ONO-023",
+  "gate": "MINE-ENRICHMENT",
+  "baseline_build": "mine-panels@r1",
+  "baseline_source_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "design_decision": "JC owns the design. The parent coordinator approved the free-depth selection and +8 Foxfire stock with the longer stroke for implementation.",
+  "review_status": "accepted",
+  "validation_scope": "Design calculations and native-resolution visual proposals. Runtime and native play are qualified in ONO-024.",
+  "validation": {
+    "method": "Python 3 port of the baseline generator and auxiliary stream defined in the catalogue. Visited seeds 0\u201365535, generated both sides of every floor from 8\u201356, asserted ore on each side, and summed all stock at its mapped grade price.",
+    "seeds": 65536,
+    "maximum_deposits_per_seed": 149,
+    "cleavable_copper_deposits": 98304,
+    "maximum_cleavable_copper_per_seed": 5,
+    "foxfire_seeds": 47105,
+    "foxfire_deposits": 51216,
+    "maximum_foxfire_per_seed": 2,
+    "maximum_foxfire_stock": 127,
+    "maximum_gross_value": 41238,
+    "maximum_gross_seed_decimal": 46124,
+    "contact_sheet_dimensions": [
+      160,
+      144
+    ]
+  },
+  "evidence_sha256": {
+    "references/enrichment/minerals.md": "7c2d454f6d03b4d12a0ba48283953276d237e6b264dc81ac2ac6ccc41d69bf4b",
+    "references/enrichment/minerals-contact.png": "82e7f427cb477c8601769b8fa670ff2d5793bf4af15c1da82ca52f5dcf6085e8"
+  },
+  "baseline_source_sha256": {
+    "mine/src/world.c": "edece51a1f69a0dd5b7970c64eb8f58096bf0f211828ed27c2af809779eed3b0",
+    "mine/src/sim.c": "d0fa45dd5337a9bf109ac08c028680882dd39f0553d58b42f89e4e014a46b15d",
+    "mine/src/ui.c": "6f8f6d4437bc465f794a56295f145b1f563a4006a0863f78e90417ef1d851d3f",
+    "mine/assets/terrain.txt": "ff6c416ea989df9f83b39f97153014e0e2f5a579548fca4e476813af3d811366",
+    "mine/assets/palettes.txt": "8c59b4097964a5a16d162bab420dc6a5efaff8696e54613e3fb6b97728d68292",
+    "mine/assets/panel-font.txt": "a0fb0e98675f16033c7c33dd7694e3e5f79b98280093f4eb87482522b1b8a0b1"
+  },
+  "reviewer": "plan_geology",
+  "review_summary": "Independent reviewer checked evidence hashes and independently recalculated exhaustive occurrence, then reviewed arbitrary depth, recovery, properties, visual design and resource limits."
+}

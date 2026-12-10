@@ -29,7 +29,7 @@
 typedef uint8_t Terrain;
 enum {
     TERRAIN_AIR, TERRAIN_ROCK, TERRAIN_ORE1, TERRAIN_ORE2, TERRAIN_ORE3,
-    TERRAIN_SHAFT, TERRAIN_SURFACE, TERRAIN_COUNT
+    TERRAIN_SHAFT, TERRAIN_SURFACE, TERRAIN_ORE_CLEAVABLE, TERRAIN_ORE_FOXFIRE, TERRAIN_COUNT
 };
 
 typedef uint8_t BuildingKind;
@@ -50,26 +50,24 @@ typedef uint8_t PlacementReason;
 enum {
     P_OK, P_BOUNDS, P_KIND, P_LOCKED, P_SHAFT, P_OCCUPIED, P_SPACE,
     P_SUPPORT, P_ORE, P_TIER, P_ROUTE, P_UPGRADE, P_FUNDS, P_LIMIT, P_RESERVED,
-    P_DARK, P_FRONTIER, P_BEDROCK, P_STATION
+    P_DARK, P_FRONTIER, P_BEDROCK, P_TUNNEL_ROOF, P_TUNNEL_FLOOR,
+    P_ORE_REMAINS, P_FREIGHT_PENDING
 };
 
 void world_init(uint16_t seed);
 Terrain world_terrain(uint8_t x, uint8_t y);
-const Terrain *world_terrain_row(uint8_t y);
 BuildingKind world_building(uint8_t x, uint8_t y);
-const BuildingKind *world_building_row(uint8_t y);
 uint8_t world_render_revision(void);
 uint8_t world_row_revision(uint8_t y);
 
-/* Each band has one service row. The first tunnel fixes its elevation. */
-uint8_t world_level_y(uint8_t level);
-bool world_level_chosen(uint8_t level);
-/* Maps candidate elevations to bands, or returns WORLD_LEVEL_COUNT. */
-uint8_t world_level_index(uint8_t y);
-bool world_is_service_row(uint8_t y);
+/* The lower cell of each two-cell gallery holds the working pad. */
+bool world_is_gallery_pad(uint8_t x, uint8_t y);
+bool world_gallery_open(uint8_t y);
 uint8_t world_shaft_bottom(void);
 bool world_shaft_frontier(uint8_t x, uint8_t y);
+bool world_tunnel_face(uint8_t x, uint8_t y);
 bool world_tunnel_frontier(uint8_t x, uint8_t y);
+uint8_t world_recovery_y(void);
 bool world_has_lamp(uint8_t x, uint8_t y);
 bool world_is_lit(uint8_t x, uint8_t y);
 
@@ -78,6 +76,7 @@ uint8_t world_ore_tier(uint8_t x, uint8_t y);
 uint8_t world_ore_remaining(uint8_t x, uint8_t y);
 uint8_t world_ore_take(uint8_t x, uint8_t y, uint8_t amount);
 
+BuildingKind world_rail_kind(uint8_t x, uint8_t y);
 bool world_rail_connected(uint8_t x, uint8_t y);
 bool world_drill_connected(uint8_t x, uint8_t y);
 /* The capacitor is placed away from the shaft. Check bounds before indexing. */
@@ -86,6 +85,7 @@ PlacementReason world_place_reason(uint8_t x, uint8_t y, BuildingKind kind,
                                   uint8_t tech_flags);
 PlacementReason world_place(uint8_t x, uint8_t y, BuildingKind kind,
                             uint8_t tech_flags);
+void world_remove_drill(uint8_t x, uint8_t y);
 const char *world_reason_text(PlacementReason reason);
 
 #endif

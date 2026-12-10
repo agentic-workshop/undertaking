@@ -135,6 +135,37 @@
   white-space: nowrap;
 }
 
+.playtester {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 8px 0;
+  font-size: .8rem;
+}
+
+.playtester button {
+  padding: 5px 8px;
+  border: 1px solid var(--brass);
+  border-radius: 3px;
+  background: var(--black);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.playtester button[aria-pressed="true"] { color: var(--mint); }
+.playtester button:disabled { opacity: .55; cursor: default; }
+.playtester summary { cursor: pointer; }
+.playtester ol {
+  max-height: 11rem;
+  overflow: auto;
+  margin-block: 4px 0;
+  padding-inline-start: 1.25rem;
+}
+
+.playtester li { overflow-wrap: anywhere; }
+
 .mine-preview #game {
   --lcd-fit: min(calc(100% - 2px), 640px);
   position: relative;

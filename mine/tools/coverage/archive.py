@@ -8,11 +8,11 @@ from pathlib import Path
 import shutil
 import sys
 
-from verify import source_hashes
+from verify import REQUIRED_CHECKS, source_hashes
 
 MINE = Path(__file__).resolve().parents[2]
 PROJECT = MINE.parent
-DEFAULT = PROJECT / "acceptance/mine-panels/coverage"
+DEFAULT = PROJECT / "acceptance/mine-enrichment/coverage"
 
 
 def digest(path):
@@ -32,11 +32,17 @@ def archive(destination):
                if not (MINE / name).is_file() or digest(MINE / name) != expected]
     if changed:
         raise ValueError(f"coverage inputs changed since run: {changed}")
+    programs = json.loads((source / "executables.json").read_text())
+    expected_programs = sorted(path.relative_to(MINE).as_posix()
+                               for path in (MINE / "tests").rglob("*_test.c"))
+    if sorted(record["source"] for record in programs.values()) != expected_programs:
+        raise ValueError("coverage executables differ from the complete host suite")
+    for name, record in programs.items():
+        binary = source / "executables" / name
+        if digest(binary) != record["executable_sha256"]:
+            raise ValueError(f"coverage executable changed since run: {name}")
     results = json.loads((checks / "results.json").read_text())
-    required = {"low-branch-coverage", "low-line-coverage", "unlisted-runtime",
-                "missing-runtime", "steam-distribution-mutation", "shaft-debit-mutation",
-                "panel-skipped-phase-mutation"}
-    if not required.issubset(results):
+    if not REQUIRED_CHECKS.issubset(results):
         raise ValueError("negative checks are incomplete")
     verified = results.get("input_sha256", {})
     if not verified or verified != source_hashes():
@@ -56,9 +62,9 @@ def archive(destination):
         shutil.copytree(checks, destination / "gate-verification")
         totals = gate["totals"]
         lines, branches = totals["lines"], totals["branches"]
-        tests = len(list((destination / "test-output").glob("*.log")))
+        tests = len(programs)
         (destination / "README.md").write_text(
-            "# Mine Panels production coverage\n\n"
+            "# Mine production coverage\n\n"
             f"All {tests} instrumented host tests passed. LLVM measured "
             f"{lines['covered']:,} of {lines['count']:,} executable lines "
             f"({100 * lines['covered'] / lines['count']:.2f}%) and "
@@ -68,8 +74,8 @@ def archive(destination):
             "[Inputs](inputs.json) · [Archive hashes](archive.json)\n\n"
             "The negative checks rejected low coverage, missing and unlisted sources, "
             "disabled steam distribution, a missing shaft debit, and a skipped panel "
-            "unfold phase. [Negative checks](gate-verification/results.json) · "
-            "[Panel mutation](gate-verification/panel-skipped-phase-mutation.log) · "
+            "unfold phase. The tunnel and defence fixtures also caught omitted roof "
+            "support and shortened shot travel. [Negative checks](gate-verification/results.json) · "
             "[Harness documentation](../../../mine/tools/coverage/README.md)\n"
         )
         hashes = {str(path.relative_to(destination)): digest(path)

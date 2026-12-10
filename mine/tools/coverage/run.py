@@ -86,13 +86,16 @@ def load_inventory():
              if path.suffix.lower() in {".c", ".h", ".def", ".inc", ".s", ".asm"}]
     check_inventory(inventory, {rel(path) for path in paths})
     for name in inventory["asset_data"]:
-        source = (ROOT / name).read_text()
-        source = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "",
-                        source, flags=re.DOTALL)
-        data_only = re.sub(r"(?m)^\s*#.*$|\bconst\b[^=;()]+=[^;]+;", "", source)
-        if data_only.strip():
-            raise GateError(f"executable or unrecognized declarations in excluded asset data: {name}")
+        check_asset_data(name, (ROOT / name).read_text())
     return inventory
+
+
+def check_asset_data(name, source):
+    source = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "",
+                    source, flags=re.DOTALL)
+    data_only = re.sub(r"(?m)^\s*#.*$|^\s*(?:static\s+)?const\b[^=;()]+=[^;]+;", "", source)
+    if data_only.strip():
+        raise GateError(f"executable or unrecognized declarations in excluded asset data: {name}")
 
 
 def cov_rows(document):
@@ -186,6 +189,7 @@ def build_and_run(inventory, instrumented):
 
     executables = []
     profiles = []
+    programs = {}
     for number, path in enumerate(tests):
         name = f"{number:02}_{path.stem}"
         binary = exe_dir / name
@@ -198,8 +202,11 @@ def build_and_run(inventory, instrumented):
             print(stdout.rstrip())
         executables.append(binary)
         profiles.append(profile)
+        programs[name] = {"source": rel(path),
+                          "executable_sha256": hashlib.sha256(binary.read_bytes()).hexdigest()}
     if hashes(inputs) != input_hashes:
         raise GateError("a recorded input changed during the run; rerun with stable inputs")
+    write_json("executables.json", programs)
     return executables[0], profiles
 
 
@@ -244,6 +251,7 @@ def check_rejections():
     none = {"count": 0, "covered": 0}
     valid = {"src/example.c": {measure: full for measure in MEASURES}}
     check_counts(valid, valid, inventory)
+    check_asset_data("src/art.c", "static const int tiles[] = {0};\nconst int count = 1;\n")
     tests = {
         "below line threshold": ("below", lambda: check_counts(
             valid, {"src/example.c": {"lines": low, "branches": full}}, inventory)),
@@ -254,6 +262,8 @@ def check_rejections():
             inventory, {"src/example.c", "src/untested.c"})),
         "misclassified runtime file": ("source classification", lambda: check_inventory(
             {**inventory, "headers": ["src/hidden.c"]}, {"src/example.c", "src/hidden.c"})),
+        "executable const asset": ("excluded asset data", lambda: check_asset_data(
+            "src/hidden.c", "static const int tile = 1;\nstatic int executable(void) { return tile; }")),
         "missing mapping": ("absent", lambda: check_counts({}, {}, inventory)),
         "missing measurement": ("unmeasured", lambda: check_counts(valid, {}, inventory)),
         "empty branch denominator": ("empty production branches", lambda: check_counts(

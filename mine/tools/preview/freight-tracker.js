@@ -15,6 +15,7 @@
   const TRUCK_CAPACITY = 8;
   const CRANE_BATCH = 2;
   const CRANE_WAIT = 3;
+  const HEAVY_DRILL_MAX_YIELD = 4;
   const PHASES = ["Idle", "Outbound", "Loading", "Returning", "Unloading"];
   const STAGES = ["drill", "cart", "lift", "crane", "truck", "sale"];
 
@@ -36,6 +37,10 @@
     return first && second && first.x === second.x && first.y === second.y;
   }
 
+  function siteKey(machine) {
+    return `${machine.x},${machine.y}`;
+  }
+
   function switched(before, after, from, to) {
     return before.phase === from && after.phase === to;
   }
@@ -50,30 +55,30 @@
     ];
   }
 
-  function observeDrills(before, after) {
+  function observeDrills(before, after, priorSites) {
     const pickups = new Map();
     for (const [index, cart] of after.carts.entries()) {
       const prior = before.carts[index];
       if (!switched(prior, cart, LOADING, RETURNING)) continue;
       const machine = after.machines[cart.target];
-      verify(prior.target === cart.target && isDrill(machine) &&
+      verify(sameLocation(before.machines[prior.target], machine) && prior.y === cart.y && isDrill(machine) &&
         machine.y === cart.y && machine.tier === cart.tier &&
         !prior.load && cart.load > 0 && !pickups.has(cart.target) &&
         cart.load === Math.min(CART_CAPACITY, machine.ore + cart.load),
       "A cart pickup could not be matched to its source drill.");
-      pickups.set(cart.target, cart);
+      pickups.set(cart.target, { cart, slot: index });
     }
 
     const started = [];
     let extracted = 0;
     for (const [slot, machine] of after.machines.entries()) {
       if (!isDrill(machine)) continue;
-      const prior = before.machines[slot];
-      const priorOre = isDrill(prior) && sameLocation(prior, machine) ? prior.ore : 0;
-      const pickedUp = pickups.get(slot)?.load ?? 0;
+      const prior = priorSites.get(siteKey(machine));
+      const priorOre = isDrill(prior) ? prior.ore : 0;
+      const pickedUp = pickups.get(slot)?.cart.load ?? 0;
       // Drills run before carts. A pickup can hide extraction on the same tick.
       const increase = machine.ore + pickedUp - priorOre;
-      verify(increase >= 0 && increase <= (machine.kind === HEAVY_DRILL ? 3 : 2),
+      verify(increase >= 0 && increase <= (machine.kind === HEAVY_DRILL ? HEAVY_DRILL_MAX_YIELD : 2),
         "The drill inventories did not reconcile with the observed cart pickups.");
       extracted += increase;
       if (!priorOre && increase) started.push({ slot, machine, amount: increase });
@@ -89,14 +94,17 @@
     let pickup = null;
     let drop = null;
     if (switched(prior, lift, LOADING, RETURNING)) {
-      const index = before.carts.findIndex(cart => cart.y === prior.y);
-      const cart = before.carts[index];
-      const next = after.carts[index];
-      verify(cart && switched(cart, next, UNLOADING, IDLE) && !next.load &&
-        prior.y === prior.target && lift.target === SURFACE_Y &&
-        !prior.load && cart.load > 0 && lift.load === cart.load && lift.tier === cart.tier,
+      const matches = before.carts.flatMap((cart, slot) => {
+        const next = after.carts[slot];
+        const source = before.machines[cart.target];
+        return cart.y === prior.y && switched(cart, next, UNLOADING, IDLE) &&
+          !next.load && cart.load > 0 && lift.load === cart.load && lift.tier === cart.tier &&
+          isDrill(source) && source.y === cart.y && source.tier === cart.tier
+          ? [{ cart, slot, source }] : [];
+      });
+      verify(matches.length === 1 && prior.y === prior.target && lift.target === SURFACE_Y && !prior.load,
       "The lift pickup could not be matched to the waiting cart.");
-      pickup = cart;
+      [pickup] = matches;
     }
     if (switched(prior, lift, UNLOADING, IDLE)) {
       verify(prior.y === SURFACE_Y && !lift.load && prior.load > 0,
@@ -108,7 +116,7 @@
     return { pickup, drop };
   }
 
-  function observeSurface(before, after, drop) {
+  function observeSurface(before, after, drop, priorSites) {
     const prior = before.mine;
     const next = after.mine;
     const sold = difference(next.sold, prior.sold);
@@ -123,8 +131,9 @@
     // Several machines can each transfer at most two units, before the truck sells.
     let craneBatches = 0;
     if (moved > 0) {
-      craneBatches = after.machines.filter((machine, index) => {
-        const timer = before.machines[index]?.timer ?? 0;
+      craneBatches = after.machines.filter(machine => {
+        const priorMachine = priorSites.get(siteKey(machine));
+        const timer = priorMachine?.kind === CRANE ? priorMachine.timer : 0;
         return machine.kind === CRANE && machine.powered &&
           machine.timer === CRANE_WAIT && timer <= 1;
       }).length;
@@ -201,6 +210,14 @@
       }
       if (wasOffline || this.failure || this.trace?.complete) return this.view();
 
+      // Selling a drained drill compacts the native machine table. The site
+      // keeps its identity while the source and cart target get new ordinals.
+      const trace = this.trace;
+      if (trace?.location === "drill" || trace?.location === "cart") {
+        const slot = snapshot.machines.findIndex(machine => isDrill(machine) && sameLocation(machine, trace.source));
+        if (slot !== -1) trace.source.slot = slot;
+      }
+
       const ticks = difference(snapshot.mine.tick, before.mine.tick);
       try {
         verify(!(snapshot.frame < before.frame) && !(snapshot.ticks < before.ticks),
@@ -225,9 +242,10 @@
     }
 
     inspect(before, after) {
-      const { pickups, started } = observeDrills(before, after);
+      const priorSites = new Map(before.machines.map(machine => [siteKey(machine), machine]));
+      const { pickups, started } = observeDrills(before, after, priorSites);
       const { pickup, drop } = observeLift(before, after);
-      const surface = observeSurface(before, after, drop);
+      const surface = observeSurface(before, after, drop, priorSites);
       const tick = after.mine.tick;
       if (!this.trace) {
         if (!started.length) return;
@@ -245,20 +263,24 @@
       if (trace.location === "drill") {
         verify(isDrill(source) && sameLocation(source, trace.source) && source.tier === trace.tier,
           "The source drill could no longer be identified.");
-        const cart = pickups.get(trace.source.slot);
+        const pickupAtDrill = pickups.get(trace.source.slot);
+        const cart = pickupAtDrill?.cart;
         trace.quantity = cart?.load ?? Math.min(CART_CAPACITY, source.ore);
         if (cart) {
+          trace.cartSlot = pickupAtDrill.slot;
           trace.location = "cart";
           this.record("drill", "cart", tick, exact(cart.load), `Cart loaded at x ${cart.x}, y ${cart.y}.`);
         }
       }
-      if (trace.location === "cart" && pickup?.target === trace.source.slot &&
-          pickup.y === trace.source.y && pickup.tier === trace.tier && pickup.load === trace.quantity) {
+      if (trace.location === "cart" && pickup?.slot === trace.cartSlot &&
+          sameLocation(pickup.source, trace.source) && pickup.cart.y === trace.source.y &&
+          pickup.cart.tier === trace.tier && pickup.cart.load === trace.quantity) {
         trace.location = "lift";
-        this.record("cart", "lift", tick, exact(pickup.load), `Lift loaded at gallery y ${pickup.y}.`);
+        this.record("cart", "lift", tick, exact(pickup.cart.load), `Lift loaded at gallery y ${pickup.cart.y}.`);
       } else if (trace.location === "cart") {
-        const cart = after.carts.find(item => item.y === trace.source.y);
-        verify(cart?.load === trace.quantity && cart.tier === trace.tier && cart.target === trace.source.slot,
+        const cart = after.carts[trace.cartSlot];
+        verify(cart?.y === trace.source.y && cart.load === trace.quantity && cart.tier === trace.tier &&
+          cart.target === trace.source.slot,
           "The followed cart unloaded without a matching lift pickup.");
       }
       if (trace.location === "lift" && drop) {
@@ -342,6 +364,7 @@
         status, tick, seed, paused, message,
         load: trace && {
           source: { ...trace.source }, tier: trace.tier, quantity: trace.quantity,
+          ...(trace.location === "cart" && { cartSlot: trace.cartSlot }),
           sold: sold.min, soldMax: sold.max, revenue: revenue.min, revenueMax: revenue.max,
         },
         stages: this.stages(sold, atTransition),
@@ -358,7 +381,7 @@
         crane: range(trace.surface, "crane"), truck: range(trace.surface, "truck"), sale: sold,
       } : { [trace.location]: exact(trace.quantity) };
       const split = Object.values(current).filter(amount => amount.max).length > 1;
-      const cart = snapshot.carts.find(item => item.y === trace.source.y);
+      const cart = snapshot.carts[trace.cartSlot];
       const machine = snapshot.machines[trace.source.slot];
       const details = {
         drill: `Drill at x ${trace.source.x}, y ${trace.source.y} · Tier ${trace.tier}`,

@@ -14,18 +14,43 @@ MINE = PREVIEW.parents[1]
 PROJECT = MINE.parent
 ROM = MINE / "build" / "ono-sendai-mine.gbc"
 DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
-ACCEPTANCE = PROJECT / "acceptance" / "mine-panels"
+ACCEPTANCE = PROJECT / "acceptance" / "mine-enrichment"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
-REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_world_chosen_levels",
-                    "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
+REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
+LEVELS = "_world_chosen_levels"
+PANEL_SYMBOLS = ("_mine_panel_phase", "_mine_view_scroll", "_mine_panel_bounds")
+ROM_BANK_SIZE = 0x4000
+DIGEST = re.compile(r"[0-9a-f]{64}")
+
+
+def read_panel_bounds(rom, symbol):
+    """Convert the linker bank and CPU address to a single ROM span."""
+    bank, address = divmod(symbol, 0x10000)
+    if bank == 0 and 0x150 <= address < ROM_BANK_SIZE:
+        start = address
+    elif 0x4000 <= address < 0x8000 and 1 <= bank <= 511:
+        start = bank * ROM_BANK_SIZE + address - ROM_BANK_SIZE
+    elif bank == 0 and 0x4000 <= address < 0x8000 and len(rom) == 0x8000 and rom[0x147] == 0:
+        start = address
+    else:
+        raise ValueError("The linked panel bounds are outside the cartridge.")
+    end = start + 20
+    if end > len(rom) or start // ROM_BANK_SIZE != (end - 1) // ROM_BANK_SIZE:
+        raise ValueError("The linked panel bounds are outside the cartridge.")
+    bounds = [list(rom[offset:offset + 4]) for offset in range(start, end, 4)]
+    if bounds[0] != [0, 0, 0, 0] or any(not width or not height or x + width > 20 or y + height > 16
+                                       for x, y, width, height in bounds[1:]):
+        raise ValueError("The linked panel bounds are outside the mine field.")
+    return bounds
 
 
 def telemetry_metadata(rom_path, replay_path):
     """Resolve addresses only from a symbol file verified with the running ROM."""
     rom = rom_path.read_bytes()
     noi = rom_path.with_suffix(".noi").read_bytes()
-    replay = json.loads(replay_path.read_text())
+    replay_bytes = replay_path.read_bytes()
+    replay = json.loads(replay_bytes)
     record = replay["rom"]
     rom_hash = hashlib.sha256(rom).hexdigest()
     noi_hash = hashlib.sha256(noi).hexdigest()
@@ -33,34 +58,51 @@ def telemetry_metadata(rom_path, replay_path):
         raise ValueError("The native replay did not pass.")
     if (rom_hash, noi_hash, len(rom)) != (record["sha256"], record["noi_sha256"], record["bytes"]):
         raise ValueError("The ROM and symbol file need a matching native replay record.")
-    fsm_hash = replay["model"]["definition_sha256"]
-    if not re.fullmatch(r"[0-9a-f]{64}", fsm_hash):
+    model = replay["model"]
+    fsm_hash = model["definition_sha256"]
+    if not DIGEST.fullmatch(fsm_hash):
         raise ValueError("The native replay needs a valid state model identity.")
     labels = {name: int(address, 16) for name, address in
               re.findall(r"^DEF (\S+) 0x([0-9a-fA-F]+)$", noi.decode("ascii"), re.M)}
     symbols = {name: labels[name] for name in REQUIRED_SYMBOLS}
+    if not 0x100 <= symbols["_vsync"] < symbols[".remove_VBL"] <= ROM_BANK_SIZE:
+        raise ValueError("The linked VBlank wait is outside the fixed ROM bank.")
     metadata = {"schema_version": 1, "rom_sha256": rom_hash, "noi_sha256": noi_hash,
-                "rom_bytes": len(rom), "fsm_sha256": fsm_hash, "symbols": symbols}
-    phase_symbol = "_mine_panel_phase"
-    bounds_symbol = "_mine_panel_bounds"
-    if phase_symbol in labels or bounds_symbol in labels:
-        # The unbanked ROM stores five screen-tile rectangles as x, y, width, height.
-        start = labels[bounds_symbol]
-        end = start + 20
-        if not 0x150 <= start < end <= min(len(rom), 0x8000):
-            raise ValueError("The linked panel bounds are outside the cartridge.")
+                "rom_bytes": len(rom), "fsm_sha256": fsm_hash, "symbols": symbols,
+                "replay_sha256": hashlib.sha256(replay_bytes).hexdigest()}
+    if any(name in labels for name in PANEL_SYMBOLS):
+        phase_symbol, scroll_symbol, bounds_symbol = PANEL_SYMBOLS
         symbols[phase_symbol] = labels[phase_symbol]
-        symbols["_mine_view_scroll"] = labels["_mine_view_scroll"]
+        symbols[scroll_symbol] = labels[scroll_symbol]
         metadata["schema_version"] = 2
-        metadata["panel_bounds"] = [list(rom[offset:offset + 4]) for offset in range(start, end, 4)]
+        metadata["panel_bounds"] = read_panel_bounds(rom, labels[bounds_symbol])
+    if LEVELS in labels:
+        symbols[LEVELS] = labels[LEVELS]
+    else:
+        digest = model.get("manifest_sha256", "")
+        if metadata["schema_version"] != 2 or not DIGEST.fullmatch(digest):
+            raise ValueError("Dynamic carts need panel symbols and an exact state model identity.")
+        metadata["schema_version"] = 3
+        metadata["model_sha256"] = digest
     return metadata
 
 
 def verified_model(rom_path, replay_path, model_path):
     metadata = telemetry_metadata(rom_path, replay_path)
+    return read_verified_model(metadata, replay_path, model_path)
+
+
+def read_verified_model(metadata, replay_path, model_path):
     model = model_path.read_bytes()
     if json.loads(model)["definition_sha256"] != metadata["fsm_sha256"]:
         raise ValueError("The state model needs to match the native replay record.")
+    digest = metadata.get("model_sha256")
+    if digest is None:
+        matches = model == replay_path.with_name("transition-manifest.json").read_bytes()
+    else:
+        matches = hashlib.sha256(model).hexdigest() == digest
+    if not matches:
+        raise ValueError("The state model needs to match the native replay record byte for byte.")
     return model
 
 
@@ -83,8 +125,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if path == "/telemetry.json":
             try:
                 metadata = telemetry_metadata(self.rom, self.replay)
+                read_verified_model(metadata, self.replay, self.model)
             except (OSError, KeyError, TypeError, ValueError):
-                self.send_error(409, "Live graph needs a matching qualified ROM and symbol file")
+                self.send_error(409, "Live graph needs a matching qualified ROM, symbol file and state model")
                 return
             self._respond("application/json", json.dumps(metadata).encode(), include_body)
             return
@@ -131,7 +174,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8769)
+    parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME,
                         help="local GB Studio web export containing js/ and css/")
     parser.add_argument("--rom", type=Path, default=ROM, help="native ROM with .noi linker symbols beside it")

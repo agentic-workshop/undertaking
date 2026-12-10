@@ -7,32 +7,28 @@
 typedef struct {
     uint8_t terrain[WORLD_H][WORLD_W];
     uint8_t buildings[WORLD_H][WORLD_W];
+    uint8_t track[WORLD_H][WORLD_W];
     uint8_t ore[WORLD_H][WORLD_W];
     bool lamps[WORLD_H][WORLD_W];
     bool lit[WORLD_H][WORLD_W];
     uint8_t revisions[WORLD_H];
-    uint8_t floors[WORLD_LEVEL_COUNT];
-    bool chosen[WORLD_LEVEL_COUNT];
     uint8_t shaft;
 } WorldSnapshot;
 
 static void snapshot(WorldSnapshot *result)
 {
-    uint8_t x, y, level;
+    uint8_t x, y;
     memset(result, 0, sizeof *result);
     for (y = 0; y < WORLD_H; ++y) {
         result->revisions[y] = world_row_revision(y);
         for (x = 0; x < WORLD_W; ++x) {
             result->terrain[y][x] = world_terrain(x, y);
             result->buildings[y][x] = world_building(x, y);
+            result->track[y][x] = world_rail_kind(x, y);
             result->ore[y][x] = world_ore_remaining(x, y);
             result->lamps[y][x] = world_has_lamp(x, y);
             result->lit[y][x] = world_is_lit(x, y);
         }
-    }
-    for (level = 0; level < WORLD_LEVEL_COUNT; ++level) {
-        result->floors[level] = world_level_y(level);
-        result->chosen[level] = world_level_chosen(level);
     }
     result->shaft = world_shaft_bottom();
 }
@@ -43,7 +39,12 @@ static void reject(uint8_t x, uint8_t y, BuildingKind kind, uint8_t tech,
     WorldSnapshot before, after;
     uint8_t revision = world_render_revision();
     snapshot(&before);
-    assert(world_place_reason(x, y, kind, tech) == expected);
+    PlacementReason actual = world_place_reason(x, y, kind, tech);
+    if (actual != expected) {
+        fprintf(stderr, "x=%u depth=%u kind=%u: expected %s, got %s\n",
+                x, y, kind, world_reason_text(expected), world_reason_text(actual));
+    }
+    assert(actual == expected);
     assert(world_place(x, y, kind, tech) == expected);
     snapshot(&after);
     assert(memcmp(&before, &after, sizeof before) == 0);
@@ -62,7 +63,7 @@ static void open_drift_to(uint8_t target, uint8_t y)
     int direction = target < SHAFT_X ? -1 : 1;
     int x;
     for (x = (int)SHAFT_X + direction; x != (int)target + direction; x += direction) {
-        if (world_terrain(x, y) == TERRAIN_ROCK) {
+        if (!world_is_gallery_pad(x, y)) {
             assert(world_place(x, y, B_TUNNEL, 0u) == P_OK);
         }
     }
@@ -111,9 +112,9 @@ static void test_placement_guards(void)
     reject(SHAFT_X, level, B_ARMOURED_LIFT, TECH_ARMOURED_LIFT, P_SHAFT);
     reject(SHAFT_X - 1u, WORLD_SURFACE_Y, B_ARMOURED_LIFT, TECH_ARMOURED_LIFT, P_SHAFT);
     reject(WORLD_START_DRILL_X, level, B_DRILL, 0u, P_OCCUPIED);
-    reject(9u, level, B_HEAVY_DRILL, TECH_HEAVY_DRILL, P_OCCUPIED);
-    reject(9u, level, B_ARC, TECH_ARC, P_OCCUPIED);
-    reject(WORLD_START_DRILL_X, level, B_FAST_CART, TECH_FAST_CART, P_OCCUPIED);
+    reject(9u, level, B_HEAVY_DRILL, TECH_HEAVY_DRILL, P_ORE);
+    reject(9u, level, B_ARC, TECH_ARC, P_UPGRADE);
+    reject(WORLD_START_DRILL_X, level, B_FAST_CART, TECH_FAST_CART, P_UPGRADE);
     reject(WORLD_TRUCK_X, WORLD_SURFACE_Y, B_BOILER, 0u, P_OCCUPIED);
     reject(1u, level, B_BOILER, 0u, P_SPACE);
     reject(1u, WORLD_SURFACE_Y - 1u, B_TURRET, 0u, P_SUPPORT);
@@ -126,7 +127,7 @@ static void test_placement_guards(void)
     reject(SHAFT_X + 1u, level, B_DRILL, 0u, P_ORE);
     reject(WORLD_BACKUP_DRILL_X, level, B_DRILL, 0u, P_ROUTE);
     reject(WORLD_BACKUP_DRILL_X + 1u, level, B_RAIL, 0u, P_ROUTE);
-    reject(WORLD_BACKUP_DRILL_X, level, B_RAIL, 0u, P_RESERVED);
+    reject(WORLD_BACKUP_DRILL_X, level, B_RAIL, 0u, P_ROUTE);
     reject(WORLD_BACKUP_DRILL_X, level, B_BOILER, 0u, P_RESERVED);
     reject(SHAFT_X + 1u, level, B_TURRET, 0u, P_RESERVED);
     reject(1u, WORLD_SURFACE_Y, B_CRANE, 0u, P_ROUTE);
@@ -250,6 +251,11 @@ static void test_recovery_and_upgrade(void)
     reject(WORLD_BACKUP_DRILL_X, level, B_LAMP, 0u, P_OCCUPIED);
     assert(world_ore_take(WORLD_BACKUP_DRILL_X, level, 1u) == 1u);
     reject(WORLD_BACKUP_DRILL_X + 1u, level, B_RAIL, 0u, P_ROUTE);
+    assert(world_place(WORLD_BACKUP_DRILL_X, level, B_RAIL, 0u) == P_OK);
+    assert(world_building(WORLD_BACKUP_DRILL_X, level) == B_DRILL);
+    assert(world_has_lamp(WORLD_BACKUP_DRILL_X, level));
+    assert(world_place(WORLD_BACKUP_DRILL_X + 1u, level, B_RAIL, 0u) == P_OK);
+    assert(world_rail_connected(WORLD_BACKUP_DRILL_X + 1u, level));
 
     target = first_right_deposit(deep, 3u);
     sink_to(deep);
@@ -270,6 +276,52 @@ static void test_recovery_and_upgrade(void)
     assert(world_ore_tier(target, deep) == 3u);
 }
 
+static void set_west_plant(uint8_t level)
+{
+    assert(world_place(5u, level, B_BOILER, 0u) == P_OK);
+    assert(world_place(4u, level, B_TURRET, 0u) == P_OK);
+    assert(world_place(4u, level, B_ARC, TECH_ARC) == P_OK);
+}
+
+static void test_layered_rail(void)
+{
+    const uint8_t level = WORLD_FIRST_LEVEL_Y;
+    for (uint8_t track_first = 0u; track_first < 2u; ++track_first) {
+        world_init(0x51a7u);
+        open_drift_to(2u, level);
+        assert(world_place(4u, level, B_LAMP, 0u) == P_OK);
+        if (!track_first) set_west_plant(level);
+        for (uint8_t x = WORLD_START_DRILL_X; x >= 2u; --x) {
+            assert(world_place(x, level, B_RAIL, 0u) == P_OK);
+            assert(world_rail_connected(x, level));
+        }
+        assert(world_place(3u, level, B_FAST_CART, TECH_FAST_CART) == P_OK);
+        if (track_first) set_west_plant(level);
+
+        assert(world_place(2u, level, B_DRILL, 0u) == P_OK);
+        assert(world_drill_connected(2u, level));
+        assert(world_building(2u, level) == B_DRILL && world_rail_kind(2u, level) == B_RAIL);
+        assert(world_building(3u, level) == B_ARC_CAPACITOR && world_rail_kind(3u, level) == B_FAST_CART);
+        assert(world_building(4u, level) == B_ARC && world_rail_kind(4u, level) == B_RAIL);
+        assert(world_building(5u, level) == B_BOILER && world_rail_kind(5u, level) == B_RAIL);
+        assert(world_building(7u, level) == B_DRILL && world_rail_kind(7u, level) == B_RAIL);
+
+        assert(world_place(4u, level, B_FAST_CART, TECH_FAST_CART) == P_OK);
+        assert(world_building(4u, level) == B_ARC && world_rail_kind(4u, level) == B_FAST_CART);
+        assert(world_has_lamp(4u, level) && world_is_lit(2u, level));
+        assert(world_place(7u, level, B_HEAVY_DRILL, TECH_HEAVY_DRILL) == P_OK);
+        assert(world_building(7u, level) == B_HEAVY_DRILL && world_rail_connected(7u, level));
+        reject(7u, level, B_RAIL, 0u, P_OCCUPIED);
+        reject(4u, level, B_FAST_CART, TECH_FAST_CART, P_OCCUPIED);
+        reject(5u, level, B_DRILL, 0u, P_OCCUPIED);
+        reject(3u, level, B_TURRET, 0u, P_OCCUPIED);
+    }
+    assert(world_rail_kind(WORLD_W, level) == B_NONE);
+    assert(world_rail_kind(3u, WORLD_H) == B_NONE);
+    assert(world_rail_kind(SHAFT_X, level) == B_NONE);
+    assert(world_rail_kind(WORLD_START_BOILER_X, WORLD_SURFACE_Y) == B_NONE);
+}
+
 static void test_excavation(void)
 {
     WorldSnapshot before, after;
@@ -283,7 +335,7 @@ static void test_excavation(void)
     reject(SHAFT_X, level - 1u, B_SINK, 0u, P_FRONTIER);
     reject(SHAFT_X, level + 2u, B_SINK, 0u, P_FRONTIER);
     reject(SHAFT_X, level, B_TUNNEL, 0u, P_SHAFT);
-    reject(SHAFT_X + 1u, level + 1u, B_TUNNEL, 0u, P_SPACE);
+    reject(SHAFT_X + 1u, level + 1u, B_TUNNEL, 0u, P_FRONTIER);
     reject(SHAFT_X + 1u, level, B_LAMP, 0u, P_SPACE);
     reject(SHAFT_X, level, B_LAMP, 0u, P_SHAFT);
     reject(WORLD_GALLERY_LEFT - 1u, level, B_TUNNEL, 0u, P_BOUNDS);
@@ -354,45 +406,26 @@ static void test_excavation(void)
     assert(world_terrain(SHAFT_X, WORLD_LAST_LEVEL_Y + 1u) == TERRAIN_ROCK);
 }
 
-static void test_landing_choices(void)
+static void test_arbitrary_work_pads(void)
 {
-    uint8_t nominal_revision, nominal_ore;
     world_init(427u);
-    sink_to(20u);
+    sink_to(24u);
     assert(world_tunnel_frontier(11u, 20u));
-    assert(!world_tunnel_frontier(11u, 24u));
-    assert(!world_level_chosen(1u) && world_level_y(1u) == 24u);
+    assert(world_tunnel_frontier(11u, 24u));
     assert(!world_rail_connected(SHAFT_X, 20u));
-    nominal_revision = world_row_revision(24u);
-    nominal_ore = world_ore_remaining(7u, 24u);
-    assert(world_place(11u, 20u, B_TUNNEL, 0u) == P_OK);
-    assert(world_level_chosen(1u) && world_level_y(1u) == 20u);
-    assert(world_row_revision(24u) == (uint8_t)(nominal_revision + 1u));
-    assert(world_is_service_row(20u) && !world_is_service_row(24u));
-    assert(world_rail_connected(SHAFT_X, 20u));
-    assert(world_place(11u, 20u, B_LAMP, 0u) == P_OK);
-    assert(world_place(11u, 20u, B_RAIL, 0u) == P_OK);
-    assert(world_place(9u, 20u, B_TUNNEL, 0u) == P_OK);
-    assert(!world_is_lit(9u, 20u));
-    assert(world_building(11u, 24u) == B_NONE);
-    assert(!world_building_row(24u));
-    assert(world_building_row(20u)[11u] == B_RAIL);
+
+    assert(world_place(11u, 21u, B_TUNNEL, 0u) == P_OK);
+    assert(world_gallery_open(21u) && !world_gallery_open(24u));
+    assert(world_tunnel_frontier(11u, 24u));
+    assert(world_rail_connected(SHAFT_X, 21u));
+    assert(world_place(11u, 21u, B_LAMP, 0u) == P_OK);
+    assert(world_place(11u, 21u, B_RAIL, 0u) == P_OK);
+    assert(world_place(9u, 22u, B_TUNNEL, 0u) == P_OK);
+    assert(!world_is_lit(9u, 22u));
     assert(!world_has_lamp(11u, 24u));
+    assert(world_building(11u, 24u) == B_NONE);
+    assert(world_building(11u, 21u) == B_RAIL);
     assert(world_ore_take(7u, 24u, 1u) == 0u);
-    assert(world_ore_remaining(7u, 24u) == nominal_ore);
-
-    sink_to(40u);
-    assert(world_tunnel_frontier(9u, 36u) && world_tunnel_frontier(9u, 40u));
-    assert(!world_level_chosen(2u));
-    assert(world_place(9u, 40u, B_TUNNEL, 0u) == P_OK);
-    assert(world_level_y(2u) == 40u && world_level_chosen(2u));
-    reject(9u, 36u, B_TUNNEL, 0u, P_STATION);
-    reject(11u, 24u, B_TUNNEL, 0u, P_STATION);
-    assert(!world_rail_connected(SHAFT_X, 24u));
-
-    sink_to(52u);
-    assert(world_place(11u, 52u, B_TUNNEL, 0u) == P_OK);
-    assert(world_level_y(3u) == 52u && world_level_y(2u) == 40u);
 }
 
 int main(void)
@@ -401,12 +434,13 @@ int main(void)
     test_placement_guards();
     test_arc_footprint();
     test_recovery_and_upgrade();
+    test_layered_rail();
     test_excavation();
-    test_landing_choices();
-    for (reason = P_OK; reason <= P_STATION; ++reason) {
+    test_arbitrary_work_pads();
+    for (reason = P_OK; reason <= P_TUNNEL_FLOOR; ++reason) {
         assert(world_reason_text(reason)[0] != '\0');
     }
     assert(strcmp(world_reason_text(255u), "INVALID") == 0);
-    puts("placement: frontier, landing, lamp, routing, recovery and upgrade checks passed");
+    puts("placement: frontier, working pads, lamp, routing, recovery and upgrade checks passed");
     return 0;
 }

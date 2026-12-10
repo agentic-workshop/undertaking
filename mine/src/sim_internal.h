@@ -10,16 +10,19 @@ uint8_t sim_can_spend(uint8_t cost);
 void sim_spend(uint8_t cost);
 void sim_record_sale(uint8_t load, uint8_t tier);
 
-void sim_freight_init(void);
-void sim_freight_sync_landing(uint8_t y);
-void sim_freight_tick(void);
-uint8_t sim_freight_wants_lift(void);
-uint8_t sim_freight_wants_crane(void);
-uint8_t sim_freight_wants_crew(void);
+void sim_freight_init(void) MINE_BANKED;
+void sim_freight_tick(void) MINE_BANKED;
+uint8_t sim_freight_wants_lift(void) MINE_BANKED;
+uint8_t sim_freight_wants_crane(void) MINE_BANKED;
+uint8_t sim_freight_wants_crew(void) MINE_BANKED;
+uint8_t sim_freight_drill_busy(uint8_t slot) MINE_BANKED;
+void sim_freight_remove_drill(uint8_t slot) MINE_BANKED;
 
-void sim_combat_init(uint16_t seed);
-void sim_threat_tick(void);
-uint8_t sim_defence_wants_power(const SimMachine *machine);
-void sim_defence_tick(SimMachine *machine);
+void sim_combat_init(uint16_t seed) MINE_BANKED;
+void sim_combat_remove_machine(uint8_t slot) MINE_BANKED;
+void sim_threat_tick(void) MINE_BANKED;
+uint8_t sim_defence_wants_power(const SimMachine *machine) MINE_BANKED;
+void sim_defence_reset(SimMachine *machine) MINE_BANKED;
+void sim_defence_tick(SimMachine *machine) MINE_BANKED;
 
 #endif

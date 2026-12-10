@@ -13,7 +13,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFINITION = ROOT / "mine/src/fsm.def"
-GRAPH = ROOT / "references/mine-panels-state-machine.md"
+SETTLEMENT = ROOT / "mine/src/settlement.h"
+GRAPH = ROOT / "references/mine-enrichment-state-machine.md"
 ROW = re.compile(r"^MINE_([A-Z_]+)\((.*)\)$")
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z_0-9]*$")
 
@@ -197,7 +198,20 @@ def validate_machine(machine, enum_ids, all_edges):
         require(exits or states[state].terminal, f"nonterminal state has no exits: {state}")
 
 
-def render(model):
+def settlement_projection(source):
+    constants = {name: int(raw) for name, raw in re.findall(r"\bSETTLEMENT_([A-Z_]+)\s*=\s*(\d+)\b", source)}
+    return {
+        "source": "mine/src/settlement.h",
+        "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+        "states": {name.lower(): constants[name] for name in ("CAMP", "WORKSHOP", "TOWN")},
+        "workshop_revenue": constants["WORKSHOP_REVENUE"],
+        "town_revenue": constants["TOWN_REVENUE"],
+        "town_boilers": constants["TOWN_BOILERS"],
+        "light_ticks": constants["LIGHT_TICKS"],
+    }
+
+
+def render(model, settlement):
     lines = [
         "# Mine runtime state machines",
         "",
@@ -242,6 +256,20 @@ def render(model):
                       "| --- | --- | --- | --- |"))
         for edge in machine.edges:
             lines.append(f"| `{edge.id}` | `{edge.event}` | {edge.guard} | {edge.outcome} |")
+    lines.extend(("", "## Surface settlement", "",
+                  "The renderer derives this stage from shipped revenue, acquired research and installed boilers.",
+                  "It updates when the surface is visible. The current shift retains Town once built.",
+                  "The stage and cutoffs come from [settlement.h](../mine/src/settlement.h).", "",
+                  "```mermaid", "stateDiagram-v2",
+                  "    [*] --> Camp",
+                  f"    Camp --> Workshop: ${settlement['workshop_revenue']} in ore sales and one research",
+                  "    Camp --> Town: First surface view after the town conditions are met",
+                  f"    Workshop --> Town: ${settlement['town_revenue']} in ore sales, two research advances and {settlement['town_boilers']} boilers",
+                  "    Workshop --> Camp: New shift",
+                  "    Town --> Camp: New shift",
+                  "```", "",
+                  f"Surface daylight cycles through four phases every {settlement['light_ticks']} simulation ticks. "
+                  "A menu freezes the cycle. Deep views restore the underground rock palette."))
     return "\n".join(lines) + "\n"
 
 
@@ -342,16 +370,17 @@ def main():
     try:
         source = DEFINITION.read_text(encoding="utf-8")
         model = load_definition(source)
+        settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
         if args.self_test:
             self_test(source)
             print("Model checker fixtures passed")
         if args.write:
-            GRAPH.write_text(render(model), encoding="utf-8")
+            GRAPH.write_text(render(model, settlement), encoding="utf-8")
         if args.check:
-            require(GRAPH.read_text(encoding="utf-8") == render(model), "state machine graph is stale")
+            require(GRAPH.read_text(encoding="utf-8") == render(model, settlement), "state machine graph is stale")
         if args.manifest:
             manifest = {"schema_version": 1, "definition_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
-                        **asdict(model)}
+                        **asdict(model), "presentation": {"settlement": settlement}}
             args.manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if args.trace:
             records, rejected, observed, missing = trace_matches(model, args.trace.read_text(encoding="utf-8"))
@@ -362,7 +391,7 @@ def main():
             require(not args.require_all or not missing, "trace does not cover every modeled edge")
         print(f"Validated {len(model.machines)} machines and {sum(len(m.edges) for m in model.machines.values())} transition IDs")
         return 0
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError) as error:
         print(f"FSM model check failed: {error}", file=sys.stderr)
         return 1
 

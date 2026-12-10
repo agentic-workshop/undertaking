@@ -1,0 +1,84 @@
+{
+  "feature_id": "ONO-022",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "source_base_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "rom_sha256": "bfeb1caedf37601e3855d4db62092af8ff1e78289eb5defa3eab485c84f8d308",
+  "noi_sha256": "ab89d7207ae95e1cd2b23456c6bb8ba019ec1527c2086842ba9c6582a9b87073",
+  "target": "64 KiB CGB-only MBC5, no external RAM",
+  "coverage": {
+    "branches": {
+      "count": 2592,
+      "covered": 2412
+    },
+    "lines": {
+      "count": 3503,
+      "covered": 3468
+    }
+  },
+  "native_checkpoints": 17,
+  "native_captures": 25,
+  "stress": {
+    "full_machine_count": 24,
+    "live_enemy_count": 3,
+    "cart_loads": [
+      2,
+      6,
+      0,
+      0
+    ],
+    "lift_load": 6,
+    "tick_p95_lcd_frames": 18,
+    "max_input_response_lcd_frames": 5,
+    "oam_peak": 18,
+    "scanline_peak": 10,
+    "sampled_vram_mode3_writes": 0,
+    "fixed_wram_margin_bytes": 288,
+    "sampled_stack_margin_bytes": 3979
+  },
+  "review_evidence": "acceptance/mine-enrichment/art/README.md",
+  "source_sha256": {
+    "mine/assets/enrichment-sprites.txt": "c5f3aea9af3e238df73935e98fce74125da15f75e14a0f26d8d761c2e37d2e8f",
+    "mine/assets/enrichment-terrain.txt": "70651c5a7279c7805c1a58443645d5aa0b93b0779c91fef850ff077e8d7fabca",
+    "mine/assets/palettes.txt": "f586d3a69536c8a029f588b5090fe95a4e33d65f0e103ff3fe5c5843435ce645",
+    "mine/assets/sprites.txt": "61fbe16d4deb052aaa5c94aafb28f1e843c7fa228ace75a6271314df68206014",
+    "mine/assets/terrain.txt": "bad90b2f02809442eadb573a700330d1636b6259a85e86655949f150732d14fd",
+    "mine/src/art_assets.c": "eaf4cccc2214ed680cc12d669a30cec5ab171ffaaaaaee02a99e16d2d67bdb1c",
+    "mine/src/art_assets.h": "68b2367aca5b7daa53367dd1d52b1f712ff8245fd1d616811789379cb03c73ca",
+    "mine/src/hal.c": "f3439110e4cc3b4a66e6192bad1280dacf48edf97199644615848f62e8b92137",
+    "mine/src/render.c": "3d5c829b1a928ad2168129838615dc3824e5401e0909a01a0a280f42967971a0",
+    "mine/src/settlement.c": "425b1f079fb46e16dd2b6e4ade4dad4de1c0623e946d5a4641f9ea18f97d6a6c",
+    "mine/src/settlement.h": "c95a45987a1af78b5990e3e2fc98fecca10fdb39bebf0d7251a7329d12516fa4",
+    "mine/src/settlement_art.c": "deb54a9aad300cc88ec76a286efc142c59d2e328415038ff0f3855ddb0530ddf",
+    "mine/src/settlement_art.h": "406b09ddaa5b733aa1ca4262b5dab71c6f82aeeebeded579d19e6ab541c9190f",
+    "mine/tests/art/capture.c": "0e2d549d81311d7787d88516e25000fcc7275caf55acca59b22d1f13c1f4b296",
+    "mine/tests/render_test.c": "d8fe4282ebd224bdb9db79ee5bae709cc65975607a9cd276006a5ce2335f243b",
+    "mine/tests/settlement_test.c": "f6a636cf60924e9e4f2ef8e29af1fc3882a4b20be309f14655a70e85380e198d",
+    "mine/tools/art/capture.py": "8225fd540e690a5c358dc03bfab17dd69497933ff4c71d9d5f597be922ca4081",
+    "mine/tools/art/export.py": "29e3c212929cb9c32d6ef67d3e78aa3293069ff55fbd236629f04cc6efc3ac6f",
+    "mine/tools/art/settlement.py": "4ec5aec5b884eeb7cd296d21f18644d9e67a58d1a5f6c0a10fe8f821959ff9a6",
+    "mine/tools/replay/enrichment.py": "6758e3d8f173ce7fc7e55ff23af097502516e235c9296372bd5b10f3674701ef",
+    "mine/tools/replay/enrichment_art.py": "fb1a219002d48421cf2aa5c22e366abf97b5f8970b7ce855e34a50669a485a6c"
+  },
+  "evidence_sha256": {
+    "acceptance/mine-enrichment/art/README.md": "5ed607e25584b94998de9d347a2a33909645dbea1d9bde7e284d491f22e1f826",
+    "acceptance/mine-enrichment/coverage/archive.json": "2953ae517d1fdecc0dd8f83b7d3e73e02f8b732bb5db832730c702ab61b04120",
+    "acceptance/mine-enrichment/coverage/gate.json": "526bb87aea2fc86c2421e20979ecc2c037f5b868c159dfdded8be4e6a4a6c7dd",
+    "acceptance/mine-enrichment/coverage/inputs.json": "da085b3771269bfa030a2183926378b3e99d089bf394361281a5b8059176c54c",
+    "acceptance/mine-enrichment/features/living-strata/feature-results.json": "dc1af983c3ce9e47cf53f0bbaa1404042844a15077f1add1ba1f684cc9b0a838",
+    "acceptance/mine-enrichment/features/living-strata/independent-input-verification.json": "b19e1eb51346e5533e6b5d79ad2e02306d98546a5f1bfb4522639c27cee2a561",
+    "acceptance/mine-enrichment/features/living-strata/native-contact-sheet.png": "e6de102ee4935d0ea86958b399857aa84180a2ed50459b57c132d780d1f3c048",
+    "acceptance/mine-enrichment/features/living-strata/native-replay.json": "65961f4f76ff7a071767aa03f5d742b30524920a37726599b45e57668aaa94da",
+    "acceptance/mine-enrichment/features/living-strata/transition-manifest.json": "b76c9648a2e80d7f4333fbebce82a197d023e07b8f7bf262291360f7c27bee5a",
+    "acceptance/mine-enrichment/integration/native-replay.json": "6ee900b622061cb49bfc1f51ef98f570132a046ae7d2000e406d2ed971b07a75",
+    "acceptance/mine-enrichment/integration/rom-identity.json": "f37b0ed71023d5a1a963df10f00d1e1260919def0a0cabc16c5606d75e0b31c1",
+    "acceptance/mine-enrichment/stress/stress-results.json": "bbc2149dc989d870eeb49426dc86b909ef8091179a0b140ef817ca5f3ea34027",
+    "acceptance/mine-enrichment/surface/sources.json": "2ff8a4b42e6ff6d8fb2204b022ced489df7d36019c48ebd867337f1c1500330f",
+    "acceptance/mine-enrichment/surface/winding-yard.png": "7180923ee08c7fb68485c4d4cbc3d6ed62f49d33d2ef8a542eb3eeef3a0b60bf",
+    "acceptance/mine-enrichment/coverage/README.md": "cff112ad4bb77222a90727ab44bef4922e01604207b9cec24b4a80d33da5daa1",
+    "acceptance/mine-enrichment/measurement/ONO-022-final.json": "7933c506e742282570097e97ad93192548a1bea1fc98106311e9ed6d731f45cc"
+  },
+  "reviewer": "Independent procedural art and native evidence reviewer (art_design_qa)",
+  "verdict": "accepted",
+  "review": "Exact visual, input, coverage and full-workload evidence passes. Art selection replays the same seed, the settlement and anchored motion preserve readable field interactions, and all native budget and restored panel checks pass."
+}

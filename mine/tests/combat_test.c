@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include "fsm.h"
-#include "sim.h"
+#include "sim_internal.h"
 
 typedef struct {
     unsigned long hash;
@@ -18,6 +18,258 @@ static void sink_to(uint8_t depth)
     while (world_shaft_bottom() < depth) {
         assert(sim_build(SHAFT_X, world_shaft_bottom(), B_SINK) == P_OK);
     }
+}
+
+static SimMachine *fixture_machine(uint8_t x, uint8_t y)
+{
+    const SimMachine *machine = sim_machine_at(x, y);
+
+    assert(machine);
+    return &mine_sim.machines[machine - mine_sim.machines];
+}
+
+static uint8_t machine_slot(const SimMachine *machine)
+{
+    return (uint8_t)(machine - mine_sim.machines);
+}
+
+static SimMachine *build_boiler(uint8_t x, uint8_t y)
+{
+    if (y != WORLD_SURFACE_Y) {
+        uint8_t side = x < SHAFT_X;
+        uint8_t cell = side ? SHAFT_X - 1u : SHAFT_X + 1u;
+
+        sink_to(y);
+        for (;;) {
+            if (world_tunnel_frontier(cell, y)) assert(sim_build(cell, y, B_TUNNEL) == P_OK);
+            if (cell == x) break;
+            cell = side ? cell - 1u : cell + 1u;
+        }
+        if (!world_is_lit(x, y)) assert(sim_build(x, y, B_LAMP) == P_OK);
+    }
+    assert(sim_build(x, y, B_BOILER) == P_OK);
+    return fixture_machine(x, y);
+}
+
+static void compare_boiler_dispatch(uint8_t surface, uint8_t demand)
+{
+    SimMachine *starter, *added;
+    uint16_t paid;
+
+    sim_init(427);
+    mine_sim.cash = 1000;
+    starter = fixture_machine(WORLD_START_BOILER_X, WORLD_SURFACE_Y);
+    added = surface ? build_boiler(6u, WORLD_SURFACE_Y) : build_boiler(13u, WORLD_FIRST_LEVEL_Y);
+    if (surface) {
+        assert(sim_build(11u, WORLD_FIRST_LEVEL_Y, B_TUNNEL) == P_OK);
+        assert(sim_build(12u, WORLD_FIRST_LEVEL_Y, B_TUNNEL) == P_OK);
+        assert(sim_build(11u, WORLD_FIRST_LEVEL_Y, B_LAMP) == P_OK);
+    }
+    assert(sim_build(11u, WORLD_FIRST_LEVEL_Y, B_RAIL) == P_OK);
+    assert(sim_build(12u, WORLD_FIRST_LEVEL_Y, B_DRILL) == P_OK);
+    if (demand == 10u) {
+        assert(sim_build(SHAFT_X - 1u, WORLD_SURFACE_Y, B_CRANE) == P_OK);
+    } else {
+        assert(sim_research(SIM_EXTRACTION) == P_OK);
+        assert(sim_build(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y, B_HEAVY_DRILL) == P_OK);
+    }
+    sim_tick_with_utilities(1, 0);
+    assert(mine_sim.demand == (demand == 10u ? 4u : 5u) && mine_sim.power == 8u);
+    assert(starter->powered && !added->powered && mine_sim.fuel_paid == 2u);
+
+    /* Hold an unloading lift to compare the same composition of demands. */
+    mine_sim.lift.phase = MINE_FREIGHT_UNLOADING;
+    mine_sim.lift.load = SIM_CART_CAPACITY;
+    mine_sim.lift.tier = 1u;
+    starter->timer = 0;
+    paid = mine_sim.fuel_paid;
+    sim_tick_with_utilities(1, 0);
+    assert(mine_sim.demand == demand && mine_sim.power == (surface ? 16u : 10u));
+    assert(added->powered && added->timer == 31u && starter->powered == surface);
+    assert(mine_sim.fuel_paid - paid == (surface ? 4 : 2));
+    assert(mine_sim.lift.load == SIM_CART_CAPACITY);
+    printf("Boiler peak location=%s demand=%u supply=%u fuel_charge=%u\n",
+           surface ? "surface" : "gallery", demand, mine_sim.power, mine_sim.fuel_paid - paid);
+
+    if (surface) {
+        /* A second boiler cannot spend the reserve on a new coal charge. */
+        mine_sim.cash = SIM_CASH_RESERVE;
+        added->timer = 0;
+    } else {
+        /* Losing the efficient boiler switches back to the essential surface plant. */
+        mine_sim.cash = 0;
+        added->hp = 0;
+    }
+    sim_tick_with_utilities(1, 0);
+    assert(mine_sim.demand == demand && mine_sim.power == 8u);
+    assert(starter->powered && !added->powered && mine_sim.lift.load == SIM_CART_CAPACITY);
+    assert((mine_sim.powered & (SIM_POWER_LIFT | SIM_POWER_CRANE | SIM_POWER_DRILL)) ==
+           (SIM_POWER_LIFT | SIM_POWER_CRANE | SIM_POWER_DRILL));
+    assert(mine_sim.cash == (surface ? SIM_CASH_RESERVE : 0u));
+    assert(mine_sim.debt == (surface ? 0u : 2u));
+}
+
+static void boiler_dispatch(void)
+{
+    compare_boiler_dispatch(0, 9);
+    compare_boiler_dispatch(1, 9);
+    compare_boiler_dispatch(0, 10);
+    compare_boiler_dispatch(1, 10);
+}
+
+static SimEnemy *fixture_enemy(uint8_t x, uint8_t y, uint8_t phase, uint8_t target)
+{
+    SimEnemy *enemy = &mine_sim.enemies[0];
+
+    *enemy = (SimEnemy){
+        .x = x, .y = y, .kind = SIM_THREAT_FUNGUS, .hp = 6u, .timer = 1u,
+        .phase = phase, .target = target
+    };
+    return enemy;
+}
+
+static void boiler_preference(void)
+{
+    const uint8_t y = 24u;
+    SimMachine *first, *second, *far, *pilot;
+    SimEnemy *enemy;
+
+    sim_init(427);
+    mine_sim.cash = 1000;
+    first = build_boiler(13u, y);
+    second = build_boiler(7u, y);
+    far = build_boiler(17u, y);
+    sink_to(y + WORLD_SINK_STEP);
+    pilot = fixture_machine(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y);
+    first->powered = second->powered = far->powered = 1u;
+
+    enemy = fixture_enemy(SHAFT_X, y, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(first));
+
+    enemy = fixture_enemy(SHAFT_X - 1u, y, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(second));
+
+    first->powered = 0;
+    second->hp = 0;
+    enemy = fixture_enemy(SHAFT_X, y, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(pilot));
+
+    enemy = fixture_enemy(SHAFT_X + 1u, y, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(far));
+
+    first->powered = 1u;
+    mine_sim.steam_service = 0;
+    enemy = fixture_enemy(SHAFT_X, y, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(pilot));
+
+    mine_sim.steam_service = 1u;
+    enemy = fixture_enemy(SHAFT_X, y + 1u, MINE_THREAT_ENTERING, 0);
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(pilot));
+
+    enemy = fixture_enemy(SHAFT_X, y + 1u, MINE_THREAT_ADVANCING, machine_slot(pilot));
+    sim_threat_tick();
+    assert(enemy->y == y && enemy->target == machine_slot(first));
+    mine_sim.steam_service = 0;
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(first));
+    first->hp = 0;
+    sim_threat_tick();
+    assert(enemy->target == machine_slot(pilot));
+    puts("Boiler preference: row-specific diversion, nearest and ties, six-tile boundary, cut and retarget");
+}
+
+static void boiler_junctions(void)
+{
+    const uint8_t upper = 18u;
+    const uint8_t lower = 22u;
+    SimMachine *reachable, *setback;
+    SimEnemy *enemy;
+    uint8_t pilot;
+    unsigned ticks;
+
+    sim_init(427);
+    mine_sim.cash = 1000;
+    reachable = build_boiler(SHAFT_X + 1u, upper);
+    setback = build_boiler(SHAFT_X + 7u, lower);
+    reachable->powered = setback->powered = 1u;
+    sink_to(lower + WORLD_SINK_STEP);
+    pilot = machine_slot(fixture_machine(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y));
+    enemy = fixture_enemy(SHAFT_X, lower + 1u, MINE_THREAT_ADVANCING, pilot);
+
+    sim_threat_tick();
+    assert(enemy->y == lower && enemy->target == pilot);
+    for (ticks = 0; ticks < 30u && enemy->y > upper; ++ticks) sim_threat_tick();
+    assert(enemy->y == upper && enemy->x == SHAFT_X);
+    assert(enemy->target == machine_slot(reachable) && enemy->phase == MINE_THREAT_ATTACKING);
+    puts("Hostile passed the out-of-range boiler at row 22 and diverted at row 18");
+}
+
+static void protect_boiler(void)
+{
+    const uint8_t y = 24u;
+    const uint8_t x = SHAFT_X + 3u;
+    SimMachine *boiler;
+    SimEnemy *enemy;
+    unsigned ticks;
+
+    sim_init(427);
+    mine_sim.cash = 1000;
+    boiler = build_boiler(x, y);
+    assert(sim_build(x - 1u, y, B_TURRET) == P_OK);
+    fixture_machine(WORLD_START_BOILER_X, WORLD_SURFACE_Y)->hp = 0u;
+    enemy = fixture_enemy(SHAFT_X, y, MINE_THREAT_ENTERING, 0);
+    sim_tick();
+    assert(enemy->target == machine_slot(boiler));
+    assert(boiler->powered && (mine_sim.powered & SIM_POWER_DEFENCE));
+    for (ticks = 0; ticks < 100u && enemy->hp; ++ticks) sim_tick();
+    assert(!enemy->hp && boiler->hp && boiler->powered);
+    printf("Powered turret preserved exposed boiler at %u/%u HP\n", boiler->hp, boiler->max_hp);
+}
+
+static void boiler_repair(void)
+{
+    const uint8_t y = WORLD_FIRST_LEVEL_Y;
+    const uint8_t x = SHAFT_X + 3u;
+    SimMachine *boiler;
+    SimEnemy *enemy;
+    SimLift held;
+    unsigned ticks;
+
+    sim_init(427);
+    mine_sim.cash = 1000;
+    boiler = build_boiler(x, y);
+    /* Controlled upstream fault: remove the starter plant before the first load. */
+    fixture_machine(WORLD_START_BOILER_X, WORLD_SURFACE_Y)->hp = 0;
+    for (ticks = 0; ticks < 140u && !mine_sim.lift.load; ++ticks) sim_tick();
+    assert(mine_sim.lift.load == SIM_CART_CAPACITY && mine_sim.lift.tier == 1u);
+    assert(boiler->powered && mine_sim.power == 10u);
+
+    held = mine_sim.lift;
+    enemy = fixture_enemy(x - 1u, y, MINE_THREAT_ENTERING, 0);
+    /* Hold the carrier while the unopposed hostile disables its live plant. */
+    for (ticks = 0; ticks < 120u && boiler->hp; ++ticks) sim_tick_with_utilities(1, 0);
+    assert(!boiler->hp && enemy->phase == MINE_THREAT_RETREATING);
+    assert(sim_repair_cost(x, y) == 10u);
+    sim_tick();
+    assert(!mine_sim.power && !(mine_sim.powered & SIM_POWER_LIFT));
+    assert(mine_sim.lift.load == held.load && mine_sim.lift.y == held.y);
+    assert(mine_sim.lift.timer == held.timer && mine_sim.lift.phase == held.phase);
+    assert(!mine_sim.sold && !mine_sim.revenue);
+
+    mine_sim.cash = 0;
+    assert(sim_repair(x, y) == P_OK && mine_sim.debt == 10u);
+    assert(boiler->hp == boiler->max_hp);
+    for (ticks = 0; ticks < 100u && !mine_sim.sold; ++ticks) sim_tick();
+    assert(mine_sim.sold == held.load && mine_sim.revenue == held.load * sim_ore_price(held.tier));
+    assert(!mine_sim.debt && mine_sim.power == 10u);
+    printf("Boiler disabled: %u held ore sold for %u after a 10-credit repair\n",
+           mine_sim.sold, mine_sim.revenue);
 }
 
 static void starter_invasion(void)
@@ -230,6 +482,11 @@ int main(void)
     unsigned kill_normal, kill_arc;
 
     starter_invasion();
+    boiler_dispatch();
+    boiler_preference();
+    boiler_junctions();
+    protect_boiler();
+    boiler_repair();
     printf("Undefended first spawn %u, drill shutdown %u, lift shutdown %u, max threats %u, species %02x, phases %02x\n",
            first.first_spawn, first.drill_shutdown, first.lift_shutdown, first.maximum_active, first.species, first.phases);
     assert(first.hash == repeat.hash && first.hash != alternate.hash);

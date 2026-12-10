@@ -1,0 +1,186 @@
+{
+  "feature_id": "ONO-024",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "review_status": "accepted for node qualification",
+  "specification": "references/enrichment/minerals.md",
+  "host": {
+    "result": "pass",
+    "compiler_flags": [
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-DMINE_HOST=1"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "suite_entry_point": "make -C mine coverage",
+    "exhaustive_sweep": "Run the minerals_test host executable with --sweep.",
+    "sweep_seeds": 65536,
+    "maximum_foxfire_per_seed": 2,
+    "maximum_deposit_stock": 127,
+    "maximum_gross_value": 41238,
+    "geology_coverage": {
+      "lines": [
+        139,
+        139
+      ],
+      "branch_outcomes": [
+        104,
+        104
+      ]
+    },
+    "first_strokes": [
+      {
+        "seed": 2,
+        "pad": [
+          12,
+          56
+        ],
+        "mineral": "Violet ore",
+        "grade": 3,
+        "running_ticks": 14,
+        "units": 3
+      },
+      {
+        "seed": 58,
+        "pad": [
+          12,
+          56
+        ],
+        "mineral": "Foxfire",
+        "grade": 3,
+        "running_ticks": 16,
+        "units": 3
+      },
+      {
+        "seed": 3,
+        "pad": [
+          13,
+          29
+        ],
+        "mineral": "Cleavable Copper",
+        "grade": 2,
+        "running_ticks": 14,
+        "units": 4
+      }
+    ],
+    "depleted_deliveries": [
+      {
+        "seed": 3,
+        "pad": [
+          13,
+          29
+        ],
+        "grade": 2,
+        "units": 23,
+        "gross_sales": 184
+      },
+      {
+        "seed": 3,
+        "pad": [
+          12,
+          54
+        ],
+        "grade": 3,
+        "units": 34,
+        "gross_sales": 408
+      }
+    ],
+    "recovery_rows": [
+      {
+        "depth": 8,
+        "first_restored_sale_tick": 576,
+        "suite": "mine/tests/sim_test.c"
+      },
+      {
+        "depth": 9,
+        "first_restored_sale_tick": 582,
+        "suite": "mine/tests/scenarios/economy_paths_test.c"
+      },
+      {
+        "depth": 10,
+        "first_restored_sale_tick": 586,
+        "suite": "mine/tests/scenarios/economy_paths_test.c"
+      }
+    ],
+    "effects_checked": "Equipment and grade restrictions, paid installation, a one-tick stopped steam supply, stock and buffer clamps, conserved grade-specific custody in five holders, truck-only revenue, depletion dirty-row revision, menu pause, bank-one glint and restored static frame.",
+    "archived_lane_checkpoint": {
+      "path": "acceptance/mine-enrichment/measurement/ONO-024.json",
+      "sha256": "af4d06095d6879329f92448f7b3bdabbb47a3816776b72a8d3c1a4565d3f1700",
+      "source_revision_sha256": "443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031",
+      "branches": {
+        "count": 2454,
+        "covered": 2296,
+        "display_percentage": "93.56%"
+      },
+      "lines": {
+        "count": 3309,
+        "covered": 3276,
+        "display_percentage": "99.00%"
+      },
+      "passed": true,
+      "passing_executables": 22,
+      "threshold_percent_each": 90
+    },
+    "independent_executable_checks": [
+      "mine/tests/minerals_test.c with and without --sweep",
+      "mine/tests/sim_test.c",
+      "mine/tests/scenarios/economy_paths_test.c"
+    ]
+  },
+  "focused_runtime_sha256": {
+    "mine/src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "mine/src/minerals.h": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+    "mine/tests/minerals_test.c": "bf7aa6a9f5bc27271120b06f455ff5b5d309003d5a29f277dccaf24a54ff4386"
+  },
+  "reviewer": "Codex runtime_review",
+  "review_summary": "Independent source, host and exact development-ROM review passed for the mineral node. Final integrated replay and stress qualification are ONO-032.",
+  "native_node": {
+    "result": "pass",
+    "scope": "Development cartridge exact native replay for ONO-024. ONO-032 performs the integrated cartridge's performance and replay qualification.",
+    "command": "python mine/tools/replay/enrichment.py --rom {archived_rom} --expected-sha256 {rom_sha256} --feature minerals --out {output}",
+    "emulator": "2.7.0",
+    "rom_sha256": "93e03d6f1f29842640f6fa16afe4447b00cfade73484ce6b3794d8ef18dda0f4",
+    "noi_sha256": "db50c982b1d5493d00ed0cf8f67573d368c700ab26318fb61f07f747f86d47ff",
+    "input_record_sha256": "b8482e67b617c0ea0a50328db80d471d1afa4ed3b78c23772851b3ba6739e720",
+    "frames_replayed_with_zero_emulator_memory_writes": 41220,
+    "native_160_by_144_captures": 17,
+    "same_state_checkpoints": 31,
+    "cleavable_sale_units": [
+      6,
+      6,
+      6,
+      5
+    ],
+    "cleavable_gross_sales": 184,
+    "foxfire_and_ordinary_violet_each": {
+      "units_in_first_sale": 6,
+      "grade": 3,
+      "gross_sale": 72
+    },
+    "glint_check": "One tick in eight, paused at tick 25. Static, glint and restored patterns retain map tile 7 in bank one. The 32 sampled pattern writes were 16 bytes per phase change in accessible LCD modes 0 and 2. The eight sampled ticks caused zero scene-map writes.",
+    "sampled_limits": {
+      "rom_bytes": 65536,
+      "fixed_wram_bytes_free": 412,
+      "sampled_stack_bytes_above_bank_boundary": 3977,
+      "peak_oam_sprites": 9,
+      "peak_scanline_sprites": 5,
+      "active_interval_p95_lcd_frames": 16,
+      "first_visible_pixel_change_lcd_frames_max": 5,
+      "complete_matching_panel_frame_lcd_frames_max": 12,
+      "complete_matching_panel_frame_measurement": "Includes the animation. The broader integrated response and maximum workload tests remain in ONO-032."
+    },
+    "evidence_sha256": {
+      "acceptance/mine-enrichment/minerals/native/manifest.json": "369ce647272abf1d3dc28cae268c176ea12c337312415fde9c98395f023fe152",
+      "acceptance/mine-enrichment/minerals/native/feature-results.json": "6de6fbb1e3140f991207e835b0432a3300337c314504c5ee6555a82af767ebbb",
+      "acceptance/mine-enrichment/minerals/native/independent-input-verification.json": "f22191f4db3fb9c3a96637adab1fecb30014ee5b8c3e073827235193279eed2e",
+      "acceptance/mine-enrichment/minerals/native/native-replay.json.gz": "cba81e5fdb86b3506f71b5ced9529960d6af75b0d04fd08549282c216d40c68f",
+      "acceptance/mine-enrichment/minerals/native/native-contact-sheet.png": "e6b902e5a48717dae9cdd168436e2b68215577329b6a0aea7d7c33d51559cc79"
+    }
+  }
+}

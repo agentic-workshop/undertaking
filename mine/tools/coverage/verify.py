@@ -12,6 +12,11 @@ import tempfile
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
 EVIDENCE = ROOT / "build/coverage-checks"
+REQUIRED_CHECKS = {
+    "low-branch-coverage", "low-line-coverage", "unlisted-runtime", "missing-runtime",
+    "steam-distribution-mutation", "shaft-debit-mutation", "panel-skipped-phase-mutation",
+    "tunnel-missing-roof-mutation", "defence-short-flight-mutation",
+}
 
 
 def stage_runner(target):
@@ -60,34 +65,18 @@ def threshold_fixture(target):
     return raw
 
 
-def scenario_mutation(target, fixture, source_file, original, changed, name, expected):
-    scripts = stage_runner(target)
-    shutil.copytree(ROOT / "src", target / "src")
-    shutil.copytree(ROOT / "tests/host", target / "tests/host")
-    (target / "tests/scenarios").mkdir()
-    scenario = f"tests/scenarios/{fixture}"
-    for path in (scenario, "tests/scenarios/scenario_checks.h"):
-        shutil.copy2(ROOT / path, target / path)
-    inventory = json.loads((TOOLS / "inventory.json").read_text())
-    inventory["scenarios"] = [scenario]
-    (scripts / "inventory.json").write_text(json.dumps(inventory))
-    path = target / source_file
-    source = path.read_text()
-    if source.count(original) != 1:
-        raise RuntimeError(f"review and update {name} for {source_file}")
-    path.write_text(source.replace(original, changed))
-    verdict = run_rejection(target, name, expected)
-    return {"source": source_file, "before": original, "after": changed, "verdict": verdict}
-
-
-def host_mutation(target, source_file, original, changed, name, expected):
+def runtime_mutation(target, fixture, source_file, original, changed, name, expected):
     scripts = stage_runner(target)
     shutil.copytree(ROOT / "src", target / "src")
     shutil.copytree(ROOT / "tests/host", target / "tests/host",
                     ignore=shutil.ignore_patterns("*_test.c"))
-    shutil.copy2(ROOT / "tests/host/panel_model_test.c", target / "tests/host/panel_model_test.c")
-    shutil.copytree(ROOT / "tests/scenarios", target / "tests/scenarios")
-    shutil.copy2(TOOLS / "inventory.json", scripts / "inventory.json")
+    scenario = fixture if fixture.startswith("tests/scenarios/") else "tests/scenarios/interruption_test.c"
+    for name_to_copy in {fixture, scenario, "tests/scenarios/scenario_checks.h"}:
+        (target / name_to_copy).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name_to_copy, target / name_to_copy)
+    inventory = json.loads((TOOLS / "inventory.json").read_text())
+    inventory["scenarios"] = [scenario]
+    (scripts / "inventory.json").write_text(json.dumps(inventory))
     path = target / source_file
     source = path.read_text()
     if source.count(original) != 1:
@@ -116,25 +105,39 @@ def main():
         target = Path(folder)
         results = threshold_fixture(target / "thresholds")
         name = "steam-distribution-mutation"
-        results[name] = scenario_mutation(
-            target / name, "interruption_test.c", "src/sim.c",
+        results[name] = runtime_mutation(
+            target / name, "tests/scenarios/interruption_test.c", "src/sim.c",
             "if (!mine_sim.steam_service) mine_sim.power = 0;",
             "if (!mine_sim.steam_service) mine_sim.power |= 0u;", name,
             ["orders-refused", "inject steam=0 freight=1", "check_lift"],
         )
         name = "shaft-debit-mutation"
-        results[name] = scenario_mutation(
-            target / name, "development_test.c", "src/sim.c",
-            "    sim_spend(cost);\n    if (kind == B_TUNNEL)",
-            "    if (kind != B_SINK) sim_spend(cost);\n    if (kind == B_TUNNEL)", name,
+        results[name] = runtime_mutation(
+            target / name, "tests/scenarios/development_test.c", "src/sim.c",
+            "    sim_spend(cost);\n    if (kind == B_ARMOURED_LIFT)",
+            "    if (kind != B_SINK) sim_spend(cost);\n    if (kind == B_ARMOURED_LIFT)", name,
             ["pilot-exhausted-and-settled", "state->cash == cash - price"],
         )
         name = "panel-skipped-phase-mutation"
-        results[name] = host_mutation(
-            target / name, "src/fsm.def",
+        results[name] = runtime_mutation(
+            target / name, "tests/host/panel_model_test.c", "src/fsm.def",
             "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_UNFOLD",
             "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_EXPAND", name,
             ["panel_model_test", "Assertion"],
+        )
+        name = "tunnel-missing-roof-mutation"
+        results[name] = runtime_mutation(
+            target / name, "tests/scenarios/free_tunnels_test.c", "src/world.c",
+            "if (!rock(world_terrain_cells[y - 2u][x])) {",
+            "if (0u && !rock(world_terrain_cells[y - 2u][x])) {", name,
+            ["function refuse_cut", "sim_build_reason(x, y, B_TUNNEL) == reason"],
+        )
+        name = "defence-short-flight-mutation"
+        results[name] = runtime_mutation(
+            target / name, "tests/defence_fx_test.c", "src/sim_combat.c",
+            "machine->timer = SHOT_FLIGHT_TICKS;",
+            "machine->timer = SHOT_FLIGHT_TICKS - 1u;", name,
+            ["function attack_and_render", "machine->timer == 2"],
         )
         if source_hashes() != inputs:
             raise RuntimeError("verification inputs changed during run; rerun with stable inputs")

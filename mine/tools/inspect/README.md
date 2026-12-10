@@ -28,9 +28,8 @@ python3 mine/tools/inspect/snapshot.py --seed 0xbeef --frame 4 \
 
 Each instance has a symbolic machine and state ID from [fsm.def](../../src/fsm.def),
 the runtime state number, and relevant fields. Keys identify a role or site
-within a mine session. `cart:8` identifies the level at world row 8,
-`drill:7,8` identifies a drill at world column 7 and row 8, and `threat:0`
-identifies a reusable threat slot. The snapshot also records the effective
+within a mine session. `drill:7,8` identifies a drill at world column 7 and row 8.
+`threat:0` identifies a reusable threat slot. The snapshot also records the effective
 seed, capture frame, simulation tick, session ordinal, raw game session counter,
 shaft bottom, landing availability, and the input schedule. The UI record
 includes the selected order kind and price, light and lamp status, and whether
@@ -38,6 +37,22 @@ the cursor is at a shaft or tunnel frontier. The seed and session can change
 through a confirmed restart. Game codes in context fields use [sim.h](../../src/sim.h),
 [world.h](../../src/world.h) and the owning production module. Cart and
 threat target indexes refer to equipment slots where applicable.
+
+`cart:0` identifies the first reusable cart slot. `assigned` is true while
+the cart owns its current gallery, and `landing_open` reads the actual
+shaft-facing geometry. The idle sentinel `y=64` denotes an unassigned cart.
+`defence:9,8` identifies an emplacement at column 9 and row 8. When a lock
+exists, `lock_slot_plus_one` identifies the threat slot plus one. An impact
+records its original `impact_x` and `impact_y`, including when the target
+moves or retires later in the tick.
+
+The accounting fields include actual cash, debt, cumulative cash flows and
+discretionary `available_cash` after the protected reserve and debt check.
+`ore_kind` uses the drill-pad coordinate one row above the material and keeps
+the mineral identity separate from the existing `ore_tier` sale grade.
+Boiler records include rated and delivered steam, coal timer, health and the
+repair quote. During a steam service interruption, a boiler can still burn
+coal while its delivered output is zero.
 
 The `panel` instance reports the reveal phase committed at VBlank and its
 left, top, width and height in screen pixels. All four bounds are zero when
@@ -47,14 +62,20 @@ already report a contextual menu request while the panel remains hidden.
 The viewport instance includes the requested and VBlank-committed scroll
 offsets in tile rows. The fixed two-row HUD remains visible at WX 7 and WY 128.
 
-Construction runs within one frame, so the graph marks its last observed
-result as history. The existing host trace hook supplies its transition,
-source state and result. The inspector also records the build kind, quote, and
-pre-order cash, project spending and shaft bottom at that transition. A confirmed
-restart starts a new construction history.
-The JSON reports `null` when the current session has no completed attempt.
+Construction and drill retirement occur within one frame. The graph marks
+their latest observed results as history. The host trace hook supplies each
+transition, source state and result. The record includes the site and kind,
+quoted cost or salvage, and the cash, project spending, salvage and shaft bottom
+before the order. A confirmed restart clears the history. The JSON reports
+`null` when the current session has no completed attempt.
 
-The [state machine reference](../../../references/mine-panels-state-machine.md)
-explains tick order, cross-machine links and transition guards. See the
-[panel snapshots](../../../acceptance/mine-panels/model-snapshots/README.md)
-for captured reveal and cancellation frames.
+`settlement` records the last committed settlement stage and the current
+surface lighting phase. `menu_lines` records the current production menu
+strings. `sources_sha256` binds the capture to its exact inputs.
+
+The [state machine reference](../../../references/mine-enrichment-state-machine.md)
+explains tick order, cross-machine links and transition guards. The
+[Enrichment snapshots](../../../acceptance/mine-enrichment/model-snapshots/README.md)
+capture the settlement, rare surveys, salvage and defence. The
+[Mine Panels snapshots](../../../acceptance/mine-panels/model-snapshots/README.md)
+preserve that build's reveal and cancellation frames.

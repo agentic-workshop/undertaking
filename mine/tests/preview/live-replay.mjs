@@ -4,7 +4,7 @@ import { Console } from "node:console";
 import { createHash, webcrypto } from "node:crypto";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createContext, runInContext } from "node:vm";
 
@@ -12,9 +12,10 @@ const project = fileURLToPath(new URL("../../..", import.meta.url));
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const stages = ["drill", "cart", "lift", "crane", "truck", "sale"];
 const LCD_FRAME_MS = 1000 * 70224 / 4194304;
-const buildPath = `${project}/mine/build/ono-sendai-mine`;
-const replayPath = "acceptance/mine-panels/integration/native-replay.json";
-const modelPath = "acceptance/mine-panels/model/manifest.json";
+export const panelReplay = {
+  rom: process.env.MINE_PREVIEW_REPLAY_ROM ?? "mine/build/ono-sendai-mine.gbc",
+  acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/mine-panels",
+};
 const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
 
 class Element extends EventTarget {
@@ -72,6 +73,11 @@ class Element extends EventTarget {
     }
   }
   appendChild(child) { this.append(child); return child; }
+  prepend(child) { child.parentElement = this; this.children.unshift(child); }
+  remove() {
+    const siblings = this.parentElement?.children;
+    if (siblings) siblings.splice(siblings.indexOf(this), 1);
+  }
   replaceChildren(...children) { this.children = []; this.append(...children); }
   focus() {}
 
@@ -122,6 +128,7 @@ function parseDocument(html) {
   document.createElementNS = (_namespace, tag) => new Element(tag);
   document.getElementById = (id) => document.querySelector(`#${id}`);
   document.readyState = "loading";
+  document.visibilityState = "visible";
   const stack = [document];
   const voidElements = new Set(["link", "meta", "img", "input", "br", "hr"]);
   for (const match of html.matchAll(/<\/?([a-z][\w-]*)\b([^>]*)>/gi)) {
@@ -151,8 +158,9 @@ class SilentAudio {
   createBufferSource() { return { connect() {}, start() {} }; }
 }
 
-export async function launchPreview() {
-  const server = spawn("python3", ["mine/tools/preview/serve.py", "--port", "0"], {
+export async function launchPreview({ rom, acceptance } = panelReplay) {
+  const server = spawn("python3", ["mine/tools/preview/serve.py", "--port", "0", "--rom", rom,
+    "--acceptance-dir", acceptance], {
     cwd: project, stdio: ["ignore", "pipe", "inherit"],
   });
   const exit = once(server, "exit");
@@ -247,7 +255,7 @@ export async function panelOpening(replay, button, isOpen) {
   return { opened, frames };
 }
 
-export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) {
+export async function withReplay(url, run, { allowTelemetryLoss = false, captureOam = false, inputs = panelReplay } = {}) {
   const hashes = {};
   const jsSources = new Map();
   const requested = new Map();
@@ -285,7 +293,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
   windowEvents.addEventListener("mine:handoff", (event) => handoffs.push(structuredClone(event.detail)));
   let rafId = 0;
   let intervalId = 0;
-  let romVerification;
+  const verificationDigests = [];
   const resizeObservers = new Map();
   const callbacks = new Map();
   const intervals = new Map();
@@ -297,7 +305,14 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     document, CustomEvent, Event, URL, TextDecoder, WebAssembly, AbortSignal, queueMicrotask,
     console: new Console({ stdout: process.stderr, stderr: process.stderr }),
     location: new URL(url),
-    navigator: { userAgent: "iPhone", getGamepads: () => [] },
+    navigator: { userAgent: "iPhone", getGamepads: () => [],
+      locks: { request: async (_name, _options, callback) => callback({}) } },
+    KeyboardEvent: class extends Event {
+      constructor(type, options) {
+        super(type, options);
+        this.key = options.key;
+      }
+    },
     AudioContext: SilentAudio,
     Option: class extends Element {
       constructor(label, value) {
@@ -314,8 +329,9 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     performance: { now: () => time },
     crypto: { subtle: {
       digest(...args) {
-        romVerification = webcrypto.subtle.digest(...args);
-        return romVerification;
+        const pending = webcrypto.subtle.digest(...args);
+        verificationDigests.push(pending);
+        return pending;
       },
     } },
     fetch(path, options) {
@@ -416,15 +432,17 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
       await new Promise((resolve) => setTimeout(resolve, 5));
     }
     assert(callbacks.size, "the shipped runtime did not start an animation loop");
-    assert(romVerification, "the bridge did not verify the ROM given to the emulator");
     assert(requested.has("/state-model.json"), "the view did not load the machine state model");
-    await romVerification;
     await requested.get("/state-model.json");
     await new Promise(setImmediate);
+    const verified = (await Promise.all(verificationDigests)).map(bytes => Buffer.from(bytes).toString("hex"));
+    assert(verified.includes(hashes["/current.gbc"]), "the bridge did not verify the ROM given to the emulator");
+    assert(verified.includes(hashes["/state-model.json"]), "the view did not verify the state model bytes");
 
     const emulator = runInContext("emulator", browser);
     let memoryWrites = 0;
     let runCalls = 0;
+    const frameOam = new Map();
     const originalWrite = emulator.module._emulator_write_mem;
     const originalRun = emulator.module._emulator_run_until_f64;
     emulator.module._emulator_write_mem = (...args) => {
@@ -433,7 +451,16 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     };
     emulator.module._emulator_run_until_f64 = (...args) => {
       ++runCalls;
-      return originalRun(...args);
+      const result = originalRun(...args);
+      if (captureOam && (result & 1)) {
+        // Live RAF can continue past VBlank into a period when OAM is inaccessible.
+        const [handle] = args;
+        const bytes = Array.from({ length: 160 }, (_, offset) =>
+          emulator.module._emulator_read_mem(handle, 0xfe00 + offset));
+        frameOam.set(emulator.ticks, bytes);
+        if (frameOam.size > 32) frameOam.delete(frameOam.keys().next().value);
+      }
+      return result;
     };
     await until((state) => state.ui.session === 1, "cold boot");
     const boot = current();
@@ -441,21 +468,35 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
     assert.equal(boot.mine.cash, 44);
     assert.equal(boot.mine.tick, 0);
     assert.equal(boot.rom_sha256, hashes["/current.gbc"]);
-    assert.equal(boot.rom_sha256, digest(readFileSync(`${buildPath}.gbc`)));
-    const symbols = readFileSync(`${buildPath}.noi`);
+    assert.equal(boot.rom_sha256, digest(readFileSync(resolve(project, inputs.rom))));
+    const noiPath = resolve(project, inputs.rom.replace(/\.gbc$/, ".noi"));
+    const symbols = readFileSync(noiPath, "ascii");
     assert.equal(boot.noi_sha256, digest(symbols));
-    for (const path of ["mine/tools/preview/serve.py", replayPath, modelPath]) {
-      hashes[path] = digest(readFileSync(`${project}/${path}`));
+    const modelPath = resolve(project, inputs.acceptance, "model/manifest.json");
+    const replayPath = resolve(project, inputs.acceptance, "integration/native-replay.json");
+    hashes["mine/tools/preview/serve.py"] = digest(readFileSync(`${project}/mine/tools/preview/serve.py`));
+    for (const path of [noiPath, modelPath, replayPath]) {
+      hashes[relative(project, path)] = digest(readFileSync(path));
     }
-    assert.equal(hashes[modelPath], hashes["/state-model.json"]);
-    const address = Number(/^DEF _mine_sim (0x[\da-f]+)$/im.exec(symbols)[1]);
+    assert.equal(hashes[relative(project, modelPath)], hashes["/state-model.json"]);
+    assert.equal(boot.replay_sha256, hashes[relative(project, replayPath)]);
+    if (boot.schema_version === 3) assert.equal(boot.model_sha256, hashes["/state-model.json"]);
+    const symbolsByName = new Map(Array.from(symbols.matchAll(/^DEF (\w+) (0x[\da-f]+)$/gim),
+      ([, name, address]) => [name, Number(address)]));
+    const symbol = name => {
+      const address = symbolsByName.get(name);
+      assert(Number.isInteger(address), `symbol ${name} was not emitted by the linker`);
+      return address;
+    };
+    const address = symbol("_mine_sim");
     const read = (address) => emulator.module._emulator_read_mem(emulator.e, address);
     const readByte = (offset) => read(address + offset);
     const readWord = (offset) => readByte(offset) + 256 * readByte(offset + 1);
 
     return await run({ boot, click, key, tap, until, advanceFrame, document,
       emulator, hashes, snapshots, states, errors, holds, handoffs, resizeObservers, current, tracked,
-      read, readWord, digest, frame: () => frame, memoryWrites: () => memoryWrites, runCalls: () => runCalls });
+      symbol, read, readWord, digest, frameOam, frame: () => frame, memoryWrites: () => memoryWrites,
+      runCalls: () => runCalls });
   } finally {
     for (const id of timers) clearTimeout(id);
   }
@@ -463,7 +504,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false } = {}) 
 
 function runLive(url) {
   return withReplay(url, async replay => {
-    const { boot, document, resizeObservers, current, tracked, read, readWord,
+    const { boot, document, resizeObservers, current, tracked, read, readWord, symbol,
       until, tap, advanceFrame, snapshots, states, memoryWrites, hashes, frame } = replay;
     const freightDuringMenu = () => {
       const { snapshot: _snapshot, ...freight } = tracked();
@@ -601,8 +642,7 @@ function runLive(url) {
     await tap("ArrowLeft", ({ ui }) => ui.x === 9, "move onto the west tunnel face");
     const { placed: shallow, siteReveal } = await placeSiteOrder("open a y20 landing", 3);
     assert.deepEqual([shallow.carts[1].y, shallow.carts[1].landing], [20, 20]);
-    const symbols = readFileSync(`${buildPath}.noi`, "ascii");
-    const landingAddress = Number(/^DEF _world_chosen_levels (0x[\da-f]+)$/im.exec(symbols)[1]);
+    const landingAddress = symbol("_world_chosen_levels");
     assert.equal(read(landingAddress + 1), 20, "shallow landing differs from native world RAM");
     await until(() => picker.children.some(option => option.value === "cart:20"), "opened cart appears in machine picker");
     assert(!picker.children.some(option => option.value === "cart:24"), "unselected elevation appeared as a cart");
@@ -648,7 +688,6 @@ function runLive(url) {
       fsmDefinitionSha256: boot.fsm_sha256,
       assets: Object.fromEntries(Object.entries({
         ...hashes,
-        "mine/build/ono-sendai-mine.noi": boot.noi_sha256,
         "mine/tests/preview/live-replay.mjs": digest(readFileSync(new URL(import.meta.url))),
       }).sort()),
       frames: frame(),

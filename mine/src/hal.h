@@ -8,6 +8,8 @@ uint8_t hal_running(void);
 void hal_vsync(void);
 uint8_t hal_pad(void);
 void hal_load_bg(uint8_t count, const uint8_t *data);
+void hal_extra_bg(uint8_t first, uint8_t count, const uint8_t *data);
+void hal_sky_palette(const uint16_t *colors);
 void hal_panel_tiles(uint8_t first, uint8_t count, const uint8_t *data);
 void hal_panel_text_tiles(uint8_t first, uint8_t count, const uint8_t *data);
 void hal_load_obj(uint8_t count, const uint8_t *data);

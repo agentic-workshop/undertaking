@@ -16,12 +16,13 @@ The trace preserves individual source silhouettes on a new pixel grid. Each row 
 ## Editable sources
 
 - [Terrain and fixed machinery](terrain.txt)
-- [Sprites](sprites.txt), including mirrored and alternate frames
-- [HUD icons and facility marks](hud.txt) and [original ledger glyphs](glyphs.txt)
+- [Seeded terrain](enrichment-terrain.txt), [mineral patterns](minerals.txt), and [shared track patterns](enrichment-rails.txt)
+- [Sprites](sprites.txt), including mirrored and alternate frames, [ambient motion](enrichment-sprites.txt), and [defence phases](defence.txt)
+- [HUD icons and facility marks](hud.txt). The [original ledger glyphs](glyphs.txt) remain available as editable source.
 - [Brass panel frame](panel.txt) and [compact panel font](panel-font.txt)
 - [RGB555 palettes](palettes.txt)
 
-Each tile block contains eight rows of eight indices from 0 to 3. OBJ index 0 is transparent. The terrain and HUD palettes share the same air color at index 0, so metalwork, rock openings, machinery signs and HUD glyphs join cleanly. The selection palette uses a warm background at index 0 for a continuous highlight under the text. Glyph sources use 1-bit foreground and background and are packed into tile indices 3 and 0. The moving lift clears the background shaft boundaries. Cart wheels and the two lower rail pixels use consistent anchors.
+Each tile block contains eight rows of eight indices from 0 to 3. OBJ index 0 is transparent. The terrain and HUD palettes share the same air color at index 0, so metalwork, rock openings, machinery signs and HUD glyphs join cleanly. The selection palette uses a warm background at index 0 for a continuous highlight under the text. The compact font drives current HUD and panel text. Cart wheels and the two lower rail pixels use consistent anchors.
 
 ## Export and visual evidence
 
@@ -36,7 +37,7 @@ python3 mine/tools/art/capture.py mine/build/art-review
 
 The exporter verifies the tile ID order and symbol counts against the [runtime ABI](../src/art_assets.h), validates palette entries and index bounds, round-trips every tile through the low and high bitplanes, and produces the [background atlas](bg-atlas.png), [transparent object atlas](obj-atlas.png), [labelled contact sheet](art-contact-sheet.png) and [GBDK data source](../src/art_assets.c). `--check` compares the output byte for byte against the checked asset files.
 
-VRAM bank 0 has **128 background tiles**, including **50 original ledger glyphs**, and **42 object tiles**. Its tile payload is **2,720 bytes**. The bank uses the nonnegative signed BG indices and the separate OBJ slot range. The 8 background and 6 object palettes occupy 112 bytes of RGB555 data. At runtime, the renderer caps 8 × 8 objects at 10 entries per scanline. The [art fixture](../tests/art/capture.c) stages surface freight, an excavated gallery, a threat scene, a deliberately crowded threat row and a site palette. It checks and composites the tile RAM, palettes and OAM entries supplied by the production renderer to the host adapter. It uses direct RGB555 expansion for visual review.
+VRAM bank 0 contains the active field patterns at nonnegative signed BG indices and the separate OBJ slot range. The atlas exporter reports live pattern counts and packs eight BG palettes and seven OBJ palettes as RGB555. Retiring the original 50 runtime ledger glyphs made room for loam, pockets of rooted subsoil, continuous bedding and the depth-specific rock faces. The seed selects stable world-cell variations. Rook and bat silhouettes use quiet colours and consume spare OBJ entries after working equipment and threats. The [art fixture](../tests/art/capture.c) stages surface freight, an excavated gallery, a threat scene, a deliberately crowded threat row and a site palette. It checks and composites the tile RAM, palettes and OAM entries supplied by the production renderer to the host adapter. It uses direct RGB555 expansion for visual review.
 
 The floating menu uses seven more frame tiles in CGB VRAM bank 1. Reflected corners and rails join into a single beveled brass edge, with rubbed highlights, inset shadows and rivets. An arrow identifies the focused row and a brass thumb identifies scroll position where needed. The border and focus palette uses warm shadow, two brass tones and ivory.
 

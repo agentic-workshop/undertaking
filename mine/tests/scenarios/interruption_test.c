@@ -67,7 +67,7 @@ static void contested_construction(const SimState *state) {
     press(J_A);
     assert(ui.interaction == MINE_INTERACTION_CONTEXT && ui.last_reason == P_LOCKED);
     assert(!strcmp(ui_menu_line(ui_menu_rows() - 1u), "NEEDS HAULAGE RESEARCH"));
-    assert(sim_build(ui.x, ui.y, B_DRILL) == P_OCCUPIED);
+    assert(sim_build(ui.x, ui.y, B_DRILL) == P_ORE);
     assert(sim_build(ui.x, ui.y, B_RAIL) == P_OCCUPIED);
     assert(state->cash == cash && state->spent == spent && state->machine_count == machine_count);
     assert(state->tick == tick && world_building(ui.x, ui.y) == B_RAIL);

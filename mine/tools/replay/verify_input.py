@@ -19,6 +19,10 @@ def verify(rom, record_path):
     noi = rom.with_suffix(".noi")
     require(digest(rom) == record["rom"]["sha256"], "archived input belongs to a different ROM")
     require(digest(noi) == record["rom"]["noi_sha256"], "archived input belongs to different symbols")
+    manifest_sha = record["model"].get("manifest_sha256")
+    if manifest_sha:
+        require(digest(record_path.parent / "transition-manifest.json") == manifest_sha,
+                "archived input belongs to a different transition manifest")
     replay = Replay(rom, noi, record_path.parent)
     actions, checkpoints, pictures = defaultdict(list), defaultdict(list), defaultdict(list)
     for action in record["input_trace"]:
@@ -56,6 +60,9 @@ def verify(rom, record_path):
                 with Image.open(image_path) as archived:
                     expected = archived.convert("RGB").tobytes()
                 require(expected == actual, f"native pixels differ in {image_path} at frame {frame}")
+                if manifest_sha and "sprites" in picture:
+                    require(replay.oam()[0] == picture["sprites"],
+                            f"hardware OAM differs in {image_path} at frame {frame}")
                 checked_frames.append({"frame": frame, "file": picture["file"]})
             if frame < record["frames"]:
                 require(replay.boy.tick(1, frame + 1 in render_frames, False), "PyBoy stopped early")

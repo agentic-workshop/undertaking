@@ -19,7 +19,7 @@ from pyboy import PyBoy
 MINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(MINE / "tools"))
 sys.dont_write_bytecode = True
-from fsm_graph import load_definition, trace_matches
+from fsm_graph import SETTLEMENT, load_definition, settlement_projection, trace_matches
 
 
 WORD_FIELDS = "cash extracted sold revenue fuel_paid wages_paid spent tick seed".split()
@@ -70,10 +70,24 @@ BUILD_ACTIONS = (
     "ARC TURRET", "FAST CART", "ARMOUR LIFT", "SINK", "TUNNEL", "LAMP",
 )
 WORLD_WIDTH = 20
+WORLD_HEIGHT = 64
+SHAFT_X = 10
+SURFACE_Y = 4
 WORLD_ROWS = {
     "terrain": ("terrain", 64), "buildings": ("building", 5), "ore": ("ore", 4),
     "alternate_ore": ("alternate_ore", 3), "lights": ("light", 4),
 }
+ROM_BANK_BYTES = 0x4000
+GALLERY_TAG_MASK = 0xC0
+GALLERY_FLOOR = 0x80
+GALLERY_HEADROOM = 0xC0
+SHAFT_CELL = 0xC1
+SURFACE_CELL = 0xC2
+GALLERY_LAMP = 0x20
+STRUCTURE_MASK = 0x07
+RAIL_MASK = 0x18
+# Packed gallery structures map to the public BuildingKind identifiers.
+GALLERY_BUILDINGS = (0, 1, 3, 4, 6, 7, 0xFF, 0)
 
 
 def require(condition, message):
@@ -91,6 +105,13 @@ def symbols(path):
     )}
 
 
+def rom_location(value):
+    address = value & 0xFFFF
+    require(address < 2 * ROM_BANK_BYTES, f"expected a ROM symbol: {value:#x}")
+    bank = (value >> 16 or 1) if address >= ROM_BANK_BYTES else 0
+    return bank, address
+
+
 def p95(values):
     ordered = sorted(values)
     return ordered[ceil(len(ordered) * 0.95) - 1] if ordered else None
@@ -99,6 +120,44 @@ def p95(values):
 def cursor_visible(image, x, y, scroll):
     return all(image.getpixel((x * 8 + dx, (y - scroll) * 8 + dy)) == color
                for dx, dy, color in CURSOR_MARKS)
+
+
+def packed_floor(cell):
+    return (cell & GALLERY_TAG_MASK) == GALLERY_FLOOR
+
+
+def packed_terrain(cell):
+    if cell < GALLERY_FLOOR:
+        return 2 if cell else 1
+    if cell == SHAFT_CELL:
+        return 5
+    if cell == SURFACE_CELL:
+        return 6
+    return 0
+
+
+def open_rows(topology):
+    if "gallery_rows" in topology:
+        return topology["gallery_rows"]
+    return [row for row in topology["chosen_levels"] if row]
+
+
+def ore_stock(topology, x, y):
+    if "cells" in topology:
+        value = topology["cells"][y + 1][x]
+        return value if value < GALLERY_FLOOR else 0
+    return topology["ore"][topology["chosen_levels"].index(y)][x]
+
+
+def site_lit(topology, x, y):
+    if "cells" not in topology:
+        return bool(topology["lights"][topology["chosen_levels"].index(y)][x] & 1)
+    row = topology["cells"][y]
+    if not packed_floor(row[x]):
+        return False
+    side = range(0, SHAFT_X) if x < SHAFT_X else range(SHAFT_X + 1, WORLD_WIDTH)
+    return any(abs(column - x) <= 2 and packed_floor(row[column]) and row[column] & GALLERY_LAMP
+               for column in side)
 
 
 @dataclass
@@ -123,6 +182,8 @@ class Replay:
         self.rom, self.noi, self.out = rom, noi, out
         self.out.mkdir(parents=True, exist_ok=True)
         self.labels = symbols(noi)
+        self.packed_world = "_world_surface_buildings" in self.labels
+        self.drill_salvage = "_sim_retire_drill" in self.labels
         self.boy = PyBoy(str(rom), window="null", log_level="ERROR")
         self.boy.set_emulation_speed(0)
         self.frame = 0
@@ -149,7 +210,7 @@ class Replay:
         self.wait_end = self.labels[".remove_VBL"]
         self.floating_panel = "_mine_panel_phase" in self.labels
         if self.floating_panel:
-            font = self.read("_mine_panel_font", 95 * 6)
+            font = self.rom_span("_mine_panel_font", 95 * 6)
             self.panel_glyphs = {tuple(font[index:index + 6]): chr(32 + index // 6)
                                  for index in range(0, len(font), 6)}
             require(len(self.panel_glyphs) == 95, "two compact glyphs use the same pixel pattern")
@@ -157,13 +218,14 @@ class Replay:
             glyph_base = self.labels["_mine_bg_tiles"]
             glyph_end = self.labels["_mine_bg_palettes"]
             self.glyph_start = (glyph_end - glyph_base) // 16 - 50
-            self.glyphs = bytes(self.read("_mine_glyphs", 50)).decode("ascii")
+            self.glyphs = self.rom_span("_mine_glyphs", 50).decode("ascii")
             require(self.glyph_start >= 1 and self.glyphs.startswith(" 0123456789ABC"),
                     "same-build glyph symbols did not describe the expected font")
         self.previous_panel_phase = 0
         definition_path = MINE / "src/fsm.def"
         self.definition_sha = digest(definition_path)
         self.model = load_definition(definition_path.read_text())
+        self.defence_model = self.packed_world and "MINE_FSM_DEFENCE" in self.model.machines
         self.edge_table = {}
         for machine, source, edge in self.model.transitions():
             before = machine.states[source].value
@@ -173,7 +235,15 @@ class Replay:
 
     def read(self, label, size):
         address = self.labels[label]
+        if (address & 0xFFFF) < 2 * ROM_BANK_BYTES:
+            bank, pc = rom_location(address)
+            return self.boy.memory[bank, pc:pc + size]
         return self.boy.memory[address:address + size]
+
+    def rom_span(self, label, count):
+        bank, address = rom_location(self.labels[label])
+        start = bank * ROM_BANK_BYTES + address % ROM_BANK_BYTES
+        return self.rom.read_bytes()[start:start + count]
 
     def topology(self):
         def rows(name, count):
@@ -181,6 +251,15 @@ class Replay:
             return [list(cells[start:start + WORLD_WIDTH])
                     for start in range(0, len(cells), WORLD_WIDTH)]
 
+        if self.packed_world:
+            cells = rows("terrain", WORLD_HEIGHT)
+            return {
+                "shaft_bottom": self.read("_world_shaft_depth", 1)[0],
+                "gallery_rows": [y for y, row in enumerate(cells) if any(map(packed_floor, row))],
+                "cells": cells,
+                "terrain": [[packed_terrain(cell) for cell in row] for row in cells],
+                "surface_buildings": list(self.read("_world_surface_buildings", WORLD_WIDTH)),
+            }
         return {
             "shaft_bottom": self.read("_world_shaft_depth", 1)[0],
             "chosen_levels": list(self.read("_world_chosen_levels", 4)),
@@ -191,7 +270,7 @@ class Replay:
         return sha256(json.dumps(self.topology(), separators=(",", ":")).encode()).hexdigest()
 
     def snapshot(self):
-        data = self.read("_mine_sim", LAYOUT_SIZE)
+        data = self.read("_mine_sim", LAYOUT_SIZE + (2 + MAX_MACHINES if self.drill_salvage else 0))
         ui = dict(zip(UI_FIELDS, self.read("_ui", len(UI_FIELDS))))
         ledger = dict(zip(WORD_FIELDS, unpack_from("<" + "H" * len(WORD_FIELDS), bytes(data))))
         ledger.update(zip(BYTE_FIELDS, data[2 * len(WORD_FIELDS):]))
@@ -211,6 +290,12 @@ class Replay:
         carts = group(CART_FIELDS, CART_COUNT)
         lift, = group(LIFT_FIELDS, 1)
         enemies = group(ENEMY_FIELDS, ENEMY_COUNT)
+        if self.drill_salvage:
+            ledger["salvage"], = unpack_from("<H", bytes(data), offset)
+            offset += 2
+            for machine, basis in zip(machines, data[offset:offset + MAX_MACHINES]):
+                machine["drill_basis"] = basis
+            offset += MAX_MACHINES
         require(offset == len(data), "ROM state layout did not match the inspector")
         return Snapshot(ui, ledger, machines, carts, lift, enemies)
 
@@ -299,10 +384,15 @@ class Replay:
                 self.compare(MODELS[0], left["phase"], right["phase"], f"cart {index}")
             for index, (left, right) in enumerate(zip(prior.enemies, state.enemies)):
                 self.compare(MODELS[2], left["phase"], right["phase"], f"threat slot {index}")
-            for left, right in zip(prior.machines, state.machines):
-                if left["kind"] == right["kind"] and right["kind"] in (1, 6):
+            old_machines = {(unit["x"], unit["y"], unit["kind"]): unit for unit in prior.machines}
+            for right in state.machines:
+                left = old_machines.get((right["x"], right["y"], right["kind"]))
+                if left and right["kind"] in (1, 6):
                     self.compare(MODELS[3], left["phase"], right["phase"],
                                  f'drill {right["x"]},{right["y"]}')
+                if self.defence_model and left and right["kind"] in (4, 7):
+                    self.compare("MINE_FSM_DEFENCE", left["phase"], right["phase"],
+                                 f'defence {right["x"]},{right["y"]}')
             if mine["tick"] != prior.mine["tick"]:
                 require(mine["tick"] == prior.mine["tick"] + 1, "missed a simulation update")
                 if self.continuous_idle and self.last_tick_frame is not None:
@@ -318,7 +408,8 @@ class Replay:
         amount += sum(cart["load"] for cart in state.carts)
         amount += sum(machine["ore"] for machine in state.machines)
         require(mine["extracted"] == amount, f"unbalanced ore at tick {mine['tick']}")
-        require(44 + mine["revenue"] == mine["cash"] + mine["spent"] + mine["fuel_paid"] + mine["wages_paid"],
+        require(44 + mine["revenue"] + mine.get("salvage", 0)
+                == mine["cash"] + mine["spent"] + mine["fuel_paid"] + mine["wages_paid"],
                 f"unbalanced accounts at tick {mine['tick']}")
         oam, scanline = self.oam()
         self.peak_sprites = [max(self.peak_sprites[0], len(oam)), max(self.peak_sprites[1], scanline)]
@@ -364,7 +455,7 @@ class Replay:
                 return self.previous
         raise AssertionError(f"game did not settle at emulator frame {self.frame}")
 
-    def tap(self, button, label=None, measure=False):
+    def tap(self, button, label=None, measure=False, on_settle=None):
         require(self.ready() and not self.held, f"pad tap issued amid unfinished update: {label}")
         before_image = None
         before_panel = None
@@ -397,6 +488,8 @@ class Replay:
         else:
             raise AssertionError(f"action did not settle: {label or button}")
         result = self.previous
+        if on_settle:
+            on_settle()
         settled = self.frame - before
         self.button("", "release")
         advance_sample()
@@ -646,7 +739,7 @@ class Replay:
             require(len(marked) == 1, f"overlay did not draw one focused option: {self.menu_text()}")
             row, = marked
             label = self.read_menu(row).lstrip(">+*!- ")
-            if re.match(rf"^{re.escape(name)}(?: {{2,}}| +[$0-9]|$)", label):
+            if re.match(rf"^{re.escape(name)}(?: {{2,}}| +[+$0-9]|$)", label):
                 return
             self.tap("down", f"move menu selection toward {name}", measure=True)
         raise AssertionError(f"{name} missing at cursor {self.previous.ui}: {self.menu_text()}")
@@ -689,7 +782,10 @@ class Replay:
 
     def quote(self, name, price):
         title, line = self.read_menu(0), self.read_menu(1, trim=False)
-        require(title == "PLACE ORDER?" and re.fullmatch(rf"{re.escape(name)} +\$?{price}", line),
+        label = name
+        if name == "BOILER" and "_sim_boiler_rating" in self.labels:
+            label = "SHELTERED BOILER 8 STEAM" if self.previous.ui["y"] == SURFACE_Y else "EXPOSED BOILER 10 STEAM"
+        require(title == "PLACE ORDER?" and re.fullmatch(rf"{re.escape(label)} +\$?{price}", line),
                 f"confirmation did not quote {name} at {price}: {(title, line)}")
 
     def build(self, choice, price=None, refusal=None, cancel=False, image=None, cancel_with_office=False):
@@ -725,7 +821,11 @@ class Replay:
         require(result.ui["interaction"] == expected, f"confirmation missing for {name}: {self.menu_text()}")
         self.no_order_effect(before, world, "review")
         self.quote(name, price)
-        if self.floating_panel and choice == 11 and y in (20, 24) and not world["chosen_levels"][1]:
+        if self.packed_world and choice == 11:
+            require(self.read_menu(3) == f"TWO HIGH / DEPTH {y}",
+                    f"tunnel confirmation did not expose the exact cut depth: {self.menu_text()}")
+        if (self.floating_panel and not self.packed_world and choice == 11 and y in (20, 24)
+                and not world["chosen_levels"][1]):
             alternate = 44 - y
             require(self.read_menu(3) == f"LANDING {y} / CLOSES DEPTH {alternate}",
                     f"first excavation did not explain the locked landing: {self.menu_text()}")
@@ -742,18 +842,22 @@ class Replay:
                                 "button": "select" if cancel_with_office else "b"})
             self.close_menus()
             return
-        result = self.tap("a", f"commit {name.lower()} at {x},{y}", measure=True)
+        committed = []
+        result = self.tap("a", f"commit {name.lower()} at {x},{y}", measure=True,
+                          on_settle=lambda: committed.append(self.topology()))
         require(result.ui["interaction"] == FIELD and result.mine["spent"] == before.mine["spent"] + price
                 and result.mine["cash"] == before.mine["cash"] - price,
                 f"{name} did not commit at its listed price {price}: interaction {result.ui['interaction']}, "
                 f"cash {before.mine['cash']} to {result.mine['cash']}, spent {before.mine['spent']} to "
                 f"{result.mine['spent']}, tick {before.mine['tick']} to {result.mine['tick']}")
         self.orders.append({**record, "result": "built", "charge": price, "commit_frame": self.frame})
-        self.verify_construction(choice, x, y, world)
+        self.verify_construction(choice, x, y, world, committed[0], before, result)
         self.compare(MODELS[7], 0, 1, "paid placement and inspected site", edge_id="construction_commit")
 
-    def verify_construction(self, choice, x, y, before):
-        after = self.topology()
+    def verify_construction(self, choice, x, y, before, after, prior, state):
+        if self.packed_world:
+            self.verify_packed_construction(choice, x, y, before, after, prior, state)
+            return
         terrain_delta = {
             (column, row) for row, old in enumerate(before["terrain"])
             for column, terrain in enumerate(old) if terrain != after["terrain"][row][column]
@@ -783,6 +887,61 @@ class Replay:
             else:
                 require(after["buildings"][band][x] == choice,
                         f"equipment of kind {choice} missing at {(x, y)}")
+
+    def verify_packed_construction(self, choice, x, y, before, after, prior, state):
+        updated = {
+            (column, row) for row, old in enumerate(before["cells"])
+            for column, value in enumerate(old) if value != after["cells"][row][column]
+        }
+        drill_stock = {(unit["x"], unit["y"] + 1) for unit in prior.machines if unit["kind"] in (1, 6)}
+        extracted = 0
+        for column, row in updated & drill_stock:
+            old, new = before["cells"][row][column], after["cells"][row][column]
+            if 0 <= new < old < GALLERY_FLOOR:
+                extracted += old - new
+                updated.remove((column, row))
+        require(extracted == state.mine["extracted"] - prior.mine["extracted"],
+                "live stock debit did not match the extraction ledger at the order boundary")
+        surface_updates = {column for column, value in enumerate(before["surface_buildings"])
+                           if value != after["surface_buildings"][column]}
+        if choice == 10:
+            bottom = before["shaft_bottom"] + 4
+            shaft = {(SHAFT_X, row) for row in range(bottom - 3, bottom + 1)}
+            require(after["shaft_bottom"] == bottom and updated == shaft and not surface_updates
+                    and all(after["cells"][row][column] == SHAFT_CELL for column, row in shaft),
+                    f"shaft order changed unexpected cells: {updated}")
+            return
+        require(before["shaft_bottom"] == after["shaft_bottom"], "order unexpectedly extended the shaft")
+        previous = before["cells"][y][x]
+        current = after["cells"][y][x]
+        if choice == 11:
+            require(updated == {(x, y), (x, y - 1)} and not surface_updates and current == GALLERY_FLOOR
+                    and after["cells"][y - 1][x] == GALLERY_HEADROOM,
+                    f"tunnel order changed unexpected cells: {updated}")
+        elif y == SURFACE_Y:
+            require(not updated and surface_updates == {x} and after["surface_buildings"][x] == choice,
+                    f"surface equipment order changed unexpected sites: {surface_updates}")
+        elif choice == 12:
+            require(updated == {(x, y)} and not surface_updates and current == previous | GALLERY_LAMP,
+                    f"lamp at {(x, y)} failed to preserve the pad")
+        elif choice in (2, 8):
+            rail = 0x08 if choice == 2 else 0x10
+            require(updated == {(x, y)} and not surface_updates and current == (previous & ~RAIL_MASK) | rail,
+                    f"rail at {(x, y)} failed to preserve the pad")
+        else:
+            expected = {(x, y)}
+            if choice == 7:
+                capacitor = x - 1 if x < SHAFT_X else x + 1
+                expected.add((capacitor, y))
+                old = before["cells"][y][capacitor]
+                new = after["cells"][y][capacitor]
+                require(packed_floor(new) and new & STRUCTURE_MASK == 6
+                        and old & ~STRUCTURE_MASK == new & ~STRUCTURE_MASK,
+                        "arc capacitor did not preserve its trackbed and lamp")
+            require(updated == expected and not surface_updates and packed_floor(current)
+                    and GALLERY_BUILDINGS[current & STRUCTURE_MASK] == choice
+                    and previous & ~STRUCTURE_MASK == current & ~STRUCTURE_MASK,
+                    f"equipment at {(x, y)} changed unexpected cells: {updated}")
 
     def no_order_effect(self, prior, topology, action):
         require((asdict(prior) | {"ui": {}}) == (asdict(self.previous) | {"ui": {}})
@@ -882,14 +1041,21 @@ class Replay:
                 "native_intervals": self.intervals,
             },
         }
+        manifest = {"schema_version": 1, "definition_sha256": self.definition_sha, **asdict(self.model)}
+        if "_settlement_stage" in self.labels:
+            manifest["presentation"] = {
+                "settlement": settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
+            }
+        manifest_path = self.out / "transition-manifest.json"
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+        if self.packed_world:
+            results["model"]["manifest_sha256"] = digest(manifest_path)
         (self.out / "native-replay.json").write_text(json.dumps(results, indent=2) + "\n")
         lines = [" ".join(map(str, record)) for record in self.state_edges]
         if lines:
             report = "\n".join(lines) + "\n"
             trace_matches(self.model, report)
             (self.out / "observed-model.trace").write_text(report)
-        manifest = {"schema_version": 1, "definition_sha256": self.definition_sha, **asdict(self.model)}
-        (self.out / "transition-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         if contact_sheet:
             self.contact_sheet()
 
@@ -955,8 +1121,8 @@ def starter(replay):
     require(state.mine["seed"] == 0x51A7 and state.mine["cash"] == 44 and state.ui["session"] == 1,
             "wrong power-on state")
     world = replay.topology()
-    require(world["shaft_bottom"] == 8 and world["chosen_levels"] == [8, 0, 0, 0]
-            and world["terrain"][8][11:13] == [1, 1] and world["lights"][0][8] & 2,
+    require(world["shaft_bottom"] == 8 and open_rows(world) == [8]
+            and world["terrain"][8][11:13] == [1, 1] and site_lit(world, 8, 8),
             "power-on mine lacks its closed east face or its lit starter workings")
     replay.case = "starter economy at offset zero"
     replay.check("power-on mine", topology=True)
@@ -1033,7 +1199,7 @@ def build_east(replay):
     replay.build(11, price=2)
     replay.follow("x", 11)
     replay.build(12, price=3)
-    require(replay.topology()["lights"][0][12] & 1, "east drill pad falls outside lamp reach")
+    require(site_lit(replay.topology(), 12, 8), "east drill pad falls outside lamp reach")
     replay.follow("x", 12)
     replay.build(1, refusal=(10, "NEEDS ROUTE"))
     replay.follow("x", 11)
@@ -1069,8 +1235,12 @@ def research_and_defence(replay):
     replay.follow("x", 13)
     replay.build(11, price=3)
     replay.build(4, price=16)
-    replay.advance(lambda state: state.machine(13, 8)["powered"] and state.machine(13, 8)["timer"]
-                   and state.hostiles(), 850, "powered turret fires at a live threat")
+    def firing(state):
+        turret = state.machine(13, 8)
+        firing = turret["phase"] == 2 if replay.defence_model else turret["timer"] != 0
+        return turret["powered"] and firing and state.hostiles()
+
+    replay.advance(firing, 850, "powered turret fires at a live threat")
     replay.check("new turret fired on a live threat")
     replay.screen("13-turret-firing", "Powered turret fires in the expanded gallery")
     replay.advance(lambda state: state.hostiles() == 0, 1200, "turret defeats the active wave")
@@ -1123,15 +1293,16 @@ def choose_landing(replay, landing, side):
         replay.build(10, price=8 + (depth - 8) // 4)
     replay.follow("y", landing)
     replay.follow("x", side)
-    require(replay.topology()["chosen_levels"] == [8, 0, 0, 0], "sinking alone fixed a station elevation")
+    require(open_rows(replay.topology()) == [8], "sinking alone opened an unexcavated gallery")
     if landing == 20:
         replay.screen("16-station-face-before", "Rock before choosing the depth-20 station")
     replay.build(11, price=2 + (landing - 8) // 8)
     state = replay.previous
     world = replay.topology()
-    require(world["chosen_levels"] == [8, landing, 0, 0] and state.carts[1]["y"] == landing
-            and world["terrain"][landing][side] == 0,
-            "first tunnel did not open the chosen station or retarget its cart")
+    require(open_rows(world) == [8, landing] and world["terrain"][landing][side] == 0,
+            "first tunnel did not open the chosen working")
+    if not replay.packed_world:
+        require(state.carts[1]["y"] == landing, "first tunnel did not retarget its cart")
     replay.check(f"paid choice opened station at depth {landing}", topology=True)
     replay.follow("y", landing + 4)
     replay.screen(f"{17 if landing == 20 else 18}-station-depth-{landing}",

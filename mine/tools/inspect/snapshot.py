@@ -15,14 +15,15 @@ import tempfile
 MINE = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
-from fsm_graph import DEFINITION, load_definition, require, trace_matches  # noqa: E402
+from fsm_graph import DEFINITION, SETTLEMENT, load_definition, require, settlement_projection, trace_matches  # noqa: E402
 
 # GBDK joypad bits, in the same order as the public masks in ui.h.
 BUTTONS = {name: 1 << bit for bit, name in enumerate(
     ("RIGHT", "LEFT", "UP", "DOWN", "A", "B", "SELECT", "START")
 )}
-TRANSIENT = "MINE_FSM_CONSTRUCTION"
+HISTORY_MACHINES = {"construction": "MINE_FSM_CONSTRUCTION", "retirement": "MINE_FSM_RETIREMENT"}
 PANEL = "MINE_FSM_PANEL"
+SITE_MACHINES = {"MINE_FSM_DEFENCE", "MINE_FSM_DRILL"}
 MAX_FRAME = (1 << 32) - 1
 
 
@@ -56,6 +57,14 @@ def capture(seed, unit, stop, inputs):
     require(compiler, "HOST_CC is empty")
     sources = sorted(path.relative_to(MINE) for path in (MINE / "src").glob("*.c")
                      if path.name != "main.c")
+    support = [Path("tests/host/fake_gbdk.c"), Path("tools/inspect/capture.c"),
+               Path("tools/inspect/snapshot.py"), Path("tools/fsm_graph.py")]
+    headers = [path.relative_to(MINE) for path in (
+        *(MINE / "src").glob("*.h"), *(MINE / "src").glob("*.def"),
+        *(MINE / "tests/host").rglob("*.h"),
+    )]
+    measured = sorted({*sources, *support, *headers})
+    before = source_hashes(measured)
     input_args = []
     for interval in inputs:
         mask = sum(BUTTONS[button] for button in interval["buttons"])
@@ -67,8 +76,14 @@ def capture(seed, unit, stop, inputs):
             "-DMINE_HOST=1", "-DMINE_FSM_TRACE", "-Isrc", "-Itests/host", *sources,
             "tests/host/fake_gbdk.c", "tools/inspect/capture.c", "-o", binary,
         ], cwd=MINE, check=True)
-        return subprocess.run([binary, str(seed), unit, str(stop), *input_args],
-                              text=True, stdout=subprocess.PIPE, check=True).stdout
+        output = subprocess.run([binary, str(seed), unit, str(stop), *input_args],
+                                text=True, stdout=subprocess.PIPE, check=True).stdout
+    require(source_hashes(measured) == before, "inspector input changed during capture")
+    return output, before
+
+
+def source_hashes(paths):
+    return {path.as_posix(): hashlib.sha256((MINE / path).read_bytes()).hexdigest() for path in paths}
 
 
 def state_record(machines, fields):
@@ -88,20 +103,25 @@ def state_record(machines, fields):
     }
 
 
-def enrich(model, source, definition_hash, requested, inputs):
+def enrich(model, settlement, source, definition_hash, requested, inputs):
     snapshot = {
-        "schema_version": 1,
+        "schema_version": 2,
         "definition_sha256": definition_hash,
         "requested": requested,
         "input": inputs,
     }
     equipment = {}
     instances = {}
-    attempt = None
+    menu_lines = []
+    history = dict.fromkeys(HISTORY_MACHINES)
     machines = {machine.value: machine for machine in model.machines.values()}
     for line in source.splitlines():
         section, *items = line.split("\t")
-        key = items.pop(0) if section in {"instance", "equipment", "construction"} else None
+        if section == "menu_line":
+            require(len(items) == 1, "invalid captured menu line")
+            menu_lines.append(items[0].rstrip())
+            continue
+        key = items.pop(0) if section in {"instance", "equipment", *HISTORY_MACHINES} else None
         fields = {}
         for item in items:
             name, raw = item.split("=", 1)
@@ -120,29 +140,45 @@ def enrich(model, source, definition_hash, requested, inputs):
         elif section == "instance":
             require(key not in instances, f"duplicate runtime instance {key}")
             instances[key] = state_record(machines, fields)
-        elif section == "construction":
-            require(attempt is None, "duplicate construction record")
+        elif section in HISTORY_MACHINES:
+            require(history[section] is None, f"duplicate {section} record")
             transition = fields.pop("transition")
             trace = " ".join(str(fields[name]) for name in ("machine", "from", "event", "state"))
             require(trace_matches(model, f"{trace} {transition}")[2] == 1,
-                    "construction did not emit a declared transition")
+                    f"{section} did not emit a declared transition")
             attempt = {"key": key, "transition": transition, **state_record(machines, fields)}
-            require(attempt["machine"] == TRANSIENT, "construction record names a different machine")
+            require(attempt["machine"] == HISTORY_MACHINES[section], f"{section} record names a different machine")
+            history[section] = attempt
         else:
             raise ValueError(f"unknown capture record {section}")
 
     require("world" in snapshot and "frame" in snapshot, "missing capture boundary or world context")
+    world = snapshot["world"]
+    stages = {code: name for name, code in settlement["states"].items()}
+    require(world["settlement_stage"] in stages, "unknown settlement stage")
+    snapshot["settlement"] = {
+        "stage": stages[world["settlement_stage"]],
+        "stage_code": world["settlement_stage"],
+        "surface_visible": bool(world["surface_visible"]),
+        "light_phase": (snapshot["tick"] // settlement["light_ticks"]) % 4,
+    }
     exposed = {instance["machine"] for instance in instances.values()}
-    expected = model.machines.keys() - {TRANSIENT}
-    require(exposed == expected, f"runtime domains differ from fsm.def: {sorted(expected ^ exposed)}")
+    expected = model.machines.keys() - set(HISTORY_MACHINES.values())
+    missing = expected - exposed - SITE_MACHINES
+    unexpected = exposed - expected
+    require(not (missing or unexpected),
+            f"runtime domains differ from fsm.def: missing {sorted(missing)}, unexpected {sorted(unexpected)}")
     snapshot["instances"] = instances
     snapshot["equipment"] = equipment
-    snapshot["last_construction_attempt"] = attempt
+    snapshot["menu_lines"] = menu_lines
+    snapshot.update({f"last_{section}_attempt": attempt for section, attempt in history.items()})
     return snapshot
 
 
 def render(model, snapshot, definition_link):
     world = snapshot["world"]
+    settlement = snapshot["settlement"]
+    histories = {machine: snapshot[f"last_{section}_attempt"] for section, machine in HISTORY_MACHINES.items()}
     lines = [
         "# Mine state snapshot",
         "",
@@ -150,18 +186,19 @@ def render(model, snapshot, definition_link):
         f"Frame {snapshot['frame']} · Session {snapshot['session']}",
         "",
         f"Cash {world['cash']} · Project spending {world['spent']} · Revenue {world['revenue']} · "
-        f"Shaft bottom {world['shaft_bottom']}",
+        f"Salvage {world['salvage']} · Shaft bottom {world['shaft_bottom']}",
+        f"Surface settlement {settlement['stage'].title()} · Daylight phase {settlement['light_phase']}",
         "",
         "Blue nodes hold one or more runtime instances at capture. Gold marks the last observed",
-        "construction result in this session. The JSON export lists each instance and its counters.",
+        "construction or retirement result in this session. The JSON export lists each instance and its counters.",
         "",
         f"All states and transitions come from [fsm.def](<{definition_link}>).",
     ]
 
     for machine in model.machines.values():
         rows = [(key, row) for key, row in snapshot["instances"].items() if row["machine"] == machine.id]
-        attempt = snapshot["last_construction_attempt"]
-        is_transient = machine.id == TRANSIENT
+        attempt = histories.get(machine.id)
+        is_transient = machine.id in histories
         if is_transient and attempt:
             rows = [(attempt["key"], attempt)]
 
@@ -171,10 +208,14 @@ def render(model, snapshot, definition_link):
             lines.extend(f"| `{key}` | {row['label']} |" for key, row in rows)
             if is_transient:
                 fields = attempt["fields"]
+                if "price" in fields:
+                    quote = f"Quote {fields['price']} · Spending before order {fields['spent_before']}"
+                else:
+                    quote = (f"Salvage quote {fields['salvage_quote']} · "
+                             f"Salvage before order {fields['salvage_before']}")
                 lines.extend(("", f"Observed on frame {fields['frame']} at simulation tick "
                                   f"{fields['tick']} via `{attempt['transition']}`.", "",
-                              f"Quote {fields['price']} · Cash before order {fields['cash_before']} · "
-                              f"Project spending before order {fields['spent_before']} · "
+                              f"{quote} · Cash before order {fields['cash_before']} · "
                               f"Shaft bottom before order {fields['shaft_bottom_before']}"))
             if machine.id == PANEL:
                 _, row = rows[0]
@@ -185,8 +226,10 @@ def render(model, snapshot, definition_link):
                               "", f"Requested menu rows {fields['requested_menu_rows']} · "
                                   f"HUD window registers WX {fields['hud_wx_register']} · "
                                   f"WY {fields['hud_wy_register']}"))
-        else:
+        elif is_transient:
             lines.append("No attempt has run in this session.")
+        else:
+            lines.append("No installed instances at capture.")
         lines.extend(("", "```mermaid", "stateDiagram-v2"))
 
         aliases = {identity: f"S{state.value}" for identity, state in machine.states.items()}
@@ -237,9 +280,14 @@ def main():
     try:
         definition = DEFINITION.read_bytes()
         model = load_definition(definition.decode("utf-8"))
-        raw = capture(args.seed, unit, target, inputs)
+        settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
+        raw, sources = capture(args.seed, unit, target, inputs)
         requested = {"initial_seed": args.seed, unit: target}
-        result = enrich(model, raw, hashlib.sha256(definition).hexdigest(), requested, inputs)
+        definition_hash = hashlib.sha256(definition).hexdigest()
+        require(sources["src/fsm.def"] == definition_hash, "model definition changed before capture")
+        require(sources["src/settlement.h"] == settlement["source_sha256"], "settlement definition changed before capture")
+        result = enrich(model, settlement, raw, definition_hash, requested, inputs)
+        result["sources_sha256"] = sources
         output = json.dumps(result, indent=2) + "\n"
         if args.graph:
             relative_definition = Path(os.path.relpath(DEFINITION, args.graph.parent.resolve())).as_posix()

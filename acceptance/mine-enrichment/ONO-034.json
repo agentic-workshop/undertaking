@@ -1,0 +1,122 @@
+{
+  "feature_id": "ONO-034",
+  "gate": "MINE-ENRICHMENT",
+  "build": "mine-enrichment@r1",
+  "base_revision": "af2912f3931a821c7ce82aa651e1c552c748591e",
+  "verdict": "accepted by independent geometry review and focused host and native replay",
+  "reviewer": "geometry_review (independent topology source review and strict C99 reproduction)",
+  "observations": [
+    "An excavation clears the selected lower cell and one headroom cell. Reached depths 8 through 56 have a local, inward-connected face on either side wherever the four-cell column has intact rock or ore above and below.",
+    "Rows three apart share one intact partition and open in either construction order. Same-side cuts blocked by a roof or floor preserve the cash ledger, installed sites, revisions, geology and loaded freight. Opposite sides can open at adjacent depths.",
+    "The paid host scenario ran the pilot to depletion, built depth 9 for $31 from actual sales, then sold six Grade 1 ore for $30 at tick 596. The ledger and material balanced on every checked tick.",
+    "The freight service fixture used four carts, six ready drill buffers and five distinct rows. It reconciled all 12 handoffs and 72 ore sold for $396, including Grade 2 from depth 22. This fixture supplies funding and loads the drill buffers to isolate scheduling.",
+    "The native pad replay made both types of precedence-sensitive cut, refused unsupported cuts, and accepted staggered rows on opposite sides. A cart served the depth 11 drill at x7, moved through columns 8, 9 and 10, and handed off six ore for a $30 truck sale."
+  ],
+  "validation": {
+    "host_command": "make -C mine coverage",
+    "host_compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "host_suites": 22,
+    "host_coverage": {
+      "branches": {
+        "count": 2454,
+        "covered": 2296
+      },
+      "lines": {
+        "count": 3309,
+        "covered": 3276
+      }
+    },
+    "host_world_c_coverage": {
+      "branches": {
+        "count": 108,
+        "covered": 101
+      },
+      "lines": {
+        "count": 166,
+        "covered": 164
+      }
+    },
+    "native_command": "python3 mine/tools/replay/enrichment.py --rom {rom} --expected-sha256 {rom_sha256} --feature track-and-tunnels --out {output}",
+    "native_rom_sha256": "4238cea2c57dbdb1d65535b1b16a5a5388f471bc27fd6879b666598b7c7655f2",
+    "native_noi_sha256": "39519fbd213ae55ba8f61bf460037dedcc8ecf1cebf05924e06a81596d9f3450",
+    "native_input_record_sha256": "1ba5ba736e6d61e5cd814b92edf282a4acd476c303abe67ea7044acd37e639e8",
+    "native_checkpoints": 34,
+    "native_captures": 6,
+    "native_tunnels": {
+      "staggered_rows": [
+        8,
+        20,
+        21,
+        23,
+        25,
+        28
+      ],
+      "arbitrary_row_sale": {
+        "source": [
+          7,
+          11
+        ],
+        "cart": 0,
+        "units": 6,
+        "dock": 8,
+        "pickup_tick": 374,
+        "loaded_columns": [
+          8,
+          9,
+          10
+        ],
+        "lift_tick": 402,
+        "crane_tick": 419,
+        "after_sold": 36,
+        "truck_ticks": [
+          421,
+          424,
+          427
+        ],
+        "sale_tick": 432,
+        "revenue": 30
+      }
+    },
+    "scope": "Feature validation used a provisional integrated banked ROM. ONO-032 binds the frozen cartridge, full workload coverage and replay suite.",
+    "host_focused_measurement": "acceptance/mine-enrichment/measurement/ONO-034.json",
+    "host_source_revision_manifest": "acceptance/mine-enrichment/measurement/source-443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031.json"
+  },
+  "validated_source_sha256": {
+    "mine/src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "mine/src/render.c": "506e691ec17efd57bee85c3e4e0c0e27dee8b7696bc3ad1c8df7fc807f126cef",
+    "mine/src/sim.c": "7543995eda8955d0d6bc2a076ae76b268f9cba4499fb2b5837fb1a073680506e",
+    "mine/src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "mine/src/ui.c": "a0d7b5f5545bbcd24467c84880bf91336046f6ac5b1728e8d6f21b2704ef8875",
+    "mine/src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "mine/src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "mine/src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "mine/src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "mine/src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "mine/tests/placement_test.c": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+    "mine/tests/render_test.c": "2bb2ba82c6aa966ee8141d0a2590028cc48ad054bb5a02fef0ca0311025d788f",
+    "mine/tests/ui_test.c": "246e412c5a580a9f229a94feb5de07e1080d5563b65d4780029c15fed07bac1d",
+    "mine/tests/world_test.c": "fbf2397778a318c242cfaf0e485ecada906ac6b1f9f4c9e41d2aaa245960359c",
+    "mine/tests/scenarios/free_tunnels_test.c": "3139c0d3b4739fdbb962b6e6696db792a80773def45580cd02d2671d24febe78",
+    "mine/tests/scenarios/shared_freight_test.c": "d778244b0648869a1c7e08b9c7ab8f41afd7290125add6daadc564c5e883399a"
+  },
+  "evidence_sha256": {
+    "references/enrichment/tunnels.md": "a48b6791a6bd66cc3b1150b26e8eb0beaf57878b884111900a359a3ce3a4cf22",
+    "acceptance/mine-enrichment/tunnels/native/03-two-high-quote.png": "198164738daa3306f803cb1ecae9043a24a7fe24214b3fa23cb4c3d762780d6a",
+    "acceptance/mine-enrichment/tunnels/native/04-saved-roof.png": "4d7e3e85321cd7007bf8a6b0c9f2d017d0f1f6d1a55fb00476a524c3b3aae750",
+    "acceptance/mine-enrichment/tunnels/native/05-saved-floor.png": "0208428ac7ffc3793b31ece018682f3d94eb22bc92744cb2d00507f6680aac17",
+    "acceptance/mine-enrichment/tunnels/native/06-arbitrary-depth-cart.png": "949ef7d21eecd7b620644d9bb27fd857a008741fdf79897ed029c78f5c9482e6",
+    "acceptance/mine-enrichment/tunnels/native/feature-results.json": "14ec2342acb755293a979e6b8898bcf831fbf067c36c18ac62f81543206e03d2",
+    "acceptance/mine-enrichment/tunnels/native/independent-input-verification.json": "6f5c76fc4e6929eefca3abbfac5ea9824896b0611c91da0215049b2be1e3aecb",
+    "acceptance/mine-enrichment/tunnels/native/01-rail-and-boiler.png": "292184903afb941477c6a5bcca4239174282ab6d8e85b3032f0c69ae6ec2cbc4",
+    "acceptance/mine-enrichment/tunnels/native/02-arc-on-track.png": "f3ee38615614ee9e0c0d37c2c963308957a29bb68404aef6842f0f11a54d7983",
+    "acceptance/mine-enrichment/tunnels/native/native-replay.json.gz": "65becca04ee0fbc6ab833ec790efe370f906434132ac854fb0d7635626d6d7e5",
+    "acceptance/mine-enrichment/measurement/ONO-034.json": "b48ad80b31956abc1c201bd7ed79783900f852d69724b52233833d95891d8624",
+    "acceptance/mine-enrichment/measurement/source-443c95f4d571988af4b8cca88a24f91e5b770996fd866973d2388b35da970031.json": "c876883d7bb32af6d3c828b51c42d7a9152b6b3ee97a044dcf2887e6a9dde622",
+    "acceptance/mine-enrichment/coverage-lanes/gate.json": "13f5f8d128e32440a4fc736943a36c08b89bc9e4d0f80be2ab958bc6332fa7e9",
+    "acceptance/mine-enrichment/coverage-lanes/inputs.json": "6fe2b1cb0aa75a7afeee7b70f8ff9bcef5cb0826126636a2e9de338486ecb689",
+    "acceptance/mine-enrichment/coverage-lanes/summary.txt": "ad75dd12cd51311cf53f0b2ac8121269dd5a69e059798aae4cbfc070007819e1",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/14_free_tunnels_test.log": "d11264522375ad52fbe3967441c48c59704710edb1def2fecf33748cdda3bda2",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/16_shared_freight_test.log": "710639179c9532fa087ca73f9bf49fea327448580e5ba47b57c1ac707e3c71e4",
+    "acceptance/mine-enrichment/coverage-lanes/test-output/21_world_test.log": "eca1d3efea80a35cfe125b83b13a715260cffc97c1c16fd61b026ab11df4c1bb"
+  }
+}
