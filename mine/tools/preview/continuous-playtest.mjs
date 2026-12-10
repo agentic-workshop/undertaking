@@ -36,12 +36,24 @@ if (!/^[0-9a-f]{64}$/.test(expected ?? "") ||
 const inputs = { rom: resolve(values.rom), acceptance: resolve(values["acceptance-dir"]) };
 const stagedJournal = `${journal}.${process.pid}.tmp`;
 const quit = new AbortController();
-const events = [];
+let events = [];
 const framesPerBatch = 4;
 const frameMilliseconds = 1000 * 70224 / 4194304;
 const maxFramesPerCycle = 20000;
 let cycles = 0;
 let preview;
+
+try {
+  const previous = JSON.parse(await readFile(journal, "utf8"));
+  if (previous.rom_sha256 === expected && Number.isSafeInteger(previous.cycles) && Array.isArray(previous.events)) {
+    cycles = previous.cycles;
+    events = previous.events.slice(-64);
+  }
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
+const lastCycle = cycles + maxCycles;
 
 async function checkForStop() {
   try {
@@ -69,34 +81,40 @@ async function save(status, event) {
 
 async function playCycle(url, seen) {
   const cycle = cycles + 1;
-  return withReplay(url, async ({ boot, document, click, advanceFrame, memoryWrites }) => {
+  return withReplay(url, async ({ boot, document, click, advanceFrame, memoryWrites, snapshots, states, handoffs }) => {
     if (boot.rom_sha256 !== expected) throw new Error("The preview loaded a different cartridge.");
     const log = document.getElementById("prime-playtester-log");
     const toggle = document.getElementById("prime-playtester-toggle");
     click("prime-playtester-toggle");
     let elapsed = performance.now();
     let replaced = false;
-    for (let frame = 0; frame < maxFramesPerCycle; frame += framesPerBatch) {
-      quit.signal.throwIfAborted();
-      for (let offset = 0; offset < framesPerBatch; ++offset) await advanceFrame();
-      for (const row of [...log.children].reverse()) {
-        const message = row.textContent;
-        if (message.startsWith("Observed") && message.includes("51A8 → 51A7")) replaced = true;
-        if (seen.has(message)) continue;
-        seen.add(message);
-        if (seen.size > 96) seen.delete(seen.values().next().value);
-        await save("playing", { cycle, message });
+    try {
+      for (let frame = 0; frame < maxFramesPerCycle; frame += framesPerBatch) {
+        quit.signal.throwIfAborted();
+        for (let offset = 0; offset < framesPerBatch; ++offset) await advanceFrame();
+        for (const history of [snapshots, states, handoffs]) {
+          if (history.length > 96) history.splice(0, history.length - 96);
+        }
+        for (const row of [...log.children].reverse()) {
+          const message = row.textContent;
+          if (message.startsWith("Observed") && message.includes("51A8 → 51A7")) replaced = true;
+          if (seen.has(message)) continue;
+          seen.add(message);
+          if (seen.size > 96) seen.delete(seen.values().next().value);
+          await save("playing", { cycle, message });
+        }
+        if (replaced) break;
+        if (toggle.textContent !== "Take control") {
+          throw new Error(document.getElementById("prime-playtester-status").textContent);
+        }
+        const now = performance.now();
+        elapsed = Math.max(elapsed + framesPerBatch * frameMilliseconds, now + 8);
+        await sleep(elapsed - now, undefined, { signal: quit.signal });
       }
-      if (replaced) break;
-      if (toggle.textContent !== "Take control") {
-        throw new Error(document.getElementById("prime-playtester-status").textContent);
-      }
-      const now = performance.now();
-      elapsed = Math.max(elapsed + framesPerBatch * frameMilliseconds, now + 8);
-      await sleep(elapsed - now, undefined, { signal: quit.signal });
+      if (!replaced || memoryWrites()) throw new Error("The cycle missed its seed replay or wrote to emulator memory.");
+    } finally {
+      if (toggle.textContent === "Take control") click("prime-playtester-toggle");
     }
-    if (toggle.textContent === "Take control") click("prime-playtester-toggle");
-    if (!replaced || memoryWrites()) throw new Error("The cycle missed its seed replay or wrote to emulator memory.");
   }, { inputs });
 }
 
@@ -113,8 +131,8 @@ try {
   await save("starting");
   preview = await launchPreview(inputs);
   let retryDelay = 5000;
-  const seen = new Set();
-  while (!quit.signal.aborted && cycles < maxCycles) {
+  const seen = new Set(events.filter(event => event.cycle === cycles + 1).map(event => event.message));
+  while (!quit.signal.aborted && cycles < lastCycle) {
     const starting = Date.now();
     try {
       await playCycle(preview.url, seen);
@@ -122,7 +140,7 @@ try {
       seen.clear();
       await save("between shifts");
       retryDelay = 5000;
-      if (cycles < maxCycles) await sleep(1200, undefined, { signal: quit.signal });
+      if (cycles < lastCycle) await sleep(1200, undefined, { signal: quit.signal });
     } catch (error) {
       if (quit.signal.aborted) break;
       await save("waiting to retry", { cycle: cycles + 1, message: `Recovery: ${error.message}` });
@@ -137,7 +155,7 @@ try {
   clearInterval(stopMonitor);
   try {
     if (preview) await preview.close();
-    await save(quit.signal.aborted ? "stopped" : cycles === maxCycles ? "completed" : "ended");
+    await save(quit.signal.aborted ? "stopped" : cycles === lastCycle ? "completed" : "ended");
   } finally {
     await unlink(stopPath).catch(error => {
       if (error.code !== "ENOENT") throw error;
