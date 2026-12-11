@@ -1,0 +1,24 @@
+{
+  "feature_id": "ONO-054",
+  "verdict": "pass",
+  "date": "2026-12-11",
+  "reviewer": "Codex",
+  "rom_sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "commands": [
+    "cd site && npm ci --no-audit --no-fund && npm run build",
+    "cd site && npm run lint",
+    "node --test mine/tests/preview/*.test.js",
+    "python3 -B -m unittest discover -s mine/tests/preview -p 'test_*.py'"
+  ],
+  "observations": [
+    "The Sites build emitted the hosting manifest, emulator assets and the byte-identical tracked cartridge. The production preview redirected the root to the player and served WebAssembly as application/wasm.",
+    "Chromium opened the title Codex, turned a page and started seed 51A7. The live graph followed the ore through the drill, cart, lift, crane and truck. At tick 109 the truck sold six ore for $30.",
+    "The cartridge, WebAssembly, telemetry and state model returned HTTP 200. The browser reported no telemetry error.",
+    "Staging the tracked cartridge with the earlier Undertaking Zoom evidence failed the ROM and symbol identity check.",
+    "An explicitly selected Linux cartridge built successfully with its matching replay evidence. A subsequent default build restored the tracked cartridge.",
+    "All 27 JavaScript preview tests and 14 Python preview tests passed."
+  ],
+  "limits": [
+    "Validation used the local production preview. Hosted publication is pending."
+  ]
+}

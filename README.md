@@ -8,4 +8,6 @@ Choose **New Game** to start a shift. Move the reticle with the D-pad and press 
 
 The local browser preview runs the cartridge alongside a graph that follows a load of ore through the mine. To launch it from a checkout, run `python3 mine/tools/preview/serve.py` and open `http://127.0.0.1:8773/`.
 
+The [ChatGPT Sites build](site/README.md) packages the same cartridge and browser player for hosting.
+
 [Game design](PRD.md) · [Architecture](ARCHITECTURE.md) · [Notespike backlog](FEATURE_DECOMPOSITION.md)
