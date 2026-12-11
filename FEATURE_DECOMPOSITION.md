@@ -126,6 +126,8 @@ flowchart LR
 
 [ONO-054](FEATURES/ONO-054-package-the-cartridge-player-for-chatgpt-sites.md) packages the qualified cartridge and browser freight observer for ChatGPT Sites. The wrapper uses the existing emulator, player and replay evidence.
 
+[ONO-055](FEATURES/ONO-055-update-the-hosted-undertaking-player-on-changes-to-main.md) publishes the private Site and delivers qualified player releases from GitHub `main`. [Named build](dispatch/build-scopes.json)
+
 All 11 members of `mine-v1@r1` passed their emulator-build gates. Local commit `aeadd79` contains that first cartridge. Its [candidate acceptance](acceptance/mine-v1/ONO-011.json) and [state graph](references/mine-v1-state-machine.md) document the original build. Physical qualification is the separate ONO-012 packet.
 
 The first playable checkpoint is a ROM the reviewer can boot and drive with the pad through a recognizable vertical mine. Capture its exact binary, seed and tested interactions in `acceptance/mine-v1/`. A checkpoint can record results for the behaviours already present. Candidate acceptance under ONO-011 requires every member’s gate, the complete mock-driven state scenarios, the aggregate state graph, emulator replay and both coverage thresholds. ONO-012 records physical observations against that exact candidate.

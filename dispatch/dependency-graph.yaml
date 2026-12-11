@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-11T12:47:14.208024905Z
+updated_at: 2026-12-11T12:59:13.436483Z
 nodes:
 - NOTESPIKE-SEED-001
 - NOTESPIKE-SEED-002
@@ -61,6 +61,7 @@ nodes:
 - ONO-052
 - ONO-053
 - ONO-054
+- ONO-055
 edges:
 - from: NOTESPIKE-SEED-001
   to: NOTESPIKE-SEED-002
@@ -304,4 +305,7 @@ edges:
   kind: blocks
 - from: ONO-015
   to: ONO-054
+  kind: blocks
+- from: ONO-054
+  to: ONO-055
   kind: blocks

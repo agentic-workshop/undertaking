@@ -15,6 +15,8 @@ The build stages the player from this checkout. The root opens `/play.html`. Use
 
 `npm run build` produces the deployment in `site/dist/` with the Sites manifest at `dist/.openai/hosting.json`. The build requires the full checkout. The deployment contains all player assets and needs no Python server, database, or bucket. For a hosted release, use the Sites publishing workflow in the target Site's workspace.
 
+For the hosted Undertaking Site, build with `VITE_UNDERTAKING_TRACK_MAIN=1 npm run build`. GitHub Actions stages the player on each push to `main` and updates `undertaking-site-builds` after a successful build. Opening the Site root selects the latest successful release. A versioned player URL keeps the same cartridge and telemetry for that session. If the release is unavailable, the Site serves the bundled build.
+
 The default build uses `mine/build/ono-sendai-mine.gbc` and looks up acceptance evidence by ROM digest. To try a different cartridge from `site/`:
 
 ```sh

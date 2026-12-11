@@ -149,6 +149,12 @@ Ordinary detail pans stream entering terrain into off-screen ring slots. A shall
 
 The detail compositor reserves a compact pose for each visible gameplay cue. In a scene with up to four cues beside the reticle it attempts whole detailed poses, returning each reservation to its compact form when the full shape would exceed scanline or frame capacity. Ambient updates reuse the chosen forms. The drill background owns the gallery and rail. The object layer owns the cutter, casing and footing, including idle and exhausted poses. The native tile-slot lookup runs on the SM83 and preserves leases on patterns needed by the current LCD field. [Compositor proof](acceptance/undertaking-zoom-fix/sprites/README.md) · [Drill matrix](acceptance/undertaking-zoom-fix/equipment/README.md)
 
+### Hosted browser releases
+
+JC commissioned automatic updates from GitHub `main` for the private Undertaking Site. GitHub Actions builds the qualified browser player on each push to `main`. It publishes the player and a release pointer together on `undertaking-site-builds` after the build succeeds. The pointer records both the GitHub source revision and the commit that holds its generated assets.
+
+The Site reads the release pointer when a player opens the game and serves the player files from that exact artifact commit. The ROM, WebAssembly and telemetry stay on one revision throughout a session. The deployed package contains a qualified fallback for when the release pointer is unavailable. Changes to the Sites host code itself require a new Sites deployment. [Feature packet](FEATURES/ONO-055-update-the-hosted-undertaking-player-on-changes-to-main.md)
+
 ## Verification and record custody
 
 ### Browser freight observer

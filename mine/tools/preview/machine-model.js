@@ -331,7 +331,7 @@
   panel.addEventListener("toggle", scheduleRender);
   new ResizeObserver(scheduleRender).observe(graphSlot);
 
-  fetch("/state-model.json")
+  fetch("state-model.json")
     .then(async response => {
       if (!response.ok) throw new Error("The machine model could not be loaded.");
       const bytes = await response.arrayBuffer();

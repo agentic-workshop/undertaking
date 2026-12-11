@@ -144,7 +144,7 @@
   };
 
   async function metadata() {
-    const response = await fetch("/telemetry.json", {
+    const response = await fetch("telemetry.json", {
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
