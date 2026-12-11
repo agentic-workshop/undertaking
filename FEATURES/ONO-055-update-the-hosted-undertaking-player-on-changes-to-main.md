@@ -1,6 +1,6 @@
 # ONO-055 Update the hosted Undertaking player on changes to main
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar:
@@ -47,4 +47,4 @@ Verify the GitHub Actions run, raw release pointer, deployed Sites route and a b
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-sites/ONO-055.json

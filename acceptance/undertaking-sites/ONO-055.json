@@ -1,0 +1,23 @@
+{
+  "feature_id": "ONO-055",
+  "build": "undertaking-hosted-sites@r1",
+  "date": "2026-12-11",
+  "reviewer": "Codex",
+  "verdict": "pass",
+  "source_commit": "4ead953d17c8cb3cfb39b99fc2a95ca9296522dc",
+  "artifact_commit": "df68f50187b8b9eea558285142c8e5cef178a696",
+  "github_actions_run": "https://github.com/agentic-workshop/undertaking/actions/runs/48788998952",
+  "rom_sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "model_sha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+  "observations": [
+    "The main push triggered the build and publish jobs. Both completed successfully. The release pointer records the source and artifact SHA, and the raw release bytes match the qualified cartridge and state model.",
+    "Sites reported a successful owner-private deployment. Its sign-in screen appeared in the in-app browser. The authenticated root redirected to the exact GitHub artifact commit and served WebAssembly as application/wasm.",
+    "The existing replay harness fetched HTML, CSS, scripts, WebAssembly, ROM and telemetry from the deployed versioned route. The Binjgb emulator sold six ore for $30 at tick 109. The freight receipt showed $30 and the observer made zero cartridge memory writes.",
+    "Local Worker checks covered all 22 assets, missing or malformed pointers, absent release HTML, the bundled fallback, and a release pointer change with old sessions still pinned.",
+    "A disposable Git remote verified the initial and subsequent release writes, stale and duplicate runs, and concurrent attempts. A rejected publication retained the existing release.",
+    "All 27 JavaScript preview tests and 14 Python preview tests passed. The hosted build, TypeScript check, and workflow lint passed. The React 19.2.9 patch removed the critical React Server Components advisory from the production dependency audit."
+  ],
+  "limits": [
+    "The hosted playthrough used the project's Node replay harness with Binjgb WebAssembly. The in-app browser reached the expected owner sign-in gate."
+  ]
+}

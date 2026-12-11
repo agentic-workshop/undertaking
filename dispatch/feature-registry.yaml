@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-11T13:01:13.360696Z
+updated_at: 2026-12-11T13:11:48.769503Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -2095,7 +2095,7 @@ features:
   program: project-ono-sendai
 - id: ONO-055
   title: Update the hosted Undertaking player on changes to main
-  status: in_progress
+  status: completed
   priority: P1
   depends_on:
   - ONO-054
@@ -2117,8 +2117,9 @@ features:
   packet_path: FEATURES/ONO-055-update-the-hosted-undertaking-player-on-changes-to-main.md
   feature_packet_path: FEATURES/ONO-055-update-the-hosted-undertaking-player-on-changes-to-main.md
   satisfies_gates: []
-  evidence_refs: []
-  status_updated_at: 2026-12-11T13:01:13.360561Z
-  status_source: feature update
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-sites/ONO-055.json
+  status_updated_at: 2026-12-11T13:11:48.769375Z
+  status_source: ship
+  status_reviewer: Codex
   program: project-ono-sendai
