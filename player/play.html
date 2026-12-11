@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15191b">
+  <title>Ono Sendai Mine</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="freight.css">
+  <link rel="stylesheet" href="machine-model.css">
+  <link rel="stylesheet" href="ore-markers.css">
+  <script defer src="js/binjgb.js"></script>
+  <script defer src="handoff-control.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="js/script.js"></script>
+  <script defer src="js/debugger.js"></script>
+  <script defer src="freight-tracker.js"></script>
+  <script defer src="freight-view.js"></script>
+  <script defer src="machine-model.js"></script>
+  <script defer src="ore-markers.js"></script>
+  <script defer src="prime-playtester.js"></script>
+</head>
+<body class="mine-preview">
+  <main class="console">
+    <header class="console-header">
+      <h1 id="game-title">Ono Sendai Mine</h1>
+      <div class="signal" id="signal" data-state="connecting">
+        <span class="signal-lamp" aria-hidden="true"></span>
+        <span id="signal-label" role="status">Connecting to cartridge</span>
+        <span id="tick-label" class="signal-tick" hidden></span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="mine-console" aria-labelledby="mine-heading">
+        <header class="mine-console-header">
+          <h2 id="mine-heading">Mine view</h2>
+          <span>160 × 144</span>
+        </header>
+        <div id="game">
+          <canvas id="mainCanvas" width="160" height="144" tabindex="0" aria-label="Playable mine cartridge" aria-describedby="ore-location game-keys">Canvas is required.</canvas>
+          <div id="ore-overlay" aria-hidden="true"></div>
+        </div>
+        <p id="ore-location" class="ore-location">Waiting for the first load.</p>
+        <div class="playtester" id="prime-playtester">
+          <button type="button" id="prime-playtester-toggle" disabled>Start playtester</button>
+          <span id="prime-playtester-status" role="status"></span>
+          <details id="prime-playtester-details" hidden>
+            <summary>Playtest log</summary>
+            <ol id="prime-playtester-log"></ol>
+          </details>
+        </div>
+        <div id="controller" aria-label="Touch controls">
+          <div id="controller_dpad" aria-label="Directional pad">
+            <div id="controller_left"></div><div id="controller_right"></div>
+            <div id="controller_up"></div><div id="controller_down"></div>
+          </div>
+          <div id="controller_select" class="capsuleBtn">Select</div>
+          <div id="controller_start" class="capsuleBtn">Start</div>
+          <div id="controller_b" class="roundBtn">B</div>
+          <div id="controller_a" class="roundBtn">A</div>
+        </div>
+        <dl id="game-keys" class="game-keys">
+          <div><dt>Move</dt><dd><kbd>Arrows</kbd><span> / </span><kbd>WASD</kbd></dd></div>
+          <div><dt>A · Site orders</dt><dd><kbd>Z</kbd><span> / </span><kbd>J</kbd></dd></div>
+          <div><dt>B</dt><dd><kbd>X</kbd><span> / </span><kbd>K</kbd></dd></div>
+          <div><dt>Start</dt><dd><kbd>Enter</kbd></dd></div>
+          <div><dt>Select · Mine Office</dt><dd><kbd>Shift</kbd></dd></div>
+        </dl>
+      </section>
+
+      <section class="freight-ledger" aria-labelledby="freight-heading">
+        <header class="ledger-header">
+          <h2 id="freight-heading">Ore custody</h2>
+          <button type="button" id="follow-next" disabled>Follow next load</button>
+        </header>
+
+        <div class="handoff-player" role="group" aria-label="Handoff playback">
+          <div class="handoff-buttons">
+            <button type="button" id="step-mode" disabled>Step mode</button>
+            <button type="button" id="next-handoff" disabled>Next handoff</button>
+            <button type="button" id="resume-live" hidden>Resume live</button>
+          </div>
+          <p id="handoff-feedback" role="status"></p>
+        </div>
+
+        <dl class="load-facts" id="load-facts" hidden>
+          <div><dt>Source</dt><dd id="load-source"></dd></div>
+          <div><dt>Grade</dt><dd id="load-grade"></dd></div>
+          <div><dt>Load</dt><dd id="load-quantity"></dd></div>
+        </dl>
+
+        <ol id="custody-route" class="custody-route" role="list" aria-label="Ore custody state graph"></ol>
+        <p id="freight-feedback" class="freight-feedback" role="status">Waiting for cartridge telemetry.</p>
+
+        <article class="receipt" id="receipt-record" aria-labelledby="receipt-heading" hidden>
+          <header class="receipt-header">
+            <h3 id="receipt-heading">Sale receipt</h3>
+            <span id="receipt-revenue"></span>
+          </header>
+          <p id="receipt-summary"></p>
+          <ol id="receipt-sales" class="receipt-sales"></ol>
+        </article>
+
+        <details class="ledger-details">
+          <summary id="history-label">Transition history</summary>
+          <p id="history-empty">Transitions appear here as the load changes custody.</p>
+          <ol id="freight-history" class="freight-history"></ol>
+        </details>
+        <details class="ledger-details" id="machine-model">
+          <summary>Machine state graph</summary>
+          <div id="machine-model-body"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
