@@ -205,6 +205,8 @@ int main(void)
     fake_gbdk_reset();
     fake_gbdk.frame_limit = 1;
     mine_cartridge_main();
+    assert(ui.mode == MINE_MODE_TITLE && ui.session == 0u);
+    press(J_A);
     const SimState *state = sim_state();
     assert(state->seed == MINE_DEFAULT_SEED);
 

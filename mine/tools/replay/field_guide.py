@@ -1,5 +1,7 @@
 """Check the mine's gauges, Start guide and purchasing power on the native LCD."""
 
+from struct import unpack
+
 from animation import lcd_palette, verify_bg_pixels
 from enrichment_art import atlas
 from native import (CONFIRM_SITE, CONTEXT, DISPATCH, FIELD, INFO, PANEL_TEXT_ROWS, PANEL_TEXT_TILES,
@@ -22,6 +24,49 @@ PAGE_TEXT = (
     ("PLACEMENT", "A OPENS ORDERS", "TUNNEL FROM", "ROCK ABOVE AND BELOW"),
     ("FREIGHT", "LINK RAIL TO SHAFT", "DRILL > CART > LIFT > CRANE", "ONE GRADE PER LOAD"),
 )
+BOOK_GLYPHS = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,!?/$+-><'=&"
+BOOK_FIRST_GLYPH = 160
+BOOK_BULLET = 241
+BOOK_FIRST_ICON = 242
+BOOK_WIDTH, BOOK_ROWS = 20, 18
+BOOK_TOPICS = (
+    (("TILL", "ORE MINED"), "Cash on hand", "! lights up when you owe money", "Total extracted", "shows ore sold"),
+    (("CREW", "THREATS"), "1 if working, 0 if idle", "digs and hauls", "Active hostiles"),
+    (("STEAM", "FUEL"), "Supply / demand", "8/2 means 8 made and 2 needed", "Coal ticks left", "firing boilers"),
+    (("DEPTH", "TRUCK LOAD"), "Cursor row", "Ore / capacity", "8 ore or after a wait"),
+    (("RESERVE", "SPENDABLE CASH"), "Normal orders keep $24 back", "$44 leaves $20", "Debt blocks normal orders"),
+    (("CREDIT COVERS", "$48 CREDIT CAP"), "Wages, first essential coal & non-turret fixes",
+     "Use the reserve, then borrow", "Sales & salvage pay debt"),
+    (("RECOVERY", "RECOVERY ROUTE"), "Starter seam empty", "can use reserve", "rail and drill", "for each order"),
+    (("PLACEMENT", "TUNNEL FACE"), "A opens orders", "Tunnels 2 high", "Keep rock above and below"),
+    (("FREIGHT", "FREIGHT ROUTE"), "Link rail to shaft", "Drill>cart>lift> crane>truck", "One grade/load"),
+)
+
+
+def read_book(replay):
+    return ["".join(BOOK_GLYPHS[tile - BOOK_FIRST_GLYPH]
+                    if BOOK_FIRST_GLYPH <= tile < BOOK_FIRST_GLYPH + len(BOOK_GLYPHS) else " "
+                    for tile in replay.hud_span(row, 0, BOOK_WIDTH))
+            for row in range(BOOK_ROWS)]
+
+
+def verify_book_pixels(replay):
+    require(replay.boy.memory[0xFF4A] == 0 and replay.boy.memory[0xFF4B] == 7
+            and replay.boy.memory[0xFF40] & 0xF2 == 0xE0 and replay.panel_phase() == 0,
+            "the Codex did not fill the LCD with its own Window tilemap")
+    image = replay.boy.screen.image.convert("RGB")
+    palette = unpack("<8H", replay.rom_span("_mine_book_palettes", 16))
+    colors = [tuple(((color >> shift) & 31) * 8 for shift in (0, 5, 10)) for color in palette]
+    font = replay.rom_span("_mine_book_font", len(BOOK_GLYPHS) * 16)
+    require(all(bytes(replay.compact_tile(BOOK_FIRST_GLYPH + index, 0)) == font[offset:offset + 16]
+                for index, offset in enumerate(range(0, len(font), 16))),
+            "the Codex's live font differs from its ROM glyph patterns")
+    for row in range(BOOK_ROWS):
+        tiles = replay.hud_span(row, 0, BOOK_WIDTH)
+        attrs = replay.hud_span(row, 0, BOOK_WIDTH, bank=1)
+        require(all(attr & 0x8E == 0x80 for attr in attrs),
+                f"Codex row {row} uses the wrong CGB priority, palette or tile bank")
+        verify_bg_pixels(replay, image, tiles, attrs, 0, row, colors)
 
 
 def gauge_pixels(replay):
@@ -96,8 +141,42 @@ def codex_page(replay, page, art, capture=True):
     return {"page": page, "image": shown["file"], "rows": rows, "icons": icons}
 
 
+def book_page(replay, page, art, capture=True):
+    headings, *terms = BOOK_TOPICS[page - 1]
+    rows = read_book(replay)
+    content = " ".join(filter(None, (rows[row].strip() for row in (6, 7, 8, 11, 12, 13, 14))))
+    folio = f"{page}/{len(BOOK_TOPICS)}"
+    require(replay.previous.ui["mode"] == CODEX and replay.read("_codex_page", 1) == [page - 1]
+            and replay.panel_phase() == 0 and rows[2][2:13] == "FIELD CODEX" and rows[2][15:18] == folio
+            and tuple(rows[row][4:18].rstrip() for row in (5, 10)) == headings
+            and all(term in content for term in terms)
+            and rows[15].strip() == "START Resume" and rows[16].strip() == "< > Page  B Back",
+            f"wrong full-screen Codex content or navigation on page {page}: {rows}")
+    if not capture:
+        return
+    shown = replay.screen(f"codex-{page:02}", f"Codex {folio}  {' and '.join(headings).title()}")
+    verify_book_pixels(replay)
+    icons = []
+    for part, row in enumerate((5, 10)):
+        tile, = replay.hud_span(row, 2, 1)
+        if page <= 4:
+            index = 2 * (page - 1) + part
+            name = GAUGE_ICONS[index]
+            original = art[name]
+            pattern = replay.rom_span("_mine_bg_tiles", (original + 1) * 16)[original * 16:]
+            require(tile == BOOK_FIRST_ICON + index and bytes(replay.compact_tile(tile, 0)) == pattern,
+                    f"Codex page {page} has the wrong native gauge icon for {name}")
+            icons.append({"name": name, "tile": tile, "pixel": [16, row * 8]})
+        else:
+            require(tile == BOOK_BULLET, f"Codex page {page} is missing a section marker")
+    replay.check(f"Codex page {page} presented", topology=True, menu_text=rows, icons=icons)
+    return {"page": page, "image": shown["file"], "rows": rows, "icons": icons}
+
+
 def browse_codex(replay):
     art = atlas("bg")
+    read_page = book_page if replay.fullscreen_ui else codex_page
+    page_count = len(BOOK_TOPICS if replay.fullscreen_ui else PAGE_TEXT)
     before = replay.previous
     paused = replay.tap("start", "Start opens the pause menu during live freight", measure=True)
     require(paused.ui["mode"] == PAUSED and paused.mine["truck_load"] == 6,
@@ -107,17 +186,17 @@ def browse_codex(replay):
     world = replay.topology()
     replay.choose("INFO / CODEX")
     replay.tap("a", "A enters the Start information codex", measure=True)
-    pages = [codex_page(replay, 1, art)]
+    pages = [read_page(replay, 1, art)]
     replay.tap("left", "Left is bounded at the first guide page", measure=True)
-    codex_page(replay, 1, art, capture=False)
-    for page in range(2, len(PAGE_TEXT) + 1):
+    read_page(replay, 1, art, capture=False)
+    for page in range(2, page_count + 1):
         replay.tap("right", f"Right opens Codex page {page}", measure=True)
-        pages.append(codex_page(replay, page, art))
+        pages.append(read_page(replay, page, art))
         replay.no_order_effect(paused, world, f"Codex page {page}")
     replay.tap("right", "Right is bounded at the last guide page", measure=True)
-    codex_page(replay, len(PAGE_TEXT), art, capture=False)
+    read_page(replay, page_count, art, capture=False)
     replay.tap("left", "Left returns to the preceding guide page", measure=True)
-    codex_page(replay, len(PAGE_TEXT) - 1, art, capture=False)
+    read_page(replay, page_count - 1, art, capture=False)
     replay.wait_frames(32)
     replay.no_order_effect(paused, world, "holding the Codex at a freight handoff")
     replay.tap("b", "B returns to the focused Start guide choice", measure=True)
@@ -125,7 +204,7 @@ def browse_codex(replay):
             "Codex back did not restore Start focus to Info / Codex")
     replay.no_order_effect(paused, world, "return to Start from Codex")
     replay.tap("a", "A reopens the Codex on page one", measure=True)
-    codex_page(replay, 1, art, capture=False)
+    read_page(replay, 1, art, capture=False)
     resumed = replay.tap("start", "Start exits the Codex directly to mining", measure=True)
     require(resumed.ui["mode"] == ACTIVE and all(resumed.ui[key] == before.ui[key]
             for key in ("interaction", "x", "y", "scroll", "session")),

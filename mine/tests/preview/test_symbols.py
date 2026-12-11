@@ -34,12 +34,12 @@ class TelemetryMetadataTest(unittest.TestCase):
         self.definition_sha = sha(b"model definition\n")
 
     def fixture(self, schema=3, *, panel_symbol=None, omit=(), extra_symbols=None, panel_bytes=PANEL_BYTES,
-                field_guide=False):
-        rom = bytearray(0x10000 if schema == 3 else 0x8000)
-        if schema == 3:
+                field_guide=False, invalid_title=False):
+        rom = bytearray({3: 0x10000, 4: 0x20000}.get(schema, 0x8000))
+        if schema >= 3:
             rom[0x147] = 0x19  # MBC5
-            rom[0x148] = 1     # 64 KiB
-        ui = 0xc822 if schema == 3 else 0xc808
+            rom[0x148] = schema - 2
+        ui = 0xc822 if schema >= 3 else 0xc808
         symbols = {"_mine_sim": 0xc692, "_ui": ui, "_mine_window_y": ui + 0x0f,
                    "_vsync": 0x1bd, ".remove_VBL": 0x1cd, "s__DATA": 0xc0a0, "l__DATA": 0xe43}
         if schema < 3:
@@ -48,18 +48,23 @@ class TelemetryMetadataTest(unittest.TestCase):
             # The enriched example places the table in switchable ROM bank 2.
             symbols.update(_mine_panel_phase=ui + 0x1f, _mine_view_scroll=ui + 0x20,
                            _mine_panel_bounds=panel_symbol if panel_symbol is not None else
-                           (0x24280 if schema == 3 else 0x6280))
-            offset = 0x8280 if schema == 3 else 0x6280
+                           (0x24280 if schema >= 3 else 0x6280))
+            offset = 0x8280 if schema >= 3 else 0x6280
             rom[offset:offset + len(panel_bytes)] = panel_bytes
+        if schema == 4:
+            symbols.update(_ui_title_init=0x14a85, _codex_page=ui + 0x0a, _mine_frame_settled=ui + 0x0b)
         symbols.update(extra_symbols or {})
         for name in omit:
             symbols.pop(name)
         noi = "".join(f"DEF {name} 0x{address:X}\n" for name, address in symbols.items()).encode("ascii")
-        machines = {"MINE_FSM_MODE": {"states": {"MINE_MODE_CODEX": {"value": 5}}}} if field_guide else {}
+        states = {"MINE_MODE_CODEX": {"value": 5}} if field_guide or schema == 4 else {}
+        if schema == 4:
+            states.update(MINE_MODE_TITLE={"value": 6}, MINE_MODE_TITLE_CODEX={"value": 8 if invalid_title else 7})
+        machines = {"MINE_FSM_MODE": {"states": states}} if states else {}
         model_bytes = json.dumps({"schema_version": 1, "definition_sha256": self.definition_sha,
                                   "machines": machines}, indent=2).encode() + b"\n"
         model = {"definition_sha256": self.definition_sha}
-        if schema == 3:
+        if schema >= 3:
             model["manifest_sha256"] = sha(model_bytes)
         else:
             self.replay.with_name("transition-manifest.json").write_bytes(model_bytes)
@@ -103,6 +108,21 @@ class TelemetryMetadataTest(unittest.TestCase):
                 else:
                     self.assertNotIn("panel_bounds", info)
                 self.assertEqual(preview.verified_model(self.rom, self.replay, self.model), self.model.read_bytes())
+
+    def test_title_uses_the_linked_page_and_both_qualified_modes(self):
+        self.fixture(4)
+        info = preview.telemetry_metadata(self.rom, self.replay)
+        self.assertEqual(info["rom_bytes"], 0x20000)
+        self.assertEqual(info["schema_version"], 4)
+        self.assertEqual(info["symbols"]["_codex_page"], info["symbols"]["_ui"] + 10)
+        self.assertEqual(info["symbols"]["_mine_frame_settled"], info["symbols"]["_ui"] + 11)
+        self.check_http(self.replay, 200, field_guide=True)
+
+        self.fixture(4, invalid_title=True)
+        self.check_http(self.replay, 409)
+
+        self.fixture(4, omit=("_codex_page",))
+        self.check_http(self.replay, 409)
 
     def test_invalid_panel_symbols(self):
         for symbol in (0x14280, 0x4280, 0x240, 0x24000 - 4, 0x27ff8, 0x44280):

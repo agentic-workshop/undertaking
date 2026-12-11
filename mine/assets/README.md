@@ -1,5 +1,7 @@
 # Native Victorian mine art
 
+The **UNDERTAKING** opening has its own [reference study and native atlas notes](../../references/undertaking/title-study.md). The study used three actual LCD captures. The cartridge pairs its skyline and shale with a hand-drawn shaft alphabet and controller-selectable plaques.
+
 The four approved [screen studies](../../references/mine-screen-studies/prompts.md) supply the silhouettes, mechanical details and palette direction. The [reference motif sheet](reference-motifs.png) shows the source areas at their study resolution. Its [crop coordinates](../tools/art/reference_crops.py) identify the exact inputs.
 
 | Study motif | Native treatment |

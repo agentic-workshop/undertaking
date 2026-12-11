@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "book.h"
 #include "sim_internal.h"
 #include "ui.h"
 
@@ -165,12 +166,6 @@ static void viewport(void)
 
 static void codex_navigation(void)
 {
-    static const char *const titles[] = {
-        "CODEX / CASH AND ORE", "CODEX / CREW AND THREATS",
-        "CODEX / STEAM AND FUEL", "CODEX / DEPTH AND TRUCK", "CODEX / RESERVE",
-        "CODEX / CREDIT", "CODEX / RECOVERY", "CODEX / PLACEMENT", "CODEX / FREIGHT"
-    };
-    char heading[UI_MENU_WIDTH + 1u];
     MineUi field, site;
 
     start();
@@ -182,24 +177,23 @@ static void codex_navigation(void)
     tap(UI_UP);
     focused(3u, "INFO / CODEX", 0);
     tap(UI_A);
-    assert(ui.mode == MINE_MODE_CODEX);
+    assert(ui.mode == MINE_MODE_CODEX && ui_paused());
+    assert(ui_menu_rows() == 0 && !*ui_menu_line(0) && !ui_menu_style(0));
     tap(UI_LEFT);
-    for (unsigned page = 0; page < sizeof titles / sizeof *titles; ++page) {
-        snprintf(heading, sizeof heading, "%-27s%u/9", titles[page], page + 1u);
-        pane(heading, UI_MENU_MAX_ROWS);
-        label(5u, "L/R PAGE   B BACK   START EXIT", 0);
+    for (unsigned page = 0; page < BOOK_PAGE_COUNT; ++page) {
+        assert(codex_page == page);
         tap(UI_RIGHT);
     }
-    pane(heading, UI_MENU_MAX_ROWS);
+    assert(codex_page == BOOK_PAGE_COUNT - 1u);
     tap(UI_LEFT);
-    assert(!strcmp(ui_menu_line(0), "CODEX / PLACEMENT          8/9"));
+    assert(codex_page == BOOK_PAGE_COUNT - 2u);
     tap(UI_A | UI_SELECT | UI_DOWN);
-    assert(!strcmp(ui_menu_line(0), "CODEX / PLACEMENT          8/9"));
+    assert(codex_page == BOOK_PAGE_COUNT - 2u);
     tap(UI_B);
     pane("SHIFT PAUSED", 6u);
     focused(3u, "INFO / CODEX", 0);
     tap(UI_A);
-    pane("CODEX / CASH AND ORE       1/9", UI_MENU_MAX_ROWS);
+    assert(ui.mode == MINE_MODE_CODEX && codex_page == 0);
     tap(UI_START);
     assert(!memcmp(&ui, &site, sizeof ui));
     tap(UI_B);

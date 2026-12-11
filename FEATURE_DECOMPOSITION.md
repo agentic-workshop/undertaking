@@ -2,6 +2,19 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Undertaking opening and the living mine
+
+`undertaking-opening@r1` unites three commissioned features. The native reading screen, surface and cave animation, and title have independent packets. The final integration replays them on the same 128 KiB cartridge and verifies the model, handheld budgets, browser play and coverage. [Build scope](dispatch/build-scopes.json)
+
+| Packet | Deliverable |
+| --- | --- |
+| [ONO-036](FEATURES/ONO-036-read-the-illustrated-mine-codex-across-the-handheld-screen.md) | Full-size reading screen, larger type and restoration of a paused shift |
+| [ONO-037](FEATURES/ONO-037-animate-a-graduated-mine-sky-and-visiting-tunnel-wildlife.md) | Graded sky lighting, celestial arcs and transient wildlife following open passages |
+| [ONO-038](FEATURES/ONO-038-enter-undertaking-through-a-shaft-built-title-and-two-pad-choices.md) | Shaft-built sign from a screenshot-referenced study, New Game and Read Codex |
+| [ONO-039](FEATURES/ONO-039-qualify-the-undertaking-opening-reading-screen-and-living-mine.md) | Reproducible ROM, native and browser playthroughs, state model, timing and code coverage |
+
+[ONO-047](FEATURES/ONO-047-program-the-undertaking-opening-cartridge-in-player-01.md) records the subsequent Player 01 write requested by JC. Its receipt identifies the same ROM as the emulator qualification.
+
 ## Field guide and purchasing power
 
 `mine-field-guide@r1` contains ONO-035. The spending lane traces the exact allowance at the selected site. The instrument lane draws eight native gauges. The guide lane adds a paused illustrated reference to Start. Host fixtures, the generated session graph and a pad-only native replay qualify the three together. [Feature contract](FEATURES/ONO-035-explain-purchasing-power-in-the-mine-field-guide-and-brass-gauges.md)
@@ -21,6 +34,20 @@ The adopted cohort is `mine-enrichment@r1`. The five design packets establish th
 Free-row galleries and drill retirement extend this cohort: retirement pays half the actual installation basis after final assigned cart service, preserves rail, lamp and downstream cargo, and cannot duplicate ore or refund. The settlement follows gross sales, research and installed boilers. [Settlement](references/enrichment/settlement.md) · [State model](references/mine-enrichment-state-machine.md)
 
 ONO-032 qualifies the combined ROM on host, native emulator and browser. ONO-033 reflashes that exact cartridge image into Player 01. [Feature packets](FEATURES/) · [Named build](dispatch/build-scopes.json)
+
+## Future zoom for Undertaking
+
+The `mine-zoom` proposal covers a 1× overview and a 3× view of the same mine. The field guide supplies the common reference for the capacity spike and art studies. The native projection, pad and model, and atlas lanes have separate write scopes. The Undertaking qualification supplies the candidate baseline for integration. [Working plan](references/undertaking/zoom.md) · [Acceptance gate](gates/MINE-ZOOM.md)
+
+| Packet | Deliverable | Depends on |
+| --- | --- | --- |
+| [ONO-040](FEATURES/ONO-040-prove-native-capacity-for-the-detail-view.md) | Native capacity spike for two-axis streaming, compositing and fallbacks. Record the adoption decision and measured limits. | ONO-035 |
+| [ONO-041](FEATURES/ONO-041-design-detailed-mine-art-across-every-family.md) | Art inventory, native studies, pivots and compositing treatments by family. | ONO-035 |
+| [ONO-042](FEATURES/ONO-042-stream-the-projected-mine-on-both-native-camera-axes.md) | 24 × 24 px metatile renderer, bounded streaming and scanline-safe object allocation. | ONO-040 |
+| [ONO-043](FEATURES/ONO-043-model-zoom-selection-navigation-and-settled-readback.md) | Same-site pad controls, refocus, view-state model and settled telemetry. | ONO-040 |
+| [ONO-044](FEATURES/ONO-044-author-and-export-the-detailed-mine-atlas.md) | Complete editable detail atlas and deterministic native export. | ONO-040 and ONO-041 |
+| [ONO-045](FEATURES/ONO-045-integrate-both-native-views-with-the-undertaking-cartridge.md) | Combined cartridge with Undertaking entry and reading, both field views and matched observers. | ONO-039 and ONO-042 through ONO-044 |
+| [ONO-046](FEATURES/ONO-046-qualify-zoom-visuals-state-equivalence-and-hardware-budgets.md) | Independent exact-ROM checks for visuals, geometry, command and freight equivalence, and timing and memory budgets. | ONO-045 |
 
 ## Mine development revision
 

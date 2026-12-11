@@ -33,6 +33,10 @@ CART_FIELDS = "x y load tier phase timer target".split()
 LIFT_FIELDS = "y target load tier phase timer hp max_hp".split()
 ENEMY_FIELDS = "x y kind hp timer phase target".split()
 UI_FIELDS = "x y scroll selection mode interaction viewport last_reason session".split()
+UI_MODE_OFFSET = UI_FIELDS.index("mode")
+UI_SESSION_OFFSET = UI_FIELDS.index("session")
+ACTIVE, PAUSED, SEED_EDITOR, RESTART_CONFIRM, CODEX, TITLE, TITLE_CODEX = range(1, 8)
+FULLSCREEN_MODES = (CODEX, TITLE, TITLE_CODEX)
 MAX_MACHINES = 24
 CART_COUNT = 4
 ENEMY_COUNT = 3
@@ -184,6 +188,8 @@ class Replay:
         self.rom, self.noi, self.out = rom, noi, out
         self.out.mkdir(parents=True, exist_ok=True)
         self.labels = symbols(noi)
+        self.fullscreen_ui = "_ui_title_init" in self.labels
+        self.ui_fields = (*UI_FIELDS, "title_selection") if self.fullscreen_ui else UI_FIELDS
         self.packed_world = "_world_surface_buildings" in self.labels
         self.drill_salvage = "_sim_retire_drill" in self.labels
         self.boy = PyBoy(str(rom), window="null", log_level="ERROR")
@@ -210,8 +216,11 @@ class Replay:
         self.menu_focus_tile = None
         self.wait_start = self.labels["_vsync"]
         self.wait_end = self.labels[".remove_VBL"]
+        self.frame_settled = self.labels.get("_mine_frame_settled")
+        self.ambient_busy = self.labels.get("_mine_ambient_busy")
+        self.panel_rows_pending = self.labels.get("_mine_panel_rows_pending")
         self.floating_panel = "_mine_panel_phase" in self.labels
-        self.field_guide = "_ui_menu_icon" in self.labels
+        self.field_guide = self.fullscreen_ui or "_ui_menu_icon" in self.labels
         self.framed_hud = "_mine_hud_icons" in self.labels
         self.order_funds = "_sim_credit_available" in self.labels
         self.hud_text_spans = GAUGE_TEXT_SPANS if self.framed_hud else HUD_TEXT_SPANS
@@ -277,7 +286,7 @@ class Replay:
 
     def snapshot(self):
         data = self.read("_mine_sim", LAYOUT_SIZE + (2 + MAX_MACHINES if self.drill_salvage else 0))
-        ui = dict(zip(UI_FIELDS, self.read("_ui", len(UI_FIELDS))))
+        ui = dict(zip(self.ui_fields, self.read("_ui", len(self.ui_fields))))
         ledger = dict(zip(WORD_FIELDS, unpack_from("<" + "H" * len(WORD_FIELDS), bytes(data))))
         ledger.update(zip(BYTE_FIELDS, data[2 * len(WORD_FIELDS):]))
         require(ledger["machine_count"] <= MAX_MACHINES, "wrong machine count from ROM symbols")
@@ -359,21 +368,17 @@ class Replay:
             self.pending_camera = {
                 "case": self.case, "offset": ui["scroll"], "render_settled_frame": self.frame,
             }
-        if self.pending_camera and self.boy.memory[0xFF42] == (ui["scroll"] & 31) * 8:
-            self.camera_updates.append({
-                **self.pending_camera, "first_settled_hardware_match_frame": self.frame,
-                "settled_frame_delay": self.frame - self.pending_camera["render_settled_frame"],
-            })
-            self.pending_camera = None
         if prior is None:
             self.compare(MODELS[4], 0, ui["mode"], "power-on")
         if prior and ui["session"] != prior.ui["session"]:
-            # Both edges complete within one frame settle. Restart is confirmed
-            # by the incremented native session and fully reset inspected state.
-            require(prior.ui["mode"] == 4 and ui["mode"] == 1,
-                    "shift replacement bypassed restart confirmation")
-            self.compare(MODELS[4], 4, 0, "confirmed seed restart (composite)")
-            self.compare(MODELS[4], 0, 1, "confirmed seed restart (composite)")
+            require(ui["mode"] == ACTIVE and prior.ui["mode"] in (RESTART_CONFIRM, TITLE),
+                    "session started outside New Game or restart confirmation")
+            if prior.ui["mode"] == TITLE:
+                self.compare(MODELS[4], TITLE, ACTIVE, "new game")
+            else:
+                # The restart and initialization both complete within one settle.
+                self.compare(MODELS[4], RESTART_CONFIRM, 0, "confirmed seed restart (composite)")
+                self.compare(MODELS[4], 0, ACTIVE, "confirmed seed restart (composite)")
             self.continuous_idle = False
             self.last_tick_frame = None
         elif prior:
@@ -414,7 +419,8 @@ class Replay:
         amount += sum(cart["load"] for cart in state.carts)
         amount += sum(machine["ore"] for machine in state.machines)
         require(mine["extracted"] == amount, f"unbalanced ore at tick {mine['tick']}")
-        require(44 + mine["revenue"] + mine.get("salvage", 0)
+        starting_cash = 0 if ui["mode"] in (TITLE, TITLE_CODEX) and not ui["session"] else 44
+        require(starting_cash + mine["revenue"] + mine.get("salvage", 0)
                 == mine["cash"] + mine["spent"] + mine["fuel_paid"] + mine["wages_paid"],
                 f"unbalanced accounts at tick {mine['tick']}")
         oam, scanline = self.oam()
@@ -423,11 +429,25 @@ class Replay:
         self.peak_enemies = max(self.peak_enemies, state.hostiles())
 
     def ready(self):
-        return self.wait_start <= self.boy.register_file.PC < self.wait_end
+        if self.frame_settled is not None:
+            return self.boy.memory[self.frame_settled] == 1
+        return (self.wait_start <= self.boy.register_file.PC < self.wait_end
+                or (self.ambient_busy is not None and self.boy.memory[self.ambient_busy] == 1))
+
+    def observe_camera(self):
+        pending = self.pending_camera
+        if pending and self.boy.memory[0xFF42] == (pending["offset"] & 31) * 8:
+            self.camera_updates.append({
+                **pending, "first_settled_hardware_match_frame": self.frame,
+                "settled_frame_delay": self.frame - pending["render_settled_frame"],
+            })
+            self.pending_camera = None
 
     def frame_advance(self, render=False):
         require(self.boy.tick(1, render, False), "PyBoy stopped")
         self.frame += 1
+        if self.frame_settled is not None:
+            self.observe_camera()
         registers = self.boy.register_file
         if self.floating_panel and (self.previous or self.ready()):
             phase = self.panel_phase()
@@ -435,8 +455,12 @@ class Replay:
             self.previous_panel_phase = phase
         if self.frame >= 65 and registers.SP >= 0xC000:
             self.min_stack = min(self.min_stack, registers.SP)
-        if self.ready() and self.boy.memory[self.labels["_ui"] + 8]:
-            self.observe(self.snapshot())
+        if self.ready():
+            mode = self.boy.memory[self.labels["_ui"] + UI_MODE_OFFSET]
+            session = self.boy.memory[self.labels["_ui"] + UI_SESSION_OFFSET]
+            if session or (self.fullscreen_ui and mode in (TITLE, TITLE_CODEX)):
+                self.observe(self.snapshot())
+                self.observe_camera()
 
     def button(self, button, action):
         if button == self.held:
@@ -453,13 +477,24 @@ class Replay:
         self.steps.append({"frame": self.frame, "held": [button] if button else [], "action": action})
 
     def settle(self, limit=160):
-        # A settled observation is taken only once game code is back inside its
-        # VBlank wait. Live WRAM reads during sim_tick can mix two states.
+        # During the VBlank wait and idle art update, UI and simulation WRAM
+        # describe one settled game state. Live reads during sim_tick can mix two.
         for _ in range(limit):
             self.frame_advance()
             if self.ready() and self.previous:
                 return self.previous
         raise AssertionError(f"game did not settle at emulator frame {self.frame}")
+
+    def enter_field(self):
+        """Start a cold New Game with the pad when the ROM boots to a title."""
+        state = self.settle()
+        if self.fullscreen_ui:
+            require(state.ui["mode"] == TITLE and state.ui["title_selection"] == 0
+                    and state.ui["session"] == 0, "cold title did not focus New Game")
+            state = self.tap("a", "start New Game from the cold title")
+        require(state.ui["mode"] == ACTIVE and state.ui["session"] == 1,
+                "cold start did not enter the first active session")
+        return state
 
     def tap(self, button, label=None, measure=False, on_settle=None):
         require(self.ready() and not self.held, f"pad tap issued amid unfinished update: {label}")
@@ -477,6 +512,9 @@ class Replay:
         before = self.frame
         samples = []
         panel_samples = []
+        field_samples = []
+        measure_cursor = (self.fullscreen_ui and measure and button in ("up", "down", "left", "right")
+                          and state.ui["mode"] == ACTIVE and state.ui["interaction"] == FIELD)
         self.button(button, label or f"press {button.upper()}")
 
         def advance_sample():
@@ -485,6 +523,8 @@ class Replay:
                 samples.append(self.pixel_hash())
                 if self.floating_panel:
                     panel_samples.append(self.pixel_hash(PANEL_PHASE_BOUNDS[-1]))
+                if measure_cursor:
+                    field_samples.append((self.boy.screen.image.convert("RGB"), self.boy.memory[0xFF42]))
 
         advance_sample()
         for _ in range(160):
@@ -536,7 +576,7 @@ class Replay:
             if before_panel is not None and before_panel != panel_samples[-1]:
                 panel_change = next(index for index, sample in enumerate(panel_samples, 1)
                                     if sample != before_panel)
-            self.button_times.append({
+            timing = {
                 "case": self.case, "action": label, "button": button,
                 "group": group, "kind": kind,
                 "start_frame": before, "post_action_vsync_wait_frames": settled,
@@ -546,7 +586,19 @@ class Replay:
                 "first_panel_pixel_change_frames": panel_change,
                 "first_complete_matching_frame": stable_after,
                 "complete_frame_within_budget": None if stable_after is None else stable_after <= TAP_BUDGET,
-            })
+            }
+            if measure_cursor:
+                before_cursor = tuple(state.ui[key] for key in ("x", "y", "scroll"))
+                after_cursor = tuple(result.ui[key] for key in ("x", "y", "scroll"))
+                previous_scroll = (state.ui["scroll"] % 32) * 8
+                destination_scroll = (result.ui["scroll"] % 32) * 8
+                timing["first_field_response_frames"] = next(
+                    (index for index, (image, scroll) in enumerate(field_samples, 1)
+                     if before_cursor != after_cursor and scroll == destination_scroll
+                     and cursor_visible(image, *after_cursor)
+                     and (scroll != previous_scroll or not cursor_visible(image, *before_cursor))), None,
+                )
+            self.button_times.append(timing)
         return result
 
     def pixel_hash(self, bounds=None):
@@ -556,13 +608,18 @@ class Replay:
     def panel_phase(self):
         return self.read("_mine_panel_phase", 1)[0] if self.floating_panel else 0
 
+    def fullscreen(self, mode):
+        return self.fullscreen_ui and mode in FULLSCREEN_MODES
+
     def settle_panel(self, advance):
         if not self.floating_panel:
             return
         ui = self.previous.ui
-        expected = 4 if ui["interaction"] != FIELD or ui["mode"] != 1 else 0
+        expected = 4 if not self.fullscreen(ui["mode"]) and (
+            ui["interaction"] != FIELD or ui["mode"] != ACTIVE) else 0
         for _ in range(PANEL_REVEAL_BUDGET + 1):
-            if self.ready() and self.panel_phase() == expected:
+            rows = self.boy.memory[self.panel_rows_pending] if self.panel_rows_pending is not None else 0
+            if self.ready() and self.panel_phase() == expected and not rows:
                 return
             advance()
         raise AssertionError(f"panel did not reach phase {expected} at emulator frame {self.frame}")
@@ -722,7 +779,11 @@ class Replay:
             if not covered:
                 require(oam and oam[0][:3] == [0, ui["x"] * 8, cursor_y] and cursor_y + 8 <= capture["WY"],
                         f"focused cell is covered or missing in {name}")
-        if self.floating_panel:
+        if self.fullscreen(ui["mode"]):
+            capture["panel_phase"] = self.panel_phase()
+            require(capture["WY"] == 0 and capture["WX"] == 7 and capture["panel_phase"] == 0,
+                    f"full-screen window did not cover the LCD in {name}")
+        elif self.floating_panel:
             capture["panel_phase"] = self.panel_phase()
             require(capture["WY"] == 128 and capture["WX"] == 7, f"fixed HUD moved in {name}")
             capture["hud_text"] = self.verify_hud()
@@ -862,8 +923,12 @@ class Replay:
         committed = []
         result = self.tap("a", f"commit {name.lower()} at {x},{y}", measure=True,
                           on_settle=lambda: committed.append(self.topology()))
+        # A long redraw can carry the first post-order sample into the next
+        # operating tick. Reconcile that tick's receipts and running costs.
+        income = sum(result.mine.get(key, 0) - before.mine.get(key, 0) for key in ("revenue", "salvage"))
+        operating = sum(result.mine[key] - before.mine[key] for key in ("fuel_paid", "wages_paid"))
         require(result.ui["interaction"] == FIELD and result.mine["spent"] == before.mine["spent"] + price
-                and result.mine["cash"] == before.mine["cash"] - price,
+                and result.mine["cash"] == before.mine["cash"] + income - operating - price,
                 f"{name} did not commit at its listed price {price}: interaction {result.ui['interaction']}, "
                 f"cash {before.mine['cash']} to {result.mine['cash']}, spent {before.mine['spent']} to "
                 f"{result.mine['spent']}, tick {before.mine['tick']} to {result.mine['tick']}")
@@ -1134,7 +1199,7 @@ def starter_sale(replay, showcase=True):
 
 
 def starter(replay):
-    state = replay.settle()
+    state = replay.enter_field()
     require(state.mine["seed"] == 0x51A7 and state.mine["cash"] == 44 and state.ui["session"] == 1,
             "wrong power-on state")
     world = replay.topology()

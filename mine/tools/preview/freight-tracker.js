@@ -202,6 +202,7 @@
       this.snapshot = snapshot;
       this.offline = "";
 
+      if (snapshot.opening || before?.opening) return this.followNext();
       if (!before) return this.view();
       if (before.run_id !== snapshot.run_id ||
           before.ui.session !== snapshot.ui.session || before.mine.seed !== snapshot.mine.seed ||
@@ -344,14 +345,15 @@
     view(atTransition = false) {
       const { snapshot, trace } = this;
       const paused = Boolean(snapshot?.paused);
-      const tick = snapshot?.mine.tick ?? null;
-      const seed = snapshot?.mine.seed ?? null;
+      const tick = snapshot?.mine?.tick ?? null;
+      const seed = snapshot?.mine?.seed ?? null;
       const status = this.offline ? "offline" : this.failure ? "lost" :
-        trace?.complete ? "complete" : trace ? "tracking" : "waiting";
+        snapshot?.opening ? "opening" : trace?.complete ? "complete" : trace ? "tracking" : "waiting";
       const sold = trace?.surface ? range(trace.surface, "sold") : exact(0);
       const revenue = trace?.surface ? range(trace.surface, "revenue") : exact(0);
       const uncertain = trace?.receipts.some(receipt => receipt.quantity !== receipt.quantityMax);
       let message = "Waiting for a drill buffer to start filling.";
+      if (snapshot?.opening) message = "Choose New Game on the cartridge to start a shift.";
       if (trace) message = "Following the observed load.";
       if (uncertain) message = "Same-grade ore mixed. Individual sales may share credit for this load.";
       if (trace?.complete) message = uncertain

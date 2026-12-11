@@ -1,0 +1,638 @@
+{
+  "feature": "ONO-039",
+  "result": "pass",
+  "mode": "stepped",
+  "environment": {
+    "node": "v25.9.0",
+    "engine": "Binjgb WebAssembly",
+    "browserHost": "Node VM with DOM and RAF shims"
+  },
+  "romSha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+  "noiSha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+  "fsmDefinitionSha256": "7e5d0d5e1ff1785456181eb57868237cedfaee8a3b081763344d07f8e8978f1b",
+  "modelSha256": "e8a986283f6103ffdc19fba4a8f497f3090c62f83c741224fd6d28973046e011",
+  "nativeReplaySha256": "d040cc2029b3168c22e360df812d0104b9f96341bf999da557f617fc9bddcc11",
+  "assets": {
+    "/": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb",
+    "/bridge.js": "902ae122be0e622104f4d061452566940eed061e70928466ca84c5b599939b03",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/current.gbc": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+    "/freight-tracker.js": "22249201a3b4d2d0c6238697cda87ab00e89a1060fa02a6118428f322e6fa864",
+    "/freight-view.js": "7489a40dcd152be19cda2b59559bb09e96004049a9d9c2ae426a6cb066485f40",
+    "/freight.css": "65770c17a61a5be4887c49770604180c1bf2029ba9ab6c3ec012ec49aeac087d",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/handoff-control.js": "42e0cc20b88a401b692cbe0d26055aab4022e3e466c600a0bff6c1c3ee0ee476",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/machine-model.js": "a5487a514f0e01d19674d914d7aa582c94470d37eb6693f021439db418b5cbb9",
+    "/ore-markers.css": "6b3b6ac7866613846c4a64979dfa44bdac80968f3f5bed4a9e2dd4d0afb03aaa",
+    "/ore-markers.js": "f612a2741536a9789d66bc36762f57c890385c6e9202e5fb5990d2d4ab3973d7",
+    "/prime-playtester.js": "35876dc465c75abe84d673366934048014f1924f29768d02af92388206e98abb",
+    "/state-model.json": "e8a986283f6103ffdc19fba4a8f497f3090c62f83c741224fd6d28973046e011",
+    "/telemetry.json": "eb992ab43dd902db15c4ceeae909f3fbb94d8ba5fea1820cc1e55deb8e8ca899",
+    "acceptance/undertaking-opening/cartridge/ono-sendai-mine.noi": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+    "acceptance/undertaking-opening/integration/native-replay.json": "d040cc2029b3168c22e360df812d0104b9f96341bf999da557f617fc9bddcc11",
+    "acceptance/undertaking-opening/model/manifest.json": "e8a986283f6103ffdc19fba4a8f497f3090c62f83c741224fd6d28973046e011",
+    "mine/tests/preview/enrichment-replay.mjs": "ac72456b94db5ba1d4ac5ce660ca4bcf2a89d25efd683103ea8f7059dcf1986b",
+    "mine/tests/preview/live-replay.mjs": "78470cf763fa0d2699edfe6b80d887eba048213e461c17616d1757bbfca63ce0",
+    "mine/tools/preview/serve.py": "be3ac0ebe62ef731ad1d6945d21180ff52079db4bfde79b1ae5c2d860dea6efe"
+  },
+  "snapshotCount": 7478,
+  "memoryWrites": 0,
+  "orders": [
+    {
+      "label": "Sink",
+      "x": 10,
+      "y": 8,
+      "charge": 8,
+      "quoteSha256": "dec31953f07f8a3d99d964dfff1a60807ff621a8ecf5bc94d7f4afacab2c6af5",
+      "commitFrame": 2880
+    },
+    {
+      "label": "First east tunnel",
+      "x": 11,
+      "y": 9,
+      "charge": 2,
+      "quoteSha256": "f8728ba7e4ed1420165db28342b5b2fe6343974636b87d82e9097aa70d79f8a7",
+      "commitFrame": 2910
+    },
+    {
+      "label": "Second east tunnel",
+      "x": 12,
+      "y": 9,
+      "charge": 2,
+      "quoteSha256": "ac1b7700cd86e153f2a8436b5fb42e785a8cfad159b5a92965a7d2f2001f2db0",
+      "commitFrame": 2937
+    },
+    {
+      "label": "Lamp",
+      "x": 11,
+      "y": 9,
+      "charge": 3,
+      "quoteSha256": "7b5d4625fa45290c20a33c6c3bf57ef4543ed7a6060e98d73195c83a0f9e396a",
+      "commitFrame": 2962
+    },
+    {
+      "label": "Rail",
+      "x": 11,
+      "y": 9,
+      "charge": 4,
+      "quoteSha256": "fa568886accb15c52582bb7dbf352ec3ea55c8ae22e70d73eec0999223f105f8",
+      "commitFrame": 2987
+    },
+    {
+      "label": "Drill",
+      "x": 12,
+      "y": 9,
+      "charge": 12,
+      "quoteSha256": "6a1b4d95ad32843e921311f04e253469da966ff3a4a2b407c36803f412e02f24",
+      "commitFrame": 3604
+    },
+    {
+      "label": "Turret tunnel",
+      "x": 13,
+      "y": 9,
+      "charge": 3,
+      "quoteSha256": "cf2ff14b0df0bb48da64e9242175dd13d1bade8ca8322ea7e79b13bee19f2e66",
+      "commitFrame": 5470
+    },
+    {
+      "label": "Turret",
+      "x": 13,
+      "y": 9,
+      "charge": 16,
+      "quoteSha256": "86e0e4022936890eebbe497c3fe8c7c910c0d54858ea1dcd52764eeba9f12a1a",
+      "commitFrame": 5504
+    }
+  ],
+  "cutGeometry": [
+    {
+      "x": 11,
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        192,
+        128,
+        0
+      ]
+    },
+    {
+      "x": 12,
+      "before": [
+        0,
+        0,
+        45,
+        40
+      ],
+      "after": [
+        0,
+        192,
+        128,
+        40
+      ]
+    }
+  ],
+  "source": {
+    "slot": 3,
+    "x": 12,
+    "y": 9
+  },
+  "pilotSale": {
+    "tick": 109,
+    "sold": 6,
+    "revenue": 30,
+    "holds": [
+      {
+        "edge": [
+          null,
+          "drill",
+          18,
+          2
+        ],
+        "frame": 547,
+        "nativeTicks": 41442802,
+        "emulatorCalls": 986,
+        "advancedCartridge": true,
+        "canvasSha256": "3a43c6332554b7d2940aded75429220e3be72d51f2f45605b45c3caaa5031b5e",
+        "idleRafs": 12,
+        "sharedFrame": false
+      },
+      {
+        "edge": [
+          "drill",
+          "cart",
+          65,
+          6
+        ],
+        "frame": 1257,
+        "nativeTicks": 91301842,
+        "emulatorCalls": 1836,
+        "advancedCartridge": true,
+        "canvasSha256": "ffcbe43925a3ef71397c98d3d01cedc7054caa0b4b30492fe5f6749033fa8ea6",
+        "idleRafs": 12,
+        "sharedFrame": false
+      },
+      {
+        "edge": [
+          "cart",
+          "lift",
+          87,
+          6
+        ],
+        "frame": 1594,
+        "nativeTicks": 114967330,
+        "emulatorCalls": 2241,
+        "advancedCartridge": true,
+        "canvasSha256": "e0a51174304b586c603d9a5132e8aaf73027dc70efa0690b5565a79ccfab3077",
+        "idleRafs": 12,
+        "sharedFrame": false
+      },
+      {
+        "edge": [
+          "lift",
+          "crane",
+          98,
+          6
+        ],
+        "frame": 1763,
+        "nativeTicks": 126835186,
+        "emulatorCalls": 2443,
+        "advancedCartridge": true,
+        "canvasSha256": "aa00bb5fa5a4072d65c13b0c360d1538a3eff3fca827436c0f8abaa31bbf1d5b",
+        "idleRafs": 12,
+        "sharedFrame": true
+      },
+      {
+        "edge": [
+          "crane",
+          "truck",
+          98,
+          2
+        ],
+        "frame": 1763,
+        "nativeTicks": 126835186,
+        "emulatorCalls": 2443,
+        "advancedCartridge": false,
+        "canvasSha256": "aa00bb5fa5a4072d65c13b0c360d1538a3eff3fca827436c0f8abaa31bbf1d5b",
+        "idleRafs": 12,
+        "sharedFrame": true
+      },
+      {
+        "edge": [
+          "crane",
+          "truck",
+          101,
+          2
+        ],
+        "frame": 1810,
+        "nativeTicks": 130135714,
+        "emulatorCalls": 2499,
+        "advancedCartridge": true,
+        "canvasSha256": "0151dc4ed8302248cfec62fa998ec4508819cc02c9c16b07a9d975ab7c78f09e",
+        "idleRafs": 12,
+        "sharedFrame": false
+      },
+      {
+        "edge": [
+          "crane",
+          "truck",
+          104,
+          2
+        ],
+        "frame": 1856,
+        "nativeTicks": 133366018,
+        "emulatorCalls": 2554,
+        "advancedCartridge": true,
+        "canvasSha256": "a9404352828f875b5c03c8996e4d77d0a9cb9a18e6a9599b74b2e23b589bddc2",
+        "idleRafs": 12,
+        "sharedFrame": false
+      },
+      {
+        "edge": [
+          "truck",
+          "sale",
+          109,
+          6
+        ],
+        "frame": 1934,
+        "nativeTicks": 138843490,
+        "emulatorCalls": 2647,
+        "advancedCartridge": true,
+        "canvasSha256": "6f15220bc101bc079cf46bfd29310f18086137f648ea1eaaee3e891d4f657483",
+        "idleRafs": 12,
+        "sharedFrame": false
+      }
+    ]
+  },
+  "title": {
+    "frame": 3,
+    "idleFrames": 120,
+    "defaultSha256": "f583e4bb3e2eceec71a9989c2b4600b83613703eed7d1a9335375f94ea6486f5",
+    "selectedSha256": "407f9190514fc349275889ed60b84be8e88c8d89ffbb89155691ab5a34b37e35",
+    "pageSha256": [
+      "c7dd803d8f9f0bb1475775f758e97e62b558fd0b18466c68b69c053671152017",
+      "cb3ae1d9aaa4646a45ff8c370fcf0f24a7fb662e14597f4c03980bcffd299ab3",
+      "cc9f449365d2c4dc2e1640313918232cc35fdbf8da918e9dc660e4ba6c739518",
+      "0220411eca95ac702845f04978d967787e8d439973f724248f7672c88f3ef26f",
+      "d6b38befe668621bc9a8b747edefd098f4f3eb615fad21e1513062185caf05f3",
+      "8d12655022a29c3f407b1becbbf1995db0d189946ed20dc3625dd516cd5452a4",
+      "730c008517ad68f7c425f8416c2b4a0e5d3e1458e94761a9722fb743e3d5b74c",
+      "e54fca50f19950c55b0436d4af667df58162085daacad01a260cbebc9b590b61",
+      "165b4330c823a99b73129882a2392242b164c0a25552a47e6ce5f607cd94c2a9"
+    ],
+    "confirmButton": "Start",
+    "firstShift": 1,
+    "firstShiftSeed": 20903,
+    "firstShiftTick": 0
+  },
+  "paused": {
+    "tick": 109,
+    "phase": 4,
+    "sha256": "9ae1c10f14c532e6bf2ceedcf16c3ba4a44956fa9585e95b8ae46ff31e0f47e5"
+  },
+  "fieldGuide": {
+    "tick": 267,
+    "cartSlot": 0,
+    "cartOre": 6,
+    "pageSha256": [
+      "46a9b00a3f756bb767d1dbccd2bae9a6c58a6a0cd06226a863f19dee5ac13144",
+      "c779e0b59d5b1683bdc1fa6f930a9cba52f7e75b1e1cf62cd86f02fbe59c71d5",
+      "05a31fe323b261a451c5796f022df1f281fa57c328132e2f0ede4e64e7594e50",
+      "9413625fc0d53af2cab978c329866a1063b8e0bdfcb34d96392f0e29c012550d",
+      "c28644606de816350128e3abe30a01bef2b79aab78005088b074b9c5f6769387",
+      "ca0799a960a2193b50ec7371a3395adcf1b75fbd8c1fc25c7616e9dbe7a3fad2",
+      "94c27ddf771675a9e296aefc3112567f6e1743ad9756217081a8f193205c8adf",
+      "a4a7ca65316924861fec99d8dad782ad6501b9789ad9786cc2eaa286ea06e99d",
+      "75b42761cdea7cb3c435c20eff9580fa2b5662b0b9ce41d83da22339018430f6"
+    ],
+    "resumedTick": 267
+  },
+  "cartPickerId": "cart:slot:0",
+  "loadedCartGraph": {
+    "state": "MINE_FREIGHT_RETURNING",
+    "edge": "freight_depart"
+  },
+  "releasedCartGraph": {
+    "state": "MINE_FREIGHT_IDLE",
+    "edge": "freight_transfer"
+  },
+  "cartMarker": {
+    "id": "cart",
+    "point": [
+      88,
+      72
+    ],
+    "world": [
+      11,
+      9
+    ],
+    "quantity": 6
+  },
+  "liftMarker": {
+    "id": "lift",
+    "point": [
+      80,
+      72
+    ],
+    "world": [
+      10,
+      9
+    ],
+    "quantity": 6
+  },
+  "holds": [
+    {
+      "edge": [
+        null,
+        "drill",
+        224,
+        2
+      ],
+      "frame": 3893,
+      "nativeTicks": 276412306,
+      "emulatorCalls": 4997,
+      "advancedCartridge": true,
+      "canvasSha256": "a605cad28f9d1f9ca5fd8d4c7a32f9e93f90e1a60bac6686df9fa59ca99310b5",
+      "idleRafs": 18,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "drill",
+        "cart",
+        267,
+        6
+      ],
+      "frame": 4581,
+      "nativeTicks": 324726418,
+      "emulatorCalls": 5822,
+      "advancedCartridge": true,
+      "canvasSha256": "c57b16359023c3b48f1edfd43623e694e6557ff383f19ffada4ece8588b74e99",
+      "idleRafs": 18,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "cart",
+        "lift",
+        287,
+        6
+      ],
+      "frame": 5029,
+      "nativeTicks": 357686242,
+      "emulatorCalls": 6508,
+      "advancedCartridge": true,
+      "canvasSha256": "dfdc234513e57ff1823c5d97fdc5168b4e83598b2d0698ccea943aa3ce3d1160",
+      "idleRafs": 18,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "lift",
+        "crane",
+        300,
+        6
+      ],
+      "frame": 5237,
+      "nativeTicks": 372292834,
+      "emulatorCalls": 6757,
+      "advancedCartridge": true,
+      "canvasSha256": "819b1a180e690646fc4aed35fd0f8429e7d51064433c3e3d68dc2c1ea89424fe",
+      "idleRafs": 12,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        302,
+        2
+      ],
+      "frame": 5269,
+      "nativeTicks": 374540002,
+      "emulatorCalls": 6795,
+      "advancedCartridge": true,
+      "canvasSha256": "b1c714c6a25f69ac633aeb2c9995268adb9ce2f328558bcbd69d521be60ba5f2",
+      "idleRafs": 12,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        305,
+        2
+      ],
+      "frame": 5317,
+      "nativeTicks": 377910754,
+      "emulatorCalls": 6852,
+      "advancedCartridge": true,
+      "canvasSha256": "053bce26b5ddf08a4c98b30f98c16e9e6b70d7010f99bdcf4748f2ff8388fd03",
+      "idleRafs": 12,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "crane",
+        "truck",
+        308,
+        2
+      ],
+      "frame": 5365,
+      "nativeTicks": 381281506,
+      "emulatorCalls": 6910,
+      "advancedCartridge": true,
+      "canvasSha256": "75b160e3130b341a5c5e588796c3b847fda2cf3dbed2bb6ac1511eaf5d11539c",
+      "idleRafs": 12,
+      "sharedFrame": false
+    },
+    {
+      "edge": [
+        "truck",
+        "sale",
+        313,
+        6
+      ],
+      "frame": 5445,
+      "nativeTicks": 386899426,
+      "emulatorCalls": 7007,
+      "advancedCartridge": true,
+      "canvasSha256": "e64e8c4dd595ceef1f3d58a4fe723756395a7a07229ddf5049f46c9205cb0c97",
+      "idleRafs": 12,
+      "sharedFrame": false
+    }
+  ],
+  "defence": [
+    {
+      "phase": 1,
+      "node": "MINE_DEFENCE_RISING",
+      "edge": "defence_acquire",
+      "tick": 461,
+      "sprites": [
+        {
+          "x": 104,
+          "y": 72,
+          "tile": 49
+        }
+      ],
+      "canvasSha256": "8318f27543013f3d4481b7145c97778717a6b2a590a3f81daa54eb4eb2064f6c"
+    },
+    {
+      "phase": 2,
+      "node": "MINE_DEFENCE_FIRING",
+      "edge": "defence_fire",
+      "tick": 462,
+      "sprites": [
+        {
+          "x": 104,
+          "y": 72,
+          "tile": 50
+        },
+        {
+          "x": 98,
+          "y": 76,
+          "tile": 22
+        }
+      ],
+      "canvasSha256": "26ee3ccdccae02504de2c971ecef2f93cdaadb04970500f0bdb48fdf3f2147c9"
+    },
+    {
+      "phase": 3,
+      "node": "MINE_DEFENCE_IMPACT",
+      "edge": "defence_hit",
+      "tick": 464,
+      "sprites": [
+        {
+          "x": 104,
+          "y": 72,
+          "tile": 50
+        },
+        {
+          "x": 80,
+          "y": 88,
+          "tile": 26
+        }
+      ],
+      "canvasSha256": "0300687e1af7ce3d04ff32f834628a5e24898d52e30fc1084a404ac496d2c13f"
+    },
+    {
+      "phase": 0,
+      "node": "MINE_DEFENCE_DOWN",
+      "edge": "defence_settle",
+      "tick": 465,
+      "sprites": [
+        {
+          "x": 104,
+          "y": 72,
+          "tile": 15
+        }
+      ],
+      "canvasSha256": "93ab762cb0be324e5b05337968aaee33894e637fa80d37907a3d23c554d60b94"
+    }
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "to": "drill",
+      "tick": 224,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Drill buffer began filling."
+    },
+    {
+      "from": "drill",
+      "to": "cart",
+      "tick": 267,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Cart loaded at x 11, y 9."
+    },
+    {
+      "from": "cart",
+      "to": "lift",
+      "tick": 287,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift loaded at gallery y 9."
+    },
+    {
+      "from": "lift",
+      "to": "crane",
+      "tick": 300,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift discharged into the crane buffer."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 302,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 305,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 308,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "truck",
+      "to": "sale",
+      "tick": 313,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Truck sold 6 ore for $30 in total."
+    }
+  ],
+  "receipts": [
+    {
+      "tier": 1,
+      "shipmentQuantity": 6,
+      "shipmentRevenue": 30,
+      "unitPrice": 5,
+      "tick": 313,
+      "quantity": 6,
+      "quantityMax": 6,
+      "revenue": 30,
+      "revenueMax": 30
+    }
+  ],
+  "load": {
+    "source": {
+      "slot": 3,
+      "x": 12,
+      "y": 9
+    },
+    "tier": 1,
+    "quantity": 6,
+    "sold": 6,
+    "soldMax": 6,
+    "revenue": 30,
+    "revenueMax": 30
+  },
+  "restart": {
+    "seed": 20903,
+    "tick": 0,
+    "receiptCleared": true
+  }
+}

@@ -315,8 +315,13 @@ int main(int argc, char **argv)
     }
 
     fake_gbdk_reset();
-    game_boot();
-    if (seed != MINE_DEFAULT_SEED) sim_init(seed);
+    /* The inspector's frame zero is the first field frame for the requested seed. */
+    hal_boot();
+    sim_init(seed);
+    ui_init();
+    render_init();
+    render_frame();
+    hal_enable();
     const SimState *sim = sim_state();
     size_t next_input = 0;
     uint32_t session = 1;

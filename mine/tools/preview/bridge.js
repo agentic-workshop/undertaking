@@ -14,6 +14,8 @@
   const activeMode = 1;
   const lastLegacyMode = 4;
   const codexMode = 5;
+  const titleMode = 6;
+  const titleCodexMode = 7;
   const machineSlots = 24;
   const cartSlots = 4;
   const legacyCartRows = [[8], [20, 24], [36, 40], [52, 56]];
@@ -142,9 +144,10 @@
     check(response.ok, `Build metadata is unavailable (HTTP ${response.status}).`);
     const data = await response.json();
     const isDigest = value => typeof value === "string" && /^[\da-f]{64}$/.test(value);
-    const dynamicCarts = data?.schema_version === 3;
+    const dynamicCarts = data?.schema_version >= 3;
+    const hasTitle = data?.schema_version === 4;
     const replayDigestOk = isDigest(data?.replay_sha256);
-    check([1, 2, 3].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
+    check([1, 2, 3, 4].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
       isDigest(data.fsm_sha256) && (data.replay_sha256 === undefined || replayDigestOk) &&
       (!dynamicCarts || (replayDigestOk && isDigest(data.model_sha256))) &&
       (data.has_field_guide === undefined || typeof data.has_field_guide === "boolean") &&
@@ -152,11 +155,15 @@
     "The preview returned an unsupported build identity.");
 
     const { _mine_sim: sim, _ui: ui, _mine_window_y: windowTarget, _mine_panel_phase: panelPhase,
+      _codex_page: codexPage, _mine_frame_settled: frameSettled, _mine_ambient_busy: ambientBusy,
       _mine_view_scroll: viewScroll, _world_chosen_levels: levels,
       _vsync: waitStart, ".remove_VBL": waitEnd, s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
     const floating = data.schema_version >= 2;
     const simBytes = simSize + (dynamicCarts ? salvageAndBasisSize : 0);
-    const regions = [[sim, simBytes], [ui, uiFields.length], [windowTarget, 1]];
+    const regions = [[sim, simBytes], [ui, uiFields.length + Number(hasTitle)], [windowTarget, 1]];
+    if (hasTitle) regions.push([codexPage, 1]);
+    if (frameSettled !== undefined) regions.push([frameSettled, 1]);
+    if (ambientBusy !== undefined) regions.push([ambientBusy, 1]);
     if (!dynamicCarts) regions.push([levels, cartSlots]);
     let panels = [null];
     if (floating) {
@@ -181,10 +188,14 @@
         base + size <= (regions[index + 1]?.[0] ?? dataStart + dataSize)),
     "The linked symbols do not fit the native replay layout.");
     return { ...data, sim, ui, windowTarget, panelPhase, panels, viewScroll, levels, waitStart, waitEnd,
-      dynamicCarts, floating };
+      codexPage, frameSettled, ambientBusy, dynamicCarts, floating, hasTitle };
   }
 
   function settled(read, module, handle, build) {
+    if (build.frameSettled !== undefined) return read(build.frameSettled) === 1;
+    // The LCD may cross a frame boundary during ambient art. The native
+    // renderer marks this interval after the UI and simulation have settled.
+    if (build.ambientBusy !== undefined && read(build.ambientBusy) === 1) return true;
     let pc = module._emulator_get_PC(handle);
     // Binjgb can report the new frame after interrupt entry. The stacked
     // return address identifies the exact code that VBlank interrupted.
@@ -215,6 +226,18 @@
     };
     const ui = record(uiFields);
     if (ui.mode === 0) return null;
+    const lastMode = build.hasTitle ? titleCodexMode : build.has_field_guide ? codexMode : lastLegacyMode;
+    const opening = build.hasTitle && (ui.mode === titleMode || ui.mode === titleCodexMode);
+    const book = build.hasTitle && (ui.mode === codexMode || ui.mode === titleCodexMode);
+    if (build.hasTitle) ui.title_selection = read(address);
+    const codex = book ? { origin: opening ? "title" : "pause", page: read(build.codexPage) } : null;
+    check(ui.mode <= lastMode && (!build.hasTitle || ui.title_selection <= 1) && (!codex || codex.page < 9),
+      "Readback is outside the native title and Codex layout.");
+    if (opening) {
+      check(ui.session === 0, "The cartridge reported a shift while on the title screen.");
+      return { ui, opening, ...(codex && { codex }), mine: null, paused: true,
+        display: decodeDisplay(read, build, true) };
+    }
     address = build.sim;
     const ledger = {};
     for (const field of words) ledger[field] = read(address++) | (read(address++) << 8);
@@ -233,8 +256,7 @@
       mine.salvage = read(address++) | (read(address++) << 8);
       for (const machine of machines) machine.basis = read(address++);
     }
-    const lastMode = build.has_field_guide ? codexMode : lastLegacyMode;
-    check(ui.mode <= lastMode && ui.interaction <= 10 && ui.x < 20 && ui.y < 64 && ui.scroll < 64 &&
+    check(ui.interaction <= 10 && ui.x < 20 && ui.y < 64 && ui.scroll < 64 &&
       mine.machine_count <= machineSlots && mine.truck_away <= 1 &&
       mine.truck_load <= 8 && mine.truck_tier <= 3 && mine.crane_load <= 8 && mine.crane_tier <= 3 &&
       machines.every(machine => machine.kind >= 1 && machine.kind <= 9 && machine.x < 20 && machine.y < 64) &&
@@ -248,24 +270,30 @@
     check(((mine.extracted - mine.sold - stored) & 0xffff) === 0 &&
       ((44 + mine.revenue + mine.salvage - mine.cash - mine.spent - mine.fuel_paid - mine.wages_paid) & 0xffff) === 0,
     "The ore or cash ledger does not balance in the settled readback.");
-    const expectedWindowY = read(build.windowTarget);
+    return { ui, mine, machines, carts, lift, enemies, ...(codex && { codex }),
+      display: decodeDisplay(read, build, book), paused: ui.mode !== activeMode || ui.interaction !== 0 };
+  }
+
+  function decodeDisplay(read, build, fullscreen) {
+    // The full-screen title and book reuse the cartridge Window. The mine
+    // renderer's panel and scroll targets are dormant until the field returns.
+    const expectedWindowY = fullscreen ? 0 : read(build.windowTarget);
     const { floating } = build;
-    const phase = floating ? read(build.panelPhase) : 0;
-    const viewScroll = floating ? read(build.viewScroll) : null;
-    check(floating ? expectedWindowY === 128 && phase < build.panels.length && viewScroll <= 48 :
-      expectedWindowY <= 128 && expectedWindowY % 8 === 0,
+    const phase = floating && !fullscreen ? read(build.panelPhase) : 0;
+    const viewScroll = floating && !fullscreen ? read(build.viewScroll) : null;
+    check(fullscreen || (floating ? expectedWindowY === 128 && phase < build.panels.length && viewScroll <= 48 :
+      expectedWindowY <= 128 && expectedWindowY % 8 === 0),
       "The requested viewport is outside the native replay layout.");
     const display = { scrollY: read(0xff42), windowY: read(0xff4a), expectedWindowY, windowX: read(0xff4b),
       lcdControl: read(0xff40), viewScroll, panelPhase: phase, panel: build.panels[phase], sprites: [] };
-    for (let address = 0xfe00; address < 0xfea0; address += 4) {
+    for (let address = 0xfe00; !fullscreen && address < 0xfea0; address += 4) {
       const y = read(address);
       const x = read(address + 1);
       if (x > 0 && x < 168 && y > 0 && y < 160) {
         display.sprites.push({ x: x - 8, y: y - 16, tile: read(address + 2) });
       }
     }
-    return { ui, mine, machines, carts, lift, enemies, display,
-      paused: ui.mode !== activeMode || ui.interaction !== 0 };
+    return display;
   }
 
   function fail(run, error) {
@@ -300,7 +328,7 @@
     if (!state) return;
 
     const prior = run.previous;
-    if (prior && state.ui.session === prior.ui.session) {
+    if (state.mine && prior?.mine && state.ui.session === prior.ui.session) {
       check(state.mine.seed === prior.mine.seed, "The mine seed changed within the same session.");
       if (((state.mine.tick - prior.mine.tick) & 0xffff) > 1) {
         status("telemetry-error", "A simulation tick was missed. Freight observation restarted.");

@@ -12,7 +12,7 @@ from verify import REQUIRED_CHECKS, source_hashes
 
 MINE = Path(__file__).resolve().parents[2]
 PROJECT = MINE.parent
-DEFAULT = PROJECT / "acceptance/mine-field-guide/coverage"
+DEFAULT = PROJECT / "acceptance/undertaking-opening/coverage"
 
 
 def digest(path):
@@ -75,7 +75,8 @@ def archive(destination):
             "The negative checks rejected low coverage, missing and unlisted sources, "
             "disabled steam distribution, a missing shaft debit, and a skipped panel "
             "unfold phase. The tunnel and defence fixtures also caught omitted roof "
-            "support and shortened shot travel. [Negative checks](gate-verification/results.json) · "
+            "support and shortened shot travel. The opening fixture caught a cold boot that bypassed the title. "
+            "[Negative checks](gate-verification/results.json) · "
             "[Harness documentation](../../../mine/tools/coverage/README.md)\n"
         )
         hashes = {str(path.relative_to(destination)): digest(path)

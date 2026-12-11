@@ -88,7 +88,7 @@
     }
 
     followNext() {
-      if (this.intent || this.latest.status === "offline") return;
+      if (this.intent || this.latest.status === "offline" || this.snapshot?.opening) return;
       this.pending = [];
       this.latest = this.tracker.followNext();
       if (this.stop) this.stop = { view: this.latest };
@@ -119,14 +119,18 @@
 
     observe(snapshot) {
       const previous = this.snapshot;
-      const changedShift = previous && (previous.run_id !== snapshot.run_id ||
-        previous.ui.session !== snapshot.ui.session || previous.mine.seed !== snapshot.mine.seed);
+      const changedShift = previous?.mine && (previous.run_id !== snapshot.run_id ||
+        previous.ui.session !== snapshot.ui.session || previous.mine.seed !== snapshot.mine?.seed);
       if (changedShift) this.resume();
       this.snapshot = snapshot;
       this.stale = false;
       this.notice = "";
       const views = [];
       this.latest = this.tracker.update(snapshot, undefined, this.intent ? view => views.push(view) : undefined);
+      if (snapshot.opening) {
+        // A stepped URL still waits for a native New Game input.
+        return;
+      }
       if (snapshot.paused) {
         this.holdSignal("Use the cartridge controls to leave the mine menu.");
       } else if (this.latest.status === "lost") {

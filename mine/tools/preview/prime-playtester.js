@@ -9,7 +9,7 @@
   const resumeLive = document.getElementById("resume-live");
   const keys = { A: "z", B: "x", Start: "Enter", Select: "Shift", Up: "ArrowUp",
     Down: "ArrowDown", Left: "ArrowLeft", Right: "ArrowRight" };
-  const mode = { active: 1, pause: 2, seed: 3, review: 4, codex: 5 };
+  const mode = { active: 1, pause: 2, seed: 3, review: 4, codex: 5, title: 6, titleCodex: 7 };
   const panel = { field: 0, site: 1, build: 2, research: 3, info: 4, economy: 5,
     buildQuote: 6, researchQuote: 7, repairQuote: 8, office: 9, siteQuote: 10 };
   const panelLabels = ["the field", "Site Orders", "Build", "Research", "Info", "Economy",
@@ -32,8 +32,10 @@
     const { rom_sha256: rom, frame, ui, mine } = latest;
     const row = document.createElement("li");
     row.dataset.rom = rom;
-    row.textContent = `${result} · Seed ${hex(mine.seed)} · Shift ${ui.session} · ${rom.slice(0, 12)} · ` +
-      `Frame ${frame} · Tick ${mine.tick} · ${label}. ${observation}` +
+    const session = mine ? `Seed ${hex(mine.seed)} · Shift ${ui.session}` :
+      ui.mode === mode.titleCodex ? "Title Codex" : "Title";
+    const clock = mine ? `Frame ${frame} · Tick ${mine.tick}` : `Frame ${frame}`;
+    row.textContent = `${result} · ${session} · ${rom.slice(0, 12)} · ${clock} · ${label}. ${observation}` +
       (commands.length ? ` · Pad ${commands.join(" ")}` : "");
     log.prepend(row);
     while (log.children.length > 48) log.lastElementChild.remove();
@@ -207,6 +209,31 @@
     return `Seed ${hex(prior.mine.seed)} → ${hex(seed)}. Fresh accounts and surface reticle.`;
   }
 
+  async function startAtTitle(run, seed) {
+    const isTitle = ({ ui }) => ui.mode === mode.title;
+    const titleOption = (option) => sample => isTitle(sample) && sample.ui.title_selection === option;
+    const bookPage = page => ({ ui, codex }) => ui.mode === mode.titleCodex && codex?.page === page;
+    await checkpoint(run, "Read the title Codex", async () => {
+      if (!isTitle(latest)) await tap(run, "B", isTitle, "return to title");
+      if (!latest.ui.title_selection) await tap(run, "Down", titleOption(1), "Read Codex selected");
+      await tap(run, "A", bookPage(0), "title Codex page one");
+      await tap(run, "Right", bookPage(1), "title Codex page two");
+      await tap(run, "Left", bookPage(0), "title Codex page one again");
+      await tap(run, "B", titleOption(1), "return to Read Codex");
+      assert(latest.ui.session === 0 && latest.mine === null, "Reading from title started a shift.");
+      return "The Codex returned to the title with Read Codex selected and no shift started.";
+    });
+
+    await checkpoint(run, "Start New Game from title", async () => {
+      await tap(run, "Up", titleOption(0), "New Game selected");
+      const fresh = await tap(run, "Start", matchesPanel(panel.field), "first shift");
+      assert(fresh.ui.session === 1 && fresh.ui.x === 10 && fresh.ui.y === 4 && fresh.mine.seed === seed &&
+        fresh.mine.tick === 0 && fresh.mine.cash === 44 && fresh.mine.spent === 0 && fresh.mine.sold === 0,
+      "New Game did not begin at the seeded surface with fresh accounts.");
+      return `New Game started seed ${hex(seed)} at tick 0 with $44.`;
+    });
+  }
+
   async function starter(run) {
     await checkpoint(run, "Inspect the surface lift", async () => {
       await open(run, "A", panel.site, 0);
@@ -235,8 +262,10 @@
         const paused = await tap(run, "Start", ({ ui }) => ui.mode === mode.pause, "pause menu");
         await tap(run, "Up", null, "Info selected");
         await tap(run, "A", ({ ui }) => ui.mode === mode.codex, "field guide");
-        await tap(run, "Right", null, "next guide page");
-        await tap(run, "Left", null, "previous guide page");
+        const page = latest.codex ? target => sample => sample.codex?.origin === "pause" &&
+          sample.codex.page === target : () => null;
+        await tap(run, "Right", page(1), "next guide page");
+        await tap(run, "Left", page(0), "previous guide page");
         await tap(run, "B", ({ ui }) => ui.mode === mode.pause, "return to pause menu");
         assert(latest.mine.tick === paused.mine.tick && latest.mine.cash === paused.mine.cash,
           "The shift advanced during the field guide.");
@@ -470,11 +499,12 @@
 
   async function play(run) {
     let seed = 0x51a7;
+    if (latest.opening) await startAtTitle(run, seed);
     if (latest.mine.seed !== seed || !matchesPanel(panel.field)(latest) || latest.mine.tick > 12 || latest.mine.spent ||
         latest.ui.x !== 10 || latest.ui.y !== 4) {
       await checkpoint(run, "Start the baseline seed", () => restart(run, seed, false));
     }
-    const routes = latest.schema_version === 3 ? [arbitraryFreight, tunnelLimits, logistics] :
+    const routes = latest.schema_version >= 3 ? [arbitraryFreight, tunnelLimits, logistics] :
       [shallow, replay => landing(replay, 20), replay => landing(replay, 24)];
     let route = 0;
     let consecutiveMismatches = 0;
@@ -502,7 +532,7 @@
       return;
     }
     if (!available || document.visibilityState !== "visible") return;
-    if (resumeLive && !resumeLive.hidden) {
+    if (resumeLive && !resumeLive.hidden || latest.opening && new URL(window.location.href).searchParams.get("step") === "1") {
       status.textContent = "Resume live play before starting the playtester.";
       return;
     }

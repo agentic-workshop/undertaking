@@ -135,9 +135,10 @@ def materials(replay):
             "map_sha256": sha256(tile_bytes).hexdigest(), "lcd_sha256": sha256(lcd).hexdigest()}
 
 
-def ambient_objects(replay, tiles):
-    objects, scanline = replay.oam()
-    require(len(objects) <= 40 and scanline <= 10, "ambient pass exceeds CGB object limits")
+def ambient_objects(replay, tiles, objects=None):
+    if objects is None:
+        objects, scanline = replay.oam()
+        require(len(objects) <= 40 and scanline <= 10, "ambient pass exceeds CGB object limits")
     for family, names in AMBIENT.items():
         sprites = [obj for obj in objects if obj[3] in {tiles[name] for name in names}]
         # Additional steam sources may have their own plume. These samples follow the starter.
@@ -148,10 +149,22 @@ def ambient_objects(replay, tiles):
 
 
 def ambient_sample(replay, tiles):
-    objects, _ = replay.oam()
+    objects, scanline = replay.oam()
+    require(len(objects) <= 40 and scanline <= 10, "ambient pass exceeds CGB object limits")
     image = framebuffer(replay)
-    return {name: object_sample(replay, sprite, objects, image) if sprite else None
-            for name, sprite in ambient_objects(replay, tiles)}
+
+    def sample(oam):
+        return {name: object_sample(replay, sprite, oam, image) if sprite else None
+                for name, sprite in ambient_objects(replay, tiles, oam)}
+
+    # The LCD can finish a frame using OAM latched before the next VBlank DMA.
+    try:
+        return sample(objects)
+    except AssertionError:
+        previous = replay.oam_at_frame_start
+        if previous is None or previous == objects:
+            raise
+        return sample(previous)
 
 
 def hillside(replay):
@@ -159,10 +172,25 @@ def hillside(replay):
     scroll = replay.previous.ui["scroll"]
     # At the left edge of the camp, the bare ridge has no building or sprite in front.
     pixels = [image.getpixel((0, world_y - scroll * 8)) for world_y in range(20, 32)]
-    sky, ground = pixels[0], pixels[-1]
-    require(sky != ground and set(pixels) == {sky, ground}, "distant ridge did not show a bare horizon")
-    border = pixels.index(ground)
-    require(all(color == ground for color in pixels[border:]), "distant ridge horizon has a broken edge")
+    ground = pixels[-1]
+    if "_settlement_sky" in replay.labels:
+        column = []
+        for row in (2, 3):
+            (tile, flags), = background(replay, 0, row, 1)
+            pattern = replay.compact_tile(tile, (flags >> 3) & 1)
+            column.extend(shade for x, _, shade in shades(pattern, flags) if x == 0)
+        levels = column[4:]
+        require(levels[0] == 0 and levels[-1] != 0, "distant ridge did not show a bare horizon")
+        border = next(index for index, shade in enumerate(levels) if shade)
+        require(len(set(levels[border:])) == 1 and all(color == ground for color in pixels[border:]),
+                "distant ridge horizon has a broken edge")
+        sky = pixels[border - 1]
+        require(sky != ground, "sky and ground merge at the horizon")
+    else:
+        sky = pixels[0]
+        require(sky != ground and set(pixels) == {sky, ground}, "distant ridge did not show a bare horizon")
+        border = pixels.index(ground)
+        require(all(color == ground for color in pixels[border:]), "distant ridge horizon has a broken edge")
     return {"world_y": 20 + border, "camera": scroll, "sky_rgb": sky, "ground_rgb": ground}
 
 
@@ -191,7 +219,9 @@ def initial_surface(replay, suffix, tiles, bg):
 
 def art(replay):
     tiles, bg = atlas("obj"), atlas("bg")
+    routed_wildlife = "_wildlife_update" in replay.labels
     first_a = initial_surface(replay, "a1", tiles, bg)
+    first_daylight = hillside(replay)
     replay.restart(SEED_B)
     seed_b = initial_surface(replay, "b", tiles, bg)
     course = background(replay, 0, 15, 7)
@@ -212,15 +242,26 @@ def art(replay):
 
     variants = {name: set() for name in AMBIENT}
     animation = []
-    for _ in range(12):
+    for _ in range(14 if routed_wildlife else 12):
         state = replay.next_tick(render=True)
         sprites = ambient_sample(replay, tiles)
-        require(sprites["rook"] and sprites["bat"], "surface rook or starter gallery bat missing")
-        rook_x, rook_y = sprites["rook"]["pixel"]
-        bat_x, bat_y = sprites["bat"]["pixel"]
-        require(17 * 8 <= rook_x < 160 and 0 <= rook_y < 16
-                and bat_x in (64, 72) and bat_y == 56,
-                f"ambient creature left its expected sky or headroom: {sprites}")
+        if routed_wildlife:
+            rook, bat = sprites["rook"], sprites["bat"]
+            if rook:
+                rook_x, rook_y = rook["pixel"]
+                require(-7 <= rook_x < 160 and 0 <= rook_y < 16,
+                        f"rook left the surface sky: {rook}")
+            if bat:
+                bat_x, bat_y = bat["pixel"]
+                require(56 <= bat_x <= 80 and 55 <= bat_y <= 64,
+                        f"bat left the starter shaft and gallery headroom: {bat}")
+        else:
+            require(sprites["rook"] and sprites["bat"], "surface rook or starter gallery bat missing")
+            rook_x, rook_y = sprites["rook"]["pixel"]
+            bat_x, bat_y = sprites["bat"]["pixel"]
+            require(17 * 8 <= rook_x < 160 and 0 <= rook_y < 16
+                    and bat_x in (64, 72) and bat_y == 56,
+                    f"ambient creature left its expected sky or headroom: {sprites}")
         plume = sprites["plume"]
         steam = state.machine(*STARTER_BOILER)
         if plume:
@@ -242,8 +283,12 @@ def art(replay):
             replay.capture_now(f"strata-motion-{state.mine['tick']:02}",
                                "Rook, bat and steam silhouettes at the native simulation cadence",
                                ambient=sprites)
-    require(all(variants[name] == {tiles[item] for item in names} for name, names in AMBIENT.items()),
-            f"ambient objects did not show every native motion frame: {variants}")
+    require(variants["plume"] == {tiles[name] for name in AMBIENT["plume"]},
+            f"ambient steam did not show every native motion frame: {variants['plume']}")
+    for name in ("rook", "bat"):
+        require(bool(variants[name]) if routed_wildlife else
+                variants[name] == {tiles[item] for item in AMBIENT[name]},
+                f"ambient {name} motion did not appear in the sample: {variants[name]}")
     require(replay.topology_identity() == second_a["topology_sha256"],
             "the first ambient frames changed the untouched geology or equipment")
 
@@ -253,14 +298,21 @@ def art(replay):
     panel_capture = replay.screen("strata-panel", "Site panel masks the bat and leaves sky ambient visible")
     panel_ambient = ambient_sample(replay, tiles)
     replay.no_order_effect(prior, topology, "opening the ambient panel")
-    require(panel_ambient["bat"] is None and all(
-                panel_ambient[name] and panel_ambient[name]["tile"] == prior_ambient[name]["tile"]
-                for name in ("rook", "plume")), "panel did not freeze the ambient phase and cover only the bat")
+    require(prior_ambient["bat"] and panel_ambient["bat"] is None,
+            "the panel did not cover the bat in its visible route")
+    if routed_wildlife:
+        replay.wait_frames(12)
+        present(replay)
+        require(ambient_sample(replay, tiles) == panel_ambient,
+                "ambient motion continued during the open panel")
+    else:
+        require(all(panel_ambient[name] and panel_ambient[name]["tile"] == prior_ambient[name]["tile"]
+                    for name in ("rook", "plume")), "panel did not freeze the ambient phase")
     replay.tap("b", "close site panel and reveal the bat")
     restored = replay.screen("strata-panel-closed", "Closing the panel restores the bat and exposed field")
     restored_bat = ambient_sample(replay, tiles)["bat"]
-    require(replay.previous.mine["tick"] == prior.mine["tick"]
-            and restored_bat and restored_bat["tile"] == prior_ambient["bat"]["tile"],
+    require(replay.previous.mine["tick"] == prior.mine["tick"] and restored_bat
+            and (routed_wildlife or restored_bat["tile"] == prior_ambient["bat"]["tile"]),
             "closing the panel did not restore the frozen bat")
     replay.check("panel froze environmental motion and restored the bat", topology=True,
                  before=prior_ambient, during=panel_ambient)
@@ -270,7 +322,8 @@ def art(replay):
     ridge_capture = replay.screen("strata-hillside-parallax", "The distant ridge moves half as far as the mine")
     ridge_shifted = hillside(replay)
     require(ridge_shifted["camera"] == 1 and ridge_shifted["world_y"] == ridge_at_surface["world_y"] + 4
-            and all(ridge_at_surface[key] == ridge_shifted[key] for key in ("sky_rgb", "ground_rgb")),
+            and ("_settlement_sky" in replay.labels or all(
+                ridge_at_surface[key] == ridge_shifted[key] for key in ("sky_rgb", "ground_rgb"))),
             f"distant ridge did not follow the half-speed camera step: {ridge_at_surface}, {ridge_shifted}")
     replay.check("one camera step moved the hillside by half a tile", topology=True, hillside=ridge_shifted)
 
@@ -293,13 +346,13 @@ def art(replay):
     cart = next(cart for cart in state.carts if cart["load"])
     cargo = effect_samples(replay, {tiles["CART_LOAD_LOW"], tiles["CART_LOAD_HIGH"]},
                            position(replay, cart["x"], cart["y"]))
-    require(len(cargo) == 1 and ambient_sample(replay, tiles)["bat"],
-            "a working freight cart lost its load or gallery bat artwork")
-    busy = replay.capture_now("strata-working-gallery", "A loaded cart travels under the bat",
+    require(len(cargo) == 1 and (routed_wildlife or ambient_sample(replay, tiles)["bat"]),
+            "the working gallery did not show its loaded cart or expected ambient artwork")
+    busy = replay.capture_now("strata-working-gallery", "A loaded cart travels through the starter gallery",
                               cargo=cargo[0], hud_text=field_hud(replay))
-    replay.check("active freight and ambient artwork share the native gallery", topology=True)
+    replay.check("active freight is visible in the native gallery", topology=True)
     lift_cable = cable_motion(replay, tiles)
-    daylight = daylight_cycle(replay, ridge_at_surface, first_a["material"])
+    daylight = daylight_cycle(replay, first_daylight, first_a["material"])
 
     def idle_steam(state):
         boiler = state.machine(*STARTER_BOILER)
@@ -399,7 +452,7 @@ def daylight_cycle(replay, initial, underground):
         replay.check(f"camp changes to {name} without recolouring underground", topology=True, hillside=horizon)
         return {"phase": name, "tick": tick, "hillside": horizon, "capture": shot["file"]}
 
-    dusk = sample("dusk", 127)
+    dusk = sample("dusk", 104 if "_settlement_sky" in replay.labels else 127)
     before, topology = replay.previous, replay.topology()
     replay.tap("a", "pause at dusk before the light cycle changes")
     replay.wait_frames(36)

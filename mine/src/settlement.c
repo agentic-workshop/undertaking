@@ -2,30 +2,18 @@
 #include "settlement.h"
 #include "settlement_art.h"
 #include "art_assets.h"
+#include "game.h"
 #include "hal.h"
 
-#define RGB5(r,g,b) ((uint16_t)(r) | ((uint16_t)(g) << 5) | ((uint16_t)(b) << 10))
-enum { SKY_CELLS = WORLD_W * (WORLD_SURFACE_Y + 1u), SUBSURFACE = WORLD_SURFACE_Y + 1u };
+enum {
+    SKY_CELLS = WORLD_W * (WORLD_SURFACE_Y + 1u),
+    SUBSURFACE = WORLD_SURFACE_Y + 1u,
+    LIGHT_FRAMES = SETTLEMENT_LIGHT_TICKS * MINE_FRAMES_PER_TICK,
+    ARC_FRAMES = LIGHT_FRAMES * 2u
+};
 uint8_t settlement_stage;
-static uint8_t camera, daylight, buildings, layout[SKY_CELLS];
-/* Violet is needed for the deepest rock only. Borrow its four entries while the
- * surface is visible. Celestial light never changes the underground materials. */
-static const uint16_t sky_light[][4] = {
-    { RGB5(4,5,6), RGB5(22,23,21), RGB5(12,14,14), RGB5(31,26,17) },
-    { RGB5(4,4,6), RGB5(27,18,14), RGB5(14,11,13), RGB5(31,24,15) },
-    { RGB5(2,3,5), RGB5(6,8,13), RGB5(9,10,14), RGB5(28,23,14) },
-    { RGB5(4,5,7), RGB5(18,17,22), RGB5(11,12,16), RGB5(31,25,18) }
-};
-/* Sun, setting disc, crescent and rising disc, drawn in clear sky only.
- * Signed bank-zero slots 128 through 131 are above the live object patterns. */
-enum { CELESTIAL_FIRST = 128u };
-static const uint8_t celestial[4][16] = {
-    { 255,0,255,0,255,24,255,60,255,60,255,24,255,0,255,0 },
-    { 255,0,255,0,255,0,255,24,255,60,255,60,255,0,255,126 },
-    { 255,0,255,12,255,24,255,48,255,48,255,57,255,30,255,0 },
-    { 255,0,255,0,255,0,255,24,255,60,255,60,255,0,255,60 }
-};
-static const uint8_t celestial_column[] = { 5u, 16u, 13u, 1u };
+static uint8_t camera, buildings, layout[SKY_CELLS];
+static uint8_t sky_step;
 
 static uint8_t growth(const SimState *sim)
 {
@@ -51,10 +39,14 @@ static void load_art(const SettlementArt *art)
 
 uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MINE_BANKED
 {
-    uint8_t light = (sim->tick / SETTLEMENT_LIGHT_TICKS) & 3u;
     uint8_t stage = settlement_stage;
-    uint8_t sky_changed = daylight != light;
     const SettlementArt *art;
+
+    if (reset == 2u) {
+        hal_extra_obj(SETTLEMENT_SUN, 4u, &settlement_sky_obj_tiles[0][0]);
+        hal_obj_palette(SETTLEMENT_SKY_OBJ_PALETTE, settlement_sky_obj_palette);
+    }
+    if (reset || camera != scroll) settlement_invalidate_light();
     if (scroll >= SUBSURFACE) {
         uint8_t restore = camera != SUBSURFACE || reset;
         camera = SUBSURFACE;
@@ -65,17 +57,12 @@ uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MI
          * after the town has been built. Restarting recomputes the camp. */
         stage = growth(sim);
     }
-    if (reset || camera == SUBSURFACE || daylight != light) {
-        hal_sky_palette(sky_light[light]);
-        daylight = light;
-    }
     art = &settlement_art[stage];
-    if (reset == 2u) hal_extra_bg(CELESTIAL_FIRST, 4u, &celestial[0][0]);
     if (reset == 2u || !buildings || stage != settlement_stage) {
         load_art(art);
         buildings = 1;
     } else if (!reset && camera == scroll) {
-        return sky_changed ? YARD_SKY : 0u;
+        return 0u;
     }
     settlement_stage = stage;
     camera = scroll;
@@ -87,7 +74,47 @@ uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MI
             change += 2;
         }
     }
-    return 1;
+    return YARD_LAYOUT;
+}
+
+static void illuminate(uint8_t phase, uint8_t step)
+{
+    const uint16_t *colors = settlement_sky_colors[phase][step];
+    const uint16_t *ramp = colors + 3u;
+    uint16_t palette[4];
+    palette[0] = ramp[camera * (8u / HAL_SKY_BAND_HEIGHT)];
+    memcpy(palette + 1u, colors, 3u * sizeof *colors);
+    hal_sky_frame(palette, ramp);
+}
+
+void settlement_sky(const SimState *sim, uint8_t subframe, SettlementDisc *disc) MINE_BANKED
+{
+    uint8_t time, phase, shade, step, column, distance;
+    uint16_t travel;
+
+    disc->tile = 0u;
+    disc->x = disc->y = 0;
+    if (camera >= SUBSURFACE) return;
+    time = (uint8_t)sim->tick;
+    phase = time / SETTLEMENT_LIGHT_TICKS;
+    travel = (uint16_t)(time & (SETTLEMENT_LIGHT_TICKS - 1u)) * MINE_FRAMES_PER_TICK + subframe;
+    shade = travel / (LIGHT_FRAMES / SETTLEMENT_LIGHT_STEPS);
+    step = phase * SETTLEMENT_LIGHT_STEPS + shade;
+    if (sky_step != step) {
+        sky_step = step;
+        illuminate(phase, shade);
+    }
+    disc->tile = phase == 0u || phase == 3u ? SETTLEMENT_SUN : SETTLEMENT_MOON;
+    if (!(phase & 1u)) travel += LIGHT_FRAMES;
+    column = travel / (ARC_FRAMES / 160u);
+    distance = column < 80u ? 80u - column : column - 80u;
+    disc->x = (int16_t)column - 4;
+    disc->y = 2u + ((uint16_t)distance * distance >> 8u);
+}
+
+void settlement_invalidate_light(void) MINE_BANKED
+{
+    sky_step = 0xffu;
 }
 
 void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
@@ -104,10 +131,5 @@ void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
             attrs[x] = ART_P_VIOLET;
             tiles[x] = ART_BG_COUNT + id - 126u;
         }
-    }
-    if (!y) {
-        x = celestial_column[daylight];
-        tiles[x] = CELESTIAL_FIRST + daylight;
-        attrs[x] = ART_P_VIOLET;
     }
 }

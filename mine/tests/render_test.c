@@ -4,8 +4,10 @@
 #include <string.h>
 
 #include "art_assets.h"
+#include "book.h"
 #include "fake_gbdk.h"
 #include "game.h"
+#include "gb/gb.h"
 #include "hal.h"
 #include "hud.h"
 #include "render.h"
@@ -69,6 +71,16 @@ static const FakeSprite *find_sprite(uint8_t x, uint8_t y, uint8_t tile)
     return NULL;
 }
 
+static const FakeSprite *find_ambient(uint8_t first_tile)
+{
+    for (unsigned i = 0; i < 40u; ++i) {
+        const FakeSprite *sprite = &fake_gbdk.sprites[i];
+        if (sprite->x && sprite->y && (sprite->tile == first_tile || sprite->tile == first_tile + 1u))
+            return sprite;
+    }
+    return NULL;
+}
+
 static void begin(void)
 {
     fake_gbdk_reset();
@@ -105,51 +117,113 @@ static void tap_pad(uint8_t button)
     pad_frame(0);
 }
 
+static void assert_book_text(uint8_t x, uint8_t y, const char *content)
+{
+    static const char alphabet[] =
+        " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,!?/$+-><'=&";
+    for (; *content; ++content, ++x) {
+        const char *glyph = strchr(alphabet, *content);
+        assert(glyph && x < 18u);
+        assert(fake_gbdk.window_tiles[y][x] == BOOK_FONT_FIRST + (glyph - alphabet));
+        assert(fake_gbdk.window_attributes[y][x] == 0x80u);
+    }
+}
+
 static void codex_glyphs_and_freight(void)
 {
     static const uint8_t icons[][2] = {
         { ART_ICON_CASH, ART_ICON_ORE }, { ART_ICON_CREW, ART_ICON_THREAT },
         { ART_ICON_POWER, ART_ICON_CLOCK }, { ART_ICON_ARROW, ART_ICON_WORK }
     };
+    static const char *const headings[BOOK_PAGE_COUNT][2] = {
+        { "TILL", "ORE MINED" }, { "CREW", "THREATS" }, { "STEAM", "FUEL" },
+        { "DEPTH", "TRUCK LOAD" }, { "RESERVE", "SPENDABLE CASH" },
+        { "CREDIT COVERS", "$48 CREDIT CAP" }, { "RECOVERY", "RECOVERY ROUTE" },
+        { "PLACEMENT", "TUNNEL FACE" }, { "FREIGHT", "FREIGHT ROUTE" }
+    };
     uint8_t original_tiles[32][32], original_attributes[32][32];
+    uint8_t hud_tiles[2][32], hud_attributes[2][32], hud_ink[29][16];
+    uint16_t palettes[8][4];
+    FakeSprite sprites[40];
+    MineUi before;
     SimState paused;
 
     fake_gbdk_reset();
     game_boot();
+    tap_pad(UI_A);
     for (unsigned frame = 0; frame < 1600u && !sim_state()->lift.load; ++frame)
         pad_frame(0);
     assert(sim_state()->lift.load && sim_state()->lift.phase == MINE_FREIGHT_RETURNING);
     paused = *sim_state();
+    before = ui;
     memcpy(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles);
     memcpy(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes);
+    memcpy(hud_tiles, fake_gbdk.window_tiles, sizeof hud_tiles);
+    memcpy(hud_attributes, fake_gbdk.window_attributes, sizeof hud_attributes);
+    memcpy(hud_ink, &fake_gbdk.bg_data_bank_1[ART_HUD_TEXT_FIRST], sizeof hud_ink);
+    memcpy(palettes, fake_gbdk.bg_palettes, sizeof palettes);
+    memcpy(sprites, fake_gbdk.sprites, sizeof sprites);
     tap_pad(UI_START);
     tap_pad(UI_UP);
     tap_pad(UI_A);
-    for (unsigned frame = 0; frame < 8u; ++frame) pad_frame(0);
-    assert(ui.mode == MINE_MODE_CODEX && mine_panel_phase == MINE_PANEL_OPEN);
-    for (unsigned page = 0; page < sizeof icons / sizeof *icons; ++page) {
-        for (unsigned line = 0; line < 2u; ++line) {
-            uint8_t y = 7u + 2u * line;
-            uint8_t icon = icons[page][line];
-            assert(bg_tile(2, y) == icon);
-            assert(fake_gbdk.bg_attributes[y][2] == (0x80u | ART_P_HUD));
-            assert(memcmp(fake_gbdk.bg_data[icon], mine_bg_tiles + 16u * icon, 16u) == 0);
+    assert(ui.mode == MINE_MODE_CODEX && mine_panel_phase == MINE_PANEL_HIDDEN);
+    assert(fake_gbdk.window_x == 7u && fake_gbdk.window_y == 0);
+    assert(!(LCDC_REG & 0x02u));
+    assert(fake_gbdk.window_tiles[0][0] == fake_gbdk.window_tiles[17][19]);
+    assert(fake_gbdk.window_attributes[0][0] == 0x81u);
+    assert(fake_gbdk.window_attributes[17][19] == 0xe1u);
+    assert_book_text(2, 2, "FIELD CODEX");
+    assert_book_text(4, 15, "START Resume");
+    assert_book_text(2, 16, "< > Page  B Back");
+    for (unsigned page = 0; page < BOOK_PAGE_COUNT; ++page) {
+        char label[] = "1/9";
+        label[0] += page;
+        assert(codex_page == page);
+        assert_book_text(15, 2, label);
+        for (unsigned part = 0; part < 2u; ++part) {
+            uint8_t y = 5u + 5u * part;
+            uint8_t tile = fake_gbdk.window_tiles[y][2];
+            assert_book_text(4, y, headings[page][part]);
+            if (page < 4u) {
+                uint8_t icon = icons[page][part];
+                assert(tile == BOOK_GAUGE_FIRST + page * 2u + part);
+                assert(memcmp(fake_gbdk.bg_data[tile], mine_bg_tiles + 16u * icon, 16u) == 0);
+            } else {
+                assert(tile < BOOK_GAUGE_FIRST && tile != BOOK_FONT_FIRST);
+            }
         }
-        assert_panel_pair(3, 6, 'C', 'O');
         tap_pad(UI_RIGHT);
     }
-    assert(bg_tile(2, 7) == ART_PANEL_EMPTY && bg_tile(2, 9) == ART_PANEL_EMPTY);
+    assert(codex_page == BOOK_PAGE_COUNT - 1u);
+    assert_book_text(2, 11, "Drill>cart>lift>");
+    assert_book_text(2, 14, "Wait for return.");
     tap_pad(UI_LEFT);
-    assert(bg_tile(2, 7) == ART_ICON_ARROW && bg_tile(2, 9) == ART_ICON_WORK);
+    assert_book_text(4, 5, "PLACEMENT");
     for (unsigned frame = 0; frame < 60u; ++frame) pad_frame(0);
     assert(memcmp(sim_state(), &paused, sizeof paused) == 0);
 
+    tap_pad(UI_B);
+    settle_panel();
+    hal_vsync();
+    assert(ui.mode == MINE_MODE_PAUSED && mine_panel_phase == MINE_PANEL_OPEN);
+    assert_panel_pair(3, 6, 'S', 'H');
+    assert(fake_gbdk.window_y == 128u);
+    assert(memcmp(hud_tiles, fake_gbdk.window_tiles, sizeof hud_tiles) == 0);
+    tap_pad(UI_A);
+    assert(ui.mode == MINE_MODE_CODEX && codex_page == 0u);
     pad_frame(UI_START);
     hal_vsync();
     assert(mine_panel_phase == MINE_PANEL_HIDDEN && !ui_paused());
+    assert(fake_gbdk.window_y == 128u && (LCDC_REG & 0x02u));
+    assert(memcmp(&ui, &before, sizeof before) == 0);
     assert(memcmp(sim_state(), &paused, sizeof paused) == 0);
     assert(memcmp(original_tiles, fake_gbdk.bg_tiles, sizeof original_tiles) == 0);
     assert(memcmp(original_attributes, fake_gbdk.bg_attributes, sizeof original_attributes) == 0);
+    assert(memcmp(hud_tiles, fake_gbdk.window_tiles, sizeof hud_tiles) == 0);
+    assert(memcmp(hud_attributes, fake_gbdk.window_attributes, sizeof hud_attributes) == 0);
+    assert(memcmp(hud_ink, &fake_gbdk.bg_data_bank_1[ART_HUD_TEXT_FIRST], sizeof hud_ink) == 0);
+    assert(memcmp(palettes, fake_gbdk.bg_palettes, sizeof palettes) == 0);
+    assert(memcmp(sprites, fake_gbdk.sprites, sizeof sprites) == 0);
     for (unsigned frame = 0; frame < 1600u && !sim_state()->sold; ++frame) pad_frame(0);
     assert(sim_state()->sold);
 }
@@ -303,18 +377,25 @@ static void seeded_art(void)
     uint8_t original[70], current[70];
     begin();
     read_ground_sample(original);
-    assert(find_sprite(18, 0, ART_S_ROOK0));
-    assert(find_sprite(9, 7, ART_S_BAT0));
-    mine_sim.tick = 1;
-    render_frame();
-    assert(find_sprite(18, 0, ART_S_ROOK1));
-    assert(find_sprite(9, 7, ART_S_BAT1));
+    assert(!find_ambient(ART_S_ROOK0) && !find_ambient(ART_S_BAT0));
+    mine_sim.tick = 80u / MINE_FRAMES_PER_TICK;
+    render_ambient(80u % MINE_FRAMES_PER_TICK);
+    const FakeSprite *rook = find_ambient(ART_S_ROOK0);
+    assert(rook);
+    uint8_t prior_x = rook->x;
+    render_ambient(85u % MINE_FRAMES_PER_TICK);
+    rook = find_ambient(ART_S_ROOK0);
+    assert(rook && rook->x == prior_x + 5u);
+    mine_sim.tick = 180u / MINE_FRAMES_PER_TICK;
+    render_ambient(180u % MINE_FRAMES_PER_TICK);
+    const FakeSprite *bat = find_ambient(ART_S_BAT0);
+    assert(bat && bat->x < (SHAFT_X + 1u) * 8u && bat->y >= WORLD_SURFACE_Y * 8u);
     read_ground_sample(current);
     assert(memcmp(original, current, sizeof original) == 0);
 
     ui.scroll = WORLD_H - UI_VIEW_ROWS;
     render_frame();
-    assert(!find_sprite(18, 0, ART_S_ROOK1));
+    assert(!find_ambient(ART_S_ROOK0) && !find_ambient(ART_S_BAT0));
     ui.scroll = 0;
     render_frame();
     read_ground_sample(current);
@@ -325,16 +406,13 @@ static void seeded_art(void)
     render_frame();
     read_ground_sample(current);
     assert(memcmp(original, current, sizeof original) != 0);
-    assert(find_sprite(18, 0, ART_S_ROOK1));
-    assert(find_sprite(9, 7, ART_S_BAT1));
 
     sim_init(0x1984);
     ui_init();
     render_frame();
     read_ground_sample(current);
     assert(memcmp(original, current, sizeof original) == 0);
-    assert(find_sprite(18, 0, ART_S_ROOK0));
-    assert(find_sprite(9, 7, ART_S_BAT0));
+    assert(!find_ambient(ART_S_ROOK0) && !find_ambient(ART_S_BAT0));
 }
 
 static void assert_panel_geometry(uint8_t phase)
@@ -372,8 +450,6 @@ static void overlays(void)
     press(UI_A);
     assert_view();
     for (uint8_t phase = MINE_PANEL_SEED; phase < MINE_PANEL_OPEN; ++phase) {
-        assert_panel_geometry(phase);
-        render_frame();
         assert_panel_geometry(phase);
         render_frame();
     }

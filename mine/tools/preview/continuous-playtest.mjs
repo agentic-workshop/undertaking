@@ -3,11 +3,11 @@ import { readFile, mkdir, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { launchPreview, withReplay } from "../../tests/preview/live-replay.mjs";
+import { acceptanceForDigest, launchPreview, withReplay } from "../../tests/preview/live-replay.mjs";
 
 const { values } = parseArgs({ options: {
   rom: { type: "string", default: "mine/build/ono-sendai-mine.gbc" },
-  "acceptance-dir": { type: "string", default: "acceptance/mine-field-guide" },
+  "acceptance-dir": { type: "string" },
   "expected-sha256": { type: "string" },
   journal: { type: "string", default: "mine/build/playtest/continuous.json" },
   cycles: { type: "string" },
@@ -33,7 +33,7 @@ if (!/^[0-9a-f]{64}$/.test(expected ?? "") ||
   throw new Error("Supply --expected-sha256 with the accepted cartridge digest and, optionally, --cycles with a positive count.");
 }
 
-const inputs = { rom: resolve(values.rom), acceptance: resolve(values["acceptance-dir"]) };
+const inputs = { rom: resolve(values.rom), acceptance: resolve(values["acceptance-dir"] ?? acceptanceForDigest(expected)) };
 const stagedJournal = `${journal}.${process.pid}.tmp`;
 const quit = new AbortController();
 let events = [];

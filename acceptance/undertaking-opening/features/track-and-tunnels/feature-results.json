@@ -1,0 +1,134 @@
+{
+  "result": "pass",
+  "feature": "track-and-tunnels",
+  "rom_sha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+  "noi_sha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+  "input_record_sha256": "27facfbe1f8ef419b99dec9dbf6ec554e401a57bd979d28e99100d59f01ab66f",
+  "verification_sha256": "c32439310c91bb52dbaef06223cc753c4929a515bdb94a29d507f17414cc86a1",
+  "observed": {
+    "shared_track": {
+      "first_sales": [
+        {
+          "source": [
+            7,
+            8
+          ],
+          "cart": 0,
+          "units": 6,
+          "dock": 8,
+          "pickup_tick": 281,
+          "loaded_columns": [
+            8,
+            9,
+            10
+          ],
+          "lift_tick": 303,
+          "crane_tick": 314,
+          "after_sold": 24,
+          "truck_ticks": [
+            316,
+            319,
+            322
+          ],
+          "sale_tick": 327,
+          "revenue": 30
+        },
+        {
+          "source": [
+            2,
+            8
+          ],
+          "cart": 0,
+          "units": 6,
+          "dock": 3,
+          "pickup_tick": 335,
+          "loaded_columns": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "lift_tick": 377,
+          "crane_tick": 388,
+          "after_sold": 30,
+          "truck_ticks": [
+            390,
+            393,
+            396
+          ],
+          "sale_tick": 401,
+          "revenue": 30
+        }
+      ],
+      "sale_after_arc_and_fast_track": {
+        "source": [
+          2,
+          8
+        ],
+        "cart": 0,
+        "units": 6,
+        "dock": 3,
+        "pickup_tick": 526,
+        "loaded_columns": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lift_tick": 554,
+        "crane_tick": 565,
+        "after_sold": 54,
+        "truck_ticks": [
+          567,
+          570,
+          573
+        ],
+        "sale_tick": 578,
+        "revenue": 30
+      }
+    },
+    "tunnel_support": {
+      "staggered_rows": [
+        8,
+        20,
+        21,
+        23,
+        25,
+        28
+      ],
+      "arbitrary_row_sale": {
+        "source": [
+          7,
+          11
+        ],
+        "cart": 0,
+        "units": 6,
+        "dock": 8,
+        "pickup_tick": 372,
+        "loaded_columns": [
+          8,
+          9,
+          10
+        ],
+        "lift_tick": 400,
+        "crane_tick": 417,
+        "after_sold": 36,
+        "truck_ticks": [
+          419,
+          422,
+          425
+        ],
+        "sale_tick": 430,
+        "revenue": 30
+      }
+    }
+  }
+}

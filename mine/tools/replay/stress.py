@@ -74,6 +74,7 @@ class Stress(Replay):
         self.stack_call_floor = self.stack_floor
         self.stack_call_samples = 0
         self.vram_modes = Counter()
+        self.direct_panel_map_writes = 0
         self.vram_mode3_frames = []
         self.invalid_map_targets = []
         self.pattern_modes = Counter()
@@ -117,6 +118,14 @@ class Stress(Replay):
         require(routine.count(pattern) == 1, "unexpected GBDK map write sequence")
         self.vram_write_pc = start + routine.index(pattern) + 7
         self.hook(self.vram_write_pc, self.observe_vram_write)
+        self.panel_write_pc = None
+        if "_paint_panel_bytes" in self.labels:
+            start = self.labels["_paint_panel_bytes"]
+            routine = self.rom_span("_paint_panel_bytes", 32)
+            pattern = bytes.fromhex("f0 41 cb 4f 20 fa 2a 12")
+            require(routine.count(pattern) == 1, "unexpected panel map write sequence")
+            self.panel_write_pc = start + routine.index(pattern) + 7
+            self.hook(self.panel_write_pc, self.observe_panel_write)
 
         if self.floating_panel:
             start = self.labels["_set_bkg_1bpp_data"]
@@ -158,10 +167,17 @@ class Stress(Replay):
             self.stack_call_samples += 1
 
     def observe_vram_write(self, _):
+        registers = self.boy.register_file
+        self.sample_map_write((registers.B << 8) | registers.C)
+
+    def observe_panel_write(self, _):
+        registers = self.boy.register_file
+        self.direct_panel_map_writes += int(self.stack_probe_active)
+        self.sample_map_write((registers.D << 8) | registers.E)
+
+    def sample_map_write(self, target):
         if not self.stack_probe_active:
             return
-        registers = self.boy.register_file
-        target = (registers.B << 8) | registers.C
         if not 0x9800 <= target < 0xA000 or not self.boy.memory[0xFF40] & 0x80:
             self.invalid_map_targets.append([self.frame + 1, hex(target)])
         mode = self.boy.memory[0xFF41] & 3
@@ -560,6 +576,7 @@ def save_report(replay, captures):
             "full_scanline_exercised": surface_peak_line == MAX_OBJECTS_PER_SCANLINE,
             "work_ram": static_end < FIXED_BANK_END < min_observed_sp <= stack_top,
             "sampled_map_writes": bool(replay.vram_modes) and not replay.vram_mode3_frames
+                                  and (replay.panel_write_pc is None or replay.direct_panel_map_writes > 0)
                                   and not replay.invalid_map_targets,
         },
         "cadence": cadence,
@@ -577,6 +594,9 @@ def save_report(replay, captures):
                 "stack_bytes_observed": stack_top - min_observed_sp,
                 "stack_bank_margin_bytes": min_observed_sp - FIXED_BANK_END},
         "vram_map_writes": {"write_pc": hex(replay.vram_write_pc), "by_lcd_mode": vram_modes,
+                            **({"panel_write_pc": hex(replay.panel_write_pc),
+                                "direct_panel_map_writes": replay.direct_panel_map_writes}
+                               if replay.panel_write_pc is not None else {}),
                             "mode_3_frames": replay.vram_mode3_frames,
                             "invalid_targets": replay.invalid_map_targets},
     }
@@ -615,7 +635,7 @@ def main():
     replay = Stress(options.rom, options.out)
     symbols_sha256 = digest(replay.noi)
     try:
-        replay.settle()
+        replay.enter_field()
         replay.speed_register = replay.boy.memory[0xFF4D]
         replay.until_tick(54)
         surface = replay.capture("surface.png")

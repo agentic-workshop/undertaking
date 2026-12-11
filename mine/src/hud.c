@@ -139,10 +139,25 @@ static void draw_alert(uint8_t x, uint8_t *previous, uint8_t active)
     }
 }
 
-void hud_init(void)
+void hud_restore(void)
 {
     uint8_t attrs[WORLD_W];
-    uint8_t meter, row, x;
+    uint8_t row, x;
+    for (row = 0; row < 2u; ++row) {
+        for (x = 0; x < WORLD_W; ++x) {
+            attrs[x] = map[row][x] >= ART_HUD_TEXT_FIRST ? HUD_ATTR : ART_P_HUD;
+        }
+        hal_window_row(0, row, WORLD_W, map[row], attrs);
+    }
+    const uint8_t warning = ART_HUD_WARNING;
+    const uint8_t attr = mine_bg_default_palettes[ART_HUD_WARNING];
+    if (debt_alert) hal_window_row(HUD_DEBT_X, 0, 1, &warning, &attr);
+    if (threat_alert) hal_window_row(HUD_THREAT_X, 0, 1, &warning, &attr);
+}
+
+void hud_init(void)
+{
+    uint8_t meter;
     memset(displayed, 0, sizeof displayed);
     displayed_demand = 0;
     debt_alert = 0;
@@ -150,12 +165,7 @@ void hud_init(void)
 
     hal_panel_tiles(ART_HUD_ICON_FIRST, ART_HUD_ICON_COUNT, mine_hud_icons);
     for (meter = 0; meter < HUD_METER_COUNT; ++meter) paint_meter(meter, 0);
-    for (row = 0; row < 2u; ++row) {
-        for (x = 0; x < WORLD_W; ++x) {
-            attrs[x] = map[row][x] >= ART_HUD_TEXT_FIRST ? HUD_ATTR : ART_P_HUD;
-        }
-        hal_window_row(0, row, WORLD_W, map[row], attrs);
-    }
+    hud_restore();
 }
 
 void hud_draw(const SimState *sim, uint8_t depth, uint8_t threats)

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { closeMineStatus, fieldGuideReplay, launchPreview, restartShift, withReplay } from "./live-replay.mjs";
+import { closeMineStatus, fieldGuideReplay, launchPreview, restartShift, undertakingReplay, withReplay } from "./live-replay.mjs";
 
-const inputs = fieldGuideReplay;
+const inputs = process.argv.includes("--undertaking") ? undertakingReplay : fieldGuideReplay;
 const stepped = process.argv.includes("--step");
 const site = { x: 12, y: 9 };
 const cartTiles = new Set([9, 10]);
@@ -16,6 +16,7 @@ function edgeKey({ from, to, tick, quantity }) {
 
 function verifyLedgers(snapshots) {
   for (const [index, { mine, machines, carts, lift, ui }] of snapshots.entries()) {
+    if (!mine) continue;
     const stock = mine.crane_load + mine.truck_load + lift.load +
       machines.reduce((sum, machine) => sum + machine.ore, 0) +
       carts.reduce((sum, cart) => sum + cart.load, 0);
@@ -37,8 +38,7 @@ async function runEnrichment(replay) {
   const canvasHash = () => digest(byId("mainCanvas").framebuffer);
   const byStage = id => document.querySelector(`[data-stage=${id}]`);
   const marker = id => document.querySelector(`[data-holder=${id}]`);
-  assert.equal(boot.schema_version, 3);
-  assert(boot.carts.every(cart => cart.y === 64 && cart.phase === 0 && !cart.load));
+  assert(boot.schema_version >= 3);
 
   const panel = byId("machine-model");
   panel.open = true;
@@ -50,6 +50,78 @@ async function runEnrichment(replay) {
     .find(node => node.classList.contains("mm-node-current"))?.dataset.modelState;
   const graphEdge = () => graphSlot.querySelectorAll("[data-edge]")
     .find(node => node.classList.contains("mm-edge-current"))?.dataset.edge;
+
+  async function inspectTitle() {
+    function verifyOpening(label) {
+      assert.equal(current().mine, null);
+      assert.equal(current().ui.session, 0);
+      assert.equal(current().carts, undefined);
+      assert.equal(tracked().status, "opening");
+      assert.deepEqual([tracked().seed, tracked().tick, tracked().load], [null, null, null]);
+      assert.equal(document.title, "UNDERTAKING");
+      assert.equal(byId("game-title").textContent, document.title);
+      assert.equal(byId("signal-label").textContent, label);
+      assert(byId("tick-label").hidden && byId("receipt-record").hidden && byId("resume-live").hidden);
+      for (const control of ["step-mode", "next-handoff", "follow-next"]) assert(byId(control).disabled);
+      assert(tracked().stages.every(({ state }) => state === "pending"));
+      assert.equal(tracked().step.state, "live");
+      assert.equal(byId("ore-overlay").children.length, 0);
+      assert.deepEqual(picker.children.map(({ value }) => value), ["", "session"]);
+    }
+    const title = ({ ui }) => ui.mode === 6;
+    const choice = selection => sample => title(sample) && sample.ui.title_selection === selection;
+    const page = number => ({ ui, codex }) => ui.mode === 7 && codex?.origin === "title" && codex.page === number;
+    const settle = async (graph, label) => {
+      await until(({ display }) => display.windowY === 0 && graphState() === graph, `${label} graph and LCD`);
+      for (let i = 0; i < 4; i++) await advanceFrame();
+      verifyOpening(label);
+      return canvasHash();
+    };
+    const titleHash = await settle("MINE_MODE_TITLE", "Title screen");
+    for (let i = 0; i < 120; i++) await advanceFrame();
+    verifyOpening("Title screen");
+    assert.equal(canvasHash(), titleHash);
+    assert(!emulator.isPaused, "the stepped URL took the cartridge clock before title input");
+    await tap("x", choice(0), "B does not dismiss the title");
+    await tap("ArrowDown", choice(1), "select Read Codex");
+    const selectedHash = await settle("MINE_MODE_TITLE", "Title screen");
+    assert.notEqual(titleHash, selectedHash);
+    await tap("z", page(0), "open the Codex from title");
+    const pages = [await settle("MINE_MODE_TITLE_CODEX", "Title Codex")];
+    assert.equal(graphEdge(), "session_open_title_codex");
+    await tap("ArrowLeft", page(0), "stop at the first title Codex page");
+    assert.equal(await settle("MINE_MODE_TITLE_CODEX", "Title Codex"), pages[0]);
+    for (let i = 1; i < 9; i++) {
+      await tap("ArrowRight", page(i), `title Codex page ${i + 1}`);
+      pages.push(await settle("MINE_MODE_TITLE_CODEX", "Title Codex"));
+    }
+    assert.equal(new Set(pages).size, 9);
+    await tap("ArrowRight", page(8), "stop at the last title Codex page");
+    assert.equal(await settle("MINE_MODE_TITLE_CODEX", "Title Codex"), pages.at(-1));
+    await tap("x", choice(1), "B returns to title with Read Codex selected");
+    assert.equal(await settle("MINE_MODE_TITLE", "Title screen"), selectedHash);
+    await tap("Enter", page(0), "Start reopens the title Codex at page one");
+    assert.equal(await settle("MINE_MODE_TITLE_CODEX", "Title Codex"), pages[0]);
+    await tap("Enter", choice(1), "Start returns to title from its Codex");
+    await tap("ArrowUp", choice(0), "select New Game");
+    const fresh = await tap(stepped ? "Enter" : "z", ({ ui }) => ui.mode === 1 && ui.session === 1,
+      "start the first shift from title with the pad", 60);
+    assert.deepEqual([fresh.mine.seed, fresh.mine.tick, fresh.mine.cash, fresh.ui.x, fresh.ui.y],
+      [0x51a7, 0, 44, 10, 4]);
+    assert(fresh.carts.every(cart => cart.y === 64 && cart.phase === 0 && !cart.load));
+    picker.value = "session";
+    picker.dispatchEvent(new Event("change"));
+    await until(() => graphState() === "MINE_MODE_ACTIVE", "Active session on the state graph");
+    assert.equal(graphEdge(), "session_new_game");
+    picker.value = "";
+    picker.dispatchEvent(new Event("change"));
+    return { frame: boot.frame, idleFrames: 120, defaultSha256: titleHash, selectedSha256: selectedHash,
+      pageSha256: pages, confirmButton: stepped ? "Start" : "A", firstShift: fresh.ui.session,
+      firstShiftSeed: fresh.mine.seed, firstShiftTick: fresh.mine.tick };
+  }
+
+  const title = boot.opening ? await inspectTitle() : undefined;
+  if (!title) assert(boot.carts.every(cart => cart.y === 64 && cart.phase === 0 && !cart.load));
   function nativeSprites(state) {
     const bytes = frameOam.get(state.ticks);
     assert(bytes, `no native OAM capture for frame ${state.frame}`);
@@ -105,12 +177,18 @@ async function runEnrichment(replay) {
   const beforeMenu = tracked().receipts;
   await tap("Shift", ({ ui }) => ui.interaction === 9, "open Mine Office");
   const status = await tap("z", ({ ui }) => ui.interaction === 5, "open Economy status");
-  await until(({ display }) => display.panelPhase === 4, "Economy status panel settles");
+  const panelReady = await until(({ display }) => display.panelPhase === 4, "Economy status panel settles");
+  // The reported phase commits at VBlank. Capture the frame rendered from
+  // that phase, including its raster palette, before checking the hold.
+  await until(({ frame, display }) => frame > panelReady.frame && display.panelPhase === 4,
+    "the LCD presents the committed Economy panel");
   const menuHash = canvasHash();
-  for (let i = 0; i < 30; i++) await advanceFrame();
+  for (let i = 0; i < 30; i++) {
+    await advanceFrame();
+    assert.equal(canvasHash(), menuHash, "Mine Status changed while native simulation was paused");
+  }
   assert.equal(current().mine.tick, status.mine.tick);
   assert.deepEqual(tracked().receipts, beforeMenu);
-  assert.equal(canvasHash(), menuHash, "Mine Status changed while native simulation was paused");
   const paused = { tick: status.mine.tick, phase: current().display.panelPhase, sha256: menuHash };
   await closeMineStatus(tap);
   await until(({ mine }) => mine.cash >= 64 && !mine.debt, "pilot proceeds fund the row-9 orders", 3600);
@@ -225,7 +303,8 @@ async function runEnrichment(replay) {
     assert.equal(held.load.cartSlot, slot);
     const guide = ({ ui }) => ui.mode === 5;
     async function readPage() {
-      await until(({ ui, display }) => ui.mode === 5 && display.panelPhase === 4, "the guide panel settles");
+      await until(({ ui, display, codex }) => ui.mode === 5 && (codex ? display.windowY === 0 : display.panelPhase === 4),
+        "the guide display settles");
       for (let frame = 0; frame < 4; frame++) await advanceFrame();
       assert(current().paused);
       assert.deepEqual(current().mine, pause.mine);
@@ -233,11 +312,20 @@ async function runEnrichment(replay) {
       assert.deepEqual(custody(), held);
       assert.equal(byId("signal").dataset.state, "held");
       assert(byId("step-mode").disabled && byId("next-handoff").disabled);
+      if (title) assert.equal(byId("ore-overlay").children.length, 0);
       return canvasHash();
     }
     await tap("ArrowUp", ({ ui }) => ui.mode === 2, "select Info from the pause menu");
     await tap("z", guide, "open the field guide");
     const pages = [await readPage()];
+    if (title) {
+      picker.value = "session";
+      picker.dispatchEvent(new Event("change"));
+      await until(() => graphState() === "MINE_MODE_CODEX", "Pause Codex on the session graph");
+      assert.equal(graphEdge(), "session_open_codex");
+      picker.value = `cart:slot:${slot}`;
+      picker.dispatchEvent(new Event("change"));
+    }
     await tap("ArrowLeft", guide, "try to page back at the guide entry");
     assert.equal(await readPage(), pages[0]);
     for (let page = 2; page <= 9; page++) {
@@ -362,7 +450,7 @@ async function runEnrichment(replay) {
 
   const restart = await restartShift(tap, 2,
     () => tap("Shift", ({ ui }) => ui.mode === 3, "copy the pilot seed"));
-  assert.equal(restart.mine.seed, boot.mine.seed);
+  assert.equal(restart.mine.seed, 0x51a7);
   assert(restart.carts.every(cart => cart.y === 64 && cart.phase === 0 && !cart.load));
   assert.equal(tracked().status, "waiting");
   assert.equal(byId("receipt-record").hidden, true);
@@ -370,7 +458,8 @@ async function runEnrichment(replay) {
   assert.equal(memoryWrites(), 0);
 
   return {
-    feature: boot.has_field_guide ? "ONO-035" : "ONO-032", result: "pass", mode: stepped ? "stepped" : "live",
+    feature: title ? "ONO-039" : boot.has_field_guide ? "ONO-035" : "ONO-032",
+    result: "pass", mode: stepped ? "stepped" : "live",
     environment: { node: process.version, engine: "Binjgb WebAssembly", browserHost: "Node VM with DOM and RAF shims" },
     romSha256: boot.rom_sha256, noiSha256: boot.noi_sha256, fsmDefinitionSha256: boot.fsm_sha256,
     modelSha256: boot.model_sha256, nativeReplaySha256: boot.replay_sha256,
@@ -380,7 +469,7 @@ async function runEnrichment(replay) {
     }).sort()),
     snapshotCount: snapshots.length, memoryWrites: memoryWrites(), orders, cutGeometry, source: final.load.source,
     pilotSale: { tick: firstSale.mine.tick, sold: firstSale.mine.sold, revenue: firstSale.mine.revenue, holds: pilotHolds },
-    paused, fieldGuide, cartPickerId: id, loadedCartGraph, releasedCartGraph, cartMarker, liftMarker, holds, defence,
+    title, paused, fieldGuide, cartPickerId: id, loadedCartGraph, releasedCartGraph, cartMarker, liftMarker, holds, defence,
     transitions: final.transitions, receipts: final.receipts, load: final.load,
     restart: { seed: restart.mine.seed, tick: restart.mine.tick, receiptCleared: true },
   };

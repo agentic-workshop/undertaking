@@ -236,7 +236,8 @@ static void survey_and_pause(void)
     unsigned frame;
 
     fake_gbdk_reset();
-    game_boot(); /* Default 51A7 puts Foxfire directly below (15,56). */
+    game_boot();
+    tap(UI_A); /* Default 51A7 puts Foxfire directly below (15,56). */
     state = sim_state();
     while (ui.x < X) ui_input(UI_RIGHT);
     while (ui.y < Y) ui_input(UI_DOWN);

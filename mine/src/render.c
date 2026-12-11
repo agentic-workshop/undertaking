@@ -4,12 +4,16 @@
 #include <string.h>
 
 #include "art_assets.h"
+#include "book.h"
+#include "game.h"
 #include "hal.h"
 #include "hud.h"
 #include "minerals.h"
 #include "sim.h"
 #include "settlement.h"
+#include "title.h"
 #include "ui.h"
+#include "wildlife.h"
 #include "world_internal.h"
 
 enum {
@@ -19,10 +23,14 @@ enum {
     PANEL_TEXT_LENGTH = PANEL_TEXT_TILES * 2,
     FLIP_X = 0x20,
     FLIP_Y = 0x40,
+    BEHIND_TERRAIN = 0x80,
     BG_BANK_1 = 0x08,
     PANEL_ATTR = 0x88,
     CRANE_HOOK_X = 15,
     SPRITES = 40,
+    BAT_SLOT = SPRITES - 3,
+    BIRD_SLOT = SPRITES - 2,
+    DISC_SLOT = SPRITES - 1,
     SPRITES_PER_LINE = 10,
     DEFENCE_EFFECT_SPRITES = 6
 };
@@ -48,15 +56,17 @@ static uint8_t cached_surface_revision[UI_VIEW_ROWS];
 static uint8_t starting_surface_revision[UI_VIEW_ROWS];
 static uint8_t panel_text[UI_MENU_MAX_ROWS][PANEL_TEXT_LENGTH];
 static uint8_t panel_styles[UI_MENU_MAX_ROWS];
-static uint8_t panel_icons[UI_MENU_MAX_ROWS];
 static uint8_t packed_text[PANEL_TEXT_TILES * TILE_PIXELS];
 static uint8_t row_tiles[WORLD_W], row_attrs[WORLD_W];
 static uint8_t sprite_lines[UI_VIEW_ROWS];
-static uint8_t panel_phase, panel_hold, panel_scroll;
+static uint8_t panel_phase, panel_scroll;
 static uint8_t prepared_lines;
 static uint8_t foxfire_phase;
 static uint8_t sprite_count, previous_sprites, session;
+static uint8_t ambient_subframe;
 static uint16_t art_seed;
+enum { SCREEN_MINE, SCREEN_TITLE, SCREEN_BOOK, SCREEN_UNSET };
+static uint8_t screen;
 
 enum { CABLE_HEAD = 157u, CABLE_EVEN = 158u, CABLE_ODD = 159u };
 static uint8_t cable_end;
@@ -290,6 +300,19 @@ static const uint8_t *compact_glyph(uint8_t ch)
     return mine_panel_font[ch - ART_PANEL_FONT_FIRST];
 }
 
+void render_book_icons(uint8_t first) MINE_BANKED
+{
+    static const uint8_t icons[] = {
+        ART_ICON_CASH, ART_ICON_ORE, ART_ICON_CREW, ART_ICON_THREAT,
+        ART_ICON_POWER, ART_ICON_CLOCK, ART_ICON_ARROW, ART_ICON_WORK
+    };
+    uint8_t i;
+
+    for (i = 0; i < sizeof icons; ++i) {
+        hal_extra_bg(first + i, 1, &mine_bg_tiles[(uint16_t)icons[i] * 16u]);
+    }
+}
+
 void render_pack_text(const uint8_t *characters, uint8_t count, uint8_t *packed)
 {
     while (count--) {
@@ -355,13 +378,11 @@ static uint8_t prepare_panel_text(uint8_t first, uint8_t count, uint8_t menu_row
         uint8_t bit = 1u << (line + 1u);
         if (prepared_lines & bit) continue;
         uint8_t style = line < menu_rows ? ui_menu_style(line) : 0;
-        uint8_t icon = line < menu_rows ? ui_menu_icon(line) : UI_ICON_NONE;
         if (update_panel_text(line, line < menu_rows ? ui_menu_line(line) : "") ||
-            style != panel_styles[line] || icon != panel_icons[line]) {
+            style != panel_styles[line]) {
             changed |= bit;
         }
         panel_styles[line] = style;
-        panel_icons[line] = icon;
         prepared_lines |= bit;
     }
     return changed;
@@ -400,12 +421,6 @@ static uint8_t panel_palette(uint8_t style)
 
 static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
 {
-    static const uint8_t icon_tiles[UI_ICON_COUNT] = {
-        [UI_ICON_CASH] = ART_ICON_CASH, [UI_ICON_ORE] = ART_ICON_ORE,
-        [UI_ICON_CREW] = ART_ICON_CREW, [UI_ICON_THREAT] = ART_ICON_THREAT,
-        [UI_ICON_STEAM] = ART_ICON_POWER, [UI_ICON_FUEL] = ART_ICON_CLOCK,
-        [UI_ICON_DEPTH] = ART_ICON_ARROW, [UI_ICON_TRUCK] = ART_ICON_WORK
-    };
     uint8_t row, row_bit = 1, last = panel->height - 1u;
     uint8_t slot = ui.scroll + panel->y;
     for (row = 0; row < panel->height; ++row, ++slot, row_bit <<= 1) {
@@ -416,14 +431,9 @@ static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
         } else if (panel_phase == MINE_PANEL_OPEN) {
             uint8_t line = row - 1u;
             uint8_t style = panel_styles[line];
-            uint8_t icon = panel_icons[line];
             panel_line_tiles(line);
             row_tiles[1] = style & UI_ROW_FOCUS ? ART_PANEL_FOCUS : ART_PANEL_EMPTY;
             memset(row_attrs, PANEL_ATTR | panel_palette(style), width);
-            if (icon != UI_ICON_NONE) {
-                row_tiles[1] = icon_tiles[icon];
-                row_attrs[1] = (PANEL_ATTR & ~BG_BANK_1) | ART_P_HUD;
-            }
             frame_sides(width, style);
         } else {
             memset(row_tiles, ART_PANEL_EMPTY, width);
@@ -475,14 +485,10 @@ static void step_panel(uint8_t menu_rows)
         event = MINE_PANEL_BEGIN;
     } else if (panel_phase == MINE_PANEL_OPEN) {
         return;
-    } else if (panel_hold) {
-        --panel_hold;
-        return;
     } else {
         event = MINE_PANEL_ADVANCE;
     }
     panel_phase = mine_fsm_next(MINE_FSM_PANEL, panel_phase, event);
-    panel_hold = 1;
 }
 
 static void sprite_at(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
@@ -670,13 +676,8 @@ static void defence_effects(const SimState *sim, uint8_t animation)
     }
 }
 
-static void ambient_sprites(const SimState *sim)
+static void smoke_sprites(const SimState *sim)
 {
-    uint8_t variant = (sim->seed >> 8u) & 1u;
-    uint8_t wing = (sim->tick + (uint8_t)sim->seed) & 1u;
-    uint8_t bat_x = WORLD_START_DRILL_X + (variant << 1u);
-    uint8_t bat_y = WORLD_FIRST_LEVEL_Y - 1u;
-
     if (ui.scroll <= WORLD_SURFACE_Y) {
         static const uint8_t puff[] = { ART_S_PLUME0, ART_S_PLUME1, ART_S_PLUME2, ART_S_PLUME1 };
         const SimMachine *boiler = &sim->machines[0];
@@ -690,17 +691,54 @@ static void ambient_sprites(const SimState *sim)
                 sprite_at(25u - wind, 1u, puff[(phase + 2u) & 3u], ART_O_SOOT);
             }
         }
-        sprite(17u + variant, 0u, ART_S_ROOK0 + wing, ART_O_SOOT);
     }
-    if (world_terrain_cells[bat_y][bat_x] == WORLD_CELL_HEADROOM &&
-        !world_has_lamp(bat_x, bat_y + 1u)) {
-        sprite(bat_x, bat_y, ART_S_BAT0 + wing, ART_O_SOOT);
-    }
+}
+
+static void ambient_sprite(uint8_t index, uint8_t *lines, int16_t x, int16_t y, uint8_t tile, uint8_t attr)
+{
+    const PanelBounds *panel = &mine_panel_bounds[panel_phase];
+    uint8_t top, bottom;
+    if (index < sprite_count) return;
+    if (!tile) goto hide;
+    y -= (int16_t)(ui.scroll * TILE_PIXELS);
+    if (x <= -TILE_PIXELS || x >= (int16_t)(WORLD_W * TILE_PIXELS) ||
+        y <= -TILE_PIXELS || y > (int16_t)((UI_VIEW_ROWS - 1u) * TILE_PIXELS)) goto hide;
+    if (panel->width && x < (panel->x + panel->width) * TILE_PIXELS && x + TILE_PIXELS > panel->x * TILE_PIXELS &&
+        y < (panel->y + panel->height) * TILE_PIXELS && y + TILE_PIXELS > panel->y * TILE_PIXELS) goto hide;
+    top = y < 0 ? 0u : (uint16_t)y >> 3u;
+    bottom = (uint16_t)(y + TILE_PIXELS - 1) >> 3u;
+    if (lines[top] == SPRITES_PER_LINE || lines[bottom] == SPRITES_PER_LINE) goto hide;
+    ++lines[top];
+    if (bottom != top) ++lines[bottom];
+    hal_sprite(index, (uint8_t)(x + 8), (uint8_t)(y + 16), tile, attr);
+    return;
+
+hide:
+    hal_sprite(index, 0, 0, 0, 0);
+}
+
+static void draw_atmosphere(const SimState *sim)
+{
+    SettlementDisc disc;
+    static WildlifeSprites animals;
+    uint8_t lines[UI_VIEW_ROWS];
+    uint16_t frame = sim->tick * MINE_FRAMES_PER_TICK + ambient_subframe;
+    settlement_sky(sim, ambient_subframe, &disc);
+    wildlife_update(sim, frame, ui.scroll, &animals);
+    memcpy(lines, sprite_lines, sizeof lines);
+    /* Fixed trailing slots avoid a gap in the DMA frame if machinery adds an
+     * object. Gameplay can still claim any slot and owns the scanline budget. */
+    ambient_sprite(BAT_SLOT, lines, animals.bat.x, animals.bat.y,
+                   animals.bat.active ? animals.bat.tile : 0u, animals.bat.attrs);
+    ambient_sprite(BIRD_SLOT, lines, animals.bird.x, animals.bird.y,
+                   animals.bird.active ? animals.bird.tile : 0u, animals.bird.attrs | BEHIND_TERRAIN);
+    ambient_sprite(DISC_SLOT, lines, disc.x, disc.y, disc.tile, SETTLEMENT_SKY_OBJ_PALETTE | BEHIND_TERRAIN);
 }
 
 static uint8_t draw_sprites(const SimState *sim)
 {
     uint8_t threats, i, animation = sim->tick & 1u;
+    hal_hold_sprites();
     sprite_count = 0;
     memset(sprite_lines, 0, sizeof sprite_lines);
 
@@ -709,12 +747,10 @@ static uint8_t draw_sprites(const SimState *sim)
     freight_sprites(sim);
     machine_sprites(sim, animation);
     defence_effects(sim, animation);
-    ambient_sprites(sim);
-
-    for (i = sprite_count; i < previous_sprites; ++i) {
-        hal_sprite(i, 0, 0, 0, 0);
-    }
+    smoke_sprites(sim);
+    for (i = sprite_count; i < previous_sprites; ++i) hal_sprite(i, 0, 0, 0, 0);
     previous_sprites = sprite_count;
+    draw_atmosphere(sim);
     return threats;
 }
 
@@ -743,10 +779,6 @@ static void prepare_landscape(const SimState *sim, uint8_t reset)
         changed = settlement_update(sim, ui.scroll, reset);
         if (changed & YARD_RESTORE_PALETTE) {
             hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
-        }
-        if (changed & YARD_SKY) {
-            if (bg_world_rows[0] == 0u) bg_world_rows[0] = 255u;
-            cached_surface_valid[0] = 0;
         }
         if (changed & YARD_LAYOUT) {
             for (y = 0; y <= WORLD_SURFACE_Y; ++y) {
@@ -784,7 +816,7 @@ static void prepare_landscape(const SimState *sim, uint8_t reset)
     }
 }
 
-void render_init(void) MINE_BANKED
+static void init_mine(void)
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
@@ -798,9 +830,8 @@ void render_init(void) MINE_BANKED
     memset(cached_surface_valid, 0, sizeof cached_surface_valid);
     memset(panel_text, ' ', sizeof panel_text);
     memset(panel_styles, 0, sizeof panel_styles);
-    memset(panel_icons, 0, sizeof panel_icons);
     panel_phase = mine_fsm_initial(MINE_FSM_PANEL);
-    panel_hold = panel_scroll = prepared_lines = 0;
+    panel_scroll = prepared_lines = 0;
     hud_init();
     session = ui.session;
     art_seed = sim_state()->seed;
@@ -815,16 +846,21 @@ void render_init(void) MINE_BANKED
     }
 }
 
-uint8_t render_animating(void) MINE_BANKED
+void render_init(void) MINE_BANKED
 {
-    return panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN;
+    screen = ui.mode == MINE_MODE_TITLE ? SCREEN_UNSET : SCREEN_MINE;
+    if (screen == SCREEN_MINE) init_mine();
 }
 
-static void preload_reveal_line(uint8_t previous, uint8_t menu_rows)
+uint8_t render_animating(void) MINE_BANKED
+{
+    return screen == SCREEN_MINE && panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN;
+}
+
+static void preload_reveal_text(uint8_t menu_rows)
 {
     uint8_t line = (panel_phase - MINE_PANEL_SEED) * 2u;
-    if (panel_phase == previous) ++line;
-    prepare_panel_text(line, 1u, menu_rows);
+    prepare_panel_text(line, 2u, menu_rows);
 }
 
 static void render_update(uint8_t redraw)
@@ -834,10 +870,7 @@ static void render_update(uint8_t redraw)
     uint8_t previous = panel_phase, camera_changed = panel_scroll != ui.scroll;
     const PanelBounds *panel;
     step_panel(menu_rows);
-    if (!redraw && panel_phase == previous) {
-        preload_reveal_line(previous, menu_rows);
-        return;
-    }
+    if (!redraw && panel_phase == previous) return;
     panel = &mine_panel_bounds[panel_phase];
     const PanelBounds *prior_panel = &mine_panel_bounds[camera_changed ? MINE_PANEL_HIDDEN : previous];
     if (camera_changed) restore_panel_rows(&mine_panel_bounds[previous]);
@@ -878,15 +911,57 @@ static void render_update(uint8_t redraw)
     if (redraw) hud_draw(sim, ui.y, threats);
     panel_scroll = ui.scroll;
     hal_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase);
-    if (render_animating()) preload_reveal_line(previous, menu_rows);
+    if (render_animating()) preload_reveal_text(menu_rows);
 }
 
 void render_frame(void) MINE_BANKED
 {
-    render_update(1);
+    uint8_t previous = screen;
+    uint8_t book_from_title = ui.mode == MINE_MODE_TITLE_CODEX;
+    uint8_t resume_display = 0u;
+    if (ui.mode == MINE_MODE_TITLE) screen = SCREEN_TITLE;
+    else if (ui.mode == MINE_MODE_CODEX || book_from_title) screen = SCREEN_BOOK;
+    else screen = SCREEN_MINE;
+
+    if (screen != previous) {
+        resume_display = hal_suspend();
+        hal_show_objects(screen == SCREEN_MINE);
+        if (screen == SCREEN_MINE) {
+            if (previous == SCREEN_BOOK) {
+                hal_bg_palettes(2u, mine_bg_palettes);
+                hud_restore();
+                settlement_invalidate_light();
+            } else {
+                init_mine();
+            }
+        } else {
+            if (previous == SCREEN_MINE) {
+                restore_panel_rows(&mine_panel_bounds[panel_phase]);
+                step_panel(0u);
+            }
+            hal_sky_disable();
+            hal_view(0u, 0u, MINE_PANEL_HIDDEN);
+        }
+    }
+
+    if (screen == SCREEN_TITLE) title_render(screen != previous);
+    else if (screen == SCREEN_BOOK) book_render(screen != previous, book_from_title);
+    else render_update(1u);
+    if (resume_display) hal_enable();
 }
 
 void render_animate(void) MINE_BANKED
 {
     render_update(0);
+}
+
+void render_set_ambient_time(uint8_t subframe) MINE_BANKED
+{
+    ambient_subframe = subframe;
+}
+
+void render_ambient(uint8_t subframe) MINE_BANKED
+{
+    ambient_subframe = subframe;
+    if (screen == SCREEN_MINE) draw_atmosphere(sim_state());
 }

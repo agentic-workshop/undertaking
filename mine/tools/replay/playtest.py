@@ -10,6 +10,10 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 MINE = TOOLS.parents[1]
 FEATURE_REPLAYS = ("living-strata", "defence", "minerals", "steam-and-investment", "track-and-tunnels")
+OPENING_REPLAYS = {
+    "undertaking": "undertaking.py",
+    "undertaking-sky": "undertaking_sky.py",
+}
 
 
 def load(path):
@@ -20,22 +24,30 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def feature_passed(path, rom_identity, noi_identity):
-    result = load(path / "feature-results.json")
+def tape_passed(path, identity, rom_identity, noi_identity):
     recording = path / "native-replay.json"
     verification = path / "independent-input-verification.json"
     verified = load(verification)
     session = load(recording)
     return (
-        result["feature"] == path.name and bool(result["observed"])
-        and result["result"] == verified["result"] == "pass"
-        and result["rom_sha256"] == verified["rom_sha256"] == rom_identity
-        and result["noi_sha256"] == session["rom"]["noi_sha256"] == noi_identity
-        and result["input_record_sha256"] == verified["input_record_sha256"] == digest(recording)
-        and result["verification_sha256"] == digest(verification)
+        session["first_failure"] is None and verified["result"] == "pass"
+        and session["rom"]["sha256"] == verified["rom_sha256"] == rom_identity
+        and session["rom"]["noi_sha256"] == noi_identity
+        and identity["input_record_sha256"] == verified["input_record_sha256"] == digest(recording)
+        and identity["verification_sha256"] == digest(verification)
         and session["model"]["manifest_sha256"] == digest(path / "transition-manifest.json")
         and not session["model"]["sampled_unmapped"]
         and bool(verified["state_checkpoints"]) and bool(verified["native_images"])
+        and all(digest(path / capture["file"]) == capture["sha256"] for capture in session["captures"])
+    )
+
+
+def feature_passed(path, rom_identity, noi_identity):
+    result = load(path / "feature-results.json")
+    return (
+        result["feature"] == path.name and bool(result["observed"]) and result["result"] == "pass"
+        and result["rom_sha256"] == rom_identity and result["noi_sha256"] == noi_identity
+        and tape_passed(path, result, rom_identity, noi_identity)
     )
 
 
@@ -56,8 +68,9 @@ def main():
     labels = noi.read_text()
     floating_panel = "DEF _mine_panel_phase " in labels
     enriched = "DEF _world_surface_buildings " in labels
+    opening = "DEF _ui_title_init " in labels
     features = FEATURE_REPLAYS
-    if "DEF _ui_menu_icon " in labels:
+    if "DEF _ui_menu_icon " in labels or opening:
         features += ("mine-field-guide",)
     if not args.check_existing:
         subprocess.run([sys.executable, TOOLS / "native.py", *common, "--out", functional], check=True)
@@ -72,6 +85,10 @@ def main():
         if enriched:
             subprocess.run([sys.executable, TOOLS / "enrichment.py", *common,
                             "--out", args.evidence / "features"], check=True)
+        if opening:
+            for feature, script in OPENING_REPLAYS.items():
+                subprocess.run([sys.executable, TOOLS / script, *common,
+                                "--out", args.evidence / "features" / feature], check=True)
 
     session = load(recording)
     replay = load(verification)
@@ -82,6 +99,9 @@ def main():
                 if tap["group"] == group and tap[metric] is not None]
 
     field_timings = visible_timings("field")
+    if opening:
+        field_timings = [tap.get("first_field_response_frames") for tap in performance["pad_taps"]
+                         if tap["group"] == "field"]
     panel_timings = visible_timings("panel", "first_panel_pixel_change_frames"
                                    if floating_panel else "first_pixel_change_frames")
     restart_timings = visible_timings("shift replacement")
@@ -101,7 +121,8 @@ def main():
         "camera VBlank latch": bool(session["camera_register_updates"]) and all(
             item["settled_frame_delay"] <= 1 for item in session["camera_register_updates"]),
         "active tick pacing": performance["observed"]["active_interval_p95_pass"],
-        "visible field input response": bool(field_timings) and max(field_timings) <= budget,
+        "visible field input response": bool(field_timings) and all(
+            duration is not None and duration <= budget for duration in field_timings),
         "visible contextual panel response": bool(panel_timings) and max(panel_timings) <= budget,
         "visible shift replacement response": len(restart_timings) == 2 and max(restart_timings) <= budget,
         "native OAM budget": performance["observed"]["oam_budgets_pass"],
@@ -134,6 +155,27 @@ def main():
         for feature in features:
             checks[f"native feature replay {feature}"] = feature_passed(
                 args.evidence / "features" / feature, identity, noi_identity)
+    if opening:
+        noi_identity = digest(noi)
+        for feature in OPENING_REPLAYS:
+            checks[f"native feature replay {feature}"] = feature_passed(
+                args.evidence / "features" / feature, identity, noi_identity)
+        title = args.evidence / "features" / "undertaking"
+        cold = load(title / "feature-results.json")["cold_start"]
+        checks["cold Start produces the same new game"] = (
+            cold["matches_default_new_game"]
+            and tape_passed(title / "cold-start", cold, identity, noi_identity)
+        )
+        sky = args.evidence / "features" / "undertaking-sky"
+        result = load(sky / "feature-results.json")
+        motion = result["motion"]
+        trace = result["observed"]["cycle"]["consecutive_trace"]
+        verified = load(sky / "independent-input-verification.json")["consecutive_cycle"]
+        checks["archived native wildlife motion"] = (
+            digest(sky / motion["file"]) == motion["sha256"]
+            and digest(sky / trace["file"]) == trace["sha256"] == verified["trace_sha256"]
+            and verified["verified_lcd_frames"] > 0 and verified["verified_gif_frames"] > 0
+        )
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'} {name}")
     return int(not all(checks.values()))

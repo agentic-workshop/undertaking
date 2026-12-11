@@ -1,0 +1,1007 @@
+{
+  "result": "pass",
+  "feature": "defence",
+  "rom_sha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+  "noi_sha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+  "input_record_sha256": "6257b1859f328cedce213064719ff19e382bb8d83e3459233326b0ba2aa237cd",
+  "verification_sha256": "1f30393a45a712f74807bb30a82cf0d0e3c34737700e1693b955394016bcfce4",
+  "observed": {
+    "basic": {
+      "stages": [
+        {
+          "stage": "lowered",
+          "tick": 170,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 6,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 15,
+            "flags": 1,
+            "visible_pixels": 27,
+            "lcd_sha256": "9bde6a60d2a0333e40caa0a4941e131b12abe90afe14b9fe97106035ebb7d2b1"
+          },
+          "effects": [],
+          "target_slot": null,
+          "target": null,
+          "enemy_hp": [
+            0,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "43",
+              "24",
+              "1",
+              "0"
+            ],
+            [
+              "8/4",
+              "22",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "turret-lowered.png"
+        },
+        {
+          "stage": "rising",
+          "tick": 451,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 9,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 49,
+            "flags": 33,
+            "visible_pixels": 30,
+            "lcd_sha256": "7b1cbb00bfac0b0d2d8ef5779e1ab94ab3296c7e8e2b0714ab99a2559ec8c6b6"
+          },
+          "effects": [],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 1,
+            "hp": 6,
+            "timer": 5,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            6,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "253",
+              "80",
+              "1",
+              "1"
+            ],
+            [
+              "8/8",
+              "29",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "turret-rising.png"
+        },
+        {
+          "stage": "launch",
+          "tick": 452,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 2,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 2,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 9,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 50,
+            "flags": 33,
+            "visible_pixels": 30,
+            "lcd_sha256": "31a3d133f77353f3515597ab5e941f81ee4034a67fe72029c7c62fd384695780"
+          },
+          "effects": [
+            {
+              "slot": 10,
+              "pixel": [
+                98,
+                64
+              ],
+              "tile": 22,
+              "flags": 36,
+              "visible_pixels": 3,
+              "lcd_sha256": "a130b11fd1159026fceae9a8f3264b71a6d3ae69eca2cea1f8e5b26dc080f66b"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 1,
+            "hp": 6,
+            "timer": 4,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            6,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "253",
+              "80",
+              "1",
+              "1"
+            ],
+            [
+              "8/8",
+              "28",
+              "8",
+              "2/8"
+            ]
+          ],
+          "capture": "turret-launch.png",
+          "line_endpoints": [
+            [
+              104,
+              64
+            ],
+            [
+              80,
+              64
+            ]
+          ],
+          "distance_to_target_pixels": 18
+        },
+        {
+          "stage": "travel",
+          "tick": 453,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 1,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 2,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 9,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 50,
+            "flags": 33,
+            "visible_pixels": 30,
+            "lcd_sha256": "96eca6b2f852ce540715110d1157951296dc5658d441774824c473b6d297124b"
+          },
+          "effects": [
+            {
+              "slot": 10,
+              "pixel": [
+                86,
+                64
+              ],
+              "tile": 23,
+              "flags": 36,
+              "visible_pixels": 6,
+              "lcd_sha256": "2ee88fd557d3868bfb0e6c98cef3a6fb8b80f36537d21b281223028699c94a60"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 1,
+            "hp": 6,
+            "timer": 3,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            6,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "253",
+              "80",
+              "1",
+              "1"
+            ],
+            [
+              "8/8",
+              "27",
+              "8",
+              "2/8"
+            ]
+          ],
+          "capture": "turret-travel.png",
+          "line_endpoints": [
+            [
+              104,
+              64
+            ],
+            [
+              80,
+              64
+            ]
+          ],
+          "distance_to_target_pixels": 6
+        },
+        {
+          "stage": "impact",
+          "tick": 454,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 9,
+            "ore": 0,
+            "powered": 1,
+            "tier": 8,
+            "phase": 3,
+            "connected": 41,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 9,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 50,
+            "flags": 33,
+            "visible_pixels": 30,
+            "lcd_sha256": "96eca6b2f852ce540715110d1157951296dc5658d441774824c473b6d297124b"
+          },
+          "effects": [
+            {
+              "slot": 10,
+              "pixel": [
+                80,
+                64
+              ],
+              "tile": 26,
+              "flags": 0,
+              "visible_pixels": 4,
+              "lcd_sha256": "863a59e4795aeba656b06202f31adc69b449f22ff0cc49b75fdb5a81db91f1fd"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 1,
+            "hp": 4,
+            "timer": 2,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            4,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "253",
+              "80",
+              "1",
+              "1"
+            ],
+            [
+              "8/8",
+              "26",
+              "8",
+              "2/8"
+            ]
+          ],
+          "capture": "turret-impact.png",
+          "hit_cell": [
+            10,
+            8
+          ]
+        },
+        {
+          "stage": "recovery",
+          "tick": 455,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 8,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 9,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 15,
+            "flags": 1,
+            "visible_pixels": 27,
+            "lcd_sha256": "9bde6a60d2a0333e40caa0a4941e131b12abe90afe14b9fe97106035ebb7d2b1"
+          },
+          "effects": [],
+          "target_slot": null,
+          "target": null,
+          "enemy_hp": [
+            4,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "253",
+              "80",
+              "1",
+              "1"
+            ],
+            [
+              "8/8",
+              "25",
+              "8",
+              "4/8"
+            ]
+          ],
+          "capture": "turret-recovery.png"
+        }
+      ],
+      "repeat_impact_tick": 466,
+      "panel": {
+        "file": "turret-shot-covered.png",
+        "sha256": "38eec43f805d25ca1c68413979be6df22efcb644a3a2f091153bfa02401bb86c",
+        "title": "The site panel obscures the paused projectile",
+        "frame": 7522,
+        "tick": 452,
+        "case": "defence",
+        "camera": 0,
+        "SCY": 0,
+        "WY": 128,
+        "WX": 7,
+        "sprites": [
+          [
+            0,
+            120,
+            32,
+            29,
+            0
+          ],
+          [
+            1,
+            128,
+            32,
+            32,
+            0
+          ],
+          [
+            2,
+            88,
+            32,
+            2,
+            4
+          ],
+          [
+            3,
+            64,
+            16,
+            46,
+            6
+          ],
+          [
+            38,
+            47,
+            0,
+            42,
+            134
+          ],
+          [
+            39,
+            1,
+            23,
+            112,
+            135
+          ]
+        ],
+        "peak_scanline_sprites": 3,
+        "selected_cell_inside_panel": true,
+        "reticle_pixels_visible": false,
+        "panel_phase": 4,
+        "hud_text": [
+          [
+            "253",
+            "80",
+            "1",
+            "1"
+          ],
+          [
+            "8/8",
+            "28",
+            "8",
+            "2/8"
+          ]
+        ],
+        "menu_text": [
+          "DIG FACE         X 15 DEPTH 8",
+          "TUNNEL                      $4",
+          "INFO",
+          "A REVIEW B BACK $229 TO USE",
+          "",
+          ""
+        ],
+        "hud_depth": 8
+      },
+      "eligible_targets_at_acquisition": [
+        [
+          3,
+          0
+        ]
+      ],
+      "projectile_tiles": [
+        22,
+        23
+      ]
+    },
+    "arc": {
+      "stages": [
+        {
+          "stage": "lowered",
+          "tick": 649,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 6,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 36,
+            "flags": 5,
+            "visible_pixels": 28,
+            "lcd_sha256": "08013c4c0f48884ce9c54a1966d130bad7bb5bb8a287e13350aa9ab0cdb83bbf"
+          },
+          "effects": [],
+          "target_slot": null,
+          "target": null,
+          "enemy_hp": [
+            0,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "0"
+            ],
+            [
+              "0/0",
+              "0",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-lowered.png"
+        },
+        {
+          "stage": "rising",
+          "tick": 783,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 0,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 7,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 51,
+            "flags": 37,
+            "visible_pixels": 31,
+            "lcd_sha256": "44295a0293d694db177d5ff6ed60d1cc19df5266d4f385fd839704db280d8796"
+          },
+          "effects": [],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 3,
+            "hp": 12,
+            "timer": 5,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            12,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "1"
+            ],
+            [
+              "8/3",
+              "16",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-rising.png"
+        },
+        {
+          "stage": "launch",
+          "tick": 784,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 2,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 2,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 7,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 52,
+            "flags": 37,
+            "visible_pixels": 31,
+            "lcd_sha256": "5c7e2f81e5bdd8ede026d8cf22fbb18e48b2db3c8c20f39d0811a8e2aada5e72"
+          },
+          "effects": [
+            {
+              "slot": 8,
+              "pixel": [
+                98,
+                64
+              ],
+              "tile": 53,
+              "flags": 37,
+              "visible_pixels": 3,
+              "lcd_sha256": "5e9b097ca297298731eea79c307d505ab9f6cd55f87b19609f356045bea24b05"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 3,
+            "hp": 12,
+            "timer": 4,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            12,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "1"
+            ],
+            [
+              "8/3",
+              "15",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-launch.png",
+          "line_endpoints": [
+            [
+              104,
+              64
+            ],
+            [
+              80,
+              64
+            ]
+          ],
+          "distance_to_target_pixels": 18
+        },
+        {
+          "stage": "travel",
+          "tick": 785,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 1,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 2,
+            "connected": 1,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 7,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 52,
+            "flags": 37,
+            "visible_pixels": 31,
+            "lcd_sha256": "5c7e2f81e5bdd8ede026d8cf22fbb18e48b2db3c8c20f39d0811a8e2aada5e72"
+          },
+          "effects": [
+            {
+              "slot": 8,
+              "pixel": [
+                86,
+                64
+              ],
+              "tile": 54,
+              "flags": 37,
+              "visible_pixels": 11,
+              "lcd_sha256": "47c6e01d7a74d5e3a47a6c3d02a38ddf023fe763385f4a45fcb4946e609738d0"
+            },
+            {
+              "slot": 9,
+              "pixel": [
+                92,
+                64
+              ],
+              "tile": 53,
+              "flags": 37,
+              "visible_pixels": 13,
+              "lcd_sha256": "a6050da944662dfe27edf2879d52ca910bf459aec37710642f9c0569854ce216"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 3,
+            "hp": 12,
+            "timer": 3,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            12,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "1"
+            ],
+            [
+              "8/3",
+              "14",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-travel.png",
+          "line_endpoints": [
+            [
+              104,
+              64
+            ],
+            [
+              80,
+              64
+            ]
+          ],
+          "distance_to_target_pixels": 6
+        },
+        {
+          "stage": "impact",
+          "tick": 786,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 5,
+            "ore": 0,
+            "powered": 1,
+            "tier": 8,
+            "phase": 3,
+            "connected": 41,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 7,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 52,
+            "flags": 37,
+            "visible_pixels": 31,
+            "lcd_sha256": "5c7e2f81e5bdd8ede026d8cf22fbb18e48b2db3c8c20f39d0811a8e2aada5e72"
+          },
+          "effects": [
+            {
+              "slot": 8,
+              "pixel": [
+                80,
+                64
+              ],
+              "tile": 26,
+              "flags": 5,
+              "visible_pixels": 6,
+              "lcd_sha256": "8254b4bc5bc9e998748c94443904629efca1513bf22305317c6a5e9216f7db26"
+            }
+          ],
+          "target_slot": 0,
+          "target": {
+            "x": 10,
+            "y": 8,
+            "kind": 3,
+            "hp": 7,
+            "timer": 2,
+            "phase": 1,
+            "target": 254
+          },
+          "enemy_hp": [
+            7,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "1"
+            ],
+            [
+              "8/3",
+              "13",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-impact.png",
+          "hit_cell": [
+            10,
+            8
+          ]
+        },
+        {
+          "stage": "recovery",
+          "tick": 787,
+          "machine": {
+            "x": 13,
+            "y": 8,
+            "kind": 7,
+            "hp": 20,
+            "max_hp": 20,
+            "timer": 4,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          "world_cell": [
+            13,
+            8
+          ],
+          "pad_tile": 50,
+          "pose": {
+            "slot": 7,
+            "pixel": [
+              104,
+              64
+            ],
+            "tile": 36,
+            "flags": 5,
+            "visible_pixels": 28,
+            "lcd_sha256": "08013c4c0f48884ce9c54a1966d130bad7bb5bb8a287e13350aa9ab0cdb83bbf"
+          },
+          "effects": [],
+          "target_slot": null,
+          "target": null,
+          "enemy_hp": [
+            7,
+            0,
+            0
+          ],
+          "hud_text": [
+            [
+              "308",
+              "93",
+              "0",
+              "1"
+            ],
+            [
+              "8/3",
+              "12",
+              "8",
+              "0/8"
+            ]
+          ],
+          "capture": "arc-recovery.png"
+        }
+      ],
+      "repeat_impact_tick": 794,
+      "panel": null,
+      "eligible_targets_at_acquisition": [
+        [
+          3,
+          0
+        ]
+      ],
+      "projectile_tiles": [
+        53,
+        54
+      ]
+    }
+  }
+}

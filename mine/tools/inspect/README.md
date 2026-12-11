@@ -73,7 +73,7 @@ before the order. A confirmed restart clears the history. The JSON reports
 surface lighting phase. `menu_lines` records the current production menu
 strings. `sources_sha256` binds the capture to its exact inputs.
 
-The [state machine reference](../../../references/mine-field-guide-state-machine.md)
+The [state machine reference](../../../references/undertaking-state-machine.md)
 explains tick order, cross-machine links and transition guards. The
 [Enrichment snapshots](../../../acceptance/mine-enrichment/model-snapshots/README.md)
 capture the settlement, rare surveys, salvage and defence. The

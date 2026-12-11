@@ -8,12 +8,14 @@
     drill: "MINE_FSM_DRILL",
     truck: "MINE_FSM_TRUCK",
     defence: "MINE_FSM_DEFENCE",
+    session: "MINE_FSM_MODE",
   };
   const layouts = {
     freight: { width: 360, height: 129, points: [[53, 23], [180, 23], [307, 23], [307, 103], [180, 103]] },
     drill: { width: 360, height: 150, points: [[53, 23], [180, 23], [307, 23], [70, 124], [290, 124]], hub: [180, 79] },
     truck: { width: 360, height: 76, points: [[90, 38], [270, 38]] },
     defence: { width: 360, height: 158, points: [[77, 39], [283, 39], [283, 119], [77, 119]] },
+    session: { width: 510, height: 255 },
   };
 
   function element(tag, className, value = "") {
@@ -48,6 +50,8 @@
     const add = (id, label, type, state, kind = type) => {
       instances.set(id, { id, label, type, state, kind });
     };
+    if (sample.schema_version >= 4) add("session", "Session", "session", sample.ui.mode);
+    if (sample.opening) return instances;
     for (const [slot, cart] of sample.carts.entries()) {
       if (dynamicCarts) {
         const assignment = cart.landing ? `row ${cart.y}` : "unassigned";
@@ -90,11 +94,14 @@
 
   function drawGraph(model, type, compact) {
     const layout = layouts[type];
-    const nodeWidth = type === "defence" ? 112 : compact ? 96 : 98;
-    const width = compact ? 150 : layout.width;
+    const session = type === "session";
+    const nodeWidth = session ? 124 : type === "defence" ? 112 : compact ? 96 : 98;
+    const width = compact ? (session ? 182 : 150) : layout.width;
     const height = compact ? 49 * (model.states.length + Number(Boolean(layout.hub))) : layout.height;
+    const sessionPoints = [[84, 28], [255, 28], [255, 127], [425, 127], [425, 218], [255, 218], [84, 127], [84, 218]];
     const points = new Map(model.states.map((state, index) => [state.id,
-      compact ? [60, 25 + 49 * (index + Number(Boolean(layout.hub)))] : layout.points[index]]));
+      compact ? [session ? 76 : 60, 25 + 49 * (index + Number(Boolean(layout.hub)))] :
+        (session ? sessionPoints : layout.points)[index]]));
     if (layout.hub) points.set("*", compact ? [60, 25] : layout.hub);
     const svg = vector("svg", { class: compact ? "mm-diagram mm-diagram-compact" : "mm-diagram",
       viewBox: `0 0 ${width} ${height}`, role: "img", "aria-labelledby": "mm-graph-title" });
@@ -175,8 +182,9 @@
   let renderPending = false;
 
   function automaticInstance() {
+    if (snapshot?.opening || snapshot?.codex) return machines.get("session");
     const { source, cartSlot } = freight?.load ?? {};
-    if (source && freight.seed === snapshot?.mine.seed && freight.tick === snapshot?.mine.tick) {
+    if (source && freight.seed === snapshot?.mine?.seed && freight.tick === snapshot?.mine?.tick) {
       const stage = freight.stages.findLast(item => item.quantity > 0 &&
         (item.state === "active" || item.state === "split"));
       if (stage?.id === "cart") {
@@ -202,8 +210,9 @@
       return { text };
     }
     const matches = model.edges.filter(edge => edge.target === after?.id && (edge.source === before?.id || edge.source === "*"));
-    if (!before || matches.length !== 1) return { text: `${endpoints} at tick ${change.tick}. Edge undetermined.` };
-    return { text: `Last change at tick ${change.tick} · ${endpoints}`, edge: matches[0].id };
+    const clock = instance.type === "session" ? `frame ${change.frame}` : `tick ${change.tick}`;
+    if (!before || matches.length !== 1) return { text: `${endpoints} at ${clock}. Edge undetermined.` };
+    return { text: `Last change at ${clock} · ${endpoints}`, edge: matches[0].id };
   }
 
   function render() {
@@ -237,7 +246,8 @@
       drawnCompact = compact;
     }
     const state = model.byValue.get(instance.state);
-    const currentText = `${instance.label} · ${state?.label ?? "Unknown state"}${held || handoffHeld ? " · Paused" : ""}`;
+    const currentText = `${instance.label} · ${state?.label ?? "Unknown state"}` +
+      ((held && instance.type !== "session") || handoffHeld ? " · Paused" : "");
     if (current.textContent !== currentText) current.textContent = currentText;
     if (graph.title.textContent !== currentText) graph.title.textContent = currentText;
     const change = describeChange(instance, model);
@@ -258,24 +268,27 @@
   }
 
   window.addEventListener("mine:snapshot", ({ detail }) => {
-    const tick = detail.mine.tick;
-    const reset = !snapshot || snapshot.run_id !== detail.run_id || snapshot.ui.session !== detail.ui.session ||
-      snapshot.mine.seed !== detail.mine.seed ||
-      snapshot.rom_sha256 !== detail.rom_sha256 || detail.frame < snapshot.frame || detail.ticks < snapshot.ticks;
-    const steps = reset ? 0 : (tick - snapshot.mine.tick + 65536) % 65536;
+    const tick = detail.mine?.tick;
+    const sameCartridge = snapshot && snapshot.run_id === detail.run_id && snapshot.rom_sha256 === detail.rom_sha256 &&
+      detail.frame >= snapshot.frame && detail.ticks >= snapshot.ticks;
+    const sameShift = sameCartridge && snapshot.ui.session === detail.ui.session &&
+      snapshot.mine?.seed === detail.mine?.seed;
+    const steps = sameShift && detail.mine ? (tick - snapshot.mine.tick + 65536) % 65536 : 0;
     const next = readInstances(detail);
-    if (reset) {
+    if (!sameShift) {
       freight = undefined;
       selected = "";
-    } else {
-      for (const [id, machine] of next) {
-        const prior = machines.get(id);
-        if (!prior || prior.kind !== machine.kind) continue;
-        if (steps > 1 || prior.state !== machine.state) {
-          machine.change = { before: prior.state, after: machine.state, tick, gap: steps !== 1 };
-        } else {
-          machine.change = prior.change;
-        }
+    }
+    for (const [id, machine] of next) {
+      const isSession = machine.type === "session";
+      if (!(isSession ? sameCartridge : sameShift)) continue;
+      const prior = machines.get(id);
+      if (!prior || prior.kind !== machine.kind) continue;
+      if ((!isSession && steps > 1) || prior.state !== machine.state) {
+        machine.change = { before: prior.state, after: machine.state,
+          tick, frame: detail.frame, gap: !isSession && steps !== 1 };
+      } else {
+        machine.change = prior.change;
       }
     }
     snapshot = detail;
@@ -319,7 +332,7 @@
       if (manifest.schema_version !== 1) throw new Error("The machine model schema is unsupported.");
       definitionDigest = manifest.definition_sha256;
       models = Object.fromEntries(Object.entries(modelIds)
-        .filter(([type, id]) => type !== "defence" || manifest.machines[id])
+        .filter(([type, id]) => !["defence", "session"].includes(type) || manifest.machines[id])
         .map(([type, id]) => [type, compileModel(manifest.machines[id])]));
     })
     .catch(() => { modelFailed = true; })

@@ -16,6 +16,7 @@ class FeatureReplay(Stress):
     def __init__(self, rom, out):
         super().__init__(rom, out)
         self.rendered_at = None
+        self.oam_at_frame_start = None
         self.tick_observer = None
 
     def observe(self, state):
@@ -26,6 +27,8 @@ class FeatureReplay(Stress):
             self.tick_observer(prior, state)
 
     def frame_advance(self, render=False):
+        if render and "_wildlife_update" in self.labels:
+            self.oam_at_frame_start, _ = self.oam()
         super().frame_advance(render)
         if render:
             self.rendered_at = self.frame
@@ -143,7 +146,7 @@ def run(rom, out, name, probe):
     failure = None
     proof = None
     try:
-        replay.settle()
+        replay.enter_field()
         require(replay.packed_world and replay.defence_model, "cartridge lacks the enrichment ABI")
         require(replay.previous.mine["seed"] == 0x51A7 and replay.previous.ui["session"] == 1,
                 "feature probe did not start cold on the default seed")
@@ -182,7 +185,8 @@ def main():
     parser.add_argument("--feature", action="append", help="run only this named feature replay")
     options = parser.parse_args()
     require(digest(options.rom) == options.expected_sha256, "enrichment ROM SHA-256 differs from the candidate")
-    probes = candidates("DEF _ui_menu_icon " in options.rom.with_suffix(".noi").read_text())
+    labels = options.rom.with_suffix(".noi").read_text()
+    probes = candidates("DEF _ui_menu_icon " in labels or "DEF _ui_title_init " in labels)
     for name in options.feature or probes:
         require(name in probes, f"unknown enrichment replay {name!r}")
         run(options.rom, options.out / name, name, probes[name])

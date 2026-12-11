@@ -4,17 +4,21 @@ HOST_CC ?= cc
 PYTHON ?= python3
 REPLAY_PYTHON ?= $(GBDK_HOME)/../pyboy-venv/bin/python
 ROM := build/ono-sendai-mine.gbc
+ROM_BANKS := 8
 ROM_QUALIFIER := tools/replay/qualify_rom.py
 SOURCES := $(sort $(wildcard src/*.c))
 OBJECTS := $(patsubst src/%.c,build/obj/%.o,$(SOURCES))
 HEADERS := $(wildcard src/*.h src/*.def)
-ROM_LINK_FLAGS := -Wl-m -Wl-j -Wm-yC -Wm-ynONOSENDAI -Wm-yt0x19 -Wm-yo4
+ROM_LINK_FLAGS := -Wl-m -Wl-j -Wm-yC -Wm-ynUNDERTAKING -Wm-yt0x19 -Wm-yo$(ROM_BANKS)
 
-# Bank 0 holds the entry point, interrupts and shared runtime. Rendering stays
-# with its art tables in bank 1, so tile and font pointers are directly usable.
+# Bank 0 holds the entry point, interrupts and shared runtime. Keep each
+# renderer with its own ROM tables so its tile and font pointers stay valid.
 BANK1_OBJECTS := $(addprefix build/obj/,art_assets.o hud.o render.o)
 BANK2_OBJECTS := build/obj/ui.o
-BANK3_OBJECTS := $(addprefix build/obj/,sim_combat.o sim_freight.o sim_research.o settlement.o settlement_art.o)
+BANK3_OBJECTS := $(addprefix build/obj/,sim_combat.o sim_freight.o sim_research.o)
+BANK4_OBJECTS := $(addprefix build/obj/,title.o title_art.o)
+BANK5_OBJECTS := build/obj/book.o
+BANK6_OBJECTS := $(addprefix build/obj/,settlement.o settlement_art.o wildlife.o)
 
 .PHONY: all rom test coverage model model-check model-replay art check preview playtest qualify
 .DELETE_ON_ERROR:
@@ -30,13 +34,16 @@ $(ROM): $(OBJECTS) $(ROM_QUALIFIER)
 	lcc="$(LCC)"; \
 	case "$$lcc" in /*) ;; *) lcc="$$PWD/$$lcc";; esac; \
 	(cd "$$stage" && "$$lcc" $(ROM_LINK_FLAGS) -o "$@" $(OBJECTS)); \
-	"$(PYTHON)" $(ROM_QUALIFIER) --layout-only --rom "$$stage/$@" --objects $(OBJECTS); \
+	"$(PYTHON)" $(ROM_QUALIFIER) --layout-only --banks $(ROM_BANKS) --rom "$$stage/$@" --objects $(OBJECTS); \
 	mv "$$stage/$(@:.gbc=.ihx)" "$$stage/$(@:.gbc=.map)" "$$stage/$(@:.gbc=.noi)" "$(@D)"; \
 	mv "$$stage/$@" "$@"
 
 $(BANK1_OBJECTS): BANK_FLAGS := -Wf-bo1
 $(BANK2_OBJECTS): BANK_FLAGS := -Wf-bo2
 $(BANK3_OBJECTS): BANK_FLAGS := -Wf-bo3
+$(BANK4_OBJECTS): BANK_FLAGS := -Wf-bo4
+$(BANK5_OBJECTS): BANK_FLAGS := -Wf-bo5
+$(BANK6_OBJECTS): BANK_FLAGS := -Wf-bo6
 
 build/obj/%.o: src/%.c $(HEADERS) Makefile
 	@mkdir -p build/obj
@@ -63,6 +70,7 @@ model-replay: model-check
 art:
 	$(PYTHON) tools/art/export.py --check
 	$(PYTHON) tools/art/settlement.py --check
+	$(PYTHON) tools/art/undertaking_title.py --check
 
 check: rom model model-replay art coverage
 	$(PYTHON) tools/coverage/verify.py

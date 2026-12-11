@@ -17,7 +17,11 @@ void render_init(void) MINE_BANKED;
 void render_frame(void) MINE_BANKED;
 uint8_t render_animating(void) MINE_BANKED;
 void render_animate(void) MINE_BANKED;
+void render_set_ambient_time(uint8_t subframe) MINE_BANKED;
+void render_ambient(uint8_t subframe) MINE_BANKED;
 /* Pack two ASCII characters per tile using the shared cartridge typeface. */
 void render_pack_text(const uint8_t *characters, uint8_t count, uint8_t *packed);
+/* Copy the eight instrument glyphs to the book's bank-zero BG slots. */
+void render_book_icons(uint8_t first) MINE_BANKED;
 
 #endif

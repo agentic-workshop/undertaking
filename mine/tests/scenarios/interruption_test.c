@@ -226,6 +226,9 @@ int main(void) {
     fake_gbdk.pad = J_RIGHT;
     mine_cartridge_main();
     assert(fake_gbdk.frames == boot_frames);
+    assert(ui.mode == MINE_MODE_TITLE && ui.session == 0u && sim_state()->tick == 0u);
+    press(J_A);
+    for (unsigned i = 0; i < boot_frames; ++i) frame(J_RIGHT);
     assert(ui.x > SHAFT_X + 1u && ui.x < WORLD_W);
     assert(ui.y == WORLD_SURFACE_Y && ui.interaction == MINE_INTERACTION_FIELD);
     assert(fake_gbdk.bg_writes && fake_gbdk.window_writes);

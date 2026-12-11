@@ -1,18 +1,20 @@
-# Ono Sendai Mine
+# UNDERTAKING
 
 Operate a Victorian steam mine from the surface to the deepest workings. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
 
-[Play the local cartridge](http://127.0.0.1:8771/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
+[Play the local cartridge](http://127.0.0.1:8772/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
 
-**Follow an ore load.** The [live freight preview](http://127.0.0.1:8771/) opens a fresh shift with the mine and its graph together. Leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8771` from the mine directory.
+**Follow an ore load.** The [live freight preview](http://127.0.0.1:8772/) opens on the colliery title screen. Choose **New Game** and leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8772` from the mine directory.
 
-**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8771/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
+**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8772/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
 
 **Watch the playtester.** Choose **Start playtester** below the mine view. It can start a new shift and runs repeated commerce, construction and seed-replay routes using the cartridge controls. Expand **Playtest log** to see the seed, frame, tick and inputs for each result. Choose **Take control**, use the keyboard, or touch the game to resume manual play. The playtester stops when the tab is hidden.
 
 **Play independently.** From the project root, run `node mine/tools/preview/continuous-playtest.mjs --expected-sha256 <qualified-ROM-digest>`. This uses a private Binjgb session and writes its recent route results to `mine/build/playtest/continuous.json`. Run `node mine/tools/preview/continuous-playtest.mjs --stop` to release the controller and close that session. Pass `--rom`, `--acceptance-dir` and `--journal` to select a frozen copy or a different journal.
 
 ## First shift
+
+The title opens on **New Game**. Use Up or Down to choose **Read Codex** and A or Start to confirm either choice. Left and Right turn the nine pages. B closes the reader. The compact type on the instruments and orders is retained while the book uses larger lettering.
 
 The default seed is **51A7**. Start at the shaft head and move four cells down to the first working gallery. Three cells left of the shaft, a miner drills the first seam. Let the field run. A six-unit cart returns to the shaft, the cage rises, and the surface crane loads the truck. Cash arrives on dispatch. The first truck earns **$30**. Fuel and wages are already coming out of the till.
 
@@ -67,4 +69,4 @@ Use the linked map when changing behavior. Edit `src/fsm.def`, apply the event g
 
 To see a particular mine, run `python3 tools/inspect/snapshot.py --seed 0x51a7 --tick 250 --json build/shift.json --graph build/shift.md`. You can supply a frame number and button presses to inspect a paused menu, a construction order or a new shift. The output identifies the individual cart, drill, lift and threat slots in their current states and includes the cargo, money and timer values that explain them.
 
-[State diagrams](../references/mine-field-guide-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/mine-field-guide/model/summary.json) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)
+[State diagrams](../references/undertaking-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/undertaking-opening/model/summary.json) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)

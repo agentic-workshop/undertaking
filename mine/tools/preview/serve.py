@@ -15,11 +15,16 @@ PROJECT = MINE.parent
 ROM = MINE / "build" / "ono-sendai-mine.gbc"
 DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
 ACCEPTANCE = PROJECT / "acceptance" / "mine-field-guide"
+UNDERTAKING = ACCEPTANCE.parent / "undertaking-opening"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
 REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
 LEVELS = "_world_chosen_levels"
 PANEL_SYMBOLS = ("_mine_panel_phase", "_mine_view_scroll", "_mine_panel_bounds")
+TITLE_MARKER = "_ui_title_init"
+CODEX_PAGE = "_codex_page"
+AMBIENT_BUSY = "_mine_ambient_busy"
+FRAME_SETTLED = "_mine_frame_settled"
 ROM_BANK_SIZE = 0x4000
 DIGEST = re.compile(r"[0-9a-f]{64}")
 
@@ -84,6 +89,14 @@ def telemetry_metadata(rom_path, replay_path):
             raise ValueError("Dynamic carts need panel symbols and an exact state model identity.")
         metadata["schema_version"] = 3
         metadata["model_sha256"] = digest
+    if TITLE_MARKER in labels:
+        if metadata["schema_version"] != 3:
+            raise ValueError("The cartridge title needs the dynamic mine layout.")
+        symbols[CODEX_PAGE] = labels[CODEX_PAGE]
+        for name in (FRAME_SETTLED, AMBIENT_BUSY):
+            if name in labels:
+                symbols[name] = labels[name]
+        metadata["schema_version"] = 4
     return metadata
 
 
@@ -92,9 +105,21 @@ def verified_model(rom_path, replay_path, model_path):
     return read_verified_model(metadata, replay_path, model_path)
 
 
+def default_acceptance(rom_path):
+    try:
+        digest = hashlib.sha256(rom_path.read_bytes()).hexdigest()
+        replay = json.loads((UNDERTAKING / "integration" / "native-replay.json").read_bytes())
+        if replay["rom"]["sha256"] == digest:
+            return UNDERTAKING
+    except (OSError, KeyError, TypeError, ValueError):
+        pass
+    return ACCEPTANCE
+
+
 def read_verified_model(metadata, replay_path, model_path):
     model = model_path.read_bytes()
-    if json.loads(model)["definition_sha256"] != metadata["fsm_sha256"]:
+    manifest = json.loads(model)
+    if manifest["definition_sha256"] != metadata["fsm_sha256"]:
         raise ValueError("The state model needs to match the native replay record.")
     digest = metadata.get("model_sha256")
     if digest is None:
@@ -103,6 +128,12 @@ def read_verified_model(metadata, replay_path, model_path):
         matches = hashlib.sha256(model).hexdigest() == digest
     if not matches:
         raise ValueError("The state model needs to match the native replay record byte for byte.")
+    if metadata["schema_version"] == 4:
+        states = manifest["machines"]["MINE_FSM_MODE"]["states"]
+        if any(states.get(name, {}).get("value") != value for name, value in (
+            ("MINE_MODE_CODEX", 5), ("MINE_MODE_TITLE", 6), ("MINE_MODE_TITLE_CODEX", 7)
+        )):
+            raise ValueError("The state model needs the native title and both Codex modes.")
     return model
 
 
@@ -127,7 +158,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
                 metadata = telemetry_metadata(self.rom, self.replay)
                 model = json.loads(read_verified_model(metadata, self.replay, self.model))
                 mode = model["machines"].get("MINE_FSM_MODE", {})
-                codex = mode.get("states", {}).get("MINE_MODE_CODEX", {})
+                states = mode.get("states", {})
+                codex = states.get("MINE_MODE_CODEX", {})
                 metadata["has_field_guide"] = codex.get("value") == 5
             except (OSError, KeyError, TypeError, ValueError):
                 self.send_error(409, "Live graph needs a matching qualified ROM, symbol file and state model")
@@ -181,7 +213,7 @@ if __name__ == "__main__":
     parser.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME,
                         help="local GB Studio web export containing js/ and css/")
     parser.add_argument("--rom", type=Path, default=ROM, help="native ROM with .noi linker symbols beside it")
-    parser.add_argument("--acceptance-dir", type=Path, default=ACCEPTANCE,
+    parser.add_argument("--acceptance-dir", type=Path,
                         help="matching native replay and state model evidence directory")
     args = parser.parse_args()
     runtime = args.runtime.expanduser().resolve()
@@ -189,8 +221,9 @@ if __name__ == "__main__":
     missing = [name for name in required if not (runtime / name).is_file()]
     if missing:
         parser.error(f"runtime {runtime} is missing: {', '.join(missing)}; supply --runtime with a local GB Studio web export")
-    acceptance = args.acceptance_dir.expanduser().resolve()
-    handler = partial(PreviewHandler, runtime=runtime, rom=args.rom.expanduser().resolve(),
+    rom = args.rom.expanduser().resolve()
+    acceptance = args.acceptance_dir.expanduser().resolve() if args.acceptance_dir else default_acceptance(rom)
+    handler = partial(PreviewHandler, runtime=runtime, rom=rom,
                       replay=acceptance / "integration" / "native-replay.json",
                       model=acceptance / "model" / "manifest.json")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)

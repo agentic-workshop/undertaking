@@ -127,6 +127,8 @@
     let description = "";
     if (view.status === "lost" || view.status === "offline" || (view.status === "tracking" && !snapshot)) {
       description = "Ore location unavailable.";
+    } else if (snapshot?.codex) {
+      return { markers, description, windowY: 0, panel: null };
     } else if (view.status === "complete") {
       description = `All ${view.load.quantity} ore sold.`;
     } else if (view.status === "tracking") {

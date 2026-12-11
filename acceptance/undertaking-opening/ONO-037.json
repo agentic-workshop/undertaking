@@ -1,0 +1,16 @@
+{
+  "feature_id": "ONO-037",
+  "build": "undertaking-opening@r1",
+  "result": "pass",
+  "reviewer": "opening_review, independent native release review",
+  "rom_sha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+  "noi_sha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+  "observation": "The native trace reproduced 160 distinct sky ramps across a full cycle. Maximum adjacent colour change was one RGB555 channel level. Pixel motion, absence intervals, tunnel headroom, dim exit, isolation of underground rock and the HUD, and pause/resume passed. Full workload reached 10 sprites per scanline.",
+  "evidence_sha256": {
+    "features/undertaking-sky/feature-results.json": "c33c7af05bb483a795f504707f10105d89ac209250516ba007d3064e3fff839f",
+    "features/undertaking-sky/independent-input-verification.json": "4a49894d885675e634b380a45a235d693ed062870c673040532f722f4121a50b",
+    "features/undertaking-sky/twilight-bat.gif": "ecb29ff8bbaaf33f706c3dff033fff52d002bfb446dedbd7fa3746d1d326cf66",
+    "stress/stress-results.json": "b4173a239ef07fe5a15176d7ae241fa5ba9474a06f301c7f87b5803982cd0f49"
+  },
+  "review": "native-review.md"
+}

@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 DEFINITION = ROOT / "mine/src/fsm.def"
 SETTLEMENT = ROOT / "mine/src/settlement.h"
-GRAPH = ROOT / "references/mine-field-guide-state-machine.md"
+GRAPH = ROOT / "references/undertaking-state-machine.md"
 ROW = re.compile(r"^MINE_([A-Z_]+)\((.*)\)$")
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z_0-9]*$")
 

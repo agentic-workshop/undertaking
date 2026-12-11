@@ -2,6 +2,7 @@
 
 (() => {
   const byId = (id) => document.getElementById(id);
+  const heading = byId("game-title");
   const signal = byId("signal");
   const signalLabel = byId("signal-label");
   const tickLabel = byId("tick-label");
@@ -219,6 +220,8 @@
     }
     if (view.status === "offline") {
       setSignal("offline", "Telemetry unavailable", null);
+    } else if (snapshot?.opening) {
+      setSignal("held", snapshot.codex ? "Title Codex" : "Title screen", null);
     } else if (step.state === "held" || view.paused) {
       setSignal("held", "Mine held", view.tick);
     } else if (controller.notice && snapshot && view.status !== "lost") {
@@ -229,7 +232,7 @@
       setSignal("live", "Cartridge live", view.tick);
     }
     render(view, controller.notice && !snapshot?.paused && view.status !== "lost" ? controller.notice : "");
-    followButton.disabled = view.status === "offline" || step.state === "advancing";
+    followButton.disabled = view.status === "offline" || view.status === "opening" || step.state === "advancing";
     stepButton.hidden = step.state !== "live";
     stepButton.disabled = !step.canEnter;
     nextButton.disabled = !step.canNext;
@@ -252,6 +255,10 @@
   }
 
   window.addEventListener("mine:snapshot", (event) => {
+    if (event.detail.schema_version >= 4 && document.title !== "UNDERTAKING") {
+      document.title = "UNDERTAKING";
+      setText(heading, document.title);
+    }
     controller.observe(event.detail);
     refresh();
   });

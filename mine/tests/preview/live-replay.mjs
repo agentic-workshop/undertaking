@@ -20,7 +20,24 @@ export const fieldGuideReplay = {
   ...panelReplay,
   acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/mine-field-guide",
 };
+export const undertakingReplay = {
+  ...panelReplay,
+  acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/undertaking-opening",
+};
 const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
+
+export function acceptanceForDigest(sha256) {
+  for (const acceptance of ["acceptance/undertaking-opening", "acceptance/mine-field-guide",
+    "acceptance/mine-enrichment", "acceptance/mine-panels"]) {
+    try {
+      const record = JSON.parse(readFileSync(resolve(project, acceptance, "integration/native-replay.json"), "utf8"));
+      if (record.rom.sha256 === sha256) return acceptance;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+  return fieldGuideReplay.acceptance;
+}
 
 class Element extends EventTarget {
   constructor(tagName) {
@@ -396,12 +413,12 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
       await advanceFrame();
       if (current() && condition(current())) return current();
     }
-    throw new Error(`timed out at frame ${frame}, tick ${current()?.mine.tick}, mode ${current()?.ui.mode}, awaiting ${label}`);
+    throw new Error(`timed out at frame ${frame}, tick ${current()?.mine?.tick}, mode ${current()?.ui.mode}, awaiting ${label}`);
   }
-  async function tap(value, condition, label) {
+  async function tap(value, condition, label, limit = 20) {
     const previousFrame = current().frame;
     key("keydown", value);
-    const state = await until((state) => state.frame > previousFrame && condition(state), label, 20);
+    const state = await until((state) => state.frame > previousFrame && condition(state), label, limit);
     key("keyup", value);
     // A render may run across several LCD frames. Leave one full observed
     // game update for the released button before the next key press.
@@ -466,11 +483,13 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
       }
       return result;
     };
-    await until((state) => state.ui.session === 1, "cold boot");
+    await until((state) => state.opening || state.ui.session === 1, "cold boot");
     const boot = current();
-    assert.equal(boot.mine.seed, 0x51a7);
-    assert.equal(boot.mine.cash, 44);
-    assert.equal(boot.mine.tick, 0);
+    if (boot.schema_version >= 4) {
+      assert.deepEqual([boot.ui.mode, boot.ui.title_selection, boot.ui.session, boot.mine], [6, 0, 0, null]);
+    } else {
+      assert.deepEqual([boot.mine.seed, boot.mine.cash, boot.mine.tick], [0x51a7, 44, 0]);
+    }
     assert.equal(boot.rom_sha256, hashes["/current.gbc"]);
     assert.equal(boot.rom_sha256, digest(readFileSync(resolve(project, inputs.rom))));
     const noiPath = resolve(project, inputs.rom.replace(/\.gbc$/, ".noi"));
@@ -484,7 +503,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
     }
     assert.equal(hashes[relative(project, modelPath)], hashes["/state-model.json"]);
     assert.equal(boot.replay_sha256, hashes[relative(project, replayPath)]);
-    if (boot.schema_version === 3) assert.equal(boot.model_sha256, hashes["/state-model.json"]);
+    if (boot.schema_version >= 3) assert.equal(boot.model_sha256, hashes["/state-model.json"]);
     const symbolsByName = new Map(Array.from(symbols.matchAll(/^DEF (\w+) (0x[\da-f]+)$/gim),
       ([, name, address]) => [name, Number(address)]));
     const symbol = name => {

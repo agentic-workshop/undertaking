@@ -16,7 +16,7 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/mine-field-guide/model"
+ARCHIVE = MINE.parent / "acceptance/undertaking-opening/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
 from fsm_graph import DEFINITION, GRAPH, SETTLEMENT, load_definition, render, settlement_projection, trace_matches  # noqa: E402

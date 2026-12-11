@@ -219,7 +219,7 @@ def main():
     failure = None
     try:
         require(replay.floating_panel, "animation replay requires the floating panel cartridge")
-        replay.settle()
+        replay.enter_field()
         openings = {"a": opening(replay, "a", CONTEXT)}
         require(openings["a"]["title"].startswith("LIFT"), "A did not open site-specific actions")
         priced = replay.read_menu(1, trim=False)

@@ -15,7 +15,7 @@ EVIDENCE = ROOT / "build/coverage-checks"
 REQUIRED_CHECKS = {
     "low-branch-coverage", "low-line-coverage", "unlisted-runtime", "missing-runtime",
     "steam-distribution-mutation", "shaft-debit-mutation", "panel-skipped-phase-mutation",
-    "tunnel-missing-roof-mutation", "defence-short-flight-mutation",
+    "tunnel-missing-roof-mutation", "defence-short-flight-mutation", "title-bypassed-mutation",
 }
 
 
@@ -138,6 +138,12 @@ def main():
             "machine->timer = SHOT_FLIGHT_TICKS;",
             "machine->timer = SHOT_FLIGHT_TICKS - 1u;", name,
             ["function attack_and_render", "machine->timer == 2"],
+        )
+        name = "title-bypassed-mutation"
+        results[name] = runtime_mutation(
+            target / name, "tests/scenarios/interruption_test.c", "src/game.c",
+            "    ui_title_init();", "    ui_init();", name,
+            ["interruption_test", "ui.mode == MINE_MODE_TITLE"],
         )
         if source_hashes() != inputs:
             raise RuntimeError("verification inputs changed during run; rerun with stable inputs")

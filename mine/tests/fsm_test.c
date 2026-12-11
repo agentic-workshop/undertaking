@@ -49,6 +49,14 @@ static void test_session(void) {
 
     assert(session == MINE_MODE_BOOT);
     assert(mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_PAUSE) == session);
+    const uint8_t title = mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_SHOW_TITLE);
+    assert(title == MINE_MODE_TITLE);
+    assert(mine_fsm_next(MINE_FSM_MODE, title, MINE_MODE_PAUSE) == title);
+    const uint8_t reader = mine_fsm_next(MINE_FSM_MODE, title, MINE_MODE_OPEN_CODEX);
+    assert(reader == MINE_MODE_TITLE_CODEX);
+    assert(mine_fsm_next(MINE_FSM_MODE, reader, MINE_MODE_START) == reader);
+    assert(mine_fsm_next(MINE_FSM_MODE, reader, MINE_MODE_BACK_CODEX) == title);
+    assert(mine_fsm_next(MINE_FSM_MODE, title, MINE_MODE_START) == MINE_MODE_ACTIVE);
     session = mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_START);
     assert(session == MINE_MODE_ACTIVE);
     session = mine_fsm_next(MINE_FSM_MODE, session, MINE_MODE_PAUSE);

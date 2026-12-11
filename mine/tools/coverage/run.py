@@ -20,6 +20,10 @@ THRESHOLD = 90
 MEASURES = ("lines", "branches")
 COMPILE_FLAGS = ["-std=c99", "-O0", "-g", "-Wall", "-Wextra", "-Werror", "-pedantic"]
 COVERAGE_FLAGS = ["-fprofile-instr-generate", "-fcoverage-mapping"]
+ASSET_DECLARATION = re.compile(
+    r"^\s*(?:static\s+)?const\s+(?:[A-Za-z_]\w*\s+)+[A-Za-z_]\w*"
+    r"(?:\s*\[[^\[\];{}]*\])*\s*=\s*[^;]+;", re.M,
+)
 
 
 class GateError(Exception):
@@ -93,7 +97,8 @@ def load_inventory():
 def check_asset_data(name, source):
     source = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "",
                     source, flags=re.DOTALL)
-    data_only = re.sub(r"(?m)^\s*#.*$|^\s*(?:static\s+)?const\b[^=;()]+=[^;]+;", "", source)
+    declarations = re.sub(r"(?m)^\s*#.*$", "", source)
+    data_only = ASSET_DECLARATION.sub("", declarations)
     if data_only.strip():
         raise GateError(f"executable or unrecognized declarations in excluded asset data: {name}")
 
@@ -251,7 +256,7 @@ def check_rejections():
     none = {"count": 0, "covered": 0}
     valid = {"src/example.c": {measure: full for measure in MEASURES}}
     check_counts(valid, valid, inventory)
-    check_asset_data("src/art.c", "static const int tiles[] = {0};\nconst int count = 1;\n")
+    check_asset_data("src/art.c", "static const int tiles[][8 * (4 / 2)] = {{0}};\nconst int count = 1;\n")
     tests = {
         "below line threshold": ("below", lambda: check_counts(
             valid, {"src/example.c": {"lines": low, "branches": full}}, inventory)),

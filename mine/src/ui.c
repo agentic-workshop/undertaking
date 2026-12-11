@@ -1,4 +1,9 @@
 #include "ui.h"
+
+#include <string.h>
+
+#include "book.h"
+#include "game.h"
 #include "minerals.h"
 #include "sim.h"
 
@@ -15,53 +20,6 @@ enum { PAUSE_RESUME, PAUSE_NEW_SHIFT, PAUSE_CODEX, PAUSE_COUNT };
 typedef struct {
     uint8_t id, cost, reason;
 } Order;
-
-typedef struct {
-    const char *title;
-    const char *lines[4];
-    uint8_t upper_icon, lower_icon;
-} CodexPage;
-
-static const CodexPage codex_pages[] = {
-    { "CODEX / CASH AND ORE", {
-        "TILL  CASH ON HAND", "! WARNS OF OPERATING DEBT",
-        "EXTRACTED  TOTAL ORE MINED", "SELECT ECONOMY SHOWS ORE SOLD"
-    }, UI_ICON_CASH, UI_ICON_ORE },
-    { "CODEX / CREW AND THREATS", {
-        "CREW  1 WORKING / 0 IDLE", "DIGS AND HANDLES FREIGHT",
-        "THREATS  ACTIVE HOSTILES", "! WARNS OF ACTIVE HOSTILES"
-    }, UI_ICON_CREW, UI_ICON_THREAT },
-    { "CODEX / STEAM AND FUEL", {
-        "STEAM  SUPPLY / DEMAND", "8/2 = 8 SUPPLIED, 2 NEEDED",
-        "FUEL  COAL TICKS LEFT", "LONGEST BURN OF FIRING BOILERS"
-    }, UI_ICON_STEAM, UI_ICON_FUEL },
-    { "CODEX / DEPTH AND TRUCK", {
-        "DEPTH  SELECTED CURSOR ROW", "0 AT TOP OF MINE MAP",
-        "TRUCK LOAD  ORE / CAPACITY", "SELLS AT 8 ORE OR TIMEOUT"
-    }, UI_ICON_DEPTH, UI_ICON_TRUCK },
-    { "CODEX / RESERVE", {
-        "NORMAL ORDERS KEEP $24 BACK", "TILL $44 - $24 = $20 TO SPEND",
-        "DEBT BLOCKS NORMAL ORDERS", "SEE FUNDS IN SELECT ECONOMY"
-    }, UI_ICON_NONE, UI_ICON_NONE },
-    { "CODEX / CREDIT", {
-        "WAGES, FIRST ESSENTIAL COAL", "AND NON-TURRET REPAIRS CAN",
-        "USE RESERVE OR BORROW TO $48", "SALES AND SALVAGE PAY DEBT"
-    }, UI_ICON_NONE, UI_ICON_NONE },
-    { "CODEX / RECOVERY", {
-        "STARTER SEAM EMPTY?", "BACKUP ROUTE CAN USE RESERVE",
-        "TUNNEL, LAMP, RAIL AND DRILL", "CASH MUST COVER EACH ORDER"
-    }, UI_ICON_NONE, UI_ICON_NONE },
-    { "CODEX / PLACEMENT", {
-        "A OPENS ORDERS FOR THAT TILE", "SINK AT SHAFT. TUNNEL FROM",
-        "SHAFT OR SAME ROW. 2 HIGH", "WITH ROCK ABOVE AND BELOW"
-    }, UI_ICON_NONE, UI_ICON_NONE },
-    { "CODEX / FREIGHT", {
-        "LAMP SITES. LINK RAIL TO SHAFT", "DRILL > CART > LIFT > CRANE",
-        "THEN TRUCK. ONE GRADE PER LOAD", "NEXT LOAD WAITS FOR RETURN"
-    }, UI_ICON_NONE, UI_ICON_NONE }
-};
-
-#define CODEX_PAGE_COUNT (sizeof codex_pages / sizeof codex_pages[0])
 
 static const char *const building_labels[B_COUNT] = {
     "CLEAR PAD", "DRILL", "RAIL", "BOILER", "TURRET", "CRANE", "HEAVY DRILL",
@@ -91,7 +49,7 @@ MineUi ui;
 static const char *notice;
 static char text[UI_MENU_WIDTH + 1u];
 static uint8_t text_length;
-static uint8_t context_selection, pause_selection, seed_digit, codex_page;
+static uint8_t context_selection, pause_selection, seed_digit;
 static uint16_t draft_seed, seed_sequence;
 static Order site_orders[6], build_orders[6];
 static uint8_t site_count, build_count;
@@ -125,9 +83,16 @@ static void focus_surface(void)
     update_scroll(0);
 }
 
-void ui_init(void) MINE_BANKED
+void ui_title_init(void) MINE_BANKED
 {
+    memset(&ui, 0, sizeof ui);
     ui.mode = mine_fsm_initial(MINE_FSM_MODE);
+    notice = "";
+    mode(MINE_MODE_SHOW_TITLE);
+}
+
+static void start_shift(void)
+{
     ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
     ui.viewport = mine_fsm_initial(MINE_FSM_VIEWPORT);
     ui.scroll = 0;
@@ -138,6 +103,12 @@ void ui_init(void) MINE_BANKED
     notice = "";
     focus_surface();
     mode(MINE_MODE_START);
+}
+
+void ui_init(void) MINE_BANKED
+{
+    ui.mode = mine_fsm_initial(MINE_FSM_MODE);
+    start_shift();
 }
 
 bool ui_paused(void) MINE_BANKED
@@ -177,6 +148,19 @@ static uint8_t move_selection(uint8_t selection, uint8_t pressed, uint8_t count)
     return selection;
 }
 
+static void title_input(uint8_t pressed)
+{
+    if (!(pressed & (UI_A | UI_START))) {
+        ui.title_selection = move_selection(ui.title_selection, pressed, UI_TITLE_OPTIONS);
+    } else if (ui.title_selection == UI_TITLE_NEW_GAME) {
+        sim_init(MINE_DEFAULT_SEED);
+        start_shift();
+    } else {
+        book_open();
+        mode(MINE_MODE_OPEN_CODEX);
+    }
+}
+
 static void pause_shift(void)
 {
     pause_selection = PAUSE_RESUME;
@@ -197,7 +181,7 @@ static void pause_input(uint8_t pressed)
         seed_digit = 0;
         mode(MINE_MODE_EDIT_SEED);
     } else if (pressed & UI_A) {
-        codex_page = 0;
+        book_open();
         mode(MINE_MODE_OPEN_CODEX);
     } else {
         pause_selection = move_selection(pause_selection, pressed, PAUSE_COUNT);
@@ -206,10 +190,9 @@ static void pause_input(uint8_t pressed)
 
 static void codex_input(uint8_t pressed)
 {
-    if (pressed & UI_START) mode(MINE_MODE_RESUME);
-    else if (pressed & UI_B) mode(MINE_MODE_BACK_CODEX);
-    else if ((pressed & UI_LEFT) && codex_page) --codex_page;
-    else if ((pressed & UI_RIGHT) && codex_page + 1u < CODEX_PAGE_COUNT) ++codex_page;
+    if ((pressed & UI_START) && ui.mode == MINE_MODE_CODEX) mode(MINE_MODE_RESUME);
+    else if (pressed & (UI_B | UI_START)) mode(MINE_MODE_BACK_CODEX);
+    else book_input(pressed);
 }
 
 static void edit_seed(uint8_t pressed)
@@ -240,7 +223,7 @@ static void confirm_restart(uint8_t pressed)
     } else if (pressed & UI_A) {
         mode(MINE_MODE_RESTART);
         sim_init(draft_seed);
-        ui_init();
+        start_shift();
         notice = "NEW SHIFT";
     }
 }
@@ -520,8 +503,9 @@ void ui_input(uint8_t pressed) MINE_BANKED
 {
     if (!pressed) return;
     notice = "";
-    if (ui.mode == MINE_MODE_PAUSED) pause_input(pressed);
-    else if (ui.mode == MINE_MODE_CODEX) codex_input(pressed);
+    if (ui.mode == MINE_MODE_TITLE) title_input(pressed);
+    else if (ui.mode == MINE_MODE_PAUSED) pause_input(pressed);
+    else if (ui.mode == MINE_MODE_CODEX || ui.mode == MINE_MODE_TITLE_CODEX) codex_input(pressed);
     else if (ui.mode == MINE_MODE_SEED_EDITOR) edit_seed(pressed);
     else if (ui.mode == MINE_MODE_RESTART_CONFIRM) confirm_restart(pressed);
     else active_input(pressed);
@@ -581,21 +565,6 @@ static void seed_line(uint16_t seed)
     put(label);
 }
 
-static void codex_line(uint8_t row)
-{
-    const CodexPage *page = &codex_pages[codex_page];
-    if (!row) {
-        put(page->title);
-        pad_to(UI_MENU_WIDTH - 3u);
-        number(codex_page + 1u, NUMBER_PLAIN);
-        metric("/", CODEX_PAGE_COUNT);
-    } else if (row == UI_MENU_MAX_ROWS - 1u) {
-        put("L/R PAGE   B BACK   START EXIT");
-    } else {
-        put(page->lines[row - 1u]);
-    }
-}
-
 static void session_line(uint8_t row)
 {
     if (ui.mode == MINE_MODE_PAUSED) {
@@ -607,8 +576,6 @@ static void session_line(uint8_t row)
         case 4: seed_line(sim_state()->seed); break;
         case 5: put("A CHOOSE    B RESUME"); break;
         }
-    } else if (ui.mode == MINE_MODE_CODEX) {
-        codex_line(row);
     } else if (ui.mode == MINE_MODE_SEED_EDITOR) {
         switch (row) {
         case 0: put("NEW SHIFT"); break;
@@ -1108,7 +1075,9 @@ uint8_t ui_menu_rows(void) MINE_BANKED
 {
     uint8_t count;
 
-    if (ui.mode == MINE_MODE_PAUSED || ui.mode == MINE_MODE_CODEX) return UI_MENU_MAX_ROWS;
+    if (ui.mode == MINE_MODE_TITLE || ui.mode == MINE_MODE_TITLE_CODEX ||
+        ui.mode == MINE_MODE_CODEX) return 0;
+    if (ui.mode == MINE_MODE_PAUSED) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_SEED_EDITOR) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_RESTART_CONFIRM) return 4u;
     count = option_count();
@@ -1163,14 +1132,6 @@ uint8_t ui_menu_style(uint8_t row) MINE_BANKED
         }
     }
     return style;
-}
-
-uint8_t ui_menu_icon(uint8_t row) MINE_BANKED
-{
-    if (ui.mode != MINE_MODE_CODEX) return UI_ICON_NONE;
-    if (row == 1u) return codex_pages[codex_page].upper_icon;
-    if (row == 3u) return codex_pages[codex_page].lower_icon;
-    return UI_ICON_NONE;
 }
 
 const char *ui_menu_line(uint8_t row) MINE_BANKED
