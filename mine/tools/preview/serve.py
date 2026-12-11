@@ -16,6 +16,7 @@ ROM = MINE / "build" / "ono-sendai-mine.gbc"
 DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
 ACCEPTANCE = PROJECT / "acceptance" / "mine-field-guide"
 UNDERTAKING = ACCEPTANCE.parent / "undertaking-opening"
+ZOOM = ACCEPTANCE.parent / "undertaking-zoom"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
 REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
@@ -25,6 +26,12 @@ TITLE_MARKER = "_ui_title_init"
 CODEX_PAGE = "_codex_page"
 AMBIENT_BUSY = "_mine_ambient_busy"
 FRAME_SETTLED = "_mine_frame_settled"
+ZOOM_TELEMETRY = "_mine_zoom_telemetry"
+ZOOM_TELEMETRY_BYTES = 17
+ZOOM_OAM_ROLES = "_mine_zoom_oam_roles"
+OAM_SLOTS = 40
+ZOOM_STATES = ("MINE_ZOOM_OVERVIEW", "MINE_ZOOM_DETAIL", "MINE_ZOOM_PENDING_OVERVIEW",
+               "MINE_ZOOM_PENDING_DETAIL", "MINE_ZOOM_PENDING_FALLBACK")
 ROM_BANK_SIZE = 0x4000
 DIGEST = re.compile(r"[0-9a-f]{64}")
 
@@ -97,6 +104,20 @@ def telemetry_metadata(rom_path, replay_path):
             if name in labels:
                 symbols[name] = labels[name]
         metadata["schema_version"] = 4
+    if ZOOM_TELEMETRY in labels:
+        if metadata["schema_version"] != 4 or FRAME_SETTLED not in symbols:
+            raise ValueError("Zoom telemetry needs the title layout and a settled frame signal.")
+        address = labels[ZOOM_TELEMETRY]
+        start = symbols["s__DATA"]
+        end = start + symbols["l__DATA"]
+        if not 0xc000 <= start <= address or not address + ZOOM_TELEMETRY_BYTES <= end <= 0xd000:
+            raise ValueError("The linked zoom telemetry is outside fixed work RAM.")
+        roles = labels[ZOOM_OAM_ROLES]
+        if not 0xd000 <= roles <= 0xe000 - OAM_SLOTS:
+            raise ValueError("The linked zoom object roles are outside banked work RAM.")
+        symbols[ZOOM_TELEMETRY] = address
+        symbols[ZOOM_OAM_ROLES] = roles
+        metadata["schema_version"] = 5
     return metadata
 
 
@@ -108,11 +129,15 @@ def verified_model(rom_path, replay_path, model_path):
 def default_acceptance(rom_path):
     try:
         digest = hashlib.sha256(rom_path.read_bytes()).hexdigest()
-        replay = json.loads((UNDERTAKING / "integration" / "native-replay.json").read_bytes())
-        if replay["rom"]["sha256"] == digest:
-            return UNDERTAKING
-    except (OSError, KeyError, TypeError, ValueError):
-        pass
+    except OSError:
+        return ACCEPTANCE
+    for acceptance in (ZOOM, UNDERTAKING):
+        try:
+            replay = json.loads((acceptance / "integration" / "native-replay.json").read_bytes())
+            if replay["rom"]["sha256"] == digest:
+                return acceptance
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
     return ACCEPTANCE
 
 
@@ -128,12 +153,16 @@ def read_verified_model(metadata, replay_path, model_path):
         matches = hashlib.sha256(model).hexdigest() == digest
     if not matches:
         raise ValueError("The state model needs to match the native replay record byte for byte.")
-    if metadata["schema_version"] == 4:
+    if metadata["schema_version"] >= 4:
         states = manifest["machines"]["MINE_FSM_MODE"]["states"]
         if any(states.get(name, {}).get("value") != value for name, value in (
             ("MINE_MODE_CODEX", 5), ("MINE_MODE_TITLE", 6), ("MINE_MODE_TITLE_CODEX", 7)
         )):
             raise ValueError("The state model needs the native title and both Codex modes.")
+    if metadata["schema_version"] >= 5:
+        states = manifest["machines"]["MINE_FSM_ZOOM"]["states"]
+        if any(states.get(name, {}).get("value") != value for value, name in enumerate(ZOOM_STATES)):
+            raise ValueError("The state model needs the native Mine View states.")
     return model
 
 
@@ -209,7 +238,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8771)
+    parser.add_argument("--port", type=int, default=8773)
     parser.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME,
                         help="local GB Studio web export containing js/ and css/")
     parser.add_argument("--rom", type=Path, default=ROM, help="native ROM with .noi linker symbols beside it")

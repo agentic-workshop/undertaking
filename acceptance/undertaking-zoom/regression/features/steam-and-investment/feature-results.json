@@ -1,0 +1,197 @@
+{
+  "result": "pass",
+  "feature": "steam-and-investment",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "input_record_sha256": "da7b469702c421449c77f2a184b4e476ded02298d9379ae9af86a4f866fbb7c9",
+  "verification_sha256": "3e5aebdf9a459041e4a6bd6b09212d71f06acb2b43ab5fecca968d3791d595f1",
+  "observed": {
+    "seed": 3,
+    "logistics": {
+      "topology_sha256": "82e6c040448f92d89c72c5d9ce85477891847e87b445a19bd79b8b379aad351c",
+      "opening_accounts": {
+        "tick": 0,
+        "cash": 44,
+        "invest": 20,
+        "debt": 0,
+        "sold": 0,
+        "revenue": 0
+      },
+      "first_sale_accounts": {
+        "tick": 109,
+        "cash": 62,
+        "invest": 38,
+        "debt": 0,
+        "sold": 6,
+        "revenue": 30
+      },
+      "haulage": {
+        "tick": 109,
+        "charge": 18,
+        "cash_before": 62,
+        "cash_after": 44,
+        "tech": 4,
+        "quote_rows": [
+          "PLACE ORDER?",
+          "HAULAGE                    $18",
+          "FAST CART 2 TICKS/CELL",
+          "CART TICKS/CELL 4 TO 3",
+          "FAST CART BASE             $10",
+          "A CONFIRM B BACK $38 TO USE"
+        ]
+      },
+      "fast_cart_install_charge": 10,
+      "cart_crossings": [
+        {
+          "ticks_per_cell": 4,
+          "dispatch_tick": 54,
+          "middle_tick": 58,
+          "dock_tick": 62
+        },
+        {
+          "ticks_per_cell": 3,
+          "dispatch_tick": 109,
+          "middle_tick": 112,
+          "dock_tick": 115
+        },
+        {
+          "ticks_per_cell": 2,
+          "dispatch_tick": 162,
+          "middle_tick": 164,
+          "dock_tick": 166
+        }
+      ]
+    },
+    "extraction": {
+      "capability": {
+        "tick": 109,
+        "charge": 24,
+        "cash_before": 62,
+        "cash_after": 38,
+        "tech": 1,
+        "quote_rows": [
+          "PLACE ORDER?",
+          "EXTRACTION                 $24",
+          "HEAVY DRILL GRADES 1-3",
+          "DRILL CYCLE 18 TO 14T",
+          "HEAVY DRILL BASE           $24",
+          "A CONFIRM B BACK $38 TO USE"
+        ]
+      },
+      "drill": {
+        "x": 12,
+        "y": 24,
+        "kind": 6,
+        "hp": 18,
+        "max_hp": 18,
+        "timer": 0,
+        "ore": 0,
+        "powered": 0,
+        "tier": 2,
+        "phase": 0,
+        "connected": 1,
+        "drill_basis": 26
+      },
+      "drill_install_charge": 26,
+      "shipment": {
+        "tick": 397,
+        "units": 6,
+        "revenue": 48,
+        "cash_before": 45,
+        "truck_load_before": 6,
+        "cash": 93,
+        "fuel_paid": 26,
+        "wages_paid": 16,
+        "spent": 107
+      },
+      "subsequent_boiler_install_charge": 22
+    },
+    "drill_salvage": {
+      "drill": [
+        7,
+        8
+      ],
+      "basis": 26,
+      "proceeds": 13,
+      "accounts": {
+        "tick": 394,
+        "cash": 215,
+        "invest": 191,
+        "debt": 0,
+        "sold": 48,
+        "revenue": 240
+      }
+    },
+    "sheltered_steam": {
+      "inspect_rows": [
+        "BOILER",
+        "X 8 DEPTH 4",
+        "SURFACE / SHELTERED",
+        "HP 16/16         STEAM 8",
+        "COAL TICKS 30    FIRING",
+        "B BACK"
+      ],
+      "charge_ticks": [
+        1,
+        33
+      ],
+      "ticks_per_charge": 32,
+      "charge": 2
+    },
+    "exposed_steam": {
+      "boiler": [
+        13,
+        24
+      ],
+      "install_charge": 24,
+      "low_demand": 7,
+      "high_demand": 9,
+      "low_info": [
+        "BOILER",
+        "X 13 DEPTH 24",
+        "GALLERY / EXPOSED",
+        "HP 16/16         STEAM 10",
+        "COAL TICKS 30    STANDBY",
+        "B BACK"
+      ],
+      "high_info": [
+        "BOILER",
+        "X 13 DEPTH 24",
+        "GALLERY / EXPOSED",
+        "HP 16/16         STEAM 10",
+        "COAL TICKS 26    FIRING",
+        "B BACK"
+      ],
+      "first_damage_tick": 449,
+      "disabled_tick": 497,
+      "disabled_info": [
+        "BOILER",
+        "X 13 DEPTH 24",
+        "GALLERY / EXPOSED",
+        "HP 0/16          STEAM 10",
+        "COAL TICKS 20    DISABLED",
+        "B BACK"
+      ],
+      "fallback": {
+        "power": 8,
+        "demand": 2,
+        "ore_in_transit": 18
+      },
+      "curtailed_demand": 9,
+      "curtailed_tick": 524,
+      "repair_price": 10,
+      "recovery_tick": 525,
+      "receipt": {
+        "tick": 625,
+        "units": 6,
+        "revenue": 48,
+        "cash_before": 159,
+        "truck_load_before": 6,
+        "cash": 207,
+        "fuel_paid": 44,
+        "wages_paid": 24,
+        "spent": 195
+      }
+    }
+  }
+}

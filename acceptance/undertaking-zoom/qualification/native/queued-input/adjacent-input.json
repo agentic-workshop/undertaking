@@ -1,0 +1,267 @@
+{
+  "result": "pass",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "memory_writes": 0,
+  "method": "Each trial restores the same genuine pad-built snapshot. A is held one LCD frame, release coincides with B held one frame, then play drains.",
+  "cpu_read_hook": {
+    "symbol": "_ui_input",
+    "bank": 2,
+    "address": 21319
+  },
+  "snapshot_frame": 182,
+  "setup_pad_trace": [
+    {
+      "frame": 72,
+      "held": [
+        "a"
+      ],
+      "action": "start New Game from the cold title",
+      "frames": 17
+    },
+    {
+      "frame": 89,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 90,
+      "held": [
+        "select"
+      ],
+      "action": "open Mine Office for zoom",
+      "frames": 10
+    },
+    {
+      "frame": 100,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 101,
+      "held": [
+        "up"
+      ],
+      "action": "focus Return to Surface by its existing shortcut",
+      "frames": 4
+    },
+    {
+      "frame": 105,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 106,
+      "held": [
+        "down"
+      ],
+      "action": "focus the following Mine Office zoom action",
+      "frames": 5
+    },
+    {
+      "frame": 111,
+      "held": [],
+      "action": "release",
+      "frames": 3
+    },
+    {
+      "frame": 114,
+      "held": [
+        "a"
+      ],
+      "action": "ZOOM TO 3X",
+      "frames": 1
+    },
+    {
+      "frame": 115,
+      "held": [],
+      "action": "release sampled ZOOM TO 3X",
+      "frames": 24
+    },
+    {
+      "frame": 139,
+      "held": [
+        "down"
+      ],
+      "action": "step detail y to 5",
+      "frames": 2
+    },
+    {
+      "frame": 141,
+      "held": [],
+      "action": "release",
+      "frames": 2
+    },
+    {
+      "frame": 143,
+      "held": [
+        "down"
+      ],
+      "action": "step detail y to 6",
+      "frames": 2
+    },
+    {
+      "frame": 145,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 146,
+      "held": [
+        "down"
+      ],
+      "action": "step detail y to 7",
+      "frames": 22
+    },
+    {
+      "frame": 168,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 169,
+      "held": [
+        "down"
+      ],
+      "action": "step detail y to 8",
+      "frames": 11
+    },
+    {
+      "frame": 180,
+      "held": [],
+      "action": "release"
+    }
+  ],
+  "trials": [
+    {
+      "offset_lcd_frames": 5,
+      "ui_input": [
+        {
+          "input_time_lcd_frames": 2,
+          "lcd_line": 151,
+          "mask": 16,
+          "interaction_at_entry": 0
+        },
+        {
+          "input_time_lcd_frames": 5,
+          "lcd_line": 148,
+          "mask": 32,
+          "interaction_at_entry": 1
+        }
+      ],
+      "readback": {
+        "scale": 3,
+        "site": [
+          10,
+          8
+        ],
+        "interaction": 0
+      }
+    },
+    {
+      "offset_lcd_frames": 21,
+      "ui_input": [
+        {
+          "input_time_lcd_frames": 2,
+          "lcd_line": 151,
+          "mask": 16,
+          "interaction_at_entry": 0
+        },
+        {
+          "input_time_lcd_frames": 5,
+          "lcd_line": 148,
+          "mask": 32,
+          "interaction_at_entry": 1
+        }
+      ],
+      "readback": {
+        "scale": 3,
+        "site": [
+          10,
+          8
+        ],
+        "interaction": 0
+      }
+    },
+    {
+      "offset_lcd_frames": 37,
+      "ui_input": [
+        {
+          "input_time_lcd_frames": 2,
+          "lcd_line": 151,
+          "mask": 16,
+          "interaction_at_entry": 0
+        },
+        {
+          "input_time_lcd_frames": 5,
+          "lcd_line": 148,
+          "mask": 32,
+          "interaction_at_entry": 1
+        }
+      ],
+      "readback": {
+        "scale": 3,
+        "site": [
+          10,
+          8
+        ],
+        "interaction": 0
+      }
+    },
+    {
+      "offset_lcd_frames": 53,
+      "ui_input": [
+        {
+          "input_time_lcd_frames": 2,
+          "lcd_line": 151,
+          "mask": 16,
+          "interaction_at_entry": 0
+        },
+        {
+          "input_time_lcd_frames": 5,
+          "lcd_line": 148,
+          "mask": 32,
+          "interaction_at_entry": 1
+        }
+      ],
+      "readback": {
+        "scale": 3,
+        "site": [
+          10,
+          8
+        ],
+        "interaction": 0
+      }
+    },
+    {
+      "offset_lcd_frames": 69,
+      "ui_input": [
+        {
+          "input_time_lcd_frames": 2,
+          "lcd_line": 151,
+          "mask": 16,
+          "interaction_at_entry": 0
+        },
+        {
+          "input_time_lcd_frames": 5,
+          "lcd_line": 148,
+          "mask": 32,
+          "interaction_at_entry": 1
+        }
+      ],
+      "readback": {
+        "scale": 3,
+        "site": [
+          10,
+          8
+        ],
+        "interaction": 0
+      }
+    }
+  ]
+}

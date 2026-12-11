@@ -39,7 +39,7 @@ The reader fills the 160 × 144 LCD with an engraved binding, cream pages, a fol
 
 A moving band of light crosses the surface sky through dawn, day, dusk and night. The sun and moon follow arcs over the settlement. Rooks enter from the edge of the skyline. Bats rise from the shaft, visit open headroom and fade back into the dark. Reading or issuing orders holds those motions with the shift. [Atmosphere packet](FEATURES/ONO-037-animate-a-graduated-mine-sky-and-visiting-tunnel-wildlife.md)
 
-The proposed detail view will show the same site using 24 × 24 pixel cells, with sideways and vertical scrolling. Its capacity study, native art, controls and qualification are in the [zoom backlog](references/undertaking/zoom.md).
+JC commissioned the detail view on 2026-12-11. At 3×, a world cell spans 24 × 24 native pixels. The D-pad still moves one site at a time, and the camera follows the reticle horizontally and vertically. The Mine Office changes the view at the selected site. The same shaft, paid installations and ore shipment must remain observable through a change of scale. The hardware capacity test and native art studies precede integration. [Zoom contracts and measurements](references/undertaking/zoom.md)
 
 ## Cartridge build and acceptance
 

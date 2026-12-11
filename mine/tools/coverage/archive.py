@@ -12,7 +12,7 @@ from verify import REQUIRED_CHECKS, source_hashes
 
 MINE = Path(__file__).resolve().parents[2]
 PROJECT = MINE.parent
-DEFAULT = PROJECT / "acceptance/undertaking-opening/coverage"
+DEFAULT = PROJECT / "acceptance/undertaking-zoom/coverage"
 
 
 def digest(path):

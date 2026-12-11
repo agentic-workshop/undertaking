@@ -6,13 +6,15 @@
 #include "game.h"
 #include "minerals.h"
 #include "sim.h"
+#include "zoom_controls.h"
 
 #define SCROLL_MAX (WORLD_H - UI_VIEW_ROWS)
+#define RECOVERY_ROWS 3u
 #define VISIBLE_OPTIONS (UI_MENU_MAX_ROWS - 2u)
 #define DETAIL_COLUMN 17u
 
 enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL };
-enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE };
+enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE, DISPATCH_ZOOM, DISPATCH_COUNT };
 enum { NUMBER_PLAIN, NUMBER_PRICE, NUMBER_CREDIT };
 enum { CASH_ORDINARY, CASH_REOPENING, CASH_ESSENTIAL };
 enum { PAUSE_RESUME, PAUSE_NEW_SHIFT, PAUSE_CODEX, PAUSE_COUNT };
@@ -49,7 +51,7 @@ MineUi ui;
 static const char *notice;
 static char text[UI_MENU_WIDTH + 1u];
 static uint8_t text_length;
-static uint8_t context_selection, pause_selection, seed_digit;
+static uint8_t context_selection, pause_selection, seed_digit, recovery_notice;
 static uint16_t draft_seed, seed_sequence;
 static Order site_orders[6], build_orders[6];
 static uint8_t site_count, build_count;
@@ -81,6 +83,7 @@ static void focus_surface(void)
     ui.x = SHAFT_X;
     ui.y = WORLD_SURFACE_Y;
     update_scroll(0);
+    zoom_focus_surface(ui.x, ui.y);
 }
 
 void ui_title_init(void) MINE_BANKED
@@ -88,6 +91,8 @@ void ui_title_init(void) MINE_BANKED
     memset(&ui, 0, sizeof ui);
     ui.mode = mine_fsm_initial(MINE_FSM_MODE);
     notice = "";
+    recovery_notice = 0;
+    zoom_title();
     mode(MINE_MODE_SHOW_TITLE);
 }
 
@@ -101,6 +106,8 @@ static void start_shift(void)
     if (!ui.session) seed_sequence = sim_state()->seed;
     ++ui.session;
     notice = "";
+    recovery_notice = 0;
+    zoom_reset();
     focus_surface();
     mode(MINE_MODE_START);
 }
@@ -136,9 +143,9 @@ static void move_cursor(uint8_t pressed)
         if (ui.y < WORLD_H - 1u) ++ui.y;
     }
 
-    if (ui.y < ui.scroll) update_scroll(ui.y);
-    else if (ui.y - ui.scroll >= UI_VIEW_ROWS)
-        update_scroll(ui.y + 1u - UI_VIEW_ROWS);
+    if (mine_zoom_request.scale == MINE_ZOOM_1X)
+        update_scroll(zoom_overview_row(ui.y, ui.scroll));
+    zoom_follow(ui.x, ui.y, ui.scroll);
 }
 
 static uint8_t move_selection(uint8_t selection, uint8_t pressed, uint8_t count)
@@ -350,6 +357,24 @@ static void activate_context(void)
     }
 }
 
+static uint8_t destination_scale(void)
+{
+    return mine_zoom_request.scale == MINE_ZOOM_3X ? MINE_ZOOM_1X : MINE_ZOOM_3X;
+}
+
+bool ui_zoom_fallback(uint8_t reason) MINE_BANKED
+{
+    if (!zoom_fallback(reason, ui.y)) return false;
+    update_scroll(mine_zoom_request.y_tiles);
+    recovery_notice = 1;
+    return true;
+}
+
+static bool showing_zoom_recovery(void)
+{
+    return recovery_notice && ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
+}
+
 static void activate_dispatch(void)
 {
     switch (ui.selection) {
@@ -361,9 +386,20 @@ static void activate_dispatch(void)
         ui.selection = 0;
         break;
     case DISPATCH_SURFACE:
+        if (mine_zoom_state == MINE_ZOOM_PENDING_FALLBACK) {
+            zoom_reject();
+            return;
+        }
         interaction(MINE_INTERACTION_RETURN_SURFACE);
         focus_surface();
         notice = "AT SURFACE";
+        break;
+    case DISPATCH_ZOOM:
+        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {
+            if (mine_zoom_request.scale == MINE_ZOOM_1X)
+                update_scroll(mine_zoom_request.y_tiles);
+            interaction(MINE_INTERACTION_SET_ZOOM);
+        }
         break;
     }
 }
@@ -459,9 +495,15 @@ static void active_input(uint8_t pressed)
     switch (ui.interaction) {
     case MINE_INTERACTION_FIELD:
         if (pressed & UI_A) {
+            if (mine_zoom_switching) {
+                zoom_reject();
+                break;
+            }
             site_palette();
             ui.selection = 0;
             interaction(MINE_INTERACTION_OPEN_CONTEXT);
+        } else if (mine_zoom_state == MINE_ZOOM_PENDING_FALLBACK) {
+            zoom_reject();
         } else {
             move_cursor(pressed);
         }
@@ -472,7 +514,9 @@ static void active_input(uint8_t pressed)
         break;
     case MINE_INTERACTION_DISPATCH:
         if (pressed & UI_A) activate_dispatch();
-        else ui.selection = move_selection(ui.selection, pressed, 3u);
+        /* Preserve the existing one-press route from Economy to Surface. */
+        else if (ui.selection == DISPATCH_STATUS && (pressed & UI_UP)) ui.selection = DISPATCH_SURFACE;
+        else ui.selection = move_selection(ui.selection, pressed, DISPATCH_COUNT);
         break;
     case MINE_INTERACTION_BUILD:
         if (pressed & UI_A)
@@ -502,6 +546,8 @@ static void active_input(uint8_t pressed)
 void ui_input(uint8_t pressed) MINE_BANKED
 {
     if (!pressed) return;
+    if (showing_zoom_recovery() && mine_zoom_state == MINE_ZOOM_OVERVIEW)
+        recovery_notice = 0;
     notice = "";
     if (ui.mode == MINE_MODE_TITLE) title_input(pressed);
     else if (ui.mode == MINE_MODE_PAUSED) pause_input(pressed);
@@ -727,7 +773,7 @@ static uint8_t option_count(void)
     switch (ui.interaction) {
     case MINE_INTERACTION_CONTEXT: return site_count;
     case MINE_INTERACTION_BUILD: return build_count;
-    case MINE_INTERACTION_DISPATCH: return 3u;
+    case MINE_INTERACTION_DISPATCH: return DISPATCH_COUNT;
     case MINE_INTERACTION_RESEARCH: return SIM_RESEARCH_COUNT;
     default: return 0;
     }
@@ -775,7 +821,9 @@ static void option_line(uint8_t row, uint8_t count)
         }
     } else if (row == ui_menu_rows() - 1u) {
         order = option_order(ui.selection);
-        if (order->reason == P_FUNDS)
+        if (ui.interaction == MINE_INTERACTION_DISPATCH && ui.selection == DISPATCH_ZOOM)
+            put("A SWITCH    B BACK");
+        else if (order->reason == P_FUNDS)
             cash_denial(order->id, ui.interaction == MINE_INTERACTION_RESEARCH, order->cost);
         else if (order->reason != P_OK) put(denial(order->id, order->reason));
         else if (order->cost && order->id != ORDER_SELL_DRILL)
@@ -784,8 +832,11 @@ static void option_line(uint8_t row, uint8_t count)
     } else {
         index = option_index(row, count);
         order = option_order(index);
-        if (ui.interaction == MINE_INTERACTION_DISPATCH) label = dispatch_labels[index];
-        else if (ui.interaction == MINE_INTERACTION_RESEARCH) {
+        if (ui.interaction == MINE_INTERACTION_DISPATCH) {
+            if (index == DISPATCH_ZOOM)
+                label = destination_scale() == MINE_ZOOM_3X ? "ZOOM TO 3X" : "ZOOM TO 1X";
+            else label = dispatch_labels[index];
+        } else if (ui.interaction == MINE_INTERACTION_RESEARCH) {
             put(research_labels[index]);
             pad_to(12u);
             label = building_labels[research_unlocks[index]];
@@ -1080,6 +1131,7 @@ uint8_t ui_menu_rows(void) MINE_BANKED
     if (ui.mode == MINE_MODE_PAUSED) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_SEED_EDITOR) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_RESTART_CONFIRM) return 4u;
+    if (showing_zoom_recovery()) return RECOVERY_ROWS;
     count = option_count();
     if (count) return count > VISIBLE_OPTIONS ? UI_MENU_MAX_ROWS : count + 2u;
     switch (ui.interaction) {
@@ -1143,7 +1195,12 @@ const char *ui_menu_line(uint8_t row) MINE_BANKED
     count = option_count();
 
     if (ui.mode != MINE_MODE_ACTIVE) session_line(row);
-    else if (count) option_line(row, count);
+    else if (showing_zoom_recovery()) {
+        if (!row) put("OVERVIEW RESTORED");
+        else if (row == 1u) put(mine_zoom_failure == MINE_ZOOM_FAILURE_TIMEOUT ?
+                               "DETAIL STREAM TIMED OUT" : "DETAIL UNAVAILABLE");
+        else put("1X AT THE SAME SITE");
+    } else if (count) option_line(row, count);
     else if (ui.interaction == MINE_INTERACTION_STATUS) status_line(row);
     else if (ui.interaction == MINE_INTERACTION_INSPECT) inspect_line(row);
     else confirm_line(row);

@@ -4,25 +4,45 @@
 #include <gb/cgb.h>
 #include <string.h>
 
-enum { PANEL_ROWS = 8, PANEL_COLUMNS = 18 };
+#ifdef MINE_HOST
+#include "fake_gbdk.h"
+#define detail_cursor_entry(index) (fake_gbdk.sprites[index])
+#else
+#define detail_cursor_entry(index) (shadow_OAM[index])
+#endif
+
+enum { PANEL_ROWS = 8, PANEL_COLUMNS = 18, MAP_SIDE = 32, MAP_MASK = MAP_SIDE - 1 };
+enum { ALTERNATE_BG = 0x08u, OBJECTS = 0x02u };
+#define OVERVIEW_MAP 0x9800u
+enum { LEGACY_VIEW, ZOOM_VIEW, ZOOM_OVERVIEW, ZOOM_TRANSITION };
 typedef struct {
     uint8_t x, y, count;
     uint8_t tiles[PANEL_COLUMNS], attrs[PANEL_COLUMNS];
 } PanelRow;
 
+typedef struct {
+    uint16_t address;
+    uint8_t tile, attr;
+} ZoomCell;
+
 static volatile uint8_t next_scroll_row, next_panel_phase;
+static volatile uint8_t next_scroll_x, next_scroll_y, next_window_y, next_view_serial;
+static volatile uint8_t next_view_type, overlap_pending;
 static PanelRow panel_rows[PANEL_ROWS];
-static uint8_t staged_panel_rows;
+static ZoomCell zoom_cells[HAL_ZOOM_OVERLAP_MAX];
+static uint8_t staged_panel_rows, staged_overlap;
 volatile uint8_t mine_panel_rows_pending;
 volatile uint8_t mine_window_y;
 volatile uint8_t mine_panel_phase;
 volatile uint8_t mine_view_scroll;
+volatile uint8_t mine_view_serial;
+volatile uint8_t mine_view_pending;
 
 #ifndef MINE_HOST
 enum { SKY_IDLE, SKY_GRADIENT, SKY_FLAT };
 static uint16_t sky_staged_palette[4];
 static uint16_t sky_staged_ramp[HAL_SKY_BANDS], sky_ramp[HAL_SKY_BANDS];
-static volatile uint8_t sky_pending, sky_enabled, sky_next_band;
+static volatile uint8_t sky_pending, sky_enabled, sky_next_band, sky_band_height;
 
 static void write_sky_color(uint16_t color)
 {
@@ -41,12 +61,26 @@ static void raster_sky(void)
     while (STAT_REG & STATF_BUSY) { }
     write_sky_color(sky_ramp[band]);
     sky_next_band = ++band;
-    LYC_REG = band < HAL_SKY_BANDS ? LYC_REG + HAL_SKY_BAND_HEIGHT : 0xffu;
+    LYC_REG = band < HAL_SKY_BANDS ? LYC_REG + sky_band_height : 0xffu;
 }
 
 static void present_sky(uint8_t scroll)
 {
-    uint8_t band = scroll * (8u / HAL_SKY_BAND_HEIGHT);
+    uint8_t band, first_line;
+    if (!sky_enabled && sky_pending == SKY_IDLE) return;
+    if (next_view_type == ZOOM_VIEW) {
+        /* Detail cameras move in 8-pixel steps through 12-pixel sky bands. */
+        static const uint8_t detail_bands[] = { 0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9 };
+        static const uint8_t detail_lines[] = { 11, 3, 7, 11, 3, 7, 11, 3, 7, 11, 3, 7, 11, 3, 7 };
+        uint8_t tile_y = next_scroll_y >> 3u;
+        sky_band_height = HAL_SKY_BAND_HEIGHT * 3u;
+        band = tile_y < sizeof detail_bands ? detail_bands[tile_y] : HAL_SKY_BANDS;
+        first_line = band < HAL_SKY_BANDS ? detail_lines[tile_y] : 0xffu;
+    } else {
+        sky_band_height = HAL_SKY_BAND_HEIGHT;
+        band = scroll * (8u / HAL_SKY_BAND_HEIGHT);
+        first_line = HAL_SKY_BAND_HEIGHT - 1u;
+    }
     if (sky_pending == SKY_FLAT) {
         set_bkg_palette(ART_P_VIOLET, 1u, sky_staged_palette);
         sky_enabled = 0u;
@@ -60,7 +94,7 @@ static void present_sky(uint8_t scroll)
     }
     sky_pending = SKY_IDLE;
     sky_next_band = sky_enabled && band < HAL_SKY_BANDS ? band + 1u : HAL_SKY_BANDS;
-    LYC_REG = sky_next_band < HAL_SKY_BANDS ? HAL_SKY_BAND_HEIGHT - 1u : 0xffu;
+    LYC_REG = sky_next_band < HAL_SKY_BANDS ? first_line : 0xffu;
 }
 
 /* SDCC passes the count in A, destination in DE and source on the stack.
@@ -92,6 +126,59 @@ void paint_panel_bytes(uint8_t count, uint8_t *target, const uint8_t *source) __
     __endasm;
 }
 
+/* Each fixed WRAM entry contains the little-endian address, tile and attr.
+ * Keep the two planes in the same VBlank even for non-contiguous cells. */
+static void paint_overlap(uint8_t count) __naked
+{
+    count;
+    __asm
+        ld b, a
+        ld hl, #_zoom_cells
+    1$:
+        ld a, (hl+)
+        ld e, a
+        ld a, (hl+)
+        ld d, a
+        xor a
+        ldh (_VBK_REG), a
+    2$:
+        ldh a, (_STAT_REG)
+        bit 1, a
+        jr nz, 2$
+        ld a, (hl+)
+        ld (de), a
+        ld a, #1
+        ldh (_VBK_REG), a
+    3$:
+        ldh a, (_STAT_REG)
+        bit 1, a
+        jr nz, 3$
+        ld a, (hl+)
+        ld (de), a
+        dec b
+        jr nz, 1$
+        ret
+    __endasm;
+}
+#endif
+
+static void paint_bg_plane(uint8_t x, uint8_t y, uint8_t count, const uint8_t *source)
+{
+#ifdef MINE_HOST
+    /* The fixture exposes $9800 directly as bg_tiles and bg_attributes. */
+    set_bkg_tiles(x, y, count, 1u, source);
+#else
+    uint8_t first = MAP_SIDE - x;
+    uint8_t *row = (uint8_t *)(OVERVIEW_MAP + (uint16_t)y * MAP_SIDE);
+    if (count > first) {
+        paint_panel_bytes(first, row + x, source);
+        paint_panel_bytes(count - first, row, source + first);
+    } else {
+        paint_panel_bytes(count, row + x, source);
+    }
+#endif
+}
+
 static void paint_panel_plane(uint8_t bank)
 {
     uint8_t rows = mine_panel_rows_pending;
@@ -99,18 +186,70 @@ static void paint_panel_plane(uint8_t bank)
     VBK_REG = bank;
     while (rows--) {
         const uint8_t *source = bank ? row->attrs : row->tiles;
-        uint8_t *target = (uint8_t *)(0x9800u + (uint16_t)row->y * 32u + row->x);
-        paint_panel_bytes(row->count, target, source);
+#ifndef MINE_HOST
+        if (row->count <= (uint8_t)(MAP_SIDE - row->x)) {
+            uint8_t *target = (uint8_t *)(OVERVIEW_MAP + (uint16_t)row->y * MAP_SIDE + row->x);
+            paint_panel_bytes(row->count, target, source);
+        } else
+#endif
+        {
+            paint_bg_plane(row->x, row->y, row->count, source);
+        }
         ++row;
     }
 }
-#endif
+
+static void paint_zoom_panel_rows(void)
+{
+    uint8_t rows = mine_panel_rows_pending;
+    const PanelRow *row = panel_rows;
+    /* The panel begins below the top of the field. Paint both planes of each
+     * row ahead of that row's first scanline after latching the camera. */
+    while (rows--) {
+        VBK_REG = 1u;
+        paint_bg_plane(row->x, row->y, row->count, row->attrs);
+        VBK_REG = 0u;
+        paint_bg_plane(row->x, row->y, row->count, row->tiles);
+        ++row;
+    }
+}
+
+static void latch_view_registers(void)
+{
+    uint8_t lcdc = LCDC_REG;
+    move_bkg(next_scroll_x, next_scroll_y);
+    move_win(7u, next_window_y);
+    if (next_view_type == ZOOM_TRANSITION) {
+        LCDC_REG = (lcdc | ALTERNATE_BG) & (uint8_t)~OBJECTS;
+    } else {
+        lcdc &= (uint8_t)~ALTERNATE_BG;
+        if (next_view_type != LEGACY_VIEW) lcdc |= OBJECTS;
+        LCDC_REG = lcdc;
+    }
+}
 
 static void present_view(void) {
     uint8_t bank = VBK_REG;
 #ifndef MINE_HOST
     uint8_t interrupt_mask = 0u;
-    present_sky(next_scroll_row);
+    /* Reserve the start of VBlank for detail overlap and camera registers. */
+    uint8_t detail = mine_view_pending && next_view_type == ZOOM_VIEW;
+    if (!detail) present_sky(next_scroll_row);
+#endif
+    if (!mine_view_pending) return;
+#ifdef MINE_HOST
+    uint8_t i;
+    for (i = 0; i < overlap_pending; ++i) {
+        const ZoomCell *cell = &zoom_cells[i];
+        hal_zoom_bg_span((uint8_t)cell->address & MAP_MASK,
+                         (cell->address - OVERVIEW_MAP) / MAP_SIDE, 1u, &cell->tile, &cell->attr);
+    }
+#else
+    if (overlap_pending) paint_overlap(overlap_pending);
+#endif
+    if (next_view_type != LEGACY_VIEW) latch_view_registers();
+#ifndef MINE_HOST
+    if (detail) present_sky(next_scroll_row);
     /* A full panel commit can extend into the visible sky. LCD interrupts
      * only touch palette registers and can run between those tilemap writes. */
     if (mine_panel_rows_pending && sky_next_band < HAL_SKY_BANDS && (LCDC_REG & 0x80u)) {
@@ -119,26 +258,25 @@ static void present_view(void) {
         enable_interrupts();
     }
 #endif
-#ifdef MINE_HOST
-    uint8_t i;
-    for (i = 0; i < mine_panel_rows_pending; ++i) {
-        const PanelRow *row = &panel_rows[i];
-        hal_bg_row(row->x, row->y, row->count, row->tiles, row->attrs);
-    }
-#else
-    /* The renderer stages adjacent rows from top to bottom. Finish both
-     * tilemap planes within the onset of the panel's visible scanlines. */
     if (mine_panel_rows_pending) {
-        paint_panel_plane(1u);
-        paint_panel_plane(0u);
+        if (next_view_type == LEGACY_VIEW) {
+            paint_panel_plane(1u);
+            paint_panel_plane(0u);
+        } else {
+            paint_zoom_panel_rows();
+        }
     }
-#endif
     VBK_REG = bank;
-    move_bkg(0, next_scroll_row * 8u);
-    move_win(7, mine_window_y);
-    mine_view_scroll = next_scroll_row;
+    if (next_view_type == LEGACY_VIEW) latch_view_registers();
+    if (next_view_type == LEGACY_VIEW || next_view_type == ZOOM_OVERVIEW) {
+        mine_view_scroll = next_scroll_row;
+    }
+    mine_window_y = next_window_y;
     mine_panel_phase = next_panel_phase;
     mine_panel_rows_pending = 0;
+    overlap_pending = 0;
+    mine_view_serial = next_view_serial;
+    mine_view_pending = 0;
 #ifndef MINE_HOST
     if (interrupt_mask) {
         disable_interrupts();
@@ -151,6 +289,11 @@ void hal_boot(void) {
     cpu_fast();
     DISPLAY_OFF;
     staged_panel_rows = mine_panel_rows_pending = 0;
+    staged_overlap = overlap_pending = 0;
+    next_scroll_row = next_panel_phase = next_scroll_x = next_scroll_y = 0;
+    next_window_y = next_view_serial = next_view_type = 0;
+    mine_window_y = mine_panel_phase = mine_view_scroll = mine_view_serial = 0;
+    mine_view_pending = 1;
     /* Window on map 9C00, BG on 9800, signed BG tiles and 8x8 objects. */
     LCDC_REG = 0x63u;
     VBK_REG = 0;
@@ -255,17 +398,53 @@ void hal_bg_palettes(uint8_t count, const uint16_t *colors) { set_bkg_palette(0,
 void hal_obj_palettes(uint8_t count, const uint16_t *colors) { set_sprite_palette(0, count, colors); }
 
 void hal_bg_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const uint8_t *attrs) {
+    if (LCDC_REG & ALTERNATE_BG) {
+        hal_zoom_bg_span(x, y, count, tiles, attrs);
+        return;
+    }
     VBK_REG = 1;
     set_bkg_tiles(x, y, count, 1, attrs);
     VBK_REG = 0;
     set_bkg_tiles(x, y, count, 1, tiles);
 }
 
+void hal_zoom_bg_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
+                      const uint8_t *attrs)
+{
+    uint8_t bank = VBK_REG;
+    if (!count || count > MAP_SIDE) return;
+    x &= MAP_MASK;
+    y &= MAP_MASK;
+    VBK_REG = 1u;
+    paint_bg_plane(x, y, count, attrs);
+    VBK_REG = 0u;
+    paint_bg_plane(x, y, count, tiles);
+    VBK_REG = bank;
+}
+
+void hal_zoom_bg_pattern(uint8_t bank, uint8_t first, uint8_t count, const uint8_t *data)
+{
+    uint8_t previous = VBK_REG;
+    VBK_REG = bank & 1u;
+    set_bkg_data(first, count, data);
+    VBK_REG = previous;
+}
+
+void hal_zoom_obj_pattern(uint8_t bank, uint8_t first, uint8_t count, const uint8_t *data)
+{
+    uint8_t previous = VBK_REG;
+    VBK_REG = bank & 1u;
+    set_sprite_data(first, count, data);
+    VBK_REG = previous;
+}
+
 void hal_panel_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
                    const uint8_t *attrs) {
-    PanelRow *row = &panel_rows[staged_panel_rows++];
-    row->x = x;
-    row->y = y;
+    PanelRow *row;
+    if (!count || count > PANEL_COLUMNS || staged_panel_rows == PANEL_ROWS) return;
+    row = &panel_rows[staged_panel_rows++];
+    row->x = x & MAP_MASK;
+    row->y = y & MAP_MASK;
     row->count = count;
     memcpy(row->tiles, tiles, count);
     memcpy(row->attrs, attrs, count);
@@ -290,23 +469,141 @@ void hal_hold_sprites(void) {
 #endif
 }
 
+void hal_sprites(const uint8_t *native_objects, uint8_t count, uint8_t prior_count)
+{
+#ifdef MINE_HOST
+    uint8_t i = 0u;
+    while (i < count) {
+        hal_sprite(i++, native_objects[1], native_objects[0], native_objects[2], native_objects[3]);
+        native_objects += 4u;
+    }
+    while (i < prior_count) hal_sprite(i++, 0u, 0u, 0u, 0u);
+#else
+    uint8_t bytes = count * sizeof(OAM_item_t);
+    uint8_t *shadow = (uint8_t *)shadow_OAM;
+    memcpy(shadow, native_objects, bytes);
+    if (count < prior_count)
+        memset(shadow + bytes, 0, (prior_count - count) * sizeof(OAM_item_t));
+#endif
+}
+
+void hal_hide_sprite(uint8_t index)
+{
+#ifdef MINE_HOST
+    hal_sprite(index, 0u, 0u, 0u, 0u);
+#else
+    shadow_OAM[index].y = 0u;
+#endif
+}
+
 void hal_sprite(uint8_t index, uint8_t x, uint8_t y, uint8_t tile, uint8_t attr) {
     set_sprite_tile(index, tile);
     set_sprite_prop(index, attr);
     move_sprite(index, x, y);
 }
 
-void hal_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase) {
-    /* Publish the displayed phase alongside the scroll and HUD offsets at VBlank. */
+uint8_t hal_zoom_queue_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
+                           const uint8_t *attrs)
+{
+    uint16_t row;
+    if (overlap_pending || count > HAL_ZOOM_OVERLAP_MAX - staged_overlap) return 0u;
+    row = OVERVIEW_MAP + (uint16_t)(y & MAP_MASK) * MAP_SIDE;
+    while (count--) {
+        ZoomCell *cell = &zoom_cells[staged_overlap++];
+        cell->address = row + (x++ & MAP_MASK);
+        cell->tile = *tiles++;
+        cell->attr = *attrs++;
+    }
+    return 1u;
+}
+
+uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
+{
+    return hal_zoom_queue_span(x, y, 1u, &tile, &attr);
+}
+
+void hal_zoom_discard(void)
+{
+    staged_overlap = 0;
+    staged_panel_rows = 0;
+}
+
+/* Publish camera, HUD offset, panel, objects and telemetry as one view. */
+static void stage_view(uint8_t type, uint8_t scroll_row, uint8_t scroll_x, uint8_t scroll_y,
+                       uint8_t window_y, uint8_t panel_phase, uint8_t serial)
+{
     CRITICAL {
+        next_view_type = type;
         next_scroll_row = scroll_row;
-        mine_window_y = window_y;
+        next_scroll_x = scroll_x;
+        next_scroll_y = scroll_y;
+        next_window_y = window_y;
         next_panel_phase = panel_phase;
+        next_view_serial = serial;
         mine_panel_rows_pending = staged_panel_rows;
+        overlap_pending = staged_overlap;
         staged_panel_rows = 0;
+        staged_overlap = 0;
+        mine_view_pending = 1u;
 #ifndef MINE_HOST
-        ENABLE_OAM_DMA;
+        if (type == ZOOM_TRANSITION) {
+            DISABLE_OAM_DMA;
+        } else {
+            ENABLE_OAM_DMA;
+        }
 #endif
     }
     if (!(LCDC_REG & 0x80u)) present_view();
+}
+
+void hal_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase)
+{
+    staged_overlap = 0;
+    stage_view(LEGACY_VIEW, scroll_row, 0u, scroll_row * 8u, window_y, panel_phase, 0u);
+}
+
+void hal_zoom_view(uint8_t scroll_x_px, uint8_t scroll_y_px, uint8_t window_y,
+                   uint8_t panel_phase, uint8_t display_serial)
+{
+    stage_view(ZOOM_VIEW, 0u, scroll_x_px, scroll_y_px, window_y, panel_phase, display_serial);
+}
+
+void hal_zoom_overview_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase,
+                            uint8_t display_serial)
+{
+    stage_view(ZOOM_OVERVIEW, scroll_row, 0u, scroll_row * 8u, window_y, panel_phase, display_serial);
+}
+
+void hal_zoom_prepare_transition(void)
+{
+    uint8_t bank = VBK_REG;
+    /* The window starts at row 0. The alternate BG starts at row 2. */
+    VBK_REG = 1u;
+    fill_win_rect(0u, 2u, 20u, 16u, ART_P_PANEL | 0x08u);
+    VBK_REG = 0u;
+    fill_win_rect(0u, 2u, 20u, 16u, ART_PANEL_EMPTY);
+    VBK_REG = bank;
+}
+
+void hal_zoom_transition(void)
+{
+    hal_zoom_discard();
+    stage_view(ZOOM_TRANSITION, 0u, 0u, 16u, 128u, 0u, 0u);
+}
+
+void hal_zoom_pan_intent(uint8_t old_x, uint8_t old_y, int8_t dx, int8_t dy)
+{
+    if ((LCDC_REG & (ALTERNATE_BG | OBJECTS)) != OBJECTS ||
+        SCX_REG != old_x || SCY_REG != old_y || mine_panel_phase || mine_view_pending) return;
+    hal_hold_sprites();
+    /* The first four detail objects are the reticle corners. Keep each stamp
+     * in the field, so the trailing pair can lean even at an edge. */
+    for (uint8_t i = 0u; i < 4u; ++i) {
+        uint8_t x = detail_cursor_entry(i).x + dx;
+        uint8_t y = detail_cursor_entry(i).y + dy;
+        detail_cursor_entry(i).x = x < 8u ? 8u : x > 160u ? 160u : x;
+        detail_cursor_entry(i).y = y < 16u ? 16u : y > 136u ? 136u : y;
+    }
+    /* Serial zero keeps a partial cursor preview out of settled readback. */
+    hal_zoom_view(old_x, old_y, 128u, 0u, 0u);
 }

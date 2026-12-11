@@ -1,0 +1,152 @@
+{
+  "feature_id": "ONO-040",
+  "build": "undertaking-zoom@r1",
+  "gate": "MINE-ZOOM",
+  "result": "pass",
+  "scope": "Native capacity and development envelope with the live-mine fixture, a separate authored cold transfer probe and an exact full-atlas layout proof.",
+  "reviewer": "zoom_critic, independent capacity admission and reproducibility review",
+  "decision_owner": "JC",
+  "decision": "Technical admission recommended. Record the capacity adoption separately from this measurement receipt.",
+  "source_basis": "c450efc3dce16ba1a8fb74aa28d7a9facced8652",
+  "branch": "main",
+  "worktree_state": "dirty with separately scoped undertaking zoom work",
+  "sets": {
+    "frozen_bases": [
+      {
+        "feature_id": "ONO-035",
+        "bytes": 65536,
+        "rom_sha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+        "noi_sha256": "196e39d9d11bd9eec983f57d1296c58921eb9252e832735e3dba1424f9cd8260"
+      },
+      {
+        "feature_id": "ONO-039",
+        "bytes": 131072,
+        "rom_sha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+        "noi_sha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed"
+      }
+    ],
+    "loaded_native_scratch": {
+      "rom_sha256": "1aa60e2f722664e450080edcec8f9cfdc55915fd65281381880ba5717b016548",
+      "noi_sha256": "95cb6aa6d8fe9f532e7ac4ed00fd2e91ccba45082c49aa314711ebd3cf7adfa7",
+      "map_sha256": "5d61b2d64244d50b719e89a7edf77b299319f395746a943451311fa951f757a0"
+    },
+    "cold_native_scratch": {
+      "rom_sha256": "788aa396c28077038ac43368101fa67fdbc3903de968a091cbdd62ca01dcb7c0",
+      "noi_sha256": "a8d54addf987079c022ade7c396061121a1b1ff341a809259c67a9179ff34725"
+    },
+    "full_layout_probe": {
+      "rom_sha256": "3a840a90b2340c7800eabe0a2c99847a3e0a66d287e5396189987621323cc2e5",
+      "noi_sha256": "512b26365bb99549720a1e64a404a33ef1d7ca8261c44afc1a4ac0eea51d6fda",
+      "map_sha256": "d6ba2c251904bf8ebe2c4b8668ec1081daecfb214e2c41cf47fedf1322b7bb00"
+    }
+  },
+  "observed": {
+    "first_visible_response_max_lcd_frames": 5,
+    "native_settled_captures": 20,
+    "native_transition_captures": 2,
+    "cold_replay_matched_checkpoints": 22,
+    "steady_tick_p95_lcd_frames": {
+      "detail_steady": 17,
+      "overview_steady": 17
+    },
+    "pan_settle_max_lcd_frames": 5,
+    "warm_switch_settle_max_lcd_frames": 14,
+    "warm_jump_settle_max_lcd_frames": 10,
+    "panel_settle_max_lcd_frames": 5,
+    "explicit_scratch_reseed_settle_lcd_frames": 27,
+    "peak_live_writes_per_lcd_frame": 504,
+    "peak_pending_map_entries": 320,
+    "unsafe_writes": 0,
+    "vblank_completion_overruns": 0,
+    "cold_authored_patterns": 320,
+    "cold_authored_pattern_vblanks": 16,
+    "strip_authored_patterns": 32,
+    "strip_authored_pattern_vblanks": 2,
+    "peak_cold_pattern_bytes_per_vblank": 320,
+    "minimum_cold_pattern_vblank_headroom_dots": 262,
+    "peak_oam": 18,
+    "peak_oam_per_scanline": 10,
+    "scratch_fixed_wram_free_bytes": 199,
+    "full_link_fixed_wram_free_bytes": 99,
+    "stack_margin_after_reserved_workspace_bytes": 1350,
+    "full_link_patterns": 1584,
+    "full_link_bank_free_bytes": [
+      2271,
+      777,
+      4339,
+      809,
+      497,
+      2784,
+      1326,
+      2519
+    ]
+  },
+  "proposed_production_limits": {
+    "first_visible_response_lcd_frames": 6,
+    "steady_tick_p95_lcd_frames": 24,
+    "ordinary_pan_settled_lcd_frames": 8,
+    "cold_mode_or_jump_settled_lcd_frames": 28,
+    "ordinary_pan_new_patterns": 32,
+    "max_visible_bg_patterns": 320,
+    "available_bg_pattern_slots": 350,
+    "per_frame_oam": 40,
+    "per_scanline_oam": 10,
+    "wram_bank_1_workspace_end_exclusive": "0xDA00"
+  },
+  "remaining_integration_work": [
+    "The full 1,584-pattern ROM meets bank allocation and rebuild reproducibility. Its control, scheduling, packed renderer and timing are separate integration and qualification work.",
+    "The 320-pattern cold and 32-pattern strip measurements used prepared map data and isolated VBlank work. Do not add that burst to overlapping map, palette and DMA work without exact-candidate validation.",
+    "Synthetic loaded freight and threats reuse the original simulation scheduler and allow sustained pressure. Organic paid construction, exact canonical equivalence, and physical Chromatic work have their own gates."
+  ],
+  "reproduce": [
+    "python3 mine/probes/zoom/build.py",
+    "\"$HOME/Library/Application Support/modretro-chromatic/toolchain/.local/pyboy-venv/bin/python\" mine/probes/zoom/verify.py --expected-sha256 1aa60e2f722664e450080edcec8f9cfdc55915fd65281381880ba5717b016548 --expected-noi-sha256 95cb6aa6d8fe9f532e7ac4ed00fd2e91ccba45082c49aa314711ebd3cf7adfa7",
+    "\"$HOME/Library/Application Support/modretro-chromatic/toolchain/.local/pyboy-venv/bin/python\" mine/probes/zoom/cold.py",
+    "python3 mine/probes/zoom/account.py"
+  ],
+  "contract": "references/undertaking-zoom/capacity/README.md",
+  "evidence_sha256": {
+    "01-overview.png": "b1f20bf258bbc8eecd1d8be62b91129744428e6d8235f3c70cdce80554bff509",
+    "02-detail-loaded-crowding.png": "1cff5cac0137971eef61899d5992041c439407e75bda4d14217538e03779f255",
+    "03-detail-panel-overlap.png": "06b3cfa099faf95024369d1ea6f4969e6bde640a311ec79d3c3b9bc119efea7a",
+    "04-detail-panel-restored.png": "596758cf408dc32a5440c3549188dcf22d561f5dcaaf5358a2050462a513c364",
+    "05-detail-before-dirty.png": "596758cf408dc32a5440c3549188dcf22d561f5dcaaf5358a2050462a513c364",
+    "06-detail-dirty-site.png": "7df427d6ec974ff1595fe56067842f54187d135fb200ed1343a958c49dcb5979",
+    "07-detail-reseed.png": "3c001d072471a5eedfd5695b698fa75eb81ed754134f13d0aa7efe3344b95ea0",
+    "08-horizontal-partial-wrap.png": "3c125634d22a91907367125bcc8edfcae49ccbad0042cedddd2878ceb7d5a42a",
+    "09-before-diagonal-wrap.png": "7e93291584fb87f8225ad4b07e82e34326a4f5b8cb66d90221a975ad2e6c1c70",
+    "10-diagonal-wrap.png": "5738b2a5b15981b0511bbfb00db5777c9dfc417d251c5e8bb00ecea9dd967350",
+    "11-fast-reversals.png": "f73409cc15afac4cc44e49e630953c6a51b1ea12c77f41a9aa4012dbf76db978",
+    "12-jump-to-bedrock.png": "d3b48c1256eb126bb54b4ecf82364ef35686c20a50b02bafa9abc8cbce2d3201",
+    "13-overview-fallback.png": "969c661cc979e8bd222d0959498f6a56cfb0e9984c4e0e040988abc41c8631d5",
+    "14-detail-after-fallback.png": "d3b48c1256eb126bb54b4ecf82364ef35686c20a50b02bafa9abc8cbce2d3201",
+    "15-jump-to-surface.png": "492b47dc391817e8f8646bdadd731e57283d6498203fbef73c1c514d30b23089",
+    "16-overview-normal-exit.png": "3ad225010e3733b36c95c3195fca94848049724cadd56228c947d93effa9438f",
+    "17-preparing-detail.png": "36808259addc5c553916b8b78a3c0fc3b4506c85704572e5977e7e23a241da71",
+    "18-overview-restored-caption.png": "2819a10263bc02f8c6fe4a9ea2bb6b19509eb1378b4b36d1420630a565a000b5",
+    "19-detail-surface-phase-1.png": "f4fdf9b1b769dd6865445325a19fa63f0e268d00fc78327e085aa726026388f1",
+    "20-detail-surface-phase-2.png": "a3bdb2eb2daf87cfc1ad75b1eaac328ca6761be8061d0890e3054d32bde39986",
+    "21-detail-surface-phase-3.png": "3160dcd0f7e9808b522303fe18ec57ab59c39533593d14370b0bf22f49e7febd",
+    "22-detail-panel-during-switch.png": "812921a8a36e8bb2c5dcffd633c0f31016834fbeccc2b131143843258d19256b",
+    "cold-masked.png": "dd772c2cfbc2d0bd5ffef4d4c3a47e451a9e01c3f137eea5c28a5616a4daac30",
+    "cold-measurements.json": "de5f943ec621ca7731abc40b77ca4b958fd000886eec401bbe9f34d56ef93fa6",
+    "cold-settled.png": "a9f16a21f72315fbf6607caac94f47fc1940e6439cd5f18689e734307f424cc5",
+    "cold-strip-pending.png": "6f4e73e6fb658a53b42c9cf8d711b47908e0d5c650919f7cfdb1b93c90e20bde",
+    "cold-strip.png": "d15bf97f0ec7b90f200830c16f6f703052cf01d22be9e70d3947445993581883",
+    "cold-trace.json.gz": "358b4550d7857353976b31b6960f0a157fe9918818694c6ad654cf3aeed7a073",
+    "cold.gbc": "788aa396c28077038ac43368101fa67fdbc3903de968a091cbdd62ca01dcb7c0",
+    "cold.map": "5ae677f66000ad8d2c1b5acbba321453ab751d00b0e93d989a1514d9845a4a57",
+    "cold.noi": "a8d54addf987079c022ade7c396061121a1b1ff341a809259c67a9179ff34725",
+    "full-layout/link-inputs.tar.gz": "42775c68882827c7d894be809197575734f84b3d88307ea69a0507398e782d23",
+    "full-layout/ono-sendai-mine.gbc": "3a840a90b2340c7800eabe0a2c99847a3e0a66d287e5396189987621323cc2e5",
+    "full-layout/ono-sendai-mine.map": "d6ba2c251904bf8ebe2c4b8668ec1081daecfb214e2c41cf47fedf1322b7bb00",
+    "full-layout/ono-sendai-mine.noi": "512b26365bb99549720a1e64a404a33ef1d7ca8261c44afc1a4ac0eea51d6fda",
+    "full-layout/rom-identity.json": "f81289267e77eabd0c6702d2f9786cddf13290d4580bb71260e6d0de203724f7",
+    "identity.json": "2f49b8f522dfc4834905c17ce2cae15b3e187fe9d5f6721f613050864cd90970",
+    "native-raw.json": "43e5a25d7c467efe9944e5034a65dee15f0b4cebd65b18e157ad1ee070ea713a",
+    "native-results.json": "eb3bd77643b66282fdbf0cd827b3376bf9cd145e0c4810c9eee476fdb6e6bbcd",
+    "zoom-capacity.gbc": "1aa60e2f722664e450080edcec8f9cfdc55915fd65281381880ba5717b016548",
+    "zoom-capacity.map": "5d61b2d64244d50b719e89a7edf77b299319f395746a943451311fa951f757a0",
+    "zoom-capacity.noi": "95cb6aa6d8fe9f532e7ac4ed00fd2e91ccba45082c49aa314711ebd3cf7adfa7"
+  }
+}

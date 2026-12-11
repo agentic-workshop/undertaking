@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-10T23:11:58.556411Z
+updated_at: 2026-12-11T06:11:46.287404Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -1564,7 +1564,7 @@ features:
   program: project-ono-sendai
 - id: ONO-040
   title: Prove native capacity for the detail view
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-035
@@ -1589,16 +1589,20 @@ features:
   feature_packet_path: FEATURES/ONO-040-prove-native-capacity-for-the-detail-view.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/capacity/identity.json
+  status_updated_at: 2026-12-11T05:14:31.740872Z
+  status_source: ship
+  status_reviewer: zoom_critic, independent capacity and identity review
   lane: zoom-capacity
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:04.218152Z
 - id: ONO-041
   title: Design detailed mine art across every family
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-035
@@ -1622,16 +1626,20 @@ features:
   feature_packet_path: FEATURES/ONO-041-design-detailed-mine-art-across-every-family.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/ONO-041.json
+  status_updated_at: 2026-12-11T05:02:37.661000Z
+  status_source: ship
+  status_reviewer: zoom_critic, independent design QA
   lane: zoom-art-design
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:04.545179Z
 - id: ONO-042
   title: Stream the projected mine on both native camera axes
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-040
@@ -1659,16 +1667,20 @@ features:
   feature_packet_path: FEATURES/ONO-042-stream-the-projected-mine-on-both-native-camera-axes.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/renderer/README.md
+  status_updated_at: 2026-12-11T05:37:18.408351Z
+  status_source: ship
+  status_reviewer: Independent zoom reviewer (zoom_critic), renderer code and 64-latch host fixture
   lane: zoom-native-renderer
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:04.867080Z
 - id: ONO-043
   title: Model zoom selection navigation and settled readback
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-040
@@ -1698,16 +1710,20 @@ features:
   feature_packet_path: FEATURES/ONO-043-model-zoom-selection-navigation-and-settled-readback.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/model/controller/result.json
+  status_updated_at: 2026-12-11T05:17:13.755888Z
+  status_source: ship
+  status_reviewer: zoom_critic, independent state model and controls QA
   lane: zoom-controls-and-model
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:05.187727Z
 - id: ONO-044
   title: Author and export the detailed mine atlas
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-040
@@ -1737,16 +1753,20 @@ features:
   feature_packet_path: FEATURES/ONO-044-author-and-export-the-detailed-mine-atlas.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/art/ONO-044.json
+  status_updated_at: 2026-12-11T05:27:05.471807Z
+  status_source: ship
+  status_reviewer: zoom_critic, independent native atlas review
   lane: zoom-production-art
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:05.505827Z
 - id: ONO-045
   title: Integrate both native views with the Undertaking cartridge
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-039
@@ -1797,16 +1817,20 @@ features:
   feature_packet_path: FEATURES/ONO-045-integrate-both-native-views-with-the-undertaking-cartridge.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/integration/ONO-045.json
+  status_updated_at: 2026-12-11T06:09:31.791974Z
+  status_source: ship
+  status_reviewer: zoom_link and Codex, clean build reproduction, integration and coverage review
   lane: zoom-integration
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:05.829405Z
 - id: ONO-046
   title: Qualify zoom visuals state equivalence and hardware budgets
-  status: proposal
+  status: completed
   priority: P2
   depends_on:
   - ONO-045
@@ -1828,13 +1852,17 @@ features:
   feature_packet_path: FEATURES/ONO-046-qualify-zoom-visuals-state-equivalence-and-hardware-budgets.md
   satisfies_gates:
   - MINE-ZOOM
-  evidence_refs: []
-  status_updated_at: null
-  status_source: null
-  status_reviewer: null
+  evidence_refs:
+  - acceptance/undertaking-zoom/ONO-046.json
+  status_updated_at: 2026-12-11T06:11:46.287265Z
+  status_source: ship
+  status_reviewer: zoom_native, zoom_critic, zoom_browser and Codex, independent exact-ROM qualification
   lane: zoom-independent-qualification
   pillar: undertaking-zoom
   program: project-ono-sendai
+  proposal_resolution: approved
+  proposal_review_rationale: JC requested implementation of the new Notespike pieces after the seven-packet zoom backlog was delivered.
+  proposal_reviewed_at: 2026-12-11T04:51:06.151083Z
 - id: ONO-047
   title: Program the Undertaking opening cartridge in Player 01
   status: completed

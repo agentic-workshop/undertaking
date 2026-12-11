@@ -1,6 +1,6 @@
 # ONO-045 Integrate both native views with the Undertaking cartridge
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -71,4 +71,4 @@ Run make -C mine qualify and the documented art, paired gameplay, zoom timing, w
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/integration/ONO-045.json

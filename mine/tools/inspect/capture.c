@@ -11,6 +11,7 @@
 #include "settlement.h"
 #include "sim.h"
 #include "ui.h"
+#include "zoom_controls.h"
 
 enum { TILE_PIXELS = 8 };
 
@@ -74,6 +75,37 @@ static void instance(const char *key, uint8_t machine, uint8_t state)
     value("state", state);
 }
 
+static uint16_t displayed_word(uint8_t offset)
+{
+    return (uint16_t)mine_zoom_telemetry[offset] |
+           ((uint16_t)mine_zoom_telemetry[offset + 1u] << 8);
+}
+
+static void snapshot_zoom(void)
+{
+    instance("zoom", MINE_FSM_ZOOM, mine_zoom_state);
+    value("settled", mine_frame_settled);
+    value("last_displayed_state", mine_zoom_telemetry[MINE_ZOOM_READ_STATE]);
+    value("schema", mine_zoom_telemetry[MINE_ZOOM_READ_VERSION]);
+    value("scale", mine_zoom_telemetry[MINE_ZOOM_READ_SCALE]);
+    value("camera_x_pixels", displayed_word(MINE_ZOOM_READ_CAMERA_X));
+    value("camera_y_pixels", displayed_word(MINE_ZOOM_READ_CAMERA_Y));
+    value("scx", mine_zoom_telemetry[MINE_ZOOM_READ_SCX]);
+    value("scy", mine_zoom_telemetry[MINE_ZOOM_READ_SCY]);
+    value("reticle_x", mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_X]);
+    value("reticle_y", mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_Y]);
+    value("hud_y", mine_zoom_telemetry[MINE_ZOOM_READ_HUD_Y]);
+    value("panel_phase", mine_zoom_telemetry[MINE_ZOOM_READ_PANEL]);
+    value("tick", displayed_word(MINE_ZOOM_READ_TICK));
+    value("generation", mine_zoom_telemetry[MINE_ZOOM_READ_GENERATION]);
+    value("failure", mine_zoom_telemetry[MINE_ZOOM_READ_FAILURE]);
+    value("requested_scale", mine_zoom_request.scale);
+    value("requested_x_tiles", mine_zoom_request.x_tiles);
+    value("requested_y_tiles", mine_zoom_request.y_tiles);
+    value("request_serial", mine_zoom_request.serial);
+    putchar('\n');
+}
+
 static void snapshot_world(const SimState *sim, uint32_t session)
 {
     fputs("snapshot", stdout);
@@ -111,7 +143,11 @@ static void snapshot_world(const SimState *sim, uint32_t session)
     FIELD(sim, truck_tier);
     value("shaft_bottom", world_shaft_bottom());
     value("settlement_stage", settlement_stage);
-    value("surface_visible", mine_view_scroll <= WORLD_SURFACE_Y);
+    {
+        uint8_t scale = mine_zoom_telemetry[MINE_ZOOM_READ_SCALE];
+        value("surface_visible", scale &&
+              displayed_word(MINE_ZOOM_READ_CAMERA_Y) < (WORLD_SURFACE_Y + 1u) * TILE_PIXELS * scale);
+    }
     putchar('\n');
 }
 
@@ -322,10 +358,12 @@ int main(int argc, char **argv)
     render_init();
     render_frame();
     hal_enable();
+    game_observe_view();
     const SimState *sim = sim_state();
     size_t next_input = 0;
     uint32_t session = 1;
-    while ((by_tick ? sim->tick : fake_gbdk.frames) < stop) {
+    while ((by_tick ? sim->tick : fake_gbdk.frames) < stop ||
+           (by_tick && !mine_frame_settled)) {
         if (fake_gbdk.frames == UINT32_MAX) {
             fputs("Reached the host frame counter limit\n", stderr);
             free(inputs);
@@ -333,7 +371,7 @@ int main(int argc, char **argv)
         }
         const uint32_t frame = fake_gbdk.frames + 1u;
         while (next_input < input_count && inputs[next_input].last < frame) ++next_input;
-        if (by_tick && next_input == input_count && ui_paused()) {
+        if (by_tick && sim->tick < stop && next_input == input_count && ui_paused()) {
             fprintf(stderr, "Simulation held at tick %u after the last scripted input. "
                     "Capture a frame or supply an input that resumes the field.\n", (unsigned)sim->tick);
             free(inputs);
@@ -343,6 +381,11 @@ int main(int argc, char **argv)
                         ? inputs[next_input].pad : 0;
         const uint8_t previous_session = ui.session;
         game_frame();
+        if (by_tick && sim->tick > stop) {
+            fprintf(stderr, "No settled observation for tick %" PRIu32 "\n", stop);
+            free(inputs);
+            return EXIT_FAILURE;
+        }
         if (previous_session != ui.session) {
             ++session;
             memset(&construction, 0, sizeof construction);
@@ -353,6 +396,7 @@ int main(int argc, char **argv)
 
     snapshot_world(sim, session);
     snapshot_ui(sim);
+    snapshot_zoom();
     snapshot_panel();
     snapshot_freight(sim);
     snapshot_equipment(sim);

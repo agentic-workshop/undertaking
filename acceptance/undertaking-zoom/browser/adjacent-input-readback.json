@@ -1,0 +1,376 @@
+{
+  "result": "pass",
+  "engine": "Binjgb WebAssembly",
+  "method": "A and B sent as successive non-overlapping one-LCD keyboard pulses in a 3\u00d7 field. A breakpoint at the linked GBDK joypad routine return reads the sampled register A and the caller without writing cartridge memory. A is bit 4 and B is bit 5.",
+  "verdict": "In the traced browser runs all sampled B inputs closed Site Orders. The remaining menus followed a B pulse entirely between native polls.",
+  "versions": [
+    {
+      "romSha256": "34bec8153360dd6a4c73afc7387a42cf32c63a899697154397bc4a0e6b386489",
+      "noiSha256": "321adbbd0784cff3662a28b56f6a421749c1642af8f9dcb4d6cd7ede44cae193",
+      "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+      "nativeReplaySha256": "eb1f6c8e2282e5ccaa3e9958770419a00be85ff8f32c533d540c8c6ef7fd2749",
+      "untracedTrials": 80,
+      "untracedRemainingOpen": 7,
+      "tracedTrials": 18,
+      "tracedUnsampledBWithMenuOpen": 3,
+      "tracedSampledBWithMenuOpen": 0,
+      "representatives": [
+        {
+          "depth": 4,
+          "phase": 0,
+          "tick": 0,
+          "nativeClocks": [
+            70226,
+            70224
+          ],
+          "polls": [
+            {
+              "afterStart": 47940,
+              "pad": 16,
+              "caller": 1986
+            }
+          ],
+          "interaction": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "failed": true,
+          "aSampled": true,
+          "bSampled": false
+        },
+        {
+          "depth": 4,
+          "phase": 1,
+          "tick": 1,
+          "nativeClocks": [
+            70224,
+            70226
+          ],
+          "polls": [
+            {
+              "afterStart": 47954,
+              "pad": 16,
+              "caller": 1986
+            },
+            {
+              "afterStart": 122782,
+              "pad": 32,
+              "caller": 1986
+            },
+            {
+              "afterStart": 193006,
+              "pad": 0,
+              "caller": 1986
+            },
+            {
+              "afterStart": 194314,
+              "pad": 0,
+              "caller": 31946
+            }
+          ],
+          "interaction": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failed": false,
+          "aSampled": true,
+          "bSampled": true
+        },
+        {
+          "depth": 8,
+          "phase": 0,
+          "tick": 65,
+          "nativeClocks": [
+            70214,
+            70226
+          ],
+          "polls": [
+            {
+              "afterStart": 49278,
+              "pad": 16,
+              "caller": 1986
+            },
+            {
+              "afterStart": 188392,
+              "pad": 0,
+              "caller": 1986
+            }
+          ],
+          "interaction": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "failed": true,
+          "aSampled": true,
+          "bSampled": false
+        },
+        {
+          "depth": 8,
+          "phase": 1,
+          "tick": 65,
+          "nativeClocks": [
+            70224,
+            70226
+          ],
+          "polls": [
+            {
+              "afterStart": 47954,
+              "pad": 16,
+              "caller": 1986
+            },
+            {
+              "afterStart": 122782,
+              "pad": 32,
+              "caller": 1986
+            },
+            {
+              "afterStart": 193006,
+              "pad": 0,
+              "caller": 1986
+            }
+          ],
+          "interaction": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failed": false,
+          "aSampled": true,
+          "bSampled": true
+        }
+      ],
+      "memoryWrites": 0
+    },
+    {
+      "romSha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+      "noiSha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+      "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+      "nativeReplaySha256": "f0ab79b41ae6b5075fbe71d76f24ab988ee7ae32272e56d8c8f0befc87911c27",
+      "untracedTrials": 80,
+      "untracedRemainingOpen": 7,
+      "tracedTrials": 18,
+      "tracedUnsampledBWithMenuOpen": 3,
+      "tracedSampledBWithMenuOpen": 0,
+      "representatives": [
+        {
+          "depth": 4,
+          "phase": 0,
+          "tick": 0,
+          "nativeClocks": [
+            70224,
+            70226
+          ],
+          "polls": [
+            {
+              "afterStart": 47910,
+              "pad": 16,
+              "caller": 1976
+            }
+          ],
+          "interaction": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "failed": true,
+          "aSampled": true,
+          "bSampled": false
+        },
+        {
+          "depth": 4,
+          "phase": 1,
+          "tick": 1,
+          "nativeClocks": [
+            70224,
+            70228
+          ],
+          "polls": [
+            {
+              "afterStart": 47924,
+              "pad": 16,
+              "caller": 1976
+            },
+            {
+              "afterStart": 122752,
+              "pad": 32,
+              "caller": 1976
+            },
+            {
+              "afterStart": 192976,
+              "pad": 0,
+              "caller": 1976
+            },
+            {
+              "afterStart": 194292,
+              "pad": 0,
+              "caller": 31946
+            }
+          ],
+          "interaction": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failed": false,
+          "aSampled": true,
+          "bSampled": true
+        },
+        {
+          "depth": 8,
+          "phase": 0,
+          "tick": 65,
+          "nativeClocks": [
+            70224,
+            70222
+          ],
+          "polls": [
+            {
+              "afterStart": 49256,
+              "pad": 16,
+              "caller": 1976
+            },
+            {
+              "afterStart": 188370,
+              "pad": 0,
+              "caller": 1976
+            }
+          ],
+          "interaction": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "failed": true,
+          "aSampled": true,
+          "bSampled": false
+        },
+        {
+          "depth": 8,
+          "phase": 1,
+          "tick": 65,
+          "nativeClocks": [
+            70226,
+            70222
+          ],
+          "polls": [
+            {
+              "afterStart": 47924,
+              "pad": 16,
+              "caller": 1976
+            },
+            {
+              "afterStart": 122752,
+              "pad": 32,
+              "caller": 1976
+            },
+            {
+              "afterStart": 192976,
+              "pad": 0,
+              "caller": 1976
+            }
+          ],
+          "interaction": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "failed": false,
+          "aSampled": true,
+          "bSampled": true
+        }
+      ],
+      "memoryWrites": 0
+    }
+  ]
+}

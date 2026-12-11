@@ -24,10 +24,14 @@ export const undertakingReplay = {
   ...panelReplay,
   acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/undertaking-opening",
 };
+export const zoomReplay = {
+  rom: process.env.MINE_PREVIEW_REPLAY_ROM ?? "acceptance/undertaking-zoom/cartridge/ono-sendai-mine.gbc",
+  acceptance: process.env.MINE_PREVIEW_REPLAY_ACCEPTANCE ?? "acceptance/undertaking-zoom",
+};
 const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
 
 export function acceptanceForDigest(sha256) {
-  for (const acceptance of ["acceptance/undertaking-opening", "acceptance/mine-field-guide",
+  for (const acceptance of ["acceptance/undertaking-zoom", "acceptance/undertaking-opening", "acceptance/mine-field-guide",
     "acceptance/mine-enrichment", "acceptance/mine-panels"]) {
     try {
       const record = JSON.parse(readFileSync(resolve(project, acceptance, "integration/native-replay.json"), "utf8"));
@@ -464,6 +468,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
     let memoryWrites = 0;
     let runCalls = 0;
     const frameOam = new Map();
+    const frameRegisters = new Map();
     const originalWrite = emulator.module._emulator_write_mem;
     const originalRun = emulator.module._emulator_run_until_f64;
     emulator.module._emulator_write_mem = (...args) => {
@@ -478,8 +483,15 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
         const [handle] = args;
         const bytes = Array.from({ length: 160 }, (_, offset) =>
           emulator.module._emulator_read_mem(handle, 0xfe00 + offset));
+        const registers = [0xff43, 0xff42, 0xff4b, 0xff4a, 0xff40].map(address =>
+          emulator.module._emulator_read_mem(handle, address));
         frameOam.set(emulator.ticks, bytes);
-        if (frameOam.size > 32) frameOam.delete(frameOam.keys().next().value);
+        frameRegisters.set(emulator.ticks, registers);
+        if (frameOam.size > 32) {
+          const oldest = frameOam.keys().next().value;
+          frameOam.delete(oldest);
+          frameRegisters.delete(oldest);
+        }
       }
       return result;
     };
@@ -518,7 +530,7 @@ export async function withReplay(url, run, { allowTelemetryLoss = false, capture
 
     return await run({ boot, click, key, tap, until, advanceFrame, document,
       emulator, hashes, snapshots, states, errors, holds, handoffs, resizeObservers, current, tracked,
-      symbol, read, readWord, digest, frameOam, frame: () => frame, memoryWrites: () => memoryWrites,
+      symbol, read, readWord, digest, frameOam, frameRegisters, frame: () => frame, memoryWrites: () => memoryWrites,
       runCalls: () => runCalls });
   } finally {
     for (const id of timers) clearTimeout(id);

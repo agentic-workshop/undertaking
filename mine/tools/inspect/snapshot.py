@@ -15,7 +15,7 @@ import tempfile
 MINE = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
-from fsm_graph import DEFINITION, SETTLEMENT, load_definition, require, settlement_projection, trace_matches  # noqa: E402
+from fsm_graph import DEFINITION, SETTLEMENT, load_definition, read_definition, require, settlement_projection, trace_matches  # noqa: E402
 
 # GBDK joypad bits, in the same order as the public masks in ui.h.
 BUTTONS = {name: 1 << bit for bit, name in enumerate(
@@ -105,7 +105,7 @@ def state_record(machines, fields):
 
 def enrich(model, settlement, source, definition_hash, requested, inputs):
     snapshot = {
-        "schema_version": 2,
+        "schema_version": 3,
         "definition_sha256": definition_hash,
         "requested": requested,
         "input": inputs,
@@ -217,6 +217,19 @@ def render(model, snapshot, definition_link):
                                   f"{fields['tick']} via `{attempt['transition']}`.", "",
                               f"{quote} · Cash before order {fields['cash_before']} · "
                               f"Shaft bottom before order {fields['shaft_bottom_before']}"))
+            if machine.id == "MINE_FSM_ZOOM":
+                fields = rows[0][1]["fields"]
+                if not fields["settled"]:
+                    lines.extend(("", "A display update is pending. The following projection "
+                                      "describes the last settled presentation."))
+                if fields["scale"]:
+                    lines.extend(("", f"The {fields['scale']}× field starts at world pixel "
+                                      f"({fields['camera_x_pixels']}, {fields['camera_y_pixels']}). "
+                                      f"The reticle marks site ({fields['reticle_x']}, {fields['reticle_y']})."))
+                else:
+                    lines.extend(("", "The handheld is displaying a full-screen page."))
+                lines.extend(("", f"Displayed generation {fields['generation']} · Tick {fields['tick']} · "
+                                  f"SCX {fields['scx']} · SCY {fields['scy']}"))
             if machine.id == PANEL:
                 _, row = rows[0]
                 fields = row["fields"]
@@ -257,7 +270,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=number, required=True, help="initial mine seed, decimal or 0x hex")
     stop = parser.add_mutually_exclusive_group(required=True)
-    stop.add_argument("--tick", type=number, help="stop at the first frame that reaches this simulation tick")
+    stop.add_argument("--tick", type=number, help="stop at the first settled frame of this simulation tick")
     stop.add_argument("--frame", type=number, help="stop after this many game frames, including held frames")
     parser.add_argument("--input", type=input_interval, action="append", default=[],
                         metavar="FRAME:BUTTON[+BUTTON][:FRAMES]", help="hold buttons over a 1-based frame interval")
@@ -278,13 +291,13 @@ def main():
 
     unit, target = ("tick", args.tick) if args.tick is not None else ("frame", args.frame)
     try:
-        definition = DEFINITION.read_bytes()
+        definition = read_definition().encode("utf-8")
         model = load_definition(definition.decode("utf-8"))
         settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
         raw, sources = capture(args.seed, unit, target, inputs)
         requested = {"initial_seed": args.seed, unit: target}
         definition_hash = hashlib.sha256(definition).hexdigest()
-        require(sources["src/fsm.def"] == definition_hash, "model definition changed before capture")
+        require(definition == read_definition().encode("utf-8"), "model definition changed before capture")
         require(sources["src/settlement.h"] == settlement["source_sha256"], "settlement definition changed before capture")
         result = enrich(model, settlement, raw, definition_hash, requested, inputs)
         result["sources_sha256"] = sources

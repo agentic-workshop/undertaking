@@ -1,0 +1,2582 @@
+{
+  "method": "VBlank-only CPU writes at CGB double speed. Every VRAM store after setup was hooked at its actual SM83 opcode.",
+  "scope": "Standalone cold capacity. Both field maps and fixed HUD are preprepared during LCD-off setup. The assembled renderer and simulation are measured by the companion candidate.",
+  "toolchain": {
+    "gbdk_version": "450",
+    "python": "3.13.12",
+    "pyboy": "2.7.0",
+    "sha256": {
+      "bin/lcc": "c610f19ea2c602127c1c23b45f57d15048d7600c40e194bc1b209a2145d57d01",
+      "bin/sdcc": "ce64cb8eaed3d1aea57ca6590a776309414907405076b4d5ac18b427e38435f7",
+      "bin/sdasgb": "55dbae106c4473ed811d97740bedc42d66e62fd17b9d48f5e4299c01a31366eb",
+      "bin/sdldgb": "128a43f5781427194a99415c64fbd18cf9986568dc279e679445b2defa418d9c",
+      "lib/gb/crt0.o": "454b60801079e384fb2480feb540e7a445aec205a8cf026f4df9ad8cb61deb55",
+      "lib/gb/gb.lib": "111265e3f7c3217e3cd80a7330269f654ecefb3786334503555e30e63e960412"
+    }
+  },
+  "sources": {
+    "mine/probes/zoom/cold.c": "d01b7199aacfc69c8064ae79907de9afc83d51344703c1526195b0e8d7c03368",
+    "mine/probes/zoom/cold.py": "6aa39535f0840824ffcb8fcc8103c8f3bebd4663cc30e36bfabe0d043c588692",
+    "references/undertaking-zoom/art-design/geology.json": "550d0a95c7cd5922f441b006921c3d690a98e00cf12502e2d8394e95bbccf552",
+    "references/undertaking-zoom/art-design/plant.json": "906de71c79a39564d081f4ceb3ff9dc3d7d64442a04ba323d3863f1d412adc6d",
+    "references/undertaking-zoom/art-design/settlement.json": "df8286c8021629d07131746b7f8e6d99ecf1fdc8801a3667ccbd86745b055095",
+    "mine/assets/palettes.txt": "50695dfc600a0c16a49bb13094d9c71c1e6d1171d91b4b6cca8c52b1f7d53cc7",
+    "mine/assets/panel-font.txt": "a0fb0e98675f16033c7c33dd7694e3e5f79b98280093f4eb87482522b1b8a0b1"
+  },
+  "generated_source_sha256": {
+    "cold_data.h": "c9190f759fbb75ac630528177af31e6af00cc13e3d4b53e16e9e641023020bca",
+    "cold_data.c": "720802c6e4a74d5da1a1be1732fcc3ae647059a4cd1e9a9a314672642abf1b85",
+    "cold_plan.inc": "a59b295f8ed6dc607e4185d98464ed505dacff2d5ee1c2e36b90fd9703104773"
+  },
+  "artifacts": {
+    "cold.gbc": "788aa396c28077038ac43368101fa67fdbc3903de968a091cbdd62ca01dcb7c0",
+    "cold.noi": "a8d54addf987079c022ade7c396061121a1b1ff341a809259c67a9179ff34725",
+    "cold.map": "5ae677f66000ad8d2c1b5acbba321453ab751d00b0e93d989a1514d9845a4a57",
+    "cold-trace.json.gz": "358b4550d7857353976b31b6960f0a157fe9918818694c6ad654cf3aeed7a073"
+  },
+  "rom_bytes": 131072,
+  "replay": "pyboy-venv/bin/python mine/probes/zoom/cold.py",
+  "art_by_group": {
+    "geology": 107,
+    "plant": 107,
+    "settlement": 106
+  },
+  "authored_sources": [
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "sky_clear",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "sky_stars_0",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "sky_stars_0",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "sky_stars_0",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "sky_stars_1",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "sky_stars_1",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "crane_hook",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "crane_hook",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_a",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "crane_hook",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "crane_hook",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "crane_hook",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "truck_anchor",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "truck_anchor",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_running_0",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "truck_anchor",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_running_0",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "surface_cable",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_running_0",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "shaft_cable_odd",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_running_1",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y01",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_b",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_running_1",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y01",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_exhausted",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y02",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_drill_exhausted",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y02",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_running_0",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y02",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_running_0",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y02",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_running_0",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y02",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_running_1",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_running_1",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_exhausted",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_c",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_heavy_drill_exhausted",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y02",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "shale_d",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y02",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_a",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y02",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_a",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y02",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_a",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y02",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_a",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_firing",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y02",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_b",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_damaged",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y02",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_b",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_damaged",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "slate_b",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_disabled",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "slate_b",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_disabled",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "slate_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_gallery_disabled",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "iron_a",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface_damaged",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "iron_a",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface_damaged",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "iron_a",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface_disabled",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "iron_a",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_boiler_surface_disabled",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "iron_b",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_turret_pad",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "iron_b",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_turret_pad",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "iron_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_turret_pad",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x04y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "iron_b",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_turret_pad",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x04y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "violet_a",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x05y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "violet_a",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "violet_a",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "violet_a",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "violet_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "violet_b",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_capacitor",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "violet_b",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_coupler_left",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "violet_b",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_arc_coupler_left",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x08y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_post",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_a",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x09y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_winch",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_hook",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_hook",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_hook",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_b",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x10y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_left",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_right",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_right",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_crane_jib_right",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x11y03",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_c",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head_cable",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_lift_head_cable",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedding_d",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_armoured_lift_head",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x12y03",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_a",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_armoured_lift_head",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x13y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_a",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_armoured_lift_head",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y03",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_a",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_armoured_lift_head",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y03",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_armoured_lift_head",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y03",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_damaged",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x15y03",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_damaged",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x00y04",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_disabled",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x00y04",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_disabled",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x00y04",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "rock_cap_b",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_disabled",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_disabled",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_exhausted",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_exhausted",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_no_power",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_no_power",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_blocked",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_blocked",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_repair",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x01y04",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "bedrock",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_basic",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_basic",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_basic",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 16,
+      "y": 0
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_fast",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_fast",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 8,
+      "y": 8
+    },
+    {
+      "group": "plant",
+      "role": "plant_shared_rail_fast",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "group": "settlement",
+      "role": "camp_x02y04",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "group": "geology",
+      "role": "loam_a",
+      "x": 16,
+      "y": 8
+    }
+  ],
+  "raw_trace": "cold-trace.json.gz",
+  "timing": {
+    "cold": {
+      "transfer_vblanks": 16,
+      "request_to_publication_tcycles": 2115112,
+      "request_to_publication_lcd_frames": 15.059751651856915,
+      "patterns": 320,
+      "pattern_bytes": 5120,
+      "batches": [
+        {
+          "frame": 77,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 5964984,
+          "first_store_tcycle": 5965504,
+          "last_store_tcycle": 5973464,
+          "last_store_end_dot_upper_bound": 4284,
+          "vblank_dots_remaining_lower_bound": 276
+        },
+        {
+          "frame": 78,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6105428,
+          "first_store_tcycle": 6105820,
+          "last_store_tcycle": 6113780,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 79,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6245888,
+          "first_store_tcycle": 6246280,
+          "last_store_tcycle": 6254240,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 80,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6386312,
+          "first_store_tcycle": 6386704,
+          "last_store_tcycle": 6394664,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 81,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6526772,
+          "first_store_tcycle": 6527164,
+          "last_store_tcycle": 6535124,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 82,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6667232,
+          "first_store_tcycle": 6667624,
+          "last_store_tcycle": 6675584,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 83,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6807656,
+          "first_store_tcycle": 6808048,
+          "last_store_tcycle": 6816008,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 84,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 6948116,
+          "first_store_tcycle": 6948508,
+          "last_store_tcycle": 6956468,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 85,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7088576,
+          "first_store_tcycle": 7088968,
+          "last_store_tcycle": 7096928,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 86,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7229000,
+          "first_store_tcycle": 7229392,
+          "last_store_tcycle": 7237504,
+          "last_store_end_dot_upper_bound": 4296,
+          "vblank_dots_remaining_lower_bound": 264
+        },
+        {
+          "frame": 87,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7369468,
+          "first_store_tcycle": 7369860,
+          "last_store_tcycle": 7377820,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 88,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7509892,
+          "first_store_tcycle": 7510284,
+          "last_store_tcycle": 7518244,
+          "last_store_end_dot_upper_bound": 4220,
+          "vblank_dots_remaining_lower_bound": 340
+        },
+        {
+          "frame": 89,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "0": 224,
+            "1": 96
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7650352,
+          "first_store_tcycle": 7650744,
+          "last_store_tcycle": 7658860,
+          "last_store_end_dot_upper_bound": 4298,
+          "vblank_dots_remaining_lower_bound": 262
+        },
+        {
+          "frame": 90,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "1": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7790788,
+          "first_store_tcycle": 7791184,
+          "last_store_tcycle": 7799144,
+          "last_store_end_dot_upper_bound": 4222,
+          "vblank_dots_remaining_lower_bound": 338
+        },
+        {
+          "frame": 91,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "1": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 7931252,
+          "first_store_tcycle": 7931648,
+          "last_store_tcycle": 7939608,
+          "last_store_end_dot_upper_bound": 4222,
+          "vblank_dots_remaining_lower_bound": 338
+        },
+        {
+          "frame": 92,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "1": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 8071716,
+          "first_store_tcycle": 8072112,
+          "last_store_tcycle": 8080072,
+          "last_store_end_dot_upper_bound": 4222,
+          "vblank_dots_remaining_lower_bound": 338
+        }
+      ]
+    },
+    "strip": {
+      "transfer_vblanks": 2,
+      "request_to_publication_tcycles": 145772,
+      "request_to_publication_lcd_frames": 1.037907268170426,
+      "patterns": 32,
+      "pattern_bytes": 512,
+      "batches": [
+        {
+          "frame": 96,
+          "patterns": 20,
+          "bytes": 320,
+          "banks": {
+            "1": 320
+          },
+          "first_ly": 144,
+          "last_ly": 153,
+          "blank_edge_tcycle": 8633500,
+          "first_store_tcycle": 8633908,
+          "last_store_tcycle": 8641868,
+          "last_store_end_dot_upper_bound": 4228,
+          "vblank_dots_remaining_lower_bound": 332
+        },
+        {
+          "frame": 97,
+          "patterns": 12,
+          "bytes": 192,
+          "banks": {
+            "1": 192
+          },
+          "first_ly": 144,
+          "last_ly": 149,
+          "blank_edge_tcycle": 8773944,
+          "first_store_tcycle": 8774380,
+          "last_store_tcycle": 8779140,
+          "last_store_end_dot_upper_bound": 2642,
+          "vblank_dots_remaining_lower_bound": 1918
+        }
+      ],
+      "retirement_to_publication_lcd_frames": 2.036654135338346
+    }
+  },
+  "protected_slots": {
+    "bg0": [
+      61,
+      62
+    ],
+    "bg1_hud": [
+      128,
+      156
+    ]
+  },
+  "masked_scy": 16,
+  "field_map": "9800",
+  "window_and_mask_map": "9c00",
+  "strip_prepared": {
+    "event": "strip_prepared",
+    "frame": 95,
+    "cycles": 8493272,
+    "ly": 144,
+    "mode": 1,
+    "lcdc": 225,
+    "scx": 0,
+    "scy": 0,
+    "wx": 7,
+    "wy": 128,
+    "key1": 128,
+    "bank": 0,
+    "state": 3,
+    "generation": 1,
+    "batch": 0,
+    "register": "0xff43",
+    "value": 16
+  },
+  "cold_slots_verified_empty": 320,
+  "strip_slots_were_offscreen": 32,
+  "captures": [
+    {
+      "file": "cold-masked.png",
+      "sha256": "dd772c2cfbc2d0bd5ffef4d4c3a47e451a9e01c3f137eea5c28a5616a4daac30",
+      "frame": 75,
+      "cycles": 5693160,
+      "ly": 0,
+      "mode": 2,
+      "lcdc": 233,
+      "scx": 0,
+      "scy": 16,
+      "wx": 7,
+      "wy": 128,
+      "key1": 128,
+      "bank": 0,
+      "state": 0,
+      "generation": 0,
+      "batch": 0,
+      "field_pixels_sha256": "6640154d4bd875afbdc92ba283526429fe923e91a07550b14bb7a8979cb1b3a4",
+      "field_colors": 1,
+      "hud_pixels_sha256": "4d84712023a3eae6608a9e0358516d8c24980b94881a3c5c496ca69a475e72cd",
+      "hud_map_sha256": "39f19635bfd22091d6508adc935c1e2463aa6a1f835083b56386ed58ee3421e9",
+      "hud_patterns_sha256": "b386c0e9877403b37cb2ebaf2c059b4946ebb5e066522784d12d78917244549f"
+    },
+    {
+      "file": "cold-settled.png",
+      "sha256": "a9f16a21f72315fbf6607caac94f47fc1940e6439cd5f18689e734307f424cc5",
+      "frame": 93,
+      "cycles": 8221228,
+      "ly": 0,
+      "mode": 2,
+      "lcdc": 225,
+      "scx": 0,
+      "scy": 0,
+      "wx": 7,
+      "wy": 128,
+      "key1": 128,
+      "bank": 0,
+      "state": 2,
+      "generation": 1,
+      "batch": 16,
+      "field_pixels_sha256": "e4a8e4e2e32e3169462f15da66e4d90bb9d005d45e977afd795f401c5284a9f2",
+      "field_colors": 17,
+      "hud_pixels_sha256": "4d84712023a3eae6608a9e0358516d8c24980b94881a3c5c496ca69a475e72cd",
+      "hud_map_sha256": "39f19635bfd22091d6508adc935c1e2463aa6a1f835083b56386ed58ee3421e9",
+      "hud_patterns_sha256": "b386c0e9877403b37cb2ebaf2c059b4946ebb5e066522784d12d78917244549f"
+    },
+    {
+      "file": "cold-strip-pending.png",
+      "sha256": "6f4e73e6fb658a53b42c9cf8d711b47908e0d5c650919f7cfdb1b93c90e20bde",
+      "frame": 96,
+      "cycles": 8642572,
+      "ly": 0,
+      "mode": 2,
+      "lcdc": 225,
+      "scx": 16,
+      "scy": 0,
+      "wx": 7,
+      "wy": 128,
+      "key1": 128,
+      "bank": 0,
+      "state": 3,
+      "generation": 1,
+      "batch": 1,
+      "field_pixels_sha256": "7c2f011075475f54fc672e41dce63ee0cbf20bff4f281444159f8408c104db48",
+      "field_colors": 17,
+      "hud_pixels_sha256": "4d84712023a3eae6608a9e0358516d8c24980b94881a3c5c496ca69a475e72cd",
+      "hud_map_sha256": "39f19635bfd22091d6508adc935c1e2463aa6a1f835083b56386ed58ee3421e9",
+      "hud_patterns_sha256": "b386c0e9877403b37cb2ebaf2c059b4946ebb5e066522784d12d78917244549f"
+    },
+    {
+      "file": "cold-strip.png",
+      "sha256": "d15bf97f0ec7b90f200830c16f6f703052cf01d22be9e70d3947445993581883",
+      "frame": 98,
+      "cycles": 8923472,
+      "ly": 0,
+      "mode": 2,
+      "lcdc": 225,
+      "scx": 32,
+      "scy": 0,
+      "wx": 7,
+      "wy": 128,
+      "key1": 128,
+      "bank": 0,
+      "state": 4,
+      "generation": 2,
+      "batch": 2,
+      "field_pixels_sha256": "e229c2487dc622fa4d6d3c56caf19a0e2d5dd18a24515e68c0459d6e02370518",
+      "field_colors": 19,
+      "hud_pixels_sha256": "4d84712023a3eae6608a9e0358516d8c24980b94881a3c5c496ca69a475e72cd",
+      "hud_map_sha256": "39f19635bfd22091d6508adc935c1e2463aa6a1f835083b56386ed58ee3421e9",
+      "hud_patterns_sha256": "b386c0e9877403b37cb2ebaf2c059b4946ebb5e066522784d12d78917244549f"
+    }
+  ],
+  "hud_constant": true,
+  "cold_and_strip_raster_match": true,
+  "stack_low_at_store": 57334
+}

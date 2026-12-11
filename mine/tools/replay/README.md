@@ -53,3 +53,30 @@ The enrichment cartridge adds five cold-boot replays under `build/playtest/featu
 For one enrichment fixture, call `enrichment.py --expected-sha256 <sha256> --feature <name> --out <directory>` using the same PyBoy interpreter. Without `--feature`, it runs all five fixtures. To check a saved qualification directory against its cartridge use `playtest.py --rom <cartridge> --evidence <directory> --check-existing`.
 
 The Undertaking build adds two probes. `undertaking.py` covers both title choices, both reader paths, page turns, reader exits, and the first active shift. `undertaking_sky.py` follows the native sky and wildlife through their animation. The full qualification writes their receipts, independently replayed pad inputs, and LCD captures to `build/playtest/features/undertaking/` and `build/playtest/features/undertaking-sky/`.
+## Zoom qualification
+
+Run `make zoom-playtest` from the mine directory to exercise the four dedicated native zoom probes. Each run uses the current ROM and its matching symbols, checks the admitted 8-frame pan and 28-frame mode-switch limits, and writes a fresh evidence directory under `build/playtest/`. `make qualify` also runs the overview regression suite on that cartridge. To rerun a frozen artifact, pass its ROM and symbol hashes with the same timing limits.
+
+```sh
+replay_python="$HOME/Library/Application Support/modretro-chromatic/toolchain/.local/pyboy-venv/bin/python"
+"$replay_python" mine/tools/replay/playtest.py --rom "$rom" --evidence "$out/regression"
+"$replay_python" mine/tools/replay/zoom_pad.py --rom "$rom" \
+  --expected-sha256 "$rom_sha256" --expected-noi-sha256 "$noi_sha256" \
+  --switch-budget "$switch_budget" --pan-budget "$pan_budget" --out "$out/pad"
+"$replay_python" mine/tools/replay/zoom_stress.py --rom "$rom" \
+  --expected-sha256 "$rom_sha256" --expected-noi-sha256 "$noi_sha256" \
+  --switch-frames "$switch_budget" --pan-frames "$pan_budget" --out "$out/stress"
+"$replay_python" mine/tools/replay/zoom_fallback.py --rom "$rom" \
+  --expected-sha256 "$rom_sha256" --expected-noi-sha256 "$noi_sha256" \
+  --recovery-frames "$switch_budget" --out "$out/fallback"
+"$replay_python" mine/tools/replay/zoom_economy.py --rom "$rom" \
+  --expected-sha256 "$rom_sha256" --expected-noi-sha256 "$noi_sha256" --out "$out/equivalence"
+```
+
+The pad replay uses the Mine Office, both scale controls, the camera edges, the two-axis hardware map wrap, the active and title Codex, and the seed restart. It captures the native LCD and verifies the corresponding map patterns, viewport registers, reticle, HUD and menu pixels. A second cold boot reproduces the archived frames, selected checkpoints and display readbacks.
+
+The stress replay builds the 24-machine mine with the pad and measures the two views under loaded freight and combat. Each phase sweep starts from the same in-memory emulator checkpoint. Linked instruction probes capture VRAM destinations and display modes during transfers. The receipt distinguishes live threats from ones whose anchors or rendered pixels are in the field.
+
+The fallback diagnostic injects one out-of-range camera byte at the native renderer entry while a loaded cart is stopped at the selected dock. It checks the reason, the visible acknowledgement, preservation of the mine and freight state, and a healthy detail retry at the same site.
+
+The economy replay runs three pad routes at matched logical ticks. It compares packed state and decoded checkpoints through excavation, construction, refusals, research, repair, sale and retirement. It also loads a PyBoy checkpoint from a live cart and compares the remaining custody sequence with the uninterrupted run. Both tools use cartridge symbols for readback and public button events for the primary runs.

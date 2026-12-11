@@ -36,6 +36,8 @@ void ui_title_init(void) MINE_BANKED;
 void ui_init(void) MINE_BANKED;
 void ui_input(uint8_t pressed) MINE_BANKED;
 bool ui_paused(void) MINE_BANKED;
+/* Schedule recovery without disturbing any existing site palette or order. */
+bool ui_zoom_fallback(uint8_t reason) MINE_BANKED;
 uint8_t ui_menu_rows(void) MINE_BANKED;
 /* A WRAM string valid until the next call. Rows are zero-based. */
 const char *ui_menu_line(uint8_t row) MINE_BANKED;

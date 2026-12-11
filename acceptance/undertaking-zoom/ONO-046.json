@@ -1,0 +1,35 @@
+{
+  "feature": "ONO-046",
+  "build": "undertaking-zoom@r1",
+  "result": "pass",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "reviewers": {
+    "native": "zoom_native",
+    "visual": "zoom_critic",
+    "browser": "zoom_browser",
+    "integration": "Codex verified matching local cartridge, symbols, coverage, and retained evidence"
+  },
+  "coverage": {
+    "branches": {
+      "count": 3954,
+      "covered": 3560
+    },
+    "lines": {
+      "count": 5477,
+      "covered": 5379
+    }
+  },
+  "evidence_sha256": {
+    "source.json": "59beb7ad18dba6ce8ba0669090dea0a362be31ef474f0b9f6adae3f2dfc1b32e",
+    "integration/ONO-045.json": "c7e70587b8536cd1d60c3643de441f67939d9642aba4ac0c5cfb648b2ff37ae0",
+    "qualification/ONO-046.json": "db44ecf693997f140115991f0dd548ad451d2635f75bf59e3de39f1514b73414",
+    "qualification/README.md": "d9b2bd59b8a379dd8273c50bf556fa01327d8d564a725e114cd8913757b9b252",
+    "browser/browser-qualification.json": "49b6155aea7c892ea66e97149f0404ad5a6327e2b56e67234dfa0830e22154fe",
+    "browser/adjacent-input-readback.json": "c54ab8bd2d4357b4c1fa0bfd8a031cb1949b0b8cb0c7b48bca22584e8108c54c",
+    "model/first-sale/comparison.json": "70e2f5436f920c2eb41ba3c599a6a8f1ba760472002cd6f4fb31ddfbe390bee6",
+    "model/summary.json": "5cf6f09ada08b3ec9bdccbc25ea24189e202b6a5e6a510d963894fc1d4553f91",
+    "coverage/gate.json": "c84f0bc4f3b8fc7d74e675ca7468259751ba7f3e9e089a7a0f279c8b9efe2fc3"
+  },
+  "device": "Emulator qualification. Player 01 retains the previously flashed opening build."
+}

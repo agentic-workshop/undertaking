@@ -153,7 +153,7 @@ static void viewport(void)
     assert(ui.scroll == 0 && ui.viewport == MINE_VIEWPORT_TOP);
     reach(ui.x, WORLD_H - 1u);
     tap(UI_SELECT);
-    pane("MINE OFFICE", 5u);
+    pane("MINE OFFICE", 6u);
     focused(1u, "ECONOMY", 0);
     tap(UI_UP);
     focused(3u, "SURFACE", 0);
@@ -223,7 +223,7 @@ static void information(void)
     pane("TRUCK", 5u);
     label(3u, "ORE LOAD 0", 0);
     tap(UI_SELECT);
-    pane("MINE OFFICE", 5u);
+    pane("MINE OFFICE", 6u);
     tap(UI_SELECT);
     assert(!ui_paused());
 
@@ -238,7 +238,7 @@ static void information(void)
     tap(UI_B);
 
     tap(UI_SELECT);
-    pane("MINE OFFICE", 5u);
+    pane("MINE OFFICE", 6u);
     label(2u, "RESEARCH", 0);
     tap(UI_A);
     pane("MINE STATUS                1/2", 6u);
@@ -389,7 +389,7 @@ static void excavation_and_build(void)
     label(1u, "RAIL", price);
     cash = sim_state()->cash;
     tap(UI_SELECT);
-    pane("MINE OFFICE", 5u);
+    pane("MINE OFFICE", 6u);
     tap(UI_SELECT);
     assert(!ui_paused() && sim_state()->cash == cash && world_building(rail, y) == B_NONE);
     tap(UI_A);

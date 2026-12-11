@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 from native import MINE, Replay, digest, require
 
 
-def verify(rom, record_path):
+def verify(rom, record_path, replay_factory=Replay):
     record = json.loads(record_path.read_text())
     noi = rom.with_suffix(".noi")
     require(digest(rom) == record["rom"]["sha256"], "archived input belongs to a different ROM")
@@ -23,7 +23,7 @@ def verify(rom, record_path):
     if manifest_sha:
         require(digest(record_path.parent / "transition-manifest.json") == manifest_sha,
                 "archived input belongs to a different transition manifest")
-    replay = Replay(rom, noi, record_path.parent)
+    replay = replay_factory(rom, noi, record_path.parent)
     actions, checkpoints, pictures = defaultdict(list), defaultdict(list), defaultdict(list)
     for action in record["input_trace"]:
         actions[action["frame"]].append(action)
@@ -52,6 +52,9 @@ def verify(rom, record_path):
                     if "topology_sha256" in checkpoint:
                         require(replay.topology_identity() == checkpoint["topology_sha256"],
                                 f'world differs at frame {frame}, {checkpoint["name"]}')
+                    if "view" in checkpoint:
+                        require(asdict(replay.view()) == checkpoint["view"],
+                                f'zoom readback differs at frame {frame}, {checkpoint["name"]}')
                     checked_states.append({"frame": frame, "name": checkpoint["name"]})
             for picture in pictures[frame]:
                 image_path = record_path.parent / picture["file"]
@@ -63,6 +66,15 @@ def verify(rom, record_path):
                 if manifest_sha and "sprites" in picture:
                     require(replay.oam()[0] == picture["sprites"],
                             f"hardware OAM differs in {image_path} at frame {frame}")
+                if "view" in picture:
+                    view = replay.view()
+                    require(asdict(view) == picture["view"],
+                            f"zoom readback differs in {image_path} at frame {frame}")
+                    require(replay.registers() == picture["registers"] and replay.object_usage() == picture["object_usage"],
+                            f"zoom registers or scanline OAM differ in {image_path} at frame {frame}")
+                    if "field_map_patterns_sha256" in picture:
+                        require(replay.field_pattern_identity(view) == picture["field_map_patterns_sha256"],
+                                f"zoom tile-ring patterns differ in {image_path} at frame {frame}")
                 checked_frames.append({"frame": frame, "file": picture["file"]})
             if frame < record["frames"]:
                 require(replay.boy.tick(1, frame + 1 in render_frames, False), "PyBoy stopped early")

@@ -1,0 +1,63 @@
+{
+  "feature": "ONO-043",
+  "result": "pass",
+  "git": {
+    "branch": "main",
+    "head": "c450efc3dce16ba1a8fb74aa28d7a9facced8652",
+    "working_tree": "dirty"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "standalone_runtime": {
+    "records": 312,
+    "undefined_events": 0,
+    "modeled_zoom_edges": 27,
+    "observed_zoom_edges": 27,
+    "counts_by_transition_id": {
+      "zoom_fallback_detail": 1,
+      "zoom_fallback_pending": 2,
+      "zoom_pan_overview": 2,
+      "zoom_pan_x": 1,
+      "zoom_pan_xy": 1,
+      "zoom_pan_y": 1,
+      "zoom_present_detail": 6,
+      "zoom_present_fallback": 2,
+      "zoom_present_overview": 9,
+      "zoom_reject_detail": 1,
+      "zoom_reject_overview": 1,
+      "zoom_reject_pending_detail": 1,
+      "zoom_reject_pending_fallback": 1,
+      "zoom_reject_pending_overview": 1,
+      "zoom_repan_overview": 1,
+      "zoom_repan_x": 1,
+      "zoom_repan_xy": 1,
+      "zoom_repan_y": 1,
+      "zoom_request_detail": 6,
+      "zoom_request_overview": 1,
+      "zoom_reset": 267,
+      "zoom_reverse_to_detail": 2,
+      "zoom_reverse_to_overview": 2
+    },
+    "trace_sha256": "98fa6356a95dd42fd236b7426593297550358e7b04e2aba303014247b8673b42"
+  },
+  "table_fixture": {
+    "machines": 13,
+    "transition_ids": 133,
+    "exhaustive_edges": 167,
+    "result": "pass"
+  },
+  "source_sha256": {
+    "mine/src/fsm.def": "2fc4bd8bbd90e1f3dfe4ddb58beffbad4f9c3e7a6fa12c4286aeadad3bb6dd70",
+    "mine/src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "mine/src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "mine/src/ui.h": "0d524942afd6386f892e12b3ba66150dde78fd3c3ac006104a9f36029f5cb10e",
+    "mine/src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "mine/src/banking.h": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+    "mine/src/zoom_fsm.def": "2271d6a1a5d7beb75bd43a6f196e1a5852990c915d3a099b41bc4caa9fb3600d",
+    "mine/src/zoom_controls.c": "695ca9500277e2d9a9e332e14516bdab0e68deaef5a0f402e527f2a287c2571c",
+    "mine/src/zoom_controls.h": "91146e05680ecc5f8520829075db8fc0e538c4a28461fcd34db06c275e843a16",
+    "mine/tools/fsm_graph.py": "561c05aabf6f4155edac7a596dbf43aac1c71f51291f1bccdf94d41f94decbbe",
+    "mine/tools/model/trace_sink.c": "2b7ded938c14730b8c3b4217e1eaf5407715868e288eba4c9fcc878ba6031e90",
+    "mine/tests/zoom_controls_test.c": "bc2ee15f18c0dafb7098ffa30a626484184970fe63529de2c5a2914621b9a6d4",
+    "references/undertaking-zoom-state-machine.md": "abf945350ab4b922f07fcefbbfcd6793cf20d75e69496da77a5a36ba8e26cf16"
+  }
+}

@@ -30,6 +30,7 @@ void set_bkg_1bpp_data(uint8_t first, uint8_t count, const uint8_t *source);
 void set_sprite_data(uint8_t first, uint8_t count, const uint8_t *source);
 void set_bkg_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source);
 void set_win_tiles(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const uint8_t *source);
+void fill_win_rect(uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t value);
 void move_bkg(uint8_t x, uint8_t y);
 void move_win(uint8_t x, uint8_t y);
 void set_sprite_tile(uint8_t index, uint8_t tile);

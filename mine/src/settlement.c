@@ -13,9 +13,9 @@ enum {
 };
 uint8_t settlement_stage;
 static uint8_t camera, buildings, layout[SKY_CELLS];
-static uint8_t sky_step;
+static uint8_t sky_step, detail_step;
 
-static uint8_t growth(const SimState *sim)
+uint8_t settlement_stage_for(const SimState *sim) MINE_BANKED
 {
     uint8_t i, boilers = 0;
     if (!sim->tech || sim->revenue < SETTLEMENT_WORKSHOP_REVENUE) return SETTLEMENT_CAMP;
@@ -55,7 +55,7 @@ uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MI
     if (reset || stage < SETTLEMENT_TOWN) {
         /* Income and research are monotone over a shift. Skip the machine scan
          * after the town has been built. Restarting recomputes the camp. */
-        stage = growth(sim);
+        stage = settlement_stage_for(sim);
     }
     art = &settlement_art[stage];
     if (reset == 2u || !buildings || stage != settlement_stage) {
@@ -77,32 +77,33 @@ uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MI
     return YARD_LAYOUT;
 }
 
-static void illuminate(uint8_t phase, uint8_t step)
+static void illuminate(uint8_t phase, uint8_t step, uint8_t band)
 {
     const uint16_t *colors = settlement_sky_colors[phase][step];
     const uint16_t *ramp = colors + 3u;
     uint16_t palette[4];
-    palette[0] = ramp[camera * (8u / HAL_SKY_BAND_HEIGHT)];
+    palette[0] = ramp[band];
     memcpy(palette + 1u, colors, 3u * sizeof *colors);
     hal_sky_frame(palette, ramp);
 }
 
-void settlement_sky(const SimState *sim, uint8_t subframe, SettlementDisc *disc) MINE_BANKED
+static void sky_motion(const SimState *sim, uint8_t subframe, SettlementDisc *disc,
+                       uint8_t band, uint8_t *previous_step)
 {
     uint8_t time, phase, shade, step, column, distance;
     uint16_t travel;
 
     disc->tile = 0u;
     disc->x = disc->y = 0;
-    if (camera >= SUBSURFACE) return;
+    if (band >= HAL_SKY_BANDS) return;
     time = (uint8_t)sim->tick;
     phase = time / SETTLEMENT_LIGHT_TICKS;
     travel = (uint16_t)(time & (SETTLEMENT_LIGHT_TICKS - 1u)) * MINE_FRAMES_PER_TICK + subframe;
     shade = travel / (LIGHT_FRAMES / SETTLEMENT_LIGHT_STEPS);
     step = phase * SETTLEMENT_LIGHT_STEPS + shade;
-    if (sky_step != step) {
-        sky_step = step;
-        illuminate(phase, shade);
+    if (*previous_step != step) {
+        *previous_step = step;
+        illuminate(phase, shade, band);
     }
     disc->tile = phase == 0u || phase == 3u ? SETTLEMENT_SUN : SETTLEMENT_MOON;
     if (!(phase & 1u)) travel += LIGHT_FRAMES;
@@ -112,9 +113,28 @@ void settlement_sky(const SimState *sim, uint8_t subframe, SettlementDisc *disc)
     disc->y = 2u + ((uint16_t)distance * distance >> 8u);
 }
 
+void settlement_sky(const SimState *sim, uint8_t subframe, SettlementDisc *disc) MINE_BANKED
+{
+    sky_motion(sim, subframe, disc, camera * (8u / HAL_SKY_BAND_HEIGHT), &sky_step);
+}
+
+uint8_t settlement_zoom_sky(const SimState *sim, uint8_t subframe, uint8_t camera_y,
+                            SettlementDisc *disc) MINE_BANKED
+{
+    uint8_t band = camera_y < SUBSURFACE * 3u
+                 ? ((uint8_t)(camera_y * 8u)) / (HAL_SKY_BAND_HEIGHT * 3u) : HAL_SKY_BANDS;
+    if (band >= HAL_SKY_BANDS && detail_step != 0xffu) {
+        detail_step = 0xffu;
+        disc->tile = 0u;
+        return 1u;
+    }
+    sky_motion(sim, subframe, disc, band, &detail_step);
+    return 0u;
+}
+
 void settlement_invalidate_light(void) MINE_BANKED
 {
-    sky_step = 0xffu;
+    sky_step = detail_step = 0xffu;
 }
 
 void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED

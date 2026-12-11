@@ -18,9 +18,12 @@ typedef struct {
 } SettlementDisc;
 
 extern uint8_t settlement_stage;
+uint8_t settlement_stage_for(const SimState *sim) MINE_BANKED;
 /* Returns nonzero when cached scenery has changed. */
 uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MINE_BANKED;
 void settlement_sky(const SimState *sim, uint8_t subframe, SettlementDisc *disc) MINE_BANKED;
+uint8_t settlement_zoom_sky(const SimState *sim, uint8_t subframe, uint8_t camera_y,
+                         SettlementDisc *disc) MINE_BANKED;
 void settlement_invalidate_light(void) MINE_BANKED;
 void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED;
 #endif

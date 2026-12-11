@@ -24,6 +24,14 @@
   const simSize = words.length * 2 + bytes.length + machineSlots * machineFields.length +
     cartSlots * cartFields.length + liftFields.length + enemySlots * enemyFields.length;
   const salvageAndBasisSize = 2 + machineSlots;
+  const telemetryVersion = 1;
+  const telemetryBytes = 17;
+  const oamSlots = 40;
+  const hardwareTilePixels = 8;
+  const fieldWidth = 160;
+  const fieldHeight = 128;
+  const mineWidth = 20;
+  const mineHeight = 64;
   const awaitingLimit = 180;
   const staleAfterMs = 1500;
   const newFrame = 1;
@@ -145,9 +153,10 @@
     const data = await response.json();
     const isDigest = value => typeof value === "string" && /^[\da-f]{64}$/.test(value);
     const dynamicCarts = data?.schema_version >= 3;
-    const hasTitle = data?.schema_version === 4;
+    const hasTitle = data?.schema_version >= 4;
+    const hasZoom = data?.schema_version === 5;
     const replayDigestOk = isDigest(data?.replay_sha256);
-    check([1, 2, 3, 4].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
+    check([1, 2, 3, 4, 5].includes(data?.schema_version) && isDigest(data.rom_sha256) && isDigest(data.noi_sha256) &&
       isDigest(data.fsm_sha256) && (data.replay_sha256 === undefined || replayDigestOk) &&
       (!dynamicCarts || (replayDigestOk && isDigest(data.model_sha256))) &&
       (data.has_field_guide === undefined || typeof data.has_field_guide === "boolean") &&
@@ -156,7 +165,8 @@
 
     const { _mine_sim: sim, _ui: ui, _mine_window_y: windowTarget, _mine_panel_phase: panelPhase,
       _codex_page: codexPage, _mine_frame_settled: frameSettled, _mine_ambient_busy: ambientBusy,
-      _mine_view_scroll: viewScroll, _world_chosen_levels: levels,
+      _mine_view_scroll: viewScroll, _world_chosen_levels: levels, _mine_zoom_telemetry: zoomTelemetry,
+      _mine_zoom_oam_roles: zoomOamRoles,
       _vsync: waitStart, ".remove_VBL": waitEnd, s__DATA: dataStart, l__DATA: dataSize } = data.symbols ?? {};
     const floating = data.schema_version >= 2;
     const simBytes = simSize + (dynamicCarts ? salvageAndBasisSize : 0);
@@ -164,6 +174,12 @@
     if (hasTitle) regions.push([codexPage, 1]);
     if (frameSettled !== undefined) regions.push([frameSettled, 1]);
     if (ambientBusy !== undefined) regions.push([ambientBusy, 1]);
+    if (hasZoom) {
+      check(frameSettled !== undefined, "Zoom telemetry needs the settled frame signal.");
+      check(Number.isInteger(zoomOamRoles) && zoomOamRoles >= 0xd000 && zoomOamRoles + oamSlots <= wramEnd,
+        "The linked zoom object roles are outside banked work RAM.");
+      regions.push([zoomTelemetry, telemetryBytes]);
+    }
     if (!dynamicCarts) regions.push([levels, cartSlots]);
     let panels = [null];
     if (floating) {
@@ -188,7 +204,7 @@
         base + size <= (regions[index + 1]?.[0] ?? dataStart + dataSize)),
     "The linked symbols do not fit the native replay layout.");
     return { ...data, sim, ui, windowTarget, panelPhase, panels, viewScroll, levels, waitStart, waitEnd,
-      codexPage, frameSettled, ambientBusy, dynamicCarts, floating, hasTitle };
+      codexPage, frameSettled, ambientBusy, dynamicCarts, floating, hasTitle, hasZoom, zoomTelemetry, zoomOamRoles };
   }
 
   function settled(read, module, handle, build) {
@@ -235,8 +251,8 @@
       "Readback is outside the native title and Codex layout.");
     if (opening) {
       check(ui.session === 0, "The cartridge reported a shift while on the title screen.");
-      return { ui, opening, ...(codex && { codex }), mine: null, paused: true,
-        display: decodeDisplay(read, build, true) };
+      const display = decodeDisplay(read, build, true, ui, 0);
+      return display && { ui, opening, ...(codex && { codex }), mine: null, paused: true, display };
     }
     address = build.sim;
     const ledger = {};
@@ -270,27 +286,67 @@
     check(((mine.extracted - mine.sold - stored) & 0xffff) === 0 &&
       ((44 + mine.revenue + mine.salvage - mine.cash - mine.spent - mine.fuel_paid - mine.wages_paid) & 0xffff) === 0,
     "The ore or cash ledger does not balance in the settled readback.");
-    return { ui, mine, machines, carts, lift, enemies, ...(codex && { codex }),
-      display: decodeDisplay(read, build, book), paused: ui.mode !== activeMode || ui.interaction !== 0 };
+    const display = decodeDisplay(read, build, book, ui, mine.tick);
+    return display && { ui, mine, machines, carts, lift, enemies, ...(codex && { codex }), display,
+      paused: ui.mode !== activeMode || ui.interaction !== 0 };
   }
 
-  function decodeDisplay(read, build, fullscreen) {
+  function decodeZoom(read, address, display, fullscreen, ui, tick) {
+    const bytes = Array.from({ length: telemetryBytes }, (_, offset) => read(address + offset));
+    const [version, scale, xLo, xHi, yLo, yHi, scrollX, scrollY, reticleX, reticleY,
+      windowY, panelPhase, tickLo, tickHi, generation, fallback, phase] = bytes;
+    check(version === telemetryVersion && (fullscreen ? scale === 0 && phase <= 4 :
+      (scale === 1 || scale === 3) && phase <= 1), "The settled native zoom telemetry layout is unsupported.");
+    const cameraX = xLo | xHi << 8;
+    const cameraY = yLo | yHi << 8;
+    const simulationTick = tickLo | tickHi << 8;
+    const cellPixels = hardwareTilePixels * scale;
+    const field = fullscreen ? null : { left: 0, top: 0, right: fieldWidth, bottom: fieldHeight };
+    check(fullscreen || (phase === Number(scale === 3) && cameraX % hardwareTilePixels === 0 &&
+      cameraY % hardwareTilePixels === 0 && cameraX <= mineWidth * cellPixels - fieldWidth &&
+      cameraY <= mineHeight * cellPixels - fieldHeight), "The native zoom camera is outside the mine.");
+    // VBlank can begin before the game's register latch. Publish only a
+    // complete observation whose recorded presentation matches the hardware.
+    if (scrollX !== display.scrollX || scrollY !== display.scrollY || windowY !== display.expectedWindowY ||
+        windowY !== display.windowY ||
+        panelPhase !== display.panelPhase || tick !== simulationTick ||
+        (!fullscreen && (reticleX !== ui.x || reticleY !== ui.y || windowY !== fieldHeight ||
+          scrollX !== (cameraX & 0xff) || scrollY !== (cameraY & 0xff)))) return null;
+    return { scale, cellPixels, cameraX, cameraY, field, reticleX, reticleY, simulationTick, generation, fallback, phase,
+      hudVisible: !fullscreen && (display.lcdControl & 0xa0) === 0xa0, panelVisible: Boolean(panelPhase) };
+  }
+
+  function decodeDisplay(read, build, fullscreen, ui, tick) {
     // The full-screen title and book reuse the cartridge Window. The mine
     // renderer's panel and scroll targets are dormant until the field returns.
     const expectedWindowY = fullscreen ? 0 : read(build.windowTarget);
     const { floating } = build;
     const phase = floating && !fullscreen ? read(build.panelPhase) : 0;
     const viewScroll = floating && !fullscreen ? read(build.viewScroll) : null;
-    check(fullscreen || (floating ? expectedWindowY === 128 && phase < build.panels.length && viewScroll <= 48 :
+    check(fullscreen || (floating ? expectedWindowY === 128 && phase < build.panels.length &&
+      (build.hasZoom || viewScroll <= 48) :
       expectedWindowY <= 128 && expectedWindowY % 8 === 0),
       "The requested viewport is outside the native replay layout.");
     const display = { scrollY: read(0xff42), windowY: read(0xff4a), expectedWindowY, windowX: read(0xff4b),
       lcdControl: read(0xff40), viewScroll, panelPhase: phase, panel: build.panels[phase], sprites: [] };
-    for (let address = 0xfe00; !fullscreen && address < 0xfea0; address += 4) {
+    if (build.hasZoom) {
+      display.scrollX = read(0xff43);
+      display.zoom = decodeZoom(read, build.zoomTelemetry, display, fullscreen, ui, tick);
+      if (!display.zoom) return null;
+    }
+    const detail = display.zoom?.scale === 3;
+    if (detail && (read(0xff70) & 7) > 1) return null;
+    for (let slot = 0; !fullscreen && slot < oamSlots; slot++) {
+      const address = 0xfe00 + slot * 4;
       const y = read(address);
       const x = read(address + 1);
       if (x > 0 && x < 168 && y > 0 && y < 160) {
-        display.sprites.push({ x: x - 8, y: y - 16, tile: read(address + 2) });
+        const sprite = { x: x - 8, y: y - 16, tile: read(address + 2) };
+        if (detail) {
+          sprite.slot = slot;
+          sprite.role = read(build.zoomOamRoles + slot);
+        }
+        display.sprites.push(sprite);
       }
     }
     return display;

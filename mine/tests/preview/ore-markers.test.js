@@ -73,6 +73,31 @@ test("projects the actual cart and lift sprites while their logical positions up
   assert.match(project(view).description, /waiting for the mine view/);
 });
 
+test("projects detail cargo through both wrapped camera axes using the displayed view", () => {
+  const view = sample([stage("drill"), stage("cart"), stage("lift")]);
+  const { display, machines, carts, lift } = view.snapshot;
+  const cameraX = 288;
+  const cameraY = 1024;
+  display.zoom = { scale: 3, cellPixels: 24, cameraX, cameraY, hudVisible: true,
+    field: { left: 0, top: 0, right: 160, bottom: 128 } };
+  // ui.scroll is the overview bookmark and has no bearing on detail projection.
+  display.scrollX = cameraX & 255;
+  display.scrollY = cameraY & 255;
+  Object.assign(view.load.source, { x: 13, y: 47 });
+  Object.assign(machines[1], view.load.source);
+  Object.assign(carts[0], { x: 14, y: 47 });
+  lift.y = 45;
+  display.sprites = [{ tile: 133, role: 9, slot: 3, x: 56, y: 115 },
+    { tile: 9, role: 0, slot: 4, x: 56, y: 112 }];
+  assert.deepEqual(coordinates(project(view)), [["drill", 32, 112, 13, 47], ["cart", 56, 115, 14, 47]]);
+  assert.equal(project(view).markers[1].spriteSlot, 3);
+  assert.match(project(view).description, /Shaft lift · 6 ore · outside the view/);
+  display.panel = { left: 28, top: 112, right: 37, bottom: 120 };
+  assert.deepEqual(coordinates(project(view)), [["cart", 56, 115, 14, 47]]);
+  display.scrollX = 0;
+  assert.equal(project(view).markers.length, 0);
+});
+
 test("uses the assigned cart slot on a deep row and removes the marker when it releases the row", () => {
   const view = sample([stage("cart")]);
   const { carts, display, ui } = view.snapshot;

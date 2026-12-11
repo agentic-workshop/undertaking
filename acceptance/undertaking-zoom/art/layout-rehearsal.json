@@ -1,0 +1,63 @@
+{
+  "scope": "Production atlas layout dry build from 044 integration scratch. Timing, session readback and live integration are separate gates.",
+  "identity": {
+    "ono-sendai-mine.gbc": "262caf1ef6f42ca751b628171dcb1c18d5367a3a430606822dc45b02f6472be6",
+    "ono-sendai-mine.noi": "7da1ddf5c72ae22130f46e7173818f21e0eb2b870c3790e5b836d6222b3c269f",
+    "ono-sendai-mine.map": "707fa7dd2c693b64cceb6f13d816b3d4ac83045c2446c25c822d6fdb5ac005d4"
+  },
+  "banks": [
+    {
+      "bank": 0,
+      "used_bytes": 14193,
+      "free_bytes": 2191
+    },
+    {
+      "bank": 1,
+      "used_bytes": 15605,
+      "free_bytes": 779
+    },
+    {
+      "bank": 2,
+      "used_bytes": 12045,
+      "free_bytes": 4339
+    },
+    {
+      "bank": 3,
+      "used_bytes": 15719,
+      "free_bytes": 665
+    },
+    {
+      "bank": 4,
+      "used_bytes": 15887,
+      "free_bytes": 497
+    },
+    {
+      "bank": 5,
+      "used_bytes": 13919,
+      "free_bytes": 2465
+    },
+    {
+      "bank": 6,
+      "used_bytes": 15213,
+      "free_bytes": 1171
+    },
+    {
+      "bank": 7,
+      "used_bytes": 14282,
+      "free_bytes": 2102
+    }
+  ],
+  "atlas_unit_sha256": {
+    "zoom_assets.c": "60b4844ee97447bad0df2fcf3a223491168dba8dfc8d722daa7ad2d61e3b5ee0",
+    "zoom_assets.h": "f0491c82d532b565bf7e4b5c7e81438d6cc50c0e9dae477743e257c176fb2132",
+    "zoom_patterns_a.c": "f9b7535e8ec4c5479a9ecf82da9f46de91702e343e193348926b8c4b7955023e",
+    "zoom_patterns_b.c": "a99ba2d4ed7b9215e7c4fa17f765f3f352508d5d4215e488a9755b224dcf6be1",
+    "zoom_patterns_c.c": "deed35e2694660b76fe31c63b0cdc6c655158c6c5f4b47ca13bef6f4e30f8b76"
+  },
+  "checks": [
+    "128 KiB cartridge map",
+    "Positive space in every bank",
+    "Banked art calls and fixed HAL references",
+    "Exact atlas unit match"
+  ]
+}

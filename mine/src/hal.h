@@ -24,7 +24,8 @@ void hal_load_obj(uint8_t count, const uint8_t *data);
 void hal_bg_palettes(uint8_t count, const uint16_t *colors);
 void hal_obj_palettes(uint8_t count, const uint16_t *colors);
 void hal_bg_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const uint8_t *attrs);
-/* Queue one of eight panel rows for the next VBlank view. */
+/* Queue one of eight wrapping panel rows in screen order. Zoom rows must have
+ * a measured scanline deadline and use the final camera's ring positions. */
 void hal_panel_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
                    const uint8_t *attrs);
 /* A null pointer leaves that window plane intact. */
@@ -32,10 +33,39 @@ void hal_window_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, c
 void hal_bg_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
 /* Retain the last presented OAM until the next viewport is published. */
 void hal_hold_sprites(void);
+void hal_sprites(const uint8_t *native_objects, uint8_t count, uint8_t prior_count);
+void hal_hide_sprite(uint8_t index);
 void hal_sprite(uint8_t index, uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
 void hal_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase);
+/* $9800 ring writes. A span may wrap at the right edge. Write synchronously
+ * only outside the displayed field or while the transition map is selected. */
+void hal_zoom_bg_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
+                      const uint8_t *attrs);
+/* Reload explicit CGB pattern banks only while their affected slots are hidden. */
+void hal_zoom_bg_pattern(uint8_t bank, uint8_t first, uint8_t count, const uint8_t *data);
+void hal_zoom_obj_pattern(uint8_t bank, uint8_t first, uint8_t count, const uint8_t *data);
+enum { HAL_ZOOM_OVERLAP_MAX = 24u };
+/* Visible changes are all-or-nothing per call and copied to fixed WRAM.
+ * Submit one complete view at a time, then wait for its VBlank serial. */
+uint8_t hal_zoom_queue_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
+                           const uint8_t *attrs);
+uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
+void hal_zoom_discard(void);
+/* Visible terrain changes use the overlap queue. */
+void hal_zoom_view(uint8_t scroll_x_px, uint8_t scroll_y_px, uint8_t window_y,
+                   uint8_t panel_phase, uint8_t display_serial);
+/* Preview the direction of a pending pan at the current field scroll. */
+void hal_zoom_pan_intent(uint8_t old_x, uint8_t old_y, int8_t dx, int8_t dy);
+void hal_zoom_overview_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase,
+                            uint8_t display_serial);
+/* Prepare the unused $9C00 window rows after leaving the title or book. */
+void hal_zoom_prepare_transition(void);
+/* Present the blank field and fixed HUD at VBlank, with objects hidden. */
+void hal_zoom_transition(void);
 extern volatile uint8_t mine_window_y;
 extern volatile uint8_t mine_panel_phase;
 extern volatile uint8_t mine_panel_rows_pending;
 extern volatile uint8_t mine_view_scroll;
+extern volatile uint8_t mine_view_serial;
+extern volatile uint8_t mine_view_pending;
 #endif

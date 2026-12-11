@@ -1,6 +1,6 @@
 # ONO-044 Author and export the detailed mine atlas
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -52,4 +52,4 @@ Archive source, conversion commands, checksums, tile and palette envelope, origi
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/art/ONO-044.json

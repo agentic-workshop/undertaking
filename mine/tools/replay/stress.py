@@ -525,6 +525,30 @@ def paid_setup(replay):
             "paid build missed machinery or camera cap")
 
 
+def await_full_workload(replay):
+    description = "24 machines, 3 hostiles, powered deep defence, loaded cart and returning lift"
+    for _ in range(3500):
+        if full_workload(replay.previous):
+            return
+        replay.frame_advance()
+    if full_workload(replay.previous):
+        return
+
+    # The first wave may disable the deep turret before the lift takes cargo.
+    # Restore it once through a funded pad order and repeat the same observation.
+    state = replay.settle()
+    turret = state.machine(9, BOTTOM_Y)
+    require(turret and turret["kind"] == TURRET and turret["hp"] < turret["max_hp"],
+            "full workload missed before the deep turret lost condition")
+    price = 2 + (turret["max_hp"] - turret["hp"]) // 2
+    require(state.mine["cash"] >= price and not state.mine["debt"],
+            "deep turret repair was not funded by the shift")
+    replay.repair(9, BOTTOM_Y)
+    replay.record_budget("repair", x=9, y=BOTTOM_Y, price=price,
+                         reason="restore simultaneous stress workload")
+    replay.advance(full_workload, 3500, description)
+
+
 def save_report(replay, captures):
     cadence = {name: profile([row["elapsed_frames"] for row in rows])
                for name, rows in replay.raw_intervals.items()}
@@ -647,7 +671,7 @@ def main():
         replay.deregister_breakpoints()
 
         paid_setup(replay)
-        replay.advance(full_workload, 3500, "24 machines, 3 hostiles, powered deep defence, loaded cart and returning lift")
+        await_full_workload(replay)
         bottom = replay.capture("bottom-full-workload.png")
         require(bottom["full_workload"], f"native screenshot missed simultaneous workload: {bottom}")
         topology = replay.topology()

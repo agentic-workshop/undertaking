@@ -1,0 +1,2857 @@
+{
+  "result": "pass",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "pyboy": "2.7.0",
+  "method": "A PyBoy execution hook changes one requested camera byte before native rendering. All mine state and control interactions use the cartridge and public pad input.",
+  "maximum_recovery_lcd_frames": 28,
+  "diagnostic_writes": [
+    {
+      "frame_before_callback": 1095,
+      "bank": 1,
+      "hook_address": 31589,
+      "wram_address": 53123,
+      "original_value": 15,
+      "value": 255
+    }
+  ],
+  "before": {
+    "ui": {
+      "x": 8,
+      "y": 8,
+      "scroll": 0,
+      "selection": 0,
+      "mode": 1,
+      "interaction": 0,
+      "viewport": 0,
+      "last_reason": 0,
+      "session": 1,
+      "title_selection": 0
+    },
+    "canonical": {
+      "ui": {},
+      "mine": {
+        "cash": 38,
+        "extracted": 6,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 65,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 31,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 31,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 11,
+          "ore": 0,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 8,
+          "y": 8,
+          "load": 6,
+          "tier": 1,
+          "phase": 3,
+          "timer": 4,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ]
+    },
+    "topology_sha256": "adb27d85971c21137247a9613010acbc61a79802afb719a4cd2810f5bc8a049e",
+    "view": {
+      "version": 1,
+      "scale": 1,
+      "camera_x": 0,
+      "camera_y": 0,
+      "scx": 0,
+      "scy": 0,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 0,
+      "tick": 65,
+      "generation": 1,
+      "fallback_reason": 0,
+      "state": 0
+    }
+  },
+  "recovery": {
+    "action": "ZOOM TO 3X",
+    "start_frame": 1094,
+    "before": {
+      "version": 1,
+      "scale": 1,
+      "camera_x": 0,
+      "camera_y": 0,
+      "scx": 0,
+      "scy": 0,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 4,
+      "tick": 65,
+      "generation": 1,
+      "fallback_reason": 0,
+      "state": 0
+    },
+    "after": {
+      "version": 1,
+      "scale": 1,
+      "camera_x": 0,
+      "camera_y": 0,
+      "scx": 0,
+      "scy": 0,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 4,
+      "tick": 65,
+      "generation": 2,
+      "fallback_reason": 1,
+      "state": 0
+    },
+    "settled_lcd_frames": 16,
+    "first_visible_response_lcd_frames": 3,
+    "first_response_kind": "field_transition",
+    "display_latched_lcd_frames": 15,
+    "sampled_input_lcd_frames": 1,
+    "lcd_frames_from_sample_to_response": 2,
+    "samples": [
+      {
+        "frames": 1,
+        "ready": false,
+        "lcdc": 227,
+        "scy": 0,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "latched_serial": 1,
+        "framebuffer_changed": false,
+        "hud_pixels_changed": false,
+        "sampled_pad": 16,
+        "transition_visible": false
+      },
+      {
+        "frames": 2,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          3,
+          255,
+          17,
+          2
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": false,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": false
+      },
+      {
+        "frames": 3,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          3,
+          255,
+          17,
+          2
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 4,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 5,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 6,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 7,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 8,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 9,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 10,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 11,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 12,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 13,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 14,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 15,
+        "ready": false,
+        "lcdc": 227,
+        "scy": 0,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 1,
+          "fallback_reason": 0,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 3,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": false
+      },
+      {
+        "frames": 16,
+        "ready": true,
+        "lcdc": 227,
+        "scy": 0,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 1,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 3,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": false,
+        "field_presented": true
+      }
+    ],
+    "same_tick_canonical_match": true,
+    "fallback_acknowledgement": [
+      "OVERVIEW RESTORED",
+      "DETAIL UNAVAILABLE",
+      "1X AT THE SAME SITE"
+    ]
+  },
+  "after": {
+    "view": {
+      "version": 1,
+      "scale": 1,
+      "camera_x": 0,
+      "camera_y": 0,
+      "scx": 0,
+      "scy": 0,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 4,
+      "tick": 65,
+      "generation": 2,
+      "fallback_reason": 1,
+      "state": 0
+    },
+    "canonical": {
+      "ui": {},
+      "mine": {
+        "cash": 38,
+        "extracted": 6,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 6,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 65,
+        "seed": 20903,
+        "debt": 0,
+        "power": 8,
+        "demand": 2,
+        "powered": 8,
+        "fuel": 31,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 1,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 31,
+          "ore": 0,
+          "powered": 1,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 11,
+          "ore": 0,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 8,
+          "y": 8,
+          "load": 6,
+          "tier": 1,
+          "phase": 3,
+          "timer": 4,
+          "target": 2
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ]
+    },
+    "topology_sha256": "adb27d85971c21137247a9613010acbc61a79802afb719a4cd2810f5bc8a049e"
+  },
+  "healthy_retry": {
+    "action": "ZOOM TO 3X",
+    "start_frame": 1141,
+    "before": {
+      "version": 1,
+      "scale": 1,
+      "camera_x": 0,
+      "camera_y": 0,
+      "scx": 0,
+      "scy": 0,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 4,
+      "tick": 65,
+      "generation": 2,
+      "fallback_reason": 1,
+      "state": 0
+    },
+    "after": {
+      "version": 1,
+      "scale": 3,
+      "camera_x": 120,
+      "camera_y": 136,
+      "scx": 120,
+      "scy": 136,
+      "reticle_x": 8,
+      "reticle_y": 8,
+      "window_y": 128,
+      "panel_phase": 0,
+      "tick": 66,
+      "generation": 3,
+      "fallback_reason": 0,
+      "state": 1
+    },
+    "settled_lcd_frames": 20,
+    "first_visible_response_lcd_frames": 3,
+    "first_response_kind": "field_transition",
+    "display_latched_lcd_frames": 18,
+    "sampled_input_lcd_frames": 1,
+    "lcd_frames_from_sample_to_response": 2,
+    "samples": [
+      {
+        "frames": 1,
+        "ready": false,
+        "lcdc": 227,
+        "scy": 0,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "latched_serial": 3,
+        "framebuffer_changed": false,
+        "hud_pixels_changed": false,
+        "sampled_pad": 16,
+        "transition_visible": false
+      },
+      {
+        "frames": 2,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": false,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": false
+      },
+      {
+        "frames": 3,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 4,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 5,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 6,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 7,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 8,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 9,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 10,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 11,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 12,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 13,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 14,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 15,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 16,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 17,
+        "ready": false,
+        "lcdc": 233,
+        "scy": 16,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 0,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": false,
+        "sampled_pad": 0,
+        "transition_visible": true
+      },
+      {
+        "frames": 18,
+        "ready": false,
+        "lcdc": 227,
+        "scy": 136,
+        "scx": 120,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 4,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": true,
+        "sampled_pad": 0,
+        "transition_visible": false
+      },
+      {
+        "frames": 19,
+        "ready": false,
+        "lcdc": 227,
+        "scy": 136,
+        "scx": 120,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 1,
+          "camera_x": 0,
+          "camera_y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 4,
+          "tick": 65,
+          "generation": 2,
+          "fallback_reason": 1,
+          "state": 0
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 4,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": true,
+        "sampled_pad": 0,
+        "transition_visible": false
+      },
+      {
+        "frames": 20,
+        "ready": true,
+        "lcdc": 227,
+        "scy": 136,
+        "scx": 120,
+        "wy": 128,
+        "wx": 7,
+        "view": {
+          "version": 1,
+          "scale": 3,
+          "camera_x": 120,
+          "camera_y": 136,
+          "scx": 120,
+          "scy": 136,
+          "reticle_x": 8,
+          "reticle_y": 8,
+          "window_y": 128,
+          "panel_phase": 0,
+          "tick": 66,
+          "generation": 3,
+          "fallback_reason": 0,
+          "state": 1
+        },
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "latched_serial": 4,
+        "framebuffer_changed": true,
+        "hud_pixels_changed": true,
+        "sampled_pad": 0,
+        "transition_visible": false,
+        "field_presented": true
+      }
+    ]
+  },
+  "captures": [
+    {
+      "file": "fallback-1118.png",
+      "sha256": "3a06483d26203d3a7a2275672746b025b181c39cbc6feadfa029f114f94733fb",
+      "title": "Detail request rejected, overview restored at the same site",
+      "frame": 1120,
+      "tick": 65,
+      "case": "out-of-range camera recovery with a loaded cart",
+      "camera": [
+        0,
+        0
+      ],
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          1,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          2,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          3,
+          64,
+          16,
+          47,
+          6
+        ],
+        [
+          39,
+          -2,
+          25,
+          113,
+          135
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "hud_text": [
+        [
+          "38",
+          "6",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "31",
+          "8",
+          "0/8"
+        ]
+      ],
+      "menu_text": [
+        "OVERVIEW RESTORED",
+        "DETAIL UNAVAILABLE",
+        "1X AT THE SAME SITE",
+        "",
+        "",
+        ""
+      ],
+      "view": {
+        "version": 1,
+        "scale": 1,
+        "camera_x": 0,
+        "camera_y": 0,
+        "scx": 0,
+        "scy": 0,
+        "reticle_x": 8,
+        "reticle_y": 8,
+        "window_y": 128,
+        "panel_phase": 4,
+        "tick": 65,
+        "generation": 2,
+        "fallback_reason": 1,
+        "state": 0
+      },
+      "object_usage": {
+        "active_objects": [
+          [
+            0,
+            80,
+            32,
+            11,
+            0
+          ],
+          [
+            1,
+            128,
+            32,
+            32,
+            0
+          ],
+          [
+            2,
+            88,
+            32,
+            2,
+            4
+          ],
+          [
+            3,
+            64,
+            16,
+            47,
+            6
+          ],
+          [
+            39,
+            -2,
+            25,
+            113,
+            135
+          ]
+        ],
+        "scanlines": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hud_intersections": []
+      },
+      "registers": {
+        "lcdc": 227,
+        "scy": 0,
+        "scx": 0,
+        "wy": 128,
+        "wx": 7
+      }
+    },
+    {
+      "file": "detail-after-fallback.png",
+      "sha256": "b087afb90da7ae1bdf001cb453a941af35c7ff6adb93489f4876f08321cbc2c0",
+      "title": "Valid detail after same-site overview fallback",
+      "frame": 1164,
+      "tick": 66,
+      "case": "valid detail after diagnostic recovery",
+      "camera": [
+        120,
+        136
+      ],
+      "SCY": 136,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          72,
+          56,
+          39,
+          109
+        ],
+        [
+          1,
+          88,
+          56,
+          39,
+          77
+        ],
+        [
+          2,
+          72,
+          72,
+          39,
+          45
+        ],
+        [
+          3,
+          88,
+          72,
+          39,
+          13
+        ],
+        [
+          4,
+          80,
+          67,
+          23,
+          40
+        ],
+        [
+          5,
+          56,
+          67,
+          21,
+          44
+        ],
+        [
+          6,
+          72,
+          56,
+          16,
+          8
+        ],
+        [
+          7,
+          80,
+          56,
+          18,
+          40
+        ],
+        [
+          8,
+          88,
+          56,
+          19,
+          40
+        ],
+        [
+          9,
+          72,
+          64,
+          17,
+          8
+        ],
+        [
+          10,
+          88,
+          64,
+          22,
+          40
+        ],
+        [
+          11,
+          72,
+          72,
+          47,
+          72
+        ],
+        [
+          12,
+          88,
+          72,
+          47,
+          104
+        ]
+      ],
+      "peak_scanline_sprites": 6,
+      "hud_text": [
+        [
+          "38",
+          "6",
+          "1",
+          "0"
+        ],
+        [
+          "8/2",
+          "30",
+          "8",
+          "0/8"
+        ]
+      ],
+      "view": {
+        "version": 1,
+        "scale": 3,
+        "camera_x": 120,
+        "camera_y": 136,
+        "scx": 120,
+        "scy": 136,
+        "reticle_x": 8,
+        "reticle_y": 8,
+        "window_y": 128,
+        "panel_phase": 0,
+        "tick": 66,
+        "generation": 3,
+        "fallback_reason": 0,
+        "state": 1
+      },
+      "object_usage": {
+        "active_objects": [
+          [
+            0,
+            72,
+            56,
+            39,
+            109
+          ],
+          [
+            1,
+            88,
+            56,
+            39,
+            77
+          ],
+          [
+            2,
+            72,
+            72,
+            39,
+            45
+          ],
+          [
+            3,
+            88,
+            72,
+            39,
+            13
+          ],
+          [
+            4,
+            80,
+            67,
+            23,
+            40
+          ],
+          [
+            5,
+            56,
+            67,
+            21,
+            44
+          ],
+          [
+            6,
+            72,
+            56,
+            16,
+            8
+          ],
+          [
+            7,
+            80,
+            56,
+            18,
+            40
+          ],
+          [
+            8,
+            88,
+            56,
+            19,
+            40
+          ],
+          [
+            9,
+            72,
+            64,
+            17,
+            8
+          ],
+          [
+            10,
+            88,
+            64,
+            22,
+            40
+          ],
+          [
+            11,
+            72,
+            72,
+            47,
+            72
+          ],
+          [
+            12,
+            88,
+            72,
+            47,
+            104
+          ]
+        ],
+        "scanlines": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hud_intersections": []
+      },
+      "registers": {
+        "lcdc": 227,
+        "scy": 136,
+        "scx": 120,
+        "wy": 128,
+        "wx": 7
+      },
+      "lcd_raster_positions": [
+        [
+          120,
+          136,
+          0,
+          128
+        ]
+      ],
+      "clipped_metatiles": {
+        "columns": [
+          {
+            "cell": 11,
+            "visible_pixels": 16
+          }
+        ],
+        "rows": [
+          {
+            "cell": 5,
+            "visible_pixels": 8
+          }
+        ]
+      },
+      "field_map_patterns_sha256": "c445df8072d45c9e772081807a4cb5648c982925c2f7bd81dd1e4fa77a9092a8",
+      "visible_reticle_corners": 4
+    }
+  ],
+  "input_trace": [
+    {
+      "frame": 72,
+      "held": [
+        "a"
+      ],
+      "action": "start New Game from the cold title",
+      "frames": 17
+    },
+    {
+      "frame": 89,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 90,
+      "held": [
+        "left"
+      ],
+      "action": "hold LEFT to X 8",
+      "frames": 17
+    },
+    {
+      "frame": 107,
+      "held": [],
+      "action": "release at destination",
+      "frames": 1
+    },
+    {
+      "frame": 108,
+      "held": [
+        "down"
+      ],
+      "action": "hold DOWN to Y 8",
+      "frames": 27
+    },
+    {
+      "frame": 135,
+      "held": [],
+      "action": "release at destination",
+      "frames": 935
+    },
+    {
+      "frame": 1070,
+      "held": [
+        "select"
+      ],
+      "action": "open Mine Office for zoom",
+      "frames": 10
+    },
+    {
+      "frame": 1080,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1081,
+      "held": [
+        "up"
+      ],
+      "action": "focus Return to Surface by its existing shortcut",
+      "frames": 4
+    },
+    {
+      "frame": 1085,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1086,
+      "held": [
+        "down"
+      ],
+      "action": "focus the following Mine Office zoom action",
+      "frames": 5
+    },
+    {
+      "frame": 1091,
+      "held": [],
+      "action": "release",
+      "frames": 3
+    },
+    {
+      "frame": 1094,
+      "held": [
+        "a"
+      ],
+      "action": "ZOOM TO 3X",
+      "frames": 1
+    },
+    {
+      "frame": 1095,
+      "held": [],
+      "action": "release sampled ZOOM TO 3X",
+      "frames": 25
+    },
+    {
+      "frame": 1120,
+      "held": [
+        "select"
+      ],
+      "action": "open Mine Office for zoom",
+      "frames": 7
+    },
+    {
+      "frame": 1127,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1128,
+      "held": [
+        "up"
+      ],
+      "action": "focus Return to Surface by its existing shortcut",
+      "frames": 4
+    },
+    {
+      "frame": 1132,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 1133,
+      "held": [
+        "down"
+      ],
+      "action": "focus the following Mine Office zoom action",
+      "frames": 5
+    },
+    {
+      "frame": 1138,
+      "held": [],
+      "action": "release",
+      "frames": 3
+    },
+    {
+      "frame": 1141,
+      "held": [
+        "a"
+      ],
+      "action": "ZOOM TO 3X",
+      "frames": 1
+    },
+    {
+      "frame": 1142,
+      "held": [],
+      "action": "release sampled ZOOM TO 3X"
+    }
+  ],
+  "observed_model_edges": [
+    {
+      "frame": 77,
+      "case": "cold-boot",
+      "before": {
+        "state": 0,
+        "request": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "session": 0
+      },
+      "after": {
+        "state": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "event": "RESET",
+      "edge": "zoom_reset"
+    },
+    {
+      "frame": 89,
+      "case": "cold-boot",
+      "before": {
+        "state": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 0,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "event": "PRESENT",
+      "edge": "zoom_present_overview"
+    },
+    {
+      "frame": 1095,
+      "case": "out-of-range camera recovery with a loaded cart",
+      "before": {
+        "state": 0,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 3,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "event": "PRESENT",
+      "edge": null
+    },
+    {
+      "frame": 1096,
+      "case": "out-of-range camera recovery with a loaded cart",
+      "before": {
+        "state": 3,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 3,
+        "request": [
+          3,
+          255,
+          17,
+          2
+        ],
+        "session": 1
+      },
+      "event": "REQUEST_DETAIL",
+      "edge": null
+    },
+    {
+      "frame": 1098,
+      "case": "out-of-range camera recovery with a loaded cart",
+      "before": {
+        "state": 3,
+        "request": [
+          3,
+          255,
+          17,
+          2
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 4,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "event": "FALLBACK",
+      "edge": "zoom_fallback_pending"
+    },
+    {
+      "frame": 1110,
+      "case": "out-of-range camera recovery with a loaded cart",
+      "before": {
+        "state": 4,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 0,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "event": "PRESENT",
+      "edge": "zoom_present_fallback"
+    },
+    {
+      "frame": 1142,
+      "case": "valid detail after diagnostic recovery",
+      "before": {
+        "state": 0,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 3,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "event": "PRESENT",
+      "edge": null
+    },
+    {
+      "frame": 1143,
+      "case": "valid detail after diagnostic recovery",
+      "before": {
+        "state": 3,
+        "request": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 3,
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "session": 1
+      },
+      "event": "REQUEST_DETAIL",
+      "edge": null
+    },
+    {
+      "frame": 1161,
+      "case": "valid detail after diagnostic recovery",
+      "before": {
+        "state": 3,
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "session": 1
+      },
+      "after": {
+        "state": 1,
+        "request": [
+          3,
+          15,
+          17,
+          4
+        ],
+        "session": 1
+      },
+      "event": "PRESENT",
+      "edge": "zoom_present_detail"
+    }
+  ]
+}

@@ -2,15 +2,19 @@
 
 Operate a Victorian steam mine from the surface to the deepest workings. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
 
-[Play the local cartridge](http://127.0.0.1:8772/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
+[Play the local cartridge](http://127.0.0.1:8773/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
 
-**Follow an ore load.** The [live freight preview](http://127.0.0.1:8772/) opens on the colliery title screen. Choose **New Game** and leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8772` from the mine directory.
+**Follow an ore load.** The [live freight preview](http://127.0.0.1:8773/) opens on the colliery title screen. Choose **New Game** and leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8773` from the mine directory.
 
-**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8772/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
+**Step through the shipment.** Open [handoff playback](http://127.0.0.1:8773/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.
 
 **Watch the playtester.** Choose **Start playtester** below the mine view. It can start a new shift and runs repeated commerce, construction and seed-replay routes using the cartridge controls. Expand **Playtest log** to see the seed, frame, tick and inputs for each result. Choose **Take control**, use the keyboard, or touch the game to resume manual play. The playtester stops when the tab is hidden.
 
 **Play independently.** From the project root, run `node mine/tools/preview/continuous-playtest.mjs --expected-sha256 <qualified-ROM-digest>`. This uses a private Binjgb session and writes its recent route results to `mine/build/playtest/continuous.json`. Run `node mine/tools/preview/continuous-playtest.mjs --stop` to release the controller and close that session. Pass `--rom`, `--acceptance-dir` and `--journal` to select a frozen copy or a different journal.
+
+## Inspect a site at 3×
+
+Press **Select** in the field to open the Mine Office. Move the highlight to **Zoom to 3X** and press **A**. From the field, the button sequence is **Select → Up → Down → A**. The camera centres the selected site as far as the map edges allow. Each D-pad press moves one mine cell. The field pans sideways and vertically as the reticle approaches its edge. The brass gauges and menu lettering keep their original size. Use the same route to choose **Zoom to 1X** and return to the overview at the selected site. On the browser keyboard use **Shift**, the **arrow keys**, and **Z**.
 
 ## First shift
 
@@ -23,7 +27,7 @@ The default seed is **51A7**. Start at the shaft head and move four cells down t
 | D-pad | Arrow keys or WASD | Move the reticle, scroll the section, choose a menu item or edit a seed digit. |
 | A | Z or J | Open the selected site’s actions. Choose an order and confirm its price. |
 | B | X or K | Cancel the current order or return one menu level. |
-| Select | Shift | Open the Mine Office. Choose Economy for accounts or Research for the technology tree. |
+| Select | Shift | Open the Mine Office. Choose Economy, Research, Surface or zoom. |
 | Start | Enter | Pause. Choose Info / Codex for the field guide, Resume to return, or New Shift to edit a four-digit seed. |
 
 Press **A** on a shaft tip to open its framed site menu. **Select** takes you to the Mine Office from the same spot. The frame opens in the centre of the screen, with the mine and HUD visible around it. The panel and the two HUD rows use the same compact lettering. Research shows the technology, equipment unlock and price together. Economy has two pages, selected with Left and Right. Menus hold the shift clock. **Info** shows the selected cell. **Surface** in the Mine Office returns the reticle to the shaft head. **Start → Info / Codex** opens the illustrated instrument guide. Use Left and Right to change pages, B to return to the pause menu and Start to resume.
@@ -59,14 +63,16 @@ Run these commands from this directory. The Makefile defaults to the local ModRe
 | `make model` | Exercises all declared transitions and rejected pairs and writes a machine-readable manifest. |
 | `make model-replay` | Checks integrated runtime traces against the graph and lists any unobserved edges. |
 | `make test` | Runs the model fixture and all host tests against the production C logic. |
+| `make art` | Checks that the authored art reproduces the generated cartridge assets. |
 | `make check` | Builds the ROM and checks the art, model, interlocking game scenarios, coverage gates and deliberately failing fixtures. |
 | `make playtest` | Drives the native ROM from reset in PyBoy, replays fixed button inputs and runs the fully occupied mine under load. Evidence goes into `build/playtest/`. Set `REPLAY_PYTHON` to another interpreter with PyBoy and Pillow if needed. |
-| `make qualify` | Runs both the host gates and native playtests on the current cartridge. |
+| `make zoom-playtest` | Runs native pad, loaded stress, fallback and paid equivalence probes against the same ROM and symbols. Writes a fresh evidence directory beneath `build/playtest/`. |
+| `make qualify` | Runs the host gates, overview regression and all native zoom probes on the current cartridge. |
 | `python3 tools/model/replay.py --check` | Replays integrated transitions and compares their compressed traces and model to the archived evidence. |
 | `python3 tools/replay/qualify_rom.py` | Rebuilds from an empty directory, checks ROM bytes, header and link limits, and records source hashes. |
 
-Use the linked map when changing behavior. Edit `src/fsm.def`, apply the event guards and effects in the owning module, regenerate with `python3 tools/fsm_graph.py --write`, then run the model and scenario checks. Ordinary builds reject a stale graph. Each cart, drill and threat uses its own instance of its declared machine.
+Use the linked map when changing behavior. Edit `src/fsm.def` or its included `src/zoom_fsm.def`, apply the event guards and effects in the owning module, regenerate with `python3 tools/fsm_graph.py --write`, then run the model and scenario checks. Ordinary builds reject a stale graph. Each cart, drill and threat uses its own instance of its declared machine.
 
 To see a particular mine, run `python3 tools/inspect/snapshot.py --seed 0x51a7 --tick 250 --json build/shift.json --graph build/shift.md`. You can supply a frame number and button presses to inspect a paused menu, a construction order or a new shift. The output identifies the individual cart, drill, lift and threat slots in their current states and includes the cargo, money and timer values that explain them.
 
-[State diagrams](../references/undertaking-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Transition evidence](../acceptance/undertaking-opening/model/summary.json) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)
+[State diagrams](../references/undertaking-zoom-state-machine.md) · [Native menu captures](../acceptance/mine-panels/art/README.md) · [Inspect the opening animation](../acceptance/mine-panels/model-snapshots/README.md) · [Inspector guide](tools/inspect/README.md) · [Scenario definitions and coverage method](tools/coverage/README.md) · [Editable cartridge art](assets/README.md) · [Notespike build backlog](../FEATURE_DECOMPOSITION.md)

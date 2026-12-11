@@ -35,9 +35,9 @@ Free-row galleries and drill retirement extend this cohort: retirement pays half
 
 ONO-032 qualifies the combined ROM on host, native emulator and browser. ONO-033 reflashes that exact cartridge image into Player 01. [Feature packets](FEATURES/) · [Named build](dispatch/build-scopes.json)
 
-## Future zoom for Undertaking
+## Undertaking zoom build
 
-The `mine-zoom` proposal covers a 1× overview and a 3× view of the same mine. The field guide supplies the common reference for the capacity spike and art studies. The native projection, pad and model, and atlas lanes have separate write scopes. The Undertaking qualification supplies the candidate baseline for integration. [Working plan](references/undertaking/zoom.md) · [Acceptance gate](gates/MINE-ZOOM.md)
+The `undertaking-zoom@r1` build covers the seven packets below. JC requested their implementation on 2026-12-11. Its two views show the same mine at 1× and 3×. The field guide supplies the common reference for the capacity spike and art studies. The native projection, pad and model, and atlas lanes have separate write scopes. The Undertaking qualification supplies the candidate baseline for integration. [Working plan](references/undertaking/zoom.md) · [Acceptance gate](gates/MINE-ZOOM.md)
 
 | Packet | Deliverable | Depends on |
 | --- | --- | --- |

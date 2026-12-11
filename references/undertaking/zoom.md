@@ -1,6 +1,6 @@
-# Future native zoom for the mine
+# Native zoom for the mine
 
-This plan proposes two cartridge views over one mine. The 1× view gives the player the full width of the section. The 3× view makes a selected part of the mine readable in newly drawn detail. The capacity spike establishes whether the cartridge can sustain the detailed view under the mine’s existing performance limits. JC owns adoption of the interaction, art direction and any budget change. [Current feature and evidence](../../FEATURES/ONO-035-explain-purchasing-power-in-the-mine-field-guide-and-brass-gauges.md) · [Cartridge architecture](../../ARCHITECTURE.md#native-renderer-and-cartridge-budgets)
+JC requested implementation of the seven zoom packets on 2026-12-11 under `undertaking-zoom@r1`. The two cartridge views operate on one mine. The 1× view gives the player the full width of the section. The 3× view makes a selected part of the mine readable in newly drawn detail. The capacity spike establishes whether the cartridge can sustain the detailed view under the mine’s existing performance limits. JC owns adoption of the interaction, art direction and any budget change. [Zoom feature packets](../../FEATURE_DECOMPOSITION.md#undertaking-zoom-build) · [Cartridge architecture](../../ARCHITECTURE.md#native-renderer-and-cartridge-budgets)
 
 ## Coordinates and interaction
 

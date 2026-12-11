@@ -14,9 +14,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 DEFINITION = ROOT / "mine/src/fsm.def"
 SETTLEMENT = ROOT / "mine/src/settlement.h"
-GRAPH = ROOT / "references/undertaking-state-machine.md"
+GRAPH = ROOT / "references/undertaking-zoom-state-machine.md"
 ROW = re.compile(r"^MINE_([A-Z_]+)\((.*)\)$")
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z_0-9]*$")
+LOCAL_INCLUDE = re.compile(r'^#include "([A-Za-z_][A-Za-z_0-9]*\.def)"$', re.MULTILINE)
 
 
 @dataclass
@@ -74,6 +75,17 @@ def define_identity(mapping, key, value):
     require(IDENTIFIER.fullmatch(key), f"invalid identifier {key!r}")
     require(key not in mapping, f"duplicate identifier {key}")
     mapping[key] = value
+
+
+def read_definition(path=DEFINITION):
+    """Read the cartridge definition including its same-directory fragments."""
+    def expand(source, ancestors):
+        def include(match):
+            fragment = source.with_name(match[1])
+            require(fragment not in ancestors, f"recursive definition include {fragment.name}")
+            return expand(fragment, (*ancestors, fragment))
+        return LOCAL_INCLUDE.sub(include, source.read_text(encoding="utf-8"))
+    return expand(path, (path,))
 
 
 def load_definition(source):
@@ -215,7 +227,8 @@ def render(model, settlement):
     lines = [
         "# Mine runtime state machines",
         "",
-        "Generated from [fsm.def](../mine/src/fsm.def), the transition table used on the cartridge.",
+        "Generated from [fsm.def](../mine/src/fsm.def) and [zoom_fsm.def](../mine/src/zoom_fsm.def).",
+        "The cartridge compiles the same transition tables.",
         "Regenerate with `python3 mine/tools/fsm_graph.py --write`.",
         "",
         "Callers evaluate the guard before emitting its event. The current state and event select",
@@ -368,7 +381,7 @@ def main():
         parser.error("--require-all needs --trace")
 
     try:
-        source = DEFINITION.read_text(encoding="utf-8")
+        source = read_definition()
         model = load_definition(source)
         settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))
         if args.self_test:

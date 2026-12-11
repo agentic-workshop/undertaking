@@ -16,6 +16,7 @@ REQUIRED_CHECKS = {
     "low-branch-coverage", "low-line-coverage", "unlisted-runtime", "missing-runtime",
     "steam-distribution-mutation", "shaft-debit-mutation", "panel-skipped-phase-mutation",
     "tunnel-missing-roof-mutation", "defence-short-flight-mutation", "title-bypassed-mutation",
+    "zoom-switch-cash-mutation",
 }
 
 
@@ -144,6 +145,14 @@ def main():
             target / name, "tests/scenarios/interruption_test.c", "src/game.c",
             "    ui_title_init();", "    ui_init();", name,
             ["interruption_test", "ui.mode == MINE_MODE_TITLE"],
+        )
+        name = "zoom-switch-cash-mutation"
+        results[name] = runtime_mutation(
+            target / name, "tests/scenarios/zoom_flow_test.c", "src/ui.c",
+            "        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {",
+            "        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {\n"
+            "            ((SimState *)sim_state())->cash--;", name,
+            ["zoom_flow_test", "memcmp(&left->sim, &right->sim"],
         )
         if source_hashes() != inputs:
             raise RuntimeError("verification inputs changed during run; rerun with stable inputs")

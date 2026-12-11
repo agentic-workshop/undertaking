@@ -17,6 +17,9 @@ SDK = Path(os.environ.get(
 ROM_PATH = Path("build/ono-sendai-mine.gbc")
 ROM_BANK_BYTES = 0x4000
 ROM_BANK_COUNT = 8
+ZOOM_WRAM_START = 0xD000
+ZOOM_WRAM_CEILING = 0xDA00
+ZOOM_OAM_ROLES_BYTES = 40
 ROM_SIZE_FLAGS = {4: 0x01, 8: 0x02}
 ROM_TITLE = "UNDERTAKING"
 LINKER_FLAGS = ["-Wl-m", "-Wl-j", "-Wm-yC", f"-Wm-yn{ROM_TITLE}", "-Wm-yt0x19", f"-Wm-yo{ROM_BANK_COUNT}"]
@@ -24,7 +27,7 @@ FIXED_SECTIONS = ("CODE", "HOME", "BASE", "CODE_0", "INITIALIZER", "LIT", "GSINI
 FIXED_BANK_SYMBOLS = ("_main", "_game_frame", "_hal_boot", "_hal_bg_row", "_hal_sky_palette",
                       "_vsync", "___sdcc_bcall_ehl")
 RENDER_BANK_SYMBOLS = ("_render_init", "_mine_bg_tiles", "_mine_panel_font", "_mine_panel_bounds",
-                       "_hud_init", "_mine_hud_icons")
+                       "_mine_hud_icons")
 UI_BANK_SYMBOLS = ("_ui_input", "_ui_menu_line")
 SIM_BANK_SYMBOLS = ("_sim_threat_tick", "_sim_freight_tick", "_sim_research")
 SETTLEMENT_BANK_SYMBOLS = ("_settlement_update", "_settlement_row", "_settlement_art")
@@ -37,6 +40,17 @@ REQUIRED_SYMBOLS = {
         ("_book_open", "_book_input", "_book_render", "_mine_book_font", "_mine_book_palettes"),
         (*SETTLEMENT_BANK_SYMBOLS, "_settlement_sky", "_wildlife_update"),
         ()),
+}
+ZOOM_REQUIRED_SYMBOLS = {
+    0: ("_hal_zoom_view",),
+    1: ("_hud_paint_ink", "_hud_paint_icons", "_hud_paint_alert"),
+    2: ("_zoom_request_scale", "_zoom_freight_sprites", "_hud_init", "_hud_restore", "_hud_draw"),
+    3: ("_zoom_patterns_c_write",),
+    4: ("_zoom_patterns_a_write",),
+    5: ("_zoom_patterns_b_write", "_zoom_surface_tile", "_zoom_surface_span", "_zoom_surface_relief_overflow"),
+    7: ("_zoom_map_update", "_zoom_map_invalidate", "_zoom_is_small_pan",
+        "_zoom_object_stamp", "_mine_zoom_cache_bytes", "_zoom_bg_roles",
+        "_zoom_upload_bg_pattern", "_zoom_upload_obj_pattern"),
 }
 
 
@@ -54,10 +68,16 @@ def read_symbols(path):
         r"^DEF (\S+) 0x([A-Fa-f0-9]+)$", path.read_text(), re.M)}
 
 
-def read_rom_layout(symbols, bank_count):
+def read_rom_layout(symbols, bank_count, *, zoom=False):
     banks = []
+    if zoom and bank_count != ROM_BANK_COUNT:
+        raise ValueError("Zoom requires the 128 KiB ROM layout")
     required = REQUIRED_SYMBOLS[bank_count]
     for bank, names in enumerate(required):
+        if zoom:
+            names += ZOOM_REQUIRED_SYMBOLS.get(bank, ())
+        elif bank == 1:
+            names += ("_hud_init",)
         if bank == 0:
             sections = [(symbols[f"s__{name}"], symbols[f"l__{name}"]) for name in FIXED_SECTIONS]
             # The cartridge header and entry vectors also occupy the fixed bank.
@@ -82,24 +102,66 @@ def read_rom_layout(symbols, bank_count):
 
 
 def check_bank_references(symbols, objects):
-    """Check SDCC object relocations for near references into another ROM bank."""
+    """Check switchable ROM references at their SDCC-generated call sites."""
+    audited = {}
     for obj in objects:
         content = obj.read_text()
-        areas = re.findall(r"^A _CODE_(\d+) size [1-9A-F][0-9A-F]* ", content, re.M)
-        if len(areas) > 1:
-            raise ValueError(f"{obj.name} contains code in multiple switchable ROM banks")
-        caller_bank = int(areas[0]) if areas else 0
-        references = set(re.findall(r"^S (\S+) Ref[0-9A-F]+$", content, re.M))
-        for name in sorted(references):
-            if name not in symbols:
-                raise ValueError(f"{obj.name} references {name}, which is missing from the ROM symbols")
-            address = symbols[name]
-            target_bank = address >> 16
-            if target_bank in (0, caller_bank):
+        references = re.findall(r"^S (\S+) Ref[0-9A-F]+$", content, re.M)
+        if missing := sorted(set(references) - symbols.keys()):
+            raise ValueError(f"{obj.name} references symbols missing from the ROM: {missing}")
+        targets = {name: symbols[name] >> 16 for name in references if symbols[name] >> 16}
+        if not targets:
+            continue
+
+        assembly = obj.with_suffix(".asm")
+        instructions = [(line, code.split(";", 1)[0].strip())
+                        for line, code in enumerate(assembly.read_text().splitlines(), 1)]
+        instructions = [(line, code) for line, code in instructions if code and not code.startswith(".globl")]
+        accounted = set()
+        checked = {}
+        caller_bank = 0
+        for index, (line, code) in enumerate(instructions):
+            if code.startswith(".area"):
+                area = re.match(r"^\.area\s+_CODE_(\d+)\b", code)
+                caller_bank = int(area[1]) if area else 0
                 continue
-            bank_symbol = f"b{name}"
-            if bank_symbol not in references or symbols.get(bank_symbol) != target_bank:
-                raise ValueError(f"{obj.name} references {name} in ROM bank {target_bank} without a banked call")
+            names = set(re.findall(r"[A-Za-z_.][\w.$]*", code))
+            for name in names & targets.keys():
+                accounted.add(name)
+                if caller_bank == targets[name]:
+                    continue
+                expected = [f"lde,#b{name}", f"ldhl,#{name}", "call___sdcc_bcall_ehl"]
+                sequence = [re.sub(r"\s+", "", text) for _, text in instructions[index - 1:index + 2]]
+                if sequence != expected or symbols.get(f"b{name}") != targets[name]:
+                    raise ValueError(f"{assembly.name}:{line} has an unchecked reference to {name} "
+                                     f"in ROM bank {targets[name]}")
+                checked.setdefault(name, []).append(line)
+        if missing := sorted(targets.keys() - accounted):
+            raise ValueError(f"{assembly.name} cannot account for its references to {missing}")
+        if checked:
+            audited[obj.name] = {name: {"bank": targets[name], "assembly_lines": lines}
+                                 for name, lines in sorted(checked.items())}
+    return audited
+
+
+def zoom_wram_layout(rom, symbols, *, required):
+    if not required:
+        return None
+    start = symbols["_mine_zoom_cache"]
+    ceiling = symbols["_mine_zoom_cache_ceiling"]
+    oam_roles = symbols["_mine_zoom_oam_roles"]
+    if (start, ceiling) != (ZOOM_WRAM_START, ZOOM_WRAM_CEILING) or oam_roles + ZOOM_OAM_ROLES_BYTES != ceiling:
+        raise ValueError("Zoom cache is outside its reserved WRAM bank 1 range")
+    bank, address = divmod(symbols["_mine_zoom_cache_bytes"], 0x10000)
+    if bank != 7 or not ROM_BANK_BYTES <= address < 2 * ROM_BANK_BYTES - 1:
+        raise ValueError("Zoom cache size is outside its renderer ROM bank")
+    offset = bank * ROM_BANK_BYTES + address - ROM_BANK_BYTES
+    size = int.from_bytes(rom[offset:offset + 2], "little")
+    if not 0 < size <= oam_roles - start:
+        raise ValueError(f"Zoom cache uses {size} bytes and exceeds its WRAM reservation")
+    return {"bank": 1, "start": start, "size": size, "end": start + size,
+            "oam_roles_start": oam_roles, "oam_roles_bytes": ZOOM_OAM_ROLES_BYTES,
+            "reserved_end": ceiling, "stack_reservation_bytes": symbols[".STACK"] - ceiling}
 
 
 def main():
@@ -109,6 +171,7 @@ def main():
     parser.add_argument("--layout-only", action="store_true", help="check the just-linked ROM and symbols")
     parser.add_argument("--banks", type=int, choices=ROM_SIZE_FLAGS,
                         help="require the given ROM bank count in layout-only mode")
+    parser.add_argument("--zoom", action="store_true", help="require the production zoom layout")
     parser.add_argument("--objects", nargs="+", type=Path, default=[], help="check cross-bank object references")
     args = parser.parse_args()
     if args.banks is not None and not args.layout_only:
@@ -132,9 +195,11 @@ def main():
         raise SystemExit("Global ROM checksum mismatch")
     noi_bytes = noi.read_bytes()
     symbols = read_symbols(noi)
+    zoom = args.zoom or "_mine_zoom_cache" in symbols
     try:
-        rom_banks = read_rom_layout(symbols, bank_count)
+        rom_banks = read_rom_layout(symbols, bank_count, zoom=zoom)
         check_bank_references(symbols, args.objects)
+        zoom_wram = zoom_wram_layout(rom, symbols, required=zoom)
         static_end = max(symbols[f"s__{name}"] + symbols[f"l__{name}"]
                          for name in ("DATA", "INITIALIZED", "BSS"))
         if (symbols["_shadow_OAM"] != 0xc000 or symbols["s__DATA"] != 0xc0a0
@@ -142,7 +207,7 @@ def main():
             raise ValueError("Static WRAM layout or stack origin exceeds the cartridge contract")
     except KeyError as error:
         raise SystemExit(f"Missing linker symbol {error}") from error
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error
     if args.layout_only:
         return
@@ -165,6 +230,11 @@ def main():
             raise SystemExit("Fresh cartridge differs from the candidate")
         if noi_bytes != rebuilt.with_suffix(".noi").read_bytes():
             raise SystemExit("Fresh linker symbols differ from the candidate")
+        clean_objects = sorted((clean / "build/obj").glob("*.o"))
+        try:
+            banked_calls = check_bank_references(symbols, clean_objects)
+        except (OSError, ValueError) as error:
+            raise SystemExit(str(error)) from error
     if build_input_hashes(qualifier) != inputs or built.read_bytes() != rom or noi.read_bytes() != noi_bytes:
         raise SystemExit("Build inputs, candidate ROM or symbols changed during qualification")
     version = re.search(r"__GBDK_VERSION\s+(\d+)", (SDK / "include/gbdk/version.h").read_text())[1]
@@ -181,6 +251,7 @@ def main():
         "static_bytes_including_shadow_oam": static_end - 0xc000,
         "fixed_wram_bytes_free": 0xd000 - static_end, "stack_top": symbols[".STACK"],
         "inputs_sha256": inputs,
+        "zoom_wram": zoom_wram, "cross_rom_bank_calls": banked_calls,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(record, indent=2) + "\n")

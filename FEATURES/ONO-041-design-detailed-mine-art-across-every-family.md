@@ -1,6 +1,6 @@
 # ONO-041 Design detailed mine art across every family
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -47,4 +47,4 @@ Archive editable reference studies and 160 × 144 composites with per-family, se
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/ONO-041.json

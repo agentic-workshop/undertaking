@@ -15,6 +15,7 @@ extern const PanelBounds mine_panel_bounds[MINE_PANEL_OPEN + 1u];
 /* Call with the LCD disabled at startup. The first frame draws the initial view. */
 void render_init(void) MINE_BANKED;
 void render_frame(void) MINE_BANKED;
+uint8_t render_zoom_failure(void) MINE_BANKED;
 uint8_t render_animating(void) MINE_BANKED;
 void render_animate(void) MINE_BANKED;
 void render_set_ambient_time(uint8_t subframe) MINE_BANKED;

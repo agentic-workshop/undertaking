@@ -1,10 +1,12 @@
 # MINE-ZOOM
 
-This proposed gate governs the native 3× zoom and its shared 1× overview. JC reviews the visual direction, control and capacity decision. Each feature records its own evidence and actual reviewer. [Zoom contract](../references/undertaking/zoom.md)
+This gate governs the native 3× zoom and its shared 1× overview. JC reviews the visual direction, control and capacity decision. Each feature records its own evidence and actual reviewer. [Zoom contract](../references/undertaking/zoom.md)
 
 ## Admission before production
 
 ONO-040 records the measured cartridge proof and compatible rendering, control and art interfaces. Use the exact ONO-035 ROM as the comparison baseline and show a positive margin in the Undertaking bank plan. Measure both axes at field edges and ring wrap with a changing gallery, loaded freight, three active hostiles, defence and a panel. Measure response and tick intervals in LCD frames, transfer work under safe LCD modes, ROM bank occupancy, fixed WRAM, stack, both VRAM banks, palettes, OAM count, and OAM occupancy on every scanline. Carry the existing ≤6 LCD frame first-response target and ≤24 LCD frame p95 tick target. Adopt a bounded full mode-switch and pan completion target from the measurements. Demonstrate that an unpresentable request returns to the overview at the same logical site. A failed limit leaves the production branches waiting for a revised decision.
+
+The measured admission sets a six-LCD-frame first response, an eight-frame limit for ordinary pans, and 28 frames for a cold switch or large reposition. Steady shift cadence remains at most 24 LCD frames at p95. [Capacity proof and scope](../acceptance/undertaking-zoom/ONO-040.json)
 
 ## Exact-candidate qualification
 

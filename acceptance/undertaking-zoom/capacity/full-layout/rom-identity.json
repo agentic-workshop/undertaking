@@ -1,0 +1,492 @@
+{
+  "verdict": "pass",
+  "rom": "ono-sendai-mine.gbc",
+  "rom_sha256": "3a840a90b2340c7800eabe0a2c99847a3e0a66d287e5396189987621323cc2e5",
+  "bytes": 131072,
+  "independent_empty_build_identical": true,
+  "noi_sha256": "512b26365bb99549720a1e64a404a33ef1d7ca8261c44afc1a4ac0eea51d6fda",
+  "independent_empty_symbols_identical": true,
+  "title": "UNDERTAKING",
+  "cgb_flag": 192,
+  "cart_type": 25,
+  "rom_size_flag": 2,
+  "ram_size_flag": 0,
+  "header_checksum": 60,
+  "global_checksum": 18778,
+  "gbdk_version_code": "450",
+  "sdcc": "SDCC : z80/sm83/mos6502/mos65c02 TD- 4.5.1 #15267 (Mac OS X ppc)",
+  "build_command": "make -C mine rom",
+  "linker_flags": [
+    "-Wl-m",
+    "-Wl-j",
+    "-Wm-yC",
+    "-Wm-ynUNDERTAKING",
+    "-Wm-yt0x19",
+    "-Wm-yo8"
+  ],
+  "rom_banks": [
+    {
+      "bank": 0,
+      "used_bytes": 14113,
+      "free_bytes": 2271
+    },
+    {
+      "bank": 1,
+      "used_bytes": 15607,
+      "free_bytes": 777
+    },
+    {
+      "bank": 2,
+      "used_bytes": 12045,
+      "free_bytes": 4339
+    },
+    {
+      "bank": 3,
+      "used_bytes": 15575,
+      "free_bytes": 809
+    },
+    {
+      "bank": 4,
+      "used_bytes": 15887,
+      "free_bytes": 497
+    },
+    {
+      "bank": 5,
+      "used_bytes": 13600,
+      "free_bytes": 2784
+    },
+    {
+      "bank": 6,
+      "used_bytes": 15058,
+      "free_bytes": 1326
+    },
+    {
+      "bank": 7,
+      "used_bytes": 13865,
+      "free_bytes": 2519
+    }
+  ],
+  "static_bytes_including_shadow_oam": 3997,
+  "fixed_wram_bytes_free": 99,
+  "stack_top": 57344,
+  "inputs_sha256": {
+    "src/art_assets.c": "e4277148ddcb527b8f67d939e964012756189d01ba2e3e5d87722dae099a61ff",
+    "src/art_assets.h": "9ba7c95d28b36aef85e3743abe3875c10d2ee266396097ce7e341a7301d0fafd",
+    "src/banking.h": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+    "src/book.c": "c0f2ac2d96e013d1c34abb1a790ad3215ff199e103eada2880ca3b0acb446139",
+    "src/book.h": "300cbba514d16ad8104ec5d876cc0872ff3cc3c7c6848a1ea523b86f17129c8b",
+    "src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "src/fsm.def": "2fc4bd8bbd90e1f3dfe4ddb58beffbad4f9c3e7a6fa12c4286aeadad3bb6dd70",
+    "src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "src/game.c": "0f20e6b630a02f07158d94d3936a878136ae56088d2b5076c5f1e164c9a639b5",
+    "src/game.h": "84464b8ae5327147dfb9dc7cbf323d8008433d2227b19e1eda634373bb07a773",
+    "src/hal.c": "6bec1bccf156403a885ac69e33d77bc1a0b26288e20a17f93c748c3502482275",
+    "src/hal.h": "43a49beae7e6ff67b9f58cb48ea7bf5fae4f318c93150cbfa80463091d257404",
+    "src/hud.c": "c7c4339f04ba9d6588dfe17008cb9a5662f1a447c8ea8232652dbae7d4adc749",
+    "src/hud.h": "c3dfa1de17b732b87480382ed31e168c68d558b3f4cf1d3c1c9c1494f5eb4242",
+    "src/main.c": "a34cc68612c7750d62c4c435492bafe74d8a2955624b2df967a7dd6a623654dc",
+    "src/minerals.h": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+    "src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "src/render.c": "0102c23d3b9b978be09a00b30ce59fcf0401d1542abc6aed9ad5d99119f1cf3d",
+    "src/render.h": "4e2afde21fb0e2ded755aa69a4074e53bb25aa59d5c7f23e2471acafe67df5b8",
+    "src/settlement.c": "6c3c73e7411d86cdf7644269e916c9cb6dfed7abaa8013550754b8f8999ce101",
+    "src/settlement.h": "74c78406c3c769eff8889ea5893b42f35a65faf0530f54d1df30182ae0ffec63",
+    "src/settlement_art.c": "5a8cf8b28554d014fd53b01d1fe8f8b2bd8892cdc3c4774025b5a2ed3667c15b",
+    "src/settlement_art.h": "b1adcc71c42d9292185df2c08c3963138174118d54ba811a2bdd4cbb46f6b658",
+    "src/sim.c": "e736f621bcb3824dd25a35644df6ae065b54347a6e3c1c5ba29defad56baebc1",
+    "src/sim.h": "e27e93b18c8066f0406dc1711f3e9decb68af0f4ad67dcafa698961ee03bfd3d",
+    "src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "src/sim_internal.h": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+    "src/sim_research.c": "4a702e6c048fd4fe92b5339fdadba1f914c79b0fcae5f9648a0c69d39ae6dca6",
+    "src/title.c": "6696ef8a48671c04a9287d82cac381fea5343bdba7919ae23d70aafcf8574243",
+    "src/title.h": "11cd58e976acec6275171c8810c4ed17380bba8b97066185a0c50af26978c6aa",
+    "src/title_art.c": "4d17d41015b7d543816682ff0a8e139c8ef156196f88fae6074d211703ab1401",
+    "src/title_art.h": "d9da3c4ca2e3795f35f6544daca85b9b51554cd615b4238e91f354fa538f7400",
+    "src/ui.c": "2213ca3a1d8e80aca3d5b8b7747b33495f84d85b00ec79163eb8310e325ac42b",
+    "src/ui.h": "0d524942afd6386f892e12b3ba66150dde78fd3c3ac006104a9f36029f5cb10e",
+    "src/wildlife.c": "c6dcc43621cabac453fad4f40079db451a25923727f5df156fcc66c83f82ebac",
+    "src/wildlife.h": "cde72d17bab8d0ca9ff42ec0b97f35b2ea8b92607f2680320efa0d2c75709661",
+    "src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "src/zoom_assets.c": "9bcf79a3afe04d4b512be9c89a8ebb71cd76d519fdc23f6cc5fb734797514193",
+    "src/zoom_assets.h": "0bbc9c6ca590097e1ed3bf96239942384b40d4753e720aa1630037692f035999",
+    "src/zoom_controls.c": "695ca9500277e2d9a9e332e14516bdab0e68deaef5a0f402e527f2a287c2571c",
+    "src/zoom_controls.h": "91146e05680ecc5f8520829075db8fc0e538c4a28461fcd34db06c275e843a16",
+    "src/zoom_fsm.def": "2271d6a1a5d7beb75bd43a6f196e1a5852990c915d3a099b41bc4caa9fb3600d",
+    "src/zoom_objects.c": "97753d8578ea1b4373f328c745d4c2b601a7e38328f02ec4391f78b5a4502ded",
+    "src/zoom_objects.h": "564b25a41c366abca33e5be045dcb5ef38b64369b3c27e21db4498ddc6d0b18e",
+    "src/zoom_patterns_a.c": "8f28c12428ed283dd41837317558857f6733ed055fae7de123d1112da2ca4bb8",
+    "src/zoom_patterns_b.c": "e31d33263295387501020f962eac11e450b6d1fabd336013b2607ae886c13e09",
+    "src/zoom_patterns_c.c": "6cbc47aeab064d6cbe9268c73eb79fdff8e1809982aae626cd803be4073c9d2a",
+    "src/zoom_projection.c": "e5fdd30edad3f0aad9f3dd264caf43dd3b5594edaf4d0d90926c3c1e329eca0f",
+    "src/zoom_projection.h": "3f62535a5294be4c3186c879476a6d56a11571420fb5b9dad47482635a9e831e",
+    "src/zoom_render.c": "902c0ec95486aec7a8babc89aa2435c4eb5b2db2da69088f2528fe3bc99fdf88",
+    "src/zoom_render.h": "5a2b28ee0eb8c97e64ba24aaa435980f6f1fae456195be177d61d0d6cdcb43e1",
+    "Makefile": "3850c6a788d09a2eaccf4e91ca9714aa288f30258d904176248fbd0b2de0d08d",
+    "tools/replay/qualify_rom.py": "a781c0b23f024ca95fe4c6ace27a5d75d8de239a176113d91ba63330933e59a3"
+  },
+  "zoom_wram": {
+    "bank": 1,
+    "start": 53248,
+    "size": 2517,
+    "end": 55765,
+    "oam_roles_start": 55768,
+    "oam_roles_bytes": 40,
+    "reserved_end": 55808,
+    "stack_reservation_bytes": 1536
+  },
+  "cross_rom_bank_calls": {
+    "book.o": {
+      "_render_book_icons": {
+        "bank": 1,
+        "assembly_lines": [
+          2370
+        ]
+      }
+    },
+    "game.o": {
+      "_render_ambient": {
+        "bank": 1,
+        "assembly_lines": [
+          576
+        ]
+      },
+      "_render_animate": {
+        "bank": 1,
+        "assembly_lines": [
+          559
+        ]
+      },
+      "_render_animating": {
+        "bank": 1,
+        "assembly_lines": [
+          545
+        ]
+      },
+      "_render_frame": {
+        "bank": 1,
+        "assembly_lines": [
+          363,
+          539
+        ]
+      },
+      "_render_init": {
+        "bank": 1,
+        "assembly_lines": [
+          359
+        ]
+      },
+      "_render_set_ambient_time": {
+        "bank": 1,
+        "assembly_lines": [
+          534,
+          554
+        ]
+      },
+      "_render_zoom_failure": {
+        "bank": 1,
+        "assembly_lines": [
+          416
+        ]
+      },
+      "_ui_input": {
+        "bank": 2,
+        "assembly_lines": [
+          481
+        ]
+      },
+      "_ui_paused": {
+        "bank": 2,
+        "assembly_lines": [
+          385,
+          506,
+          565
+        ]
+      },
+      "_ui_title_init": {
+        "bank": 2,
+        "assembly_lines": [
+          355
+        ]
+      },
+      "_ui_zoom_fallback": {
+        "bank": 2,
+        "assembly_lines": [
+          425
+        ]
+      },
+      "_zoom_present": {
+        "bank": 2,
+        "assembly_lines": [
+          159,
+          406
+        ]
+      }
+    },
+    "render.o": {
+      "_book_render": {
+        "bank": 5,
+        "assembly_lines": [
+          8731
+        ]
+      },
+      "_settlement_invalidate_light": {
+        "bank": 6,
+        "assembly_lines": [
+          8646
+        ]
+      },
+      "_settlement_row": {
+        "bank": 6,
+        "assembly_lines": [
+          374
+        ]
+      },
+      "_settlement_sky": {
+        "bank": 6,
+        "assembly_lines": [
+          6422,
+          7910
+        ]
+      },
+      "_settlement_update": {
+        "bank": 6,
+        "assembly_lines": [
+          6849,
+          7258
+        ]
+      },
+      "_title_render": {
+        "bank": 4,
+        "assembly_lines": [
+          8719
+        ]
+      },
+      "_ui_menu_line": {
+        "bank": 2,
+        "assembly_lines": [
+          2970
+        ]
+      },
+      "_ui_menu_rows": {
+        "bank": 2,
+        "assembly_lines": [
+          7385,
+          8105
+        ]
+      },
+      "_ui_menu_style": {
+        "bank": 2,
+        "assembly_lines": [
+          2951
+        ]
+      },
+      "_wildlife_update": {
+        "bank": 6,
+        "assembly_lines": [
+          6442,
+          7931
+        ]
+      },
+      "_zoom_map_invalidate": {
+        "bank": 7,
+        "assembly_lines": [
+          8212
+        ]
+      },
+      "_zoom_map_restore_panel": {
+        "bank": 7,
+        "assembly_lines": [
+          8316
+        ]
+      },
+      "_zoom_map_update": {
+        "bank": 7,
+        "assembly_lines": [
+          8264
+        ]
+      },
+      "_zoom_sprite_add": {
+        "bank": 7,
+        "assembly_lines": [
+          3904,
+          4227,
+          7977,
+          8027,
+          8066
+        ]
+      },
+      "_zoom_sprites_begin": {
+        "bank": 7,
+        "assembly_lines": [
+          8371
+        ]
+      },
+      "_zoom_sprites_expand": {
+        "bank": 7,
+        "assembly_lines": [
+          8438
+        ]
+      },
+      "_zoom_sprites_present": {
+        "bank": 7,
+        "assembly_lines": [
+          8454
+        ]
+      }
+    },
+    "sim.o": {
+      "_sim_combat_init": {
+        "bank": 3,
+        "assembly_lines": [
+          3851
+        ]
+      },
+      "_sim_combat_remove_machine": {
+        "bank": 3,
+        "assembly_lines": [
+          1931
+        ]
+      },
+      "_sim_defence_reset": {
+        "bank": 3,
+        "assembly_lines": [
+          424
+        ]
+      },
+      "_sim_defence_tick": {
+        "bank": 3,
+        "assembly_lines": [
+          3743
+        ]
+      },
+      "_sim_defence_wants_power": {
+        "bank": 3,
+        "assembly_lines": [
+          2570
+        ]
+      },
+      "_sim_freight_drill_busy": {
+        "bank": 3,
+        "assembly_lines": [
+          1789
+        ]
+      },
+      "_sim_freight_init": {
+        "bank": 3,
+        "assembly_lines": [
+          3847
+        ]
+      },
+      "_sim_freight_remove_drill": {
+        "bank": 3,
+        "assembly_lines": [
+          1922
+        ]
+      },
+      "_sim_freight_tick": {
+        "bank": 3,
+        "assembly_lines": [
+          3903
+        ]
+      },
+      "_sim_freight_wants_crane": {
+        "bank": 3,
+        "assembly_lines": [
+          2865
+        ]
+      },
+      "_sim_freight_wants_crew": {
+        "bank": 3,
+        "assembly_lines": [
+          2902
+        ]
+      },
+      "_sim_freight_wants_lift": {
+        "bank": 3,
+        "assembly_lines": [
+          2848
+        ]
+      },
+      "_sim_threat_tick": {
+        "bank": 3,
+        "assembly_lines": [
+          3911
+        ]
+      }
+    },
+    "ui.o": {
+      "_book_input": {
+        "bank": 5,
+        "assembly_lines": [
+          904
+        ]
+      },
+      "_book_open": {
+        "bank": 5,
+        "assembly_lines": [
+          702,
+          857
+        ]
+      },
+      "_sim_research": {
+        "bank": 3,
+        "assembly_lines": [
+          2615
+        ]
+      },
+      "_sim_research_cost": {
+        "bank": 3,
+        "assembly_lines": [
+          4614,
+          5090
+        ]
+      },
+      "_sim_research_reason": {
+        "bank": 3,
+        "assembly_lines": [
+          2900,
+          4624
+        ]
+      }
+    },
+    "zoom_assets.o": {
+      "_zoom_patterns_a_write": {
+        "bank": 4,
+        "assembly_lines": [
+          78
+        ]
+      },
+      "_zoom_patterns_b_write": {
+        "bank": 5,
+        "assembly_lines": [
+          99
+        ]
+      },
+      "_zoom_patterns_c_write": {
+        "bank": 3,
+        "assembly_lines": [
+          126
+        ]
+      }
+    },
+    "zoom_render.o": {
+      "_render_zoom_roles": {
+        "bank": 1,
+        "assembly_lines": [
+          1021
+        ]
+      },
+      "_zoom_surface_tile": {
+        "bank": 5,
+        "assembly_lines": [
+          1390
+        ]
+      }
+    }
+  }
+}

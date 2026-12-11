@@ -16,15 +16,19 @@ import tempfile
 
 
 MINE = Path(__file__).resolve().parents[2]
-ARCHIVE = MINE.parent / "acceptance/undertaking-opening/model"
+ARCHIVE = MINE.parent / "acceptance/undertaking-zoom/model"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MINE / "tools"))
-from fsm_graph import DEFINITION, GRAPH, SETTLEMENT, load_definition, render, settlement_projection, trace_matches  # noqa: E402
+from fsm_graph import (DEFINITION, GRAPH, SETTLEMENT, load_definition, read_definition, render,
+                       settlement_projection, trace_matches)  # noqa: E402
 
 
 FLAGS = ["-std=c99", "-O0", "-Wall", "-Wextra", "-Werror", "-pedantic", "-DMINE_HOST=1",
          "-DMINE_FSM_TRACE", "-Isrc", "-Itests/host"]
-RUNTIME_REQUIRED_MACHINES = ("MINE_FSM_MODE", "MINE_FSM_PANEL", "MINE_FSM_DEFENCE", "MINE_FSM_RETIREMENT")
+RUNTIME_REQUIRED_MACHINES = (
+    "MINE_FSM_MODE", "MINE_FSM_PANEL", "MINE_FSM_DEFENCE", "MINE_FSM_RETIREMENT", "MINE_FSM_ZOOM",
+)
+RUNTIME_REQUIRED_TRANSITIONS = ("menu_zoom",)
 
 
 def call(command, **kwargs):
@@ -92,11 +96,14 @@ def build_replay(temporary, compiler, sources, source_tests, model):
     if report["runtime"]["undefined_events"]:
         raise ValueError("runtime emitted undefined state and event pairs")
     required_edges = {edge.id for name in RUNTIME_REQUIRED_MACHINES for edge in model.machines[name].edges}
+    if absent := set(RUNTIME_REQUIRED_TRANSITIONS) - report["runtime"]["transition_counts"].keys():
+        raise ValueError("runtime replay must observe required input routes: " + ", ".join(sorted(absent)))
     missing = [edge for edge in report["runtime"]["unobserved_edges"]
                if edge.partition("[")[0] in required_edges]
     if missing:
         raise ValueError("runtime replay must observe each required transition: " + ", ".join(missing))
     report["required_runtime_machines"] = list(RUNTIME_REQUIRED_MACHINES)
+    report["required_runtime_transitions"] = list(RUNTIME_REQUIRED_TRANSITIONS)
     return runtime, fixture, report
 
 
@@ -110,10 +117,10 @@ def snapshot(temporary, compiler):
                      if not path.name.endswith("_test.c"))
     sources = [*production, *support, MINE / "tools/model/trace_sink.c"]
     tests = sorted((MINE / "tests").rglob("*_test.c"))
-    includes = [*(MINE / "src").glob("*.h"), *(MINE / "tests").rglob("*.h")]
-    inputs = {*sources, *tests, *includes, DEFINITION, MINE / "tools/fsm_graph.py", Path(__file__).resolve()}
+    includes = [*(MINE / "src").glob("*.h"), *(MINE / "src").glob("*.def"), *(MINE / "tests").rglob("*.h")]
+    inputs = {*sources, *tests, *includes, MINE / "tools/fsm_graph.py", Path(__file__).resolve()}
     before = input_hashes(inputs)
-    definition = DEFINITION.read_text(encoding="utf-8")
+    definition = read_definition(DEFINITION)
     model = load_definition(definition)
     graph = GRAPH.read_text(encoding="utf-8")
     settlement = settlement_projection(SETTLEMENT.read_text(encoding="utf-8"))

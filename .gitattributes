@@ -18,3 +18,12 @@ acceptance/undertaking-opening/coverage/** -text
 acceptance/undertaking-opening/coverage/llvm-lines.txt whitespace=-blank-at-eof
 acceptance/undertaking-opening/cartridge/** -text
 acceptance/undertaking-opening/cartridge/*.map whitespace=-trailing-space
+
+# Keep linker and profiling output byte-exact for the native zoom evidence.
+acceptance/undertaking-zoom/**/*.map -text whitespace=-trailing-space
+acceptance/undertaking-zoom/**/*.noi -text
+acceptance/undertaking-zoom/coverage/** -text
+acceptance/undertaking-zoom/coverage/llvm-lines.txt whitespace=-blank-at-eof
+
+# The deterministic atlas exporter terminates this generated bank with a blank line.
+mine/src/zoom_patterns_b.c whitespace=-blank-at-eof

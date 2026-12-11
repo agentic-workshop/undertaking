@@ -1,6 +1,6 @@
 # ONO-040 Prove native capacity for the detail view
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -50,4 +50,4 @@ Record a hold with the measured limit if the profile fails admission. Keep produ
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/capacity/identity.json

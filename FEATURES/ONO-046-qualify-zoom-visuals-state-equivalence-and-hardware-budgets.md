@@ -1,6 +1,6 @@
 # ONO-046 Qualify zoom visuals state equivalence and hardware budgets
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -45,4 +45,4 @@ Capture source, ROM and symbols, tool versions, pad timeline, state comparisons,
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/ONO-046.json

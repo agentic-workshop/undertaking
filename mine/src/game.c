@@ -1,31 +1,130 @@
 #include "game.h"
+
+#include <gb/gb.h>
 #include "hal.h"
 #include "sim.h"
 #include "ui.h"
 #include "render.h"
+#include "zoom_controls.h"
 
-static uint8_t previous_pad, repeat_timer, simulation_timer;
-/* UI and simulation memory describe a complete state while this is set. */
+static uint8_t repeat_timer, simulation_timer, observed_serial;
+static uint8_t detail_tick_render_pending, detail_direction_wait, detail_tick_holds;
+static uint8_t detail_allow_late_pad, detail_pending_pad;
+volatile uint8_t mine_pad_sample;
+/* The display, UI and simulation memory describe one frame while this is set. */
 volatile uint8_t mine_frame_settled;
+volatile uint8_t mine_zoom_telemetry[MINE_ZOOM_READ_SIZE];
+
+static void observe_word(uint8_t offset, uint16_t value)
+{
+    mine_zoom_telemetry[offset] = (uint8_t)value;
+    mine_zoom_telemetry[offset + 1u] = (uint8_t)(value >> 8);
+}
+
+void game_observe_view(void)
+{
+    uint8_t serial = mine_view_serial;
+    uint8_t scale = MINE_ZOOM_OFFSCREEN;
+    uint16_t x = 0, y = 0;
+
+    mine_frame_settled = 0;
+    if (mine_view_pending) return;
+
+    if (ui.mode < MINE_MODE_CODEX) {
+        if (!serial || serial != mine_zoom_request.serial) return;
+        if (mine_zoom_state >= MINE_ZOOM_PENDING_OVERVIEW) zoom_present(serial);
+        scale = mine_zoom_request.scale;
+        x = (uint16_t)mine_zoom_request.x_tiles << 3;
+        y = (uint16_t)mine_zoom_request.y_tiles << 3;
+    } else if (serial) {
+        return;
+    }
+
+    uint8_t scx = SCX_REG, scy = SCY_REG;
+    uint8_t hud_y = WY_REG;
+    if (scx != (uint8_t)x || scy != (uint8_t)y || hud_y != (scale ? UI_VIEW_ROWS * 8u : 0u)) return;
+
+    if (observed_serial != serial || mine_zoom_telemetry[MINE_ZOOM_READ_SCALE] != scale) {
+        ++mine_zoom_telemetry[MINE_ZOOM_READ_GENERATION];
+        observed_serial = serial;
+    }
+    mine_zoom_telemetry[MINE_ZOOM_READ_VERSION] = MINE_ZOOM_TELEMETRY_VERSION;
+    mine_zoom_telemetry[MINE_ZOOM_READ_SCALE] = scale;
+    observe_word(MINE_ZOOM_READ_CAMERA_X, x);
+    observe_word(MINE_ZOOM_READ_CAMERA_Y, y);
+    mine_zoom_telemetry[MINE_ZOOM_READ_SCX] = scx;
+    mine_zoom_telemetry[MINE_ZOOM_READ_SCY] = scy;
+    mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_X] = ui.x;
+    mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_Y] = ui.y;
+    mine_zoom_telemetry[MINE_ZOOM_READ_HUD_Y] = hud_y;
+    mine_zoom_telemetry[MINE_ZOOM_READ_PANEL] = mine_panel_phase;
+    observe_word(MINE_ZOOM_READ_TICK, sim_state()->tick);
+    mine_zoom_telemetry[MINE_ZOOM_READ_FAILURE] = mine_zoom_failure;
+    mine_zoom_telemetry[MINE_ZOOM_READ_STATE] = mine_zoom_state;
+    mine_frame_settled = 1;
+}
 
 void game_boot(void) {
     hal_boot();
-    previous_pad = repeat_timer = simulation_timer = 0;
+    mine_pad_sample = repeat_timer = simulation_timer = observed_serial = 0;
+    detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
+    detail_allow_late_pad = detail_pending_pad = 0u;
+    mine_zoom_telemetry[MINE_ZOOM_READ_SCALE] = MINE_ZOOM_OFFSCREEN;
+    mine_zoom_telemetry[MINE_ZOOM_READ_GENERATION] = 0;
     mine_frame_settled = 0;
     ui_title_init();
     render_init();
     render_frame();
     hal_enable();
-    mine_frame_settled = 1;
+    game_observe_view();
+}
+
+uint8_t game_detail_late_pad(void)
+{
+    if (!detail_allow_late_pad || mine_view_pending ||
+        ui.mode != MINE_MODE_ACTIVE || ui.interaction != MINE_INTERACTION_FIELD)
+        return 0u;
+    detail_allow_late_pad = 0u;
+    uint8_t pad = hal_pad();
+    if (!pad || mine_pad_sample) return 0u;
+    if (pad & 0xf0u) {
+        /* Keep menu and mixed-button edges for the normal UI pass. */
+        detail_pending_pad = pad;
+        return 0u;
+    }
+    mine_pad_sample = pad;
+    repeat_timer = 14u;
+    uint8_t old_x = ui.x, old_y = ui.y;
+    ui_input(pad);
+    if (ui.x != old_x || ui.y != old_y) detail_direction_wait = 2u;
+    return 1u;
 }
 
 void game_frame(void) {
-    uint8_t pad, pressed, direction, redraw;
+    uint8_t pad, pressed, direction, redraw = detail_tick_render_pending;
     uint8_t prior_session = ui.session;
     uint8_t was_paused = ui_paused();
     hal_vsync();
-    mine_frame_settled = 0;
+    /* Publish the new latch before input or the next simulation tick. */
+    if (!detail_tick_render_pending && !mine_frame_settled && !mine_view_pending) game_observe_view();
+    /* Idle polling leaves the previous observation valid. Invalidate it
+     * immediately before changing any state that a frame reader can see. */
+    if (mine_zoom_request.scale == MINE_ZOOM_3X) {
+        uint8_t reason = render_zoom_failure();
+        if (reason) {
+            mine_frame_settled = 0;
+            redraw |= ui_zoom_fallback(reason);
+            detail_allow_late_pad = detail_direction_wait = detail_tick_holds = 0u;
+        }
+    }
     pad = hal_pad();
+    if (detail_pending_pad) {
+        /* Consume the recorded edge first while retaining a later press. */
+        uint8_t recorded = detail_pending_pad;
+        detail_pending_pad = pad & (uint8_t)~recorded ? pad : 0u;
+        pad = recorded;
+    }
+    uint8_t previous_pad = mine_pad_sample;
     pressed = pad & (uint8_t)~previous_pad;
     direction = pad & 0x0fu;
     if (direction != (previous_pad & 0x0fu)) {
@@ -34,26 +133,77 @@ void game_frame(void) {
         pressed |= direction;
         repeat_timer = 5;
     }
-    previous_pad = pad;
-    redraw = pressed;
-    if (pressed) ui_input(pressed);
-    if (ui.session != prior_session) {
-        simulation_timer = 0;
-    } else if (!was_paused && !ui_paused() && ++simulation_timer == MINE_FRAMES_PER_TICK) {
-        simulation_timer = 0;
-        sim_tick();
+    uint8_t protect_ticks = detail_direction_wait && mine_frame_settled;
+    if (protect_ticks) --detail_direction_wait;
+    if (pressed) mine_frame_settled = 0;
+    mine_pad_sample = pad;
+    if (pressed) {
+        uint8_t old_x = ui.x, old_y = ui.y;
+        uint8_t field = mine_zoom_request.scale == MINE_ZOOM_3X &&
+                        ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
+        ui_input(pressed);
+        if (field && !(pressed & 0xf0u) && (ui.x != old_x || ui.y != old_y))
+            detail_direction_wait = 2u;
+        else
+            detail_direction_wait = 0u;
         redraw = 1;
     }
+    if (ui.session != prior_session) {
+        simulation_timer = 0;
+        detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
+        detail_allow_late_pad = detail_pending_pad = 0u;
+    } else if (!was_paused && !ui_paused() && ++simulation_timer == MINE_FRAMES_PER_TICK) {
+        /* A new reticle or camera gets a full rendered observation before the
+         * next tick invalidates it. Continued input cannot starve the clock. */
+        if (detail_tick_holds < 3u && (protect_ticks || detail_direction_wait)) {
+            ++detail_tick_holds;
+            --simulation_timer;
+            if (!redraw) return;
+            render_set_ambient_time(simulation_timer);
+            render_frame();
+            detail_tick_render_pending = 0u;
+            if (!mine_frame_settled) game_observe_view();
+            return;
+        }
+        uint8_t defer_view = !redraw && !pad && mine_frame_settled && !mine_view_pending &&
+                             mine_zoom_request.scale == MINE_ZOOM_3X &&
+                             ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
+        simulation_timer = 0;
+        detail_tick_holds = 0u;
+        mine_frame_settled = 0;
+        sim_tick();
+        if (defer_view) {
+            uint8_t serial = mine_zoom_request.serial;
+            uint8_t old_x = mine_zoom_request.x_tiles, old_y = mine_zoom_request.y_tiles;
+            detail_allow_late_pad = 1u;
+            if (!game_detail_late_pad()) {
+                detail_tick_render_pending = 1u;
+                return;
+            }
+            if (mine_zoom_request.serial != serial) {
+                int8_t dx = (mine_zoom_request.x_tiles > old_x) ? 4 :
+                            (mine_zoom_request.x_tiles < old_x) ? -4 : 0;
+                int8_t dy = (mine_zoom_request.y_tiles > old_y) ? 4 :
+                            (mine_zoom_request.y_tiles < old_y) ? -4 : 0;
+                hal_zoom_pan_intent(old_x * 8u, old_y * 8u, dx, dy);
+            }
+        }
+        redraw = 1;
+    }
+    detail_allow_late_pad = detail_tick_render_pending && !pad;
+    detail_tick_render_pending = 0u;
     if (redraw) {
         render_set_ambient_time(simulation_timer);
         render_frame();
+        detail_allow_late_pad = 0u;
     } else if (render_animating()) {
+        mine_frame_settled = 0;
         render_set_ambient_time(simulation_timer);
         render_animate();
     } else if (!ui_paused()) {
-        mine_frame_settled = 1;
+        if (!mine_frame_settled) game_observe_view();
         render_ambient(simulation_timer);
         return;
     }
-    mine_frame_settled = 1;
+    if (!mine_frame_settled) game_observe_view();
 }

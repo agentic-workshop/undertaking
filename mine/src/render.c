@@ -15,6 +15,10 @@
 #include "ui.h"
 #include "wildlife.h"
 #include "world_internal.h"
+#include "zoom_assets.h"
+#include "zoom_controls.h"
+#include "zoom_render.h"
+#include "zoom_projection.h"
 
 enum {
     TILE_PIXELS = 8,
@@ -50,7 +54,14 @@ const PanelBounds mine_panel_bounds[MINE_PANEL_OPEN + 1u] = {
 
 static uint8_t bg_world_rows[RING_ROWS];
 static uint8_t bg_revisions[RING_ROWS];
-static TerrainRow cached_surface[UI_VIEW_ROWS];
+/* Overview and detail terrain are rebuilt when the field switches scale. */
+static union {
+    TerrainRow overview[UI_VIEW_ROWS];
+    struct {
+        ZoomMapRoles roles[ZOOM_MAP_ROLE_ROWS];
+        uint8_t object_tags[40u];
+    } detail;
+} surface_cache;
 static uint8_t cached_surface_valid[UI_VIEW_ROWS];
 static uint8_t cached_surface_revision[UI_VIEW_ROWS];
 static uint8_t starting_surface_revision[UI_VIEW_ROWS];
@@ -68,7 +79,15 @@ static uint16_t art_seed;
 enum { SCREEN_MINE, SCREEN_TITLE, SCREEN_BOOK, SCREEN_UNSET };
 static uint8_t screen;
 
-enum { CABLE_HEAD = 157u, CABLE_EVEN = 158u, CABLE_ODD = 159u };
+enum {
+    CABLE_HEAD = ART_CABLE_HEAD, CABLE_EVEN = ART_CABLE_EVEN, CABLE_ODD = ART_CABLE_ODD,
+    FIELD_OVERVIEW = 1u, FIELD_DETAIL = 3u, FIELD_TRANSITION = 0u
+};
+static uint8_t field_scale = FIELD_OVERVIEW, zoom_failure;
+static uint8_t zoom_origin_x, zoom_origin_y;
+static uint8_t zoom_site_x, zoom_site_y, zoom_scene_session, zoom_scene_revision, zoom_threats;
+static uint8_t zoom_scene_debt;
+static uint16_t zoom_scene_tick, zoom_scene_cash, zoom_scene_spent;
 static uint8_t cable_end;
 static uint8_t stratum_palette(uint8_t y)
 {
@@ -227,6 +246,33 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
     }
 }
 
+void render_zoom_roles(uint8_t y, uint8_t lift_y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
+{
+    if (y > WORLD_SURFACE_Y) {
+        uint8_t overview_cable = cable_end;
+        cable_end = lift_y;
+        fill_world_row(y, tiles, attrs);
+        cable_end = overview_cable;
+        return;
+    }
+
+    memset(tiles, y < WORLD_SURFACE_Y ? ART_SURFACE_SKY : ART_SURFACE_FLOOR, WORLD_W);
+    memset(attrs, ART_P_VIOLET, WORLD_W);
+    if (y == WORLD_SURFACE_Y) {
+        uint8_t x;
+        for (x = 0u; x < WORLD_W; ++x) {
+            uint8_t machine = world_building(x, y);
+            if (x == SHAFT_X) {
+                tiles[x] = lift_y > y ? CABLE_HEAD : ART_SHAFT_HEAD;
+                attrs[x] = machine == B_ARMOURED_LIFT ? ART_P_IRON : ART_P_BRASS;
+            } else if (machine != B_NONE && !(machine == B_CRANE && x == WORLD_START_CRANE_X)) {
+                tiles[x] = building_tile(machine, 0u);
+                attrs[x] = mine_bg_default_palettes[tiles[x]];
+            }
+        }
+    }
+}
+
 static uint8_t draw_revision(uint8_t y)
 {
     return (y < WORLD_FIRST_LEVEL_Y - 1u && y != WORLD_SURFACE_Y) ?
@@ -247,7 +293,7 @@ static void draw_world(const PanelBounds *panel)
         }
         const uint8_t *tiles = row_tiles, *attrs = row_attrs;
         if (y < UI_VIEW_ROWS) {
-            TerrainRow *row = &cached_surface[y];
+            TerrainRow *row = &surface_cache.overview[y];
             if (!cached_surface_valid[y] || cached_surface_revision[y] != revision) {
                 fill_world_row(y, row->tiles, row->attrs);
                 cached_surface_valid[y] = 1;
@@ -422,7 +468,9 @@ static uint8_t panel_palette(uint8_t style)
 static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
 {
     uint8_t row, row_bit = 1, last = panel->height - 1u;
-    uint8_t slot = ui.scroll + panel->y;
+    uint8_t detail = field_scale == FIELD_DETAIL;
+    uint8_t x = detail ? zoom_origin_x + panel->x : panel->x;
+    uint8_t slot = (detail ? zoom_origin_y : ui.scroll) + panel->y;
     for (row = 0; row < panel->height; ++row, ++slot, row_bit <<= 1) {
         uint8_t width = panel->width;
         if (!(dirty_rows & row_bit)) continue;
@@ -440,7 +488,7 @@ static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
             memset(row_attrs, PANEL_ATTR | ART_P_HUD, width);
             frame_sides(width, 0);
         }
-        hal_panel_row(panel->x, slot & (RING_ROWS - 1u), width, row_tiles, row_attrs);
+        hal_panel_row(x & (RING_ROWS - 1u), slot & (RING_ROWS - 1u), width, row_tiles, row_attrs);
     }
 }
 
@@ -456,8 +504,8 @@ static void restore_panel_rows(const PanelBounds *previous)
             const uint8_t *tiles = row_tiles, *attrs = row_attrs;
             if (y < UI_VIEW_ROWS && cached_surface_valid[y] &&
                 cached_surface_revision[y] == draw_revision(y)) {
-                tiles = cached_surface[y].tiles;
-                attrs = cached_surface[y].attrs;
+                tiles = surface_cache.overview[y].tiles;
+                attrs = surface_cache.overview[y].attrs;
             } else {
                 fill_world_row(y, row_tiles, row_attrs);
             }
@@ -498,6 +546,10 @@ static void sprite_at(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
     uint8_t top, bottom;
     const PanelBounds *panel = &mine_panel_bounds[panel_phase];
 
+    if (field_scale == FIELD_DETAIL) {
+        sprite_count += zoom_sprite_add((uint16_t)x * 6u, (uint16_t)y * 6u, tile, attr);
+        return;
+    }
     if (relative_y > (UI_VIEW_ROWS - 1u) * 4u || sprite_count == SPRITES) return;
     top = relative_y >> 2u;
     bottom = (relative_y + 3u) >> 2u;
@@ -518,6 +570,10 @@ static void sprite(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
     uint8_t row = y - ui.scroll;
     const PanelBounds *panel = &mine_panel_bounds[panel_phase];
 
+    if (field_scale == FIELD_DETAIL) {
+        sprite_count += zoom_sprite_add((uint16_t)x * 24u, (uint16_t)y * 24u, tile, attr);
+        return;
+    }
     if (row >= UI_VIEW_ROWS || sprite_count == SPRITES ||
         sprite_lines[row] == SPRITES_PER_LINE ||
         ((uint8_t)(x - panel->x) < panel->width &&
@@ -597,9 +653,12 @@ static void freight_sprites(const SimState *sim)
 static void machine_sprites(const SimState *sim, uint8_t animation)
 {
     uint8_t i, tile, palette;
-    for (i = 0; i < sim->machine_count; ++i) {
-        const SimMachine *machine = &sim->machines[i];
-        if ((uint8_t)(machine->y - ui.scroll) >= UI_VIEW_ROWS) continue;
+    const SimMachine *machine = sim->machines;
+    for (i = 0; i < sim->machine_count; ++i, ++machine) {
+        if (field_scale == FIELD_DETAIL) {
+            if (!zoom_cell_on_axis(machine->y, zoom_origin_y, ZOOM_FIELD_ROWS) ||
+                !zoom_cell_on_axis(machine->x, zoom_origin_x, ZOOM_FIELD_COLS)) continue;
+        } else if ((uint8_t)(machine->y - ui.scroll) >= UI_VIEW_ROWS) continue;
         uint8_t left = machine->x > SHAFT_X;
 
         switch (machine->kind) {
@@ -639,7 +698,15 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
                 break;
             default: continue;
         }
-        sprite(machine->x, machine->y, tile, machine->hp ? palette : ART_O_CORAL);
+        if (field_scale == FIELD_DETAIL && machine->kind == B_HEAVY_DRILL) {
+            uint8_t role = ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ;
+            if (machine->phase == MINE_DRILL_RUNNING) role = ZOOM_OBJ_PLANT_HEAVY_DRILL_RUNNING_0_OBJ + animation;
+            else if (machine->phase == MINE_DRILL_IDLE) role = ZOOM_OBJ_PLANT_HEAVY_DRILL_EXHAUSTED_OBJ;
+            sprite_count += zoom_sprite_add_role((uint16_t)machine->x * 24u,
+                             (uint16_t)machine->y * 24u, tile, role, left ? FLIP_X : 0u);
+        } else {
+            sprite(machine->x, machine->y, tile, machine->hp ? palette : ART_O_CORAL);
+        }
     }
 }
 
@@ -678,7 +745,8 @@ static void defence_effects(const SimState *sim, uint8_t animation)
 
 static void smoke_sprites(const SimState *sim)
 {
-    if (ui.scroll <= WORLD_SURFACE_Y) {
+    if (field_scale == FIELD_DETAIL ? zoom_origin_y <= (WORLD_SURFACE_Y + 1u) * 3u :
+                                    ui.scroll <= WORLD_SURFACE_Y) {
         static const uint8_t puff[] = { ART_S_PLUME0, ART_S_PLUME1, ART_S_PLUME2, ART_S_PLUME1 };
         const SimMachine *boiler = &sim->machines[0];
         if (boiler->powered && boiler->hp) {
@@ -816,7 +884,7 @@ static void prepare_landscape(const SimState *sim, uint8_t reset)
     }
 }
 
-static void init_mine(void)
+static void init_mine(uint8_t reset_hud)
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
@@ -832,7 +900,7 @@ static void init_mine(void)
     memset(panel_styles, 0, sizeof panel_styles);
     panel_phase = mine_fsm_initial(MINE_FSM_PANEL);
     panel_scroll = prepared_lines = 0;
-    hud_init();
+    if (reset_hud) hud_init();
     session = ui.session;
     art_seed = sim_state()->seed;
     cable_end = sim_state()->lift.y;
@@ -849,12 +917,14 @@ static void init_mine(void)
 void render_init(void) MINE_BANKED
 {
     screen = ui.mode == MINE_MODE_TITLE ? SCREEN_UNSET : SCREEN_MINE;
-    if (screen == SCREEN_MINE) init_mine();
+    if (screen == SCREEN_MINE) init_mine(1u);
 }
 
 uint8_t render_animating(void) MINE_BANKED
 {
-    return screen == SCREEN_MINE && panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN;
+    return screen == SCREEN_MINE &&
+           (field_scale == FIELD_TRANSITION ||
+            (panel_phase != MINE_PANEL_HIDDEN && panel_phase != MINE_PANEL_OPEN));
 }
 
 static void preload_reveal_text(uint8_t menu_rows)
@@ -884,7 +954,8 @@ static void render_update(uint8_t redraw)
         /* Stage the visible menu dismissal before unrelated dirty scene rows. */
         restore_panel_rows(prior_panel);
         uint8_t threats = draw_sprites(sim);
-        hal_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase);
+        hal_zoom_overview_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase,
+                               mine_zoom_request.serial);
         if (redraw) {
             draw_world(prior_panel);
             hud_draw(sim, ui.y, threats);
@@ -910,8 +981,165 @@ static void render_update(uint8_t redraw)
     uint8_t threats = draw_sprites(sim);
     if (redraw) hud_draw(sim, ui.y, threats);
     panel_scroll = ui.scroll;
-    hal_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase);
+    hal_zoom_overview_view(ui.scroll, UI_VIEW_ROWS * TILE_PIXELS, panel_phase,
+                           mine_zoom_request.serial);
     if (render_animating()) preload_reveal_text(menu_rows);
+}
+
+static void detail_atmosphere(const SimState *sim)
+{
+    SettlementDisc disc;
+    uint16_t frame = sim->tick * MINE_FRAMES_PER_TICK + ambient_subframe;
+    WildlifeSprites animals;
+    if (settlement_zoom_sky(sim, ambient_subframe, zoom_origin_y, &disc))
+        hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+    wildlife_update(sim, frame, zoom_origin_y / 3u, &animals);
+    if (animals.bat.active) zoom_sprite_add(animals.bat.x * 3, animals.bat.y * 3, animals.bat.tile, animals.bat.attrs);
+    if (animals.bird.active) zoom_sprite_add(animals.bird.x * 3, animals.bird.y * 3, animals.bird.tile,
+                                             animals.bird.attrs | BEHIND_TERRAIN);
+    if (disc.tile) zoom_sprite_add(disc.x * 3, disc.y * 3, disc.tile,
+                                    SETTLEMENT_SKY_OBJ_PALETTE | BEHIND_TERRAIN);
+}
+
+static void begin_detail_transition(void)
+{
+    field_scale = FIELD_TRANSITION;
+    panel_phase = MINE_PANEL_HIDDEN;
+    prepared_lines = 0u;
+    hal_sky_disable();
+    hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+    settlement_invalidate_light();
+    hal_zoom_transition();
+}
+
+static void present_detail(void)
+{
+    hal_zoom_view(zoom_origin_x * TILE_PIXELS, zoom_origin_y * TILE_PIXELS,
+                  UI_VIEW_ROWS * TILE_PIXELS, panel_phase, mine_zoom_request.serial);
+}
+
+static void render_detail(void)
+{
+    const SimState *sim = sim_state();
+    uint8_t menu_rows = ui_menu_rows();
+    uint8_t before = panel_phase;
+    PanelBounds prior = mine_panel_bounds[before];
+    ZoomMapRequest request;
+    uint8_t reuse;
+
+    if (field_scale == FIELD_OVERVIEW) {
+        zoom_map_invalidate(surface_cache.detail.roles);
+        zoom_sprites_cache_roles(surface_cache.detail.object_tags);
+        begin_detail_transition();
+        return;
+    }
+    if (field_scale == FIELD_TRANSITION && mine_view_pending) return;
+
+    request.x = mine_zoom_request.x_tiles;
+    request.y = mine_zoom_request.y_tiles;
+    request.session = ui.session;
+    reuse = field_scale == FIELD_DETAIL && zoom_origin_x == request.x && zoom_origin_y == request.y &&
+            zoom_scene_session == request.session && zoom_scene_tick == sim->tick &&
+            zoom_scene_cash == sim->cash && zoom_scene_spent == sim->spent &&
+            zoom_scene_debt == sim->debt && zoom_scene_revision == world_render_revision();
+    if (!reuse) {
+        request.lift_y = sim->lift.y;
+        request.settlement = settlement_stage_for(sim);
+        request.foxfire = (sim->tick & 7u) == 1u;
+        request.night = ((uint8_t)sim->tick >> 6u) == 2u;
+        art_seed = sim->seed;
+        ZoomMapResult update = zoom_map_update(&request, &prior, field_scale == FIELD_TRANSITION);
+        if (update == ZOOM_MAP_READY && field_scale == FIELD_DETAIL &&
+            !before && request.x == zoom_origin_x && request.y == zoom_origin_y &&
+            game_detail_late_pad()) {
+            if (request.x != mine_zoom_request.x_tiles || request.y != mine_zoom_request.y_tiles) {
+                request.x = mine_zoom_request.x_tiles;
+                request.y = mine_zoom_request.y_tiles;
+                update = zoom_map_update(&request, &prior, 0u);
+            }
+        }
+        if (update == ZOOM_MAP_NEEDS_TRANSITION) {
+            begin_detail_transition();
+            return;
+        }
+        if (update != ZOOM_MAP_READY) {
+            if (update == ZOOM_MAP_FAILED) zoom_failure = MINE_ZOOM_FAILURE_STREAM;
+            return;
+        }
+        field_scale = FIELD_DETAIL;
+        zoom_origin_x = request.x;
+        zoom_origin_y = request.y;
+        zoom_scene_session = request.session;
+        zoom_scene_tick = sim->tick;
+        zoom_scene_cash = sim->cash;
+        zoom_scene_spent = sim->spent;
+        zoom_scene_debt = sim->debt;
+        zoom_scene_revision = world_render_revision();
+    }
+
+    step_panel(menu_rows);
+    if (!menu_rows && before != MINE_PANEL_HIDDEN) zoom_map_restore_panel(&prior);
+    uint8_t dirty_rows = panel_phase != before ? 0xffu : 0u;
+    if (panel_phase == MINE_PANEL_OPEN) {
+        prepared_lines = 0u;
+        dirty_rows |= prepare_panel_text(0u, UI_MENU_MAX_ROWS, menu_rows);
+    }
+    PanelBounds panel = mine_panel_bounds[panel_phase];
+    draw_panel(&panel, dirty_rows);
+
+    if (reuse) {
+        zoom_sprites_reframe(&panel, ((int16_t)ui.x - zoom_site_x) * 24,
+                             ((int16_t)ui.y - zoom_site_y) * 24);
+    } else {
+        /* Stage an unmasked snapshot. The panel clips its published OAM but
+         * the underlying frame remains available for immediate dismissal. */
+        const PanelBounds clear = { 0u, 0u, 0u, 0u };
+        SettlementDisc disc;
+        zoom_sprites_begin(&request, &clear);
+        sprite_count = 0u;
+        sprite(ui.x, ui.y, ART_S_CURSOR, ART_O_ICE);
+        zoom_sprites_cursor_done();
+        zoom_threats = threat_sprites(sim, sim->tick & 1u);
+        sprite_count += zoom_freight_sprites(sim);
+        defence_effects(sim, sim->tick & 1u);
+        machine_sprites(sim, sim->tick & 1u);
+        zoom_sprites_base();
+        if (settlement_zoom_sky(sim, ambient_subframe, zoom_origin_y, &disc))
+            hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+        zoom_sprites_present();
+        if (panel.height) zoom_sprites_reframe(&panel, 0, 0);
+    }
+    zoom_site_x = ui.x;
+    zoom_site_y = ui.y;
+    hud_draw(sim, ui.y, zoom_threats);
+    present_detail();
+    if (render_animating()) preload_reveal_text(menu_rows);
+}
+
+uint8_t render_zoom_failure(void) MINE_BANKED
+{
+    uint8_t failure = zoom_failure;
+    zoom_failure = 0u;
+    return failure;
+}
+
+static void render_field(void)
+{
+    if (mine_zoom_request.scale == FIELD_DETAIL) {
+        render_detail();
+        return;
+    }
+
+    if (field_scale == FIELD_DETAIL) {
+        begin_detail_transition();
+        return;
+    }
+    if (field_scale == FIELD_TRANSITION) {
+        if (mine_view_pending) return;
+        field_scale = FIELD_OVERVIEW;
+        init_mine(0u);
+    }
+    render_update(1u);
 }
 
 void render_frame(void) MINE_BANKED
@@ -927,16 +1155,18 @@ void render_frame(void) MINE_BANKED
         resume_display = hal_suspend();
         hal_show_objects(screen == SCREEN_MINE);
         if (screen == SCREEN_MINE) {
-            if (previous == SCREEN_BOOK) {
+            if (previous == SCREEN_BOOK && field_scale == FIELD_OVERVIEW) {
                 hal_bg_palettes(2u, mine_bg_palettes);
                 hud_restore();
                 settlement_invalidate_light();
             } else {
-                init_mine();
+                field_scale = FIELD_OVERVIEW;
+                init_mine(1u);
             }
+            hal_zoom_prepare_transition();
         } else {
             if (previous == SCREEN_MINE) {
-                restore_panel_rows(&mine_panel_bounds[panel_phase]);
+                if (field_scale == FIELD_OVERVIEW) restore_panel_rows(&mine_panel_bounds[panel_phase]);
                 step_panel(0u);
             }
             hal_sky_disable();
@@ -946,13 +1176,14 @@ void render_frame(void) MINE_BANKED
 
     if (screen == SCREEN_TITLE) title_render(screen != previous);
     else if (screen == SCREEN_BOOK) book_render(screen != previous, book_from_title);
-    else render_update(1u);
+    else render_field();
     if (resume_display) hal_enable();
 }
 
 void render_animate(void) MINE_BANKED
 {
-    render_update(0);
+    if (field_scale == FIELD_OVERVIEW && mine_zoom_request.scale != FIELD_DETAIL) render_update(0u);
+    else render_field();
 }
 
 void render_set_ambient_time(uint8_t subframe) MINE_BANKED
@@ -963,5 +1194,25 @@ void render_set_ambient_time(uint8_t subframe) MINE_BANKED
 void render_ambient(uint8_t subframe) MINE_BANKED
 {
     ambient_subframe = subframe;
-    if (screen == SCREEN_MINE) draw_atmosphere(sim_state());
+    if (screen != SCREEN_MINE) return;
+    if (field_scale == FIELD_OVERVIEW) draw_atmosphere(sim_state());
+    else if (field_scale == FIELD_DETAIL) {
+        zoom_map_retire();
+        if ((subframe & 3u) == 3u && !mine_view_pending && !hal_pad()) {
+            mine_frame_settled = 0u;
+            const SimState *sim = sim_state();
+            zoom_sprites_resume();
+            zoom_sprites_expand(1u);
+            zoom_sprites_mark_atmosphere();
+            sprite_count = 0u;
+            smoke_sprites(sim);
+            detail_atmosphere(sim);
+            zoom_sprites_present();
+            present_detail();
+        } else {
+            SettlementDisc disc;
+            if (settlement_zoom_sky(sim_state(), ambient_subframe, zoom_origin_y, &disc))
+                hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+        }
+    }
 }

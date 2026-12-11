@@ -1,8 +1,129 @@
 {
-  "generated_at": "2026-12-10T23:13:43.075494Z",
-  "program": "project-ono-sendai",
-  "source_registry": "dispatch/feature-registry.yaml",
-  "source_graph": "dispatch/dependency-graph.yaml",
+  "blocked_features": [
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-002",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Document system architecture",
+      "write_scope": [
+        "ARCHITECTURE.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-003",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001",
+        "NOTESPIKE-SEED-002"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Establish feature decomposition map",
+      "write_scope": [
+        "FEATURE_DECOMPOSITION.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-004",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-003"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Define acceptance gates",
+      "write_scope": [
+        "gates/"
+      ]
+    },
+    {
+      "delegation_class": "prime",
+      "depends_on": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-005",
+      "incomplete_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "lane": "self-healing",
+      "missing_dependencies": [
+        "NOTESPIKE-SEED-001"
+      ],
+      "owner_surface": "framework",
+      "packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Populate reference corpus",
+      "write_scope": [
+        "references/"
+      ]
+    }
+  ],
   "completed_feature_ids": [
     "ONO-001",
     "ONO-002",
@@ -42,462 +163,77 @@
     "ONO-037",
     "ONO-038",
     "ONO-039",
+    "ONO-040",
+    "ONO-041",
+    "ONO-042",
+    "ONO-043",
+    "ONO-044",
+    "ONO-045",
+    "ONO-046",
     "ONO-047"
   ],
+  "generated_at": "2026-12-11T06:11:46.288035Z",
+  "parallel_batches": [],
+  "program": "project-ono-sendai",
+  "proposal_features": [],
+  "ready_dispatch_features": [],
   "ready_features": [
     {
-      "id": "NOTESPIKE-SEED-001",
-      "title": "Strengthen product requirements document",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "framework-stewardship",
-      "lane": "self-healing",
-      "satisfies_gates": [],
+      "delegation_class": "prime",
       "depends_on": [],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md",
+      "gate_blocked": false,
+      "id": "NOTESPIKE-SEED-001",
       "incomplete_dependencies": [],
+      "lane": "self-healing",
       "missing_dependencies": [],
       "owner_surface": "framework",
-      "delegation_class": "prime",
-      "parallel_safe": true,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "PRD.md"
-      ],
       "packet_path": "FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md",
-      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-001-strengthen-product-requirements-document.md"
-    },
-    {
-      "id": "ONO-012",
-      "title": "Qualify the exact mine ROM on Chromatic",
-      "status": "planned",
+      "parallel_safe": true,
+      "pillar": "framework-stewardship",
+      "prime_only": true,
       "priority": "P1",
       "program": "project-ono-sendai",
-      "pillar": null,
-      "lane": null,
-      "satisfies_gates": [
-        "MINE-CHROMATIC"
-      ],
+      "satisfies_gates": [],
+      "status": "planned",
+      "title": "Strengthen product requirements document",
+      "write_scope": [
+        "PRD.md"
+      ]
+    },
+    {
+      "delegation_class": "prime",
       "depends_on": [
         "ONO-011"
       ],
+      "evidence_refs": [],
+      "feature_packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
+      "gate_blocked": false,
+      "id": "ONO-012",
       "incomplete_dependencies": [],
+      "lane": null,
       "missing_dependencies": [],
       "owner_surface": "qualification",
-      "delegation_class": "prime",
+      "packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
       "parallel_safe": false,
+      "pillar": null,
       "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "satisfies_gates": [
+        "MINE-CHROMATIC"
+      ],
+      "status": "planned",
+      "title": "Qualify the exact mine ROM on Chromatic",
       "write_scope": [
         "mine/tools/cartridge/",
         "acceptance/mine-v1/ONO-012.json",
         "acceptance/mine-v1/hardware/"
-      ],
-      "packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md",
-      "feature_packet_path": "FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md"
+      ]
     }
   ],
-  "ready_dispatch_features": [],
-  "blocked_features": [
-    {
-      "id": "NOTESPIKE-SEED-002",
-      "title": "Document system architecture",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "framework-stewardship",
-      "lane": "self-healing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "incomplete_dependencies": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "missing_dependencies": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "owner_surface": "framework",
-      "delegation_class": "prime",
-      "parallel_safe": true,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "ARCHITECTURE.md"
-      ],
-      "packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md",
-      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-002-document-system-architecture.md"
-    },
-    {
-      "id": "NOTESPIKE-SEED-003",
-      "title": "Establish feature decomposition map",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "framework-stewardship",
-      "lane": "self-healing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "NOTESPIKE-SEED-001",
-        "NOTESPIKE-SEED-002"
-      ],
-      "incomplete_dependencies": [
-        "NOTESPIKE-SEED-001",
-        "NOTESPIKE-SEED-002"
-      ],
-      "missing_dependencies": [
-        "NOTESPIKE-SEED-001",
-        "NOTESPIKE-SEED-002"
-      ],
-      "owner_surface": "framework",
-      "delegation_class": "prime",
-      "parallel_safe": true,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "FEATURE_DECOMPOSITION.md"
-      ],
-      "packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md",
-      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-003-establish-feature-decomposition-map.md"
-    },
-    {
-      "id": "NOTESPIKE-SEED-004",
-      "title": "Define acceptance gates",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "framework-stewardship",
-      "lane": "self-healing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "NOTESPIKE-SEED-003"
-      ],
-      "incomplete_dependencies": [
-        "NOTESPIKE-SEED-003"
-      ],
-      "missing_dependencies": [
-        "NOTESPIKE-SEED-003"
-      ],
-      "owner_surface": "framework",
-      "delegation_class": "prime",
-      "parallel_safe": true,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "gates/"
-      ],
-      "packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md",
-      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-004-define-acceptance-gates.md"
-    },
-    {
-      "id": "NOTESPIKE-SEED-005",
-      "title": "Populate reference corpus",
-      "status": "planned",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "framework-stewardship",
-      "lane": "self-healing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "incomplete_dependencies": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "missing_dependencies": [
-        "NOTESPIKE-SEED-001"
-      ],
-      "owner_surface": "framework",
-      "delegation_class": "prime",
-      "parallel_safe": true,
-      "prime_only": true,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "references/"
-      ],
-      "packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md",
-      "feature_packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md"
-    }
-  ],
-  "proposal_features": [
-    {
-      "id": "ONO-040",
-      "title": "Prove native capacity for the detail view",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-capacity",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-035"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "zoom-capacity",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "references/undertaking-zoom/capacity/",
-        "acceptance/undertaking-zoom/capacity/"
-      ],
-      "packet_path": "FEATURES/ONO-040-prove-native-capacity-for-the-detail-view.md",
-      "feature_packet_path": "FEATURES/ONO-040-prove-native-capacity-for-the-detail-view.md"
-    },
-    {
-      "id": "ONO-041",
-      "title": "Design detailed mine art across every family",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-art-design",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-035"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "zoom-art-design",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "references/undertaking-zoom/art-design/",
-        "acceptance/undertaking-zoom/art-design/"
-      ],
-      "packet_path": "FEATURES/ONO-041-design-detailed-mine-art-across-every-family.md",
-      "feature_packet_path": "FEATURES/ONO-041-design-detailed-mine-art-across-every-family.md"
-    },
-    {
-      "id": "ONO-042",
-      "title": "Stream the projected mine on both native camera axes",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-native-renderer",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-040"
-      ],
-      "incomplete_dependencies": [
-        "ONO-040"
-      ],
-      "missing_dependencies": [
-        "ONO-040"
-      ],
-      "owner_surface": "zoom-native-renderer",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/zoom_projection.c",
-        "mine/src/zoom_projection.h",
-        "mine/src/zoom_render.c",
-        "mine/src/zoom_render.h",
-        "mine/tests/host/zoom_render_test.c",
-        "acceptance/undertaking-zoom/renderer/"
-      ],
-      "packet_path": "FEATURES/ONO-042-stream-the-projected-mine-on-both-native-camera-axes.md",
-      "feature_packet_path": "FEATURES/ONO-042-stream-the-projected-mine-on-both-native-camera-axes.md"
-    },
-    {
-      "id": "ONO-043",
-      "title": "Model zoom selection navigation and settled readback",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-controls-and-model",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-040"
-      ],
-      "incomplete_dependencies": [
-        "ONO-040"
-      ],
-      "missing_dependencies": [
-        "ONO-040"
-      ],
-      "owner_surface": "zoom-controls-and-model",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/zoom_controls.c",
-        "mine/src/zoom_controls.h",
-        "mine/src/zoom_fsm.def",
-        "mine/tests/zoom_controls_test.c",
-        "mine/tools/preview/zoom-view.js",
-        "references/undertaking-zoom/model/",
-        "acceptance/undertaking-zoom/model/"
-      ],
-      "packet_path": "FEATURES/ONO-043-model-zoom-selection-navigation-and-settled-readback.md",
-      "feature_packet_path": "FEATURES/ONO-043-model-zoom-selection-navigation-and-settled-readback.md"
-    },
-    {
-      "id": "ONO-044",
-      "title": "Author and export the detailed mine atlas",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-production-art",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-040",
-        "ONO-041"
-      ],
-      "incomplete_dependencies": [
-        "ONO-040",
-        "ONO-041"
-      ],
-      "missing_dependencies": [
-        "ONO-040",
-        "ONO-041"
-      ],
-      "owner_surface": "zoom-production-art",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/assets/zoom/",
-        "mine/src/zoom_assets.c",
-        "mine/src/zoom_assets.h",
-        "mine/tools/art/zoom_export.py",
-        "mine/tests/art/zoom_capture.c",
-        "acceptance/undertaking-zoom/art/"
-      ],
-      "packet_path": "FEATURES/ONO-044-author-and-export-the-detailed-mine-atlas.md",
-      "feature_packet_path": "FEATURES/ONO-044-author-and-export-the-detailed-mine-atlas.md"
-    },
-    {
-      "id": "ONO-045",
-      "title": "Integrate both native views with the Undertaking cartridge",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-integration",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-039",
-        "ONO-042",
-        "ONO-043",
-        "ONO-044"
-      ],
-      "incomplete_dependencies": [
-        "ONO-042",
-        "ONO-043",
-        "ONO-044"
-      ],
-      "missing_dependencies": [
-        "ONO-042",
-        "ONO-043",
-        "ONO-044"
-      ],
-      "owner_surface": "zoom-integration",
-      "delegation_class": "worker",
-      "parallel_safe": false,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/Makefile",
-        "mine/README.md",
-        "mine/src/game.c",
-        "mine/src/render.c",
-        "mine/src/render.h",
-        "mine/src/hal.c",
-        "mine/src/hal.h",
-        "mine/src/ui.c",
-        "mine/src/ui.h",
-        "mine/src/fsm.c",
-        "mine/src/fsm.def",
-        "mine/src/fsm.h",
-        "mine/src/banking.h",
-        "mine/src/hud.c",
-        "mine/tests/",
-        "mine/tools/art/",
-        "mine/tools/coverage/",
-        "mine/tools/fsm_graph.py",
-        "mine/tools/inspect/",
-        "mine/tools/model/",
-        "mine/tools/preview/",
-        "mine/tools/replay/",
-        "mine/build/",
-        "references/undertaking-zoom-state-machine.md",
-        "PRD.md",
-        "ARCHITECTURE.md",
-        "acceptance/undertaking-zoom/integration/"
-      ],
-      "packet_path": "FEATURES/ONO-045-integrate-both-native-views-with-the-undertaking-cartridge.md",
-      "feature_packet_path": "FEATURES/ONO-045-integrate-both-native-views-with-the-undertaking-cartridge.md"
-    },
-    {
-      "id": "ONO-046",
-      "title": "Qualify zoom visuals state equivalence and hardware budgets",
-      "status": "proposal",
-      "priority": "P2",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-zoom",
-      "lane": "zoom-independent-qualification",
-      "satisfies_gates": [
-        "MINE-ZOOM"
-      ],
-      "depends_on": [
-        "ONO-045"
-      ],
-      "incomplete_dependencies": [
-        "ONO-045"
-      ],
-      "missing_dependencies": [
-        "ONO-045"
-      ],
-      "owner_surface": "zoom-independent-qualification",
-      "delegation_class": "worker",
-      "parallel_safe": false,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-zoom/qualification/"
-      ],
-      "packet_path": "FEATURES/ONO-046-qualify-zoom-visuals-state-equivalence-and-hardware-budgets.md",
-      "feature_packet_path": "FEATURES/ONO-046-qualify-zoom-visuals-state-equivalence-and-hardware-budgets.md"
-    }
-  ],
-  "parallel_batches": [],
+  "source_graph": "dispatch/dependency-graph.yaml",
+  "source_registry": "dispatch/feature-registry.yaml",
   "warnings": []
 }

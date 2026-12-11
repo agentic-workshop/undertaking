@@ -5,6 +5,7 @@
     "src/game.c",
     "src/hal.c",
     "src/hud.c",
+    "src/hud_ink.c",
     "src/main.c",
     "src/placement.c",
     "src/render.c",
@@ -18,7 +19,16 @@
     "src/wildlife.c",
     "src/world.c",
     "src/world_ore.c",
-    "src/world_sites.c"
+    "src/world_sites.c",
+    "src/zoom_assets.c",
+    "src/zoom_controls.c",
+    "src/zoom_freight.c",
+    "src/zoom_objects.c",
+    "src/zoom_patterns_a.c",
+    "src/zoom_patterns_b.c",
+    "src/zoom_patterns_c.c",
+    "src/zoom_projection.c",
+    "src/zoom_render.c"
   ],
   "headers": [
     "src/art_assets.h",
@@ -40,7 +50,13 @@
     "src/ui.h",
     "src/wildlife.h",
     "src/world.h",
-    "src/world_internal.h"
+    "src/world_internal.h",
+    "src/zoom_assets.h",
+    "src/zoom_controls.h",
+    "src/zoom_fsm.def",
+    "src/zoom_objects.h",
+    "src/zoom_projection.h",
+    "src/zoom_render.h"
   ],
   "asset_data": [
     "src/art_assets.c",
@@ -57,6 +73,7 @@
     "tests/scenarios/interruption_test.c",
     "tests/scenarios/shared_freight_test.c",
     "tests/scenarios/shared_rail_test.c",
-    "tests/scenarios/traffic_stress_test.c"
+    "tests/scenarios/traffic_stress_test.c",
+    "tests/scenarios/zoom_flow_test.c"
   ]
 }

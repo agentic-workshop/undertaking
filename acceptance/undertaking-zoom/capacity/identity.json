@@ -1,0 +1,255 @@
+{
+  "feature_id": "ONO-040",
+  "toolchain": {
+    "gbdk_version_code": "450",
+    "sdcc": "SDCC : z80/sm83/mos6502/mos65c02 TD- 4.5.1 #15267 (Mac OS X ppc)"
+  },
+  "basis": [
+    {
+      "feature_id": "ONO-035",
+      "from": {
+        "rom": "ee406a2:mine/build/ono-sendai-mine.gbc",
+        "noi": "ee406a2:mine/build/ono-sendai-mine.noi",
+        "map": "ee406a2:mine/build/ono-sendai-mine.map"
+      },
+      "bytes": 65536,
+      "rom_sha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+      "noi_sha256": "196e39d9d11bd9eec983f57d1296c58921eb9252e832735e3dba1424f9cd8260",
+      "map_sha256": "656e1a6cf1186e0b2ce359882ae02966daa762107aa85b41550927e41db41d46",
+      "header_0134_014f": "4f4e4f53454e444149000000000000c0303000190100003301d98ee1",
+      "rom_banks": [
+        {
+          "bank": 0,
+          "used_bytes": 11691,
+          "free_bytes": 4693
+        },
+        {
+          "bank": 1,
+          "used_bytes": 12887,
+          "free_bytes": 3497
+        },
+        {
+          "bank": 2,
+          "used_bytes": 12484,
+          "free_bytes": 3900
+        },
+        {
+          "bank": 3,
+          "used_bytes": 14117,
+          "free_bytes": 2267
+        }
+      ],
+      "fixed_static_end_exclusive": 52908,
+      "fixed_wram_free_bytes": 340,
+      "stack_top": 57344,
+      "workspace_start": null
+    },
+    {
+      "feature_id": "ONO-039",
+      "from": {
+        "rom": "acceptance/undertaking-opening/cartridge/ono-sendai-mine.gbc",
+        "noi": "acceptance/undertaking-opening/cartridge/ono-sendai-mine.noi",
+        "map": "acceptance/undertaking-opening/cartridge/ono-sendai-mine.map"
+      },
+      "bytes": 131072,
+      "rom_sha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+      "noi_sha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+      "map_sha256": "5a3e6fc9a88a16f39816e97788ef6949757b83f718f9f475fabb16e7aa7d886a",
+      "header_0134_014f": "554e44455254414b494e4700000000c03030001902000033013c45c1",
+      "rom_banks": [
+        {
+          "bank": 0,
+          "used_bytes": 12376,
+          "free_bytes": 4008
+        },
+        {
+          "bank": 1,
+          "used_bytes": 14074,
+          "free_bytes": 2310
+        },
+        {
+          "bank": 2,
+          "used_bytes": 11052,
+          "free_bytes": 5332
+        },
+        {
+          "bank": 3,
+          "used_bytes": 5533,
+          "free_bytes": 10851
+        },
+        {
+          "bank": 4,
+          "used_bytes": 3989,
+          "free_bytes": 12395
+        },
+        {
+          "bank": 5,
+          "used_bytes": 3511,
+          "free_bytes": 12873
+        },
+        {
+          "bank": 6,
+          "used_bytes": 15058,
+          "free_bytes": 1326
+        },
+        {
+          "bank": 7,
+          "used_bytes": 0,
+          "free_bytes": 16384
+        }
+      ],
+      "fixed_static_end_exclusive": 52988,
+      "fixed_wram_free_bytes": 260,
+      "stack_top": 57344,
+      "workspace_start": null
+    }
+  ],
+  "scratch_candidate": {
+    "bytes": 131072,
+    "rom_sha256": "1aa60e2f722664e450080edcec8f9cfdc55915fd65281381880ba5717b016548",
+    "noi_sha256": "95cb6aa6d8fe9f532e7ac4ed00fd2e91ccba45082c49aa314711ebd3cf7adfa7",
+    "map_sha256": "5d61b2d64244d50b719e89a7edf77b299319f395746a943451311fa951f757a0",
+    "header_0134_014f": "4f4e4f5a4f4f4d4341500000000000c030300019020000330173e671",
+    "rom_banks": [
+      {
+        "bank": 0,
+        "used_bytes": 12983,
+        "free_bytes": 3401
+      },
+      {
+        "bank": 1,
+        "used_bytes": 14074,
+        "free_bytes": 2310
+      },
+      {
+        "bank": 2,
+        "used_bytes": 11052,
+        "free_bytes": 5332
+      },
+      {
+        "bank": 3,
+        "used_bytes": 5533,
+        "free_bytes": 10851
+      },
+      {
+        "bank": 4,
+        "used_bytes": 3989,
+        "free_bytes": 12395
+      },
+      {
+        "bank": 5,
+        "used_bytes": 3511,
+        "free_bytes": 12873
+      },
+      {
+        "bank": 6,
+        "used_bytes": 15058,
+        "free_bytes": 1326
+      },
+      {
+        "bank": 7,
+        "used_bytes": 9776,
+        "free_bytes": 6608
+      }
+    ],
+    "fixed_static_end_exclusive": 53049,
+    "fixed_wram_free_bytes": 199,
+    "stack_top": 57344,
+    "workspace_start": 53248,
+    "clean_rebuild_identical": true,
+    "unchanged_source_basis": "c450efc3dce16ba1a8fb74aa28d7a9facced8652",
+    "observed_stack_low": 57158,
+    "observed_stack_used_bytes": 186,
+    "scratch_workspace_bytes": 2034,
+    "scratch_workspace_end_exclusive": 55282,
+    "margin_above_projected_workspace_bytes": 1350
+  },
+  "full_zoom_link_capacity": {
+    "bytes": 131072,
+    "rom_sha256": "3a840a90b2340c7800eabe0a2c99847a3e0a66d287e5396189987621323cc2e5",
+    "noi_sha256": "512b26365bb99549720a1e64a404a33ef1d7ca8261c44afc1a4ac0eea51d6fda",
+    "map_sha256": "d6ba2c251904bf8ebe2c4b8668ec1081daecfb214e2c41cf47fedf1322b7bb00",
+    "header_0134_014f": "554e44455254414b494e4700000000c03030001902000033013c495a",
+    "rom_banks": [
+      {
+        "bank": 0,
+        "used_bytes": 14113,
+        "free_bytes": 2271
+      },
+      {
+        "bank": 1,
+        "used_bytes": 15607,
+        "free_bytes": 777
+      },
+      {
+        "bank": 2,
+        "used_bytes": 12045,
+        "free_bytes": 4339
+      },
+      {
+        "bank": 3,
+        "used_bytes": 15575,
+        "free_bytes": 809
+      },
+      {
+        "bank": 4,
+        "used_bytes": 15887,
+        "free_bytes": 497
+      },
+      {
+        "bank": 5,
+        "used_bytes": 13600,
+        "free_bytes": 2784
+      },
+      {
+        "bank": 6,
+        "used_bytes": 15058,
+        "free_bytes": 1326
+      },
+      {
+        "bank": 7,
+        "used_bytes": 13865,
+        "free_bytes": 2519
+      }
+    ],
+    "fixed_static_end_exclusive": 53149,
+    "fixed_wram_free_bytes": 99,
+    "stack_top": 57344,
+    "workspace_start": null,
+    "clean_rebuild_identical": true,
+    "pattern_count": 1584,
+    "pattern_bytes": 25344,
+    "includes_frozen_title_and_reader": true,
+    "cache_start": 53248,
+    "cache_ceiling": 55808,
+    "cache_bytes": 2517,
+    "scope": "Link capacity only. Appearance, pad control and real cold timing are integration gates.",
+    "inputs_archive_sha256": "42775c68882827c7d894be809197575734f84b3d88307ea69a0507398e782d23",
+    "receipt_sha256": "f81289267e77eabd0c6702d2f9786cddf13290d4580bb71260e6d0de203724f7"
+  },
+  "art_envelope": {
+    "design_unique_patterns": {
+      "bg": 817,
+      "obj": 435
+    },
+    "design_pattern_bytes": 20032,
+    "exact_link_pattern_count": 1584,
+    "exact_link_pattern_bytes": 25344
+  },
+  "sources_sha256": {
+    "mine/probes/zoom/build.py": "f923dfad8238918ab58e52231725a6dabca8174a3641b42da5f4bca6f187ff74",
+    "mine/probes/zoom/main.c": "0a1db8c254733d3b6ac14f83f7e81b73f5f721fa1ead7869246044fbe64a4541",
+    "mine/probes/zoom/projection.c": "6a4ebb9429c0b905fb3b5aab476ba287a865724a6ea8a688bc531d7f4b9301ef",
+    "mine/probes/zoom/probe.h": "4fd886601cf86a9bb990b96023f42fbc3062b0a749c9daa3cdea3fed30452e1b",
+    "mine/probes/zoom/patterns.py": "e13b6f25839032056c81710c72530bc2a7f1544987b7651bedcd419695139001",
+    "mine/probes/zoom/verify.py": "3ecb2a95ea05c2a3b9efafa36fae1fdafd764e811c24a8ac7e3794c00b082bdd",
+    "mine/probes/zoom/account.py": "826fe8f3159d118e6e5509d186f03a47bad47c3e0a3246117d1249bae035f57a",
+    "mine/probes/zoom/cold.py": "6aa39535f0840824ffcb8fcc8103c8f3bebd4663cc30e36bfabe0d043c588692",
+    "mine/probes/zoom/cold.c": "d01b7199aacfc69c8064ae79907de9afc83d51344703c1526195b0e8d7c03368"
+  },
+  "stress_receipts": {
+    "native-results.json": "eb3bd77643b66282fdbf0cd827b3376bf9cd145e0c4810c9eee476fdb6e6bbcd",
+    "cold-measurements.json": "de5f943ec621ca7731abc40b77ca4b958fd000886eec401bbe9f34d56ef93fa6",
+    "frozen_039": "b4173a239ef07fe5a15176d7ae241fa5ba9474a06f301c7f87b5803982cd0f49"
+  }
+}

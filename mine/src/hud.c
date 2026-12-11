@@ -4,7 +4,6 @@
 
 #include "art_assets.h"
 #include "hal.h"
-#include "render.h"
 
 enum HudMeter {
     HUD_TILL, HUD_EXTRACTED, HUD_CREW, HUD_THREATS,
@@ -16,7 +15,6 @@ enum {
     HUD_ATTR = ART_P_HUD | 8u,
     HUD_DEBT_X = 1u,
     HUD_THREAT_X = 16u,
-    TILE_ROWS = 8u,
     HUD_MAX_PAIRS = 4u,
     HUD_TILL_TILES = ART_HUD_TEXT_FIRST,
     HUD_EXTRACTED_TILES = HUD_TILL_TILES + 3u,
@@ -87,14 +85,9 @@ static uint8_t *digits(uint8_t *destination, uint8_t width, uint16_t value)
 static void paint_meter(uint8_t meter, uint16_t value)
 {
     uint8_t characters[HUD_MAX_PAIRS * 2u];
-    uint8_t text[HUD_MAX_PAIRS * TILE_ROWS];
-    uint8_t packed[HUD_MAX_PAIRS * TILE_ROWS * 2u];
     uint8_t first = starts[meter];
     uint8_t count = starts[meter + 1u] - first;
     uint8_t width = count * 2u - 1u;
-    uint8_t *out = packed;
-    const uint8_t *glyphs = text;
-    uint8_t pair;
 
     memset(characters, ' ', sizeof characters);
     if (meter == HUD_STEAM || meter == HUD_TRUCK) {
@@ -106,19 +99,7 @@ static void paint_meter(uint8_t meter, uint16_t value)
         digits(characters, width, value);
     }
 
-    /* Index 3 is font ink. Source tiles define the fill and closing bevel. */
-    render_pack_text(characters, count, text);
-    for (pair = 1u; pair <= count; ++pair) {
-        uint8_t tile = pair == count ? ART_HUD_EDGE : ART_HUD_FILL;
-        const uint8_t *frame = &mine_bg_tiles[tile * 16u];
-        uint8_t row;
-        for (row = 0; row < TILE_ROWS; ++row) {
-            uint8_t ink = *glyphs++;
-            *out++ = *frame++ | ink;
-            *out++ = *frame++ | ink;
-        }
-    }
-    hal_panel_tiles(first, count, packed);
+    hud_paint_ink(characters, first, count);
 }
 
 static void draw_number(uint8_t meter, uint16_t value)
@@ -132,14 +113,12 @@ static void draw_number(uint8_t meter, uint16_t value)
 static void draw_alert(uint8_t x, uint8_t *previous, uint8_t active)
 {
     if (*previous != active) {
-        uint8_t tile = active ? ART_HUD_WARNING : ART_HUD_FILL;
-        uint8_t attr = mine_bg_default_palettes[tile];
         *previous = active;
-        hal_window_row(x, 0, 1, &tile, &attr);
+        hud_paint_alert(x, active);
     }
 }
 
-void hud_restore(void)
+void hud_restore(void) MINE_BANKED
 {
     uint8_t attrs[WORLD_W];
     uint8_t row, x;
@@ -149,13 +128,11 @@ void hud_restore(void)
         }
         hal_window_row(0, row, WORLD_W, map[row], attrs);
     }
-    const uint8_t warning = ART_HUD_WARNING;
-    const uint8_t attr = mine_bg_default_palettes[ART_HUD_WARNING];
-    if (debt_alert) hal_window_row(HUD_DEBT_X, 0, 1, &warning, &attr);
-    if (threat_alert) hal_window_row(HUD_THREAT_X, 0, 1, &warning, &attr);
+    if (debt_alert) hud_paint_alert(HUD_DEBT_X, 1u);
+    if (threat_alert) hud_paint_alert(HUD_THREAT_X, 1u);
 }
 
-void hud_init(void)
+void hud_init(void) MINE_BANKED
 {
     uint8_t meter;
     memset(displayed, 0, sizeof displayed);
@@ -163,12 +140,12 @@ void hud_init(void)
     debt_alert = 0;
     threat_alert = 0;
 
-    hal_panel_tiles(ART_HUD_ICON_FIRST, ART_HUD_ICON_COUNT, mine_hud_icons);
+    hud_paint_icons();
     for (meter = 0; meter < HUD_METER_COUNT; ++meter) paint_meter(meter, 0);
     hud_restore();
 }
 
-void hud_draw(const SimState *sim, uint8_t depth, uint8_t threats)
+void hud_draw(const SimState *sim, uint8_t depth, uint8_t threats) MINE_BANKED
 {
     if (displayed[HUD_STEAM] != sim->power || displayed_demand != sim->demand) {
         displayed[HUD_STEAM] = sim->power;

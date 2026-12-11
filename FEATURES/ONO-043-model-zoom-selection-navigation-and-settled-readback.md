@@ -1,6 +1,6 @@
 # ONO-043 Model zoom selection navigation and settled readback
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -53,4 +53,4 @@ Exercise the standalone controller and trace fixtures with current model, pad, n
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/model/controller/result.json

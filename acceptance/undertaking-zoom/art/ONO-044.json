@@ -1,0 +1,49 @@
+{
+  "feature_id": "ONO-044",
+  "build": "undertaking-zoom@r1",
+  "result": "pass",
+  "scope": "Editable 24\u00d724 authored production atlas, deterministic CGB export, independently reviewed native art fixture and ROM layout rehearsal.",
+  "reviewer": "zoom_critic, independent atlas completeness, native visual and export review",
+  "evidence": "acceptance/undertaking-zoom/art/README.md",
+  "artifacts": {
+    "mine/assets/zoom/manifest.json": "2aeb2652fb01fe677e21dd78a923028aa01a06957a6b2f9c29513e0d50259da5",
+    "acceptance/undertaking-zoom/art/native/capture-manifest.json": "cee079d83826cff8ca242ffc1102547ff366f6b9bf0eaf5d424804f59d4bcf53",
+    "acceptance/undertaking-zoom/art/layout-rehearsal.json": "1a85dcfe4e06bf5f1bb52448040e805e48da5fd3d8b49029e064b977f6057c3a",
+    "acceptance/undertaking-zoom/art/export-check.txt": "6a416e81c695d0432b1fe5cb5003a477619ce8d0b533243650d2c39c141b01af",
+    "mine/tools/art/zoom_export.py": "dca863f152267c0712f72986dcb30a2799c5ea0a1fdcfd7ea6a840ac4d9bb50d"
+  },
+  "verification": {
+    "compiled_patterns": 1593,
+    "surface_entries": 23040,
+    "native_frames": 9,
+    "peak_submitted_objects": 36,
+    "peak_objects_per_scanline": 9,
+    "peak_fixture_resident_bg_patterns": 154,
+    "fixture_panel_hud_pixels_equal": true,
+    "compaction_measured": {
+      "sha256": "2db82bc8ed67e72b6bfffade5dc2b1bc168ee7b407c3056b8b81bebcf94707dc",
+      "oam": 12,
+      "peak_scanline": 7,
+      "bg_patterns": 118
+    },
+    "byte_for_byte_native_fixture_rebuild": true
+  },
+  "runtime_qualification": "Native atlas fixture exercises the compiled artwork. ONO-045 and ONO-046 cover live runtime integration and qualification.",
+  "source_basis": {
+    "branch": "main",
+    "head": "c450efc",
+    "dirty": true,
+    "note": "Concurrent Undertaking zoom worktree."
+  },
+  "independent_review": {
+    "reviewer": "zoom_critic",
+    "verdict": "pass",
+    "native_frames_and_fixture_hashes_match": true,
+    "visual_findings": [
+      "Loaded cart, armoured cage, crane and truck cargo read at native size.",
+      "Three hostile cues and defence travel and impact remain distinct under compact overlap.",
+      "Viewport clipping retains the ore cue and complete selection at the marked site.",
+      "The panel text and fixed HUD retain readable, unchanged gauge pixels."
+    ]
+  }
+}

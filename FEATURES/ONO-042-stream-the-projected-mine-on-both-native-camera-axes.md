@@ -1,6 +1,6 @@
 # ONO-042 Stream the projected mine on both native camera axes
 
-Status: proposal
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-zoom
@@ -51,4 +51,4 @@ Use a host HAL fixture and scratch native wiring to test both axes, large offset
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-zoom/renderer/README.md

@@ -183,6 +183,7 @@ MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_REFUSE, 10)
 MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_DISPATCH, 11)
 MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_OPEN_SITE_ORDER, 12)
 MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_EXIT, 13)
+MINE_EVENT(MINE_FSM_INTERACTION, MINE_INTERACTION_SET_ZOOM, 14)
 MINE_EDGE(MINE_FSM_INTERACTION, menu_open, MINE_INTERACTION_FIELD, MINE_INTERACTION_OPEN_CONTEXT, MINE_INTERACTION_CONTEXT, "A pressed", "Offer orders for the site under the reticle")
 MINE_ANY_EDGE(MINE_FSM_INTERACTION, menu_office, MINE_INTERACTION_OPEN_DISPATCH, MINE_INTERACTION_DISPATCH, "Select pressed in the field or an active palette other than Mine Office", "Discard pending order and show mine-wide economy, research and surface navigation")
 MINE_EDGE(MINE_FSM_INTERACTION, menu_open_build, MINE_INTERACTION_CONTEXT, MINE_INTERACTION_OPEN_BUILD, MINE_INTERACTION_BUILD, "Build selected", "Show construction choices")
@@ -216,6 +217,7 @@ MINE_EDGE(MINE_FSM_INTERACTION, menu_site_commit, MINE_INTERACTION_CONFIRM_SITE,
 MINE_EDGE(MINE_FSM_INTERACTION, menu_site_refused, MINE_INTERACTION_CONFIRM_SITE, MINE_INTERACTION_REFUSE, MINE_INTERACTION_CONFIRM_SITE, "Confirmed site order fails its current guard", "Show rejection")
 MINE_EDGE(MINE_FSM_INTERACTION, menu_back_site_confirm, MINE_INTERACTION_CONFIRM_SITE, MINE_INTERACTION_BACK, MINE_INTERACTION_CONTEXT, "Back pressed", "Cancel order and restore site focus")
 MINE_EDGE(MINE_FSM_INTERACTION, menu_quick_exit, MINE_INTERACTION_DISPATCH, MINE_INTERACTION_EXIT, MINE_INTERACTION_FIELD, "Select pressed in Mine Office", "Close Mine Office and restore the field")
+MINE_EDGE(MINE_FSM_INTERACTION, menu_zoom, MINE_INTERACTION_DISPATCH, MINE_INTERACTION_SET_ZOOM, MINE_INTERACTION_FIELD, "A confirms the named scale in Mine Office and a zoom request is accepted", "Close the office and retain the exact selected world cell")
 MINE_RULE(MINE_FSM_INTERACTION, "An open palette holds the simulation. Site and build choices read the selected coordinate and current map. Each option retains its price and denial until the player leaves the palette. Pressing A on a denied choice keeps focus. Paid orders recheck guards at confirmation. A four-row window tracks the selection of longer lists.")
 MINE_MACHINE_END()
 
@@ -232,7 +234,8 @@ MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_top, MINE_VIEWPORT_MIDDLE, MINE_VIE
 MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_bottom, MINE_VIEWPORT_MIDDLE, MINE_VIEWPORT_SCROLL_BOTTOM, MINE_VIEWPORT_BOTTOM, "Offset reaches 48", "Show deepest edge")
 MINE_EDGE(MINE_FSM_VIEWPORT, viewport_scroll_up, MINE_VIEWPORT_BOTTOM, MINE_VIEWPORT_SCROLL_MIDDLE, MINE_VIEWPORT_MIDDLE, "Cursor drives offset from 48 into 1 through 47", "Scroll toward surface")
 MINE_EDGE(MINE_FSM_VIEWPORT, viewport_surface_from_bottom, MINE_VIEWPORT_BOTTOM, MINE_VIEWPORT_SCROLL_TOP, MINE_VIEWPORT_TOP, "Return to surface selected", "Show surface edge")
-MINE_RULE(MINE_FSM_VIEWPORT, "The field offset spans 0 through 48 and retains the cursor within sixteen world rows. A floating menu overlays the field without moving the viewport or fixed HUD.")
+MINE_EDGE(MINE_FSM_VIEWPORT, viewport_refocus_bottom, MINE_VIEWPORT_TOP, MINE_VIEWPORT_SCROLL_BOTTOM, MINE_VIEWPORT_BOTTOM, "Returning from detail refocuses directly on the bottom row", "Recover the deepest overview offset")
+MINE_RULE(MINE_FSM_VIEWPORT, "The overview offset spans 0 through 48 and retains the cursor within sixteen world rows. Detail retains the saved overview offset until a return or surface jump. A floating menu overlays the field without moving the displayed camera or fixed HUD.")
 MINE_MACHINE_END()
 
 MINE_MACHINE(MINE_FSM_CONSTRUCTION, 7, "Construction attempt", "sim.c", MINE_CONSTRUCTION_PENDING)
@@ -328,6 +331,8 @@ MINE_EDGE(MINE_FSM_RETIREMENT, retirement_refuse, MINE_RETIREMENT_PENDING, MINE_
 MINE_RULE(MINE_FSM_RETIREMENT, "Ore already handed to the lift remains in downstream custody. The salvage ledger is separate from ore revenue.")
 MINE_MACHINE_END()
 
+#include "zoom_fsm.def"
+
 MINE_LINK(MINE_FSM_FREIGHT, MINE_FREIGHT_UNLOAD, MINE_FSM_FREIGHT, MINE_FREIGHT_LOAD, "A lift picks up a cart batch, unloading the cart and then setting the lift to return")
 MINE_LINK(MINE_FSM_DEFENCE, MINE_DEFENCE_HIT, MINE_FSM_THREAT, MINE_THREAT_KILLED, "Defence impact reduces the locked threat's HP to zero")
 MINE_LINK(MINE_FSM_RETIREMENT, MINE_RETIREMENT_COMMIT, MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, "Drill retirement was requested from UI confirmation")
@@ -349,6 +354,9 @@ MINE_LINK(MINE_FSM_MODE, MINE_MODE_RESTART, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "C
 MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_BACK, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "B returns to the field from a menu")
 MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_EXIT, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "Select closes Mine Office and returns to the field")
 MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_RETURN_SURFACE, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "Mine Office returns to the surface field")
+MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_SET_ZOOM, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "A scale change closes the Mine Office")
+MINE_LINK(MINE_FSM_ZOOM, MINE_ZOOM_REQUEST_DETAIL, MINE_FSM_INTERACTION, MINE_INTERACTION_SET_ZOOM, "The accepted detail request dismisses the Mine Office")
+MINE_LINK(MINE_FSM_ZOOM, MINE_ZOOM_REQUEST_OVERVIEW, MINE_FSM_INTERACTION, MINE_INTERACTION_SET_ZOOM, "The accepted overview request dismisses the Mine Office")
 MINE_LINK(MINE_FSM_INTERACTION, MINE_INTERACTION_SUCCESS, MINE_FSM_PANEL, MINE_PANEL_CLOSE, "A successful order returns to the field")
 
 MINE_STAGE(allocate_power, "Allocate labour and steam against the tick's starting snapshot")

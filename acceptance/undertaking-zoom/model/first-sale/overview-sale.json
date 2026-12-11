@@ -1,0 +1,403 @@
+{
+  "schema_version": 3,
+  "definition_sha256": "2ebc151000752254d3eaa10c7912fc0f2f17bdae2358b26c0adc270f4da8307a",
+  "requested": {
+    "initial_seed": 20903,
+    "tick": 109
+  },
+  "input": [],
+  "frame": 1636,
+  "seed": 20903,
+  "tick": 109,
+  "session": 1,
+  "session_counter": 1,
+  "world": {
+    "cash": 62,
+    "debt": 0,
+    "extracted": 12,
+    "sold": 6,
+    "revenue": 30,
+    "fuel_paid": 8,
+    "wages_paid": 4,
+    "spent": 0,
+    "salvage": 0,
+    "available_cash": 38,
+    "power": 8,
+    "demand": 2,
+    "powered": 8,
+    "fuel": 19,
+    "wave": 0,
+    "crew": 1,
+    "machine_count": 3,
+    "steam_service": 1,
+    "freight_service": 1,
+    "labour_service": 1,
+    "crane_load": 0,
+    "crane_tier": 1,
+    "truck_load": 0,
+    "truck_tier": 0,
+    "shaft_bottom": 8,
+    "settlement_stage": 0,
+    "surface_visible": 1
+  },
+  "settlement": {
+    "stage": "camp",
+    "stage_code": 0,
+    "surface_visible": true,
+    "light_phase": 1
+  },
+  "instances": {
+    "session": {
+      "machine": "MINE_FSM_MODE",
+      "state": "MINE_MODE_ACTIVE",
+      "state_code": 1,
+      "label": "Active",
+      "fields": {
+        "simulation_held": 0
+      }
+    },
+    "ui": {
+      "machine": "MINE_FSM_INTERACTION",
+      "state": "MINE_INTERACTION_FIELD",
+      "state_code": 0,
+      "label": "Field",
+      "fields": {
+        "x": 10,
+        "y": 4,
+        "selection": 0,
+        "order_kind": 0,
+        "order_price": 0,
+        "last_reason": 0,
+        "terrain": 5,
+        "building": 0,
+        "ore_kind": 1,
+        "ore_tier": 0,
+        "ore_remaining": 0,
+        "gallery_pad": 0,
+        "rail": 0,
+        "lit": 1,
+        "lamp": 0,
+        "shaft_frontier": 0,
+        "tunnel_frontier": 0
+      }
+    },
+    "viewport": {
+      "machine": "MINE_FSM_VIEWPORT",
+      "state": "MINE_VIEWPORT_TOP",
+      "state_code": 0,
+      "label": "Top",
+      "fields": {
+        "scroll": 0,
+        "presented_scroll": 0,
+        "rows": 16
+      }
+    },
+    "research": {
+      "machine": "MINE_FSM_RESEARCH",
+      "state": "MINE_TECH_NONE",
+      "state_code": 0,
+      "label": "None",
+      "fields": {}
+    },
+    "zoom": {
+      "machine": "MINE_FSM_ZOOM",
+      "state": "MINE_ZOOM_OVERVIEW",
+      "state_code": 0,
+      "label": "Overview",
+      "fields": {
+        "settled": 1,
+        "last_displayed_state": 0,
+        "schema": 1,
+        "scale": 1,
+        "camera_x_pixels": 0,
+        "camera_y_pixels": 0,
+        "scx": 0,
+        "scy": 0,
+        "reticle_x": 10,
+        "reticle_y": 4,
+        "hud_y": 128,
+        "panel_phase": 0,
+        "tick": 109,
+        "generation": 1,
+        "failure": 0,
+        "requested_scale": 1,
+        "requested_x_tiles": 0,
+        "requested_y_tiles": 0,
+        "request_serial": 1
+      }
+    },
+    "panel": {
+      "machine": "MINE_FSM_PANEL",
+      "state": "MINE_PANEL_HIDDEN",
+      "state_code": 0,
+      "label": "Hidden",
+      "fields": {
+        "x_pixels": 0,
+        "y_pixels": 0,
+        "width_pixels": 0,
+        "height_pixels": 0,
+        "requested_menu_rows": 0,
+        "hud_wx_register": 7,
+        "hud_wy_register": 128
+      }
+    },
+    "cart:0": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_OUTBOUND",
+      "state_code": 1,
+      "label": "Outbound",
+      "fields": {
+        "slot": 0,
+        "assigned": 1,
+        "landing_open": 1,
+        "x": 10,
+        "y": 8,
+        "load": 0,
+        "tier": 0,
+        "timer": 3,
+        "target": 2
+      }
+    },
+    "cart:1": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 1,
+        "assigned": 0,
+        "landing_open": 0,
+        "x": 10,
+        "y": 64,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:2": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 2,
+        "assigned": 0,
+        "landing_open": 0,
+        "x": 10,
+        "y": 64,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "cart:3": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "slot": 3,
+        "assigned": 0,
+        "landing_open": 0,
+        "x": 10,
+        "y": 64,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 0
+      }
+    },
+    "lift": {
+      "machine": "MINE_FSM_FREIGHT",
+      "state": "MINE_FREIGHT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 10,
+        "y": 4,
+        "load": 0,
+        "tier": 0,
+        "timer": 0,
+        "target": 4,
+        "hp": 20,
+        "max_hp": 20
+      }
+    },
+    "truck": {
+      "machine": "MINE_FSM_TRUCK",
+      "state": "MINE_TRUCK_AWAY",
+      "state_code": 1,
+      "label": "Away",
+      "fields": {
+        "load": 0,
+        "tier": 0,
+        "timer": 22
+      }
+    },
+    "drill:7,8": {
+      "machine": "MINE_FSM_DRILL",
+      "state": "MINE_DRILL_RUNNING",
+      "state_code": 1,
+      "label": "Running",
+      "fields": {
+        "connected": 1,
+        "book_cost": 12,
+        "salvage_quote": 6,
+        "ore_kind": 2,
+        "ore_remaining": 36,
+        "slot": 2,
+        "x": 7,
+        "y": 8,
+        "kind": 1,
+        "hp": 12,
+        "max_hp": 12,
+        "timer": 1,
+        "ore": 6,
+        "powered": 1,
+        "tier": 1
+      }
+    },
+    "threat:0": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:1": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    },
+    "threat:2": {
+      "machine": "MINE_FSM_THREAT",
+      "state": "MINE_THREAT_IDLE",
+      "state_code": 0,
+      "label": "Idle",
+      "fields": {
+        "x": 0,
+        "y": 0,
+        "kind": 0,
+        "hp": 0,
+        "timer": 0,
+        "target": 254
+      }
+    }
+  },
+  "equipment": {
+    "8,4": {
+      "slot": 0,
+      "x": 8,
+      "y": 4,
+      "kind": 3,
+      "hp": 16,
+      "max_hp": 16,
+      "timer": 19,
+      "ore": 0,
+      "powered": 1,
+      "tier": 0,
+      "steam_rating": 8,
+      "steam_output": 8,
+      "repair_cost": 0
+    },
+    "11,4": {
+      "slot": 1,
+      "x": 11,
+      "y": 4,
+      "kind": 5,
+      "hp": 14,
+      "max_hp": 14,
+      "timer": 3,
+      "ore": 0,
+      "powered": 0,
+      "tier": 0
+    }
+  },
+  "menu_lines": [],
+  "last_construction_attempt": null,
+  "last_retirement_attempt": null,
+  "sources_sha256": {
+    "src/art_assets.c": "e4277148ddcb527b8f67d939e964012756189d01ba2e3e5d87722dae099a61ff",
+    "src/art_assets.h": "9ba7c95d28b36aef85e3743abe3875c10d2ee266396097ce7e341a7301d0fafd",
+    "src/banking.h": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+    "src/book.c": "c0f2ac2d96e013d1c34abb1a790ad3215ff199e103eada2880ca3b0acb446139",
+    "src/book.h": "300cbba514d16ad8104ec5d876cc0872ff3cc3c7c6848a1ea523b86f17129c8b",
+    "src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "src/fsm.def": "2fc4bd8bbd90e1f3dfe4ddb58beffbad4f9c3e7a6fa12c4286aeadad3bb6dd70",
+    "src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "src/game.c": "13bcd2fe0ccd322cd63c75a63964bebeea0e5ef5a6049f95a93ef6ab8bf88a9f",
+    "src/game.h": "50a03b3201bede0099bfe8bcb7d741c87aa1876ee0d42cf9ccab7a77de734adb",
+    "src/hal.c": "833406731c9e56223d97b642771a6b8e6b7e37c483c873ed632e086465a0ac78",
+    "src/hal.h": "4db213882b1832a645a153c8385efc012a91d62e0c390ca815ca25a38ddaf3bf",
+    "src/hud.c": "841f652ce43d6297b484c243d4cb69fba2a2f23b3845e85a8536c34ed49a5b71",
+    "src/hud.h": "d4d89c0b905c1675af87667be0b4f5a135561e7380ad370f503c7628febd7224",
+    "src/hud_ink.c": "f48f193ea9abfbf1922cb179f6f14f7d23e83db21a6d8aaef873ec535862dee6",
+    "src/minerals.h": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+    "src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "src/render.c": "bb83ab75771b32908f577846997ab7fc593a688e6bae3115b6614a09b16c29b1",
+    "src/render.h": "4e2afde21fb0e2ded755aa69a4074e53bb25aa59d5c7f23e2471acafe67df5b8",
+    "src/settlement.c": "4f935d10e9e135130bb8ff52b919f6f4d4b9173cf256905cc42d0ec11b9b242a",
+    "src/settlement.h": "9912f84226bd81feb537e03ab144de76ceba2c6fd95c859a1a4aded4a8f928c8",
+    "src/settlement_art.c": "5a8cf8b28554d014fd53b01d1fe8f8b2bd8892cdc3c4774025b5a2ed3667c15b",
+    "src/settlement_art.h": "b1adcc71c42d9292185df2c08c3963138174118d54ba811a2bdd4cbb46f6b658",
+    "src/sim.c": "e736f621bcb3824dd25a35644df6ae065b54347a6e3c1c5ba29defad56baebc1",
+    "src/sim.h": "e27e93b18c8066f0406dc1711f3e9decb68af0f4ad67dcafa698961ee03bfd3d",
+    "src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "src/sim_internal.h": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+    "src/sim_research.c": "4a702e6c048fd4fe92b5339fdadba1f914c79b0fcae5f9648a0c69d39ae6dca6",
+    "src/title.c": "6696ef8a48671c04a9287d82cac381fea5343bdba7919ae23d70aafcf8574243",
+    "src/title.h": "11cd58e976acec6275171c8810c4ed17380bba8b97066185a0c50af26978c6aa",
+    "src/title_art.c": "4d17d41015b7d543816682ff0a8e139c8ef156196f88fae6074d211703ab1401",
+    "src/title_art.h": "d9da3c4ca2e3795f35f6544daca85b9b51554cd615b4238e91f354fa538f7400",
+    "src/ui.c": "2213ca3a1d8e80aca3d5b8b7747b33495f84d85b00ec79163eb8310e325ac42b",
+    "src/ui.h": "0d524942afd6386f892e12b3ba66150dde78fd3c3ac006104a9f36029f5cb10e",
+    "src/wildlife.c": "c6dcc43621cabac453fad4f40079db451a25923727f5df156fcc66c83f82ebac",
+    "src/wildlife.h": "cde72d17bab8d0ca9ff42ec0b97f35b2ea8b92607f2680320efa0d2c75709661",
+    "src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "src/zoom_assets.c": "60b4844ee97447bad0df2fcf3a223491168dba8dfc8d722daa7ad2d61e3b5ee0",
+    "src/zoom_assets.h": "f0491c82d532b565bf7e4b5c7e81438d6cc50c0e9dae477743e257c176fb2132",
+    "src/zoom_controls.c": "695ca9500277e2d9a9e332e14516bdab0e68deaef5a0f402e527f2a287c2571c",
+    "src/zoom_controls.h": "91146e05680ecc5f8520829075db8fc0e538c4a28461fcd34db06c275e843a16",
+    "src/zoom_freight.c": "404ba055df8efd696b3f434ced5cb6dbbf1ad4e7e7ce1ac04e57105495ee0823",
+    "src/zoom_fsm.def": "2271d6a1a5d7beb75bd43a6f196e1a5852990c915d3a099b41bc4caa9fb3600d",
+    "src/zoom_objects.c": "bdf7635f90bf9cb71794c51e3cd054ac0e10180e9bfbfb02448e8e886b225e84",
+    "src/zoom_objects.h": "564b25a41c366abca33e5be045dcb5ef38b64369b3c27e21db4498ddc6d0b18e",
+    "src/zoom_patterns_a.c": "f9b7535e8ec4c5479a9ecf82da9f46de91702e343e193348926b8c4b7955023e",
+    "src/zoom_patterns_b.c": "f1bebe4d00cdceb502695e0c9a78b22e06d95605d143a760df8d6c185cf41424",
+    "src/zoom_patterns_c.c": "deed35e2694660b76fe31c63b0cdc6c655158c6c5f4b47ca13bef6f4e30f8b76",
+    "src/zoom_projection.c": "e5fdd30edad3f0aad9f3dd264caf43dd3b5594edaf4d0d90926c3c1e329eca0f",
+    "src/zoom_projection.h": "635b2b03b5a1c78ab0ae73d8531d4d71e54195255867f7cce4ddb6e77e3468e3",
+    "src/zoom_render.c": "3b7a00e599aae3edb242fc798b91602fb4cbca4efddce61e165d3d4e53a44d53",
+    "src/zoom_render.h": "141864489e6081c0c21435a3bdcefd6c4c5a31d824b2956971fd28eedb0bbf63",
+    "tests/host/fake_gbdk.c": "278ea2ed7e6a6b5e42937f9128ab70c345d4f5e4df2e462fee71a7a35958fe5b",
+    "tests/host/fake_gbdk.h": "137584424b8e9882004a8cf5fd4017cffe004a059eba672086230081d8a911b8",
+    "tests/host/gb/cgb.h": "81788ddcf3fa89c1c46221cf965c6de39ef482734e8590d2eaea7c9d61df7229",
+    "tests/host/gb/gb.h": "e50652ec3b31d925171b310c4beeec1fda57fcb54d074d3b59753afd59cfd932",
+    "tools/fsm_graph.py": "561c05aabf6f4155edac7a596dbf43aac1c71f51291f1bccdf94d41f94decbbe",
+    "tools/inspect/capture.c": "74c04a3d7b5a54fa04473d35bf5ccf743b26d14288468a6da831f3333ef6c7e9",
+    "tools/inspect/snapshot.py": "61c95b334e0ad1ae174b8b2a75bbbd44c93a79dc8a6dd601f55c03fa7287174a"
+  }
+}

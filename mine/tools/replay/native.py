@@ -19,7 +19,7 @@ from pyboy import PyBoy
 MINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(MINE / "tools"))
 sys.dont_write_bytecode = True
-from fsm_graph import SETTLEMENT, load_definition, settlement_projection, trace_matches
+from fsm_graph import SETTLEMENT, load_definition, read_definition, settlement_projection, trace_matches
 
 
 WORD_FIELDS = "cash extracted sold revenue fuel_paid wages_paid spent tick seed".split()
@@ -51,6 +51,7 @@ MODELS = (
 )
 TAP_BUDGET = 6
 INTERVAL_BUDGET = 24
+PAD_BITS = {"right": 1, "left": 2, "up": 4, "down": 8, "a": 16, "b": 32, "select": 64, "start": 128}
 PANEL_REVEAL_BUDGET = 12
 PANEL_PHASE_BOUNDS = (
     None, (64, 64, 96, 80), (40, 56, 120, 88),
@@ -217,6 +218,7 @@ class Replay:
         self.wait_start = self.labels["_vsync"]
         self.wait_end = self.labels[".remove_VBL"]
         self.frame_settled = self.labels.get("_mine_frame_settled")
+        self.pad_sample = self.labels.get("_mine_pad_sample")
         self.ambient_busy = self.labels.get("_mine_ambient_busy")
         self.panel_rows_pending = self.labels.get("_mine_panel_rows_pending")
         self.floating_panel = "_mine_panel_phase" in self.labels
@@ -238,8 +240,9 @@ class Replay:
                     "same-build glyph symbols did not describe the expected font")
         self.previous_panel_phase = 0
         definition_path = MINE / "src/fsm.def"
-        self.definition_sha = digest(definition_path)
-        self.model = load_definition(definition_path.read_text())
+        definition = read_definition(definition_path)
+        self.definition_sha = sha256(definition.encode("utf-8")).hexdigest()
+        self.model = load_definition(definition)
         self.defence_model = self.packed_world and "MINE_FSM_DEFENCE" in self.model.machines
         self.edge_table = {}
         for machine, source, edge in self.model.transitions():
@@ -476,12 +479,18 @@ class Replay:
         self.held = button
         self.steps.append({"frame": self.frame, "held": [button] if button else [], "action": action})
 
+    def pad_matches(self, buttons):
+        if self.pad_sample is None:
+            return True
+        held = (buttons,) if isinstance(buttons, str) and buttons else buttons
+        return self.boy.memory[self.pad_sample] == sum(PAD_BITS[key] for key in held)
+
     def settle(self, limit=160):
         # During the VBlank wait and idle art update, UI and simulation WRAM
         # describe one settled game state. Live reads during sim_tick can mix two.
         for _ in range(limit):
             self.frame_advance()
-            if self.ready() and self.previous:
+            if self.ready() and self.previous and self.pad_matches(self.held):
                 return self.previous
         raise AssertionError(f"game did not settle at emulator frame {self.frame}")
 
@@ -527,10 +536,16 @@ class Replay:
                     field_samples.append((self.boy.screen.image.convert("RGB"), self.boy.memory[0xFF42]))
 
         advance_sample()
-        for _ in range(160):
+        sampled = self.pad_sample is None
+        if sampled:
             advance_sample()
-            if self.ready():
+        for _ in range(160):
+            if not sampled and self.pad_matches(button):
+                sampled = True
+                self.button("", "release sampled " + (label or button))
+            if sampled and self.ready():
                 break
+            advance_sample()
         else:
             raise AssertionError(f"action did not settle: {label or button}")
         result = self.previous
@@ -541,7 +556,7 @@ class Replay:
         advance_sample()
         if measure:
             advance_sample()
-        while not self.ready():
+        while not self.ready() or not self.pad_matches(""):
             advance_sample()
         self.settle_panel(advance_sample)
         if measure:

@@ -35,7 +35,7 @@ class TelemetryMetadataTest(unittest.TestCase):
 
     def fixture(self, schema=3, *, panel_symbol=None, omit=(), extra_symbols=None, panel_bytes=PANEL_BYTES,
                 field_guide=False, invalid_title=False):
-        rom = bytearray({3: 0x10000, 4: 0x20000}.get(schema, 0x8000))
+        rom = bytearray(0x20000 if schema >= 4 else 0x10000 if schema == 3 else 0x8000)
         if schema >= 3:
             rom[0x147] = 0x19  # MBC5
             rom[0x148] = schema - 2
@@ -51,16 +51,21 @@ class TelemetryMetadataTest(unittest.TestCase):
                            (0x24280 if schema >= 3 else 0x6280))
             offset = 0x8280 if schema >= 3 else 0x6280
             rom[offset:offset + len(panel_bytes)] = panel_bytes
-        if schema == 4:
+        if schema >= 4:
             symbols.update(_ui_title_init=0x14a85, _codex_page=ui + 0x0a, _mine_frame_settled=ui + 0x0b)
+        if schema == 5:
+            symbols.update(_mine_zoom_telemetry=ui + 0x28, _mine_zoom_oam_roles=0xd9d8)
         symbols.update(extra_symbols or {})
         for name in omit:
             symbols.pop(name)
         noi = "".join(f"DEF {name} 0x{address:X}\n" for name, address in symbols.items()).encode("ascii")
-        states = {"MINE_MODE_CODEX": {"value": 5}} if field_guide or schema == 4 else {}
-        if schema == 4:
+        states = {"MINE_MODE_CODEX": {"value": 5}} if field_guide or schema >= 4 else {}
+        if schema >= 4:
             states.update(MINE_MODE_TITLE={"value": 6}, MINE_MODE_TITLE_CODEX={"value": 8 if invalid_title else 7})
         machines = {"MINE_FSM_MODE": {"states": states}} if states else {}
+        if schema == 5:
+            machines["MINE_FSM_ZOOM"] = {"states": {
+                name: {"value": value} for value, name in enumerate(preview.ZOOM_STATES)}}
         model_bytes = json.dumps({"schema_version": 1, "definition_sha256": self.definition_sha,
                                   "machines": machines}, indent=2).encode() + b"\n"
         model = {"definition_sha256": self.definition_sha}
@@ -141,6 +146,29 @@ class TelemetryMetadataTest(unittest.TestCase):
         self.fixture(extra_symbols={"_vsync": 0x14000, ".remove_VBL": 0x14010})
         with self.assertRaisesRegex(ValueError, "VBlank wait is outside the fixed ROM bank"):
             preview.telemetry_metadata(self.rom, self.replay)
+
+    def test_zoom_uses_the_linked_fixed_layout_and_exact_model(self):
+        self.fixture(5)
+        info = preview.telemetry_metadata(self.rom, self.replay)
+        self.assertEqual(info["schema_version"], 5)
+        self.assertEqual(info["symbols"]["_mine_zoom_telemetry"], info["symbols"]["_ui"] + 0x28)
+        self.assertEqual(info["symbols"]["_mine_zoom_oam_roles"], 0xd9d8)
+        self.check_http(self.replay, 200, field_guide=True)
+
+        manifest = json.loads(self.model.read_bytes())
+        manifest["machines"]["MINE_FSM_ZOOM"]["states"]["MINE_ZOOM_DETAIL"]["value"] = 3
+        self.model.write_text(json.dumps(manifest))
+        replay = json.loads(self.replay.read_bytes())
+        replay["model"]["manifest_sha256"] = sha(self.model.read_bytes())
+        self.replay.write_text(json.dumps(replay))
+        self.check_http(self.replay, 409)
+
+        self.fixture(5, extra_symbols={"_mine_zoom_telemetry": 0xcfe8})
+        self.check_http(self.replay, 409)
+        self.fixture(5, omit=("_mine_frame_settled",))
+        self.check_http(self.replay, 409)
+        self.fixture(5, extra_symbols={"_mine_zoom_oam_roles": 0xdff0})
+        self.check_http(self.replay, 409)
 
     def test_mixed_rom_and_symbols(self):
         self.fixture()
