@@ -1,5 +1,16 @@
 # Project Ono Sendai
 
+## First step in a local checkout
+
+Most development happens in Codex Cloud. At the start of every local session, check the current branch and sync it before planning, editing, testing or flashing. On `main`, run:
+
+```sh
+git status --short --branch
+git pull --ff-only origin main
+```
+
+On a feature branch, fetch `origin`, check `origin/main` for new work and fast-forward the feature branch from its own upstream if it has one. Preserve local changes. If Git reports divergence, overlapping edits or a network failure, report the branch and the blocker before proceeding with work that depends on the update.
+
 ## Start here
 
 The workspace root is the Notespike program for the next original cartridge game. JC requested a fresh start on 2026-12-10. Treat `SignalLostResearchStation/` as a historical experiment. New game work begins with the [product brief](PRD.md).
