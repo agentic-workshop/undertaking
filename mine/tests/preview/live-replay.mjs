@@ -31,8 +31,8 @@ export const zoomReplay = {
 const openingBounds = [[64, 64, 96, 80], [40, 56, 120, 88], [24, 48, 136, 96], [8, 40, 152, 104]];
 
 export function acceptanceForDigest(sha256) {
-  for (const acceptance of ["acceptance/undertaking-zoom", "acceptance/undertaking-opening", "acceptance/mine-field-guide",
-    "acceptance/mine-enrichment", "acceptance/mine-panels"]) {
+  for (const acceptance of ["acceptance/undertaking-zoom-fix", "acceptance/undertaking-zoom",
+    "acceptance/undertaking-opening", "acceptance/mine-field-guide", "acceptance/mine-enrichment", "acceptance/mine-panels"]) {
     try {
       const record = JSON.parse(readFileSync(resolve(project, acceptance, "integration/native-replay.json"), "utf8"));
       if (record.rom.sha256 === sha256) return acceptance;

@@ -150,10 +150,10 @@ def role_enum(header, name):
 
 
 def art_variants(art, overview):
-    # Drill motion is sourced from the authored machine plates. Keep the dark
-    # metal outline and footing in the same palette with OBJ index 0 clear.
+    # The authored plates own the body and its footing. The live BG uses a
+    # separate gallery floor or rail plate, beneath the OBJ at local row 18.
     for name in tuple(art):
-        if name.startswith(('plant_drill_running_', 'plant_heavy_drill_running_', 'plant_heavy_drill')):
+        if name.startswith(('plant_drill', 'plant_heavy_drill')):
             source = art[name]
             if source.layer == 'bg' and 'track' not in name:
                 palette = 5 if 'heavy' in name else 4
@@ -389,6 +389,8 @@ ZoomTile zoom_surface_tile(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
                            uint8_t relief, uint8_t night) MINE_BANKED;
 void zoom_surface_span(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
                        uint8_t relief, uint8_t night, uint8_t count, ZoomTile *out) MINE_BANKED;
+uint8_t zoom_surface_relief_span(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
+                                uint8_t from, uint8_t to, uint8_t count, ZoomTile *out) MINE_BANKED;
 void zoom_upload_bg_pattern(uint16_t pattern, uint8_t tile, uint8_t bank) MINE_BANKED;
 void zoom_upload_obj_pattern(uint16_t pattern, uint8_t tile) MINE_BANKED;
 
@@ -518,16 +520,27 @@ def pack_map(maps):
     return rows_by_stage, data
 
 
-def surface_data(rows, table, runs, night):
+def surface_data(rows, table, runs, night, maps):
     row_offsets = '\n'.join('    { ' + ', '.join(f'0x{v:04x}' for v in stage) + ' },' for stage in rows)
     night_slots = '\n'.join(f'    {{ {k % SURFACE_W}u, 0x{v:04x}u }},' for k, v in night)
     night_rows = [sum(key < row * SURFACE_W for key, _ in night) for row in range(7)]
-    return f'''
-#include "art_assets.h"
-#include "hal.h"
-#include "zoom_render.h"
-#include "zoom_projection.h"
+    def step_masks(stage):
+        masks = []
+        for row in range(SURFACE_H):
+            mask = 0
+            for value in stage[row * SURFACE_W:(row + 1) * SURFACE_W]:
+                if value & 0x3800 == DELTA:
+                    mask |= runs[value ^ DELTA]
+            masks.append(mask)
+        # Night stars occupy the six rows above the ridge. Their packed
+        # override must never replace a tile returned as a relief change.
+        if any(masks[:6]):
+            raise ValueError('Relief varies inside the static star rows')
+        return masks
 
+    variant_rows = '\n'.join('    { ' + ', '.join(f'0x{mask:02x}' for mask in step_masks(stage)) + ' },'
+                             for stage in maps)
+    return f'''
 static const uint16_t surface_rows[3][{SURFACE_H}] = {{
 {row_offsets}
 }};
@@ -540,24 +553,31 @@ static const uint8_t relief_changes[] = {{
 {wrap(runs, lambda v: f'0x{v:02x}')}
 }};
 
+static const uint8_t row_relief_steps[3][{SURFACE_H}] = {{
+{variant_rows}
+}};
+
 static const uint8_t night_rows[] = {{ {", ".join(map(str, night_rows))} }};
 static const uint16_t night_stars[][2] = {{
 {night_slots}
 }};
 
+static const uint8_t relief_masks[] = {{ 0u, 1u, 3u, 7u, 15u, 31u, 63u, 127u }};
+
+static ZoomTile sample_variant(const uint8_t *entry, uint8_t mask)
+{{
+    static const uint8_t offsets[] = {{ 0u, 2u, 2u, 4u, 2u, 4u, 4u, 6u, 2u, 4u, 4u, 6u, 4u, 6u, 6u, 8u }};
+    uint8_t steps = *entry++ & mask;
+    entry += offsets[steps & 15u] + offsets[steps >> 4u];
+    return entry[0] | ((uint16_t)entry[1] << 8);
+}}
+
 static ZoomTile surface_word(const uint8_t *entry, uint8_t relief)
 {{
     ZoomTile tile = entry[0] | ((uint16_t)entry[1] << 8);
     if ((tile & 0x3800u) != 0x{SKY_PALETTE << PALETTE_SHIFT:04x}u) {{
-        uint8_t changes;
-        entry = &relief_changes[tile ^ 0x{DELTA:04x}u];
-        changes = *entry++;
-        while (relief && changes) {{
-            if (changes & 1u) entry += 2;
-            changes >>= 1;
-            --relief;
-        }}
-        tile = entry[0] | ((uint16_t)entry[1] << 8);
+        uint8_t mask = relief_masks[relief < {RELIEF_COUNT}u ? relief : {RELIEF_COUNT - 1}u];
+        return sample_variant(&relief_changes[tile ^ 0x{DELTA:04x}u], mask);
     }}
     return tile;
 }}
@@ -609,45 +629,36 @@ ZoomTile zoom_surface_tile(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
     return tile;
 }}
 
-/* Check whether the retained skyline alone exceeds the atomic queue before
- * uploading anything. Rows whose underlying surface role may change are
- * left to the ordinary map builder. */
-uint8_t zoom_surface_relief_overflow(const ZoomMapRequest *old, const ZoomMapRequest *request,
-                                     const ZoomMapRoles *floor) MINE_BANKED
+/* A zero word represents a position where this relief step leaves the tile
+ * intact. Each changed word has the explicit skyline palette. */
+uint8_t zoom_surface_relief_span(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
+                                uint8_t from, uint8_t to, uint8_t count, ZoomTile *out) MINE_BANKED
 {{
-    static const uint8_t masks[] = {{ 0u, 1u, 3u, 7u, 15u, 31u, 63u, 127u }};
-    uint8_t old_y = old->y >> 1u, new_y = request->y >> 1u;
-    uint8_t row = old->y > request->y ? old->y : request->y;
-    uint8_t start = old->x > request->x ? old->x : request->x;
-    uint8_t end = (old->x < request->x ? old->x : request->x) + ZOOM_FIELD_COLS;
-    uint8_t stop = {SURFACE_H}u, over = 0u;
-    if (old->settlement != request->settlement || old->night != request->night ||
-        request->settlement >= 3u || row >= stop || old_y == new_y) return 0u;
-    if (!floor) stop = WORLD_SURFACE_Y * ZOOM_CELL_TILES;
-    if (request->night && row < 6u) row = 6u;
-    uint8_t relief = masks[old_y] ^ masks[new_y];
-    for (; row < stop; ++row) {{
-        uint16_t offset = surface_rows[request->settlement][row];
-        uint8_t run = offset >> 15u;
-        const uint8_t *entry = &surface_map[offset & 0x7fffu];
-        uint8_t x;
-        if (!run) entry += (uint16_t)start << 1;
-        for (x = start; x < end; ++x) {{
-            if (run) while (x >= *entry) entry += 3;
-            const uint8_t *word = entry + run;
-            if (!run) entry += 2;
-            if ((word[1] & 0x38u) == {SKY_PALETTE << 3}u) continue;
-            uint8_t steps = relief_changes[(word[0] | ((uint16_t)word[1] << 8)) ^ 0x{DELTA:04x}u] & relief;
-            if (!steps) continue;
-            if (row >= WORLD_SURFACE_Y * ZOOM_CELL_TILES) {{
-                uint8_t role = floor->tiles[x / ZOOM_CELL_TILES];
-                if (role != ART_SURFACE_FLOOR && role != ART_SURFACE_SKY) continue;
+    uint8_t from_mask = relief_masks[from], to_mask = relief_masks[to];
+    uint8_t step_mask = from_mask ^ to_mask;
+    if (!(row_relief_steps[stage][world_ty] & step_mask)) return 0u;
+    uint16_t offset = surface_rows[stage][world_ty];
+    uint8_t run = offset >> 15u, any = 0u;
+    const uint8_t *entry = &surface_map[offset & 0x7fffu];
+    if (!run) entry += (uint16_t)world_tx << 1;
+    while (count--) {{
+        if (run) while (world_tx >= *entry) entry += 3;
+        const uint8_t *word = entry + run;
+        ZoomTile tile = 0u;
+        if ((word[1] & 0x38u) != {SKY_PALETTE << 3}u) {{
+            const uint8_t *variant = &relief_changes[(word[0] | ((uint16_t)word[1] << 8)) ^ 0x{DELTA:04x}u];
+            uint8_t steps = *variant & step_mask;
+            if (steps) {{
+                tile = sample_variant(variant, to_mask);
+                if (!(steps & (steps - 1u)) || tile != sample_variant(variant, from_mask)) any = 1u;
+                else tile = 0u;
             }}
-            if ((steps & (steps - 1u)) && surface_word(word, old_y) == surface_word(word, new_y)) continue;
-            if (++over > HAL_ZOOM_OVERLAP_MAX) return 1u;
         }}
+        *out++ = tile;
+        if (!run) entry += 2;
+        ++world_tx;
     }}
-    return 0u;
+    return any;
 }}
 
 '''
@@ -675,7 +686,7 @@ def generate(source, art_header, palettes):
         'zoom_assets.h': declarations(bg, obj, len(pat.values)),
         'zoom_assets.c': metadata(bg, cells, obj, stamps, pieces, inventory, object_map, art_header.read_text(), (a, b, c)),
         'zoom_patterns_a.c': pattern_bank('a', pat.values[:a]),
-        'zoom_patterns_b.c': pattern_bank('b', pat.values[a:a + b]) + surface_data(offsets, packed_map, runs, night),
+        'zoom_patterns_b.c': pattern_bank('b', pat.values[a:a + b]) + surface_data(offsets, packed_map, runs, night, surface_maps),
         'zoom_patterns_c.c': pattern_bank('c', pat.values[a + b:]),
     }
     counts = {

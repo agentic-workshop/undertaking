@@ -1,0 +1,1329 @@
+{
+  "result": "pass",
+  "route": "detail",
+  "mode": "stepped",
+  "environment": {
+    "node": "v25.9.0",
+    "engine": "Binjgb WebAssembly",
+    "browserHost": "Node VM with DOM and RAF shims"
+  },
+  "romSha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "noiSha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+  "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+  "fsmDefinitionSha256": "2ebc151000752254d3eaa10c7912fc0f2f17bdae2358b26c0adc270f4da8307a",
+  "nativeReplaySha256": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+  "assets": {
+    "/": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/freight.css": "65770c17a61a5be4887c49770604180c1bf2029ba9ab6c3ec012ec49aeac087d",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/ore-markers.css": "6b3b6ac7866613846c4a64979dfa44bdac80968f3f5bed4a9e2dd4d0afb03aaa",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/handoff-control.js": "42e0cc20b88a401b692cbe0d26055aab4022e3e466c600a0bff6c1c3ee0ee476",
+    "/bridge.js": "34e4290e14c99da96b784eea7711aa8bf2105e843c5c6be4db8dc4703de65249",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/freight-tracker.js": "22249201a3b4d2d0c6238697cda87ab00e89a1060fa02a6118428f322e6fa864",
+    "/freight-view.js": "7489a40dcd152be19cda2b59559bb09e96004049a9d9c2ae426a6cb066485f40",
+    "/machine-model.js": "3e7e970ef021b7eadde86370a89b08a002e3c3f9d224c09a0d11e0724ca53039",
+    "/ore-markers.js": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+    "/prime-playtester.js": "35876dc465c75abe84d673366934048014f1924f29768d02af92388206e98abb",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/telemetry.json": "03158ae2b97249a53f9e42883b27147e9b8db8e2f6289389d0283d677b44d17a",
+    "/current.gbc": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+    "/state-model.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "mine/tools/preview/serve.py": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+    "acceptance/undertaking-zoom-fix/cartridge/ono-sendai-mine.noi": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+    "acceptance/undertaking-zoom-fix/model/manifest.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "acceptance/undertaking-zoom-fix/integration/native-replay.json": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+    "mine/tests/preview/zoom-replay.mjs": "2b2e2bd6a4474ad0134b513b18cdf8781cb5847427b29c49b76ea961b4c5eeb5"
+  },
+  "snapshots": 3358,
+  "memoryWrites": 0,
+  "switches": [
+    {
+      "frame": 334,
+      "tick": 19,
+      "clock": 24976146,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "35977a7010431b2c1d74d7e6bdd5a0d495dd2aa3d79e7bf4d0baf27aa4183640",
+      "latchedFrame": 332,
+      "latchedTick": 19,
+      "from": 1,
+      "requestTick": 19
+    }
+  ],
+  "clipped": {
+    "frame": 1147,
+    "tick": 69,
+    "clock": 82068258,
+    "scale": 3,
+    "camera": [
+      168,
+      136
+    ],
+    "registers": [
+      168,
+      136,
+      7,
+      128,
+      227
+    ],
+    "generation": 2,
+    "reticle": [
+      10,
+      8
+    ],
+    "canvasSha256": "6df3beae1546019ad968749bd9bf1ab21abc0d870b69fef97139350cf2673931"
+  },
+  "offscreen": [
+    {
+      "id": "crane",
+      "frame": 1638,
+      "tick": 98,
+      "clock": 116548242,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6b40129bfdf5d37eba2d596fbe7a69098ae6f39cb16c66565c0f09b05e6edec4"
+    },
+    {
+      "id": "truck",
+      "frame": 1638,
+      "tick": 98,
+      "clock": 116548242,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6b40129bfdf5d37eba2d596fbe7a69098ae6f39cb16c66565c0f09b05e6edec4"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cart",
+      "quantity": 6,
+      "point": [
+        32,
+        64
+      ],
+      "world": [
+        8,
+        8
+      ],
+      "graphState": "MINE_FREIGHT_RETURNING",
+      "frame": 1065,
+      "tick": 65,
+      "clock": 76309890,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6f17aa3fd0324730693f5f08dd0b4b3fb0e815500cfeff6c2dda50d60aa32d95"
+    },
+    {
+      "id": "cart",
+      "quantity": 6,
+      "point": [
+        56,
+        64
+      ],
+      "world": [
+        9,
+        8
+      ],
+      "graphState": "MINE_FREIGHT_RETURNING",
+      "frame": 1159,
+      "tick": 69,
+      "clock": 82910946,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "49fdced4c028690c9d3753ca0a66333183a742619b71fcf57a6588bb6c7d09bd"
+    },
+    {
+      "id": "lift",
+      "quantity": 6,
+      "point": [
+        80,
+        64
+      ],
+      "world": [
+        10,
+        8
+      ],
+      "graphState": "MINE_FREIGHT_RETURNING",
+      "frame": 1459,
+      "tick": 87,
+      "clock": 103978146,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "2a622c453a39b8603e586eb3bafb81003b9c4817e716b88f283698e6dde0c34b"
+    },
+    {
+      "id": "cart",
+      "quantity": 6,
+      "point": [
+        104,
+        88
+      ],
+      "world": [
+        11,
+        9
+      ],
+      "graphState": "MINE_FREIGHT_RETURNING",
+      "frame": 4577,
+      "tick": 267,
+      "clock": 322936578,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "ba7a6510553af7d0c423ef63df426a784c637b3d650e496c5a52fba064ed92d9"
+    },
+    {
+      "id": "lift",
+      "quantity": 6,
+      "point": [
+        80,
+        88
+      ],
+      "world": [
+        10,
+        9
+      ],
+      "graphState": "MINE_FREIGHT_RETURNING",
+      "frame": 4915,
+      "tick": 287,
+      "clock": 346672290,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "84247ce1a35878c1e3c4839deb29e4a9dd8b39b8b66c683ea35b4a6e8582d6a6"
+    }
+  ],
+  "holds": [
+    {
+      "frame": 280,
+      "tick": 18,
+      "clock": 21184050,
+      "scale": 1,
+      "camera": [
+        0,
+        0
+      ],
+      "registers": [
+        0,
+        0,
+        7,
+        128,
+        227
+      ],
+      "generation": 1,
+      "reticle": [
+        10,
+        4
+      ],
+      "canvasSha256": "3a43c6332554b7d2940aded75429220e3be72d51f2f45605b45c3caaa5031b5e",
+      "edge": [
+        null,
+        "drill",
+        18,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 373,
+      "advanced": true
+    },
+    {
+      "frame": 337,
+      "tick": 19,
+      "clock": 25186818,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "35977a7010431b2c1d74d7e6bdd5a0d495dd2aa3d79e7bf4d0baf27aa4183640",
+      "edge": null,
+      "sharedFrame": false,
+      "emulatorCalls": 443,
+      "advanced": true
+    },
+    {
+      "frame": 1065,
+      "tick": 65,
+      "clock": 76309890,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6f17aa3fd0324730693f5f08dd0b4b3fb0e815500cfeff6c2dda50d60aa32d95",
+      "edge": [
+        "drill",
+        "cart",
+        65,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 1345,
+      "advanced": true
+    },
+    {
+      "frame": 1161,
+      "tick": 69,
+      "clock": 83051394,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "49fdced4c028690c9d3753ca0a66333183a742619b71fcf57a6588bb6c7d09bd",
+      "edge": null,
+      "sharedFrame": false,
+      "emulatorCalls": 1461,
+      "advanced": true
+    },
+    {
+      "frame": 1459,
+      "tick": 87,
+      "clock": 103978146,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "2a622c453a39b8603e586eb3bafb81003b9c4817e716b88f283698e6dde0c34b",
+      "edge": [
+        "cart",
+        "lift",
+        87,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 1836,
+      "advanced": true
+    },
+    {
+      "frame": 1638,
+      "tick": 98,
+      "clock": 116548242,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6b40129bfdf5d37eba2d596fbe7a69098ae6f39cb16c66565c0f09b05e6edec4",
+      "edge": [
+        "lift",
+        "crane",
+        98,
+        6
+      ],
+      "sharedFrame": true,
+      "emulatorCalls": 2057,
+      "advanced": true
+    },
+    {
+      "frame": 1638,
+      "tick": 98,
+      "clock": 116548242,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "6b40129bfdf5d37eba2d596fbe7a69098ae6f39cb16c66565c0f09b05e6edec4",
+      "edge": [
+        "crane",
+        "truck",
+        98,
+        2
+      ],
+      "sharedFrame": true,
+      "emulatorCalls": 2057,
+      "advanced": false
+    },
+    {
+      "frame": 1686,
+      "tick": 101,
+      "clock": 119918994,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "f7af85f8b3a64f323c07ccbc5b0f95811fcea7360d1cdd346ac4d71e3c037cd6",
+      "edge": [
+        "crane",
+        "truck",
+        101,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 2117,
+      "advanced": true
+    },
+    {
+      "frame": 1734,
+      "tick": 104,
+      "clock": 123289746,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "44be7ecd2546b936ada4290b0891386ebb985407219a0fb912eef68ee98115d9",
+      "edge": [
+        "crane",
+        "truck",
+        104,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 2176,
+      "advanced": true
+    },
+    {
+      "frame": 1814,
+      "tick": 109,
+      "clock": 128907666,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        10,
+        8
+      ],
+      "canvasSha256": "4fa9f70b54c4c38d9bf8708c95bd2e543566ddd3b47de02674ea0ba34828c606",
+      "edge": [
+        "truck",
+        "sale",
+        109,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 2275,
+      "advanced": true
+    },
+    {
+      "frame": 3553,
+      "tick": 206,
+      "clock": 251027202,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "1660e3740374f8632407d412c0fd1a8b38306f3e614709240583902b1530be53",
+      "edge": null,
+      "sharedFrame": false,
+      "emulatorCalls": 4358,
+      "advanced": true
+    },
+    {
+      "frame": 3845,
+      "tick": 224,
+      "clock": 271532610,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "e64fc6bb0bf7df4d86bce224a3691ebe7295791c1fc85f09de6b199b6104c05c",
+      "edge": [
+        null,
+        "drill",
+        224,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 4712,
+      "advanced": true
+    },
+    {
+      "frame": 4577,
+      "tick": 267,
+      "clock": 322936578,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "ba7a6510553af7d0c423ef63df426a784c637b3d650e496c5a52fba064ed92d9",
+      "edge": [
+        "drill",
+        "cart",
+        267,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 5638,
+      "advanced": true
+    },
+    {
+      "frame": 4915,
+      "tick": 287,
+      "clock": 346672290,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "84247ce1a35878c1e3c4839deb29e4a9dd8b39b8b66c683ea35b4a6e8582d6a6",
+      "edge": [
+        "cart",
+        "lift",
+        287,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6063,
+      "advanced": true
+    },
+    {
+      "frame": 5145,
+      "tick": 300,
+      "clock": 362823810,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "d6e9afed022d1917274eee49e37d53b898edbc51db3e65affb540cc75e96be14",
+      "edge": [
+        "lift",
+        "crane",
+        300,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6353,
+      "advanced": true
+    },
+    {
+      "frame": 5179,
+      "tick": 302,
+      "clock": 365211426,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "3e0ac7ff6abf4e6e66dc2d9898302ce9327ec2ba0ebd2b6b1f5feeea4bbdf210",
+      "edge": [
+        "crane",
+        "truck",
+        302,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6398,
+      "advanced": true
+    },
+    {
+      "frame": 5232,
+      "tick": 305,
+      "clock": 368933298,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "899292d2eca05e970de9fe3d1dfaec7eec450361c5f6c1d81ec1624ffdd1a1a4",
+      "edge": [
+        "crane",
+        "truck",
+        305,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6467,
+      "advanced": true
+    },
+    {
+      "frame": 5286,
+      "tick": 308,
+      "clock": 372725394,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "32c7dedc4bb52ab393e1b811498599b816262c7a6b7ef229aeed1887e0203d09",
+      "edge": [
+        "crane",
+        "truck",
+        308,
+        2
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6539,
+      "advanced": true
+    },
+    {
+      "frame": 5373,
+      "tick": 313,
+      "clock": 378834882,
+      "scale": 3,
+      "camera": [
+        168,
+        136
+      ],
+      "registers": [
+        168,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 2,
+      "reticle": [
+        12,
+        9
+      ],
+      "canvasSha256": "6f1219e009bb08b4708ef2db549b8f893329db2231cc1cde13830d2a20362fed",
+      "edge": [
+        "truck",
+        "sale",
+        313,
+        6
+      ],
+      "sharedFrame": false,
+      "emulatorCalls": 6652,
+      "advanced": true
+    }
+  ],
+  "receipts": [
+    {
+      "tier": 1,
+      "shipmentQuantity": 6,
+      "shipmentRevenue": 30,
+      "unitPrice": 5,
+      "tick": 109,
+      "quantity": 6,
+      "quantityMax": 6,
+      "revenue": 30,
+      "revenueMax": 30
+    }
+  ],
+  "pans": [
+    {
+      "frame": 5427,
+      "tick": 315,
+      "clock": 382626978,
+      "scale": 3,
+      "camera": [
+        320,
+        136
+      ],
+      "registers": [
+        64,
+        136,
+        7,
+        128,
+        227
+      ],
+      "generation": 9,
+      "reticle": [
+        19,
+        9
+      ],
+      "canvasSha256": "2ab256a516a24e6032ac2c6afcc0fd738344142aa08302c08e35c5dc74f8127e"
+    },
+    {
+      "frame": 5443,
+      "tick": 315,
+      "clock": 383750562,
+      "scale": 3,
+      "camera": [
+        320,
+        184
+      ],
+      "registers": [
+        64,
+        184,
+        7,
+        128,
+        227
+      ],
+      "generation": 11,
+      "reticle": [
+        19,
+        12
+      ],
+      "canvasSha256": "dd3c310915360f96c8f9e12fe8dab47a94a0639c987d410092393e2aae8f27c4"
+    },
+    {
+      "frame": 5563,
+      "tick": 320,
+      "clock": 392177442,
+      "scale": 3,
+      "camera": [
+        0,
+        184
+      ],
+      "registers": [
+        0,
+        184,
+        7,
+        128,
+        227
+      ],
+      "generation": 25,
+      "reticle": [
+        0,
+        12
+      ],
+      "canvasSha256": "53676466e33a6fb20c718d803506e0984524203fcaf0bfab3aeb454e0c64d2f3"
+    }
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "to": "drill",
+      "tick": 18,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Drill buffer began filling."
+    },
+    {
+      "from": "drill",
+      "to": "cart",
+      "tick": 65,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Cart loaded at x 8, y 8."
+    },
+    {
+      "from": "cart",
+      "to": "lift",
+      "tick": 87,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift loaded at gallery y 8."
+    },
+    {
+      "from": "lift",
+      "to": "crane",
+      "tick": 98,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Lift discharged into the crane buffer."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 98,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 101,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "crane",
+      "to": "truck",
+      "tick": 104,
+      "quantity": 2,
+      "quantityMax": 2,
+      "detail": "Crane placed 2 ore aboard in total."
+    },
+    {
+      "from": "truck",
+      "to": "sale",
+      "tick": 109,
+      "quantity": 6,
+      "quantityMax": 6,
+      "detail": "Truck sold 6 ore for $30 in total."
+    }
+  ],
+  "orders": [
+    {
+      "label": "Sink",
+      "site": [
+        10,
+        8
+      ],
+      "charge": 8,
+      "tick": 165,
+      "quoteTick": 165,
+      "scale": 3
+    },
+    {
+      "label": "First east tunnel",
+      "site": [
+        11,
+        9
+      ],
+      "charge": 2,
+      "tick": 165,
+      "quoteTick": 165,
+      "scale": 3
+    },
+    {
+      "label": "Second east tunnel",
+      "site": [
+        12,
+        9
+      ],
+      "charge": 2,
+      "tick": 166,
+      "quoteTick": 166,
+      "scale": 3
+    },
+    {
+      "label": "Lamp",
+      "site": [
+        11,
+        9
+      ],
+      "charge": 3,
+      "tick": 167,
+      "quoteTick": 167,
+      "scale": 3
+    },
+    {
+      "label": "Rail",
+      "site": [
+        11,
+        9
+      ],
+      "charge": 4,
+      "tick": 167,
+      "quoteTick": 167,
+      "scale": 3
+    },
+    {
+      "label": "Drill",
+      "site": [
+        12,
+        9
+      ],
+      "charge": 12,
+      "tick": 206,
+      "quoteTick": 206,
+      "scale": 3
+    }
+  ],
+  "paidShipment": {
+    "source": {
+      "slot": 3,
+      "x": 12,
+      "y": 9
+    },
+    "receipts": [
+      {
+        "tier": 1,
+        "shipmentQuantity": 6,
+        "shipmentRevenue": 30,
+        "unitPrice": 5,
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "revenue": 30,
+        "revenueMax": 30
+      }
+    ],
+    "transitions": [
+      {
+        "from": null,
+        "to": "drill",
+        "tick": 224,
+        "quantity": 2,
+        "quantityMax": 2,
+        "detail": "Drill buffer began filling."
+      },
+      {
+        "from": "drill",
+        "to": "cart",
+        "tick": 267,
+        "quantity": 6,
+        "quantityMax": 6,
+        "detail": "Cart loaded at x 11, y 9."
+      },
+      {
+        "from": "cart",
+        "to": "lift",
+        "tick": 287,
+        "quantity": 6,
+        "quantityMax": 6,
+        "detail": "Lift loaded at gallery y 9."
+      },
+      {
+        "from": "lift",
+        "to": "crane",
+        "tick": 300,
+        "quantity": 6,
+        "quantityMax": 6,
+        "detail": "Lift discharged into the crane buffer."
+      },
+      {
+        "from": "crane",
+        "to": "truck",
+        "tick": 302,
+        "quantity": 2,
+        "quantityMax": 2,
+        "detail": "Crane placed 2 ore aboard in total."
+      },
+      {
+        "from": "crane",
+        "to": "truck",
+        "tick": 305,
+        "quantity": 2,
+        "quantityMax": 2,
+        "detail": "Crane placed 2 ore aboard in total."
+      },
+      {
+        "from": "crane",
+        "to": "truck",
+        "tick": 308,
+        "quantity": 2,
+        "quantityMax": 2,
+        "detail": "Crane placed 2 ore aboard in total."
+      },
+      {
+        "from": "truck",
+        "to": "sale",
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "detail": "Truck sold 6 ore for $30 in total."
+      }
+    ]
+  },
+  "canonicalSha256ByTick": [
+    "7a5d4e911892a13990de208d9d380c1afa86587534204b12de645ca9b3f2a1b9",
+    "eca6f273816b0295e5aab1b080294343a241b98076add8712343c93fc5c5a770",
+    "ce2ddaa7f434c02d9c1ff9029a2fce2f283f9295d5e0799b28c1ae938bdfeaab",
+    "759d257cc8f36c2c628f1d028f405414e903ee75be5a38ef5c30c7002e7a6999",
+    "6d16f5ae8a7ebf9c9f5b9b28a0a54d882af4462083533c98e369f08a9ec62e5f",
+    "28678d30186da45585c9ad567a57f4c92cf2cc45a6a9e5f9860e832954982c03",
+    "f7ae6cbbe13e3ee1178e345dc1a6cc4c98dce9a79190514ca861b93d6819883f",
+    "a7cb3900bb9682f001729bd1beca0ed5542167760346133b973737c3036d6441",
+    "e1d091e16f9a00c6876d1b0b4bb4b7819bbd94a915a03dfb380502c7cb77f4fe",
+    "745f31ecc94d8b34793892657c78fb816a4854aeb79f6a91756000de7dacf825",
+    "9328d14fcbd52c13e007ab065646b1f6e915a2f9a0e0d0367e4354ea47f01363",
+    "0ad2a6530fe163e5a1c580a3ea30773771a7463a68f514824df109dd4eb676fd",
+    "6e1a219233d4ea3dab19db43fcd795d93ad5dbca8c842dfac0966b405b924711",
+    "f95b074bec41a9c767237a9b904bd8f31e09142cd63238006c20a7d98e18069d",
+    "44aba6eaa7c96cc861e734637d24d5c7548c82b0176e73a35315a91aa5d9006f",
+    "155f22806ae34a41e973064519b4d14d273792f02864c955d365c9e3a6344e7f",
+    "d3af7d3a13c87bb6e74af8149587a9dea72f3471dc97b3d5a69eb31996df8387",
+    "2c3421d7df717f7d7dd97e73ebf91e88f6b6280e5841d2cd6e37326a054e4be4",
+    "1f07c679452f2e50dc55bfb4f0d4d4e929586b48e814961889b3f839174bad04",
+    "576e2119b4a5028991723fde7f01739fea1f9f67fb55d08dd1eced1155a9be1b",
+    "6a379f73fcd5ff582b400a3208d63297919dc12d8703df0400df22b0168f5ae5",
+    "9b039d83d34bea89a272b6a02979416ae70d7504734d2feac4989bae2dcbf402",
+    "49958ad5c3e4439aa7ad6cc6a6aa7bcefd8be7ff13f19edc129e761edb82a985",
+    "1155d92f20a9309d2956ccbb2434cbd6f4afd597be66cd42337bdb59bb9b06da",
+    "2e293e05671b57e86c359f13518e4eec6f524e35cd1dead5ffb1dc757f49fb20",
+    "ab299b670886cebf4e95dd4afb45f8636055ee898a57151f8b77cca94d42cde3",
+    "84f7fcbebe358ae75ed43edbc9716b7794d1bc0cdedb53d493d3e429d75f73f0",
+    "4ea24eb7002b6fe1d5f46a593e5d7f266f2b04c50b36f79df1f0b96a97d17c3a",
+    "a51dd84ec6f5f13c4919fcc30973e93694afcf8f187426e71c74c19a8facede4",
+    "74f60824639dda71c7cf026b5f284a1d52becdfbb161766530453afc05a97ab0",
+    "4d42390b05f116f31ade8787504a677d7e7e52230d1d59975de92601497f2927",
+    "c4126f0e2ed4e1835ff0f83394edbe2e104021ea1c37f514a37faf5d1d86b5e9",
+    "c0cd7bf9c4f747e7fb412876fd7ac757bc34a11c167a8549486f06977811a163",
+    "43450862b2e7660a0420943e94b600f11e4fa6f9dfee7df880ef35140f21acb6",
+    "4ed70bdd57773f10df1fe6be4333303e17237a230f88384612a22ee88071bd8f",
+    "2cdc5d6e53715542226ca5bda1c667ec4a58f9f81c8d420c2dcdcb65eec0b4d6",
+    "08af7cd978fdc5205471bf501af0dd15ebde581777636d16ef090b366a54aaa5",
+    "a0f6dfc282829df7e655edb69de938e42e1fba1c9fa3cb4cf412d6a7981fefc1",
+    "6808ce2c7668ae26c1871619544bc807ce0f94418f1ac930b2777c7acb6b1440",
+    "8816005e028010141fd30e3cdae3bb050189b3566eb7e9897ebca92d599931f1",
+    "cfe7258295b194e32fb9e50f13cf587eb2025b21bba34a30f534134f83fbd1aa",
+    "da899ba49152cdec7e730b86a18d81caa739f1c7abee7893967b13bfc25560a1",
+    "35e6757fdba0a03437fd8b5dab121f83bf8645eba316b3bb6a8dd617806284be",
+    "ca8dd6909b670a4c46c6c20b8a2d804bca97c0c7ed2f3509d7c764f448b4508e",
+    "9ced8801ae4b7328227e30847bd7103c5d34f9250ca0142e0b499a71844ca0f1",
+    "cf72d722a9aa5b23b0540625efb9bdf02d090613b3a1e2148453826e5cb78f32",
+    "fc007fe7822f14a1785aad166936df938c5e9fea6689e2926acf6981ee007741",
+    "f143213dcad6f65f5ceb3b11dcb052ead2f9ab061e8842d148c139edb2ec2e40",
+    "c6d71b3fffb2297244cc3a7c78f10f1f224fd881adedb0cd027ee894dbfd9772",
+    "80f52dfe7aa3bf19a4c5619951e42dadf5cfe5e14126331dd1f811814e3332c4",
+    "a81ec3c7451e61498161e0ab3009cf84920082a5ad9b1f25e4d9095ba681ff2a",
+    "38fc6e2abf1cc078291679f87a6623219b08a229b61d86bd79d892c4d2e64cc2",
+    "24802b16d6612a9bcbff85105e98cd47710af8663fe353e05a3075c98da1c8e8",
+    "6b152f1f18036bfc32b7df51f4a4dedd6e30ae45c6f2f8d41684c542db83367e",
+    "7f69757ebecc625bff94a40f5945d7fffbc07a304f0b22919853c308f7627e0f",
+    "b07319098d4f5743d5980fd4bbaaebd38148e9562d66a6810d1725519a0b3b66",
+    "35dbaeaec08257d6171b4f6ca60551dc58b49824b9eaea6fb34881ef29ed4d27",
+    "53cb5038dc590fce04caaf9aec4d5d42bbe1cbe891a97bdf77344e5881a0a24b",
+    "e46e5c6aeec38ef7548ab715ee33c8cea07198c39ed89a0cc8be5ad957c5c617",
+    "861e984d4c45c1ef62f8bf2945f30c3daece1bfea4dafa85d36c8ca6538a7565",
+    "8b6d7b26454d8665fa98ca5a439fb78322ed04e7a588a45edc7aa934e323bc2f",
+    "fcc2f452d1b005c680115b8046fdb98d70f327b9b6debf473d47a474ccfbe761",
+    "7ab8baeb0a45f74afea3a5643b5f43f539bd86e8a2f3f4abb90bde636bbd0633",
+    "5bf1a85c1f0ffeb1437260dbbd64a5166a1cec700b80ec26a2c76d36c6a8f648",
+    "2127dc682ee115b541383e93186ed9707dc73d54be8fff40bec2b3a397b6a79f",
+    "0f35788612a2e58612793bd699b12c91ba66ab2d1f70b4fe235bdd7c00453f76",
+    "120d4099d43803197e4ac816cf7c40a11b50a226c32b66953d5e660b3b510616",
+    "171db4d427fcfee46cdef5b89c34ccdb9c9f4ee0a8694e66e3fa981fcba039e3",
+    "81c2e74343c3bf8dd07b1c961fcbfb248ce734648307e7a133daf611dbba6095",
+    "97e32ea941254e365e46570f6f331dc86762bb94a980a92df1ce40339ffcea66",
+    "2a2c21a2f8a67b16b5acd168c4f257aaa55616dad2f6471081e3e8806e736ddf",
+    "593af908a5f01a19104d27f7c5c7a08ef12c7af8739236cace97b46361dfa2e0",
+    "c962a32c59355bff02bfe3a75245fe03b2d4bf1c05aed0e47488d78fc97b467c",
+    "ba4210128da8d2eb02a75100e63c6e6d306ec433d21d5228dfc492ef8c73beae",
+    "1717d51938cd5c3fc81dc4c610bca42aec6e06412bfdf02928c6177a1152a108",
+    "b3d41c3b443fc6d01a4d7fd3e5480a49092a384479e9f746f7cc141f6991d7bc",
+    "60f97883a69fca40ced0ab41b698867f995ee752e991c18037454b4a3c308e2a",
+    "9f1a22cd1b15662da7d43cb5a3d35614fd55b08f9a0cddaa33c001fb1f5cabde",
+    "7959d3e477db46d7ced131ed00158fd25bd347f822b3d56779886008c60b5ba8",
+    "3ba3a8b261affdc98f86ce723c9bf3f99ce29b3f317c1e59de3c710dc245337b",
+    "2a046023e0ed5d55153d47b4ad6273e88f0750af87fff0cf043822f770d33dd2",
+    "cd563c3b6f1ecf1f8da8dfc45f706e0311d8e63cf95333f590d3ddbe985f604f",
+    "85a4c7753321f68a0e5266e0adc57bd37d42cf97da8a331fb650e8e3a4435dc2",
+    "f3af2f6b446ddcb29a3504a5bb3f2b021b7aa0fe9f5268d562116f8e538d7be1",
+    "f9e8cdd48fb2856439786f6b83a4ac409abc36e35649fb4f7e4132ffa649629e",
+    "8bcc88ad493655b7056f595bcf5d46bf07b2e6f6c00595bdc57ffcaa70fa0475",
+    "29c304843144ffce521ccef716aacd535c2e54a7b190bced7ce6a70b08c700e6",
+    "469583b01dddcedea3431666e517a85712f6ef85b78235a5e3bc030463076d0e",
+    "9af58edff83fc48d10f4bf6c023863e2693f25baeecfcb9755640d65ee962da7",
+    "78c53ec6081539841f4f677f7401c7db74824be684c276edf065cf5f55a0b62d",
+    "c539745147736633b91ae6cd4c4a7adf146b3498504e90a2c58bb9e5c8331ac5",
+    "7837cae4de727f3fd89c52aa6455ef3173599d5bf959d3e071a03caa62281c81",
+    "5f91e71294c1d7ca8b5a795f7cc3fcad30c7e6db0c2b29518bf6b17ef1700560",
+    "5cca66adac3b1e24bab6fd542b1c8f009eba07322309da7ada16e406a2e355c9",
+    "c928bbd9e313e60fc7e933533522c9c361af78fd4fcea62e8806a2d1f9df3cab",
+    "0beda8002a6f98bc78ff766389d1031d1c537615a2bf87b428a599128c766d76",
+    "b764cb9d178a1d8bac873527341da7224405e427e4888c5d59fbb4ccd2c65f33",
+    "e1994c1fed53f1203995d8f46ca34192a2372bcdd0626596517e0e4b0f8dec8a",
+    "0a55d940d1436ef76a99e55bdf055aea79ac0088b48af24a9aa7b0b759605bf1",
+    "399471a2d5300e8f8acdeef8e349009aaffbde25ff292310da23001a03888681",
+    "b70c718508fb1faf932081ec8d8db515b30ad9749f03fbf1df17322d2d43ee5b",
+    "ad0c55fb52d17f5eae401f1d27d8db1e53f5c367e08b38def219c79bcedba90b",
+    "08833395990f0d394473e0925c77de4d464a7195a563dadb1a1966b2957346c6",
+    "be11401548b06a2e70178e004e56425748e3866e58f7b2fb7c0a1399cd15c0d9",
+    "7252fcbcf9fe6347d178728396307c2c92e0feed1b6f359cd9adedd2f9d422d7",
+    "74c8456fdfc12560b57cc88c85a8fa9584d0cc58b2b6011a173e446847075b64",
+    "1bd54716ab557eed1e00e9732be3b2de04e68b0157df2cac2a6b028862d4f242",
+    "8f9b26d886319b87cfff3e9f3baa7bce54c9e341a85df21fd979192847622198",
+    "839b9e98b148e6c2275a3cd41bf9bc226c0a5f302e3d6c552de1c75243711622",
+    "79a46ee81f87a6decf349d65b657a08ad7137b97562199cbc5f9a8a7bddba9ff"
+  ]
+}

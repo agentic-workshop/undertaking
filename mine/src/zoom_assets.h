@@ -10,7 +10,7 @@
 #define ZOOM_TILE_FLIP_X 0x4000u
 #define ZOOM_TILE_FLIP_Y 0x8000u
 #define ZOOM_OBJ_NO_ROLE 0xffu
-#define ZOOM_PATTERN_COUNT 1593u
+#define ZOOM_PATTERN_COUNT 1595u
 
 typedef uint16_t ZoomTile;
 
@@ -287,9 +287,11 @@ enum ZoomArtObjRole {
     ZOOM_OBJ_MUZZLE_FLASH_COMPACT,
     ZOOM_OBJ_RETICLE,
     ZOOM_OBJ_RETICLE_ALT,
+    ZOOM_OBJ_PLANT_DRILL_OBJ,
     ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ,
     ZOOM_OBJ_PLANT_DRILL_RUNNING_0_OBJ,
     ZOOM_OBJ_PLANT_DRILL_RUNNING_1_OBJ,
+    ZOOM_OBJ_PLANT_DRILL_EXHAUSTED_OBJ,
     ZOOM_OBJ_PLANT_HEAVY_DRILL_RUNNING_0_OBJ,
     ZOOM_OBJ_PLANT_HEAVY_DRILL_RUNNING_1_OBJ,
     ZOOM_OBJ_PLANT_HEAVY_DRILL_EXHAUSTED_OBJ,
@@ -309,6 +311,8 @@ ZoomTile zoom_surface_tile(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
                            uint8_t relief, uint8_t night) MINE_BANKED;
 void zoom_surface_span(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
                        uint8_t relief, uint8_t night, uint8_t count, ZoomTile *out) MINE_BANKED;
+uint8_t zoom_surface_relief_span(uint8_t stage, uint8_t world_tx, uint8_t world_ty,
+                                uint8_t from, uint8_t to, uint8_t count, ZoomTile *out) MINE_BANKED;
 void zoom_upload_bg_pattern(uint16_t pattern, uint8_t tile, uint8_t bank) MINE_BANKED;
 void zoom_upload_obj_pattern(uint16_t pattern, uint8_t tile) MINE_BANKED;
 

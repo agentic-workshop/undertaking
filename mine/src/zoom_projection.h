@@ -26,6 +26,8 @@ typedef struct {
     uint8_t first, count; /* Inclusive first screen column and span length. */
 } ZoomSpan;
 
+extern const uint8_t zoom_cell_index[];
+
 /* An ordinary pan may enter cells on both axes without overwriting any
  * physical ring slots used by the currently displayed geographic viewport. */
 uint8_t zoom_is_small_pan(const ZoomCamera *prior, const ZoomCamera *next);

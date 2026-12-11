@@ -1,0 +1,5178 @@
+{
+  "romSha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "noiSha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+  "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+  "nativeReplaySha256": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+  "runtime": "Binjgb WebAssembly with the shipped preview, DOM and LCD-period RAF shims",
+  "assets": {
+    "/": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/freight.css": "65770c17a61a5be4887c49770604180c1bf2029ba9ab6c3ec012ec49aeac087d",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/ore-markers.css": "6b3b6ac7866613846c4a64979dfa44bdac80968f3f5bed4a9e2dd4d0afb03aaa",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/handoff-control.js": "42e0cc20b88a401b692cbe0d26055aab4022e3e466c600a0bff6c1c3ee0ee476",
+    "/bridge.js": "34e4290e14c99da96b784eea7711aa8bf2105e843c5c6be4db8dc4703de65249",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/freight-tracker.js": "22249201a3b4d2d0c6238697cda87ab00e89a1060fa02a6118428f322e6fa864",
+    "/freight-view.js": "7489a40dcd152be19cda2b59559bb09e96004049a9d9c2ae426a6cb066485f40",
+    "/machine-model.js": "3e7e970ef021b7eadde86370a89b08a002e3c3f9d224c09a0d11e0724ca53039",
+    "/ore-markers.js": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+    "/prime-playtester.js": "35876dc465c75abe84d673366934048014f1924f29768d02af92388206e98abb",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/current.gbc": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+    "/telemetry.json": "03158ae2b97249a53f9e42883b27147e9b8db8e2f6289389d0283d677b44d17a",
+    "/state-model.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "mine/tools/preview/serve.py": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+    "acceptance/undertaking-zoom-fix/cartridge/ono-sendai-mine.noi": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+    "acceptance/undertaking-zoom-fix/model/manifest.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "acceptance/undertaking-zoom-fix/integration/native-replay.json": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+    "mine/assets/zoom/interface.json": "3784fed0c7120e3adfb5e6660ce6595c4637f0f0efd34959b231ce5660cc43ce",
+    "mine/tests/preview/zoom-field-replay.mjs": "c7ff41847b9300a6ddb48b1e74ed0f4af8726234c07bfb16f87e1bac40f13b30"
+  },
+  "pass": true,
+  "continuousField": true,
+  "overlappingTerrain": true,
+  "timingPass": true,
+  "responseBudget": 6,
+  "panBudget": 8,
+  "destination": {
+    "site": [
+      4,
+      7
+    ],
+    "camera": [
+      96,
+      64
+    ]
+  },
+  "motion": [
+    {
+      "name": "west surface single-cell Down",
+      "keys": [
+        "ArrowDown"
+      ],
+      "pressed": 6,
+      "released": 36,
+      "uniformFieldFrames": [],
+      "firstDestinationFrame": 7,
+      "firstDestinationReadbackFrame": 7,
+      "firstResponseFrame": 3,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "interval": null
+        },
+        {
+          "frame": 7,
+          "site": [
+            4,
+            7
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "interval": 7
+        }
+      ],
+      "frames": [
+        {
+          "offset": 0,
+          "clocks": 0,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "e1855ddbecdf5ead94a41ff6ad008bcf66345e2eb88c720b0e6c71e450f396f7",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 1,
+            "subsurface": 1
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 1,
+          "clocks": 70224,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "e1855ddbecdf5ead94a41ff6ad008bcf66345e2eb88c720b0e6c71e450f396f7",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 1,
+            "subsurface": 1
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 2,
+          "clocks": 140450,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "e1855ddbecdf5ead94a41ff6ad008bcf66345e2eb88c720b0e6c71e450f396f7",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 1,
+            "subsurface": 1
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 3,
+          "clocks": 210676,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b363f202f78acadfdef754aa17803774282f1b2d4a3f2666202addc372d866fe",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false,
+          "overlap": {
+            "field": 0.99541015625,
+            "subsurface": 0.99265625
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": true
+        },
+        {
+          "offset": 4,
+          "clocks": 280900,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b363f202f78acadfdef754aa17803774282f1b2d4a3f2666202addc372d866fe",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false,
+          "overlap": {
+            "field": 0.99541015625,
+            "subsurface": 0.99265625
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": true
+        },
+        {
+          "offset": 5,
+          "clocks": 351120,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b363f202f78acadfdef754aa17803774282f1b2d4a3f2666202addc372d866fe",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "f0f48f400639a5d596876dc54754a1b2b41236600899d546e50076750d53765a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false,
+          "overlap": {
+            "field": 0.99541015625,
+            "subsurface": 0.99265625
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": true
+        },
+        {
+          "offset": 6,
+          "clocks": 421344,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b363f202f78acadfdef754aa17803774282f1b2d4a3f2666202addc372d866fe",
+          "terrainSha256": "2514e8809fd0fc1f22048c45b4e33c91d5a1b324c10ebeca16a8b2379abaf794",
+          "hudSha256": "7b6d0268744ccdb673933d7a068ddd4a0771443e63d2ce493aeb62f43cec5cba",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false,
+          "overlap": {
+            "field": 0.99541015625,
+            "subsurface": 0.99265625
+          },
+          "destinationVisible": false,
+          "destinationReadback": false,
+          "directionCueVisible": true
+        },
+        {
+          "offset": 7,
+          "clocks": 491568,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "7b6d0268744ccdb673933d7a068ddd4a0771443e63d2ce493aeb62f43cec5cba",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 8,
+          "clocks": 561792,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "7b6d0268744ccdb673933d7a068ddd4a0771443e63d2ce493aeb62f43cec5cba",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 9,
+          "clocks": 632018,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "7b6d0268744ccdb673933d7a068ddd4a0771443e63d2ce493aeb62f43cec5cba",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 10,
+          "clocks": 702240,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "7b6d0268744ccdb673933d7a068ddd4a0771443e63d2ce493aeb62f43cec5cba",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 11,
+          "clocks": 772466,
+          "tick": 4,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 12,
+          "clocks": 842690,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 13,
+          "clocks": 912914,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "acb75c0fa7aa2af695d3235974ee717e2b9f4627a13a38030769593c9164b5dd",
+          "terrainSha256": "0a41db1cf87b107456041f3ac2e299d5e4c5cdbcdcea6518486d93bb126cd35b",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9927884615384616,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 14,
+          "clocks": 983140,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "a4937d8712829f738969662f5df7d54dd2e33472383306b35cb7327ff34adf7c",
+          "terrainSha256": "425066a7bd70c32e93e32c5b959a042b72f907eb24fe16bdae9ecd6ffd3543df",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9930889423076923,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 15,
+          "clocks": 1053362,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "a4937d8712829f738969662f5df7d54dd2e33472383306b35cb7327ff34adf7c",
+          "terrainSha256": "425066a7bd70c32e93e32c5b959a042b72f907eb24fe16bdae9ecd6ffd3543df",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9930889423076923,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 16,
+          "clocks": 1123584,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 17,
+          "clocks": 1193808,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 18,
+          "clocks": 1264032,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 19,
+          "clocks": 1334256,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 20,
+          "clocks": 1404480,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 21,
+          "clocks": 1474704,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 22,
+          "clocks": 1544928,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 23,
+          "clocks": 1615152,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 24,
+          "clocks": 1685376,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 25,
+          "clocks": 1755602,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 26,
+          "clocks": 1825824,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "5aee07b70f89a4373cd1f63bc39df0933179e1add09684fcc740f0c28bc4f4b8",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 27,
+          "clocks": 1896048,
+          "tick": 5,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "09010d9ab9d05f62d28bd49e6181d076766714feaa5b864e245055bd36dc608e",
+          "terrainSha256": "536b4d79f9a1814c544ff50df4f3e63bb121eab01b388c12cfd39ccdb60a73d4",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9237980769230769,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 28,
+          "clocks": 1966272,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "1a78750055a782d51fc41376d66ddc7644f1766f4f941ccfc881bd69adaf3962",
+          "terrainSha256": "ce2138a6ddd8f2164d53976d5c27c81810a8e56496729af225586430ae6536ef",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9234975961538462,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 29,
+          "clocks": 2036496,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "1a78750055a782d51fc41376d66ddc7644f1766f4f941ccfc881bd69adaf3962",
+          "terrainSha256": "ce2138a6ddd8f2164d53976d5c27c81810a8e56496729af225586430ae6536ef",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9234975961538462,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 30,
+          "clocks": 2106720,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 31,
+          "clocks": 2176944,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 32,
+          "clocks": 2247168,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 33,
+          "clocks": 2317392,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 34,
+          "clocks": 2387616,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 35,
+          "clocks": 2457840,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 36,
+          "clocks": 2528066,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "82c3ac97ad61c030995a4be2072fd4cc43ac82da17b2e1bb86027047e5841dc2",
+          "terrainSha256": "23025dbc185b0657a916145d4d86f3e488fd540d803217cdc03ae57745928d92",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.9236177884615384,
+            "subsurface": 0.9875
+          },
+          "destinationVisible": true,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 37,
+          "clocks": 2598288,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 38,
+          "clocks": 2668512,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 39,
+          "clocks": 2738736,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 40,
+          "clocks": 2808960,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 41,
+          "clocks": 2879186,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        },
+        {
+          "offset": 42,
+          "clocks": 2949408,
+          "tick": 6,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "5ce53cade85ee6f02d0a195b73a785eb353ef737e1f246ddc241e29a5ee5dd4e",
+          "terrainSha256": "fd6371fb6491994da0531429dba38608d3731cde240cec7291386dad4543df0f",
+          "hudSha256": "2aaaed2858e98ede9e66957499ef1a31e2f14bcfd91cd44bae9c2e0746665285",
+          "observedSite": [
+            4,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true,
+          "overlap": {
+            "field": 0.7926682692307693,
+            "subsurface": 0.9513392857142857
+          },
+          "destinationVisible": false,
+          "destinationReadback": true,
+          "directionCueVisible": false
+        }
+      ]
+    },
+    {
+      "name": "hold down and right",
+      "keys": [
+        "ArrowDown",
+        "ArrowRight"
+      ],
+      "pressed": 54,
+      "released": 14,
+      "uniformFieldFrames": [],
+      "firstDestinationFrame": null,
+      "firstDestinationReadbackFrame": null,
+      "firstResponseFrame": null,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "interval": null
+        },
+        {
+          "frame": 6,
+          "site": [
+            5,
+            7
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "interval": 6
+        },
+        {
+          "frame": 24,
+          "site": [
+            6,
+            8
+          ],
+          "camera": [
+            96,
+            88
+          ],
+          "interval": 18
+        },
+        {
+          "frame": 34,
+          "site": [
+            7,
+            9
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": 10
+        },
+        {
+          "frame": 42,
+          "site": [
+            8,
+            10
+          ],
+          "camera": [
+            96,
+            136
+          ],
+          "interval": 8
+        },
+        {
+          "frame": 50,
+          "site": [
+            9,
+            11
+          ],
+          "camera": [
+            96,
+            160
+          ],
+          "interval": 8
+        },
+        {
+          "frame": 60,
+          "site": [
+            10,
+            12
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": 10
+        }
+      ],
+      "frames": [
+        {
+          "offset": 0,
+          "clocks": 0,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "43db7f547d9023c1618003bbf98fe129055581979ed11dd0e2e91a53d74f8c1f",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "7442a1b4cd380559973a761499f84960c0529e4b377bb54b52160fdff422a98a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 1,
+          "clocks": 70226,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "43db7f547d9023c1618003bbf98fe129055581979ed11dd0e2e91a53d74f8c1f",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "7442a1b4cd380559973a761499f84960c0529e4b377bb54b52160fdff422a98a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 2,
+          "clocks": 140450,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "43db7f547d9023c1618003bbf98fe129055581979ed11dd0e2e91a53d74f8c1f",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "7442a1b4cd380559973a761499f84960c0529e4b377bb54b52160fdff422a98a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 3,
+          "clocks": 210676,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "ead66e29ad273695bec2c36dbb9b38210c84f19b542dda3b387f4b12dcf29908",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "7442a1b4cd380559973a761499f84960c0529e4b377bb54b52160fdff422a98a",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 4,
+          "clocks": 280896,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "ead66e29ad273695bec2c36dbb9b38210c84f19b542dda3b387f4b12dcf29908",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "f2dadd9aa1d75362744a60ea72b8a1e7a7173024a369b00f64021de192242670",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 5,
+          "clocks": 351124,
+          "tick": 10,
+          "scale": 3,
+          "fieldColours": 26,
+          "hudColours": 4,
+          "fieldSha256": "ead66e29ad273695bec2c36dbb9b38210c84f19b542dda3b387f4b12dcf29908",
+          "terrainSha256": "8637fc77f178b7d5a86b1e7fbedf472a28a547732548e806c019944d581265f6",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            40
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 6,
+          "clocks": 421346,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 7,
+          "clocks": 491568,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 8,
+          "clocks": 561796,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 9,
+          "clocks": 632016,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 10,
+          "clocks": 702240,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 11,
+          "clocks": 772464,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 12,
+          "clocks": 842688,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 13,
+          "clocks": 912916,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "bb8a2ab3c4baa3dda4ce4803a899d1b709b3cc91d957fe8856aa0ff5ae64eb1f",
+          "terrainSha256": "e69a28b8326b733ee2146da479b590d4be8e2821d2c0859bdf68b87acc11b40a",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 14,
+          "clocks": 983136,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 15,
+          "clocks": 1053360,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 16,
+          "clocks": 1123584,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 17,
+          "clocks": 1193808,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 18,
+          "clocks": 1264034,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 19,
+          "clocks": 1334258,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "da2864f7a742ddbba5a73882ca23c02a119d2ad6cb847bc2b63622dbe4b44d71",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 20,
+          "clocks": 1404480,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "008be333071f84e0fc224acffb142ff58c6112ae6bf1d6297fde0f02a6119cfe",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 21,
+          "clocks": 1474706,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "008be333071f84e0fc224acffb142ff58c6112ae6bf1d6297fde0f02a6119cfe",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 22,
+          "clocks": 1544928,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "008be333071f84e0fc224acffb142ff58c6112ae6bf1d6297fde0f02a6119cfe",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "9fa59c7aeefd422684ff708cf02903ef1377a3612fb27c851327f1e573b1863f",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 23,
+          "clocks": 1615152,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 27,
+          "hudColours": 4,
+          "fieldSha256": "008be333071f84e0fc224acffb142ff58c6112ae6bf1d6297fde0f02a6119cfe",
+          "terrainSha256": "b7bbbe8ddeab6009b98d6e3be065f7129b74459880ec26f7032bdeccb550631f",
+          "hudSha256": "67c7aab2bfd5056f6e3e7e5554175bdf9992f1fc7d1250a0abe9d5c46c7be8b9",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            96,
+            64
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 24,
+          "clocks": 1685376,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "d9c4c4a8bbd439c23a99ea03dff6c8edd73dddc6894e0dc493c05c60a8f56ac2",
+          "terrainSha256": "e45c92a42670eaeeb410fb4f141cecc73cfb564b0f7195e9f847efc56d368518",
+          "hudSha256": "67c7aab2bfd5056f6e3e7e5554175bdf9992f1fc7d1250a0abe9d5c46c7be8b9",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 25,
+          "clocks": 1755602,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "d9c4c4a8bbd439c23a99ea03dff6c8edd73dddc6894e0dc493c05c60a8f56ac2",
+          "terrainSha256": "e45c92a42670eaeeb410fb4f141cecc73cfb564b0f7195e9f847efc56d368518",
+          "hudSha256": "67c7aab2bfd5056f6e3e7e5554175bdf9992f1fc7d1250a0abe9d5c46c7be8b9",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 26,
+          "clocks": 1825826,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "d9c4c4a8bbd439c23a99ea03dff6c8edd73dddc6894e0dc493c05c60a8f56ac2",
+          "terrainSha256": "e45c92a42670eaeeb410fb4f141cecc73cfb564b0f7195e9f847efc56d368518",
+          "hudSha256": "67c7aab2bfd5056f6e3e7e5554175bdf9992f1fc7d1250a0abe9d5c46c7be8b9",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 27,
+          "clocks": 1896050,
+          "tick": 11,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "d9c4c4a8bbd439c23a99ea03dff6c8edd73dddc6894e0dc493c05c60a8f56ac2",
+          "terrainSha256": "e45c92a42670eaeeb410fb4f141cecc73cfb564b0f7195e9f847efc56d368518",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 28,
+          "clocks": 1966272,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "11e2230b8c47d5db21461f31c80d7b2ba8a3395f0d878f69a18acdc669e0f1a9",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 29,
+          "clocks": 2036500,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "11e2230b8c47d5db21461f31c80d7b2ba8a3395f0d878f69a18acdc669e0f1a9",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 30,
+          "clocks": 2106720,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b21fd34cca1368dcf0be241c0ba9b2156d126f0660d57a9de25ee6a3da797ddd",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 31,
+          "clocks": 2176944,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b21fd34cca1368dcf0be241c0ba9b2156d126f0660d57a9de25ee6a3da797ddd",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 32,
+          "clocks": 2247168,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b21fd34cca1368dcf0be241c0ba9b2156d126f0660d57a9de25ee6a3da797ddd",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "440c1e6fddbaa75dd9eb5f24af58af4580f24ee2f6c4629fa691ac26cc92f50d",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 33,
+          "clocks": 2317392,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 28,
+          "hudColours": 4,
+          "fieldSha256": "b21fd34cca1368dcf0be241c0ba9b2156d126f0660d57a9de25ee6a3da797ddd",
+          "terrainSha256": "3291d13aa4d45536769e25f178b40700b3f0ce3efbd5f38e81c86f3626435b3a",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            96,
+            88
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 34,
+          "clocks": 2387616,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "1d7923f28bae83f837fdfee1474666eccc12cc25520e52564c7e718e0ddb2187",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 35,
+          "clocks": 2457840,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "1d7923f28bae83f837fdfee1474666eccc12cc25520e52564c7e718e0ddb2187",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 36,
+          "clocks": 2528064,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "1d7923f28bae83f837fdfee1474666eccc12cc25520e52564c7e718e0ddb2187",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 37,
+          "clocks": 2598288,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "1d7923f28bae83f837fdfee1474666eccc12cc25520e52564c7e718e0ddb2187",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 38,
+          "clocks": 2668512,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "1d7923f28bae83f837fdfee1474666eccc12cc25520e52564c7e718e0ddb2187",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 39,
+          "clocks": 2738736,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "0fcf6d68ad91b21666e9beb9b6c9ef58275ab45bdc726edff52ce623996ee672",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 40,
+          "clocks": 2808960,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "0fcf6d68ad91b21666e9beb9b6c9ef58275ab45bdc726edff52ce623996ee672",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "fd130e5faade5ee8d399141a2e758c80dcce90c93d87320854d0ead8c7ce86ed",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 41,
+          "clocks": 2879184,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 24,
+          "hudColours": 4,
+          "fieldSha256": "0fcf6d68ad91b21666e9beb9b6c9ef58275ab45bdc726edff52ce623996ee672",
+          "terrainSha256": "67d6e6aa651d680cc0def5ea57e1cc0c014c28741c66d20e3d645dda1346b350",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            96,
+            112
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 42,
+          "clocks": 2949408,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "c57c8a73296425731c13de4a1cf886cbca36310558d3784fb15be2b2b8150003",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 43,
+          "clocks": 3019632,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "c57c8a73296425731c13de4a1cf886cbca36310558d3784fb15be2b2b8150003",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 44,
+          "clocks": 3089856,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "c57c8a73296425731c13de4a1cf886cbca36310558d3784fb15be2b2b8150003",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 45,
+          "clocks": 3160080,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "c57c8a73296425731c13de4a1cf886cbca36310558d3784fb15be2b2b8150003",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 46,
+          "clocks": 3230304,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "c57c8a73296425731c13de4a1cf886cbca36310558d3784fb15be2b2b8150003",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 47,
+          "clocks": 3300532,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3765cee80ede2272dd57350b351b1260139329417797347b2eff3a23f7a8da29",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 48,
+          "clocks": 3370752,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3765cee80ede2272dd57350b351b1260139329417797347b2eff3a23f7a8da29",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "883a129a16bf5726d61e6bd45c76c56ee0504aaf0742fa8e2975ff17230d35c5",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 49,
+          "clocks": 3440976,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3765cee80ede2272dd57350b351b1260139329417797347b2eff3a23f7a8da29",
+          "terrainSha256": "789d6dbde2f160df06af5a554b2f624f03800b4b7cc3d74016e7b74e85e76004",
+          "hudSha256": "4cf49eeba922fab733917588b9a246c0d154ba02f0099b92dcdf4d80b95f5045",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            96,
+            136
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 50,
+          "clocks": 3511200,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3b30cd538d0ca74da50a3ca8bc610029518da62a9584e05e26316648a518fa29",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "4cf49eeba922fab733917588b9a246c0d154ba02f0099b92dcdf4d80b95f5045",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 51,
+          "clocks": 3581424,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3b30cd538d0ca74da50a3ca8bc610029518da62a9584e05e26316648a518fa29",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "4cf49eeba922fab733917588b9a246c0d154ba02f0099b92dcdf4d80b95f5045",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 52,
+          "clocks": 3651652,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3b30cd538d0ca74da50a3ca8bc610029518da62a9584e05e26316648a518fa29",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "4cf49eeba922fab733917588b9a246c0d154ba02f0099b92dcdf4d80b95f5045",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 53,
+          "clocks": 3721872,
+          "tick": 12,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "3b30cd538d0ca74da50a3ca8bc610029518da62a9584e05e26316648a518fa29",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 54,
+          "clocks": 3792102,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdec79f841d9ce0117164941458c25599d56754bf3c49f763f0e2351b2e61adf",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 55,
+          "clocks": 3862320,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdec79f841d9ce0117164941458c25599d56754bf3c49f763f0e2351b2e61adf",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 56,
+          "clocks": 3932546,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "82418c76e9489d45107c49a7138e1f5cf8a4bdb910515bdfbbd752e9e97bde3e",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 57,
+          "clocks": 4002768,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "82418c76e9489d45107c49a7138e1f5cf8a4bdb910515bdfbbd752e9e97bde3e",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 58,
+          "clocks": 4072994,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "82418c76e9489d45107c49a7138e1f5cf8a4bdb910515bdfbbd752e9e97bde3e",
+          "terrainSha256": "2836a8a45b0bd3ec3d814b45a696be7e745848782136757332f2989d3e5ddfd1",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 59,
+          "clocks": 4143216,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "26898482e7bfa3185f5b6da3a85c9866abdd9414135e5f3ffe52bbe428aaf0fa",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            96,
+            160
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 60,
+          "clocks": 4213440,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "5aa5b9d2ae54196c0ee8c5cad7278608b3f0d6a4a85b9eb1c8a7ce2d8880f722",
+          "terrainSha256": "f692677236ad65028cbb66180f4cbbf246294a846cd44cbf872714176452ee6a",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 61,
+          "clocks": 4283664,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "5aa5b9d2ae54196c0ee8c5cad7278608b3f0d6a4a85b9eb1c8a7ce2d8880f722",
+          "terrainSha256": "f692677236ad65028cbb66180f4cbbf246294a846cd44cbf872714176452ee6a",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 62,
+          "clocks": 4353888,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "5aa5b9d2ae54196c0ee8c5cad7278608b3f0d6a4a85b9eb1c8a7ce2d8880f722",
+          "terrainSha256": "f692677236ad65028cbb66180f4cbbf246294a846cd44cbf872714176452ee6a",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 63,
+          "clocks": 4424112,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "5aa5b9d2ae54196c0ee8c5cad7278608b3f0d6a4a85b9eb1c8a7ce2d8880f722",
+          "terrainSha256": "f692677236ad65028cbb66180f4cbbf246294a846cd44cbf872714176452ee6a",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 64,
+          "clocks": 4494336,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "26898482e7bfa3185f5b6da3a85c9866abdd9414135e5f3ffe52bbe428aaf0fa",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 65,
+          "clocks": 4564560,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "26898482e7bfa3185f5b6da3a85c9866abdd9414135e5f3ffe52bbe428aaf0fa",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 66,
+          "clocks": 4634786,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "26898482e7bfa3185f5b6da3a85c9866abdd9414135e5f3ffe52bbe428aaf0fa",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 67,
+          "clocks": 4705008,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "26898482e7bfa3185f5b6da3a85c9866abdd9414135e5f3ffe52bbe428aaf0fa",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 68,
+          "clocks": 4775232,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "bcc40db1f6d80325f6572f4c5d0f028e40fbc3823d77176fd9d0a1108a088230",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        }
+      ]
+    },
+    {
+      "name": "hold up and left",
+      "keys": [
+        "ArrowUp",
+        "ArrowLeft"
+      ],
+      "pressed": 54,
+      "released": 14,
+      "uniformFieldFrames": [],
+      "firstDestinationFrame": null,
+      "firstDestinationReadbackFrame": null,
+      "firstResponseFrame": null,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            10,
+            12
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": null
+        },
+        {
+          "frame": 3,
+          "site": [
+            9,
+            11
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": 3
+        },
+        {
+          "frame": 18,
+          "site": [
+            8,
+            10
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": 15
+        },
+        {
+          "frame": 24,
+          "site": [
+            7,
+            9
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": 6
+        },
+        {
+          "frame": 29,
+          "site": [
+            6,
+            8
+          ],
+          "camera": [
+            104,
+            184
+          ],
+          "interval": 5
+        },
+        {
+          "frame": 36,
+          "site": [
+            5,
+            7
+          ],
+          "camera": [
+            104,
+            168
+          ],
+          "interval": 7
+        },
+        {
+          "frame": 45,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            144
+          ],
+          "interval": 9
+        },
+        {
+          "frame": 54,
+          "site": [
+            3,
+            5
+          ],
+          "camera": [
+            72,
+            120
+          ],
+          "interval": 9
+        }
+      ],
+      "frames": [
+        {
+          "offset": 0,
+          "clocks": 0,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "bcc40db1f6d80325f6572f4c5d0f028e40fbc3823d77176fd9d0a1108a088230",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 1,
+          "clocks": 70224,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "bcc40db1f6d80325f6572f4c5d0f028e40fbc3823d77176fd9d0a1108a088230",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "a90b931ffde7fc07cf96b40c05436e94b29833a667b7fa6576b7dfd873f714a4",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 2,
+          "clocks": 140448,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "bcc40db1f6d80325f6572f4c5d0f028e40fbc3823d77176fd9d0a1108a088230",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            10,
+            12
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 3,
+          "clocks": 210672,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "14d5f1cf3faa3a0dae36c17e65c2c84a850de78502f1b7ccd1a2243ae6b2e4c9",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 4,
+          "clocks": 280898,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "14d5f1cf3faa3a0dae36c17e65c2c84a850de78502f1b7ccd1a2243ae6b2e4c9",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 5,
+          "clocks": 351120,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "14d5f1cf3faa3a0dae36c17e65c2c84a850de78502f1b7ccd1a2243ae6b2e4c9",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "3229fdc76e6cb493a98fcfe6535920a2a5a147082d3fde5ebf9f0a9aa8eb3fcd",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 6,
+          "clocks": 421344,
+          "tick": 13,
+          "scale": 3,
+          "fieldColours": 17,
+          "hudColours": 4,
+          "fieldSha256": "14d5f1cf3faa3a0dae36c17e65c2c84a850de78502f1b7ccd1a2243ae6b2e4c9",
+          "terrainSha256": "cfd86f9d6ddbd15ea4075f9056348d8c75096697974c9b15745feb93639abd1c",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 7,
+          "clocks": 491568,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 8,
+          "clocks": 561792,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 9,
+          "clocks": 632016,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 10,
+          "clocks": 702240,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 11,
+          "clocks": 772464,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 12,
+          "clocks": 842688,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 13,
+          "clocks": 912912,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 14,
+          "clocks": 983136,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 15,
+          "clocks": 1053360,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 16,
+          "clocks": 1123584,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "f8e478f883c58934d35630d1b02cfd0683ca23999def646dfd245758a765980e",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 17,
+          "clocks": 1193808,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "9d098d469d263af174cc88850ef5f1462c78fb9ac0b6dc6925b287c992962e46",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "11ca2c1afbe5a598a88109f8d2136566866a17f0ab58337fd18fc140f3c37057",
+          "observedSite": [
+            9,
+            11
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 18,
+          "clocks": 1264032,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "1aa6a23247ef1c41e785d7893f3d0f8fef7fe3fb729eb9f5411feea7a5a1f42f",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "11ca2c1afbe5a598a88109f8d2136566866a17f0ab58337fd18fc140f3c37057",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 19,
+          "clocks": 1334256,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "1aa6a23247ef1c41e785d7893f3d0f8fef7fe3fb729eb9f5411feea7a5a1f42f",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "11ca2c1afbe5a598a88109f8d2136566866a17f0ab58337fd18fc140f3c37057",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 20,
+          "clocks": 1404480,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "1aa6a23247ef1c41e785d7893f3d0f8fef7fe3fb729eb9f5411feea7a5a1f42f",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "11ca2c1afbe5a598a88109f8d2136566866a17f0ab58337fd18fc140f3c37057",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 21,
+          "clocks": 1474704,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "1aa6a23247ef1c41e785d7893f3d0f8fef7fe3fb729eb9f5411feea7a5a1f42f",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "11ca2c1afbe5a598a88109f8d2136566866a17f0ab58337fd18fc140f3c37057",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 22,
+          "clocks": 1544932,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "1aa6a23247ef1c41e785d7893f3d0f8fef7fe3fb729eb9f5411feea7a5a1f42f",
+          "terrainSha256": "60427a3285504575d1c4742ff1a35fc345d5e2abf218b197aee5a2229a13a280",
+          "hudSha256": "0701eb6789ca4b55c082c18a9f87afcaf7b0e1a969f13e44b9b74e567dba3c32",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 23,
+          "clocks": 1615152,
+          "tick": 14,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "2d5cffeeb09b3ce4a379666c564256dcc0ef2763c8c3c552dfa8da78af68baf1",
+          "terrainSha256": "7fcd929fcf4dc6e4ee06c92c1101f703bfbe6b7ec48bcceb2f870e8afc966ea6",
+          "hudSha256": "80232b665227f5143c05e40f1917ab63552a1c4fe10098f0dabdd617b399b846",
+          "observedSite": [
+            8,
+            10
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 24,
+          "clocks": 1685376,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "59a853b0f314330adeb03d702795192150438cdf53c22edfee4bd7ac47dbf630",
+          "terrainSha256": "40931b37f7ec5d0b341d47bc3493c3f919c92691fe641be0f2bc19c04efbf252",
+          "hudSha256": "80232b665227f5143c05e40f1917ab63552a1c4fe10098f0dabdd617b399b846",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 25,
+          "clocks": 1755600,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "59a853b0f314330adeb03d702795192150438cdf53c22edfee4bd7ac47dbf630",
+          "terrainSha256": "40931b37f7ec5d0b341d47bc3493c3f919c92691fe641be0f2bc19c04efbf252",
+          "hudSha256": "80232b665227f5143c05e40f1917ab63552a1c4fe10098f0dabdd617b399b846",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 26,
+          "clocks": 1825824,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "59a853b0f314330adeb03d702795192150438cdf53c22edfee4bd7ac47dbf630",
+          "terrainSha256": "40931b37f7ec5d0b341d47bc3493c3f919c92691fe641be0f2bc19c04efbf252",
+          "hudSha256": "80232b665227f5143c05e40f1917ab63552a1c4fe10098f0dabdd617b399b846",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 27,
+          "clocks": 1896048,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "59a853b0f314330adeb03d702795192150438cdf53c22edfee4bd7ac47dbf630",
+          "terrainSha256": "40931b37f7ec5d0b341d47bc3493c3f919c92691fe641be0f2bc19c04efbf252",
+          "hudSha256": "80232b665227f5143c05e40f1917ab63552a1c4fe10098f0dabdd617b399b846",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 28,
+          "clocks": 1966272,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "59a853b0f314330adeb03d702795192150438cdf53c22edfee4bd7ac47dbf630",
+          "terrainSha256": "40931b37f7ec5d0b341d47bc3493c3f919c92691fe641be0f2bc19c04efbf252",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            7,
+            9
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 29,
+          "clocks": 2036496,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "656e65421f027cca721a45da68a877c0f04a0dcdc503c09d1d4ed60b1114fa48",
+          "terrainSha256": "dd64ba0750af0a028c96dc69f81f9c71c9e874c04323af19ad0e4a27d8d80671",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 30,
+          "clocks": 2106720,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "656e65421f027cca721a45da68a877c0f04a0dcdc503c09d1d4ed60b1114fa48",
+          "terrainSha256": "dd64ba0750af0a028c96dc69f81f9c71c9e874c04323af19ad0e4a27d8d80671",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 31,
+          "clocks": 2176944,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "656e65421f027cca721a45da68a877c0f04a0dcdc503c09d1d4ed60b1114fa48",
+          "terrainSha256": "dd64ba0750af0a028c96dc69f81f9c71c9e874c04323af19ad0e4a27d8d80671",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 32,
+          "clocks": 2247170,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "656e65421f027cca721a45da68a877c0f04a0dcdc503c09d1d4ed60b1114fa48",
+          "terrainSha256": "dd64ba0750af0a028c96dc69f81f9c71c9e874c04323af19ad0e4a27d8d80671",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 33,
+          "clocks": 2317392,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "656e65421f027cca721a45da68a877c0f04a0dcdc503c09d1d4ed60b1114fa48",
+          "terrainSha256": "dd64ba0750af0a028c96dc69f81f9c71c9e874c04323af19ad0e4a27d8d80671",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 34,
+          "clocks": 2387616,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "376d9562fca08fb4d893f762542cc418bd8fca9c302cb97a217bfd2c42c259fd",
+          "terrainSha256": "b3c4dea6189b2069dd8b699bde1964feac5180a0fef2e3432edd3794818b67ac",
+          "hudSha256": "70a94a85e33b8e64b33c10750f121e56a4b371ec101aadf5fb16ce734b32f728",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 35,
+          "clocks": 2457840,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "376d9562fca08fb4d893f762542cc418bd8fca9c302cb97a217bfd2c42c259fd",
+          "terrainSha256": "b3c4dea6189b2069dd8b699bde1964feac5180a0fef2e3432edd3794818b67ac",
+          "hudSha256": "7465951c98393941f3c314868c86d2d9b91c1fd9e9b14faa3c488cec927d9b9b",
+          "observedSite": [
+            6,
+            8
+          ],
+          "observedCamera": [
+            104,
+            184
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 36,
+          "clocks": 2528064,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "e941ddde8319945cca7c791950d600ff072897c5fde5957541ddaf14738d640d",
+          "terrainSha256": "17192baba29910e81115c46139b0dfd18689ffec0c88b648a2298dc70b171102",
+          "hudSha256": "7465951c98393941f3c314868c86d2d9b91c1fd9e9b14faa3c488cec927d9b9b",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 37,
+          "clocks": 2598288,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "e941ddde8319945cca7c791950d600ff072897c5fde5957541ddaf14738d640d",
+          "terrainSha256": "17192baba29910e81115c46139b0dfd18689ffec0c88b648a2298dc70b171102",
+          "hudSha256": "7465951c98393941f3c314868c86d2d9b91c1fd9e9b14faa3c488cec927d9b9b",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 38,
+          "clocks": 2668512,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "e941ddde8319945cca7c791950d600ff072897c5fde5957541ddaf14738d640d",
+          "terrainSha256": "17192baba29910e81115c46139b0dfd18689ffec0c88b648a2298dc70b171102",
+          "hudSha256": "7465951c98393941f3c314868c86d2d9b91c1fd9e9b14faa3c488cec927d9b9b",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 39,
+          "clocks": 2738736,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "e941ddde8319945cca7c791950d600ff072897c5fde5957541ddaf14738d640d",
+          "terrainSha256": "17192baba29910e81115c46139b0dfd18689ffec0c88b648a2298dc70b171102",
+          "hudSha256": "7465951c98393941f3c314868c86d2d9b91c1fd9e9b14faa3c488cec927d9b9b",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 40,
+          "clocks": 2808960,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "e941ddde8319945cca7c791950d600ff072897c5fde5957541ddaf14738d640d",
+          "terrainSha256": "17192baba29910e81115c46139b0dfd18689ffec0c88b648a2298dc70b171102",
+          "hudSha256": "248f4e80fe0b71a4675a9ea1c8441572647c4811fb263928079a47027a1a7b1d",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 41,
+          "clocks": 2879184,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "5d888bb80ac7533d01f66e77551d4acaa01394cd1b7233561e422c34c90da312",
+          "terrainSha256": "d9277b1fb5ff302d666db50a4d34a68c435c03fe8bfa0b829c1ff0228d962e14",
+          "hudSha256": "248f4e80fe0b71a4675a9ea1c8441572647c4811fb263928079a47027a1a7b1d",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 42,
+          "clocks": 2949410,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "8dc6994c1cab10b8b015ef9405298e80f3d470bc445cd97b1af73988a318c424",
+          "terrainSha256": "9bcd1a620ddaaccefff131e84b276924f0fdb42bb0756cdcf3137af17067831a",
+          "hudSha256": "248f4e80fe0b71a4675a9ea1c8441572647c4811fb263928079a47027a1a7b1d",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 43,
+          "clocks": 3019634,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "8dc6994c1cab10b8b015ef9405298e80f3d470bc445cd97b1af73988a318c424",
+          "terrainSha256": "9bcd1a620ddaaccefff131e84b276924f0fdb42bb0756cdcf3137af17067831a",
+          "hudSha256": "248f4e80fe0b71a4675a9ea1c8441572647c4811fb263928079a47027a1a7b1d",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 44,
+          "clocks": 3089856,
+          "tick": 15,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "8dc6994c1cab10b8b015ef9405298e80f3d470bc445cd97b1af73988a318c424",
+          "terrainSha256": "9bcd1a620ddaaccefff131e84b276924f0fdb42bb0756cdcf3137af17067831a",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            5,
+            7
+          ],
+          "observedCamera": [
+            104,
+            168
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 45,
+          "clocks": 3160080,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "11a0111b6d06a385d6f21f7e6cd05bbb8c775cf6c9bd0c6cea7d2eaf48a2e9b5",
+          "terrainSha256": "870322eb0ed916f81b6d1439673d19af37dbf3fae6a2211e7a81cab17625a392",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 46,
+          "clocks": 3230304,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "11a0111b6d06a385d6f21f7e6cd05bbb8c775cf6c9bd0c6cea7d2eaf48a2e9b5",
+          "terrainSha256": "870322eb0ed916f81b6d1439673d19af37dbf3fae6a2211e7a81cab17625a392",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 47,
+          "clocks": 3300528,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "11a0111b6d06a385d6f21f7e6cd05bbb8c775cf6c9bd0c6cea7d2eaf48a2e9b5",
+          "terrainSha256": "870322eb0ed916f81b6d1439673d19af37dbf3fae6a2211e7a81cab17625a392",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 48,
+          "clocks": 3370752,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "11a0111b6d06a385d6f21f7e6cd05bbb8c775cf6c9bd0c6cea7d2eaf48a2e9b5",
+          "terrainSha256": "870322eb0ed916f81b6d1439673d19af37dbf3fae6a2211e7a81cab17625a392",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 49,
+          "clocks": 3440980,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "11a0111b6d06a385d6f21f7e6cd05bbb8c775cf6c9bd0c6cea7d2eaf48a2e9b5",
+          "terrainSha256": "870322eb0ed916f81b6d1439673d19af37dbf3fae6a2211e7a81cab17625a392",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 50,
+          "clocks": 3511200,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdc9aca7324bb4b8fb6946db66c2c537902fa15d4030cde814e1b7799e77626c",
+          "terrainSha256": "53c20557f7c77cf7a2f70e9700408bea990e67b7b228d89964d5c775077a7831",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 51,
+          "clocks": 3581424,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdc9aca7324bb4b8fb6946db66c2c537902fa15d4030cde814e1b7799e77626c",
+          "terrainSha256": "53c20557f7c77cf7a2f70e9700408bea990e67b7b228d89964d5c775077a7831",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 52,
+          "clocks": 3651648,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdc9aca7324bb4b8fb6946db66c2c537902fa15d4030cde814e1b7799e77626c",
+          "terrainSha256": "53c20557f7c77cf7a2f70e9700408bea990e67b7b228d89964d5c775077a7831",
+          "hudSha256": "ab11877fc0d644899346599b76876f2924d710f8c24eae12284bdf04baef6b0c",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 53,
+          "clocks": 3721872,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 18,
+          "hudColours": 4,
+          "fieldSha256": "fdc9aca7324bb4b8fb6946db66c2c537902fa15d4030cde814e1b7799e77626c",
+          "terrainSha256": "53c20557f7c77cf7a2f70e9700408bea990e67b7b228d89964d5c775077a7831",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            4,
+            6
+          ],
+          "observedCamera": [
+            96,
+            144
+          ],
+          "observedReticleVisible": false
+        },
+        {
+          "offset": 54,
+          "clocks": 3792096,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 55,
+          "clocks": 3862320,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 56,
+          "clocks": 3932544,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 57,
+          "clocks": 4002772,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 58,
+          "clocks": 4072992,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 59,
+          "clocks": 4143216,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 60,
+          "clocks": 4213440,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 61,
+          "clocks": 4283664,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 62,
+          "clocks": 4353890,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 63,
+          "clocks": 4424112,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "4fe77359ea9a7e18f607bf07837aed432522e2a4d00952f3123768aeedb8c18e",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 64,
+          "clocks": 4494336,
+          "tick": 16,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "f240cbc41acb6a780522199be4492c0d0a89ec2c1df12a09c099f0fe148a16da",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "6391c85f4aca4dfc3781dab7dd3a68454320ff65f880e9596d35c5558528a1ae",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 65,
+          "clocks": 4564560,
+          "tick": 17,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "793a3535029b62b8cedf54913d9e2144fe1f647f354f9fcd7e20753c3f49c229",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "6391c85f4aca4dfc3781dab7dd3a68454320ff65f880e9596d35c5558528a1ae",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 66,
+          "clocks": 4634784,
+          "tick": 17,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "793a3535029b62b8cedf54913d9e2144fe1f647f354f9fcd7e20753c3f49c229",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "6391c85f4aca4dfc3781dab7dd3a68454320ff65f880e9596d35c5558528a1ae",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 67,
+          "clocks": 4705008,
+          "tick": 17,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "793a3535029b62b8cedf54913d9e2144fe1f647f354f9fcd7e20753c3f49c229",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "6391c85f4aca4dfc3781dab7dd3a68454320ff65f880e9596d35c5558528a1ae",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        },
+        {
+          "offset": 68,
+          "clocks": 4775232,
+          "tick": 17,
+          "scale": 3,
+          "fieldColours": 15,
+          "hudColours": 4,
+          "fieldSha256": "793a3535029b62b8cedf54913d9e2144fe1f647f354f9fcd7e20753c3f49c229",
+          "terrainSha256": "65052d499bd02e11d051d2ec634ee3cef79ccd77f9a951653ccccbdeb704b8ec",
+          "hudSha256": "6391c85f4aca4dfc3781dab7dd3a68454320ff65f880e9596d35c5558528a1ae",
+          "observedSite": [
+            3,
+            5
+          ],
+          "observedCamera": [
+            72,
+            120
+          ],
+          "observedReticleVisible": true
+        }
+      ]
+    }
+  ],
+  "deliberateZoomEntry": {
+    "name": "surface zoom entry",
+    "keys": [
+      "z"
+    ],
+    "pressed": 4,
+    "released": 38,
+    "uniformFieldFrames": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "firstDestinationFrame": null,
+    "firstDestinationReadbackFrame": null,
+    "firstResponseFrame": null,
+    "steps": [],
+    "frames": [
+      {
+        "offset": 0,
+        "clocks": 0,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 36,
+        "hudColours": 4,
+        "fieldSha256": "368b6948247542bcddd179de71ce0103ef0358a99f5e6cf8220e035306eadb04",
+        "terrainSha256": "0c68b0dc9bce87b0e6b06515ecd9397932729695f8ffffcb61f5b43bd603f1ce",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 1,
+        "clocks": 70228,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 36,
+        "hudColours": 4,
+        "fieldSha256": "368b6948247542bcddd179de71ce0103ef0358a99f5e6cf8220e035306eadb04",
+        "terrainSha256": "0c68b0dc9bce87b0e6b06515ecd9397932729695f8ffffcb61f5b43bd603f1ce",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 2,
+        "clocks": 140452,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 36,
+        "hudColours": 4,
+        "fieldSha256": "368b6948247542bcddd179de71ce0103ef0358a99f5e6cf8220e035306eadb04",
+        "terrainSha256": "0c68b0dc9bce87b0e6b06515ecd9397932729695f8ffffcb61f5b43bd603f1ce",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 3,
+        "clocks": 210674,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 4,
+        "clocks": 280898,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 5,
+        "clocks": 351120,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 6,
+        "clocks": 421346,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 7,
+        "clocks": 491570,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 8,
+        "clocks": 561796,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 9,
+        "clocks": 632018,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 10,
+        "clocks": 702240,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 11,
+        "clocks": 772464,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 12,
+        "clocks": 842692,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 13,
+        "clocks": 912912,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 14,
+        "clocks": 983138,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 15,
+        "clocks": 1053360,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 16,
+        "clocks": 1123586,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 17,
+        "clocks": 1193814,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 18,
+        "clocks": 1264032,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 19,
+        "clocks": 1334256,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 20,
+        "clocks": 1404480,
+        "tick": 0,
+        "scale": 1,
+        "fieldColours": 1,
+        "hudColours": 4,
+        "fieldSha256": "3a3db601ca47ceb9c6006d3e2bce10ef33ff842791465ea7753021f914fc18e0",
+        "terrainSha256": "bf3be377a0be46fb823a99e92d64406d5a37572abc6eea03df3d8b514c9f8cdd",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          0,
+          0
+        ]
+      },
+      {
+        "offset": 21,
+        "clocks": 1474704,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 22,
+        "clocks": 1544928,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 23,
+        "clocks": 1615152,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 24,
+        "clocks": 1685376,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 25,
+        "clocks": 1755602,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "3621d92d564e67074b5a7462d11677b5e87389de2e75e4302e195309d9870c42",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 26,
+        "clocks": 1825824,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "aeaf48abdcd3c97e87990d1b7d070ab224c7ead4515bbcbc8866f18a527c254a",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 27,
+        "clocks": 1896048,
+        "tick": 0,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 28,
+        "clocks": 1966274,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 29,
+        "clocks": 2036496,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 30,
+        "clocks": 2106720,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 29,
+        "hudColours": 4,
+        "fieldSha256": "ab2433251eda5dddd840dd302c14f711a4944560b8fc923934ae148c823ffa8e",
+        "terrainSha256": "d155cd6439c1c5583e643ba0f583be3c55350f0cc68c32d0bf11b29f6efeda9a",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 31,
+        "clocks": 2176946,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 32,
+        "clocks": 2247170,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 33,
+        "clocks": 2317392,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 34,
+        "clocks": 2387616,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 35,
+        "clocks": 2457840,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 36,
+        "clocks": 2528064,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 37,
+        "clocks": 2598290,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 38,
+        "clocks": 2668512,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 39,
+        "clocks": 2738736,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 40,
+        "clocks": 2808960,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 41,
+        "clocks": 2879184,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      },
+      {
+        "offset": 42,
+        "clocks": 2949408,
+        "tick": 1,
+        "scale": 3,
+        "fieldColours": 32,
+        "hudColours": 4,
+        "fieldSha256": "2690a05d79f0c422e4c0e02c265ef4120839e97150ce6c98b6d6c30c51b03a86",
+        "terrainSha256": "390dc9e0b8bf7bcbc95e8bd25c42b84345f12ff4485292ee9347e8f320fb27a7",
+        "hudSha256": "e6ec3368522671d99750b8f13f1b8f1af1e4d1894ad791e1c8fab99784f241f9",
+        "observedSite": [
+          10,
+          4
+        ],
+        "observedCamera": [
+          168,
+          40
+        ]
+      }
+    ]
+  },
+  "memoryWrites": 0,
+  "surfaceMarkers": [
+    {
+      "mode": "live",
+      "stages": [
+        {
+          "id": "crane",
+          "world": [
+            15,
+            4
+          ],
+          "screen": [
+            80,
+            64
+          ],
+          "slot": 8,
+          "oam": [
+            80,
+            88,
+            50,
+            8
+          ],
+          "frame": 1610,
+          "tick": 98,
+          "canvasSha256": "d753e12196e6368dd30da590fa933d960f02d5f2e7473e9d5e727616840cd778"
+        },
+        {
+          "id": "truck",
+          "world": [
+            16,
+            4
+          ],
+          "screen": [
+            104,
+            64
+          ],
+          "slot": 16,
+          "oam": [
+            80,
+            112,
+            59,
+            104
+          ],
+          "frame": 1610,
+          "tick": 98,
+          "canvasSha256": "d753e12196e6368dd30da590fa933d960f02d5f2e7473e9d5e727616840cd778"
+        }
+      ],
+      "memoryWrites": 0
+    },
+    {
+      "mode": "stepped",
+      "stages": [
+        {
+          "id": "crane",
+          "world": [
+            15,
+            4
+          ],
+          "screen": [
+            80,
+            64
+          ],
+          "slot": 8,
+          "oam": [
+            80,
+            88,
+            50,
+            8
+          ],
+          "frame": 1592,
+          "tick": 98,
+          "canvasSha256": "d753e12196e6368dd30da590fa933d960f02d5f2e7473e9d5e727616840cd778"
+        },
+        {
+          "id": "truck",
+          "world": [
+            16,
+            4
+          ],
+          "screen": [
+            104,
+            64
+          ],
+          "slot": 16,
+          "oam": [
+            80,
+            112,
+            59,
+            104
+          ],
+          "frame": 1592,
+          "tick": 98,
+          "canvasSha256": "d753e12196e6368dd30da590fa933d960f02d5f2e7473e9d5e727616840cd778"
+        }
+      ],
+      "memoryWrites": 0
+    }
+  ]
+}

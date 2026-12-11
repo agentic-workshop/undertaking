@@ -50,6 +50,10 @@ enum { HAL_ZOOM_OVERLAP_MAX = 24u };
 uint8_t hal_zoom_queue_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
                            const uint8_t *attrs);
 uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
+/* Overlay retained relief rows from top to bottom in an ordinary panel-free pan.
+ * Keep both source spans intact until the camera latch. */
+uint8_t hal_zoom_stage_relief(uint8_t x, uint8_t y, uint8_t count,
+                              const uint8_t *tiles, const uint8_t *attrs);
 void hal_zoom_discard(void);
 /* Visible terrain changes use the overlap queue. */
 void hal_zoom_view(uint8_t scroll_x_px, uint8_t scroll_y_px, uint8_t window_y,

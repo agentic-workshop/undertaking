@@ -1,0 +1,130 @@
+{
+  "feature": "ONO-051",
+  "verdict": "Feasibility demonstrated in PyBoy. The west pan exceeds its budget and the skyline commit has limited scanline margin.",
+  "source_commit": "b9fabd82f8d20eefc2b5eb483623b535203dbe5b",
+  "pyboy_version": "2.7.0",
+  "baseline": {
+    "rom": "acceptance/undertaking-zoom/cartridge/ono-sendai-mine.gbc",
+    "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+    "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a"
+  },
+  "candidate": {
+    "patch": "acceptance/undertaking-zoom-qa/trials/surface-pan/trial.patch",
+    "rom": "mine/build/ono-sendai-mine.gbc",
+    "rom_sha256": "6492e579dfab78780696efde42cbaea3b793b56649ce71f62300b8b385d050d1",
+    "noi_sha256": "2067715a1a6442a55123bbe30f221426c00857b7a401e5298923acf829818b59"
+  },
+  "reproduce_in_scratch_copy": [
+    "git apply acceptance/undertaking-zoom-qa/trials/surface-pan/trial.patch",
+    "make -C mine rom zoom-render-check",
+    "Run acceptance/undertaking-zoom-qa/refresh/probe.py with the Makefile's REPLAY_PYTHON, --out baseline-refresh, and its default baseline ROM and digests.",
+    "Run the same probe with --rom mine/build/ono-sendai-mine.gbc --expected-sha256 and --expected-noi-sha256 from candidate above, and --out candidate-refresh. The opcode-specific baseline diagnostic runs only on the baseline."
+  ],
+  "frames": {
+    "relative_to": "Settled baseline before input",
+    "west_down": {
+      "site": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "camera": [
+        [
+          48,
+          40
+        ],
+        [
+          48,
+          64
+        ]
+      ],
+      "pad_sample_frame": 1,
+      "uniform_frames_inclusive": {
+        "baseline": [
+          [
+            4,
+            21
+          ]
+        ],
+        "candidate": []
+      },
+      "uniform_frame_count": {
+        "baseline": 18,
+        "candidate": 0
+      },
+      "first_destination_reticle": {
+        "baseline": 22,
+        "candidate": 15
+      },
+      "matched_destination_field_hash_64": "7fc65e39a1044320",
+      "matched_destination_hud_hash_64": "bef6364a29e32eac",
+      "matched_destination_logical_tick": 39
+    },
+    "held_diagonal": {
+      "uniform_frames_inclusive": {
+        "baseline": [
+          [
+            24,
+            41
+          ]
+        ],
+        "candidate": []
+      },
+      "uniform_frame_count": {
+        "baseline": 18,
+        "candidate": 0
+      },
+      "first_camera_with_destination_reticle": {
+        "baseline": 42,
+        "candidate": 35
+      },
+      "matched_destination_field_hash_64": "cd3e515489491f94",
+      "matched_destination_hud_hash_64": "bef6364a29e32eac",
+      "matched_destination_logical_tick": 39
+    },
+    "cold_surface_zoom_in": {
+      "uniform_frame_count": {
+        "baseline": 20,
+        "candidate": 20
+      },
+      "first_destination_reticle": {
+        "baseline": 23,
+        "candidate": 23
+      }
+    },
+    "reversals_and_paid_routes": "No uniform field in either version across light fast reversals, paid held-right and paid held-diagonal. Paid first camera and reticle frame, field hash, HUD hash and logical tick matched."
+  },
+  "checks": {
+    "renderer_fixture": "Passed. The source geometry remains coherent before the latch in both directions, and destination tile patterns and attributes match.",
+    "native_zoom_pad": "Passed, 35 captures and 33 settled checkpoints on the exact candidate.",
+    "west_pan_budget": "Failed. Destination at F15 against an 8-LCD-frame budget.",
+    "sky_write_deadline": "Two far-right tile-map stores during the diagonal at F35 reached HBlank on their first LY48 scanline. Both stores rewrote the existing byte with the same value. Every changed byte met the strict before-scanline deadline on the measured routes, and hooked and uninstrumented PyBoy field hashes matched. Hardware margin remains unverified.",
+    "cold_zoom_improvement": "Scope of this trial was ordinary travel. Cold surface entry still has 20 uniform frames.",
+    "browser_and_cartridge": "Unverified.",
+    "production_coverage": "Passed at 98.22% line coverage and 90.02% branch coverage on the exact candidate.",
+    "fallback_and_economy": "Passed same-site fallback and recovery with a loaded cart. Economy results matched across overview, detail and mixed play for 55 checkpoints, 957 ticks and 42 transactions per lane.",
+    "full_native_stress": "Truncated after the native pad pass. No final stress verdict was produced."
+  },
+  "evidence_in_local_scratch": "/private/tmp/ono-051-pan.OSrnvv",
+  "evidence_names": [
+    "baseline-refresh/light-summary.json",
+    "baseline-refresh/loaded-summary.json",
+    "narrow-refresh/light-frames.json.gz",
+    "narrow-refresh/loaded-frames.json.gz",
+    "narrow-refresh/detail-west-surface-down.png",
+    "narrow-refresh/detail-diagonal-held.png",
+    "narrow-build.log",
+    "narrow-write-check.log",
+    "narrow-zoom-playtest.log",
+    "narrow-write-detail.log",
+    "read_sky_deadline.py",
+    "narrow-check-final.log",
+    "mine/build/playtest/narrow-fallback-alone/zoom-fallback-results.json",
+    "mine/build/playtest/narrow-equivalence-alone/zoom-economy.json"
+  ]
+}

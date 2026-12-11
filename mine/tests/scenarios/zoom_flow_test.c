@@ -4,6 +4,7 @@
 #include "fake_gbdk.h"
 #include "game.h"
 #include "gb/gb.h"
+#include "hal.h"
 #include "sim.h"
 #include "ui.h"
 #include "world_internal.h"
@@ -158,6 +159,37 @@ static void expect_late_detail_input(void)
     assert(ui.x == SHAFT_X && ui.y == WORLD_FIRST_LEVEL_Y);
 }
 
+static void expect_ordinary_detail_pans(void)
+{
+    open_shift();
+    select_scale(MINE_ZOOM_3X);
+    move_to(4u, 6u);
+    wait_for_scale(MINE_ZOOM_3X);
+    uint8_t scroll_y = SCY_REG;
+
+    press(J_DOWN);
+    wait_for_scale(MINE_ZOOM_3X);
+    assert(ui.x == 4u && ui.y == 7u && SCY_REG > scroll_y);
+    assert(mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_Y] == 7u);
+    assert(mine_view_serial == mine_zoom_request.serial && WY_REG == 128u);
+    assert(!(LCDC_REG & 0x08u));
+
+    scroll_y = SCY_REG;
+    move_to(4u, 2u);
+    wait_for_scale(MINE_ZOOM_3X);
+    assert(SCY_REG < scroll_y && mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_Y] == 2u);
+    assert(mine_view_serial == mine_zoom_request.serial && WY_REG == 128u);
+    assert(!(LCDC_REG & 0x08u));
+
+    move_to(4u, 0u);
+    wait_for_scale(MINE_ZOOM_3X);
+    assert(SCY_REG == 0u);
+    move_to(4u, 6u);
+    wait_for_scale(MINE_ZOOM_3X);
+    assert(SCY_REG > 32u && mine_zoom_telemetry[MINE_ZOOM_READ_CURSOR_Y] == 6u);
+    assert(mine_view_serial == mine_zoom_request.serial && WY_REG == 128u);
+}
+
 static void refuse_upgrade(void)
 {
     Canonical before, after;
@@ -200,5 +232,6 @@ int main(void)
     expect_equal(&overview, &detail);
     expect_equal(&overview, &mixed);
     expect_late_detail_input();
+    expect_ordinary_detail_pans();
     return 0;
 }

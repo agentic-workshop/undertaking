@@ -52,7 +52,8 @@ static uint8_t oam_held;
 static uint8_t *capture_pattern;
 static uint8_t did_capture;
 static MapSpan overlap[HAL_ZOOM_OVERLAP_MAX], panel_rows[PANEL_ROWS];
-static unsigned overlap_count, panel_count;
+static unsigned overlap_count, panel_count, relief_count;
+static MapSpan relief_rows[9u];
 static unsigned queued_peak, rejected, discarded, bank1_uploads;
 static uint8_t span_writes[MAP_SIDE][MAP_SIDE];
 static uint8_t roles[WORLD_H][WORLD_W], attributes[WORLD_H][WORLD_W], revisions[WORLD_H];
@@ -153,10 +154,18 @@ uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t id, uint8_t attr)
     return 1;
 }
 
+uint8_t hal_zoom_stage_relief(uint8_t x, uint8_t y, uint8_t count,
+                              const uint8_t *ids, const uint8_t *attrs)
+{
+    assert(!pending && !panel_phase && relief_count < 9u);
+    save_span(&relief_rows[relief_count++], x, y, count, ids, attrs);
+    return 1u;
+}
+
 void hal_zoom_discard(void)
 {
     assert(!pending);
-    overlap_count = panel_count = 0;
+    overlap_count = panel_count = relief_count = 0;
     ++discarded;
 }
 
@@ -191,6 +200,7 @@ static void latch_frame(void)
     assert(pending && (!overlap_count || next_visible));
     for (unsigned i = 0; i < overlap_count; ++i) apply_span(&overlap[i]);
     for (unsigned i = 0; i < panel_count; ++i) apply_span(&panel_rows[i]);
+    for (unsigned i = 0; i < relief_count; ++i) apply_span(&relief_rows[i]);
     if (!next_visible) memset(oam, 0, sizeof oam);
     if (next_visible && oam_held) memcpy(oam, staged_oam, sizeof oam);
     oam_held = 0;
@@ -201,7 +211,7 @@ static void latch_frame(void)
         scroll_y = next_y;
         serial = next_serial;
     }
-    overlap_count = panel_count = pending = 0;
+    overlap_count = panel_count = relief_count = pending = 0;
     ++latched;
 }
 
@@ -311,6 +321,8 @@ static const uint8_t *atlas_pattern(uint16_t index)
     return expected_patterns[index];
 }
 
+static uint8_t relief_override = 0xffu;
+
 static ZoomTile expected_tile(const ZoomMapRequest *request, unsigned x, unsigned y,
                               uint8_t *attr)
 {
@@ -326,8 +338,8 @@ static ZoomTile expected_tile(const ZoomMapRequest *request, unsigned x, unsigne
         role = request->foxfire ? ART_ORE_FOXFIRE_GLINT : ART_ORE_FOXFIRE;
     }
     if (world_y <= WORLD_SURFACE_Y && (role == ART_SURFACE_SKY || role == ART_SURFACE_FLOOR)) {
-        unsigned relief = request->y / 2;
-        packed = zoom_surface_tile(request->settlement, abs_x, abs_y, relief < 7 ? relief : 7,
+        unsigned relief = relief_override == 0xffu ? request->y / 2 : relief_override;
+        packed = zoom_surface_tile(request->settlement, abs_x, abs_y, relief < 2 ? relief : 2,
                                    request->night);
     } else {
         unsigned column = base & FLIP_X ? 2 - sub_x : sub_x;
@@ -783,6 +795,33 @@ static void assert_compact(unsigned i, int x, int y, uint8_t art, uint8_t attr)
                   TILE_BYTES) == 0);
 }
 
+static unsigned assert_full_at(int x, int y, uint8_t art, uint8_t attr)
+{
+    uint8_t flip = (attr ^ zoom_obj_flip[art]) & (FLIP_X | FLIP_Y);
+    const ZoomObjPiece *compact = compact_piece(art);
+    x -= flip & FLIP_X ? 16 - compact->x : compact->x;
+    y -= flip & FLIP_Y ? 16 - compact->y : compact->y;
+
+    const ZoomObjRole *full = &zoom_obj_stamps[zoom_obj_roles[art]];
+    for (unsigned i = 0; i < full->count; ++i) {
+        const ZoomObjPiece *piece = &zoom_obj_pieces[full->first + i];
+        unsigned px = x + (flip & FLIP_X ? 16 - piece->x : piece->x) + 8;
+        unsigned py = y + (flip & FLIP_Y ? 16 - piece->y : piece->y) + 16;
+        uint8_t flags = flip | VRAM_BANK | ((piece->packed >> 11) & 7u);
+        if (piece->packed & ZOOM_TILE_FLIP_X) flags ^= FLIP_X;
+        if (piece->packed & ZOOM_TILE_FLIP_Y) flags ^= FLIP_Y;
+        unsigned matches = 0;
+        for (unsigned slot = 0; slot < ZOOM_OAM_CAPACITY && oam[slot].y; ++slot) {
+            const ZoomObject *entry = &oam[slot];
+            const uint8_t *pattern = atlas_pattern(piece->packed & ZOOM_TILE_PATTERN_MASK);
+            matches += entry->x == px && entry->y == py && entry->attr == flags &&
+                       memcmp(obj_patterns[entry->tile], pattern, TILE_BYTES) == 0;
+        }
+        assert(matches == 1);
+    }
+    return full->count;
+}
+
 static void object_pressure(void)
 {
     const uint8_t cues[] = {
@@ -806,25 +845,23 @@ static void object_pressure(void)
     assert(unassigned < sizeof zoom_obj_roles);
     assert(!add_at(&request, 8, 16, unassigned, ART_O_ICE));
     unsigned corners = add_at(&request, 8, 16, ART_S_CURSOR, ART_O_ICE);
-    assert(corners >= 4);
+    assert(corners == 4);
+    zoom_sprites_cursor_done();
     for (unsigned i = 0; i < sizeof cues; ++i) {
         assert(add_compact(&request, 32 + i * 16, 24, cues[i], ART_O_BRASS) == 1);
     }
     assert(add_compact(&request, 159, 24, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
     assert(add_compact(&request, -7, -7, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
     assert(!add_compact(&request, 0, 121, ART_S_TURRET_FIRE_R, ART_O_MINT));
-    zoom_sprites_base();
-    zoom_sprites_expand(ZOOM_OAM_CAPACITY);
+    zoom_sprites_detail();
     zoom_sprites_present();
     assert(!oam[0].y);
     present(&request, &no_panel);
-    assert(assert_oam(&no_panel) > corners + sizeof cues + 2);
-    for (unsigned i = 0; i < sizeof cues; ++i) {
+    assert(assert_oam(&no_panel) == corners + sizeof cues + 2);
+    for (unsigned i = 0; i < sizeof cues; ++i)
         assert_compact(corners + i, 32 + i * 16, 24, cues[i], ART_O_BRASS);
-    }
     assert_compact(corners + sizeof cues, 159, 24, ART_S_TURRET_FIRE_R, ART_O_MINT);
     assert_compact(corners + sizeof cues + 1, -7, -7, ART_S_CART_LOAD_HIGH, ART_O_BRASS);
-
     ZoomObject previous[ZOOM_OAM_CAPACITY];
     memcpy(previous, oam, sizeof previous);
     zoom_sprites_begin(&request, &no_panel);
@@ -837,8 +874,7 @@ static void object_pressure(void)
     }
     assert(!add_compact(&request, 0, 120, ART_S_ARC_PULSE0, ART_O_MINT));
     assert(!add_at(&request, 24, 112, ART_S_PLUME0, ART_O_BRASS));
-    zoom_sprites_base();
-    zoom_sprites_expand(ZOOM_OAM_CAPACITY);
+    zoom_sprites_detail();
     zoom_sprites_present();
     assert(memcmp(previous, oam, sizeof previous) == 0);
     present(&request, &no_panel);
@@ -858,7 +894,7 @@ static void object_pressure(void)
     hide();
 }
 
-static void reuse_compact_frame(void)
+static void reuse_detail_frame(void)
 {
     static uint8_t tags[ZOOM_OAM_CAPACITY];
     const PanelBounds panel = {4, 4, 4, 3};
@@ -871,16 +907,23 @@ static void reuse_compact_frame(void)
     zoom_sprites_cursor_done();
     assert(add_compact(&request, 40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
     assert(add_compact(&request, 88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
-    zoom_sprites_base();
+    zoom_sprites_detail();
     zoom_sprites_present();
     present(&request, &no_panel);
+    unsigned base_count = assert_oam(&no_panel);
+    assert(base_count == 4 + assert_full_at(40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) +
+                            assert_full_at(88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT));
     memcpy(base, oam, sizeof base);
 
     zoom_sprites_reframe(&panel, 0, 0);
     stage_panel(&request, &panel);
     present(&request, &panel);
-    assert(!oam[3].y && !oam[4].y);
-    assert(memcmp(&oam[5], &base[5], sizeof(ZoomObject)) == 0);
+    assert(!oam[3].y);
+    for (unsigned i = 4; i < base_count; ++i) {
+        if (base[i].x > 32 && base[i].x < 72 && base[i].y > 40 && base[i].y < 64)
+            assert(!oam[i].y);
+        else assert(memcmp(&oam[i], &base[i], sizeof(ZoomObject)) == 0);
+    }
 
     zoom_map_restore_panel(&panel);
     zoom_sprites_reframe(&no_panel, 24, 24);
@@ -890,25 +933,58 @@ static void reuse_compact_frame(void)
         assert(oam[i].tile == base[i].tile && oam[i].attr == base[i].attr);
     }
     assert(memcmp(&oam[4], &base[4], sizeof base - 4 * sizeof(ZoomObject)) == 0);
-    assert(assert_oam(&no_panel) == 6);
+    assert(assert_oam(&no_panel) == base_count);
+    memcpy(base, oam, sizeof base);
 
     zoom_sprites_resume();
-    zoom_sprites_expand(1);
-    zoom_sprites_mark_atmosphere();
     assert(add_at(&request, 40, 8, ART_S_PLUME0, ART_O_SOOT));
     zoom_sprites_present();
     present(&request, &no_panel);
     zoom_sprites_resume();
-    zoom_sprites_expand(1);
-    zoom_sprites_mark_atmosphere();
     zoom_sprites_present();
     present(&request, &no_panel);
-    assert(assert_oam(&no_panel) >= 6);
+    assert(assert_oam(&no_panel) == base_count);
+    assert(memcmp(oam, base, sizeof base) == 0);
+
+    zoom_sprites_begin(&request, &no_panel);
+    assert(add_at(&request, 56, 40, ART_S_CURSOR, ART_O_ICE) == 4);
+    zoom_sprites_cursor_done();
+    assert(add_compact(&request, 40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
+    assert(add_compact(&request, 88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
+    zoom_sprites_detail();
+    zoom_sprites_present();
+    present(&request, &no_panel);
+    assert(assert_oam(&no_panel) == base_count);
+    assert_full_at(40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS);
+    assert_full_at(88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT);
     zoom_sprites_cache_roles(NULL);
     hide();
 }
 
-static void surface_overflow_skips_partial_transfer(void)
+static void full_stamp_falls_back_under_scanline_pressure(void)
+{
+    const ZoomMapRequest request = {17, 123, 6, 0, 0, 0, 0};
+    rebuild(&request);
+    zoom_sprites_begin(&request, &no_panel);
+    assert(add_at(&request, 8, 16, ART_S_CURSOR, ART_O_ICE) == 4);
+    zoom_sprites_cursor_done();
+
+    /* Four cages share the same scanlines. Two full cages and two compact
+       cages exactly fill the eight slots reserved after the reticle. */
+    for (unsigned i = 0; i < 4; ++i)
+        assert(add_compact(&request, 24 + i * 32, 33, ART_S_LIFT_L, ART_O_BRASS) == 1);
+    zoom_sprites_detail();
+    zoom_sprites_present();
+    present(&request, &no_panel);
+
+    assert(assert_oam(&no_panel) == 6 + assert_full_at(24, 33, ART_S_LIFT_L, ART_O_BRASS) +
+                                       assert_full_at(56, 33, ART_S_LIFT_L, ART_O_BRASS));
+    assert_compact(6, 88, 33, ART_S_LIFT_L, ART_O_BRASS);
+    assert_compact(7, 120, 33, ART_S_LIFT_L, ART_O_BRASS);
+    hide();
+}
+
+static void surface_pan_keeps_coherent_view(void)
 {
     ZoomMapRequest request = {21, 5, 12, 8, 0, 0, 0};
     const ZoomMapRequest next = {21, 3, 12, 8, 0, 0, 0};
@@ -919,13 +995,37 @@ static void surface_overflow_skips_partial_transfer(void)
     rebuild(&request);
     read_frame(&previous);
 
-    /* The retained sky alone fits, but the ridge on the floor row also changes. */
-    assert(!zoom_surface_relief_overflow(&request, &next, NULL));
-    assert(update(&next, &no_panel) == ZOOM_MAP_NEEDS_TRANSITION);
-    assert(!ring_writes() && !overlap_count);
+    /* The foreground and reticle can publish before the ridge phase.
+     * Pending ridge work never changes the displayed ring before its latch. */
+    assert(update(&next, &no_panel) == ZOOM_MAP_READY);
+    assert(!relief_count);
     assert_unchanged(&previous);
-    hide();
-    rebuild(&next);
+    relief_override = 2u;
+    present(&next, &no_panel);
+    read_frame(&previous);
+    for (unsigned i = 0; i < 3; ++i) {
+        assert(!zoom_map_refine_relief());
+        assert_unchanged(&previous);
+    }
+
+    /* A reversal abandons the prepared rows and keeps the prior phase. */
+    assert(update(&request, &no_panel) == ZOOM_MAP_READY);
+    assert(!relief_count);
+    present(&request, &no_panel);
+    assert(!zoom_map_refine_relief());
+    assert(update(&next, &no_panel) == ZOOM_MAP_READY);
+    present(&next, &no_panel);
+    read_frame(&previous);
+    unsigned tries = 0;
+    while (!zoom_map_refine_relief()) {
+        assert(++tries < 10);
+        assert(!relief_count);
+        assert_unchanged(&previous);
+    }
+    assert(relief_count);
+    assert_unchanged(&previous);
+    relief_override = 0xffu;
+    present(&next, &no_panel);
     hide();
 }
 
@@ -940,8 +1040,9 @@ int main(void)
     queue_saturation_and_recovery();
     active_dynamics();
     object_pressure();
-    reuse_compact_frame();
-    surface_overflow_skips_partial_transfer();
+    reuse_detail_frame();
+    full_stamp_falls_back_under_scanline_pressure();
+    surface_pan_keeps_coherent_view();
     printf("zoom renderer fixture passed (%u latches, %u overlap cells, %u bank-1 uploads)\n",
            latched, queued_peak, bank1_uploads);
     return 0;

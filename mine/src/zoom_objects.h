@@ -2,6 +2,8 @@
 #define MINE_ZOOM_OBJECTS_H
 
 #include <stdint.h>
+
+#include "banking.h"
 #include "render.h"
 
 enum {
@@ -38,13 +40,13 @@ typedef struct {
  * A null panel leaves the whole field available. Positions are screen pixels
  * at input and native OAM coordinates at output. */
 uint8_t zoom_object_reserve(ZoomObjectBudget *budget, const PanelBounds *panel,
-                            int16_t x, int16_t y, ZoomObjectPosition *position);
+                            int16_t x, int16_t y, ZoomObjectPosition *position) MINE_BANKED;
 
 /* Append an ordered stamp to a 40-entry OAM staging buffer. Clip individual
  * pieces. If any visible piece exceeds a cap, roll back the entire stamp so
  * the same anchor can retry with its compact art. Read only [0, budget->count)
  * from oam. Returns the number of pieces appended. */
 uint8_t zoom_object_stamp(ZoomObjectBudget *budget, const PanelBounds *panel,
-                          const ZoomObjectStamp *stamp, ZoomObject *oam);
+                          const ZoomObjectStamp *stamp, ZoomObject *oam) MINE_BANKED;
 
 #endif

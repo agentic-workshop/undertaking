@@ -1,0 +1,235 @@
+{
+  "features": [
+    "ONO-050",
+    "ONO-051",
+    "ONO-052",
+    "ONO-053"
+  ],
+  "verdict": "host-and-native-qualification-passed",
+  "source_basis": "b9fabd82f8d20eefc2b5eb483623b535203dbe5b",
+  "branch": "main",
+  "worktree_state": "dirty; archived source and manifest identify exact inputs",
+  "rom_sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "noi_sha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+  "rom_bytes": 131072,
+  "cold_rebuild": {
+    "rom": true,
+    "symbols": true,
+    "archived_inputs": true
+  },
+  "host": {
+    "program_count": 28,
+    "rejection_checks": 11,
+    "branches": {
+      "count": 3936,
+      "covered": 3552
+    },
+    "lines": {
+      "count": 5579,
+      "covered": 5456
+    }
+  },
+  "model": {
+    "runtime_records": 193395,
+    "runtime_observed_edges": 155,
+    "runtime_modeled_edges": 167,
+    "undefined_runtime_events": 0,
+    "exact_browser_metadata_schema": 5,
+    "manifest_sha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "replay_sha256": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26"
+  },
+  "native": {
+    "overview_checks": [
+      "ROM identity",
+      "fixed-input recording identity",
+      "functional state assertions",
+      "paid expansion route",
+      "refused and cancelled orders",
+      "model agreement",
+      "all camera offsets",
+      "camera VBlank latch",
+      "active tick pacing",
+      "visible field input response",
+      "visible contextual panel response",
+      "visible shift replacement response",
+      "native OAM budget",
+      "capacity stress",
+      "panel opening completion",
+      "visible focus completion",
+      "native floating panel and fixed HUD",
+      "candidate symbols and transition manifest",
+      "native feature replay living-strata",
+      "native feature replay defence",
+      "native feature replay minerals",
+      "native feature replay steam-and-investment",
+      "native feature replay track-and-tunnels",
+      "native feature replay mine-field-guide",
+      "native feature replay undertaking",
+      "native feature replay undertaking-sky",
+      "cold Start produces the same new game",
+      "archived native wildlife motion"
+    ],
+    "overview_checkpoints": 23,
+    "overview_lcd_captures": 27,
+    "zoom_verdicts": {
+      "both_scales_coframed": true,
+      "first_response_and_pan": true,
+      "same_site_loaded_switch": true,
+      "loaded_cadence": true,
+      "panel_and_restoration": true,
+      "oam_pass": true,
+      "wram_pass": true,
+      "vram_writes_pass": true
+    },
+    "timing_lcd_frames": {
+      "1x": {
+        "simultaneous_tick_p95": 17,
+        "pad_sweeps": {
+          "right": {
+            "samples": 24,
+            "first_response_max": 5,
+            "settlement_max": 6
+          },
+          "pan_up": {
+            "samples": 24,
+            "first_response_max": 5,
+            "settlement_max": 7
+          }
+        }
+      },
+      "3x": {
+        "simultaneous_tick_p95": 18,
+        "pad_sweeps": {
+          "right": {
+            "samples": 24,
+            "first_response_max": 5,
+            "settlement_max": 5
+          },
+          "pan_right": {
+            "samples": 24,
+            "first_response_max": 6,
+            "settlement_max": 7
+          },
+          "pan_down": {
+            "samples": 24,
+            "first_response_max": 6,
+            "settlement_max": 8
+          }
+        }
+      }
+    },
+    "zoom_limits_lcd_frames": {
+      "first_response": 6,
+      "pan": 8,
+      "steady_tick_p95": 24,
+      "switch": 28
+    },
+    "zoom_pad_cases": {
+      "switches": 8,
+      "pans": 1,
+      "repositions": 1
+    },
+    "same_site_fallback_observed_lcd_frames": 21,
+    "same_site_fallback_budget_lcd_frames": 28,
+    "paid_equivalence_lanes": {
+      "detail": {
+        "checkpoints": 55,
+        "ticks": 957,
+        "transactions": 42
+      },
+      "mixed": {
+        "checkpoints": 55,
+        "ticks": 957,
+        "transactions": 42
+      },
+      "overview": {
+        "checkpoints": 55,
+        "ticks": 957,
+        "transactions": 42
+      }
+    },
+    "permanent_visual_checks": {
+      "west_surface_pan": true,
+      "starter_cage": true
+    },
+    "equipment_checked_families": {
+      "regular": 15,
+      "heavy": 17
+    }
+  },
+  "hardware_budgets": {
+    "rom_banks": [
+      {
+        "bank": 0,
+        "used_bytes": 15765,
+        "free_bytes": 619
+      },
+      {
+        "bank": 1,
+        "used_bytes": 15700,
+        "free_bytes": 684
+      },
+      {
+        "bank": 2,
+        "used_bytes": 14922,
+        "free_bytes": 1462
+      },
+      {
+        "bank": 3,
+        "used_bytes": 15751,
+        "free_bytes": 633
+      },
+      {
+        "bank": 4,
+        "used_bytes": 15887,
+        "free_bytes": 497
+      },
+      {
+        "bank": 5,
+        "used_bytes": 14428,
+        "free_bytes": 1956
+      },
+      {
+        "bank": 6,
+        "used_bytes": 15213,
+        "free_bytes": 1171
+      },
+      {
+        "bank": 7,
+        "used_bytes": 15384,
+        "free_bytes": 1000
+      }
+    ],
+    "fixed_wram_bytes_free": 15,
+    "zoom_wram": {
+      "bank": 1,
+      "start": 53248,
+      "size": 2517,
+      "end": 55765,
+      "oam_roles_start": 55768,
+      "oam_roles_bytes": 40,
+      "reserved_end": 55808,
+      "stack_reservation_bytes": 1536
+    },
+    "stack_bank_margin_bytes": 1240,
+    "oam_peak": 18,
+    "scanline_peak": 8,
+    "sampled_vram_writes_pass": true
+  },
+  "supplemental_native_surface_sweep": "../visual/SURFACE-SWEEP.md",
+  "evidence_sha256": {
+    "source.json": "993f6f50f1e6766572632fcb6b7b7f34b40557ff9e01c06622903b65c828d3ef",
+    "integration/rom-identity.json": "ec5a509b807f302bec5a5a39cf7f9831a505d65278c78267697fbcaa0440d72a",
+    "integration/relocation-sites.json": "5d14423d9b787d19f5e87aff40b0de989fc5d0bd6505ce6a4cc4e82a7b87da19",
+    "integration/qualify.log": "6aa5102dbbe215aaa4d9f3793e739cfa2b74c7565ffc8e9a9c8bd68878b62ac8",
+    "integration/archived-source-rebuild.log": "67b520b01b71428fb16c96ea71afd4eea557b6cbb573ce770e6ea13026e56313",
+    "integration/zoom-suite.json": "dd08c35893264fe06012b49665945ba56687fb9a60b8d601ceaa9f7c66d18553",
+    "integration/native-replay.json": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+    "integration/independent-input-verification.json": "aa5176ef125ee83a2f673bf04f8ed7ff42a8e29aaf2c9a31f02f8a4563d40df8",
+    "coverage/archive.json": "316c89d067d07d21c254fc080cce1a0cf08bc05374252223374961c84d5f76bc",
+    "coverage/gate.json": "27af2ee65a84ce6df6b8385eb0896ae32952afb2fd0ba1435e5a984e4734f105",
+    "model/summary.json": "cf39a2ef2301358ba33711bdd1d22d57e6b46ca0f77c719e7069aaef86e4cef7",
+    "model/manifest.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "regression/manifest.json": "f9c524dd0b2a7c9c4624640b2a3136032a0a13963cb77d0d83f63497e9ef7e08"
+  }
+}

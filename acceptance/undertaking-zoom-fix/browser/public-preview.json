@@ -1,0 +1,49 @@
+{
+  "verdict": "pass",
+  "romSha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "noiSha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+  "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+  "nativeReplaySha256": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26",
+  "schemaVersion": 5,
+  "listener": "new private loopback port",
+  "acceptanceSelection": "automatic from ROM digest",
+  "responses": {
+    "/": {
+      "status": 200,
+      "bytes": 5448,
+      "sha256": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb"
+    },
+    "/?step=1": {
+      "status": 200,
+      "bytes": 5448,
+      "sha256": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb"
+    },
+    "/current.gbc": {
+      "status": 200,
+      "bytes": 131072,
+      "sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e"
+    },
+    "/telemetry.json": {
+      "status": 200,
+      "bytes": 885,
+      "sha256": "03158ae2b97249a53f9e42883b27147e9b8db8e2f6289389d0283d677b44d17a"
+    },
+    "/state-model.json": {
+      "status": 200,
+      "bytes": 68599,
+      "sha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25"
+    }
+  },
+  "defaultContinuous": {
+    "installedRom": "mine/build/ono-sendai-mine.gbc",
+    "acceptanceSelection": "automatic from ROM digest",
+    "observedCheckpoints": [
+      "Observed · Title · bf573055ddc4 · Frame 42 · Read the title Codex. The Codex returned to the title with Read Codex selected and no shift started. · Pad Down A Right Left B",
+      "Observed · Seed 51A7 · Shift 1 · bf573055ddc4 · Frame 61 · Tick 0 · Start New Game from title. New Game started seed 51A7 at tick 0 with $44. · Pad Up Start",
+      "Observed · Seed 51A7 · Shift 1 · bf573055ddc4 · Frame 139 · Tick 1 · Inspect the surface lift. Lift Info held the shift clock for 24 LCD frames. · Pad A Up A B B",
+      "Observed · Seed 51A7 · Shift 1 · bf573055ddc4 · Frame 213 · Tick 1 · Read both Economy pages. Right and Left switched pages. B returned to the field. · Pad Select A Right Left B B",
+      "Observed · Seed 51A7 · Shift 1 · bf573055ddc4 · Frame 283 · Tick 2 · Read the field guide. The field guide held the shift clock and cash. Start returned to the field. · Pad Start Up A Right Left B A Start"
+    ],
+    "stopStatus": "stopped"
+  }
+}

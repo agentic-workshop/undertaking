@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 from threading import Thread
 import unittest
+from unittest.mock import patch
 
 
 MINE = Path(__file__).resolve().parents[2]
@@ -32,6 +33,20 @@ class TelemetryMetadataTest(unittest.TestCase):
         self.replay = directory / "native-replay.json"
         self.model = directory / "manifest.json"
         self.definition_sha = sha(b"model definition\n")
+
+    def test_default_acceptance_keeps_both_zoom_builds_available(self):
+        root = self.rom.parent
+        corrected = root / "undertaking-zoom-fix"
+        baseline = root / "undertaking-zoom"
+        for archive, image in ((corrected, b"corrected"), (baseline, b"baseline")):
+            record = archive / "integration" / "native-replay.json"
+            record.parent.mkdir(parents=True)
+            record.write_text(json.dumps({"rom": {"sha256": sha(image)}}))
+        with patch.multiple(preview, ZOOM_FIX=corrected, ZOOM=baseline):
+            for archive, image in ((corrected, b"corrected"), (baseline, b"baseline"),
+                                   (preview.ACCEPTANCE, b"unknown")):
+                self.rom.write_bytes(image)
+                self.assertEqual(preview.default_acceptance(self.rom), archive)
 
     def fixture(self, schema=3, *, panel_symbol=None, omit=(), extra_symbols=None, panel_bytes=PANEL_BYTES,
                 field_guide=False, invalid_title=False):

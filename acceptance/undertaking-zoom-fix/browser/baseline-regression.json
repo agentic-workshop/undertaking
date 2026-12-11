@@ -1,0 +1,312 @@
+{
+  "expectedRejectionObserved": true,
+  "romSha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noiSha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+  "nativeReplaySha256": "f0ab79b41ae6b5075fbe71d76f24ab988ee7ae32272e56d8c8f0befc87911c27",
+  "runtime": "Binjgb WebAssembly with the shipped preview, DOM and LCD-period RAF shims",
+  "pass": false,
+  "continuousField": false,
+  "overlappingTerrain": false,
+  "timingPass": false,
+  "assets": {
+    "/": "0b041333f8a6ca7e7999f74708266a65bb66275847a38adc31d6112849b18feb",
+    "/css/style.css": "5a1d25ef322248b938a0b69a586ac742ae454d921af257579c4e04a90891f62d",
+    "/freight.css": "65770c17a61a5be4887c49770604180c1bf2029ba9ab6c3ec012ec49aeac087d",
+    "/machine-model.css": "1a98be7b9dd74ef0bb047aafb1b6007d49b920657eafe0ee53902d1fdd4c73a3",
+    "/ore-markers.css": "6b3b6ac7866613846c4a64979dfa44bdac80968f3f5bed4a9e2dd4d0afb03aaa",
+    "/js/binjgb.js": "0d8d628de318d0867f223797e16e8d598760ccf7f2c5a23aad12d4e46bc18cac",
+    "/handoff-control.js": "42e0cc20b88a401b692cbe0d26055aab4022e3e466c600a0bff6c1c3ee0ee476",
+    "/bridge.js": "34e4290e14c99da96b784eea7711aa8bf2105e843c5c6be4db8dc4703de65249",
+    "/js/script.js": "b6e02a156d6f3e72090063118c611617413827cd0fd437a474c441bf65416650",
+    "/js/debugger.js": "c6b1b6bfa0ff19e07b498a1e9723fb8e71e30220d57f11a575b10605cc8f3a12",
+    "/freight-tracker.js": "22249201a3b4d2d0c6238697cda87ab00e89a1060fa02a6118428f322e6fa864",
+    "/freight-view.js": "7489a40dcd152be19cda2b59559bb09e96004049a9d9c2ae426a6cb066485f40",
+    "/machine-model.js": "3e7e970ef021b7eadde86370a89b08a002e3c3f9d224c09a0d11e0724ca53039",
+    "/ore-markers.js": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+    "/prime-playtester.js": "35876dc465c75abe84d673366934048014f1924f29768d02af92388206e98abb",
+    "/gbstudio.json": "396a75af6437d67b22f77caa3ecc6d29b2e2cfc67b231c0fb8bb2394ff9586f1",
+    "/js/binjgb.wasm": "69aa17be45fec5fde585af4f39ed850b5d64107ec094a6482f316fef2fe7c945",
+    "/current.gbc": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+    "/telemetry.json": "df150c5e78e1dd37bf556fd1337f2b2e6870fdc3e41e56696a4a3e1190a7f58f",
+    "/state-model.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "mine/tools/preview/serve.py": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+    "acceptance/undertaking-zoom/cartridge/ono-sendai-mine.noi": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+    "acceptance/undertaking-zoom/model/manifest.json": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "acceptance/undertaking-zoom/integration/native-replay.json": "f0ab79b41ae6b5075fbe71d76f24ab988ee7ae32272e56d8c8f0befc87911c27",
+    "mine/assets/zoom/interface.json": "3784fed0c7120e3adfb5e6660ce6595c4637f0f0efd34959b231ce5660cc43ce",
+    "mine/tests/preview/zoom-field-replay.mjs": "c7ff41847b9300a6ddb48b1e74ed0f4af8726234c07bfb16f87e1bac40f13b30"
+  },
+  "memoryWrites": 0,
+  "motion": [
+    {
+      "name": "west surface single-cell Down",
+      "keys": [
+        "ArrowDown"
+      ],
+      "pressed": 6,
+      "released": 36,
+      "uniformFieldFrames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "firstResponseFrame": 22,
+      "firstDestinationFrame": 22,
+      "firstDestinationReadbackFrame": 22,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "interval": null
+        },
+        {
+          "frame": 22,
+          "site": [
+            4,
+            7
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "interval": 22
+        }
+      ]
+    },
+    {
+      "name": "hold down and right",
+      "keys": [
+        "ArrowDown",
+        "ArrowRight"
+      ],
+      "pressed": 54,
+      "released": 14,
+      "uniformFieldFrames": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "firstResponseFrame": null,
+      "firstDestinationFrame": null,
+      "firstDestinationReadbackFrame": null,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "interval": null
+        },
+        {
+          "frame": 20,
+          "site": [
+            5,
+            7
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "interval": 20
+        },
+        {
+          "frame": 40,
+          "site": [
+            6,
+            8
+          ],
+          "camera": [
+            96,
+            88
+          ],
+          "interval": 20
+        },
+        {
+          "frame": 52,
+          "site": [
+            7,
+            9
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": 12
+        }
+      ]
+    },
+    {
+      "name": "hold up and left",
+      "keys": [
+        "ArrowUp",
+        "ArrowLeft"
+      ],
+      "pressed": 54,
+      "released": 14,
+      "uniformFieldFrames": [],
+      "firstResponseFrame": null,
+      "firstDestinationFrame": null,
+      "firstDestinationReadbackFrame": null,
+      "steps": [
+        {
+          "frame": 0,
+          "site": [
+            7,
+            9
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": null
+        },
+        {
+          "frame": 3,
+          "site": [
+            6,
+            8
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": 3
+        },
+        {
+          "frame": 18,
+          "site": [
+            5,
+            7
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": 15
+        },
+        {
+          "frame": 24,
+          "site": [
+            4,
+            6
+          ],
+          "camera": [
+            96,
+            112
+          ],
+          "interval": 6
+        },
+        {
+          "frame": 33,
+          "site": [
+            3,
+            5
+          ],
+          "camera": [
+            72,
+            112
+          ],
+          "interval": 9
+        },
+        {
+          "frame": 45,
+          "site": [
+            2,
+            4
+          ],
+          "camera": [
+            48,
+            96
+          ],
+          "interval": 12
+        },
+        {
+          "frame": 63,
+          "site": [
+            1,
+            3
+          ],
+          "camera": [
+            24,
+            72
+          ],
+          "interval": 18
+        }
+      ]
+    }
+  ],
+  "deliberateZoomEntry": {
+    "name": "surface zoom entry",
+    "keys": [
+      "z"
+    ],
+    "pressed": 4,
+    "released": 38,
+    "uniformFieldFrames": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "firstResponseFrame": null,
+    "firstDestinationFrame": null,
+    "firstDestinationReadbackFrame": null,
+    "steps": []
+  }
+}

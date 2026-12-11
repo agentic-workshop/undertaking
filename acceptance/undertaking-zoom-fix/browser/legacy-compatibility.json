@@ -1,0 +1,379 @@
+{
+  "result": "pass",
+  "runs": [
+    {
+      "release": "field-guide",
+      "result": "pass",
+      "mode": "live",
+      "romSha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+      "noiSha256": "196e39d9d11bd9eec983f57d1296c58921eb9252e832735e3dba1424f9cd8260",
+      "modelSha256": "c8eeaa6a49c9630ce950617bee1ca41da53571db06e640ed6ba8c558ad760f91",
+      "nativeReplaySha256": "c4373036f17eb08c7071762e791481a6c94b7bc0391d2090f7fa82afdeb1f5c6",
+      "memoryWrites": 0,
+      "titlePages": 0,
+      "pilotSale": {
+        "tick": 109,
+        "sold": 6,
+        "revenue": 30,
+        "holds": []
+      },
+      "paidSale": {
+        "tier": 1,
+        "shipmentQuantity": 6,
+        "shipmentRevenue": 30,
+        "unitPrice": 5,
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "revenue": 30,
+        "revenueMax": 30
+      },
+      "assetSha256": {
+        "oreMarkers": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+        "previewService": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+        "browserHost": "82ab1c496a8564cb708e81f10eea6b2df798eb4bd33fe80fb9cc4eb46f48fe72"
+      }
+    },
+    {
+      "release": "field-guide",
+      "result": "pass",
+      "mode": "stepped",
+      "romSha256": "f429645a787f369aa50def46572fa923728a53f8dbe17d39c63ddeb272de508d",
+      "noiSha256": "196e39d9d11bd9eec983f57d1296c58921eb9252e832735e3dba1424f9cd8260",
+      "modelSha256": "c8eeaa6a49c9630ce950617bee1ca41da53571db06e640ed6ba8c558ad760f91",
+      "nativeReplaySha256": "c4373036f17eb08c7071762e791481a6c94b7bc0391d2090f7fa82afdeb1f5c6",
+      "memoryWrites": 0,
+      "titlePages": 0,
+      "pilotSale": {
+        "tick": 109,
+        "sold": 6,
+        "revenue": 30,
+        "holds": [
+          {
+            "edge": [
+              null,
+              "drill",
+              18,
+              2
+            ],
+            "frame": 272,
+            "nativeTicks": 20451094,
+            "emulatorCalls": 354,
+            "advancedCartridge": true,
+            "canvasSha256": "0e9c9075351c08e03f4e8a886c865d6fb0585cf19dca15e905aaa1406512e65f",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "drill",
+              "cart",
+              65,
+              6
+            ],
+            "frame": 981,
+            "nativeTicks": 70239910,
+            "emulatorCalls": 1203,
+            "advancedCartridge": true,
+            "canvasSha256": "467fc987c343f367d880feb9e974cea8ba63c418c61fe6d03ea21879c127ea47",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "cart",
+              "lift",
+              87,
+              6
+            ],
+            "frame": 1313,
+            "nativeTicks": 93554278,
+            "emulatorCalls": 1600,
+            "advancedCartridge": true,
+            "canvasSha256": "0adc6097dffc4dffebd777a948de656beadfc4698843f1c88004035bce77e198",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "lift",
+              "crane",
+              98,
+              6
+            ],
+            "frame": 1482,
+            "nativeTicks": 105422134,
+            "emulatorCalls": 1803,
+            "advancedCartridge": true,
+            "canvasSha256": "9512afe85278b0e2d8b02db956c28e24ca478d8c8a1916afa730f25e7f7e346b",
+            "idleRafs": 12,
+            "sharedFrame": true
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              98,
+              2
+            ],
+            "frame": 1482,
+            "nativeTicks": 105422134,
+            "emulatorCalls": 1803,
+            "advancedCartridge": false,
+            "canvasSha256": "9512afe85278b0e2d8b02db956c28e24ca478d8c8a1916afa730f25e7f7e346b",
+            "idleRafs": 12,
+            "sharedFrame": true
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              101,
+              2
+            ],
+            "frame": 1529,
+            "nativeTicks": 108722662,
+            "emulatorCalls": 1860,
+            "advancedCartridge": true,
+            "canvasSha256": "7e67d3d0a69c80783f19c8fe3df9a9fe90730c898dc422fdec850bbf84d18a28",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              104,
+              2
+            ],
+            "frame": 1575,
+            "nativeTicks": 111952966,
+            "emulatorCalls": 1915,
+            "advancedCartridge": true,
+            "canvasSha256": "1d68fa80e5e07b8fd6c691b1b3b622e3cf974aa7e6d18e409b87b1869cafada3",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "truck",
+              "sale",
+              109,
+              6
+            ],
+            "frame": 1653,
+            "nativeTicks": 117430438,
+            "emulatorCalls": 2009,
+            "advancedCartridge": true,
+            "canvasSha256": "a1d7827654afa04b3120922ec69657492f652a49a2cad243c72329cd27dc4488",
+            "idleRafs": 12,
+            "sharedFrame": false
+          }
+        ]
+      },
+      "paidSale": {
+        "tier": 1,
+        "shipmentQuantity": 6,
+        "shipmentRevenue": 30,
+        "unitPrice": 5,
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "revenue": 30,
+        "revenueMax": 30
+      },
+      "assetSha256": {
+        "oreMarkers": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+        "previewService": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+        "browserHost": "82ab1c496a8564cb708e81f10eea6b2df798eb4bd33fe80fb9cc4eb46f48fe72"
+      }
+    },
+    {
+      "release": "opening",
+      "result": "pass",
+      "mode": "live",
+      "romSha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+      "noiSha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+      "modelSha256": "e8a986283f6103ffdc19fba4a8f497f3090c62f83c741224fd6d28973046e011",
+      "nativeReplaySha256": "d040cc2029b3168c22e360df812d0104b9f96341bf999da557f617fc9bddcc11",
+      "memoryWrites": 0,
+      "titlePages": 9,
+      "pilotSale": {
+        "tick": 109,
+        "sold": 6,
+        "revenue": 30,
+        "holds": []
+      },
+      "paidSale": {
+        "tier": 1,
+        "shipmentQuantity": 6,
+        "shipmentRevenue": 30,
+        "unitPrice": 5,
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "revenue": 30,
+        "revenueMax": 30
+      },
+      "assetSha256": {
+        "oreMarkers": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+        "previewService": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+        "browserHost": "82ab1c496a8564cb708e81f10eea6b2df798eb4bd33fe80fb9cc4eb46f48fe72"
+      }
+    },
+    {
+      "release": "opening",
+      "result": "pass",
+      "mode": "stepped",
+      "romSha256": "b8bfde596c6a3171483122033f1d23a6dfa7375aed160cb22b622442ceb4afb7",
+      "noiSha256": "51a09682763756a5eef5c01ef6c873cc2b981412ce4817016deac0f442577bed",
+      "modelSha256": "e8a986283f6103ffdc19fba4a8f497f3090c62f83c741224fd6d28973046e011",
+      "nativeReplaySha256": "d040cc2029b3168c22e360df812d0104b9f96341bf999da557f617fc9bddcc11",
+      "memoryWrites": 0,
+      "titlePages": 9,
+      "pilotSale": {
+        "tick": 109,
+        "sold": 6,
+        "revenue": 30,
+        "holds": [
+          {
+            "edge": [
+              null,
+              "drill",
+              18,
+              2
+            ],
+            "frame": 547,
+            "nativeTicks": 41442802,
+            "emulatorCalls": 986,
+            "advancedCartridge": true,
+            "canvasSha256": "3a43c6332554b7d2940aded75429220e3be72d51f2f45605b45c3caaa5031b5e",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "drill",
+              "cart",
+              65,
+              6
+            ],
+            "frame": 1257,
+            "nativeTicks": 91301842,
+            "emulatorCalls": 1836,
+            "advancedCartridge": true,
+            "canvasSha256": "ffcbe43925a3ef71397c98d3d01cedc7054caa0b4b30492fe5f6749033fa8ea6",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "cart",
+              "lift",
+              87,
+              6
+            ],
+            "frame": 1594,
+            "nativeTicks": 114967330,
+            "emulatorCalls": 2241,
+            "advancedCartridge": true,
+            "canvasSha256": "e0a51174304b586c603d9a5132e8aaf73027dc70efa0690b5565a79ccfab3077",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "lift",
+              "crane",
+              98,
+              6
+            ],
+            "frame": 1763,
+            "nativeTicks": 126835186,
+            "emulatorCalls": 2443,
+            "advancedCartridge": true,
+            "canvasSha256": "aa00bb5fa5a4072d65c13b0c360d1538a3eff3fca827436c0f8abaa31bbf1d5b",
+            "idleRafs": 12,
+            "sharedFrame": true
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              98,
+              2
+            ],
+            "frame": 1763,
+            "nativeTicks": 126835186,
+            "emulatorCalls": 2443,
+            "advancedCartridge": false,
+            "canvasSha256": "aa00bb5fa5a4072d65c13b0c360d1538a3eff3fca827436c0f8abaa31bbf1d5b",
+            "idleRafs": 12,
+            "sharedFrame": true
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              101,
+              2
+            ],
+            "frame": 1810,
+            "nativeTicks": 130135714,
+            "emulatorCalls": 2499,
+            "advancedCartridge": true,
+            "canvasSha256": "0151dc4ed8302248cfec62fa998ec4508819cc02c9c16b07a9d975ab7c78f09e",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "crane",
+              "truck",
+              104,
+              2
+            ],
+            "frame": 1856,
+            "nativeTicks": 133366018,
+            "emulatorCalls": 2554,
+            "advancedCartridge": true,
+            "canvasSha256": "a9404352828f875b5c03c8996e4d77d0a9cb9a18e6a9599b74b2e23b589bddc2",
+            "idleRafs": 12,
+            "sharedFrame": false
+          },
+          {
+            "edge": [
+              "truck",
+              "sale",
+              109,
+              6
+            ],
+            "frame": 1934,
+            "nativeTicks": 138843490,
+            "emulatorCalls": 2647,
+            "advancedCartridge": true,
+            "canvasSha256": "6f15220bc101bc079cf46bfd29310f18086137f648ea1eaaee3e891d4f657483",
+            "idleRafs": 12,
+            "sharedFrame": false
+          }
+        ]
+      },
+      "paidSale": {
+        "tier": 1,
+        "shipmentQuantity": 6,
+        "shipmentRevenue": 30,
+        "unitPrice": 5,
+        "tick": 313,
+        "quantity": 6,
+        "quantityMax": 6,
+        "revenue": 30,
+        "revenueMax": 30
+      },
+      "assetSha256": {
+        "oreMarkers": "82378dd0fe7e980feb7a34f04b66406fc4718a177a2be368bb5c83a03c6e3bd9",
+        "previewService": "7cbd2f16ef9c38bb2e1ec2c4d09674feed3d5e6396fd5ef0f2539d28e72f5b51",
+        "browserHost": "82ab1c496a8564cb708e81f10eea6b2df798eb4bd33fe80fb9cc4eb46f48fe72"
+      }
+    }
+  ]
+}

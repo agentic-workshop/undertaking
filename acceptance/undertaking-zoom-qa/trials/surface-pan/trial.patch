@@ -1,0 +1,370 @@
+--- a/mine/src/hal.c
++++ b/mine/src/hal.c
+@@ -31,6 +31,9 @@
+ static PanelRow panel_rows[PANEL_ROWS];
+ static ZoomCell zoom_cells[HAL_ZOOM_OVERLAP_MAX];
+ static uint8_t staged_panel_rows, staged_overlap;
++static const ZoomMapRow *staged_sky;
++static const ZoomMapRow *volatile pending_sky;
++static uint8_t sky_first_column, sky_first_row, sky_width;
+ volatile uint8_t mine_panel_rows_pending;
+ volatile uint8_t mine_window_y;
+ volatile uint8_t mine_panel_phase;
+@@ -214,6 +217,22 @@
+     }
+ }
+ 
++static void paint_zoom_sky_rows(void)
++{
++    const ZoomMapRow *row = pending_sky;
++    uint8_t x = ((next_scroll_x >> 3u) + sky_first_column) & MAP_MASK;
++    uint8_t y = sky_first_row;
++
++    /* Paint from top to bottom so each row is ready ahead of its first
++     * scanline. This keeps the old geometry intact until the camera latch. */
++    for (; y < ZOOM_SKY_ROWS; ++y, ++row) {
++        VBK_REG = 1u;
++        paint_bg_plane(x, y, sky_width, row->attrs + sky_first_column);
++        VBK_REG = 0u;
++        paint_bg_plane(x, y, sky_width, row->tiles + sky_first_column);
++    }
++}
++
+ static void latch_view_registers(void)
+ {
+     uint8_t lcdc = LCDC_REG;
+@@ -252,12 +271,13 @@
+     if (detail) present_sky(next_scroll_row);
+     /* A full panel commit can extend into the visible sky. LCD interrupts
+      * only touch palette registers and can run between those tilemap writes. */
+-    if (mine_panel_rows_pending && sky_next_band < HAL_SKY_BANDS && (LCDC_REG & 0x80u)) {
++    if ((mine_panel_rows_pending || pending_sky) && sky_next_band < HAL_SKY_BANDS && (LCDC_REG & 0x80u)) {
+         interrupt_mask = IE_REG;
+         IE_REG = interrupt_mask & LCD_IFLAG;
+         enable_interrupts();
+     }
+ #endif
++    if (pending_sky) paint_zoom_sky_rows();
+     if (mine_panel_rows_pending) {
+         if (next_view_type == LEGACY_VIEW) {
+             paint_panel_plane(1u);
+@@ -275,6 +295,7 @@
+     mine_panel_phase = next_panel_phase;
+     mine_panel_rows_pending = 0;
+     overlap_pending = 0;
++    pending_sky = NULL;
+     mine_view_serial = next_view_serial;
+     mine_view_pending = 0;
+ #ifndef MINE_HOST
+@@ -519,13 +540,23 @@
+ 
+ uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
+ {
++    if (staged_sky && y < ZOOM_SKY_ROWS) return 1u;
+     return hal_zoom_queue_span(x, y, 1u, &tile, &attr);
+ }
+ 
++void hal_zoom_stage_sky(const ZoomMapRow *rows, int8_t dx, uint8_t first_y)
++{
++    staged_sky = rows;
++    sky_first_row = first_y;
++    sky_first_column = dx < 0 ? -dx : 0u;
++    sky_width = ZOOM_FIELD_COLS - (dx < 0 ? -dx : dx);
++}
++
+ void hal_zoom_discard(void)
+ {
+     staged_overlap = 0;
+     staged_panel_rows = 0;
++    staged_sky = NULL;
+ }
+ 
+ /* Publish camera, HUD offset, panel, objects and telemetry as one view. */
+@@ -542,8 +573,10 @@
+         next_view_serial = serial;
+         mine_panel_rows_pending = staged_panel_rows;
+         overlap_pending = staged_overlap;
++        pending_sky = staged_sky;
+         staged_panel_rows = 0;
+         staged_overlap = 0;
++        staged_sky = NULL;
+         mine_view_pending = 1u;
+ #ifndef MINE_HOST
+         if (type == ZOOM_TRANSITION) {
+--- a/mine/src/hal.h
++++ b/mine/src/hal.h
+@@ -1,6 +1,7 @@
+ #ifndef MINE_HAL_H
+ #define MINE_HAL_H
+ #include <stdint.h>
++#include "zoom_projection.h"
+ 
+ void hal_boot(void);
+ /* Blank the display at VBlank and return whether it was enabled. */
+@@ -50,6 +51,9 @@
+ uint8_t hal_zoom_queue_span(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
+                            const uint8_t *attrs);
+ uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
++/* Stage retained sky rows for a large relief update with no visible panel.
++ * Keep the rows intact until the view's VBlank. */
++void hal_zoom_stage_sky(const ZoomMapRow *rows, int8_t dx, uint8_t first_y);
+ void hal_zoom_discard(void);
+ /* Visible terrain changes use the overlap queue. */
+ void hal_zoom_view(uint8_t scroll_x_px, uint8_t scroll_y_px, uint8_t window_y,
+--- a/mine/src/zoom_projection.h
++++ b/mine/src/zoom_projection.h
+@@ -13,6 +13,7 @@
+     ZOOM_FIELD_ROWS = 16,
+     ZOOM_FIELD_WIDTH = ZOOM_FIELD_COLS * ZOOM_TILE_PIXELS,
+     ZOOM_FIELD_HEIGHT = ZOOM_FIELD_ROWS * ZOOM_TILE_PIXELS,
++    ZOOM_SKY_ROWS = (WORLD_SURFACE_Y + 1u) * ZOOM_CELL_TILES,
+     ZOOM_RING_MASK = 31u,
+     ZOOM_DETAIL_MAX_X = WORLD_W * ZOOM_CELL_TILES - ZOOM_FIELD_COLS,
+     ZOOM_DETAIL_MAX_Y = WORLD_H * ZOOM_CELL_TILES - ZOOM_FIELD_ROWS
+@@ -26,6 +27,12 @@
+     uint8_t first, count; /* Inclusive first screen column and span length. */
+ } ZoomSpan;
+ 
++typedef struct {
++    uint8_t tiles[ZOOM_FIELD_COLS];
++    uint8_t attrs[ZOOM_FIELD_COLS];
++    uint8_t revision;
++} ZoomMapRow;
++
+ /* An ordinary pan may enter cells on both axes without overwriting any
+  * physical ring slots used by the currently displayed geographic viewport. */
+ uint8_t zoom_is_small_pan(const ZoomCamera *prior, const ZoomCamera *next);
+--- a/mine/src/zoom_render.c
++++ b/mine/src/zoom_render.c
+@@ -13,7 +13,6 @@
+ 
+ enum {
+     BUILD_ROWS = 4u,
+-    SKY_ROWS = (WORLD_SURFACE_Y + 1u) * ZOOM_CELL_TILES,
+     PALETTE_MASK = 7u,
+     BG_FLIP_X = 0x20u,
+     BG_FLIP_Y = 0x40u,
+@@ -32,12 +31,6 @@
+ #define OBJ_LAYOUT_ADDRESS 0xd9d8u
+ 
+ typedef struct {
+-    uint8_t tiles[ZOOM_FIELD_COLS];
+-    uint8_t attrs[ZOOM_FIELD_COLS];
+-    uint8_t revision;
+-} ZoomMapRow;
+-
+-typedef struct {
+     uint8_t low, marked_high;
+ } ZoomObjectPattern;
+ 
+@@ -251,7 +244,7 @@
+     uint8_t sub_x = tile_x - world_x * ZOOM_CELL_TILES;
+     uint8_t i = span->first, end = i + span->count;
+     ZoomTile surface[ZOOM_FIELD_COLS];
+-    uint8_t sky = tile_y < SKY_ROWS;
++    uint8_t sky = tile_y < ZOOM_SKY_ROWS;
+     uint8_t masked = panel && (uint8_t)(tile_y - request->y - panel->y) < panel->height;
+ 
+     if (sky) {
+@@ -320,7 +313,7 @@
+                                   uint8_t tile_y, const ZoomSpan *span,
+                                   const ZoomMapRoles *roles, uint8_t sub_y)
+ {
+-    if (tile_y >= SKY_ROWS) return fill_geology_span(row, request, span, roles, sub_y);
++    if (tile_y >= ZOOM_SKY_ROWS) return fill_geology_span(row, request, span, roles, sub_y);
+     return fill_detail_span(row, request, tile_y, span, roles, sub_y, NULL, 0, NULL);
+ }
+ 
+@@ -364,7 +357,7 @@
+             world_y = cell_index[tile_y];
+             if (next_rows[row].revision != world_row_revision(world_y) ||
+                 lift_change(building.lift_y, request->lift_y, world_y) ||
+-                (sky_changed && tile_y < SKY_ROWS) ||
++                (sky_changed && tile_y < ZOOM_SKY_ROWS) ||
+                 (fox_changed && world_y >= WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET)) {
+                 building_row = row;
+                 break;
+@@ -438,12 +431,15 @@
+         !zoom_is_small_pan(&prior, &camera) ||
+         (panel->height && (shift || dy))) return ZOOM_MAP_NEEDS_TRANSITION;
+ 
+-    sky_changed = request->y < SKY_ROWS && surface_change(&visible, request);
++    sky_changed = request->y < ZOOM_SKY_ROWS && surface_change(&visible, request);
+     if (sky_changed && dy) {
+         const ZoomMapRoles *floor = &role_cache[WORLD_SURFACE_Y & ROLE_MASK];
+         if (floor->world_y != WORLD_SURFACE_Y || floor->revision != world_row_revision(WORLD_SURFACE_Y))
+             floor = NULL;
+-        if (zoom_surface_relief_overflow(&visible, request, floor)) return ZOOM_MAP_NEEDS_TRANSITION;
++        if (zoom_surface_relief_overflow(&visible, request, floor)) {
++            uint8_t first_y = request->y > visible.y ? request->y : visible.y;
++            hal_zoom_stage_sky(&next_rows[first_y - request->y], shift, first_y);
++        }
+     }
+     fox_changed = visible.foxfire != request->foxfire &&
+                   request->y + ZOOM_FIELD_ROWS > (WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET) * ZOOM_CELL_TILES;
+@@ -490,7 +486,7 @@
+             write_span(next, request, row, &screen_span);
+         } else {
+             const ZoomMapRow *old = &old_rows[old_row];
+-            if (sky_changed && tile_y < SKY_ROWS) {
++            if (sky_changed && tile_y < ZOOM_SKY_ROWS) {
+                 dirty.first = column;
+                 dirty.count = retained;
+                 if (!fill_detail_span(next, request, tile_y, &dirty, roles, sub_y, old, shift, panel)) goto hide;
+--- a/mine/tests/probes/zoom_render.c
++++ b/mine/tests/probes/zoom_render.c
+@@ -53,6 +53,8 @@
+ static uint8_t did_capture;
+ static MapSpan overlap[HAL_ZOOM_OVERLAP_MAX], panel_rows[PANEL_ROWS];
+ static unsigned overlap_count, panel_count;
++static const ZoomMapRow *sky_rows;
++static uint8_t sky_first_column, sky_first_row, sky_width;
+ static unsigned queued_peak, rejected, discarded, bank1_uploads;
+ static uint8_t span_writes[MAP_SIDE][MAP_SIDE];
+ static uint8_t roles[WORLD_H][WORLD_W], attributes[WORLD_H][WORLD_W], revisions[WORLD_H];
+@@ -142,6 +144,7 @@
+ uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t id, uint8_t attr)
+ {
+     assert(visible && !pending);
++    if (sky_rows && y < ZOOM_SKY_ROWS) return 1u;
+     if (overlap_count == HAL_ZOOM_OVERLAP_MAX) {
+         ++rejected;
+         return 0;
+@@ -153,10 +156,20 @@
+     return 1;
+ }
+ 
++void hal_zoom_stage_sky(const ZoomMapRow *rows, int8_t dx, uint8_t first_y)
++{
++    assert(visible && !pending && !panel_phase);
++    sky_rows = rows;
++    sky_first_row = first_y;
++    sky_first_column = dx < 0 ? -dx : 0u;
++    sky_width = ZOOM_FIELD_COLS - (dx < 0 ? -dx : dx);
++}
++
+ void hal_zoom_discard(void)
+ {
+     assert(!pending);
+     overlap_count = panel_count = 0;
++    sky_rows = NULL;
+     ++discarded;
+ }
+ 
+@@ -190,6 +203,17 @@
+ {
+     assert(pending && (!overlap_count || next_visible));
+     for (unsigned i = 0; i < overlap_count; ++i) apply_span(&overlap[i]);
++    if (sky_rows) {
++        assert(next_visible && !next_panel_phase);
++        unsigned y = sky_first_row;
++        for (const ZoomMapRow *row = sky_rows; y < ZOOM_SKY_ROWS; ++y, ++row) {
++            MapSpan span;
++            save_span(&span, ring_coordinate(next_x / ZOOM_TILE_PIXELS + sky_first_column), y,
++                      sky_width, row->tiles + sky_first_column, row->attrs + sky_first_column);
++            apply_span(&span);
++        }
++        sky_rows = NULL;
++    }
+     for (unsigned i = 0; i < panel_count; ++i) apply_span(&panel_rows[i]);
+     if (!next_visible) memset(oam, 0, sizeof oam);
+     if (next_visible && oam_held) memcpy(oam, staged_oam, sizeof oam);
+@@ -908,7 +932,7 @@
+     hide();
+ }
+ 
+-static void surface_overflow_skips_partial_transfer(void)
++static void surface_overflow_keeps_coherent_view(void)
+ {
+     ZoomMapRequest request = {21, 5, 12, 8, 0, 0, 0};
+     const ZoomMapRequest next = {21, 3, 12, 8, 0, 0, 0};
+@@ -921,11 +945,15 @@
+ 
+     /* The retained sky alone fits, but the ridge on the floor row also changes. */
+     assert(!zoom_surface_relief_overflow(&request, &next, NULL));
+-    assert(update(&next, &no_panel) == ZOOM_MAP_NEEDS_TRANSITION);
+-    assert(!ring_writes() && !overlap_count);
++    assert(update(&next, &no_panel) == ZOOM_MAP_READY);
++    assert(sky_rows && !overlap_count);
+     assert_unchanged(&previous);
+-    hide();
+-    rebuild(&next);
++    present(&next, &no_panel);
++    read_frame(&previous);
++    assert(update(&request, &no_panel) == ZOOM_MAP_READY);
++    assert(sky_rows && !overlap_count);
++    assert_unchanged(&previous);
++    present(&request, &no_panel);
+     hide();
+ }
+ 
+@@ -941,7 +969,7 @@
+     active_dynamics();
+     object_pressure();
+     reuse_compact_frame();
+-    surface_overflow_skips_partial_transfer();
++    surface_overflow_keeps_coherent_view();
+     printf("zoom renderer fixture passed (%u latches, %u overlap cells, %u bank-1 uploads)\n",
+            latched, queued_peak, bank1_uploads);
+     return 0;
+--- a/acceptance/undertaking-zoom-qa/refresh/probe.py
++++ b/acceptance/undertaking-zoom-qa/refresh/probe.py
+@@ -37,8 +37,9 @@
+ 
+ 
+ class Playback(ZoomStress):
+-    def __init__(self, rom, out):
++    def __init__(self, rom, out, run_baseline_diagnostic):
+         super().__init__(rom, out)
++        self.run_baseline_diagnostic = run_baseline_diagnostic
+         self.results = {}
+         self.sample_frames = {}
+         self.reticle_pattern = None
+@@ -289,7 +290,8 @@
+     replay.field_position(4, 6)
+     west_pan_checkpoint = replay.checkpoint()
+     replay.press("detail-west-surface-down", "down", expected=lambda row: row["reticle_site"] == [4, 7])
+-    repeat_west_pan_with_diagnostic(replay, west_pan_checkpoint)
++    if replay.run_baseline_diagnostic:
++        repeat_west_pan_with_diagnostic(replay, west_pan_checkpoint)
+     replay.field_position(10, 4)
+     replay.trial("detail-down-held", [(("down",), 100), ((), 12)])
+     replay.field_position(10, 4)
+@@ -440,22 +442,25 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--rom", type=Path, default=ROM)
++    parser.add_argument("--expected-sha256", default=IDENTITY[0])
++    parser.add_argument("--expected-noi-sha256", default=IDENTITY[1])
+     parser.add_argument("--out", type=Path, required=True)
+     parser.add_argument("--mode", choices=("light", "loaded", "both"), default="both")
+     args = parser.parse_args()
+     rom = args.rom.resolve()
+-    require((digest(rom), digest(rom.with_suffix(".noi"))) == IDENTITY, "ROM or symbols differ from the flashed build")
++    identity = args.expected_sha256, args.expected_noi_sha256
++    require((digest(rom), digest(rom.with_suffix(".noi"))) == identity, "ROM or symbols differ from the expected build")
+     args.out.mkdir(parents=True, exist_ok=True)
+     for lane, route in (("light", light_routes), ("loaded", loaded_routes)):
+         if args.mode not in (lane, "both"):
+             continue
+-        replay = Playback(rom, args.out)
++        replay = Playback(rom, args.out, run_baseline_diagnostic=identity == IDENTITY)
+         try:
+             route(replay)
+             cases = {name: value for name, value in replay.results.items() if "frames" in value}
+             report = {name: summarize(name, case) for name, case in cases.items()}
+             write_trace(args.out / f"{lane}-frames.json.gz",
+-                        {"rom_sha256": IDENTITY[0], "noi_sha256": IDENTITY[1], "pyboy": version("pyboy"),
++                        {"rom_sha256": identity[0], "noi_sha256": identity[1], "pyboy": version("pyboy"),
+                          "probe_source_sha256": {path.name: digest(path) for path in (
+                              Path(__file__), REPLAY / "native.py", REPLAY / "zoom_pad.py",
+                              REPLAY / "zoom_stress.py", REPLAY / "stress.py", REPLAY / "animation.py")},
+@@ -484,7 +489,7 @@
+             print(f"{lane} recorded {len(cases)} cases")
+         finally:
+             replay.boy.stop(save=False)
+-    require((digest(rom), digest(rom.with_suffix(".noi"))) == IDENTITY, "ROM or symbols changed during replay")
++    require((digest(rom), digest(rom.with_suffix(".noi"))) == identity, "ROM or symbols changed during replay")
+ 
+ 
+ if __name__ == "__main__":

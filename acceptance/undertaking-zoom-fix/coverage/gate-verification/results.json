@@ -1,0 +1,223 @@
+{
+  "defence-short-flight-mutation": {
+    "after": "machine->timer = SHOT_FLIGHT_TICKS - 1u;",
+    "before": "machine->timer = SHOT_FLIGHT_TICKS;",
+    "source": "src/sim_combat.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/defence-short-flight-mutation/build/coverage/executables/00_defence_fx_test",
+      "passed": false
+    }
+  },
+  "input_sha256": {
+    "src/art_assets.c": "e4277148ddcb527b8f67d939e964012756189d01ba2e3e5d87722dae099a61ff",
+    "src/art_assets.h": "9ba7c95d28b36aef85e3743abe3875c10d2ee266396097ce7e341a7301d0fafd",
+    "src/banking.h": "8226cffcddb60d7c54293f8f40211aa0209724f4ae5c9535b4a44651d5b487b6",
+    "src/book.c": "c0f2ac2d96e013d1c34abb1a790ad3215ff199e103eada2880ca3b0acb446139",
+    "src/book.h": "300cbba514d16ad8104ec5d876cc0872ff3cc3c7c6848a1ea523b86f17129c8b",
+    "src/fsm.c": "987a573f94c43ca69b0ee62a7096ed2cd972da2bda9a48002aae9dedeaa663b4",
+    "src/fsm.def": "2fc4bd8bbd90e1f3dfe4ddb58beffbad4f9c3e7a6fa12c4286aeadad3bb6dd70",
+    "src/fsm.h": "5b649a4f28c642870897b153c5b148a107815073003ca273a865252cda48597f",
+    "src/game.c": "53d1c56923cc45d4349da5f2d9bd3e38041c56dff65d87da9e3c5f5e6ce9b0a5",
+    "src/game.h": "50a03b3201bede0099bfe8bcb7d741c87aa1876ee0d42cf9ccab7a77de734adb",
+    "src/hal.c": "868e13ac8b93c208537da91e1e58f2087f6a5b6611c59ca4521be398d7a50aac",
+    "src/hal.h": "b3ebff151352d85bd4139336e9b702f4e041efda63c152df6d8878579a887f08",
+    "src/hud.c": "841f652ce43d6297b484c243d4cb69fba2a2f23b3845e85a8536c34ed49a5b71",
+    "src/hud.h": "d4d89c0b905c1675af87667be0b4f5a135561e7380ad370f503c7628febd7224",
+    "src/hud_ink.c": "f48f193ea9abfbf1922cb179f6f14f7d23e83db21a6d8aaef873ec535862dee6",
+    "src/main.c": "a34cc68612c7750d62c4c435492bafe74d8a2955624b2df967a7dd6a623654dc",
+    "src/minerals.h": "cbc9409d38752444f8f5c91e7353272def0a0c0b096cba190512bd53d9413159",
+    "src/placement.c": "796fabaaa2e89eaa8b696b5989a56744372173496467185915aa8e93e1c6fcfa",
+    "src/render.c": "5a9f046786924c9c15b51c164b8c18e38d9d44e2d8b09cb90397496f6357bdae",
+    "src/render.h": "4e2afde21fb0e2ded755aa69a4074e53bb25aa59d5c7f23e2471acafe67df5b8",
+    "src/settlement.c": "4f935d10e9e135130bb8ff52b919f6f4d4b9173cf256905cc42d0ec11b9b242a",
+    "src/settlement.h": "9912f84226bd81feb537e03ab144de76ceba2c6fd95c859a1a4aded4a8f928c8",
+    "src/settlement_art.c": "5a8cf8b28554d014fd53b01d1fe8f8b2bd8892cdc3c4774025b5a2ed3667c15b",
+    "src/settlement_art.h": "b1adcc71c42d9292185df2c08c3963138174118d54ba811a2bdd4cbb46f6b658",
+    "src/sim.c": "e736f621bcb3824dd25a35644df6ae065b54347a6e3c1c5ba29defad56baebc1",
+    "src/sim.h": "e27e93b18c8066f0406dc1711f3e9decb68af0f4ad67dcafa698961ee03bfd3d",
+    "src/sim_combat.c": "ce931d30c476e095c251f96ccd6a71f0be5deccf8c23fa04a2935637f12f726a",
+    "src/sim_freight.c": "93bfb3ed215af805baf13d57658b83c6ead913936c548538cd95dc5285b4ca29",
+    "src/sim_internal.h": "2464c5012508f2da0c072133416172efaefcd52bec0c52b8c5bd762694595e3a",
+    "src/sim_research.c": "4a702e6c048fd4fe92b5339fdadba1f914c79b0fcae5f9648a0c69d39ae6dca6",
+    "src/title.c": "6696ef8a48671c04a9287d82cac381fea5343bdba7919ae23d70aafcf8574243",
+    "src/title.h": "11cd58e976acec6275171c8810c4ed17380bba8b97066185a0c50af26978c6aa",
+    "src/title_art.c": "4d17d41015b7d543816682ff0a8e139c8ef156196f88fae6074d211703ab1401",
+    "src/title_art.h": "d9da3c4ca2e3795f35f6544daca85b9b51554cd615b4238e91f354fa538f7400",
+    "src/ui.c": "2213ca3a1d8e80aca3d5b8b7747b33495f84d85b00ec79163eb8310e325ac42b",
+    "src/ui.h": "0d524942afd6386f892e12b3ba66150dde78fd3c3ac006104a9f36029f5cb10e",
+    "src/wildlife.c": "c6dcc43621cabac453fad4f40079db451a25923727f5df156fcc66c83f82ebac",
+    "src/wildlife.h": "cde72d17bab8d0ca9ff42ec0b97f35b2ea8b92607f2680320efa0d2c75709661",
+    "src/world.c": "e3062019945478d707e33b2984d7ca3a65c4036c86319192c23319a9d1015895",
+    "src/world.h": "46a56e3853720f7b4a15c1312703e1d38b128c16f45cf2b6677653ad234b1d41",
+    "src/world_internal.h": "aa7697ed28e8d2d848b0dcab6cb20bb19d04c4c770d65ee53eff76bbf7756ae4",
+    "src/world_ore.c": "983d5feb7470820f66f0db7e603991585b4204b79e4620e6a8b67c431748127e",
+    "src/world_sites.c": "f58db1c36b8168c23560d624825ea771ff3f663955b491bbce19356ec6d0d7b0",
+    "src/zoom_assets.c": "103ce11a75b38e46ffcb7fe69d22054867118a34bc49036ef3e10bebf3e01cec",
+    "src/zoom_assets.h": "51be48abc38e85882ea7eff04b8773e798a0e6750df384583541591b394d834d",
+    "src/zoom_controls.c": "695ca9500277e2d9a9e332e14516bdab0e68deaef5a0f402e527f2a287c2571c",
+    "src/zoom_controls.h": "91146e05680ecc5f8520829075db8fc0e538c4a28461fcd34db06c275e843a16",
+    "src/zoom_freight.c": "404ba055df8efd696b3f434ced5cb6dbbf1ad4e7e7ce1ac04e57105495ee0823",
+    "src/zoom_fsm.def": "2271d6a1a5d7beb75bd43a6f196e1a5852990c915d3a099b41bc4caa9fb3600d",
+    "src/zoom_objects.c": "7c525eecece1d5a1af60bac91e449472867557626cd3686864922c56ea224ea9",
+    "src/zoom_objects.h": "224c0e9b9f2d747ed08238fce26027fa3249897344272e6f0809b207357d6d8e",
+    "src/zoom_patterns_a.c": "f9b7535e8ec4c5479a9ecf82da9f46de91702e343e193348926b8c4b7955023e",
+    "src/zoom_patterns_b.c": "3abf656b049ddc9b0406319fc1479d9dfd2bc86f0357bb351a6ee68aac82e505",
+    "src/zoom_patterns_c.c": "120ee87e041abc5fbaa9dbadd3aa02c83c9b038bed17988de6e47c628694852b",
+    "src/zoom_projection.c": "aa8ebe0b93be8b600668dafb26532645fa8fc2c393934afb869bec3d2a7ec5fb",
+    "src/zoom_projection.h": "15b9f94694ef2af8bff2cc34f79ea4a1e58d4fe63e221f492b3f3d75344f3504",
+    "src/zoom_render.c": "8fe94d0202f2625445dcd3d2c9e6c48f7b070e5b05d449cdf70913a40b085fb6",
+    "src/zoom_render.h": "5d61cd74fdb1204d1814ebb066379ca6ea50476750f613f6e4a3c730d051ecb3",
+    "tests/combat_test.c": "76fd5e75c17128f848a75d6179218566d3272f092656a13dd278287d53fc4ee5",
+    "tests/defence_fx_test.c": "a065c7095451489780c9e8f446699f79821aefa19f124e09053e10ebb90b7b1a",
+    "tests/fsm_test.c": "47540987fa401a9adce1287b4e70717f35e961a5681cd7a534a0c81dfe43805a",
+    "tests/host/fake_gbdk.c": "278ea2ed7e6a6b5e42937f9128ab70c345d4f5e4df2e462fee71a7a35958fe5b",
+    "tests/host/fake_gbdk.h": "137584424b8e9882004a8cf5fd4017cffe004a059eba672086230081d8a911b8",
+    "tests/host/gb/cgb.h": "81788ddcf3fa89c1c46221cf965c6de39ef482734e8590d2eaea7c9d61df7229",
+    "tests/host/gb/gb.h": "e50652ec3b31d925171b310c4beeec1fda57fcb54d074d3b59753afd59cfd932",
+    "tests/host/hal_test.c": "0a46d6a019d7e8b19711502b17cbef3067ec2a3da427e9f5585e56fb5ed15ef2",
+    "tests/host/panel_model_test.c": "e8e85113fd20e663e54933793544bb1cd086f2a230be54011cbe1932d726e36d",
+    "tests/host/zoom_atlas_test.c": "28cd8da21bd6859ed2b2476d4b4bab9ea6f93d766d10ce663acf5500cf30f194",
+    "tests/host/zoom_projection_test.c": "29084538708b0b6405a5eddeb1f5edd62101211a99e62990b252578b64088228",
+    "tests/minerals_test.c": "03cc5914bf9252e0dd6ef178fa990246dc0642d359d019d450a99eec415a9bb5",
+    "tests/placement_test.c": "c16b1313657cdc10cd7aa200c37455f36e82fcd57ef31de1d44de4a9690a82db",
+    "tests/render_test.c": "b1ba6fad0fbc5495f521403d06357503b9d50674b183fe7ab160c319a9262c87",
+    "tests/research_test.c": "f63d4ed89c527cf4fba750b44c527469b2c3570a73aa2e6451cc88bfd52283c0",
+    "tests/scenarios/deep_exchange_test.c": "1bf19dfb5554b60b5354056bdb4d67bff1cf1fb82f72c7fe1c6ccc91d3a0c9cf",
+    "tests/scenarios/development_test.c": "5da1a5d4386e835a94e38a0833d6b344c64056f913396d18428b16c18f8a6f55",
+    "tests/scenarios/drill_recovery_test.c": "99997c8a73b919f392660882864e7435ad7a768abea55e6cc13f5d4917af0846",
+    "tests/scenarios/drill_retirement_test.c": "b723b4415f4ddc6d147af30d1c13c4cabf2df67a64b7b8856ac782f46a3785dc",
+    "tests/scenarios/economy_paths_test.c": "6857b619d30f027af78b6dabbe9fe3234ef0261835104ca174b0b050a7c96cd4",
+    "tests/scenarios/free_tunnels_test.c": "3139c0d3b4739fdbb962b6e6696db792a80773def45580cd02d2671d24febe78",
+    "tests/scenarios/interruption_test.c": "ecc23111f967095e38269c2925802e438fb8a43c29f04f0ff4e0d6e5a69d52fa",
+    "tests/scenarios/scenario_checks.h": "73f0d10511047c0b1be03e9f14bc0c91afed65b14dad4ac0c40565e99ca0b7e0",
+    "tests/scenarios/shared_freight_test.c": "d778244b0648869a1c7e08b9c7ab8f41afd7290125add6daadc564c5e883399a",
+    "tests/scenarios/shared_rail_test.c": "d0d57b369608574dd2bc115861f98f95d783085081cce1a02abd64fb74218cb6",
+    "tests/scenarios/traffic_stress_test.c": "be6bf3feaf42abb118940aaa5d61591f239246bcc1d7d6a6981af3bb3f054f58",
+    "tests/scenarios/zoom_flow_test.c": "fb3e5efc391daf6ffd3f49bf5a49554e78c21163330e4ad08354872c9f4821b7",
+    "tests/settlement_test.c": "0faa933565cfc0c176d94035b0eee01b2b01f496beb60884a9090226f3ab0e1f",
+    "tests/sim_test.c": "c8cfe4fc9ebdca271fd4e0729dc966637713813f83ca9a34ec3e3c30705306c6",
+    "tests/title_test.c": "d6328af45a1a33bfa50db972cb7e7fc8c36ca81346b18e1f5d7673969b188f51",
+    "tests/ui_test.c": "47e1f1eb794a9c5fe3971070cb8d28dddeb9419bede8d1eaffc09aa39ce4c6d2",
+    "tests/world_test.c": "fbf2397778a318c242cfaf0e485ecada906ac6b1f9f4c9e41d2aaa245960359c",
+    "tests/zoom_controls_test.c": "bc2ee15f18c0dafb7098ffa30a626484184970fe63529de2c5a2914621b9a6d4",
+    "tools/coverage/inventory.json": "51073711f1f857fe0f0feaada7c1a96ea8c5811c5688a523e93ca338216fc4d1",
+    "tools/coverage/run.py": "8e0cd0f91392a509c60cf6a3e0bb6b05e1ab2db30891e5d5485e7333d191c120",
+    "tools/coverage/verify.py": "7cb28ae5b207064ff787ab1b4cfda730b531a303879bc88f4d71b07a96cd36f5"
+  },
+  "low-branch-coverage": {
+    "failure": "coverage below 90% (branches: 1/2)",
+    "files": {
+      "src/fixture.c": {
+        "branches": {
+          "count": 2,
+          "covered": 1
+        },
+        "lines": {
+          "count": 1,
+          "covered": 1
+        }
+      }
+    },
+    "passed": false,
+    "threshold_percent": 90,
+    "totals": {
+      "branches": {
+        "count": 2,
+        "covered": 1
+      },
+      "lines": {
+        "count": 1,
+        "covered": 1
+      }
+    }
+  },
+  "low-line-coverage": {
+    "failure": "coverage below 90% (lines: 1/4)",
+    "files": {
+      "src/fixture.c": {
+        "branches": {
+          "count": 2,
+          "covered": 2
+        },
+        "lines": {
+          "count": 4,
+          "covered": 1
+        }
+      }
+    },
+    "passed": false,
+    "threshold_percent": 90,
+    "totals": {
+      "branches": {
+        "count": 2,
+        "covered": 2
+      },
+      "lines": {
+        "count": 4,
+        "covered": 1
+      }
+    }
+  },
+  "missing-runtime": {
+    "failure": "production inventory mismatch (unlisted: [], missing: ['src/fixture.c'])",
+    "passed": false
+  },
+  "panel-skipped-phase-mutation": {
+    "after": "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_EXPAND",
+    "before": "MINE_PANEL_SEED, MINE_PANEL_ADVANCE, MINE_PANEL_UNFOLD",
+    "source": "src/fsm.def",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/panel-skipped-phase-mutation/build/coverage/executables/00_panel_model_test",
+      "passed": false
+    }
+  },
+  "shaft-debit-mutation": {
+    "after": "    if (kind != B_SINK) sim_spend(cost);\n    if (kind == B_ARMOURED_LIFT)",
+    "before": "    sim_spend(cost);\n    if (kind == B_ARMOURED_LIFT)",
+    "source": "src/sim.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/shaft-debit-mutation/build/coverage/executables/00_development_test",
+      "passed": false
+    }
+  },
+  "steam-distribution-mutation": {
+    "after": "if (!mine_sim.steam_service) mine_sim.power |= 0u;",
+    "before": "if (!mine_sim.steam_service) mine_sim.power = 0;",
+    "source": "src/sim.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/steam-distribution-mutation/build/coverage/executables/00_interruption_test",
+      "passed": false
+    }
+  },
+  "title-bypassed-mutation": {
+    "after": "    ui_init();",
+    "before": "    ui_title_init();",
+    "source": "src/game.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/title-bypassed-mutation/build/coverage/executables/00_interruption_test",
+      "passed": false
+    }
+  },
+  "tunnel-missing-roof-mutation": {
+    "after": "if (0u && !rock(world_terrain_cells[y - 2u][x])) {",
+    "before": "if (!rock(world_terrain_cells[y - 2u][x])) {",
+    "source": "src/world.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/tunnel-missing-roof-mutation/build/coverage/executables/00_free_tunnels_test",
+      "passed": false
+    }
+  },
+  "unlisted-runtime": {
+    "failure": "production inventory mismatch (unlisted: ['src/unlisted.c'], missing: [])",
+    "passed": false
+  },
+  "zoom-switch-cash-mutation": {
+    "after": "        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {\n            ((SimState *)sim_state())->cash--;",
+    "before": "        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {",
+    "source": "src/ui.c",
+    "verdict": {
+      "failure": "command exited -6: /private/var/folders/zm/fp_s15yd28bgnd4z84qlr9ym0000gn/T/mine-coverage-guards-t79wq67_/zoom-switch-cash-mutation/build/coverage/executables/00_zoom_flow_test",
+      "passed": false
+    }
+  }
+}

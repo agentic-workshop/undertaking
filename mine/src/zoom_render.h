@@ -29,12 +29,11 @@ typedef struct {
     uint8_t tiles[WORLD_W], attrs[WORLD_W];
 } ZoomMapRoles;
 
-uint8_t zoom_surface_relief_overflow(const ZoomMapRequest *old, const ZoomMapRequest *request,
-                                     const ZoomMapRoles *floor) MINE_BANKED;
 void zoom_map_invalidate(ZoomMapRoles *cache) MINE_BANKED;
 ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *panel,
                               uint8_t field_hidden) MINE_BANKED;
 void zoom_map_retire(void) MINE_BANKED;
+uint8_t zoom_map_refine_relief(void) MINE_BANKED;
 void zoom_map_restore_panel(const PanelBounds *panel) MINE_BANKED;
 uint8_t zoom_freight_sprites(const SimState *sim) MINE_BANKED;
 void zoom_sprites_begin(const ZoomMapRequest *request, const PanelBounds *panel) MINE_BANKED;
@@ -44,10 +43,8 @@ uint8_t zoom_sprite_add_role(int16_t x, int16_t y, uint8_t art, uint8_t role,
 void zoom_sprites_cache_roles(uint8_t *roles) MINE_BANKED;
 void zoom_sprites_cursor_done(void) MINE_BANKED;
 void zoom_sprites_reframe(const PanelBounds *panel, int16_t dx, int16_t dy) MINE_BANKED;
-void zoom_sprites_base(void) MINE_BANKED;
 void zoom_sprites_resume(void) MINE_BANKED;
-void zoom_sprites_expand(uint8_t limit) MINE_BANKED;
-void zoom_sprites_mark_atmosphere(void) MINE_BANKED;
+void zoom_sprites_detail(void) MINE_BANKED;
 void zoom_sprites_present(void) MINE_BANKED;
 
 enum { ART_CABLE_HEAD = 157u, ART_CABLE_EVEN = 158u, ART_CABLE_ODD = 159u };

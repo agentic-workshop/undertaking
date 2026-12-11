@@ -49,6 +49,21 @@ The `undertaking-zoom@r1` build covers the seven packets below. JC requested the
 | [ONO-045](FEATURES/ONO-045-integrate-both-native-views-with-the-undertaking-cartridge.md) | Combined cartridge with Undertaking entry and reading, both field views and matched observers. | ONO-039 and ONO-042 through ONO-044 |
 | [ONO-046](FEATURES/ONO-046-qualify-zoom-visuals-state-equivalence-and-hardware-budgets.md) | Independent exact-ROM checks for visuals, geometry, command and freight equivalence, and timing and memory budgets. | ONO-045 |
 
+The subsequent Player 01 cartridge write is recorded in [ONO-048](FEATURES/ONO-048-flash-the-qualified-undertaking-zoom-build-to-player-01.md). The [programmer receipt](acceptance/undertaking-zoom/hardware/player-01-flash.json) identifies the qualified ROM and the selected device.
+
+### Player 01 feedback on the 3× view
+
+After the ONO-048 write, the operator reported sluggish refresh and visible small and large sprites together. The repair build `undertaking-zoom-fix@r1` contains ONO-050 through ONO-053. Its comparison ROM is the cartridge installed in Player 01. [Native QA findings](acceptance/undertaking-zoom-qa/README.md) · [Build membership](dispatch/build-scopes.json)
+
+| Packet | Work |
+| --- | --- |
+| [ONO-049](FEATURES/ONO-049-audit-3x-refresh-and-sprite-composition-during-play.md) | Replay the field continuously, isolate object and background layers, and review scanout against authored art. |
+| [ONO-050](FEATURES/ONO-050-give-each-3x-mine-object-a-single-stable-sprite.md) | Publish one stable full or compact object silhouette per entity, including during active simulation. |
+| [ONO-051](FEATURES/ONO-051-keep-the-mine-visible-during-continuous-3x-camera-movement.md) | Keep useful terrain visible while moving the camera and measure held-input and mode-switch refresh. |
+| [ONO-052](FEATURES/ONO-052-correct-3x-equipment-silhouettes-and-gameplay-cues.md) | Correct static and animated layer ownership, equipment tier art, and the readability of loaded vehicles and threats. |
+
+[ONO-053](FEATURES/ONO-053-qualify-the-corrected-3x-view-in-motion-and-on-chromatic.md) integrates the three repair lanes and checks the exact replacement ROM on Player 01. The [corrected ROM and qualification results](acceptance/undertaking-zoom-fix/README.md) identify the build for the handheld retest. ONO-012 covers the original first playable.
+
 ## Mine development revision
 
 The emulator-qualified presentation revision, `mine-panels@r1`, delivers [ONO-020](FEATURES/ONO-020-open-centred-brass-framed-menus-in-compact-pixel-type.md). The engraved window opens over the field, the HUD and menus share one font, and the runtime models the reveal. [Opening sequence](acceptance/mine-panels/animation/opening-contact-sheet.png) · [Qualification](acceptance/mine-panels/ONO-020.json)

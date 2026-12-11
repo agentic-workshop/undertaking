@@ -95,6 +95,29 @@ static void test_zoom(void) {
     assert(fake_gbdk.bg_tiles[4][4] == 50u);
 }
 
+static void test_relief_latch(void) {
+    const uint8_t tiles[] = {42u, 43u, 44u, 45u};
+    const uint8_t attrs[] = {3u, 4u, 5u, 6u};
+    fake_gbdk_reset();
+    hal_boot();
+    hal_zoom_view(224u, 40u, 128u, 0u, 1u);
+    hal_enable();
+    hal_panel_row(1u, 9u, 4u, tiles, attrs);
+    assert(!hal_zoom_stage_relief(31u, 10u, 4u, tiles, attrs));
+    hal_zoom_discard();
+    assert(hal_zoom_stage_relief(31u, 10u, 4u, tiles, attrs));
+    assert(hal_zoom_stage_relief(1u, 11u, 2u, tiles, attrs));
+    hal_zoom_view(248u, 64u, 128u, 0u, 2u);
+    assert(!hal_zoom_stage_relief(31u, 10u, 4u, tiles, attrs));
+    assert(SCX_REG == 224u && SCY_REG == 40u && mine_view_serial == 1u);
+    assert(!fake_gbdk.bg_tiles[10][31] && !fake_gbdk.bg_tiles[11][1]);
+    hal_vsync();
+    assert(SCX_REG == 248u && SCY_REG == 64u && mine_view_serial == 2u);
+    assert(fake_gbdk.bg_tiles[10][31] == 42u && fake_gbdk.bg_tiles[10][2] == 45u);
+    assert(fake_gbdk.bg_attributes[10][31] == 3u && fake_gbdk.bg_attributes[10][2] == 6u);
+    assert(fake_gbdk.bg_tiles[11][1] == 42u && !fake_gbdk.bg_tiles[9][1]);
+}
+
 static void test_pan_intent(void) {
     fake_gbdk_reset();
     hal_boot();
@@ -116,11 +139,27 @@ static void test_pan_intent(void) {
     assert(fake_gbdk.sprites[3].x == 148u && fake_gbdk.sprites[3].y == 136u);
     assert(fake_gbdk.sprites[3].tile == 4u && fake_gbdk.sprites[3].prop == 0x68u);
     assert(fake_gbdk.sprites[4].x == 48u && fake_gbdk.sprites[4].y == 64u);
+
+    assert(hal_zoom_queue_cell(3u, 4u, 42u, 3u));
+    hal_zoom_pan_intent(144u, 216u, 0, 4);
+    assert(!mine_view_pending && !fake_gbdk.bg_tiles[4][3]);
+    hal_zoom_view(144u, 240u, 128u, 0u, 12u);
+    hal_vsync();
+    assert(SCY_REG == 240u && fake_gbdk.bg_tiles[4][3] == 42u);
+
+    const uint8_t tile = 43u, attr = 4u;
+    assert(hal_zoom_stage_relief(3u, 5u, 1u, &tile, &attr));
+    hal_zoom_pan_intent(144u, 240u, 0, -4);
+    assert(!mine_view_pending && !fake_gbdk.bg_tiles[5][3]);
+    hal_zoom_view(144u, 216u, 128u, 0u, 13u);
+    hal_vsync();
+    assert(SCY_REG == 216u && fake_gbdk.bg_tiles[5][3] == 43u);
 }
 
 int main(void) {
     test_overview();
     test_zoom();
+    test_relief_latch();
     test_pan_intent();
     return 0;
 }

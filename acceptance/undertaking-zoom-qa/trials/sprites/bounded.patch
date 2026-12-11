@@ -1,0 +1,366 @@
+--- a/mine/src/render.c
++++ b/mine/src/render.c
+@@ -1103,7 +1103,7 @@
+         sprite_count += zoom_freight_sprites(sim);
+         defence_effects(sim, sim->tick & 1u);
+         machine_sprites(sim, sim->tick & 1u);
+-        zoom_sprites_base();
++        zoom_sprites_detail();
+         if (settlement_zoom_sky(sim, ambient_subframe, zoom_origin_y, &disc))
+             hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
+         zoom_sprites_present();
+@@ -1202,8 +1202,6 @@
+             mine_frame_settled = 0u;
+             const SimState *sim = sim_state();
+             zoom_sprites_resume();
+-            zoom_sprites_expand(1u);
+-            zoom_sprites_mark_atmosphere();
+             sprite_count = 0u;
+             smoke_sprites(sim);
+             detail_atmosphere(sim);
+--- a/mine/src/zoom_render.c
++++ b/mine/src/zoom_render.c
+@@ -26,7 +26,8 @@
+     OBJ_SLOTS = 64u,
+     OBJ_PALETTE_BANK = 8u,
+     OBJ_NO_ROLE = 0xffu,
+-    OBJ_COMPACT_LIMIT = 9u
++    OBJ_STAMP_LIMIT = 9u,
++    OBJ_DETAIL_CUES = 4u
+ };
+ 
+ #define OBJ_LAYOUT_ADDRESS 0xd9d8u
+@@ -69,7 +70,7 @@
+ static int16_t object_camera_x, object_camera_y;
+ static PanelBounds object_panel;
+ static uint8_t object_roles[ZOOM_OAM_CAPACITY];
+-static uint8_t object_compacts, object_next_expand, object_atmosphere, object_cursor;
++static uint8_t object_atmosphere, object_cursor;
+ static uint8_t *object_tags;
+ 
+ enum { ROLE_MASK = ZOOM_MAP_ROLE_ROWS - 1u };
+@@ -605,37 +606,29 @@
+     return OBJ_NO_ROLE;
+ }
+ 
+-/* OBJ stamp metadata uses the same palette and flip packing as BG patterns. */
+-static uint8_t object_piece(const ZoomObjPiece *source, uint8_t attr, ZoomObjectPiece *piece)
+-{
+-    uint16_t packed = source->packed;
+-    uint8_t palette = (packed >> 11u) & PALETTE_MASK;
+-    uint8_t slot = object_pattern(packed & BG_PATTERN_MASK);
+-    if (slot == OBJ_NO_ROLE) return 0u;
+-    piece->x = attr & BG_FLIP_X ? 16 - source->x : source->x;
+-    piece->y = attr & BG_FLIP_Y ? 16 - source->y : source->y;
+-    piece->tile = slot;
+-    piece->attr = ((attr & (uint8_t)~PALETTE_MASK) | palette | OBJ_PALETTE_BANK) ^
+-                  ((packed & 0x4000u ? BG_FLIP_X : 0u) | (packed & 0x8000u ? BG_FLIP_Y : 0u));
+-    return 1u;
+-}
+-
+ static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t attr,
+-                         const ZoomObjRole *stamp, const ZoomObject *compact)
++                         const ZoomObjRole *stamp)
+ {
+-    ZoomObjectPiece pieces[OBJ_COMPACT_LIMIT];
++    ZoomObjectPiece pieces[OBJ_STAMP_LIMIT];
+     ZoomObjectStamp staged = { x, y, pieces, 0u };
+     uint8_t i, original_count = mine_zoom_cache.object_budget.count;
+-    for (i = 0u; i < stamp->count && staged.count < OBJ_COMPACT_LIMIT; ++i) {
++    for (i = 0u; i < stamp->count && staged.count < OBJ_STAMP_LIMIT; ++i) {
+         const ZoomObjPiece *candidate = &zoom_obj_pieces[stamp->first + i];
+-        int16_t piece_x = x + (attr & BG_FLIP_X ? 16 - candidate->x : candidate->x);
+-        int16_t piece_y = y + (attr & BG_FLIP_Y ? 16 - candidate->y : candidate->y);
++        uint8_t offset_x = attr & BG_FLIP_X ? 16u - candidate->x : candidate->x;
++        uint8_t offset_y = attr & BG_FLIP_Y ? 16u - candidate->y : candidate->y;
++        int16_t piece_x = x + offset_x, piece_y = y + offset_y;
+         if (piece_x <= -ZOOM_TILE_PIXELS || piece_x >= ZOOM_FIELD_WIDTH ||
+             piece_y <= -ZOOM_TILE_PIXELS || piece_y > ZOOM_FIELD_HEIGHT - ZOOM_TILE_PIXELS) continue;
+-        if (compact && (uint8_t)(piece_x + 15u - compact->x) < 15u &&
+-            (uint8_t)(piece_y + 23u - compact->y) < 15u) continue;
+-        if (!object_piece(candidate, attr, &pieces[staged.count])) return 0u;
+-        ++staged.count;
++        uint16_t packed = candidate->packed;
++        uint8_t slot = object_pattern(packed & BG_PATTERN_MASK);
++        if (slot == OBJ_NO_ROLE) return 0u;
++        /* OBJ stamp metadata uses the same palette and flip packing as BG. */
++        ZoomObjectPiece *piece = &pieces[staged.count++];
++        piece->x = offset_x;
++        piece->y = offset_y;
++        piece->tile = slot;
++        piece->attr = ((attr & (uint8_t)~PALETTE_MASK) | ((packed >> 11u) & PALETTE_MASK) |
++                       OBJ_PALETTE_BANK) ^ ((packed >> 9u) & (BG_FLIP_X | BG_FLIP_Y));
+     }
+     uint8_t count = zoom_object_stamp(&mine_zoom_cache.object_budget, &object_panel,
+                                       &staged, mine_zoom_cache.object_stage);
+@@ -656,7 +649,7 @@
+         y <= -ZOOM_CELL_PIXELS || y >= ZOOM_FIELD_HEIGHT || role == OBJ_NO_ROLE) return 0u;
+     const ZoomObjRole *stamp = &zoom_obj_stamps[role];
+     if (stamp->compact != OBJ_NO_ROLE && art != ART_S_CURSOR) stamp = &zoom_obj_stamps[stamp->compact];
+-    return add_stamp(x, y, art, role, attr, stamp, NULL);
++    return add_stamp(x, y, art, role, attr, stamp);
+ }
+ 
+ uint8_t zoom_sprite_add(int16_t x, int16_t y, uint8_t art, uint8_t attr) MINE_BANKED
+@@ -713,10 +706,11 @@
+     }
+ }
+ 
+-void zoom_sprites_base(void) MINE_BANKED
++static void change_object_lines(const ZoomObject *ob, uint8_t delta)
+ {
+-    object_compacts = object_atmosphere = mine_zoom_cache.object_budget.count;
+-    object_next_expand = 0u;
++    uint8_t end = ob->y - 8u;
++    uint8_t y = ob->y <= 16u ? 0u : ob->y - 16u;
++    while (y < end) mine_zoom_cache.object_budget.scanline[y++] += delta;
+ }
+ 
+ void zoom_sprites_resume(void) MINE_BANKED
+@@ -727,41 +721,50 @@
+     for (i = 0u; i < object_atmosphere; ++i) {
+         mine_zoom_cache.object_patterns[mine_zoom_cache.object_stage[i].tile].marked_high |= object_mark;
+     }
+-    for (; i < budget->count; ++i) {
+-        const ZoomObject *ob = &mine_zoom_cache.object_stage[i];
+-        uint8_t end = ob->y - 8u;
+-        uint8_t y = ob->y <= 16u ? 0u : ob->y - 16u;
+-        while (y < end) --budget->scanline[y++];
+-    }
++    for (; i < budget->count; ++i)
++        change_object_lines(&mine_zoom_cache.object_stage[i], (uint8_t)-1);
+     budget->count = object_atmosphere;
+     hal_hold_sprites();
+ }
+ 
+-void zoom_sprites_expand(uint8_t limit) MINE_BANKED
++void zoom_sprites_detail(void) MINE_BANKED
+ {
+-    while (limit && object_next_expand < object_compacts &&
+-           mine_zoom_cache.object_budget.count < ZOOM_OAM_CAPACITY) {
+-        uint8_t i = object_next_expand++;
+-        uint8_t art = object_tags ? object_tags[i] : mine_zoom_oam_roles[i];
++    ZoomObjectBudget *budget = &mine_zoom_cache.object_budget;
++    ZoomObject *sprites = mine_zoom_cache.object_stage;
++    uint8_t *tags = object_tags ? object_tags : mine_zoom_oam_roles;
++    uint8_t compacts = budget->count;
++    uint8_t i;
++    /* Keep full detail for sparse scenes. Compact art preserves every cue
++     * when a busy view needs its sprite budget for more objects. */
++    if (compacts - object_cursor > OBJ_DETAIL_CUES) {
++        object_atmosphere = compacts;
++        return;
++    }
++    /* All compact cues already have space. Each full stamp may use only the
++     * remaining capacity and the scanlines of the compact cue it replaces. */
++    for (i = object_cursor; i < compacts && budget->count < ZOOM_OAM_CAPACITY; ++i) {
+         uint8_t role = object_roles[i];
+         const ZoomObjRole *stamp = &zoom_obj_stamps[role];
+-        if (stamp->compact == OBJ_NO_ROLE || art == ART_S_CURSOR) continue;
+-        const ZoomObject *small = &mine_zoom_cache.object_stage[i];
++        if (stamp->compact == OBJ_NO_ROLE) continue;
++        ZoomObject *small = &sprites[i];
+         const ZoomObjPiece *base = &zoom_obj_pieces[zoom_obj_stamps[stamp->compact].first];
+-        uint8_t attr = small->attr ^ ((base->packed & 0x4000u ? BG_FLIP_X : 0u) |
+-                                     (base->packed & 0x8000u ? BG_FLIP_Y : 0u));
++        uint8_t attr = small->attr ^ ((base->packed >> 9u) & (BG_FLIP_X | BG_FLIP_Y));
+         int16_t x = (int16_t)small->x - 8 - (attr & BG_FLIP_X ? 16 - base->x : base->x);
+         int16_t y = (int16_t)small->y - 16 - (attr & BG_FLIP_Y ? 16 - base->y : base->y);
+-        add_stamp(x, y, art, role, attr, stamp, small);
+-        --limit;
++        uint8_t art = tags[i];
++        uint8_t first = budget->count;
++        change_object_lines(small, (uint8_t)-1);
++        if (add_stamp(x, y, art, role, attr, stamp)) {
++            *small = sprites[first];
++            --budget->count;
++            sprites[first] = sprites[budget->count];
++        } else {
++            change_object_lines(small, 1u);
++        }
+     }
++    object_atmosphere = budget->count;
+ }
+ 
+-void zoom_sprites_mark_atmosphere(void) MINE_BANKED
+-{
+-    object_atmosphere = mine_zoom_cache.object_budget.count;
+-}
+-
+ void zoom_sprites_present(void) MINE_BANKED
+ {
+     uint8_t count = mine_zoom_cache.object_budget.count;
+--- a/mine/src/zoom_render.h
++++ b/mine/src/zoom_render.h
+@@ -44,10 +44,8 @@
+ void zoom_sprites_cache_roles(uint8_t *roles) MINE_BANKED;
+ void zoom_sprites_cursor_done(void) MINE_BANKED;
+ void zoom_sprites_reframe(const PanelBounds *panel, int16_t dx, int16_t dy) MINE_BANKED;
+-void zoom_sprites_base(void) MINE_BANKED;
+ void zoom_sprites_resume(void) MINE_BANKED;
+-void zoom_sprites_expand(uint8_t limit) MINE_BANKED;
+-void zoom_sprites_mark_atmosphere(void) MINE_BANKED;
++void zoom_sprites_detail(void) MINE_BANKED;
+ void zoom_sprites_present(void) MINE_BANKED;
+ 
+ enum { ART_CABLE_HEAD = 157u, ART_CABLE_EVEN = 158u, ART_CABLE_ODD = 159u };
+--- a/mine/tests/probes/zoom_render.c
++++ b/mine/tests/probes/zoom_render.c
+@@ -782,7 +782,34 @@
+     assert(memcmp(obj_patterns[entry->tile], atlas_pattern(piece->packed & ZOOM_TILE_PATTERN_MASK),
+                   TILE_BYTES) == 0);
+ }
++
++static unsigned assert_full_at(int x, int y, uint8_t art, uint8_t attr)
++{
++    uint8_t flip = (attr ^ zoom_obj_flip[art]) & (FLIP_X | FLIP_Y);
++    const ZoomObjPiece *compact = compact_piece(art);
++    x -= flip & FLIP_X ? 16 - compact->x : compact->x;
++    y -= flip & FLIP_Y ? 16 - compact->y : compact->y;
+ 
++    const ZoomObjRole *full = &zoom_obj_stamps[zoom_obj_roles[art]];
++    for (unsigned i = 0; i < full->count; ++i) {
++        const ZoomObjPiece *piece = &zoom_obj_pieces[full->first + i];
++        unsigned px = x + (flip & FLIP_X ? 16 - piece->x : piece->x) + 8;
++        unsigned py = y + (flip & FLIP_Y ? 16 - piece->y : piece->y) + 16;
++        uint8_t flags = flip | VRAM_BANK | ((piece->packed >> 11) & 7u);
++        if (piece->packed & ZOOM_TILE_FLIP_X) flags ^= FLIP_X;
++        if (piece->packed & ZOOM_TILE_FLIP_Y) flags ^= FLIP_Y;
++        unsigned matches = 0;
++        for (unsigned slot = 0; slot < ZOOM_OAM_CAPACITY && oam[slot].y; ++slot) {
++            const ZoomObject *entry = &oam[slot];
++            const uint8_t *pattern = atlas_pattern(piece->packed & ZOOM_TILE_PATTERN_MASK);
++            matches += entry->x == px && entry->y == py && entry->attr == flags &&
++                       memcmp(obj_patterns[entry->tile], pattern, TILE_BYTES) == 0;
++        }
++        assert(matches == 1);
++    }
++    return full->count;
++}
++
+ static void object_pressure(void)
+ {
+     const uint8_t cues[] = {
+@@ -806,25 +833,21 @@
+     assert(unassigned < sizeof zoom_obj_roles);
+     assert(!add_at(&request, 8, 16, unassigned, ART_O_ICE));
+     unsigned corners = add_at(&request, 8, 16, ART_S_CURSOR, ART_O_ICE);
+-    assert(corners >= 4);
++    assert(corners == 4);
++    zoom_sprites_cursor_done();
+     for (unsigned i = 0; i < sizeof cues; ++i) {
+         assert(add_compact(&request, 32 + i * 16, 24, cues[i], ART_O_BRASS) == 1);
+     }
+     assert(add_compact(&request, 159, 24, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
+     assert(add_compact(&request, -7, -7, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
+     assert(!add_compact(&request, 0, 121, ART_S_TURRET_FIRE_R, ART_O_MINT));
+-    zoom_sprites_base();
+-    zoom_sprites_expand(ZOOM_OAM_CAPACITY);
++    zoom_sprites_detail();
+     zoom_sprites_present();
+     assert(!oam[0].y);
+     present(&request, &no_panel);
+-    assert(assert_oam(&no_panel) > corners + sizeof cues + 2);
+-    for (unsigned i = 0; i < sizeof cues; ++i) {
++    assert(assert_oam(&no_panel) == corners + sizeof cues + 2);
++    for (unsigned i = 0; i < sizeof cues; ++i)
+         assert_compact(corners + i, 32 + i * 16, 24, cues[i], ART_O_BRASS);
+-    }
+-    assert_compact(corners + sizeof cues, 159, 24, ART_S_TURRET_FIRE_R, ART_O_MINT);
+-    assert_compact(corners + sizeof cues + 1, -7, -7, ART_S_CART_LOAD_HIGH, ART_O_BRASS);
+-
+     ZoomObject previous[ZOOM_OAM_CAPACITY];
+     memcpy(previous, oam, sizeof previous);
+     zoom_sprites_begin(&request, &no_panel);
+@@ -837,8 +860,7 @@
+     }
+     assert(!add_compact(&request, 0, 120, ART_S_ARC_PULSE0, ART_O_MINT));
+     assert(!add_at(&request, 24, 112, ART_S_PLUME0, ART_O_BRASS));
+-    zoom_sprites_base();
+-    zoom_sprites_expand(ZOOM_OAM_CAPACITY);
++    zoom_sprites_detail();
+     zoom_sprites_present();
+     assert(memcmp(previous, oam, sizeof previous) == 0);
+     present(&request, &no_panel);
+@@ -858,7 +880,7 @@
+     hide();
+ }
+ 
+-static void reuse_compact_frame(void)
++static void reuse_detail_frame(void)
+ {
+     static uint8_t tags[ZOOM_OAM_CAPACITY];
+     const PanelBounds panel = {4, 4, 4, 3};
+@@ -871,16 +893,23 @@
+     zoom_sprites_cursor_done();
+     assert(add_compact(&request, 40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
+     assert(add_compact(&request, 88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
+-    zoom_sprites_base();
++    zoom_sprites_detail();
+     zoom_sprites_present();
+     present(&request, &no_panel);
++    unsigned base_count = assert_oam(&no_panel);
++    assert(base_count == 4 + assert_full_at(40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) +
++                            assert_full_at(88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT));
+     memcpy(base, oam, sizeof base);
+ 
+     zoom_sprites_reframe(&panel, 0, 0);
+     stage_panel(&request, &panel);
+     present(&request, &panel);
+-    assert(!oam[3].y && !oam[4].y);
+-    assert(memcmp(&oam[5], &base[5], sizeof(ZoomObject)) == 0);
++    assert(!oam[3].y);
++    for (unsigned i = 4; i < base_count; ++i) {
++        if (base[i].x > 32 && base[i].x < 72 && base[i].y > 40 && base[i].y < 64)
++            assert(!oam[i].y);
++        else assert(memcmp(&oam[i], &base[i], sizeof(ZoomObject)) == 0);
++    }
+ 
+     zoom_map_restore_panel(&panel);
+     zoom_sprites_reframe(&no_panel, 24, 24);
+@@ -890,20 +919,30 @@
+         assert(oam[i].tile == base[i].tile && oam[i].attr == base[i].attr);
+     }
+     assert(memcmp(&oam[4], &base[4], sizeof base - 4 * sizeof(ZoomObject)) == 0);
+-    assert(assert_oam(&no_panel) == 6);
++    assert(assert_oam(&no_panel) == base_count);
++    memcpy(base, oam, sizeof base);
+ 
+     zoom_sprites_resume();
+-    zoom_sprites_expand(1);
+-    zoom_sprites_mark_atmosphere();
+     assert(add_at(&request, 40, 8, ART_S_PLUME0, ART_O_SOOT));
+     zoom_sprites_present();
+     present(&request, &no_panel);
+     zoom_sprites_resume();
+-    zoom_sprites_expand(1);
+-    zoom_sprites_mark_atmosphere();
+     zoom_sprites_present();
+     present(&request, &no_panel);
+-    assert(assert_oam(&no_panel) >= 6);
++    assert(assert_oam(&no_panel) == base_count);
++    assert(memcmp(oam, base, sizeof base) == 0);
++
++    zoom_sprites_begin(&request, &no_panel);
++    assert(add_at(&request, 56, 40, ART_S_CURSOR, ART_O_ICE) == 4);
++    zoom_sprites_cursor_done();
++    assert(add_compact(&request, 40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
++    assert(add_compact(&request, 88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
++    zoom_sprites_detail();
++    zoom_sprites_present();
++    present(&request, &no_panel);
++    assert(assert_oam(&no_panel) == base_count);
++    assert_full_at(40, 32, ART_S_CART_LOAD_HIGH, ART_O_BRASS);
++    assert_full_at(88, 32, ART_S_TURRET_FIRE_R, ART_O_MINT);
+     zoom_sprites_cache_roles(NULL);
+     hide();
+ }
+@@ -940,7 +979,7 @@
+     queue_saturation_and_recovery();
+     active_dynamics();
+     object_pressure();
+-    reuse_compact_frame();
++    reuse_detail_frame();
+     surface_overflow_skips_partial_transfer();
+     printf("zoom renderer fixture passed (%u latches, %u overlap cells, %u bank-1 uploads)\n",
+            latched, queued_peak, bank1_uploads);

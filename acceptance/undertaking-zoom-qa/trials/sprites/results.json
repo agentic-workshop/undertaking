@@ -1,0 +1,1193 @@
+{
+  "bounded": {
+    "identity": {
+      "file": "ono-sendai-mine.gbc",
+      "sha256": "cb1a474764a775f2e375eacfef1e92ca79d043a8485cbc4523e1b34e5398cb5a",
+      "noi_sha256": "8e93ab101b02f8b14f97e4a6f8d4fa76a88ed13acc8b19eca37e8a9552f10642"
+    },
+    "native_stress_passed": false,
+    "native_stress_verdicts": {
+      "both_scales_coframed": true,
+      "first_response_and_pan": false,
+      "same_site_loaded_switch": true,
+      "loaded_cadence": true,
+      "panel_and_restoration": true,
+      "oam_pass": true,
+      "wram_pass": true,
+      "vram_writes_pass": true
+    },
+    "native_budgets_frames": {
+      "response": 6,
+      "tick_p95": 24,
+      "pan": 8,
+      "switch": 28
+    },
+    "host_coverage": {
+      "lines_covered": "5378",
+      "total_lines": "5478",
+      "line_percent": "98.17",
+      "branches_covered": "3543",
+      "total_branches": "3934",
+      "branch_percent": "90.06"
+    },
+    "normal_pad": {
+      "result": "pass",
+      "native_replay_sha256": "08bd8043f8079a020134f8bf7ead3e1fd47ab9b1e9bad27d6211a6b492073adf",
+      "cold_verification_sha256": "3ac9dbeb0d52bf9ffea4ec28a11d1eeff82f714e36664fc07870a9e0d4aa1bd0",
+      "unsettled_actions": [],
+      "first_response_failures": []
+    },
+    "normal_pad_lcd_observations": 266,
+    "normal_pad_stamp_observations_by_scene": [
+      {
+        "scene": "deep",
+        "representation": "compact",
+        "stamp_observations": 640
+      },
+      {
+        "scene": "shaft",
+        "representation": "full",
+        "stamp_observations": 168
+      },
+      {
+        "scene": "surface",
+        "representation": "full",
+        "stamp_observations": 90
+      },
+      {
+        "scene": "upper",
+        "representation": "full",
+        "stamp_observations": 225
+      }
+    ],
+    "normal_pad_within_tick_representation_changes": [],
+    "normal_pad_memory_writes": 0,
+    "normal_pad_capture": {
+      "path": "shaft-complete.png",
+      "lcd_frame": 237,
+      "tick": 4,
+      "sprite": [
+        "ZOOM_OBJ_CAGE_EMPTY",
+        [
+          72,
+          8
+        ],
+        "full",
+        192,
+        192
+      ],
+      "sha256": "49d01d313e401ea06aa5e111f2dbff8e51db15ad41f3784ad2f04131915b28b2"
+    },
+    "timing_by_scale": {
+      "1x": {
+        "full_registry_cadence": {
+          "samples": 64,
+          "p95_lcd_frames": 17,
+          "max_lcd_frames": 17,
+          "histogram": {
+            "11": 1,
+            "16": 3,
+            "17": 60
+          }
+        },
+        "simultaneous_workload_cadence": {
+          "samples": 32,
+          "p95_lcd_frames": 17,
+          "max_lcd_frames": 17,
+          "histogram": {
+            "11": 1,
+            "17": 31
+          }
+        },
+        "cadence_pass": true,
+        "panel_pass": true,
+        "panel_layers_stable_at_held_tick": true,
+        "pad_sweeps": {
+          "right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 3,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 23,
+                "5": 1
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 19,
+                "5": 3,
+                "6": 2
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 17,
+                "4": 1,
+                "5": 4,
+                "6": 2
+              }
+            },
+            "pass": true
+          },
+          "pan_up": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 18,
+                "4": 4,
+                "5": 2
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 4,
+              "max_lcd_frames": 4,
+              "histogram": {
+                "3": 22,
+                "4": 2
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "4": 20,
+                "5": 2,
+                "6": 1,
+                "7": 1
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "4": 18,
+                "5": 4,
+                "6": 2
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 18,
+                "4": 4,
+                "5": 2
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "4": 16,
+                "5": 4,
+                "6": 3,
+                "7": 1
+              }
+            },
+            "pass": true
+          }
+        },
+        "missed_samples": {}
+      },
+      "3x": {
+        "full_registry_cadence": {
+          "samples": 64,
+          "p95_lcd_frames": 18,
+          "max_lcd_frames": 19,
+          "histogram": {
+            "15": 1,
+            "17": 19,
+            "18": 42,
+            "19": 2
+          }
+        },
+        "simultaneous_workload_cadence": {
+          "samples": 31,
+          "p95_lcd_frames": 19,
+          "max_lcd_frames": 19,
+          "histogram": {
+            "15": 1,
+            "17": 6,
+            "18": 22,
+            "19": 2
+          }
+        },
+        "cadence_pass": true,
+        "panel_pass": true,
+        "panel_layers_stable_at_held_tick": true,
+        "pad_sweeps": {
+          "right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 1,
+                "6": 1
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 22,
+                "5": 2
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 20,
+                "4": 2,
+                "5": 2
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 1,
+                "6": 1
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 1,
+                "6": 1
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 19,
+                "4": 3,
+                "5": 1,
+                "6": 1
+              }
+            },
+            "pass": true
+          },
+          "pan_right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "2": 2,
+                "3": 2,
+                "4": 2,
+                "5": 16,
+                "6": 2
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "2": 4,
+                "4": 3,
+                "5": 17
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "5": 20,
+                "6": 4
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 7,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "5": 17,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "2": 2,
+                "3": 2,
+                "4": 2,
+                "5": 16,
+                "6": 2
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 7,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "5": 17,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pass": true
+          },
+          "pan_down": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "2": 2,
+                "3": 2,
+                "5": 2,
+                "6": 17,
+                "7": 1
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "2": 4,
+                "5": 4,
+                "6": 16
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 7,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "6": 4,
+                "7": 20
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 8,
+              "histogram": {
+                "6": 2,
+                "7": 19,
+                "8": 3
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "2": 2,
+                "3": 2,
+                "5": 2,
+                "6": 17,
+                "7": 1
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 8,
+              "histogram": {
+                "6": 2,
+                "7": 19,
+                "8": 3
+              }
+            },
+            "pass": false
+          }
+        },
+        "missed_samples": {
+          "pan_down": [
+            {
+              "phase": 24,
+              "button": "down",
+              "first_response_lcd_frames": 7,
+              "completion_lcd_frames": 8,
+              "initial": {
+                "version": 1,
+                "scale": 3,
+                "camera_x": 144,
+                "camera_y": 1240,
+                "scx": 144,
+                "scy": 216,
+                "reticle_x": 9,
+                "reticle_y": 56,
+                "window_y": 128,
+                "panel_phase": 0,
+                "tick": 2136,
+                "generation": 241,
+                "fallback_reason": 0,
+                "state": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "hardware": {
+      "oam_peak": 18,
+      "scanline_peak": 8,
+      "hardware_frame_samples": 2421,
+      "wram_pass": true,
+      "vram_writes_pass": true,
+      "rom_banks": [
+        {
+          "bank": 0,
+          "used_bytes": 15197,
+          "free_bytes": 1187
+        },
+        {
+          "bank": 1,
+          "used_bytes": 15648,
+          "free_bytes": 736
+        },
+        {
+          "bank": 2,
+          "used_bytes": 13879,
+          "free_bytes": 2505
+        },
+        {
+          "bank": 3,
+          "used_bytes": 15719,
+          "free_bytes": 665
+        },
+        {
+          "bank": 4,
+          "used_bytes": 15887,
+          "free_bytes": 497
+        },
+        {
+          "bank": 5,
+          "used_bytes": 14642,
+          "free_bytes": 1742
+        },
+        {
+          "bank": 6,
+          "used_bytes": 15213,
+          "free_bytes": 1171
+        },
+        {
+          "bank": 7,
+          "used_bytes": 16222,
+          "free_bytes": 162
+        }
+      ],
+      "fixed_wram_margin_bytes": 25,
+      "stack_bank_margin_bytes": 1231,
+      "hud_obj_overlap_frames": [],
+      "vram_errors": []
+    },
+    "crowded_compact_capture": {
+      "path": "crowded-compact.png",
+      "sha256": "5a4ea8b2627fe0acea1de05ae896b689b8bbb12e16c7eed407f2211ed2c350bf"
+    },
+    "native_fallback": {
+      "result": "pass",
+      "overview_recovery_lcd_frames": 16,
+      "detail_retry_lcd_frames": 21
+    },
+    "economic_equivalence": {
+      "result": "pass",
+      "lanes": {
+        "detail": {
+          "checkpoints": 55,
+          "ticks": 957,
+          "transactions": 42
+        },
+        "mixed": {
+          "checkpoints": 55,
+          "ticks": 957,
+          "transactions": 42
+        },
+        "overview": {
+          "checkpoints": 55,
+          "ticks": 957,
+          "transactions": 42
+        }
+      }
+    },
+    "consecutive_matched_anchor_and_role_representation_changes": []
+  },
+  "optimized": {
+    "identity": {
+      "file": "ono-sendai-mine.gbc",
+      "sha256": "543519610adf337977716df07ca5e6fbd90d83fd16ae48a29d7cc58ca1b4fa3f",
+      "noi_sha256": "762472f3f54be18679f568f89a1650cb6c2488ee248b55845a85679d1076bb05"
+    },
+    "native_stress_passed": false,
+    "native_stress_verdicts": {
+      "both_scales_coframed": true,
+      "first_response_and_pan": false,
+      "same_site_loaded_switch": true,
+      "loaded_cadence": true,
+      "panel_and_restoration": true,
+      "oam_pass": true,
+      "wram_pass": true,
+      "vram_writes_pass": true
+    },
+    "native_budgets_frames": {
+      "response": 6,
+      "tick_p95": 24,
+      "pan": 8,
+      "switch": 28
+    },
+    "host_coverage": {
+      "lines_covered": "5377",
+      "total_lines": "5474",
+      "line_percent": "98.23",
+      "branches_covered": "3542",
+      "total_branches": "3932",
+      "branch_percent": "90.08"
+    },
+    "normal_pad": {
+      "result": "pass",
+      "native_replay_sha256": "d58b7057acb5a33566920f5f3ab88891806edc1336cfa17ed5c9d861cc892df2",
+      "cold_verification_sha256": "c6c6ad532bbb4c285bd1430ff1a30d310c4c3ed5a3b2f0502665e1a6adde2da6",
+      "unsettled_actions": [],
+      "first_response_failures": []
+    },
+    "normal_pad_lcd_observations": 266,
+    "normal_pad_stamp_observations_by_scene": [
+      {
+        "scene": "deep",
+        "representation": "compact",
+        "stamp_observations": 268
+      },
+      {
+        "scene": "deep",
+        "representation": "full",
+        "stamp_observations": 360
+      },
+      {
+        "scene": "shaft",
+        "representation": "full",
+        "stamp_observations": 168
+      },
+      {
+        "scene": "surface",
+        "representation": "full",
+        "stamp_observations": 90
+      },
+      {
+        "scene": "upper",
+        "representation": "full",
+        "stamp_observations": 225
+      }
+    ],
+    "normal_pad_within_tick_representation_changes": [],
+    "normal_pad_memory_writes": 0,
+    "normal_pad_capture": {
+      "path": "shaft-complete.png",
+      "lcd_frame": 237,
+      "tick": 4,
+      "sprite": [
+        "ZOOM_OBJ_CAGE_EMPTY",
+        [
+          72,
+          8
+        ],
+        "full",
+        192,
+        192
+      ],
+      "sha256": "49d01d313e401ea06aa5e111f2dbff8e51db15ad41f3784ad2f04131915b28b2"
+    },
+    "timing_by_scale": {
+      "1x": {
+        "full_registry_cadence": {
+          "samples": 64,
+          "p95_lcd_frames": 17,
+          "max_lcd_frames": 17,
+          "histogram": {
+            "11": 1,
+            "16": 3,
+            "17": 60
+          }
+        },
+        "simultaneous_workload_cadence": {
+          "samples": 32,
+          "p95_lcd_frames": 17,
+          "max_lcd_frames": 17,
+          "histogram": {
+            "11": 1,
+            "17": 31
+          }
+        },
+        "cadence_pass": true,
+        "panel_pass": true,
+        "panel_layers_stable_at_held_tick": true,
+        "pad_sweeps": {
+          "right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 3,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 23,
+                "5": 1
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 19,
+                "5": 3,
+                "6": 2
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 21,
+                "4": 1,
+                "5": 2
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "3": 17,
+                "4": 1,
+                "5": 4,
+                "6": 2
+              }
+            },
+            "pass": true
+          },
+          "pan_up": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 18,
+                "4": 4,
+                "5": 2
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 4,
+              "max_lcd_frames": 4,
+              "histogram": {
+                "3": 22,
+                "4": 2
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "4": 20,
+                "5": 2,
+                "6": 1,
+                "7": 1
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 6,
+              "histogram": {
+                "4": 18,
+                "5": 4,
+                "6": 2
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 5,
+              "max_lcd_frames": 5,
+              "histogram": {
+                "3": 18,
+                "4": 4,
+                "5": 2
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 6,
+              "max_lcd_frames": 7,
+              "histogram": {
+                "4": 16,
+                "5": 4,
+                "6": 3,
+                "7": 1
+              }
+            },
+            "pass": true
+          }
+        },
+        "missed_samples": {}
+      },
+      "3x": {
+        "full_registry_cadence": {
+          "samples": 64,
+          "p95_lcd_frames": 23,
+          "max_lcd_frames": 23,
+          "histogram": {
+            "19": 1,
+            "20": 4,
+            "21": 36,
+            "22": 16,
+            "23": 7
+          }
+        },
+        "simultaneous_workload_cadence": {
+          "samples": 31,
+          "p95_lcd_frames": 23,
+          "max_lcd_frames": 23,
+          "histogram": {
+            "19": 1,
+            "21": 16,
+            "22": 9,
+            "23": 5
+          }
+        },
+        "cadence_pass": true,
+        "panel_pass": true,
+        "panel_layers_stable_at_held_tick": true,
+        "pad_sweeps": {
+          "right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 9,
+              "histogram": {
+                "3": 16,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 2,
+                "8": 2,
+                "9": 1
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 8,
+              "histogram": {
+                "3": 20,
+                "7": 2,
+                "8": 2
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 8,
+              "histogram": {
+                "3": 19,
+                "4": 1,
+                "7": 2,
+                "8": 2
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 9,
+              "histogram": {
+                "3": 16,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 2,
+                "8": 2,
+                "9": 1
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 9,
+              "histogram": {
+                "3": 16,
+                "4": 1,
+                "5": 1,
+                "6": 1,
+                "7": 2,
+                "8": 2,
+                "9": 1
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 8,
+              "max_lcd_frames": 9,
+              "histogram": {
+                "3": 15,
+                "4": 2,
+                "5": 1,
+                "6": 1,
+                "7": 2,
+                "8": 2,
+                "9": 1
+              }
+            },
+            "pass": false
+          },
+          "pan_right": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 12,
+              "max_lcd_frames": 13,
+              "histogram": {
+                "2": 1,
+                "3": 2,
+                "9": 3,
+                "10": 15,
+                "11": 1,
+                "12": 1,
+                "13": 1
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 10,
+              "max_lcd_frames": 10,
+              "histogram": {
+                "2": 3,
+                "9": 8,
+                "10": 13
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 10,
+              "max_lcd_frames": 11,
+              "histogram": {
+                "9": 2,
+                "10": 21,
+                "11": 1
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 13,
+              "max_lcd_frames": 14,
+              "histogram": {
+                "9": 1,
+                "10": 17,
+                "11": 2,
+                "12": 2,
+                "13": 1,
+                "14": 1
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 12,
+              "max_lcd_frames": 13,
+              "histogram": {
+                "2": 1,
+                "3": 2,
+                "9": 3,
+                "10": 15,
+                "11": 1,
+                "12": 1,
+                "13": 1
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 13,
+              "max_lcd_frames": 14,
+              "histogram": {
+                "9": 1,
+                "10": 17,
+                "11": 2,
+                "12": 2,
+                "13": 1,
+                "14": 1
+              }
+            },
+            "pass": false
+          },
+          "pan_down": {
+            "attempted": 24,
+            "measured": 24,
+            "coframed_on_press": 24,
+            "incomplete_source_marker": [],
+            "all_measured_response": {
+              "samples": 24,
+              "p95_lcd_frames": 12,
+              "max_lcd_frames": 13,
+              "histogram": {
+                "2": 1,
+                "3": 2,
+                "8": 1,
+                "9": 16,
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "13": 1
+              }
+            },
+            "sampled_to_first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 9,
+              "max_lcd_frames": 9,
+              "histogram": {
+                "2": 3,
+                "8": 2,
+                "9": 19
+              }
+            },
+            "sampled_to_settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 10,
+              "max_lcd_frames": 11,
+              "histogram": {
+                "9": 2,
+                "10": 21,
+                "11": 1
+              }
+            },
+            "coherent_display": {
+              "samples": 24,
+              "p95_lcd_frames": 13,
+              "max_lcd_frames": 14,
+              "histogram": {
+                "9": 1,
+                "10": 17,
+                "11": 2,
+                "12": 2,
+                "13": 1,
+                "14": 1
+              }
+            },
+            "first_response": {
+              "samples": 24,
+              "p95_lcd_frames": 12,
+              "max_lcd_frames": 13,
+              "histogram": {
+                "2": 1,
+                "3": 2,
+                "8": 1,
+                "9": 16,
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "13": 1
+              }
+            },
+            "settlement": {
+              "samples": 24,
+              "p95_lcd_frames": 13,
+              "max_lcd_frames": 14,
+              "histogram": {
+                "9": 1,
+                "10": 17,
+                "11": 2,
+                "12": 2,
+                "13": 1,
+                "14": 1
+              }
+            },
+            "pass": false
+          }
+        },
+        "missed_samples": {
+          "right": 5,
+          "pan_right": 24,
+          "pan_down": 24
+        }
+      }
+    },
+    "hardware": {
+      "oam_peak": 39,
+      "scanline_peak": 10,
+      "hardware_frame_samples": 2639,
+      "wram_pass": true,
+      "vram_writes_pass": true,
+      "rom_banks": [
+        {
+          "bank": 0,
+          "used_bytes": 15197,
+          "free_bytes": 1187
+        },
+        {
+          "bank": 1,
+          "used_bytes": 15648,
+          "free_bytes": 736
+        },
+        {
+          "bank": 2,
+          "used_bytes": 13879,
+          "free_bytes": 2505
+        },
+        {
+          "bank": 3,
+          "used_bytes": 15719,
+          "free_bytes": 665
+        },
+        {
+          "bank": 4,
+          "used_bytes": 15887,
+          "free_bytes": 497
+        },
+        {
+          "bank": 5,
+          "used_bytes": 14642,
+          "free_bytes": 1742
+        },
+        {
+          "bank": 6,
+          "used_bytes": 15213,
+          "free_bytes": 1171
+        },
+        {
+          "bank": 7,
+          "used_bytes": 16191,
+          "free_bytes": 193
+        }
+      ],
+      "fixed_wram_margin_bytes": 25,
+      "stack_bank_margin_bytes": 1231,
+      "hud_obj_overlap_frames": [],
+      "vram_errors": []
+    },
+    "consecutive_matched_anchor_and_role_representation_changes": [
+      [
+        "deep",
+        2138,
+        38674,
+        "ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ",
+        [
+          144,
+          104
+        ],
+        "compact",
+        "full"
+      ]
+    ]
+  }
+}

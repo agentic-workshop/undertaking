@@ -1,0 +1,1127 @@
+{
+  "lane": "camp",
+  "rom_sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+  "noi_sha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+  "pyboy": "2.7.0",
+  "verdict": "passed",
+  "exact_samples": 707,
+  "art_sha256": "df8286c8021629d07131746b7f8e6d99ecf1fdc8801a3667ccbd86745b055095",
+  "replay_sha256": "5e274523ea3fee9750fb49bb79c862e3cb8043c06389164280734253d59b7ec1",
+  "capture": {
+    "file": "camp.png",
+    "sha256": "da50e268725c454164c4cbfa93bd9050141c9f0703f4bbf351ca6b83f4014dc2"
+  },
+  "cases": {
+    "cold-3x": {
+      "events": [
+        {
+          "f": 21,
+          "camera": [
+            168,
+            40
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 0,
+          "site": [
+            10,
+            4
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 24,
+      "exact_samples": 24,
+      "target_phase_at_rest": 2,
+      "final": {
+        "f": 44,
+        "sky": {
+          "phase": 2,
+          "matches": [
+            13,
+            861,
+            1416
+          ],
+          "pixels": 1416,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          168,
+          40
+        ],
+        "reticle_site": [
+          10,
+          4
+        ],
+        "tick": 1,
+        "pad": 0
+      },
+      "ticks": [
+        0,
+        1
+      ]
+    },
+    "rest-y0": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 4,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 9,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 4,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 24,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 5,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 49,
+      "exact_samples": 49,
+      "target_phase_at_rest": 0,
+      "final": {
+        "f": 48,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1715,
+            586,
+            16
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          0
+        ],
+        "reticle_site": [
+          4,
+          0
+        ],
+        "tick": 7,
+        "pad": 0
+      },
+      "ticks": [
+        4,
+        7
+      ]
+    },
+    "down-to-y16": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 8,
+          "site": [
+            4,
+            4
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 5,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 8,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 19,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 9,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 58,
+      "exact_samples": 58,
+      "target_phase_at_rest": 1,
+      "final": {
+        "f": 57,
+        "sky": {
+          "phase": 1,
+          "matches": [
+            586,
+            1715,
+            975
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          16
+        ],
+        "reticle_site": [
+          4,
+          5
+        ],
+        "tick": 11,
+        "pad": 0
+      },
+      "ticks": [
+        8,
+        11
+      ]
+    },
+    "down-to-y40": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 11,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 5,
+          "camera": [
+            96,
+            40
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 11,
+          "site": [
+            4,
+            6
+          ],
+          "panel": 0,
+          "pad": 8
+        },
+        {
+          "f": 20,
+          "camera": [
+            96,
+            40
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 12,
+          "site": [
+            4,
+            6
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 58,
+      "exact_samples": 58,
+      "target_phase_at_rest": 2,
+      "final": {
+        "f": 57,
+        "sky": {
+          "phase": 2,
+          "matches": [
+            16,
+            975,
+            1715
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          40
+        ],
+        "reticle_site": [
+          4,
+          6
+        ],
+        "tick": 14,
+        "pad": 0
+      },
+      "ticks": [
+        11,
+        14
+      ]
+    },
+    "up-to-y24": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            40
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 15,
+          "site": [
+            4,
+            2
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 6,
+          "camera": [
+            96,
+            24
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 15,
+          "site": [
+            4,
+            1
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 19,
+          "camera": [
+            96,
+            24
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 16,
+          "site": [
+            4,
+            1
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 58,
+      "exact_samples": 58,
+      "target_phase_at_rest": 1,
+      "final": {
+        "f": 57,
+        "sky": {
+          "phase": 1,
+          "matches": [
+            586,
+            1715,
+            975
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          24
+        ],
+        "reticle_site": [
+          4,
+          1
+        ],
+        "tick": 18,
+        "pad": 0
+      },
+      "ticks": [
+        15,
+        18
+      ]
+    },
+    "up-to-y0": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            24
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 19,
+          "site": [
+            4,
+            1
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 6,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 19,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 17,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 20,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 58,
+      "exact_samples": 58,
+      "target_phase_at_rest": 0,
+      "final": {
+        "f": 57,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1715,
+            586,
+            16
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          0
+        ],
+        "reticle_site": [
+          4,
+          0
+        ],
+        "tick": 22,
+        "pad": 0
+      },
+      "ticks": [
+        19,
+        22
+      ]
+    },
+    "held-down-and-reverse": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 23,
+          "site": [
+            4,
+            4
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 5,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 23,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 8
+        },
+        {
+          "f": 17,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 24,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 8
+        },
+        {
+          "f": 22,
+          "camera": [
+            96,
+            40
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 24,
+          "site": [
+            4,
+            6
+          ],
+          "panel": 0,
+          "pad": 8
+        },
+        {
+          "f": 31,
+          "camera": [
+            96,
+            64
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 24,
+          "site": [
+            4,
+            7
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 44,
+          "camera": [
+            96,
+            64
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 25,
+          "site": [
+            4,
+            6
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 65,
+          "camera": [
+            96,
+            48
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 26,
+          "site": [
+            4,
+            2
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 74,
+          "camera": [
+            96,
+            24
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 27,
+          "site": [
+            4,
+            1
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 82,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 27,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 96,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 28,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 4
+        },
+        {
+          "f": 111,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 29,
+          "site": [
+            4,
+            0
+          ],
+          "panel": 0,
+          "pad": 4
+        }
+      ],
+      "samples": 161,
+      "exact_samples": 161,
+      "target_phase_at_rest": 0,
+      "final": {
+        "f": 160,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1715,
+            586,
+            16
+          ],
+          "pixels": 1715,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          96,
+          0
+        ],
+        "reticle_site": [
+          4,
+          0
+        ],
+        "tick": 32,
+        "pad": 0
+      },
+      "ticks": [
+        23,
+        32
+      ]
+    },
+    "held-diagonal-and-reverse": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            96,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 33,
+          "site": [
+            4,
+            4
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 5,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 33,
+          "site": [
+            5,
+            5
+          ],
+          "panel": 0,
+          "pad": 9
+        },
+        {
+          "f": 17,
+          "camera": [
+            96,
+            16
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 34,
+          "site": [
+            5,
+            5
+          ],
+          "panel": 0,
+          "pad": 9
+        },
+        {
+          "f": 22,
+          "camera": [
+            96,
+            40
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 34,
+          "site": [
+            6,
+            6
+          ],
+          "panel": 0,
+          "pad": 9
+        },
+        {
+          "f": 29,
+          "camera": [
+            96,
+            64
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 34,
+          "site": [
+            7,
+            7
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 40,
+          "camera": [
+            96,
+            64
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 35,
+          "site": [
+            6,
+            6
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 59,
+          "camera": [
+            72,
+            64
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 36,
+          "site": [
+            3,
+            3
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 68,
+          "camera": [
+            48,
+            48
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 36,
+          "site": [
+            2,
+            2
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 78,
+          "camera": [
+            24,
+            24
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 36,
+          "site": [
+            1,
+            1
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 89,
+          "camera": [
+            0,
+            0
+          ],
+          "phase": 2,
+          "score": 1.0,
+          "tick": 37,
+          "site": [
+            0,
+            0
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 101,
+          "camera": [
+            0,
+            0
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 38,
+          "site": [
+            0,
+            0
+          ],
+          "panel": 0,
+          "pad": 6
+        },
+        {
+          "f": 116,
+          "camera": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 39,
+          "site": [
+            0,
+            0
+          ],
+          "panel": 0,
+          "pad": 6
+        }
+      ],
+      "samples": 174,
+      "exact_samples": 174,
+      "target_phase_at_rest": 0,
+      "final": {
+        "f": 173,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1784,
+            535,
+            10
+          ],
+          "pixels": 1784,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          0,
+          0
+        ],
+        "reticle_site": [
+          0,
+          0
+        ],
+        "tick": 42,
+        "pad": 0
+      },
+      "ticks": [
+        33,
+        42
+      ]
+    },
+    "down-before-panel": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 44,
+          "site": [
+            4,
+            4
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 5,
+          "camera": [
+            0,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 44,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 10,
+      "exact_samples": 10,
+      "target_phase_at_rest": 1,
+      "final": {
+        "f": 9,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1784,
+            535,
+            10
+          ],
+          "pixels": 1784,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          0,
+          16
+        ],
+        "reticle_site": [
+          4,
+          5
+        ],
+        "tick": 44,
+        "pad": 0
+      },
+      "ticks": [
+        44,
+        44
+      ]
+    },
+    "surface-panel": {
+      "events": [
+        {
+          "f": 0,
+          "camera": [
+            0,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 44,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 2,
+      "exact_samples": 2,
+      "target_phase_at_rest": 1,
+      "final": {
+        "f": 1,
+        "sky": {
+          "phase": 0,
+          "matches": [
+            1784,
+            535,
+            10
+          ],
+          "pixels": 1784,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          0,
+          16
+        ],
+        "reticle_site": [
+          4,
+          5
+        ],
+        "tick": 44,
+        "pad": 16
+      },
+      "ticks": [
+        44,
+        44
+      ]
+    },
+    "surface-panel-close": {
+      "events": [
+        {
+          "f": 3,
+          "camera": [
+            0,
+            16
+          ],
+          "phase": 0,
+          "score": 1.0,
+          "tick": 45,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        },
+        {
+          "f": 7,
+          "camera": [
+            0,
+            16
+          ],
+          "phase": 1,
+          "score": 1.0,
+          "tick": 45,
+          "site": [
+            4,
+            5
+          ],
+          "panel": 0,
+          "pad": 0
+        }
+      ],
+      "samples": 55,
+      "exact_samples": 55,
+      "target_phase_at_rest": 1,
+      "final": {
+        "f": 57,
+        "sky": {
+          "phase": 1,
+          "matches": [
+            535,
+            1784,
+            1100
+          ],
+          "pixels": 1784,
+          "score": 1.0,
+          "palette_score": 1.0,
+          "stage": 0,
+          "exact": true
+        },
+        "camera": [
+          0,
+          16
+        ],
+        "reticle_site": [
+          4,
+          5
+        ],
+        "tick": 48,
+        "pad": 0
+      },
+      "ticks": [
+        45,
+        48
+      ]
+    }
+  }
+}

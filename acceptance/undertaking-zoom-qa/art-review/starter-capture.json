@@ -1,0 +1,4454 @@
+{
+  "method": "Two cold New Game runs, public pad to move and select zoom, then idle. Read-only symbols and PyBoy LCD. No state injection or breakpoint installation.",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "pyboy": "2.7.0",
+  "lanes": [
+    {
+      "target_site": [
+        10,
+        8
+      ],
+      "frames": [
+        {
+          "file": "starter-empty-cart.png",
+          "sha256": "70d5adb8bc08f66ff96fd30049f4a27c9e707bff863224a8d45489662b26f884",
+          "frame": 1104,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 64,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 0,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 10,
+              "ore": 6,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 8,
+              "y": 8,
+              "load": 0,
+              "tier": 0,
+              "phase": 2,
+              "timer": 1,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 0,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 16,
+          "peak_scanline_entries": 8,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 8,
+              "role_name": "ART_S_CART",
+              "screen": [
+                32,
+                67
+              ],
+              "tile": 34,
+              "in_frame_ink_pixels": 30,
+              "matching_lcd_pixels": 30
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 8,
+              "role_name": "ART_S_CART",
+              "screen": [
+                24,
+                64
+              ],
+              "tile": 45,
+              "in_frame_ink_pixels": 44,
+              "matching_lcd_pixels": 44
+            },
+            {
+              "slot": 7,
+              "role": 8,
+              "role_name": "ART_S_CART",
+              "screen": [
+                40,
+                64
+              ],
+              "tile": 45,
+              "in_frame_ink_pixels": 44,
+              "matching_lcd_pixels": 44
+            },
+            {
+              "slot": 8,
+              "role": 8,
+              "role_name": "ART_S_CART",
+              "screen": [
+                24,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 9,
+              "role": 8,
+              "role_name": "ART_S_CART",
+              "screen": [
+                40,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 10,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 11,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 12,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 13,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 5,
+              "matching_lcd_pixels": 5
+            },
+            {
+              "slot": 14,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 15,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            }
+          ]
+        },
+        {
+          "file": "starter-loaded-cart-drill-compact.png",
+          "sha256": "e5974739f45abd1f229cdcf22179b5cbc4844e900ff6630ee751484ea8469a68",
+          "frame": 1131,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 66,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 30,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 12,
+              "ore": 0,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 8,
+              "y": 8,
+              "load": 6,
+              "tier": 1,
+              "phase": 3,
+              "timer": 3,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 0,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 13,
+          "peak_scanline_entries": 6,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                67
+              ],
+              "tile": 23,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                56
+              ],
+              "tile": 16,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            },
+            {
+              "slot": 7,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                56
+              ],
+              "tile": 18,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 8,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                56
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 3
+            },
+            {
+              "slot": 9,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                64
+              ],
+              "tile": 17,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 10,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                64
+              ],
+              "tile": 22,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 11,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 12,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            }
+          ]
+        },
+        {
+          "file": "starter-loaded-cart.png",
+          "sha256": "f4d7767f06adb97a9b9ca10500bf43a6df7b4dae8d08afe233be971ca923c898",
+          "frame": 1135,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 66,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 30,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 12,
+              "ore": 0,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 8,
+              "y": 8,
+              "load": 6,
+              "tier": 1,
+              "phase": 3,
+              "timer": 3,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 0,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 19,
+          "peak_scanline_entries": 8,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                67
+              ],
+              "tile": 23,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                56
+              ],
+              "tile": 16,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            },
+            {
+              "slot": 7,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                56
+              ],
+              "tile": 18,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 8,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                56
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 3
+            },
+            {
+              "slot": 9,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                64
+              ],
+              "tile": 17,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 10,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                64
+              ],
+              "tile": 22,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 11,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 12,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 13,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 14,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 15,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 16,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 5,
+              "matching_lcd_pixels": 5
+            },
+            {
+              "slot": 17,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 18,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            }
+          ]
+        },
+        {
+          "file": "starter-drill-next-pose.png",
+          "sha256": "b8aa6d3e5e98fc6e2ca7b9016c535bd952f33ba031038cb824993a80b73b0532",
+          "frame": 1150,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 67,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 29,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 13,
+              "ore": 0,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 8,
+              "y": 8,
+              "load": 6,
+              "tier": 1,
+              "phase": 3,
+              "timer": 2,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 0,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 19,
+          "peak_scanline_entries": 8,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                67
+              ],
+              "tile": 23,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                56
+              ],
+              "tile": 16,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            },
+            {
+              "slot": 7,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                32,
+                56
+              ],
+              "tile": 18,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 8,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                56
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 3
+            },
+            {
+              "slot": 9,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                64
+              ],
+              "tile": 17,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 10,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                64
+              ],
+              "tile": 22,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 11,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                24,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 12,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                40,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 13,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 14,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 15,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 16,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 51,
+              "in_frame_ink_pixels": 9,
+              "matching_lcd_pixels": 9
+            },
+            {
+              "slot": 17,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 18,
+              "role": 5,
+              "role_name": "ART_S_DRILL_R1",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 20,
+              "in_frame_ink_pixels": 20,
+              "matching_lcd_pixels": 20
+            }
+          ]
+        },
+        {
+          "file": "starter-shaft-cart.png",
+          "sha256": "62fd09acead923f40b7c6d13aa54ab2554585996efdf3b82ac98187f9d14816c",
+          "frame": 1256,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 74,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 22,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 2,
+              "ore": 2,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 10,
+              "y": 8,
+              "load": 6,
+              "tier": 1,
+              "phase": 4,
+              "timer": 1,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 0,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 19,
+          "peak_scanline_entries": 8,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                80,
+                67
+              ],
+              "tile": 23,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 16,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            },
+            {
+              "slot": 7,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                80,
+                56
+              ],
+              "tile": 18,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 8,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 3
+            },
+            {
+              "slot": 9,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                64
+              ],
+              "tile": 17,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 10,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                64
+              ],
+              "tile": 22,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 11,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 12,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 13,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 14,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 15,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 16,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 5,
+              "matching_lcd_pixels": 5
+            },
+            {
+              "slot": 17,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 18,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            }
+          ]
+        },
+        {
+          "file": "starter-cart-and-cage.png",
+          "sha256": "1057adc71abac1b27a54d7274c01baa1a2ecd2388ac8152bcb00f0630b02b5d5",
+          "frame": 1464,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 86,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 10,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 14,
+              "ore": 2,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 10,
+              "y": 8,
+              "load": 6,
+              "tier": 1,
+              "phase": 4,
+              "timer": 0,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 8,
+            "target": 8,
+            "load": 0,
+            "tier": 0,
+            "phase": 2,
+            "timer": 1,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 21,
+          "peak_scanline_entries": 9,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                80,
+                57
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                80,
+                67
+              ],
+              "tile": 23,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 6,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 7,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 40,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 8,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 37,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 9,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                72,
+                64
+              ],
+              "tile": 3,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 10,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                88,
+                64
+              ],
+              "tile": 43,
+              "in_frame_ink_pixels": 24,
+              "matching_lcd_pixels": 24
+            },
+            {
+              "slot": 11,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 12,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                80,
+                72
+              ],
+              "tile": 42,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 13,
+              "role": 11,
+              "role_name": "ART_S_LIFT_L",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 24,
+              "matching_lcd_pixels": 22
+            },
+            {
+              "slot": 14,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 16,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            },
+            {
+              "slot": 15,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                80,
+                56
+              ],
+              "tile": 18,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 14
+            },
+            {
+              "slot": 16,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 17,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                64
+              ],
+              "tile": 17,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 37
+            },
+            {
+              "slot": 18,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                64
+              ],
+              "tile": 22,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 37
+            },
+            {
+              "slot": 19,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 4
+            },
+            {
+              "slot": 20,
+              "role": 9,
+              "role_name": "ART_S_CART_LOAD_LOW",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 3
+            }
+          ]
+        },
+        {
+          "file": "starter-loaded-cage.png",
+          "sha256": "736f701eb58c01bc39a2b96dd7cd0638c3fa9c5a8531980bbf9dc24201dd96f1",
+          "frame": 1494,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 88,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 8,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 16,
+              "ore": 2,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 8,
+            "target": 4,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 1,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 19,
+          "peak_scanline_entries": 8,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                80,
+                57
+              ],
+              "tile": 35,
+              "in_frame_ink_pixels": 36,
+              "matching_lcd_pixels": 36
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 40,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 7,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 24,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 8,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                64
+              ],
+              "tile": 25,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 9,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                64
+              ],
+              "tile": 31,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 10,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 28,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            },
+            {
+              "slot": 11,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                80,
+                72
+              ],
+              "tile": 29,
+              "in_frame_ink_pixels": 40,
+              "matching_lcd_pixels": 40
+            },
+            {
+              "slot": 12,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 34,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 24
+            },
+            {
+              "slot": 13,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 14,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 15,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 16,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 5,
+              "matching_lcd_pixels": 5
+            },
+            {
+              "slot": 17,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 18,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            }
+          ]
+        },
+        {
+          "file": "starter-ascending-cage.png",
+          "sha256": "01e9802b469c1fc2bd11b7f7c4062dc84063914342330303562a5edd04b1e613",
+          "frame": 1527,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 168,
+            "camera_y": 136,
+            "scx": 168,
+            "scy": 136,
+            "reticle_x": 10,
+            "reticle_y": 8,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 90,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 6,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 0,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 7,
+            "target": 4,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 1,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 19,
+          "peak_scanline_entries": 5,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                80,
+                33
+              ],
+              "tile": 35,
+              "in_frame_ink_pixels": 36,
+              "matching_lcd_pixels": 36
+            },
+            {
+              "slot": 5,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 21,
+              "in_frame_ink_pixels": 46,
+              "matching_lcd_pixels": 46
+            },
+            {
+              "slot": 6,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                32
+              ],
+              "tile": 40,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 7,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                32
+              ],
+              "tile": 24,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 8,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                40
+              ],
+              "tile": 25,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 9,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                40
+              ],
+              "tile": 31,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 10,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                72,
+                48
+              ],
+              "tile": 28,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            },
+            {
+              "slot": 11,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                80,
+                48
+              ],
+              "tile": 29,
+              "in_frame_ink_pixels": 40,
+              "matching_lcd_pixels": 40
+            },
+            {
+              "slot": 12,
+              "role": 13,
+              "role_name": "ART_S_LIFT_CARGO",
+              "screen": [
+                88,
+                48
+              ],
+              "tile": 34,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 13,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 47,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 14,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 36,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 15,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 46,
+              "in_frame_ink_pixels": 27,
+              "matching_lcd_pixels": 27
+            },
+            {
+              "slot": 16,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 5,
+              "matching_lcd_pixels": 5
+            },
+            {
+              "slot": 17,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                0,
+                72
+              ],
+              "tile": 41,
+              "in_frame_ink_pixels": 19,
+              "matching_lcd_pixels": 19
+            },
+            {
+              "slot": 18,
+              "role": 4,
+              "role_name": "ART_S_DRILL_R0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            }
+          ]
+        }
+      ],
+      "input_trace": [
+        {
+          "frame": 72,
+          "held": [
+            "a"
+          ],
+          "action": "start New Game from the cold title",
+          "frames": 17
+        },
+        {
+          "frame": 89,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 90,
+          "held": [
+            "down"
+          ],
+          "action": "hold DOWN to Y 8",
+          "frames": 27
+        },
+        {
+          "frame": 117,
+          "held": [],
+          "action": "release at destination",
+          "frames": 1
+        },
+        {
+          "frame": 118,
+          "held": [
+            "select"
+          ],
+          "action": "open Mine Office for zoom",
+          "frames": 10
+        },
+        {
+          "frame": 128,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 129,
+          "held": [
+            "up"
+          ],
+          "action": "focus Return to Surface by its existing shortcut",
+          "frames": 4
+        },
+        {
+          "frame": 133,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 134,
+          "held": [
+            "down"
+          ],
+          "action": "focus the following Mine Office zoom action",
+          "frames": 5
+        },
+        {
+          "frame": 139,
+          "held": [],
+          "action": "release",
+          "frames": 3
+        },
+        {
+          "frame": 142,
+          "held": [
+            "a"
+          ],
+          "action": "ZOOM TO 3X",
+          "frames": 1
+        },
+        {
+          "frame": 143,
+          "held": [],
+          "action": "release sampled ZOOM TO 3X"
+        }
+      ]
+    },
+    {
+      "target_site": [
+        14,
+        4
+      ],
+      "frames": [
+        {
+          "file": "yard-worker-idle.png",
+          "sha256": "230f6961b1aac370f2dade902d0256f718535323563f2b64975a4e19c2353585",
+          "frame": 1674,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 96,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 0,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 0,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 6,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 6,
+            "tier": 1,
+            "phase": 4,
+            "timer": 2,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 0,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 17,
+          "peak_scanline_entries": 7,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                67
+              ],
+              "tile": 14,
+              "in_frame_ink_pixels": 34,
+              "matching_lcd_pixels": 34
+            },
+            {
+              "slot": 5,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 8,
+              "in_frame_ink_pixels": 30,
+              "matching_lcd_pixels": 30
+            },
+            {
+              "slot": 6,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                56
+              ],
+              "tile": 7,
+              "in_frame_ink_pixels": 3,
+              "matching_lcd_pixels": 3
+            },
+            {
+              "slot": 7,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                56
+              ],
+              "tile": 4,
+              "in_frame_ink_pixels": 17,
+              "matching_lcd_pixels": 17
+            },
+            {
+              "slot": 8,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                64
+              ],
+              "tile": 5,
+              "in_frame_ink_pixels": 48,
+              "matching_lcd_pixels": 48
+            },
+            {
+              "slot": 9,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                64
+              ],
+              "tile": 11,
+              "in_frame_ink_pixels": 63,
+              "matching_lcd_pixels": 63
+            },
+            {
+              "slot": 10,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                72
+              ],
+              "tile": 9,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 11,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                72
+              ],
+              "tile": 10,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 12,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                56
+              ],
+              "tile": 1,
+              "in_frame_ink_pixels": 4,
+              "matching_lcd_pixels": 4
+            },
+            {
+              "slot": 13,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 6,
+              "in_frame_ink_pixels": 29,
+              "matching_lcd_pixels": 29
+            },
+            {
+              "slot": 14,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 12,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 15,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 13,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 16,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 15,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            }
+          ]
+        },
+        {
+          "file": "yard-transfer-compact-worker.png",
+          "sha256": "48a7bbf521afb11d4e6f4f8e56b450ce0bca985b22cc5ce013a2fb4e00b45d4b",
+          "frame": 1718,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 99,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 29,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 2,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 9,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 4,
+            "crane_tier": 1,
+            "truck_load": 2,
+            "truck_tier": 1,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 13,
+          "peak_scanline_entries": 7,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                64
+              ],
+              "tile": 55,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 5,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                67
+              ],
+              "tile": 56,
+              "in_frame_ink_pixels": 38,
+              "matching_lcd_pixels": 38
+            },
+            {
+              "slot": 6,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 7,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                56
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 23,
+              "matching_lcd_pixels": 23
+            },
+            {
+              "slot": 8,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                64
+              ],
+              "tile": 45,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 9,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                64
+              ],
+              "tile": 51,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            },
+            {
+              "slot": 10,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                72
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 11,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                72
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 24,
+              "matching_lcd_pixels": 24
+            },
+            {
+              "slot": 12,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                72
+              ],
+              "tile": 54,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            }
+          ]
+        },
+        {
+          "file": "yard-transfer-expanded-worker.png",
+          "sha256": "bba29749187e79655544ea6cb01fe84e0de87e57f6edcd117d73b77273d723e7",
+          "frame": 1726,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 99,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 29,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 2,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 9,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 4,
+            "crane_tier": 1,
+            "truck_load": 2,
+            "truck_tier": 1,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 25,
+          "peak_scanline_entries": 10,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                64
+              ],
+              "tile": 55,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 5,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                67
+              ],
+              "tile": 56,
+              "in_frame_ink_pixels": 38,
+              "matching_lcd_pixels": 38
+            },
+            {
+              "slot": 6,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 19,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 7,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                56
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 23,
+              "matching_lcd_pixels": 23
+            },
+            {
+              "slot": 8,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                64
+              ],
+              "tile": 45,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 9,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                64
+              ],
+              "tile": 51,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            },
+            {
+              "slot": 10,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                72
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 11,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                72
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 24,
+              "matching_lcd_pixels": 24
+            },
+            {
+              "slot": 12,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                72
+              ],
+              "tile": 54,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 13,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                56
+              ],
+              "tile": 52,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 14,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                56
+              ],
+              "tile": 53,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 15,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                56
+              ],
+              "tile": 4,
+              "in_frame_ink_pixels": 17,
+              "matching_lcd_pixels": 17
+            },
+            {
+              "slot": 16,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                64
+              ],
+              "tile": 58,
+              "in_frame_ink_pixels": 59,
+              "matching_lcd_pixels": 59
+            },
+            {
+              "slot": 17,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                64
+              ],
+              "tile": 11,
+              "in_frame_ink_pixels": 63,
+              "matching_lcd_pixels": 63
+            },
+            {
+              "slot": 18,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                72
+              ],
+              "tile": 8,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 19,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                72
+              ],
+              "tile": 9,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 20,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                16,
+                56
+              ],
+              "tile": 1,
+              "in_frame_ink_pixels": 4,
+              "matching_lcd_pixels": 4
+            },
+            {
+              "slot": 21,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 10,
+              "in_frame_ink_pixels": 32,
+              "matching_lcd_pixels": 32
+            },
+            {
+              "slot": 22,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                0,
+                56
+              ],
+              "tile": 14,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 23,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 15,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 24,
+              "role": 3,
+              "role_name": "ART_S_WORKER_L1",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 13,
+              "in_frame_ink_pixels": 1,
+              "matching_lcd_pixels": 1
+            }
+          ]
+        },
+        {
+          "file": "yard-transfer-next-pose.png",
+          "sha256": "ae3487a33643d05f77e62531b0d988459678ae7d66d3f5379f272448bdfd30e6",
+          "frame": 1741,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 100,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 28,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 1,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 10,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 4,
+            "crane_tier": 1,
+            "truck_load": 2,
+            "truck_tier": 1,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 20,
+          "peak_scanline_entries": 9,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                64
+              ],
+              "tile": 55,
+              "in_frame_ink_pixels": 26,
+              "matching_lcd_pixels": 26
+            },
+            {
+              "slot": 5,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                67
+              ],
+              "tile": 56,
+              "in_frame_ink_pixels": 38,
+              "matching_lcd_pixels": 38
+            },
+            {
+              "slot": 6,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 12,
+              "in_frame_ink_pixels": 30,
+              "matching_lcd_pixels": 30
+            },
+            {
+              "slot": 7,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                56
+              ],
+              "tile": 44,
+              "in_frame_ink_pixels": 23,
+              "matching_lcd_pixels": 23
+            },
+            {
+              "slot": 8,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                64
+              ],
+              "tile": 45,
+              "in_frame_ink_pixels": 16,
+              "matching_lcd_pixels": 16
+            },
+            {
+              "slot": 9,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                64
+              ],
+              "tile": 51,
+              "in_frame_ink_pixels": 21,
+              "matching_lcd_pixels": 21
+            },
+            {
+              "slot": 10,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                96,
+                72
+              ],
+              "tile": 48,
+              "in_frame_ink_pixels": 10,
+              "matching_lcd_pixels": 10
+            },
+            {
+              "slot": 11,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                104,
+                72
+              ],
+              "tile": 49,
+              "in_frame_ink_pixels": 24,
+              "matching_lcd_pixels": 24
+            },
+            {
+              "slot": 12,
+              "role": 29,
+              "role_name": "ART_S_CRANE_LOAD",
+              "screen": [
+                112,
+                72
+              ],
+              "tile": 54,
+              "in_frame_ink_pixels": 13,
+              "matching_lcd_pixels": 13
+            },
+            {
+              "slot": 13,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                56
+              ],
+              "tile": 52,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 14,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                56
+              ],
+              "tile": 53,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 15,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                56
+              ],
+              "tile": 4,
+              "in_frame_ink_pixels": 17,
+              "matching_lcd_pixels": 17
+            },
+            {
+              "slot": 16,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                64
+              ],
+              "tile": 58,
+              "in_frame_ink_pixels": 59,
+              "matching_lcd_pixels": 59
+            },
+            {
+              "slot": 17,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                64
+              ],
+              "tile": 11,
+              "in_frame_ink_pixels": 63,
+              "matching_lcd_pixels": 63
+            },
+            {
+              "slot": 18,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                72
+              ],
+              "tile": 8,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 19,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                72
+              ],
+              "tile": 9,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            }
+          ]
+        },
+        {
+          "file": "yard-loaded-truck.png",
+          "sha256": "7c79e95c7c40fb31b8ca8cbe0845e7cfb80b9ca239f5277ffe1001d0b892ff88",
+          "frame": 1798,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 104,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 24,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 3,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 14,
+              "ore": 4,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 1,
+            "truck_load": 6,
+            "truck_tier": 1,
+            "truck_away": 0,
+            "sold": 0
+          },
+          "oam_entries": 13,
+          "peak_scanline_entries": 6,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                67
+              ],
+              "tile": 56,
+              "in_frame_ink_pixels": 38,
+              "matching_lcd_pixels": 38
+            },
+            {
+              "slot": 5,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 12,
+              "in_frame_ink_pixels": 30,
+              "matching_lcd_pixels": 30
+            },
+            {
+              "slot": 6,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                56
+              ],
+              "tile": 52,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 7,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                128,
+                56
+              ],
+              "tile": 53,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            },
+            {
+              "slot": 8,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                56
+              ],
+              "tile": 4,
+              "in_frame_ink_pixels": 17,
+              "matching_lcd_pixels": 17
+            },
+            {
+              "slot": 9,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                64
+              ],
+              "tile": 58,
+              "in_frame_ink_pixels": 59,
+              "matching_lcd_pixels": 59
+            },
+            {
+              "slot": 10,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                64
+              ],
+              "tile": 11,
+              "in_frame_ink_pixels": 63,
+              "matching_lcd_pixels": 63
+            },
+            {
+              "slot": 11,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                120,
+                72
+              ],
+              "tile": 8,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            },
+            {
+              "slot": 12,
+              "role": 32,
+              "role_name": "ART_S_TRUCK",
+              "screen": [
+                136,
+                72
+              ],
+              "tile": 9,
+              "in_frame_ink_pixels": 15,
+              "matching_lcd_pixels": 15
+            }
+          ]
+        },
+        {
+          "file": "yard-truck-away.png",
+          "sha256": "f358f1a2b740f0c1767e9720102018b6ada40cec48cda21d4826556efc349d24",
+          "frame": 1893,
+          "view": {
+            "version": 1,
+            "scale": 3,
+            "camera_x": 264,
+            "camera_y": 40,
+            "scx": 8,
+            "scy": 40,
+            "reticle_x": 14,
+            "reticle_y": 4,
+            "window_y": 128,
+            "panel_phase": 0,
+            "tick": 110,
+            "generation": 2,
+            "fallback_reason": 0,
+            "state": 1
+          },
+          "machine_states": [
+            {
+              "x": 8,
+              "y": 4,
+              "kind": 3,
+              "hp": 16,
+              "max_hp": 16,
+              "timer": 18,
+              "ore": 0,
+              "powered": 1,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 11,
+              "y": 4,
+              "kind": 5,
+              "hp": 14,
+              "max_hp": 14,
+              "timer": 3,
+              "ore": 0,
+              "powered": 0,
+              "tier": 0,
+              "phase": 0,
+              "connected": 0,
+              "drill_basis": 0
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "max_hp": 12,
+              "timer": 2,
+              "ore": 6,
+              "powered": 1,
+              "tier": 1,
+              "phase": 1,
+              "connected": 1,
+              "drill_basis": 12
+            }
+          ],
+          "cart_states": [
+            {
+              "x": 10,
+              "y": 8,
+              "load": 0,
+              "tier": 0,
+              "phase": 1,
+              "timer": 2,
+              "target": 2
+            }
+          ],
+          "lift_state": {
+            "y": 4,
+            "target": 4,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "hp": 20,
+            "max_hp": 20
+          },
+          "yard_state": {
+            "crane_load": 0,
+            "crane_tier": 1,
+            "truck_load": 0,
+            "truck_tier": 0,
+            "truck_away": 1,
+            "sold": 6
+          },
+          "oam_entries": 10,
+          "peak_scanline_entries": 4,
+          "submitted_obj_role_pixels": [
+            {
+              "slot": 0,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 1,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                56
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 2,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                72,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 3,
+              "role": 24,
+              "role_name": "ART_S_CURSOR",
+              "screen": [
+                88,
+                72
+              ],
+              "tile": 39,
+              "in_frame_ink_pixels": 28,
+              "matching_lcd_pixels": 28
+            },
+            {
+              "slot": 4,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                67
+              ],
+              "tile": 8,
+              "in_frame_ink_pixels": 30,
+              "matching_lcd_pixels": 30
+            },
+            {
+              "slot": 5,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                56
+              ],
+              "tile": 1,
+              "in_frame_ink_pixels": 4,
+              "matching_lcd_pixels": 4
+            },
+            {
+              "slot": 6,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                8,
+                56
+              ],
+              "tile": 6,
+              "in_frame_ink_pixels": 29,
+              "matching_lcd_pixels": 29
+            },
+            {
+              "slot": 7,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                64
+              ],
+              "tile": 7,
+              "in_frame_ink_pixels": 11,
+              "matching_lcd_pixels": 11
+            },
+            {
+              "slot": 8,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                0,
+                64
+              ],
+              "tile": 5,
+              "in_frame_ink_pixels": 2,
+              "matching_lcd_pixels": 2
+            },
+            {
+              "slot": 9,
+              "role": 2,
+              "role_name": "ART_S_WORKER_L0",
+              "screen": [
+                16,
+                72
+              ],
+              "tile": 10,
+              "in_frame_ink_pixels": 6,
+              "matching_lcd_pixels": 6
+            }
+          ]
+        }
+      ],
+      "input_trace": [
+        {
+          "frame": 72,
+          "held": [
+            "a"
+          ],
+          "action": "start New Game from the cold title",
+          "frames": 17
+        },
+        {
+          "frame": 89,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 90,
+          "held": [
+            "right"
+          ],
+          "action": "hold RIGHT to X 14",
+          "frames": 27
+        },
+        {
+          "frame": 117,
+          "held": [],
+          "action": "release at destination",
+          "frames": 1
+        },
+        {
+          "frame": 118,
+          "held": [
+            "select"
+          ],
+          "action": "open Mine Office for zoom",
+          "frames": 10
+        },
+        {
+          "frame": 128,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 129,
+          "held": [
+            "up"
+          ],
+          "action": "focus Return to Surface by its existing shortcut",
+          "frames": 4
+        },
+        {
+          "frame": 133,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 134,
+          "held": [
+            "down"
+          ],
+          "action": "focus the following Mine Office zoom action",
+          "frames": 5
+        },
+        {
+          "frame": 139,
+          "held": [],
+          "action": "release",
+          "frames": 3
+        },
+        {
+          "frame": 142,
+          "held": [
+            "a"
+          ],
+          "action": "ZOOM TO 3X",
+          "frames": 1
+        },
+        {
+          "frame": 143,
+          "held": [],
+          "action": "release sampled ZOOM TO 3X"
+        }
+      ]
+    }
+  ],
+  "crowded_heavy_drill": {
+    "archive_frame": 38589,
+    "native_pixels_match_archive": true,
+    "sites": [
+      {
+        "machine": {
+          "x": 12,
+          "y": 52,
+          "kind": 6,
+          "hp": 18,
+          "max_hp": 18,
+          "timer": 0,
+          "ore": 3,
+          "powered": 1,
+          "tier": 1,
+          "phase": 1,
+          "connected": 1,
+          "drill_basis": 29
+        },
+        "cell_flags": 172,
+        "track_bits": 8
+      },
+      {
+        "machine": {
+          "x": 12,
+          "y": 56,
+          "kind": 6,
+          "hp": 17,
+          "max_hp": 18,
+          "timer": 0,
+          "ore": 8,
+          "powered": 0,
+          "tier": 3,
+          "phase": 2,
+          "connected": 1,
+          "drill_basis": 30
+        },
+        "cell_flags": 164,
+        "track_bits": 0
+      }
+    ]
+  }
+}

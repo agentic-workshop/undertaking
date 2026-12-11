@@ -73,6 +73,28 @@ test("projects the actual cart and lift sprites while their logical positions up
   assert.match(project(view).description, /waiting for the mine view/);
 });
 
+test("3× markers keep the same cart and lift anchors when their OAM pieces change order", () => {
+  const view = sample([stage("cart"), stage("lift")]);
+  const { display } = view.snapshot;
+  Object.assign(display, { scrollX: 96, scrollY: 144, zoom: {
+    scale: 3, cellPixels: 24, cameraX: 96, cameraY: 144, hudVisible: true,
+    field: { left: 0, top: 0, right: 160, bottom: 128 },
+  } });
+  display.sprites = [
+    { role: 9, slot: 0, x: 112, y: 56 }, { role: 9, slot: 1, x: 96, y: 56 },
+    { role: 13, slot: 2, x: 152, y: 40 }, { role: 13, slot: 3, x: 152, y: 24 },
+    { role: 9, slot: 4, x: 104, y: 32 }, { role: 13, slot: 5, x: 128, y: 32 },
+  ];
+  const anchors = [["cart", 96, 56, 8, 8], ["lift", 152, 24, 10, 7]];
+  assert.deepEqual(coordinates(project(view)), anchors);
+  display.sprites.reverse();
+  assert.deepEqual(coordinates(project(view)), anchors);
+  assert.deepEqual(project(view).markers.map(marker => marker.spriteSlot), [1, 3]);
+
+  display.panel = { left: 88, top: 48, right: 104, bottom: 64 };
+  assert.deepEqual(coordinates(project(view)), [["cart", 112, 56, 8, 8], anchors[1]]);
+});
+
 test("projects detail cargo through both wrapped camera axes using the displayed view", () => {
   const view = sample([stage("drill"), stage("cart"), stage("lift")]);
   const { display, machines, carts, lift } = view.snapshot;

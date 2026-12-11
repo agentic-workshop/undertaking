@@ -1,0 +1,854 @@
+python3 tools/fsm_graph.py --check
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/art_assets.o" "src/art_assets.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/game.o" "src/game.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/fsm.o" "src/fsm.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo5 -Isrc -c -o "build/obj/book.o" "src/book.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/hal.o" "src/hal.c"
+Validated 13 machines and 133 transition IDs
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/hud.o" "src/hud.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/hud_ink.o" "src/hud_ink.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/main.o" "src/main.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/placement.o" "src/placement.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/render.o" "src/render.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/settlement.o" "src/settlement.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/settlement_art.o" "src/settlement_art.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/sim.o" "src/sim.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_combat.o" "src/sim_combat.c"
+src/settlement.c:100: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_freight.o" "src/sim_freight.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_research.o" "src/sim_research.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/title.o" "src/title.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/title_art.o" "src/title_art.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/ui.o" "src/ui.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/wildlife.o" "src/wildlife.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world.o" "src/world.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world_ore.o" "src/world_ore.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world_sites.o" "src/world_sites.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo7 -Isrc -c -o "build/obj/zoom_assets.o" "src/zoom_assets.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_controls.o" "src/zoom_controls.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_freight.o" "src/zoom_freight.c"
+src/zoom_controls.c:34: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_objects.o" "src/zoom_objects.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/zoom_patterns_a.o" "src/zoom_patterns_a.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo5 -Isrc -c -o "build/obj/zoom_patterns_b.o" "src/zoom_patterns_b.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/zoom_patterns_c.o" "src/zoom_patterns_c.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/zoom_projection.o" "src/zoom_projection.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo7 -Isrc -c -o "build/obj/zoom_render.o" "src/zoom_render.c"
+cc -std=c99 -Wall -Wextra -Werror -pedantic -DMINE_FSM_TRACE -Isrc src/fsm.c tests/fsm_test.c -o build/model/fsm-test
+build/model/fsm-test --trace > build/model/fsm-table.tsv
+python3 tools/model/replay.py --out build/model/replayed
+Model checker fixtures passed
+Validated 13 machines and 133 transition IDs
+FSM host fixture passed
+python3 tools/fsm_graph.py --check --self-test --trace build/model/fsm-table.tsv --require-all --manifest build/model/fsm-model.json
+python3 tools/art/export.py --check
+Model checker fixtures passed
+Trace matched 3844 records, 3663 rejections, 167 of 167 distinct modeled edges
+Validated 13 machines and 133 transition IDs
+python3 tools/coverage/run.py
+BG 103 × 8×8 tiles / 8 palettes, OBJ 55 × 8×8 tiles / 7 palettes, 2528 tile bytes; bank 1 panel 7 frame tiles, 95 compact glyphs
+python3 tools/art/settlement.py --check
+Unique colliery patterns per stage: 136 133 139
+python3 tools/art/undertaking_title.py --check
+UNDERTAKING: 189 patterns, eight RGB555 palettes, 160 x 144
+python3 tools/art/zoom_export.py --check --verify-capture
+FSM host fixture passed
+Compiled upload and 2bpp pixel equivalence passed for 1595 patterns and 23040 surface entries
+{
+  "roles": {
+    "bg": 116,
+    "obj": 152,
+    "settlement": 4
+  },
+  "bank_pattern_counts": {
+    "4": 740,
+    "5": 220,
+    "3": 635
+  },
+  "dictionary_patterns": 1595,
+  "patterns_per_layer": {
+    "bg": 1160,
+    "obj": 463
+  },
+  "compiled_pattern_bytes": 25520,
+  "compiled_surface_map_bytes": 6169,
+  "compiled_role_bytes": 6036,
+  "surface_variant_bytes": 2567,
+  "surface_night_stars": 10
+}
+cc -std=c99 -Wall -Wextra -Werror -pedantic -Isrc tests/probes/zoom_render.c \
+		src/zoom_render.c src/zoom_projection.c src/zoom_objects.c src/zoom_assets.c \
+		src/zoom_patterns_a.c src/zoom_patterns_b.c src/zoom_patterns_c.c -o build/zoom-render-test
+build/zoom-render-test
+zoom renderer fixture passed (74 latches, 24 overlap cells, 82 bank-1 uploads)
+PASS tests/combat_test.c
+Boiler peak location=gallery demand=9 supply=10 fuel_charge=2
+Boiler peak location=surface demand=9 supply=16 fuel_charge=4
+Boiler peak location=gallery demand=10 supply=10 fuel_charge=2
+Boiler peak location=surface demand=10 supply=16 fuel_charge=4
+Boiler preference: row-specific diversion, nearest and ties, six-tile boundary, cut and retarget
+Hostile passed the out-of-range boiler at row 22 and diverted at row 18
+Powered turret preserved exposed boiler at 14/16 HP
+Boiler disabled: 6 held ore sold for 30 after a 10-credit repair
+Undefended first spawn 436, drill shutdown 714, lift shutdown 987, max threats 3, species 0e, phases 2e
+Turret first hit at range 4 for 2, kill tick 478. Arc at range 7 for 5, kill tick 448.
+PASS tests/defence_fx_test.c
+Basic contact at x10 y9 on tick 331 for 2 damage. Repeat interval 12.
+Arc contact at x10 y9 on tick 331 for 5 damage. Repeat interval 8.
+Defence acquisition, shot travel, impact, cadence, interruptions and OAM limits passed.
+PASS tests/fsm_test.c
+PASS tests/host/hal_test.c
+PASS tests/host/panel_model_test.c
+entry=16 phase=0 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=1 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=1 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=2 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=2 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=3 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=3 cancelled=1 tick=87 held_ore=6 cash=38
+entry=16 phase=4 cancelled=1 tick=87 held_ore=6 cash=38
+entry=64 phase=4 cancelled=1 tick=87 held_ore=6 cash=38
+PASS tests/host/zoom_atlas_test.c
+PASS tests/host/zoom_projection_test.c
+PASS tests/minerals_test.c
+first cut: seed=2 pad=(12,56) powered_ticks=14 ore=3
+first cut: seed=58 pad=(12,56) powered_ticks=16 ore=3
+first cut: seed=3 pad=(13,29) powered_ticks=14 ore=4
+depleted sale: depth=29 grade=2 units=23 gross=$184 ticks=559
+depleted sale: depth=54 grade=3 units=34 gross=$408 ticks=1415
+minerals: deterministic identities, cutting, custody, depletion and pause passed
+PASS tests/placement_test.c
+placement: frontier, working pads, lamp, routing, recovery and upgrade checks passed
+PASS tests/render_test.c
+render: ring, HUD, menu, construction and sprite budgets passed
+PASS tests/research_test.c
+Research FSM roundtrip: nine reachable masks and twelve paid transitions
+cart trip: baseline 19, research 15, machine 11
+extraction: baseline 10, research 12, machine 14
+Heavy Drill replacement: $10 reuse credit, ore and freight registration retained
+PASS tests/scenarios/deep_exchange_test.c
+scenario=deep-exchange seed=2 footprint=(12,56) defence=(9,56)
+deep-order-refused tick=0 cash=44 extracted=0 sold=0 revenue=0 fuel=0 wages=0 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=0 debt=0
+surface-sale-funded-extraction tick=109 cash=38 extracted=12 sold=6 revenue=30 fuel=8 wages=4 spent=24 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=1 wave=0 debt=0
+first-surface-route-financed-east-seam tick=165 cash=41 extracted=20 sold=12 revenue=60 fuel=12 wages=4 spent=47 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=1 wave=0 debt=0
+deep-rail-light-and-drill-installed tick=457 cash=54 extracted=80 sold=66 revenue=330 fuel=30 wages=16 spent=274 load(lift/crane/truck)=0/0/0 lift_y=5 lift_phase=1 power=8 demand=4 tech=1 wave=1 debt=0
+wave-reached-deep-route tick=634 cash=96 extracted=102 sold=78 revenue=390 fuel=40 wages=24 spent=274 load(lift/crane/truck)=6/0/0 lift_y=48 lift_phase=3 power=8 demand=5 tech=1 wave=2 debt=0
+deep-drill-disabled-after-extracting-grade-three tick=778 cash=178 extracted=108 sold=90 revenue=492 fuel=50 wages=32 spent=276 load(lift/crane/truck)=0/0/0 lift_y=18 lift_phase=1 power=8 demand=2 tech=1 wave=3 debt=0
+repaired-route-delivered-grade-three tick=976 cash=219 extracted=108 sold=96 revenue=564 fuel=62 wages=40 spent=287 load(lift/crane/truck)=4/0/0 lift_y=8 lift_phase=3 power=8 demand=2 tech=1 wave=4 debt=0
+deep-sale-funded-gunnery-and-arc tick=976 cash=120 extracted=108 sold=96 revenue=564 fuel=62 wages=40 spent=386 load(lift/crane/truck)=4/0/0 lift_y=8 lift_phase=3 power=8 demand=2 tech=3 wave=4 debt=0
+powered-arc-cleared-the-route tick=1072 cash=119 extracted=114 sold=100 revenue=584 fuel=68 wages=44 spent=397 load(lift/crane/truck)=0/0/0 lift_y=46 lift_phase=1 power=8 demand=5 tech=3 wave=5 debt=0
+defended-route-sustained-grade-three-sales tick=1214 cash=179 extracted=120 sold=106 revenue=656 fuel=76 wages=48 spent=397 load(lift/crane/truck)=0/0/0 lift_y=10 lift_phase=1 power=8 demand=2 tech=3 wave=6 debt=0
+PASS tests/scenarios/development_test.c
+plan=west seed=3 drill=(5,20) geology=88ac51e0 site=dc6a56f4
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=11 x=9 y=20 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=3 x=7 y=4 reason=LOW CASH cash=44 spent=0
+pilot-exhausted-and-settled tick=489 cash=234 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+paid kind=10 x=10 y=8 amount=8 cash=226 spent=8
+refused kind=10 x=10 y=8 reason=NEEDS DIG FACE cash=226 spent=8
+paid kind=10 x=10 y=12 amount=9 cash=217 spent=17
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=217 spent=17
+paid kind=10 x=10 y=16 amount=10 cash=207 spent=27
+refused kind=10 x=10 y=16 reason=NEEDS DIG FACE cash=207 spent=27
+refused kind=11 x=8 y=20 reason=NEEDS DIG FACE cash=207 spent=27
+paid kind=11 x=9 y=20 amount=3 cash=204 spent=30
+paid kind=11 x=8 y=20 amount=3 cash=201 spent=33
+paid kind=11 x=7 y=20 amount=4 cash=197 spent=37
+paid kind=11 x=6 y=20 amount=4 cash=193 spent=41
+paid kind=11 x=5 y=20 amount=5 cash=188 spent=46
+refused kind=11 x=9 y=20 reason=OCCUPIED cash=188 spent=46
+refused kind=11 x=9 y=18 reason=NEEDS ROCK BELOW cash=188 spent=46
+refused kind=2 x=9 y=20 reason=NEEDS A LAMP cash=188 spent=46
+paid kind=12 x=7 y=20 amount=4 cash=184 spent=50
+refused kind=12 x=7 y=20 reason=OCCUPIED cash=184 spent=50
+refused kind=1 x=5 y=20 reason=NEEDS ROUTE cash=184 spent=50
+paid kind=2 x=9 y=20 amount=5 cash=179 spent=55
+paid kind=2 x=8 y=20 amount=5 cash=174 spent=60
+paid kind=2 x=7 y=20 amount=5 cash=169 spent=65
+paid kind=2 x=6 y=20 amount=5 cash=164 spent=70
+refused kind=2 x=6 y=20 reason=OCCUPIED cash=164 spent=70
+paid kind=1 x=5 y=20 amount=13 cash=151 spent=83
+refused kind=1 x=5 y=20 reason=OCCUPIED cash=151 spent=83
+new-route-ready tick=489 cash=151 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=83 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+freight dock=(6,20) grade=1 cart=562 lift=616 crane=651 truck=653 sale=664 sale_receipt=30
+developed-route-paid-out tick=664 cash=167 extracted=64 sold=54 revenue=270 fuel=40 wages=24 spent=83 load(lift/crane/truck)=0/0/0 lift_y=8 lift_phase=1 power=8 demand=4 tech=0 wave=2 debt=0
+plan=west final_site=7c094f5d
+plan=east seed=3 drill=(12,24) geology=88ac51e0 site=dc6a56f4
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=11 x=9 y=20 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=3 x=7 y=4 reason=LOW CASH cash=44 spent=0
+pilot-exhausted-and-settled tick=489 cash=234 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+paid kind=10 x=10 y=8 amount=8 cash=226 spent=8
+refused kind=10 x=10 y=8 reason=NEEDS DIG FACE cash=226 spent=8
+paid kind=10 x=10 y=12 amount=9 cash=217 spent=17
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=217 spent=17
+paid kind=10 x=10 y=16 amount=10 cash=207 spent=27
+refused kind=10 x=10 y=16 reason=NEEDS DIG FACE cash=207 spent=27
+paid kind=10 x=10 y=20 amount=11 cash=196 spent=38
+refused kind=10 x=10 y=20 reason=NEEDS DIG FACE cash=196 spent=38
+refused kind=11 x=12 y=24 reason=NEEDS DIG FACE cash=196 spent=38
+paid kind=11 x=11 y=24 amount=4 cash=192 spent=42
+paid kind=11 x=12 y=24 amount=4 cash=188 spent=46
+refused kind=11 x=11 y=24 reason=OCCUPIED cash=188 spent=46
+refused kind=11 x=11 y=22 reason=NEEDS ROCK BELOW cash=188 spent=46
+refused kind=2 x=11 y=24 reason=NEEDS A LAMP cash=188 spent=46
+paid kind=12 x=11 y=24 amount=5 cash=183 spent=51
+refused kind=12 x=11 y=24 reason=OCCUPIED cash=183 spent=51
+refused kind=6 x=12 y=24 reason=RESEARCH FIRST cash=183 spent=51
+refused kind=1 x=12 y=24 reason=HEAVY DRILL cash=183 spent=51
+paid research=extraction amount=24 cash=159 spent=75
+refused kind=6 x=12 y=24 reason=NEEDS ROUTE cash=159 spent=75
+paid kind=2 x=11 y=24 amount=6 cash=153 spent=81
+refused kind=2 x=11 y=24 reason=OCCUPIED cash=153 spent=81
+paid kind=6 x=12 y=24 amount=26 cash=127 spent=107
+refused kind=6 x=12 y=24 reason=OCCUPIED cash=127 spent=107
+new-route-ready tick=489 cash=127 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=107 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=1 wave=1 debt=0
+freight dock=(11,24) grade=2 cart=524 lift=574 crane=617 truck=619 sale=630 sale_receipt=48
+developed-route-paid-out tick=630 cash=163 extracted=68 sold=54 revenue=288 fuel=38 wages=24 spent=107 load(lift/crane/truck)=0/0/0 lift_y=10 lift_phase=1 power=8 demand=2 tech=1 wave=2 debt=0
+plan=east final_site=20ea83bd
+plan=west seed=3 drill=(5,20) geology=88ac51e0 site=dc6a56f4
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=11 x=9 y=20 reason=NEEDS DIG FACE cash=44 spent=0
+refused kind=3 x=7 y=4 reason=LOW CASH cash=44 spent=0
+pilot-exhausted-and-settled tick=489 cash=234 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+paid kind=10 x=10 y=8 amount=8 cash=226 spent=8
+refused kind=10 x=10 y=8 reason=NEEDS DIG FACE cash=226 spent=8
+paid kind=10 x=10 y=12 amount=9 cash=217 spent=17
+refused kind=10 x=10 y=12 reason=NEEDS DIG FACE cash=217 spent=17
+paid kind=10 x=10 y=16 amount=10 cash=207 spent=27
+refused kind=10 x=10 y=16 reason=NEEDS DIG FACE cash=207 spent=27
+refused kind=11 x=8 y=20 reason=NEEDS DIG FACE cash=207 spent=27
+paid kind=11 x=9 y=20 amount=3 cash=204 spent=30
+paid kind=11 x=8 y=20 amount=3 cash=201 spent=33
+paid kind=11 x=7 y=20 amount=4 cash=197 spent=37
+paid kind=11 x=6 y=20 amount=4 cash=193 spent=41
+paid kind=11 x=5 y=20 amount=5 cash=188 spent=46
+refused kind=11 x=9 y=20 reason=OCCUPIED cash=188 spent=46
+refused kind=11 x=9 y=18 reason=NEEDS ROCK BELOW cash=188 spent=46
+refused kind=2 x=9 y=20 reason=NEEDS A LAMP cash=188 spent=46
+paid kind=12 x=7 y=20 amount=4 cash=184 spent=50
+refused kind=12 x=7 y=20 reason=OCCUPIED cash=184 spent=50
+refused kind=1 x=5 y=20 reason=NEEDS ROUTE cash=184 spent=50
+paid kind=2 x=9 y=20 amount=5 cash=179 spent=55
+paid kind=2 x=8 y=20 amount=5 cash=174 spent=60
+paid kind=2 x=7 y=20 amount=5 cash=169 spent=65
+paid kind=2 x=6 y=20 amount=5 cash=164 spent=70
+refused kind=2 x=6 y=20 reason=OCCUPIED cash=164 spent=70
+paid kind=1 x=5 y=20 amount=13 cash=151 spent=83
+refused kind=1 x=5 y=20 reason=OCCUPIED cash=151 spent=83
+new-route-ready tick=489 cash=151 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=83 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+freight dock=(6,20) grade=1 cart=562 lift=616 crane=651 truck=653 sale=664 sale_receipt=30
+developed-route-paid-out tick=664 cash=167 extracted=64 sold=54 revenue=270 fuel=40 wages=24 spent=83 load(lift/crane/truck)=0/0/0 lift_y=8 lift_phase=1 power=8 demand=4 tech=0 wave=2 debt=0
+plan=west final_site=7c094f5d
+repeat=west identical changed_seed=4 geology=3b58c89b
+PASS tests/scenarios/drill_recovery_test.c
+scenario=drill-recovery seed=2
+repaired drill steam=0 labour=1 hp=12 phase=3 ore=48
+financed-repair-respected-restored-services tick=554 cash=0 extracted=0 sold=0 revenue=0 fuel=19 wages=12 spent=13 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=2 tech=0 wave=1 debt=33
+repaired drill steam=0 labour=0 hp=12 phase=2 ore=48
+financed-repair-respected-restored-services tick=554 cash=0 extracted=0 sold=0 revenue=0 fuel=19 wages=12 spent=13 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=33
+repaired drill steam=1 labour=1 hp=12 phase=1 ore=48
+financed-repair-respected-restored-services tick=554 cash=0 extracted=0 sold=0 revenue=0 fuel=19 wages=12 spent=13 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=1 debt=33
+repaired-drill-idled-over-exhausted-ore tick=538 cash=226 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=8 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=0 wave=1 debt=0
+PASS tests/scenarios/drill_retirement_test.c
+starter-retired tick=450 cash=235 extracted=74 sold=60 revenue=300 fuel=30 wages=16 spent=76 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=1 wave=1 debt=0
+shared-freight-resumed tick=557 cash=265 extracted=98 sold=78 revenue=390 fuel=36 wages=20 spent=126 load(lift/crane/truck)=0/6/0 lift_y=4 lift_phase=0 power=8 demand=8 tech=1 wave=1 debt=0
+depth-retired tick=580 cash=161 extracted=66 sold=60 revenue=300 fuel=38 wages=24 spent=135 load(lift/crane/truck)=6/0/0 lift_y=18 lift_phase=3 power=8 demand=2 tech=1 wave=1 debt=0
+depth=18 standard=$13 upgrade=$15 proceeds=$14
+retirement settled operating credit $7 to $1
+damaged depleted starter presents six distinct orders without pad-local track or lamp
+PASS tests/scenarios/economy_paths_test.c
+held-pilot-freight-cannot-fund-fast-cart tick=119 cash=14 extracted=12 sold=0 revenue=0 fuel=8 wages=4 spent=18 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=4 wave=0 debt=0
+fast cart quote=10 investable before=0 after=18
+first-pilot-receipt-bought-fast-cart tick=141 cash=32 extracted=14 sold=6 revenue=30 fuel=10 wages=4 spent=28 load(lift/crane/truck)=0/0/0 lift_y=5 lift_phase=1 power=8 demand=4 tech=4 wave=0 debt=0
+fast-cart-shipped-again tick=177 cash=60 extracted=18 sold=12 revenue=60 fuel=12 wages=4 spent=28 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=4 wave=0 debt=0
+grade-two-route-and-next-shaft-stage-paid tick=417 cash=81 extracted=48 sold=48 revenue=240 fuel=26 wages=16 spent=161 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=1 wave=0 debt=0
+armoured lift package=68 investable before=45 after=93
+grade-two-receipt-financed-full-armoured-lift-package tick=558 cash=49 extracted=68 sold=54 revenue=288 fuel=34 wages=20 spent=229 load(lift/crane/truck)=0/0/0 lift_y=10 lift_phase=1 power=8 demand=2 tech=13 wave=1 debt=0
+repaired-heavy-plant-resumed-grade-two-shipments tick=612 cash=82 extracted=74 sold=60 revenue=336 fuel=38 wages=24 spent=236 load(lift/crane/truck)=0/0/0 lift_y=16 lift_phase=1 power=8 demand=2 tech=13 wave=2 debt=0
+recovery landing=9
+lower-east-recovery-commissioned-below-reserve tick=489 cash=4 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=230 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=15 wave=1 debt=0
+lower-east-recovery-restored-sales tick=582 cash=24 extracted=60 sold=54 revenue=270 fuel=36 wages=24 spent=230 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=15 wave=1 debt=0
+recovery landing=10
+lower-east-recovery-commissioned-below-reserve tick=489 cash=4 extracted=48 sold=48 revenue=240 fuel=30 wages=20 spent=230 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=15 wave=1 debt=0
+lower-east-recovery-restored-sales tick=586 cash=24 extracted=60 sold=54 revenue=270 fuel=36 wages=24 spent=230 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=1 power=8 demand=4 tech=15 wave=1 debt=0
+PASS tests/scenarios/free_tunnels_test.c
+production at reached depth 9 tick=596 cash=223 extracted=58 sold=54 revenue=270 fuel=36 wages=24 spent=31 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=1 debt=0
+free tunnels: exact rock partition in both orders, independent sides, and atomic cargo-safe refusals
+PASS tests/scenarios/interruption_test.c
+scenario=interruption seed=20903 boot_frames=34 held_right x=15
+first-grade-one-load-on-lift tick=87 cash=38 extracted=8 sold=0 revenue=0 fuel=6 wages=0 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=0 wave=0 debt=0
+orders-refused x=9 y=8 menu=1 selection=0 reason=3 wx=7 wy=128
+invalid-drill-and-duplicate-rail-unchanged-during-loaded-haul tick=88 cash=38 extracted=8 sold=0 revenue=0 fuel=6 wages=0 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=0 wave=0 debt=0
+inject steam=0 freight=1 ticks=40 load=6 tier=1
+steam-outage-held-lift-and-kept-paying-fuel-and-wages tick=128 cash=32 extracted=8 sold=0 revenue=0 fuel=8 wages=4 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=0 demand=4 tech=0 wave=0 debt=0
+inject steam=1 freight=0 ticks=7 load=6 tier=1
+carrier-interruption-held-freight-with-steam-restored tick=135 cash=30 extracted=10 sold=0 revenue=0 fuel=10 wages=4 spent=0 load(lift/crane/truck)=6/0/0 lift_y=8 lift_phase=3 power=8 demand=4 tech=0 wave=0 debt=0
+restore clocked play steam=1 freight=1
+same-load-transferred-to-crane-truck-and-sold-once tick=164 cash=58 extracted=12 sold=6 revenue=30 fuel=12 wages=4 spent=0 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=0 debt=0
+pad-confirmed-valid-rail-charged-once tick=164 cash=49 extracted=12 sold=6 revenue=30 fuel=12 wages=4 spent=9 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=0 debt=0
+status-focus x=11 y=24 scroll=9 selection=0 wy=128 clock_frames=1880
+status-held-clock-and-returned-to-surface-viewport tick=166 cash=49 extracted=14 sold=6 revenue=30 fuel=12 wages=4 spent=9 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=0 debt=0
+PASS tests/scenarios/shared_freight_test.c
+shared-freight seed=20903 tick=591 sites=6 rows=5 peak-carts=4 lift-transfers=12 sold=72 revenue=396 spent=317
+PASS tests/scenarios/shared_rail_test.c
+paid x=6 depth=8 kind=11 charge=3
+paid x=5 depth=8 kind=11 charge=4
+paid x=6 depth=8 kind=12 charge=3
+paid x=7 depth=8 kind=2 charge=4
+paid x=6 depth=8 kind=2 charge=4
+paid x=5 depth=8 kind=2 charge=4
+paid x=5 depth=8 kind=1 charge=12
+two-layered-west-drills tick=167 cash=54 extracted=18 sold=12 revenue=60 fuel=12 wages=4 spent=34 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=8 demand=2 tech=0 wave=0 debt=0
+pickup x=7 depth=8 cart=0 dock=8 load=6 tick=173
+pickup x=7 depth=8 cart=0 dock=8 load=6 tick=227
+pickup x=5 depth=8 cart=0 dock=6 load=6 tick=269
+pickup x=7 depth=8 cart=0 dock=8 load=6 tick=311
+same-cart-loaded-both-drills-and-sold-ore tick=323 cash=126 extracted=46 sold=30 revenue=150 fuel=22 wages=12 spent=34 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=1 power=8 demand=6 tech=0 wave=0 debt=0
+paid x=7 depth=8 kind=8 charge=10
+outer cart crosses track upgraded under the pilot drill tick=340 cash=98 extracted=48 sold=30 revenue=150 fuel=22 wages=12 spent=62 load(lift/crane/truck)=6/0/0 lift_y=5 lift_phase=3 power=8 demand=4 tech=4 wave=0 debt=0
+PASS tests/scenarios/traffic_stress_test.c
+stress seed=0 overlaps=72 loaded_lift_pauses=75 peak_threats=3 orders=21 unaffordable_ticks=611 repairs=36
+stress-shift-completed tick=1800 cash=0 extracted=82 sold=82 revenue=410 fuel=50 wages=32 spent=372 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=4 wave=9 debt=47
+stress seed=1 overlaps=72 loaded_lift_pauses=75 peak_threats=3 orders=21 unaffordable_ticks=611 repairs=45
+stress-shift-completed tick=1800 cash=0 extracted=93 sold=93 revenue=465 fuel=56 wages=36 spent=417 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=4 wave=8 debt=47
+stress seed=2 overlaps=72 loaded_lift_pauses=75 peak_threats=3 orders=21 unaffordable_ticks=684 repairs=37
+stress-shift-completed tick=1800 cash=0 extracted=88 sold=88 revenue=440 fuel=52 wages=32 spent=400 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=4 wave=8 debt=46
+stress seed=20903 overlaps=72 loaded_lift_pauses=75 peak_threats=3 orders=21 unaffordable_ticks=684 repairs=42
+stress-shift-completed tick=1800 cash=0 extracted=93 sold=93 revenue=465 fuel=56 wages=36 spent=417 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=4 wave=7 debt=43
+stress seed=65535 overlaps=72 loaded_lift_pauses=75 peak_threats=3 orders=21 unaffordable_ticks=611 repairs=35
+stress-shift-completed tick=1800 cash=0 extracted=87 sold=87 revenue=435 fuel=52 wages=32 spent=395 load(lift/crane/truck)=0/0/0 lift_y=4 lift_phase=0 power=0 demand=0 tech=4 wave=8 debt=44
+stress replay matched all five seedsTitle and Codex origin checks passed
+PASS tests/combat_test.c (32690 trace records)
+PASS tests/defence_fx_test.c (3844 trace records)
+PASS tests/host/hal_test.c (0 trace records)
+PASS tests/host/panel_model_test.c (1052 trace records)
+PASS tests/host/zoom_atlas_test.c (0 trace records)
+PASS tests/host/zoom_projection_test.c (0 trace records)
+PASS tests/minerals_test.c (4488 trace records)
+PASS tests/placement_test.c (0 trace records)
+PASS tests/render_test.c (541 trace records)
+PASS tests/research_test.c (16627 trace records)
+PASS tests/scenarios/deep_exchange_test.c (3315 trace records)
+PASS tests/scenarios/development_test.c (2892 trace records)
+PASS tests/scenarios/drill_recovery_test.c (2324 trace records)
+PASS tests/scenarios/drill_retirement_test.c (3506 trace records)
+PASS tests/scenarios/economy_paths_test.c (2805 trace records)
+PASS tests/scenarios/free_tunnels_test.c (928 trace records)
+PASS tests/scenarios/interruption_test.c (276 trace records)
+PASS tests/scenarios/shared_freight_test.c (203 trace records)
+PASS tests/scenarios/shared_rail_test.c (677 trace records)
+PASS tests/scenarios/traffic_stress_test.c (37084 trace records)
+PASS tests/scenarios/zoom_flow_test.c (439 trace records)
+PASS tests/settlement_test.c (629 trace records)
+PASS tests/sim_test.c (77930 trace records)
+PASS tests/title_test.c (13 trace records)
+PASS tests/ui_test.c (641 trace records)
+PASS tests/world_test.c (0 trace records)
+PASS tests/zoom_controls_test.c (491 trace records)
+runtime matched 193395 records and 155/167 modeled edges
+table_fixture matched 3844 records and 167/167 modeled edges
+
+PASS tests/scenarios/zoom_flow_test.c
+PASS tests/settlement_test.c
+Camp, workshop, town, parallax, cage cable, day cycle, continuous wildlife and reset passed.
+PASS tests/sim_test.c
+Paid shaft and continuous excavation open multiple galleries; quotes remain atomic
+Starter seed 51A7: eight physical shipments of six units, ticks 109 to 489
+Starter shift: sale 240, fuel 30, wages 20, cash 234, debt 0
+Lift stopped at tick 112 with 6 cargo, first resumed sale tick 206
+Freight hold accrues $2 in paid-on-sale invoices by tick 288
+Cash reserve funds backup seam; next sale tick 576
+Mixed tiers: 8 deep shipments, peak generation 16, all cargo reconciles
+PASS tests/title_test.c
+PASS tests/ui_test.c
+PASS compact contextual palette, mine office, order confirmation and seed controls
+PASS tests/world_test.c
+world: arbitrary reached depths, seeded ore on either side, and fresh-start replay passed
+PASS tests/zoom_controls_test.c
+Zoom control fixture passed
+Production module                   Executable lines     Branch outcomes
+src/book.c                         85/86    98.84%      81/84    96.43%
+src/fsm.c                          34/34   100.00%      24/24   100.00%
+src/fsm.def                         0/0        n/a       0/0        n/a
+src/game.c                        174/180   96.67%     126/148   85.14%
+src/game.h                          0/0        n/a       0/0        n/a
+src/hal.c                         304/304  100.00%      83/94    88.30%
+src/hud.c                          83/83   100.00%      36/38    94.74%
+src/hud_ink.c                      27/27   100.00%       8/8    100.00%
+src/main.c                          4/4    100.00%       2/2    100.00%
+src/placement.c                   151/153   98.69%     137/140   97.86%
+src/render.c                      969/992   97.68%     680/754   90.19%
+src/settlement.c                  108/112   96.43%      66/72    91.67%
+src/sim.c                         435/435  100.00%     309/334   92.51%
+src/sim.h                           0/0        n/a       0/0        n/a
+src/sim_combat.c                  350/356   98.31%     202/214   94.39%
+src/sim_freight.c                 283/285   99.30%     170/180   94.44%
+src/sim_research.c                 33/33   100.00%      30/30   100.00%
+src/title.c                        21/21   100.00%       6/6    100.00%
+src/title_art.h                     0/0        n/a       0/0        n/a
+src/ui.c                          976/999   97.70%     768/852   90.14%
+src/ui.h                            0/0        n/a       0/0        n/a
+src/wildlife.c                     92/95    96.84%      49/60    81.67%
+src/world.c                       164/166   98.80%     102/108   94.44%
+src/world.h                         0/0        n/a       0/0        n/a
+src/world_ore.c                   139/139  100.00%     104/104  100.00%
+src/world_sites.c                  78/78   100.00%      58/60    96.67%
+src/zoom_assets.c                  15/15   100.00%       6/6    100.00%
+src/zoom_controls.c               106/106  100.00%      47/50    94.00%
+src/zoom_freight.c                 42/42   100.00%      41/48    85.42%
+src/zoom_objects.c                 72/72   100.00%      46/46   100.00%
+src/zoom_patterns_a.c               8/8    100.00%       2/2    100.00%
+src/zoom_patterns_b.c              86/86   100.00%      58/58   100.00%
+src/zoom_patterns_c.c               8/8    100.00%       2/2    100.00%
+src/zoom_projection.c              18/18   100.00%      12/12   100.00%
+src/zoom_projection.h               4/4    100.00%       0/0        n/a
+src/zoom_render.c                 587/638   92.01%     297/400   74.25%
+TOTAL                            5456/5579  97.80%    3552/3936  90.24%
+PASS production coverage at 90% line and branch thresholds
+python3 tools/coverage/verify.py
+PASS coverage CLI rejected low-branch-coverage
+PASS coverage CLI rejected low-line-coverage
+PASS coverage CLI rejected unlisted-runtime
+PASS coverage CLI rejected missing-runtime
+PASS coverage CLI rejected steam-distribution-mutation
+PASS coverage CLI rejected shaft-debit-mutation
+PASS coverage CLI rejected panel-skipped-phase-mutation
+PASS coverage CLI rejected tunnel-missing-roof-mutation
+PASS coverage CLI rejected defence-short-flight-mutation
+PASS coverage CLI rejected title-bypassed-mutation
+PASS coverage CLI rejected zoom-switch-cash-mutation
+python3 tools/replay/qualify_rom.py
+131072 bytes reproduced, 15 bytes fixed WRAM free, SHA-256 bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e
+/Applications/Xcode.app/Contents/Developer/usr/bin/make -k playtest zoom-playtest
+python3 tools/fsm_graph.py --check
+Validated 13 machines and 133 transition IDs
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/../pyboy-venv/bin/python" tools/replay/playtest.py
+In LCD frames, zoom requires response within 6, steady tick p95 within 24, pan within 8, and switch or large reposition within 28.
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+cold title remains outside the simulation: frame 137, tick 0
+Title Codex: page 1: frame 166, tick 0
+Title Codex: page 2: frame 171, tick 0
+Title Codex: page 3: frame 176, tick 0
+Title Codex: page 4: frame 181, tick 0
+Title Codex: page 5: frame 186, tick 0
+Title Codex: page 6: frame 191, tick 0
+Title Codex: page 7: frame 196, tick 0
+Title Codex: page 8: frame 201, tick 0
+Title Codex: page 9: frame 206, tick 0
+B and Start restore the title without starting a shift: frame 312, tick 0
+Overview at the settlement: frame 334, tick 0
+Detail at the settlement and headframe: frame 382, tick 0
+Detail above the settlement at twilight: frame 1443, tick 64
+Detail above the settlement at night: frame 2520, tick 128
+Detail above the settlement at dawn: frame 3599, tick 192
+Detail above the settlement at day-return: frame 4666, tick 256
+Starter gallery, drill, rails, lift and gauges: frame 4728, tick 258
+Detail site actions over the starter gallery: frame 4742, tick 258
+Detail field restored after B: frame 4748, tick 258
+Detail top and left boundaries: frame 4860, tick 262
+Detail after both hardware scroll registers wrapped: frame 5088, tick 270
+Detail right boundary: frame 5203, tick 275
+Detail right edge and bedrock: frame 5610, tick 291
+Detail left edge and bedrock: frame 5728, tick 296
+Detail bedrock after repeated switches: frame 5879, tick 298
+Overview offset retained at the moved site: frame 5924, tick 299
+Detail Return to Surface: frame 6008, tick 300
+Pause Codex over detail: frame 6047, tick 300
+Mine Office text and focus restored in detail: frame 6089, tick 300
+Restart begins in the overview: frame 6222, tick 0
+Displayed view after input during a scale change: frame 6272, tick 1
+Overview recovered at the final selected site: frame 6309, tick 1
+PASS zoom pad, 35 captures and 33 settled checkpoints
+power-on mine: frame 90, tick 0
+starter drill buffer: frame 443, tick 18
+loaded starter cart: frame 1152, tick 65
+ascending starter lift: frame 1488, tick 87
+starter crane transfer: frame 1657, tick 98
+docked starter truck: frame 1750, tick 104
+first physical shipment paid on departure: frame 1828, tick 109
+paid east gallery connected with lamp, rail and drill: frame 2475, tick 117
+player-built east drill extracted ore: frame 2790, tick 135
+cart loaded six from the east drill on the new rail: frame 3878, tick 203
+new route's batch transferred from cart to lift: frame 4166, tick 221
+new route's batch transferred from lift to crane: frame 4342, tick 232
+new route ore sold by truck departure: frame 4710, tick 255
+sales funded haulage research: frame 4876, tick 255
+enemy damaged the east drill: frame 8593, tick 488
+new turret fired on a live threat: frame 8765, tick 491
+new turret cleared the wave and drill was repaired: frame 9219, tick 517
+same seed reproduced the original world: frame 9314, tick 0
+first physical shipment paid on departure: frame 10968, tick 109
+paid choice opened station at depth 20: frame 11232, tick 118
+same seed reproduced the original world: frame 11329, tick 0
+first physical shipment paid on departure: frame 12983, tick 109
+paid choice opened station at depth 24: frame 14166, tick 176
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+A panel fully open: frame 104, tick 0
+SELECT panel fully open: frame 155, tick 0
+B restored the field before the reveal could finish: frame 173, tick 1
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+{
+  "both_scales_coframed": true,
+  "first_response_and_pan": true,
+  "same_site_loaded_switch": true,
+  "loaded_cadence": true,
+  "panel_and_restoration": true,
+  "oam_pass": true,
+  "wram_pass": true,
+  "vram_writes_pass": true
+}
+{
+  "verdicts": {
+    "paid_simultaneous_workload": true,
+    "steady_p95": true,
+    "visible_pad_latency": true,
+    "sprites": true,
+    "full_scanline_exercised": true,
+    "work_ram": true,
+    "sampled_map_writes": true,
+    "sampled_pattern_writes": true,
+    "panel_during_full_workload": true
+  },
+  "cadence": {
+    "starter_surface": {
+      "samples": 49,
+      "p95_lcd_frames": 16,
+      "max_lcd_frames": 16,
+      "histogram": {
+        "15": 35,
+        "16": 14
+      }
+    },
+    "bottom_full_registry": {
+      "samples": 63,
+      "p95_lcd_frames": 17,
+      "max_lcd_frames": 17,
+      "histogram": {
+        "16": 37,
+        "17": 26
+      }
+    },
+    "surface_full_registry": {
+      "samples": 39,
+      "p95_lcd_frames": 18,
+      "max_lcd_frames": 18,
+      "histogram": {
+        "17": 37,
+        "18": 2
+      }
+    },
+    "bottom_full_simultaneous": {
+      "samples": 8,
+      "p95_lcd_frames": 17,
+      "max_lcd_frames": 17,
+      "histogram": {
+        "17": 8
+      }
+    }
+  },
+  "latency": {
+    "starter_surface": {
+      "samples": 24,
+      "p95_lcd_frames": 3,
+      "max_lcd_frames": 3,
+      "histogram": {
+        "3": 24
+      }
+    },
+    "bottom_full_simultaneous": {
+      "samples": 24,
+      "p95_lcd_frames": 5,
+      "max_lcd_frames": 5,
+      "histogram": {
+        "3": 21,
+        "4": 1,
+        "5": 2
+      }
+    }
+  },
+  "oam": {
+    "peak": 19,
+    "peak_per_scanline": 10,
+    "by_workload": {
+      "starter_surface": {
+        "peak": 10,
+        "peak_per_scanline": 5
+      },
+      "bottom_full_registry": {
+        "peak": 9,
+        "peak_per_scanline": 7
+      },
+      "surface_full_registry": {
+        "peak": 19,
+        "peak_per_scanline": 10
+      }
+    }
+  },
+  "ram": {
+    "shadow_oam_start": "0xc000",
+    "data_start": "0xc0a0",
+    "static_end_exclusive": "0xcff1",
+    "fixed_bank_margin_bytes": 15,
+    "linked_stack_top": "0xe000",
+    "lowest_sp": "0xdf33",
+    "lowest_frame_sp": "0xdf33",
+    "lowest_breakpoint_sp": "0xdf38",
+    "frame_sp_samples": 2539,
+    "breakpoint_sp_samples": 42945,
+    "stack_bytes_observed": 205,
+    "stack_bank_margin_bytes": 3891
+  },
+  "vram_map_writes": {
+    "write_pc": "0x3d5d",
+    "by_lcd_mode": {
+      "0": 1589,
+      "1": 509,
+      "2": 144
+    },
+    "panel_write_pc": "0xc1c",
+    "direct_panel_map_writes": 1536,
+    "mode_3_frames": [],
+    "invalid_targets": []
+  }
+}
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+Detail request rejected, overview restored at the same site: frame 1119, tick 65
+Valid detail after same-site overview fallback: frame 1162, tick 66
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+west_surface_pan: PASS
+starter_cage: PASS
+Evidence: build/playtest/zoom.Wgh3mr/visual/candidate-visual-qa.json
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+Native zoom evidence build/playtest/zoom.Wgh3mr
+unworked strata a1: frame 92, tick 0
+unworked strata b: frame 187, tick 0
+unworked strata a2: frame 290, tick 0
+panel froze environmental motion and restored the bat: frame 534, tick 14
+one camera step moved the hillside by half a tile: frame 608, tick 19
+camera returned to the original seeded strata: frame 900, tick 36
+active freight is visible in the native gallery: frame 1337, tick 65
+winding cable reaches the cage at row 8: frame 1627, tick 84
+winding cable reaches the cage at row 5: frame 1764, tick 93
+camp changes to dusk without recolouring underground: frame 1935, tick 104
+camp changes to night without recolouring underground: frame 2353, tick 128
+camp changes to dawn without recolouring underground: frame 3331, tick 192
+camp changes to day without recolouring underground: frame 4308, tick 256
+the intact and fuelled starter boiler goes idle without a plume: frame 7023, tick 433
+sales and research support the workshop settlement: frame 7122, tick 433
+revenue, research and installed steam support the town: frame 7329, tick 437
+working town boiler emits from the extended stack and the smog drifts: frame 7629, tick 457
+PASS living-strata: 17 settled checkpoints, 27 native LCD captures
+turret lowered: frame 3017, tick 170
+turret rising: frame 7517, tick 451
+turret launch: frame 7533, tick 452
+panel paused and hid the in-flight shot: frame 7579, tick 452
+turret travel: frame 7591, tick 453
+turret impact: frame 7607, tick 454
+turret recovery: frame 7623, tick 455
+turret repeat shot preserved the 12-tick impact cadence: frame 7797, tick 466
+arc lowered: frame 10981, tick 649
+arc rising: frame 12993, tick 783
+arc launch: frame 13009, tick 784
+arc travel: frame 13025, tick 785
+arc impact: frame 13041, tick 786
+arc recovery: frame 13057, tick 787
+arc repeat shot preserved the 8-tick impact cadence: frame 13167, tick 794
+PASS defence: 15 settled checkpoints, 13 native LCD captures
+cleavable-legacy-inspect verifies paused native Inspect: frame 506, tick 14
+cleavable-buried-inspect verifies paused native Inspect: frame 616, tick 18
+cleavable-lit-inspect verifies paused native Inspect: frame 8613, tick 513
+first Heavy Drill stroke: frame 9022, tick 530
+cleavable-live-inspect verifies paused native Inspect: frame 9088, tick 530
+grade 2 in cart: frame 9480, tick 555
+grade 2 in lift: frame 10449, tick 619
+grade 2 in crane: frame 11251, tick 672
+grade 2 in truck: frame 11283, tick 674
+grade 2 truck paid on departure: frame 11452, tick 685
+grade 2 truck paid on departure: frame 13101, tick 792
+grade 2 truck paid on departure: frame 14719, tick 899
+grade 2 truck paid on departure: frame 16413, tick 1006
+depleted deposit and final partial consignment: frame 16413, tick 1006
+Foxfire glints on one of eight native ticks: frame 17070, tick 31
+foxfire-buried-inspect verifies paused native Inspect: frame 17119, tick 31
+foxfire-exposed-inspect verifies paused native Inspect: frame 24458, tick 457
+first Heavy Drill stroke: frame 24846, tick 478
+grade 3 in cart: frame 25233, tick 503
+grade 3 in lift: frame 26970, tick 617
+grade 3 in crane: frame 28586, tick 724
+grade 3 in truck: frame 28617, tick 726
+grade 3 truck paid on departure: frame 28786, tick 737
+violet-buried-inspect verifies paused native Inspect: frame 29258, tick 19
+violet-exposed-inspect verifies paused native Inspect: frame 36790, tick 458
+first Heavy Drill stroke: frame 37147, tick 477
+grade 3 in cart: frame 37503, tick 500
+grade 3 in lift: frame 39233, tick 614
+grade 3 in crane: frame 40849, tick 721
+grade 3 in truck: frame 40881, tick 723
+grade 3 truck paid on departure: frame 41080, tick 734
+PASS minerals: 31 settled checkpoints, 17 native LCD captures
+Opening cash, debt and investable reserve: frame 271, tick 0
+starter cart dispatch at 4 ticks per cell: frame 1096, tick 54
+starter cart dock at 4 ticks per cell: frame 1216, tick 62
+the loaded starter truck has yet to pay: frame 1861, tick 104
+the first starter sale pays on departure: frame 1939, tick 109
+Starter sale shown in Accounts: frame 1980, tick 109
+Haulage quote and capability: frame 2048, tick 109
+Haulage purchased with a physical sale funding the order: frame 2066, tick 109
+starter cart dispatch at 3 ticks per cell: frame 2085, tick 109
+starter cart dock at 3 ticks per cell: frame 2165, tick 115
+first sale paid for the Fast Cart rail upgrade: frame 2233, tick 117
+starter cart dispatch at 2 ticks per cell: frame 2917, tick 162
+starter cart dock at 2 ticks per cell: frame 2977, tick 166
+the loaded starter truck has yet to pay: frame 4709, tick 104
+the first starter sale pays on departure: frame 4787, tick 109
+Extraction quote and capability: frame 4849, tick 109
+Extraction purchased with a physical sale funding the order: frame 4867, tick 109
+Extraction funded a connected grade-two Heavy Drill: frame 7393, tick 253
+grade-two freight travels to a paid truck receipt: frame 9644, tick 397
+Extraction route proceeds afford a second sheltered boiler: frame 9753, tick 399
+productive drill site orders omit sale: frame 9961, tick 3
+the loaded starter truck has yet to pay: frame 11501, tick 104
+the first starter sale pays on departure: frame 11579, tick 109
+drill retirement credits salvage and preserves installed track: frame 16309, tick 394
+Accounts shows ore sales and separate salvage: frame 16354, tick 394
+sheltered boiler bought one 32-firing-tick coal charge: frame 16501, tick 1
+sheltered boiler bought one 32-firing-tick coal charge: frame 16983, tick 33
+Sheltered boiler, 8 steam and live coal timer: frame 17028, tick 34
+the loaded starter truck has yet to pay: frame 18738, tick 104
+the first starter sale pays on departure: frame 18816, tick 109
+the exposed boiler was installed through its paid site order: frame 22779, tick 320
+Exposed boiler on standby while sheltered steam meets demand: frame 23794, tick 378
+Exposed boiler supplies the higher steam demand: frame 23933, tick 383
+hostile chose the exposed firing boiler: frame 24554, tick 421
+the exposed boiler took hostile damage: frame 25004, tick 449
+the hostile disabled the exposed boiler without erasing ore: frame 25765, tick 497
+Exposed boiler disabled after a hostile strike: frame 25822, tick 497
+the sheltered boiler retains power to a loaded lift during the gallery outage: frame 25842, tick 497
+the disabled gallery boiler leaves a drill short of steam under renewed demand: frame 26297, tick 524
+paid boiler repair restores integrity with cargo still in custody: frame 26333, tick 524
+gallery dispatch resumed at the repaired boiler: frame 26343, tick 525
+the working shift posted a further freight sale after boiler repair: frame 27897, tick 625
+PASS steam-and-investment: 42 settled checkpoints, 18 native LCD captures
+both connected drills, boiler and complete trunk: frame 4274, tick 236
+cart picks up 6 ore at drill (7, 8): frame 4985, tick 281
+lift takes the (7, 8) cart batch: frame 5337, tick 303
+surface crane accepts the (7, 8) batch: frame 5513, tick 314
+truck sells tracked ore from drill (7, 8): frame 5721, tick 327
+cart picks up 6 ore at drill (2, 8): frame 5849, tick 335
+lift takes the (2, 8) cart batch: frame 6521, tick 377
+surface crane accepts the (2, 8) batch: frame 6697, tick 388
+cart picks up 6 ore at drill (7, 8): frame 6713, tick 389
+truck sells tracked ore from drill (2, 8): frame 6905, tick 401
+lift takes the (7, 8) cart batch: frame 7317, tick 411
+surface crane accepts the (7, 8) batch: frame 7493, tick 422
+truck sells tracked ore from drill (7, 8): frame 7730, tick 437
+cart picks up 6 ore at drill (2, 8): frame 7929, tick 443
+lift takes the (2, 8) cart batch: frame 8489, tick 478
+cart picks up 6 ore at drill (7, 8): frame 8649, tick 488
+surface crane accepts the (2, 8) batch: frame 8665, tick 489
+truck sells tracked ore from drill (2, 8): frame 8874, tick 502
+boiler with fast track and paired Arc with plain track: frame 8941, tick 504
+lift takes the (7, 8) cart batch: frame 9000, tick 508
+surface crane accepts the (7, 8) batch: frame 9176, tick 519
+cart picks up 6 ore at drill (2, 8): frame 9288, tick 526
+truck sells tracked ore from drill (7, 8): frame 9480, tick 538
+lift takes the (2, 8) cart batch: frame 9736, tick 554
+cart picks up 6 ore at drill (7, 8): frame 9896, tick 564
+surface crane accepts the (2, 8) batch: frame 9912, tick 565
+truck sells tracked ore from drill (2, 8): frame 10120, tick 578
+lower-first and upper-first cuts retained the two partitions: frame 15273, tick 299
+cart picks up 6 ore at drill (7, 11): frame 16634, tick 373
+lift takes the (7, 11) cart batch: frame 17063, tick 401
+surface crane accepts the (7, 11) batch: frame 17321, tick 418
+cart picks up 6 ore at drill (7, 11): frame 17460, tick 427
+truck sells tracked ore from drill (7, 11): frame 17521, tick 431
+arbitrary-depth credit issued on truck departure: frame 17521, tick 431
+PASS track-and-tunnels: 34 settled checkpoints, 6 native LCD captures
+Eight gauges on the surface: frame 92, tick 0
+reserve refusal preserved mine and ledger: frame 150, tick 0
+reserve held after the paid extension: frame 236, tick 2
+Depth gauge follows the selected shaft row: frame 238, tick 2
+contextual A and Info open the selected lift: frame 313, tick 3
+Loaded truck before the starter sale: frame 1857, tick 104
+Codex page 1 presented: frame 1900, tick 104
+Codex page 2 presented: frame 1913, tick 104
+Codex page 3 presented: frame 1921, tick 104
+Codex page 4 presented: frame 1929, tick 104
+Codex page 5 presented: frame 1937, tick 104
+Codex page 6 presented: frame 1945, tick 104
+Codex page 7 presented: frame 1953, tick 104
+Codex page 8 presented: frame 1961, tick 104
+Codex page 9 presented: frame 1969, tick 104
+held freight resumed and sold after the Codex: frame 2118, tick 109
+PASS mine-field-guide: 16 settled checkpoints, 15 native LCD captures
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+cold title remains outside the simulation: frame 137, tick 0
+Title Codex: page 1: frame 193, tick 0
+Title Codex: page 2: frame 201, tick 0
+Title Codex: page 3: frame 209, tick 0
+Title Codex: page 4: frame 217, tick 0
+Title Codex: page 5: frame 225, tick 0
+Title Codex: page 6: frame 233, tick 0
+Title Codex: page 7: frame 241, tick 0
+Title Codex: page 8: frame 249, tick 0
+Title Codex: page 9: frame 257, tick 0
+B and Start restore the title without starting a shift: frame 393, tick 0
+A starts a clean default-seed shift: frame 419, tick 0
+Pause Codex over held cargo: frame 2082, tick 104
+reader preserved the paid mine and loaded truck: frame 2218, tick 104
+held freight resumes after leaving the Codex: frame 2297, tick 109
+confirmed new shift clears production, spending and topology: frame 2401, tick 0
+same replacement seed reproduces the initial mine: frame 2550, tick 0
+PASS undertaking: 17 settled checkpoints, 18 LCD captures
+cold title remains outside the simulation: frame 137, tick 0
+Start starts a clean default-seed shift: frame 158, tick 0
+PASS cold-start: 2 settled checkpoints, 1 LCD captures
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+native sky at day: frame 94, tick 0
+native sky at day-to-twilight: frame 573, tick 32
+native sky at twilight: frame 1056, tick 64
+native sky at twilight-to-night: frame 1545, tick 96
+native sky at night: frame 2035, tick 128
+native sky at night-to-dawn: frame 2526, tick 160
+native sky at dawn: frame 3013, tick 192
+native sky at dawn-to-day: frame 3504, tick 224
+native sky at day-return: frame 3990, tick 256
+a paid quotation held the same surface and ledger for 60 LCD frames: frame 4555, tick 286
+wildlife coexists with loaded freight and turret flight: frame 7294, tick 456
+wildlife coexists with loaded freight and turret impact: frame 7309, tick 457
+PASS undertaking-sky bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e
+PASS ROM identity
+PASS fixed-input recording identity
+PASS functional state assertions
+PASS paid expansion route
+PASS refused and cancelled orders
+PASS model agreement
+PASS all camera offsets
+PASS camera VBlank latch
+PASS active tick pacing
+PASS visible field input response
+PASS visible contextual panel response
+PASS visible shift replacement response
+PASS native OAM budget
+PASS capacity stress
+PASS panel opening completion
+PASS visible focus completion
+PASS native floating panel and fixed HUD
+PASS candidate symbols and transition manifest
+PASS native feature replay living-strata
+PASS native feature replay defence
+PASS native feature replay minerals
+PASS native feature replay steam-and-investment
+PASS native feature replay track-and-tunnels
+PASS native feature replay mine-field-guide
+PASS native feature replay undertaking
+PASS native feature replay undertaking-sky
+PASS cold Start produces the same new game
+PASS archived native wildlife motion

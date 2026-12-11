@@ -1,0 +1,140 @@
+{
+  "verdict": "pass",
+  "identity": {
+    "romSha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+    "noiSha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+    "modelSha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25",
+    "nativeReplaySha256": "1596fa80acbeff94c3faaf0519370b542f6351140becebd023967305ac519d26"
+  },
+  "runtime": "Binjgb WebAssembly with the shipped preview, DOM and LCD-period RAF shims",
+  "publicPreview": {
+    "schema": 5,
+    "acceptanceSelection": "automatic from ROM digest"
+  },
+  "freight": {
+    "matchedCanonicalTicks": 110,
+    "routes": {
+      "overview-live.json": {
+        "checks": "pass",
+        "holds": 0,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      },
+      "overview-step.json": {
+        "checks": "pass",
+        "holds": 19,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      },
+      "detail-live.json": {
+        "checks": "pass",
+        "holds": 0,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      },
+      "detail-step.json": {
+        "checks": "pass",
+        "holds": 19,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      },
+      "mixed-live.json": {
+        "checks": "pass",
+        "holds": 0,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      },
+      "mixed-step.json": {
+        "checks": "pass",
+        "holds": 21,
+        "starterOre": 6,
+        "starterRevenue": 30,
+        "paidOre": 6,
+        "paidRevenue": 30
+      }
+    },
+    "surfaceMarkers": {
+      "live": [
+        "crane",
+        "truck"
+      ],
+      "stepped": [
+        "crane",
+        "truck"
+      ]
+    }
+  },
+  "motion": {
+    "continuousField": true,
+    "withinTimingBudget": true,
+    "firstWestResponseFrame": 3,
+    "firstWestDestinationFrame": 7,
+    "firstWestDestinationReadbackFrame": 7,
+    "smallestWestFieldOverlap": 0.9927884615384616,
+    "smallestWestSubsurfaceOverlap": 0.9875,
+    "heldVisibleSteps": {
+      "downRight": 6,
+      "upLeft": 7
+    },
+    "deliberateZoomEntryUniformFrames": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "opening": {
+    "live": 9,
+    "stepped": 9
+  },
+  "prime": {
+    "completedRoutes": 3,
+    "memoryWrites": 0
+  },
+  "continuous": {
+    "cycles": 1,
+    "status": "completed"
+  },
+  "fixtureMemoryWrites": 0,
+  "evidenceSha256": {
+    "baseline-regression.json": "d8b901ad08e70d830e36ecf2c5350bf247614e8dffe59d6e231763986792f3f7",
+    "continuous-playtest.json": "f71954c35cc95eac3dbe2564e454ccb2f8863a62f755426aa3b5e7e3c757a3fd",
+    "detail-live.json": "145f1574ae2a012394b32907d0164b5d866eb230d4a5670d315f1a8a787a897f",
+    "detail-step.json": "b2564af0e275a7b2af980080072cae1afc175c0c36721ed18bbb311ba0bd5551",
+    "field-motion.json": "71ff1b9e3e198940764211596a67be416925dd3854656e733d1120b23f43ff86",
+    "legacy-compatibility.json": "3fdc49e560b882689c9842e84b2c47b7c2ffc0ae363fe8c23f7d5378a5cfcac1",
+    "mixed-live.json": "7b020e55af2e5d18f83734ad2dc1e932d83c317efb397b3f3ab24613d8559ebd",
+    "mixed-step.json": "ca38a28344321e1f1e6592a5b3c833f11a7da2c483b149e5f883a19ae70c7e36",
+    "opening-live.json": "b93923ba20be5b4642f2833170b713554bcefe33e7fc05361379a6e35a818de9",
+    "opening-step.json": "8b06ad6ca3b2b1d8c83fb82321ceee9319bfa9e246e57c586a8f83b2150078a1",
+    "overview-live.json": "38227e861fe37f91bc10cae8bc028beaebf4acb3bc246836104052598a45cab3",
+    "overview-step.json": "58a1488446f3693886184778a40b6161199967c286beadc7daa1bfc04cdb63b3",
+    "paired-replay.json": "5b7fe79ff551343ddb6c6e664e1ebe6ea54922de1666192052013893905d4952",
+    "prime.json": "49d196f68068e95e3b199dd3e94374d091ffbd7c1790be5c8eaacf8c5dba3f5e",
+    "public-preview.json": "a7660f3eef00da577e6fed1c649e23ed8ef90d31bb355255118bb5e85384e5e7"
+  }
+}

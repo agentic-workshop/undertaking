@@ -1,0 +1,182 @@
+{
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "symbols_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "site": [
+    7,
+    8
+  ],
+  "method": "Public pad, no memory writes. Pixel-by-pixel LCD, CGB BG and OAM reconstruction of the 24\u00d724 cell. Accepted scenes require all 576 RGB pixels to match.",
+  "captures": {
+    "Expanded": {
+      "frame": 185,
+      "tick": 3,
+      "camera": [
+        120,
+        160
+      ],
+      "site_top_left_px": [
+        48,
+        32
+      ],
+      "lcd_reconstruction_mismatches": 0,
+      "visible_sprite_ink": [
+        {
+          "slot": 4,
+          "role": 5,
+          "pixels": 46
+        },
+        {
+          "slot": 5,
+          "role": 5,
+          "pixels": 2
+        },
+        {
+          "slot": 6,
+          "role": 5,
+          "pixels": 13
+        },
+        {
+          "slot": 7,
+          "role": 5,
+          "pixels": 27
+        },
+        {
+          "slot": 8,
+          "role": 5,
+          "pixels": 9
+        },
+        {
+          "slot": 9,
+          "role": 5,
+          "pixels": 19
+        },
+        {
+          "slot": 10,
+          "role": 5,
+          "pixels": 20
+        }
+      ],
+      "bg_crop_rgb_sha256": "7cdc7c458fc1e8ca8972f31305f4711a5381d232e1ad040e294adf2806f946ee"
+    },
+    "Single piece": {
+      "frame": 189,
+      "tick": 4,
+      "camera": [
+        120,
+        160
+      ],
+      "site_top_left_px": [
+        48,
+        32
+      ],
+      "lcd_reconstruction_mismatches": 0,
+      "visible_sprite_ink": [
+        {
+          "slot": 4,
+          "role": 4,
+          "pixels": 46
+        }
+      ],
+      "bg_crop_rgb_sha256": "7cdc7c458fc1e8ca8972f31305f4711a5381d232e1ad040e294adf2806f946ee"
+    }
+  },
+  "input": [
+    {
+      "frame": 72,
+      "held": [
+        "a"
+      ],
+      "action": "start New Game from the cold title",
+      "frames": 17
+    },
+    {
+      "frame": 89,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 90,
+      "held": [
+        "left"
+      ],
+      "action": "hold LEFT to X 8",
+      "frames": 17
+    },
+    {
+      "frame": 107,
+      "held": [],
+      "action": "release at destination",
+      "frames": 1
+    },
+    {
+      "frame": 108,
+      "held": [
+        "down"
+      ],
+      "action": "hold DOWN to Y 9",
+      "frames": 31
+    },
+    {
+      "frame": 139,
+      "held": [],
+      "action": "release at destination",
+      "frames": 1
+    },
+    {
+      "frame": 140,
+      "held": [
+        "select"
+      ],
+      "action": "open Mine Office for zoom",
+      "frames": 10
+    },
+    {
+      "frame": 150,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 151,
+      "held": [
+        "up"
+      ],
+      "action": "focus Return to Surface by its existing shortcut",
+      "frames": 4
+    },
+    {
+      "frame": 155,
+      "held": [],
+      "action": "release",
+      "frames": 1
+    },
+    {
+      "frame": 156,
+      "held": [
+        "down"
+      ],
+      "action": "focus the following Mine Office zoom action",
+      "frames": 5
+    },
+    {
+      "frame": 161,
+      "held": [],
+      "action": "release",
+      "frames": 3
+    },
+    {
+      "frame": 164,
+      "held": [
+        "a"
+      ],
+      "action": "ZOOM TO 3X",
+      "frames": 1
+    },
+    {
+      "frame": 165,
+      "held": [],
+      "action": "release sampled ZOOM TO 3X"
+    }
+  ]
+}

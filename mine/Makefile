@@ -17,12 +17,12 @@ ROM_LINK_FLAGS := -Wl-m -Wl-j -Wm-yC -Wm-ynUNDERTAKING -Wm-yt0x19 -Wm-yo$(ROM_BA
 # renderer with the metadata it reads directly. Raw 3x pattern pages share
 # banks 3, 4 and 5 with their upload routines.
 BANK1_OBJECTS := $(addprefix build/obj/,art_assets.o hud_ink.o render.o)
-BANK2_OBJECTS := $(addprefix build/obj/,hud.o ui.o zoom_controls.o zoom_freight.o)
+BANK2_OBJECTS := $(addprefix build/obj/,hud.o ui.o zoom_controls.o zoom_freight.o zoom_objects.o)
 BANK3_OBJECTS := $(addprefix build/obj/,sim_combat.o sim_freight.o sim_research.o zoom_patterns_c.o)
 BANK4_OBJECTS := $(addprefix build/obj/,title.o title_art.o zoom_patterns_a.o)
 BANK5_OBJECTS := $(addprefix build/obj/,book.o zoom_patterns_b.o)
 BANK6_OBJECTS := $(addprefix build/obj/,settlement.o settlement_art.o wildlife.o)
-BANK7_OBJECTS := $(addprefix build/obj/,zoom_projection.o zoom_render.o zoom_assets.o zoom_objects.o)
+BANK7_OBJECTS := $(addprefix build/obj/,zoom_render.o zoom_assets.o)
 
 .PHONY: all rom test coverage model model-check model-replay art zoom-render-check check preview playtest zoom-playtest qualify
 .DELETE_ON_ERROR:
@@ -103,15 +103,17 @@ zoom-playtest: rom
 	noi_sha=$$("$(PYTHON)" -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$(ROM:.gbc=.noi)"); \
 	run() { \
 		script="$$1"; shift; \
-		"$(REPLAY_PYTHON)" "tools/replay/$$script.py" --rom "$(ROM)" \
+		"$(REPLAY_PYTHON)" "$$script" --rom "$(ROM)" \
 			--expected-sha256 "$$rom_sha" --expected-noi-sha256 "$$noi_sha" "$$@"; \
 	}; \
 	printf '%s\n' 'In LCD frames, zoom requires response within 6, steady tick p95 within 24, pan within $(ZOOM_PAN_FRAMES), and switch or large reposition within $(ZOOM_SWITCH_FRAMES).'; \
 	status=0; \
-	run zoom_pad --pan-budget "$(ZOOM_PAN_FRAMES)" --switch-budget "$(ZOOM_SWITCH_FRAMES)" --out "$$out/pad" || status=1; \
-	run zoom_stress --pan-frames "$(ZOOM_PAN_FRAMES)" --switch-frames "$(ZOOM_SWITCH_FRAMES)" --out "$$out/stress" || status=1; \
-	run zoom_fallback --recovery-frames "$(ZOOM_SWITCH_FRAMES)" --out "$$out/fallback" || status=1; \
-	run zoom_economy --out "$$out/equivalence" || status=1; \
+	run tools/replay/zoom_pad.py --pan-budget "$(ZOOM_PAN_FRAMES)" --switch-budget "$(ZOOM_SWITCH_FRAMES)" --out "$$out/pad" || status=1; \
+	run tools/replay/zoom_stress.py --pan-frames "$(ZOOM_PAN_FRAMES)" --switch-frames "$(ZOOM_SWITCH_FRAMES)" --out "$$out/stress" || status=1; \
+	run tools/replay/zoom_fallback.py --recovery-frames "$(ZOOM_SWITCH_FRAMES)" --out "$$out/fallback" || status=1; \
+	run tools/replay/zoom_economy.py --out "$$out/equivalence" || status=1; \
+	run tools/replay/zoom_visual.py --pan-budget "$(ZOOM_PAN_FRAMES)" --out "$$out/visual" || status=1; \
+	run tests/art/zoom_equipment.py --out "$$out/equipment" || status=1; \
 	printf 'Native zoom evidence %s\n' "$$out"; \
 	exit "$$status"
 

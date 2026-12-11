@@ -68,67 +68,32 @@ static void check_uploads(void)
     assert(!memcmp(expected, fake_gbdk.bg_data[slot], sizeof expected));
 }
 
-static uint8_t surface_change_count(const ZoomMapRequest *old, const ZoomMapRequest *next,
-                                    const ZoomMapRoles *floor)
+static void check_relief_spans(void)
 {
-    uint8_t first_x = old->x > next->x ? old->x : next->x;
-    uint8_t last_x = (old->x < next->x ? old->x : next->x) + ZOOM_FIELD_COLS;
-    uint8_t first_y = old->y > next->y ? old->y : next->y;
-    uint8_t last_y = WORLD_SURFACE_Y * ZOOM_CELL_TILES + (floor ? ZOOM_CELL_TILES : 0u);
-    uint8_t changed = 0u;
-    if (next->night && first_y < 6u) first_y = 6u;
-    for (uint8_t y = first_y; y < last_y; ++y) {
-        for (uint8_t x = first_x; x < last_x; ++x) {
-            if (y >= WORLD_SURFACE_Y * ZOOM_CELL_TILES) {
-                uint8_t role = floor->tiles[x / ZOOM_CELL_TILES];
-                if (role != ART_SURFACE_FLOOR && role != ART_SURFACE_SKY) continue;
-            }
-            ZoomTile before = zoom_surface_tile(old->settlement, x, y, old->y >> 1u, old->night);
-            ZoomTile after = zoom_surface_tile(next->settlement, x, y, next->y >> 1u, next->night);
-            if (before != after && ++changed > HAL_ZOOM_OVERLAP_MAX) return changed;
-        }
-    }
-    return changed;
-}
-
-static void check_relief_admission(void)
-{
-    ZoomMapRoles floor = {0};
-    ZoomMapRequest old = {0}, next = {0};
-    uint8_t saw_larger_pan = 0u;
-    for (uint8_t x = 0u; x < WORLD_W; ++x)
-        floor.tiles[x] = x & 1u ? ART_SURFACE_FLOOR : ART_AIR;
-
+    ZoomTile old[60], next[60], delta[60];
+    unsigned changed_tiles = 0u;
     for (uint8_t stage = 0u; stage < 3u; ++stage) {
-        old.settlement = next.settlement = stage;
-        for (uint8_t night = 0u; night < 2u; ++night) {
-            old.night = next.night = night;
-            for (uint8_t x = 0u; x <= 36u; x += 9u) {
-                old.x = x;
-                next.x = x + 3u;
-                for (uint8_t y = 0u; y < 15u; ++y) {
-                    old.y = y;
-                    next.y = y + 1u;
-                    uint8_t sky_only = surface_change_count(&old, &next, NULL) > HAL_ZOOM_OVERLAP_MAX;
-                    uint8_t including_floor = surface_change_count(&old, &next, &floor) > HAL_ZOOM_OVERLAP_MAX;
-                    assert(zoom_surface_relief_overflow(&old, &next, NULL) == sky_only);
-                    assert(zoom_surface_relief_overflow(&old, &next, &floor) == including_floor);
-                    assert(zoom_surface_relief_overflow(&next, &old, &floor) == including_floor);
-                    saw_larger_pan |= including_floor;
+        for (uint8_t y = 0u; y < 15u; ++y) {
+            for (uint8_t from = 0u; from < 8u; ++from) {
+                zoom_surface_span(stage, 0u, y, from, 0u, 60u, old);
+                for (uint8_t to = 0u; to < 8u; ++to) {
+                    zoom_surface_span(stage, 0u, y, to, 0u, 60u, next);
+                    for (uint8_t x = 0u; x <= 40u; x += 5u) {
+                        uint8_t any = zoom_surface_relief_span(stage, x, y, from, to, 20u, delta);
+                        unsigned differences = 0u;
+                        for (uint8_t i = 0u; i < 20u; ++i) {
+                            ZoomTile expected = old[x + i] == next[x + i] ? 0u : next[x + i];
+                            assert((any ? delta[i] : 0u) == expected);
+                            differences += expected != 0u;
+                        }
+                        assert(any == (differences != 0u));
+                        changed_tiles += differences;
+                    }
                 }
             }
         }
     }
-    assert(saw_larger_pan);
-    old = next = (ZoomMapRequest){.y = 2u};
-    next.settlement = 1u;
-    assert(!zoom_surface_relief_overflow(&old, &next, &floor));
-    old.settlement = next.settlement;
-    next.night = 1u;
-    assert(!zoom_surface_relief_overflow(&old, &next, &floor));
-    old.night = next.night;
-    old.settlement = next.settlement = 3u;
-    assert(!zoom_surface_relief_overflow(&old, &next, &floor));
+    assert(changed_tiles);
 }
 
 static void check_sprite_role(uint8_t index, uint8_t role)
@@ -198,7 +163,7 @@ int main(void)
     fake_gbdk_reset();
     check_surface();
     check_uploads();
-    check_relief_admission();
+    check_relief_spans();
     check_freight_shapes();
     return 0;
 }

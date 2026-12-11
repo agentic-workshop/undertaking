@@ -17,6 +17,7 @@ DEFAULT_RUNTIME = PROJECT / "SignalLostResearchStation" / "build" / "web"
 ACCEPTANCE = PROJECT / "acceptance" / "mine-field-guide"
 UNDERTAKING = ACCEPTANCE.parent / "undertaking-opening"
 ZOOM = ACCEPTANCE.parent / "undertaking-zoom"
+ZOOM_FIX = ACCEPTANCE.parent / "undertaking-zoom-fix"
 REPLAY = ACCEPTANCE / "integration" / "native-replay.json"
 STATE_MODEL = ACCEPTANCE / "model" / "manifest.json"
 REQUIRED_SYMBOLS = ("_mine_sim", "_ui", "_mine_window_y", "_vsync", ".remove_VBL", "s__DATA", "l__DATA")
@@ -131,7 +132,7 @@ def default_acceptance(rom_path):
         digest = hashlib.sha256(rom_path.read_bytes()).hexdigest()
     except OSError:
         return ACCEPTANCE
-    for acceptance in (ZOOM, UNDERTAKING):
+    for acceptance in (ZOOM_FIX, ZOOM, UNDERTAKING):
         try:
             replay = json.loads((acceptance / "integration" / "native-replay.json").read_bytes())
             if replay["rom"]["sha256"] == digest:

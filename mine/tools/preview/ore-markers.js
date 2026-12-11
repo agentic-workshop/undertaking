@@ -82,15 +82,21 @@
   }
 
   function detailSpritePosition(id, position, display) {
-    const { cameraX, cameraY, cellPixels } = display.zoom;
+    const { cameraX, cameraY, cellPixels, field } = display.zoom;
+    const { panel } = display;
     const centerX = (position.x + 0.5) * cellPixels;
     const centerY = (position.y + 0.5) * cellPixels;
     let nearest;
     let nearestDistance = Infinity;
     for (const sprite of display.sprites) {
       if (!detailRoles[id].includes(sprite.role)) continue;
-      const x = sprite.x + cameraX + tileSize / 2;
-      const y = sprite.y + cameraY + tileSize / 2;
+      const screenX = sprite.x + tileSize / 2;
+      const screenY = sprite.y + tileSize / 2;
+      if (screenX < field.left || screenX >= field.right || screenY < field.top || screenY >= field.bottom ||
+          (panel && screenX >= panel.left && screenX < panel.right &&
+            screenY >= panel.top && screenY < panel.bottom)) continue;
+      const x = screenX + cameraX;
+      const y = screenY + cameraY;
       const dx = Math.abs(Math.floor(x / cellPixels) - position.x);
       const dy = Math.abs(Math.floor(y / cellPixels) - position.y);
       // The cart owns its row and the lift owns its shaft. The preceding cell
@@ -99,7 +105,10 @@
         (id === "lift" && dx === 0 && dy === 1);
       if (!sameHolder) continue;
       const distance = (dx + dy) * cellPixels + Math.abs(x - centerX) + Math.abs(y - centerY);
-      if (distance < nearestDistance) {
+      // A composed sprite has several entries with the same role. Resolve
+      // equally close pieces by screen position so OAM order cannot move the marker.
+      if (distance < nearestDistance || (distance === nearestDistance &&
+          (sprite.y < nearest.y || (sprite.y === nearest.y && sprite.x < nearest.x)))) {
         nearest = sprite;
         nearestDistance = distance;
       }

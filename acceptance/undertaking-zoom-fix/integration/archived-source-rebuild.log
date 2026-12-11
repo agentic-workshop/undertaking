@@ -1,0 +1,66 @@
+python3 tools/fsm_graph.py --check
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/art_assets.o" "src/art_assets.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo5 -Isrc -c -o "build/obj/book.o" "src/book.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/fsm.o" "src/fsm.c"
+Validated 13 machines and 133 transition IDs
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/game.o" "src/game.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/hal.o" "src/hal.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/hud.o" "src/hud.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/hud_ink.o" "src/hud_ink.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/main.o" "src/main.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/placement.o" "src/placement.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo1 -Isrc -c -o "build/obj/render.o" "src/render.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/settlement.o" "src/settlement.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/settlement_art.o" "src/settlement_art.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/sim.o" "src/sim.c"
+src/settlement.c:100: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_combat.o" "src/sim_combat.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_freight.o" "src/sim_freight.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/sim_research.o" "src/sim_research.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/title.o" "src/title.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/title_art.o" "src/title_art.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/ui.o" "src/ui.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo6 -Isrc -c -o "build/obj/wildlife.o" "src/wildlife.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world.o" "src/world.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world_ore.o" "src/world_ore.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/world_sites.o" "src/world_sites.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo7 -Isrc -c -o "build/obj/zoom_assets.o" "src/zoom_assets.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_controls.o" "src/zoom_controls.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_freight.o" "src/zoom_freight.c"
+src/zoom_controls.c:34: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo2 -Isrc -c -o "build/obj/zoom_objects.o" "src/zoom_objects.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo4 -Isrc -c -o "build/obj/zoom_patterns_a.o" "src/zoom_patterns_a.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo5 -Isrc -c -o "build/obj/zoom_patterns_b.o" "src/zoom_patterns_b.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo3 -Isrc -c -o "build/obj/zoom_patterns_c.o" "src/zoom_patterns_c.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM  -Isrc -c -o "build/obj/zoom_projection.o" "src/zoom_projection.c"
+"/Users/bellerophon/Library/Application Support/modretro-chromatic/toolchain/.local/gbdk/bin/lcc" -DMINE_BANKED_ROM -Wf-bo7 -Isrc -c -o "build/obj/zoom_render.o" "src/zoom_render.c"
+python3 tools/art/export.py --check
+BG 103 × 8×8 tiles / 8 palettes, OBJ 55 × 8×8 tiles / 7 palettes, 2528 tile bytes; bank 1 panel 7 frame tiles, 95 compact glyphs
+python3 tools/art/settlement.py --check
+Unique colliery patterns per stage: 136 133 139
+python3 tools/art/undertaking_title.py --check
+UNDERTAKING: 189 patterns, eight RGB555 palettes, 160 x 144
+python3 tools/art/zoom_export.py --check --verify-capture
+Compiled upload and 2bpp pixel equivalence passed for 1595 patterns and 23040 surface entries
+{
+  "roles": {
+    "bg": 116,
+    "obj": 152,
+    "settlement": 4
+  },
+  "bank_pattern_counts": {
+    "4": 740,
+    "5": 220,
+    "3": 635
+  },
+  "dictionary_patterns": 1595,
+  "patterns_per_layer": {
+    "bg": 1160,
+    "obj": 463
+  },
+  "compiled_pattern_bytes": 25520,
+  "compiled_surface_map_bytes": 6169,
+  "compiled_role_bytes": 6036,
+  "surface_variant_bytes": 2567,
+  "surface_night_stars": 10
+}

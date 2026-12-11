@@ -1,0 +1,503 @@
+{
+  "rom": {
+    "file": "ono-sendai-mine.gbc",
+    "sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+    "noi_sha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292",
+    "bytes": 131072,
+    "title": "UNDERTAKING",
+    "cgb_flag": 192,
+    "cartridge_type": 25,
+    "rom_size_code": 2,
+    "ram_size_code": 0,
+    "header_checksum": 60,
+    "global_checksum": "6305"
+  },
+  "environment": {
+    "pyboy": "2.7.0",
+    "python": "3.13.12",
+    "window": "null",
+    "input": "PyBoy button_press/button_release only",
+    "memory_writes": 0,
+    "modeled_state_source": "read-only exact build .noi symbols and live WRAM"
+  },
+  "frames": 160,
+  "first_failure": null,
+  "camera_offsets_observed": [
+    0
+  ],
+  "captures": [
+    {
+      "file": "start-new-game.png",
+      "sha256": "bbb6f77256769ab0789335a4def06289eb301c9c877c152615ce4580d909dacd",
+      "title": "Start chooses New Game",
+      "frame": 160,
+      "tick": 0,
+      "case": "cold Start on New Game",
+      "camera": 0,
+      "SCY": 0,
+      "WY": 128,
+      "WX": 7,
+      "sprites": [
+        [
+          0,
+          80,
+          32,
+          24,
+          5
+        ],
+        [
+          1,
+          80,
+          32,
+          11,
+          0
+        ],
+        [
+          2,
+          128,
+          32,
+          32,
+          0
+        ],
+        [
+          3,
+          88,
+          32,
+          2,
+          4
+        ],
+        [
+          4,
+          56,
+          64,
+          4,
+          4
+        ],
+        [
+          39,
+          76,
+          2,
+          112,
+          135
+        ]
+      ],
+      "peak_scanline_sprites": 4,
+      "selected_cell_inside_panel": false,
+      "reticle_pixels_visible": true,
+      "panel_phase": 0,
+      "hud_text": [
+        [
+          "44",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0/0",
+          "0",
+          "4",
+          "0/8"
+        ]
+      ],
+      "hud_depth": 4
+    }
+  ],
+  "camera_register_updates": [
+    {
+      "case": "cold Start on New Game",
+      "offset": 0,
+      "render_settled_frame": 72,
+      "first_settled_hardware_match_frame": 72,
+      "settled_frame_delay": 0
+    }
+  ],
+  "checkpoints": [
+    {
+      "name": "cold title remains outside the simulation",
+      "frame": 137,
+      "case": "cold Start on New Game",
+      "ui": {
+        "x": 0,
+        "y": 0,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 6,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 0,
+        "title_selection": 0
+      },
+      "mine": {
+        "cash": 0,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 0,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 0,
+        "seed": 0,
+        "debt": 0,
+        "power": 0,
+        "demand": 0,
+        "powered": 0,
+        "fuel": 0,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 0,
+        "steam_service": 0,
+        "freight_service": 0,
+        "labour_service": 0,
+        "crew": 0,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [],
+      "carts": [
+        {
+          "x": 0,
+          "y": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 0,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 0,
+        "max_hp": 0
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 0
+        }
+      ],
+      "topology_sha256": "62017aaf267a2067e594c49075208e6fab60e6db0513f5d4659529306ab31311"
+    },
+    {
+      "name": "Start starts a clean default-seed shift",
+      "frame": 158,
+      "case": "cold Start on New Game",
+      "ui": {
+        "x": 10,
+        "y": 4,
+        "scroll": 0,
+        "selection": 0,
+        "mode": 1,
+        "interaction": 0,
+        "viewport": 0,
+        "last_reason": 0,
+        "session": 1,
+        "title_selection": 0
+      },
+      "mine": {
+        "cash": 44,
+        "extracted": 0,
+        "sold": 0,
+        "revenue": 0,
+        "fuel_paid": 0,
+        "wages_paid": 0,
+        "spent": 0,
+        "tick": 0,
+        "seed": 20903,
+        "debt": 0,
+        "power": 0,
+        "demand": 0,
+        "powered": 0,
+        "fuel": 0,
+        "tech": 0,
+        "wave": 0,
+        "machine_count": 3,
+        "steam_service": 1,
+        "freight_service": 1,
+        "labour_service": 1,
+        "crew": 0,
+        "truck_load": 0,
+        "truck_tier": 0,
+        "truck_timer": 0,
+        "truck_away": 0,
+        "crane_load": 0,
+        "crane_tier": 0,
+        "salvage": 0
+      },
+      "machines": [
+        {
+          "x": 8,
+          "y": 4,
+          "kind": 3,
+          "hp": 16,
+          "max_hp": 16,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "kind": 5,
+          "hp": 14,
+          "max_hp": 14,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 0,
+          "phase": 0,
+          "connected": 0,
+          "drill_basis": 0
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "kind": 1,
+          "hp": 12,
+          "max_hp": 12,
+          "timer": 0,
+          "ore": 0,
+          "powered": 0,
+          "tier": 1,
+          "phase": 0,
+          "connected": 1,
+          "drill_basis": 12
+        }
+      ],
+      "carts": [
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        },
+        {
+          "x": 10,
+          "y": 64,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "target": 0
+        }
+      ],
+      "lift": {
+        "y": 4,
+        "target": 0,
+        "load": 0,
+        "tier": 0,
+        "phase": 0,
+        "timer": 0,
+        "hp": 20,
+        "max_hp": 20
+      },
+      "enemies": [
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "kind": 0,
+          "hp": 0,
+          "timer": 0,
+          "phase": 0,
+          "target": 254
+        }
+      ],
+      "topology_sha256": "3a1aa159c28374bfe2ea0dae4160a4eb64e8d6453b90a29a45b752e064a88ca5"
+    }
+  ],
+  "construction_orders": [],
+  "input_trace": [
+    {
+      "frame": 139,
+      "held": [
+        "start"
+      ],
+      "action": "Start chooses New Game",
+      "frames": 1
+    },
+    {
+      "frame": 140,
+      "held": [],
+      "action": "release sampled Start chooses New Game",
+      "frames": 20
+    }
+  ],
+  "model": {
+    "definition_sha256": "2ebc151000752254d3eaa10c7912fc0f2f17bdae2358b26c0adc270f4da8307a",
+    "observed": [
+      {
+        "machine": 4,
+        "source_state": 0,
+        "event": 9,
+        "target_state": 6,
+        "edge": "session_title",
+        "count": 1,
+        "first_frame": 72,
+        "first_instance": "power-on",
+        "case": "cold Start on New Game"
+      },
+      {
+        "machine": 4,
+        "source_state": 6,
+        "event": 2,
+        "target_state": 1,
+        "edge": "session_new_game",
+        "count": 1,
+        "first_frame": 156,
+        "first_instance": "new game",
+        "case": "cold Start on New Game"
+      }
+    ],
+    "sampled_unmapped": [],
+    "manifest_sha256": "abcaab3366fc9183351d76c9b7bd3bb67416d4c9b878f60a21a2a7097801fc25"
+  },
+  "performance": {
+    "budgets": {
+      "sprites_per_frame": 40,
+      "sprites_per_scanline": 10,
+      "active_interval_p95_frames": 24,
+      "pad_to_visible_frames": 6
+    },
+    "observed": {
+      "peak_oam_sprites": 6,
+      "peak_scanline_sprites": 4,
+      "peak_machines": 3,
+      "peak_live_threats": 0,
+      "lowest_sampled_stack_pointer": "0xdf99",
+      "active_interval_by_case": {},
+      "oam_budgets_pass": true,
+      "active_interval_p95_pass": true,
+      "visual_timing": {
+        "metric": "First rendered frame in the sustained sequence matching the final complete native image",
+        "sampled_taps": 1,
+        "visible_taps": 1,
+        "p95_frames": 18,
+        "max_frames": 18,
+        "over_budget": 1
+      }
+    },
+    "pad_taps": [
+      {
+        "case": "cold Start on New Game",
+        "action": "Start chooses New Game",
+        "button": "start",
+        "group": "panel",
+        "kind": "closing",
+        "start_frame": 139,
+        "post_action_vsync_wait_frames": 17,
+        "tick": 0,
+        "scroll": 0,
+        "machines": 0,
+        "hostiles": 0,
+        "first_pixel_change_frames": 5,
+        "first_panel_pixel_change_frames": 5,
+        "first_complete_matching_frame": 18,
+        "complete_frame_within_budget": false
+      }
+    ],
+    "native_intervals": []
+  }
+}

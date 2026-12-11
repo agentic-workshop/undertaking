@@ -25,3 +25,10 @@ For the earlier three-flag relay, the meaningful checks were empty, west only, e
 Give every discrete transition a stable identity. A single declaration can feed the target dispatcher, graph and manifest. Keep amounts, positions, timers and service availability as extended state. Give each entity an instance key so a trace can distinguish two carriers using the same machine. Report table-edge coverage alongside the edges actually seen in integrated play. [Local verification observations](../raw/stateful-cartridge-testing-2026-12-10.md)
 
 For an interlocking test, interrupt a service while a carrier has a real load. Check cargo conservation, position, the live ledger and the displayed state, then restore the service and check the eventual sale exactly once. Mutate the interrupted branch in a temporary build and verify the same test detects it. On the target ROM, record individual pad frames and sample coherent game state at the main loop boundary. Measure initial visual feedback and time to the complete updated frame separately. [Local verification observations](../raw/stateful-cartridge-testing-2026-12-10.md)
+
+
+## Testing what reached the display
+
+For a pan, record the pad sample, the first visible movement of the reticle on recognisable terrain, the first complete destination, and the camera or simulation readback. Count consecutive single-colour field frames independently of the HUD. Repeat in both directions during active production. A one-cell tap can exercise a different redraw path from a held diagonal.
+
+Compare an object's full and compact silhouettes against the rendered pixels, including overlapping 8 × 8 pieces. Bind the ROM, symbols and authored atlas by digest. Work out which sprite memory and palette actually supplied the sampled frame. When an earlier simulation tick paints immediately after the press, use the latest intact source frame to measure the cursor movement and require every unrelated pixel to match. [Local scanout observations](../raw/visual-scanout-2026-12-11.md)

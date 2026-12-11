@@ -79,6 +79,15 @@ void game_boot(void) {
     game_observe_view();
 }
 
+static void show_pan_intent(uint8_t old_x, uint8_t old_y)
+{
+    uint8_t x = mine_zoom_request.x_tiles, y = mine_zoom_request.y_tiles;
+    if (x == old_x && y == old_y) return;
+    int8_t dx = x > old_x ? 4 : x < old_x ? -4 : 0;
+    int8_t dy = y > old_y ? 4 : y < old_y ? -4 : 0;
+    hal_zoom_pan_intent(old_x * 8u, old_y * 8u, dx, dy);
+}
+
 uint8_t game_detail_late_pad(void)
 {
     if (!detail_allow_late_pad || mine_view_pending ||
@@ -95,8 +104,12 @@ uint8_t game_detail_late_pad(void)
     mine_pad_sample = pad;
     repeat_timer = 14u;
     uint8_t old_x = ui.x, old_y = ui.y;
+    uint8_t camera_x = mine_zoom_request.x_tiles, camera_y = mine_zoom_request.y_tiles;
     ui_input(pad);
-    if (ui.x != old_x || ui.y != old_y) detail_direction_wait = 2u;
+    if (ui.x != old_x || ui.y != old_y) {
+        detail_direction_wait = 2u;
+        show_pan_intent(camera_x, camera_y);
+    }
     return 1u;
 }
 
@@ -141,11 +154,15 @@ void game_frame(void) {
         uint8_t old_x = ui.x, old_y = ui.y;
         uint8_t field = mine_zoom_request.scale == MINE_ZOOM_3X &&
                         ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
+        uint8_t camera_x = mine_zoom_request.x_tiles;
+        uint8_t camera_y = mine_zoom_request.y_tiles;
         ui_input(pressed);
-        if (field && !(pressed & 0xf0u) && (ui.x != old_x || ui.y != old_y))
+        if (field && !(pressed & 0xf0u) && (ui.x != old_x || ui.y != old_y)) {
             detail_direction_wait = 2u;
-        else
+            show_pan_intent(camera_x, camera_y);
+        } else {
             detail_direction_wait = 0u;
+        }
         redraw = 1;
     }
     if (ui.session != prior_session) {
@@ -173,19 +190,10 @@ void game_frame(void) {
         mine_frame_settled = 0;
         sim_tick();
         if (defer_view) {
-            uint8_t serial = mine_zoom_request.serial;
-            uint8_t old_x = mine_zoom_request.x_tiles, old_y = mine_zoom_request.y_tiles;
             detail_allow_late_pad = 1u;
             if (!game_detail_late_pad()) {
                 detail_tick_render_pending = 1u;
                 return;
-            }
-            if (mine_zoom_request.serial != serial) {
-                int8_t dx = (mine_zoom_request.x_tiles > old_x) ? 4 :
-                            (mine_zoom_request.x_tiles < old_x) ? -4 : 0;
-                int8_t dy = (mine_zoom_request.y_tiles > old_y) ? 4 :
-                            (mine_zoom_request.y_tiles < old_y) ? -4 : 0;
-                hal_zoom_pan_intent(old_x * 8u, old_y * 8u, dx, dy);
             }
         }
         redraw = 1;

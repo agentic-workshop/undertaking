@@ -650,6 +650,23 @@ static void freight_sprites(const SimState *sim)
     }
 }
 
+static const uint8_t detail_drill_roles[2][MINE_DRILL_DISABLED + 1u] = {
+    {
+        [MINE_DRILL_IDLE] = ZOOM_OBJ_PLANT_DRILL_EXHAUSTED_OBJ,
+        [MINE_DRILL_RUNNING] = ZOOM_OBJ_PLANT_DRILL_RUNNING_0_OBJ,
+        [MINE_DRILL_BLOCKED] = ZOOM_OBJ_PLANT_DRILL_OBJ,
+        [MINE_DRILL_NO_POWER] = ZOOM_OBJ_PLANT_DRILL_OBJ,
+        [MINE_DRILL_DISABLED] = ZOOM_OBJ_PLANT_DRILL_OBJ
+    },
+    {
+        [MINE_DRILL_IDLE] = ZOOM_OBJ_PLANT_HEAVY_DRILL_EXHAUSTED_OBJ,
+        [MINE_DRILL_RUNNING] = ZOOM_OBJ_PLANT_HEAVY_DRILL_RUNNING_0_OBJ,
+        [MINE_DRILL_BLOCKED] = ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ,
+        [MINE_DRILL_NO_POWER] = ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ,
+        [MINE_DRILL_DISABLED] = ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ
+    }
+};
+
 static void machine_sprites(const SimState *sim, uint8_t animation)
 {
     uint8_t i, tile, palette;
@@ -663,13 +680,19 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
 
         switch (machine->kind) {
             case B_DRILL:
-            case B_HEAVY_DRILL:
-                tile = left ? ART_S_DRILL_L0 : ART_S_DRILL_R0;
-                palette = machine->kind == B_HEAVY_DRILL ? ART_O_ICE : ART_O_BONE;
-                if (machine->phase == MINE_DRILL_RUNNING) {
-                    tile += animation;
+            case B_HEAVY_DRILL: {
+                uint8_t heavy = machine->kind == B_HEAVY_DRILL;
+                uint8_t pose = machine->phase == MINE_DRILL_RUNNING ? animation : 0u;
+                tile = (left ? ART_S_DRILL_L0 : ART_S_DRILL_R0) + pose;
+                if (field_scale == FIELD_DETAIL) {
+                    uint8_t role = detail_drill_roles[heavy][machine->phase] + pose;
+                    sprite_count += zoom_sprite_add_role((uint16_t)machine->x * 24u,
+                        (uint16_t)machine->y * 24u, tile, role, left * FLIP_X);
+                    continue;
                 }
+                palette = heavy ? ART_O_ICE : ART_O_BONE;
                 break;
+            }
             case B_TURRET:
             case B_ARC:
                 if (machine->kind == B_ARC) {
@@ -698,15 +721,7 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
                 break;
             default: continue;
         }
-        if (field_scale == FIELD_DETAIL && machine->kind == B_HEAVY_DRILL) {
-            uint8_t role = ZOOM_OBJ_PLANT_HEAVY_DRILL_OBJ;
-            if (machine->phase == MINE_DRILL_RUNNING) role = ZOOM_OBJ_PLANT_HEAVY_DRILL_RUNNING_0_OBJ + animation;
-            else if (machine->phase == MINE_DRILL_IDLE) role = ZOOM_OBJ_PLANT_HEAVY_DRILL_EXHAUSTED_OBJ;
-            sprite_count += zoom_sprite_add_role((uint16_t)machine->x * 24u,
-                             (uint16_t)machine->y * 24u, tile, role, left ? FLIP_X : 0u);
-        } else {
-            sprite(machine->x, machine->y, tile, machine->hp ? palette : ART_O_CORAL);
-        }
+        sprite(machine->x, machine->y, tile, machine->hp ? palette : ART_O_CORAL);
     }
 }
 
@@ -888,12 +903,16 @@ static void init_mine(uint8_t reset_hud)
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
-    hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
-    upload_foxfire(0u);
-    load_cable();
-    hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
+    /* Detail stores its objects in bank 1 and starts its bank-1 terrain at
+     * tile 160. Reuse the overview objects, panel, foxfire and cable on return. */
+    if (reset_hud) {
+        hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
+        upload_foxfire(0u);
+        load_cable();
+        hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
+        hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
+    }
     hal_bg_palettes(ART_BG_PALETTE_COUNT, mine_bg_palettes);
-    hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
     memset(bg_world_rows, 0xff, sizeof bg_world_rows);
     memset(cached_surface_valid, 0, sizeof cached_surface_valid);
     memset(panel_text, ' ', sizeof panel_text);
@@ -1103,7 +1122,7 @@ static void render_detail(void)
         sprite_count += zoom_freight_sprites(sim);
         defence_effects(sim, sim->tick & 1u);
         machine_sprites(sim, sim->tick & 1u);
-        zoom_sprites_base();
+        zoom_sprites_detail();
         if (settlement_zoom_sky(sim, ambient_subframe, zoom_origin_y, &disc))
             hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);
         zoom_sprites_present();
@@ -1198,12 +1217,15 @@ void render_ambient(uint8_t subframe) MINE_BANKED
     if (field_scale == FIELD_OVERVIEW) draw_atmosphere(sim_state());
     else if (field_scale == FIELD_DETAIL) {
         zoom_map_retire();
+        if (!panel_phase && !mine_view_pending && zoom_map_refine_relief()) {
+            mine_frame_settled = 0u;
+            present_detail();
+            return;
+        }
         if ((subframe & 3u) == 3u && !mine_view_pending && !hal_pad()) {
             mine_frame_settled = 0u;
             const SimState *sim = sim_state();
             zoom_sprites_resume();
-            zoom_sprites_expand(1u);
-            zoom_sprites_mark_atmosphere();
             sprite_count = 0u;
             smoke_sprites(sim);
             detail_atmosphere(sim);

@@ -1,0 +1,3902 @@
+{
+  "result": "pass",
+  "artifacts": {
+    "rom": {
+      "path": "/private/tmp/ono-retest-qualification/frozen-xas_fmf4/mine/build/ono-sendai-mine.gbc",
+      "sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e"
+    },
+    "noi": {
+      "path": "/private/tmp/ono-retest-qualification/frozen-xas_fmf4/mine/build/ono-sendai-mine.noi",
+      "sha256": "9f47032836cd639ea2aeccedae80f5e0a8bf735879a3b36a882e493e98d7d292"
+    }
+  },
+  "source_root": "/private/tmp/ono-retest-qualification/frozen-xas_fmf4",
+  "pyboy": "2.7.0",
+  "checks": {
+    "west_surface_pan": {
+      "issues": [],
+      "press_frame": 182,
+      "initial_camera": [
+        96,
+        40
+      ],
+      "target_camera": [
+        96,
+        64
+      ],
+      "sampled_lcd_frame": 1,
+      "first_useful_lcd_frame": 3,
+      "destination_lcd_frame": 7,
+      "uniform_frames": [],
+      "frames": [
+        {
+          "f": 1,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 40,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 5,
+          "request": [
+            3,
+            12,
+            5,
+            5
+          ],
+          "directional_reticle": false,
+          "complete_destination": false,
+          "field_overlap": 0.9954,
+          "subsurface_overlap": 1.0
+        },
+        {
+          "f": 2,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 40,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 0,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": false,
+          "field_overlap": 0.9954,
+          "subsurface_overlap": 1.0
+        },
+        {
+          "f": 3,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 40,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 0,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": true,
+          "complete_destination": false,
+          "field_overlap": 0.9908,
+          "subsurface_overlap": 0.9927
+        },
+        {
+          "f": 4,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 40,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 0,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": false,
+          "field_overlap": 0.9908,
+          "subsurface_overlap": 0.9927
+        },
+        {
+          "f": 5,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 40,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 0,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": false,
+          "field_overlap": 0.9908,
+          "subsurface_overlap": 0.9927
+        },
+        {
+          "f": 6,
+          "pad": 8,
+          "raster": [
+            [
+              96,
+              40,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            40
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": false,
+          "field_overlap": 0.9908,
+          "subsurface_overlap": 0.9927
+        },
+        {
+          "f": 7,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 27,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.9933,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 8,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 27,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.9933,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 9,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.993,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 10,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.993,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 11,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.993,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 12,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 13,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 14,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 15,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 16,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 17,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 18,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 19,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 27,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 20,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 27,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 21,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 22,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 23,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 24,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 25,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 26,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 27,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 28,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 29,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 30,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 31,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        },
+        {
+          "f": 32,
+          "pad": 0,
+          "raster": [
+            [
+              96,
+              64,
+              0,
+              128
+            ]
+          ],
+          "camera": [
+            96,
+            64
+          ],
+          "field_colors": 28,
+          "hud_colors": 4,
+          "registers": {
+            "lcdc": 227,
+            "scy": 64,
+            "scx": 96,
+            "wy": 128,
+            "wx": 7
+          },
+          "kept_field_and_gauges": true,
+          "latched_serial": 6,
+          "request": [
+            3,
+            12,
+            8,
+            6
+          ],
+          "directional_reticle": false,
+          "complete_destination": true,
+          "field_overlap": 0.7604,
+          "subsurface_overlap": 0.9875
+        }
+      ],
+      "captures": {
+        "initial": {
+          "file": "west-pan-initial.png",
+          "sha256": "8d4791b46b0c1375b8e75605beb19e28d2f6077255e263e1e6498ec8fc935930"
+        },
+        "response": {
+          "file": "west-pan-response.png",
+          "sha256": "99675ecb6132c9805bdc7604859ceade3033cbae373fdd1a3123e5006ac1d15b"
+        },
+        "destination": {
+          "file": "west-pan-destination.png",
+          "sha256": "84624a9da57ba1267d71078ee9d83c6d0f5767c69f9165380f6d001b8cfdb692"
+        }
+      },
+      "pad_trace": [
+        {
+          "frame": 72,
+          "held": [
+            "a"
+          ],
+          "action": "start New Game from the cold title",
+          "frames": 17
+        },
+        {
+          "frame": 89,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 90,
+          "held": [
+            "select"
+          ],
+          "action": "open Mine Office for zoom",
+          "frames": 10
+        },
+        {
+          "frame": 100,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 101,
+          "held": [
+            "up"
+          ],
+          "action": "focus Return to Surface by its existing shortcut",
+          "frames": 4
+        },
+        {
+          "frame": 105,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 106,
+          "held": [
+            "down"
+          ],
+          "action": "focus the following Mine Office zoom action",
+          "frames": 5
+        },
+        {
+          "frame": 111,
+          "held": [],
+          "action": "release",
+          "frames": 3
+        },
+        {
+          "frame": 114,
+          "held": [
+            "a"
+          ],
+          "action": "ZOOM TO 3X",
+          "frames": 1
+        },
+        {
+          "frame": 115,
+          "held": [],
+          "action": "release sampled ZOOM TO 3X",
+          "frames": 21
+        },
+        {
+          "frame": 136,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 9",
+          "frames": 2
+        },
+        {
+          "frame": 138,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 139,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 8",
+          "frames": 2
+        },
+        {
+          "frame": 141,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 142,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 7",
+          "frames": 2
+        },
+        {
+          "frame": 144,
+          "held": [],
+          "action": "release",
+          "frames": 5
+        },
+        {
+          "frame": 149,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 6",
+          "frames": 7
+        },
+        {
+          "frame": 156,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 157,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 5",
+          "frames": 7
+        },
+        {
+          "frame": 164,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 165,
+          "held": [
+            "left"
+          ],
+          "action": "step detail x to 4",
+          "frames": 6
+        },
+        {
+          "frame": 171,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 172,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 5",
+          "frames": 2
+        },
+        {
+          "frame": 174,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 175,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 6",
+          "frames": 3
+        },
+        {
+          "frame": 178,
+          "held": [],
+          "action": "release",
+          "frames": 4
+        },
+        {
+          "frame": 182,
+          "held": [
+            "down"
+          ],
+          "action": "west surface Down tap",
+          "frames": 1
+        },
+        {
+          "frame": 183,
+          "held": [],
+          "action": "release sampled west surface Down tap"
+        }
+      ]
+    },
+    "starter_cage": {
+      "issues": [],
+      "role": "ZOOM_OBJ_CAGE_EMPTY",
+      "samples": [
+        {
+          "lcd_frame": 211,
+          "oam_snapshot_after_frame": 210,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 212,
+          "oam_snapshot_after_frame": 211,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 213,
+          "oam_snapshot_after_frame": 212,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 214,
+          "oam_snapshot_after_frame": 213,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 215,
+          "oam_snapshot_after_frame": 214,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 216,
+          "oam_snapshot_after_frame": 215,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 217,
+          "oam_snapshot_after_frame": 216,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 218,
+          "oam_snapshot_after_frame": 217,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 219,
+          "oam_snapshot_after_frame": 218,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 220,
+          "oam_snapshot_after_frame": 219,
+          "tick": 4,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 222,
+          "oam_snapshot_after_frame": 221,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 223,
+          "oam_snapshot_after_frame": 222,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 224,
+          "oam_snapshot_after_frame": 223,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 225,
+          "oam_snapshot_after_frame": 224,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 226,
+          "oam_snapshot_after_frame": 225,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 227,
+          "oam_snapshot_after_frame": 226,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 228,
+          "oam_snapshot_after_frame": 227,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 229,
+          "oam_snapshot_after_frame": 228,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 230,
+          "oam_snapshot_after_frame": 229,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 231,
+          "oam_snapshot_after_frame": 230,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 232,
+          "oam_snapshot_after_frame": 231,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 233,
+          "oam_snapshot_after_frame": 232,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 234,
+          "oam_snapshot_after_frame": 233,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 235,
+          "oam_snapshot_after_frame": 234,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 236,
+          "oam_snapshot_after_frame": 235,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 237,
+          "oam_snapshot_after_frame": 236,
+          "tick": 5,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 239,
+          "oam_snapshot_after_frame": 238,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 240,
+          "oam_snapshot_after_frame": 239,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 241,
+          "oam_snapshot_after_frame": 240,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 242,
+          "oam_snapshot_after_frame": 241,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 243,
+          "oam_snapshot_after_frame": 242,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 244,
+          "oam_snapshot_after_frame": 243,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 245,
+          "oam_snapshot_after_frame": 244,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 246,
+          "oam_snapshot_after_frame": 245,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 247,
+          "oam_snapshot_after_frame": 246,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 248,
+          "oam_snapshot_after_frame": 247,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 249,
+          "oam_snapshot_after_frame": 248,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 250,
+          "oam_snapshot_after_frame": 249,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 251,
+          "oam_snapshot_after_frame": 250,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 252,
+          "oam_snapshot_after_frame": 251,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 253,
+          "oam_snapshot_after_frame": 252,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 254,
+          "oam_snapshot_after_frame": 253,
+          "tick": 6,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 256,
+          "oam_snapshot_after_frame": 255,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 257,
+          "oam_snapshot_after_frame": 256,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 258,
+          "oam_snapshot_after_frame": 257,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 259,
+          "oam_snapshot_after_frame": 258,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 260,
+          "oam_snapshot_after_frame": 259,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 261,
+          "oam_snapshot_after_frame": 260,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 262,
+          "oam_snapshot_after_frame": 261,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 263,
+          "oam_snapshot_after_frame": 262,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 264,
+          "oam_snapshot_after_frame": 263,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 265,
+          "oam_snapshot_after_frame": 264,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        },
+        {
+          "lcd_frame": 266,
+          "oam_snapshot_after_frame": 265,
+          "tick": 7,
+          "camera": [
+            168,
+            88
+          ],
+          "anchor": [
+            72,
+            8
+          ],
+          "representation": "full",
+          "authored_oam_pieces": {
+            "compact": 1,
+            "full": 9
+          },
+          "matching_oam_pieces": {
+            "compact": 0,
+            "full": 9
+          },
+          "authored_lcd_pixels": {
+            "compact": 34,
+            "full": 192
+          },
+          "matching_lcd_pixels": {
+            "compact": 2,
+            "full": 192
+          },
+          "compact_only_lcd_pixels": 0,
+          "full_only_lcd_pixels": 190,
+          "compact_only_witness": null,
+          "full_only_witness": [
+            [
+              80,
+              24
+            ],
+            [
+              184,
+              136,
+              80
+            ]
+          ]
+        }
+      ],
+      "same_tick_switches": [],
+      "captures": {
+        "full": {
+          "file": "starter-cage-full.png",
+          "sha256": "a06ca40f5e521b5c8f569bf33f676504a790701c37ecd5ab6ebfa29e688fc037"
+        }
+      },
+      "pad_trace": [
+        {
+          "frame": 72,
+          "held": [
+            "a"
+          ],
+          "action": "start New Game from the cold title",
+          "frames": 17
+        },
+        {
+          "frame": 89,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 90,
+          "held": [
+            "select"
+          ],
+          "action": "open Mine Office for zoom",
+          "frames": 10
+        },
+        {
+          "frame": 100,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 101,
+          "held": [
+            "up"
+          ],
+          "action": "focus Return to Surface by its existing shortcut",
+          "frames": 4
+        },
+        {
+          "frame": 105,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 106,
+          "held": [
+            "down"
+          ],
+          "action": "focus the following Mine Office zoom action",
+          "frames": 5
+        },
+        {
+          "frame": 111,
+          "held": [],
+          "action": "release",
+          "frames": 3
+        },
+        {
+          "frame": 114,
+          "held": [
+            "a"
+          ],
+          "action": "ZOOM TO 3X",
+          "frames": 1
+        },
+        {
+          "frame": 115,
+          "held": [],
+          "action": "release sampled ZOOM TO 3X",
+          "frames": 66
+        },
+        {
+          "frame": 181,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 5",
+          "frames": 2
+        },
+        {
+          "frame": 183,
+          "held": [],
+          "action": "release",
+          "frames": 1
+        },
+        {
+          "frame": 184,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 6",
+          "frames": 2
+        },
+        {
+          "frame": 186,
+          "held": [],
+          "action": "release",
+          "frames": 2
+        },
+        {
+          "frame": 188,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 7",
+          "frames": 7
+        },
+        {
+          "frame": 195,
+          "held": [],
+          "action": "release",
+          "frames": 4
+        },
+        {
+          "frame": 199,
+          "held": [
+            "down"
+          ],
+          "action": "step detail y to 8",
+          "frames": 8
+        },
+        {
+          "frame": 207,
+          "held": [],
+          "action": "release"
+        }
+      ]
+    }
+  }
+}

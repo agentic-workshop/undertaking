@@ -80,6 +80,7 @@ class ZoomStress(ZoomReplay):
         super().__init__(rom, out)
         self.secondary_drill_x = None
         self.display_frames = {}
+        self.relief_min_scanline_slack = None
         self.write_samples = defaultdict(Counter)
         self.write_errors = []
         self.write_ranges = {}
@@ -177,7 +178,23 @@ class ZoomStress(ZoomReplay):
 
     def observe_panel_write(self, _):
         registers = self.boy.register_file
-        self.sample_write("map", registers.D << 8 | registers.E, "hal_map")
+        target = registers.D << 8 | registers.E
+        memory = self.boy.memory
+        pending_rows = self.labels["_mine_panel_rows_pending"]
+        relief = self.stack_probe_active and memory[pending_rows] & 0x80
+        self.sample_write("map", target, "hal_relief" if relief else "hal_map")
+        if relief and memory[0xFF40] & 0x80:
+            ly = memory[0xFF44]
+            if ly < 144:
+                row = (target - 0x9800) // 32
+                first_line = ((row - (memory[0xFF42] // 8)) & 31) * 8
+                slack = first_line - ly
+                if self.relief_min_scanline_slack is None or slack < self.relief_min_scanline_slack:
+                    self.relief_min_scanline_slack = slack
+                if slack <= 0:
+                    self.write_errors.append({"case": self.case, "frame": self.frame + 1,
+                                              "target": hex(target), "writer": "hal_relief",
+                                              "ly": ly, "first_scanline": first_line})
 
     def sample_map_write(self, target):
         self.sample_write("map", target)
@@ -789,8 +806,10 @@ def cursor_pixel_witness(replay):
     return marker
 
 
-def reticle_intent_evidence(replay, phase, baseline, current, stamps, dx, dy):
+def reticle_intent_evidence(replay, phase, baseline, current, stamps, dx, dy, earlier_pixels_changed):
     label = f"{replay.case}-intent"
+    if earlier_pixels_changed:
+        label += "-after-refresh"
     path = replay.out / f"{label}.png"
     if path.exists():
         return None
@@ -810,7 +829,8 @@ def reticle_intent_evidence(replay, phase, baseline, current, stamps, dx, dy):
         altered.putpixel(position, (red ^ 8, green, blue))
         negatives[name] = not reticle_lean_matches(altered, baseline, stamps, dx, dy)
     require(all(negatives.values()), f"directional reticle witness accepted a negative case: {negatives}")
-    return {"phase": phase, "frame": replay.frame, "direction": (dx, dy),
+    return {"phase": phase, "source_frame": replay.frame - 1, "frame": replay.frame,
+            "pixels_changed_before_intent": earlier_pixels_changed, "direction": (dx, dy),
             "captures": [{"file": image.name, "sha256": digest(image)} for image in (before_path, path)],
             "negative_checks_rejected": negatives}
 
@@ -840,7 +860,10 @@ def pad_phase(replay, scale, direction, phase, max_frames, marker):
                      (0, 8 * min(max(before.camera_y // 8, new[1] - 15), new[1])))
     target_scroll = tuple(value % 256 for value in target_camera)
     near_field = replay.pixel_hash((0, 0, FIELD_WIDTH, FIELD_HEIGHT))
-    baseline_raster = replay.boy.screen.image.convert("RGB")
+    press_raster = replay.boy.screen.image.convert("RGB")
+    source_scroll = before.scx, before.scy, 0, FIELD_HEIGHT
+    source_raster = press_raster if all(tuple(row) == source_scroll
+                                       for row in replay.boy.screen.tilemap_position_list[:FIELD_HEIGHT]) else None
     lean_x, lean_y = (4 * ((new > old) - (new < old)) for new, old in zip(target_camera, before.camera))
     conditions = workload(replay.previous, before)
     first = complete = release_frame = sampled_at = coherent_at = None
@@ -866,20 +889,31 @@ def pad_phase(replay, scale, direction, phase, max_frames, marker):
             transitioned = bool(hardware["lcdc"] & 8) and hardware_scroll == (0, 16) and pixels_changed
             scroll_pixels = at_target and target_camera != before.camera and pixels_changed
             intent = None
+            next_source_raster = None
             if (first is None and scale == 3 and source_marker_complete and (lean_x or lean_y) and
                     hardware_scroll == (before.scx, before.scy) and not hardware["lcdc"] & 8):
-                intent = marker.lean(before.camera, old, lean_x, lean_y, baseline_raster)
+                if all(tuple(row) == source_scroll
+                       for row in replay.boy.screen.tilemap_position_list[:FIELD_HEIGHT]):
+                    if source_raster is not None:
+                        intent = marker.lean(before.camera, old, lean_x, lean_y, source_raster)
+                    # A tick already in progress at the press can update the
+                    # field before the reticle leans. Compare adjacent LCD
+                    # frames while the original scroll and marker still draw.
+                    if intent is None and marker(before.camera, old):
+                        next_source_raster = replay.boy.screen.image.convert("RGB")
             if first is None and (transitioned or scroll_pixels or visible_marker or intent):
                 first = replay.frame - pressed
                 if intent:
                     first_kind = "directional_reticle"
                     current, stamps = intent
                     intent_evidence = reticle_intent_evidence(
-                        replay, phase, baseline_raster, current, stamps, lean_x, lean_y)
+                        replay, phase, source_raster, current, stamps, lean_x, lean_y,
+                        source_raster.tobytes() != press_raster.tobytes())
                 elif transitioned:
                     first_kind = "field_transition"
                 else:
                     first_kind = "target_reticle" if visible_marker else "target_scroll"
+            source_raster = next_source_raster
             live_site = tuple(replay.read("_ui", 2))
             sampled_pad = replay.sampled_pad()
             if sampled_at is None and sampled_pad is not None and sampled_pad & PAD_BITS[direction]:
@@ -1137,6 +1171,7 @@ def hardware_report(replay):
             {"kind": kind, "bank": bank, "lcd_mode": mode, "writer": writer, "bytes": count}
             for (kind, bank, mode, writer), count in sorted(writes_total.items())
         ],
+        "relief_min_active_scanline_slack": replay.relief_min_scanline_slack,
         "peak_sampled_byte_writes_per_frame": {case: max(counts) for case, counts in frame_totals.items()},
         "peak_active_frame_write_span_cpu_cycles": max(
             (end - start for start, end in replay.write_cycle_spans.values()), default=None),

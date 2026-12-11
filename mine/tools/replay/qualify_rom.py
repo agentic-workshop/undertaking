@@ -42,14 +42,14 @@ REQUIRED_SYMBOLS = {
         ()),
 }
 ZOOM_REQUIRED_SYMBOLS = {
-    0: ("_hal_zoom_view",),
+    0: ("_hal_zoom_view", "_zoom_is_small_pan",),
     1: ("_hud_paint_ink", "_hud_paint_icons", "_hud_paint_alert"),
-    2: ("_zoom_request_scale", "_zoom_freight_sprites", "_hud_init", "_hud_restore", "_hud_draw"),
+    2: ("_zoom_request_scale", "_zoom_freight_sprites", "_hud_init", "_hud_restore", "_hud_draw", "_zoom_object_stamp"),
     3: ("_zoom_patterns_c_write",),
     4: ("_zoom_patterns_a_write",),
-    5: ("_zoom_patterns_b_write", "_zoom_surface_tile", "_zoom_surface_span", "_zoom_surface_relief_overflow"),
-    7: ("_zoom_map_update", "_zoom_map_invalidate", "_zoom_is_small_pan",
-        "_zoom_object_stamp", "_mine_zoom_cache_bytes", "_zoom_bg_roles",
+    5: ("_zoom_patterns_b_write", "_zoom_surface_tile", "_zoom_surface_span", "_zoom_surface_relief_span"),
+    7: ("_zoom_map_update", "_zoom_map_invalidate",
+        "_mine_zoom_cache_bytes", "_zoom_bg_roles",
         "_zoom_upload_bg_pattern", "_zoom_upload_obj_pattern"),
 }
 

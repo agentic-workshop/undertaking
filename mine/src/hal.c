@@ -15,6 +15,7 @@ enum { PANEL_ROWS = 8, PANEL_COLUMNS = 18, MAP_SIDE = 32, MAP_MASK = MAP_SIDE - 
 enum { ALTERNATE_BG = 0x08u, OBJECTS = 0x02u };
 #define OVERVIEW_MAP 0x9800u
 enum { LEGACY_VIEW, ZOOM_VIEW, ZOOM_OVERVIEW, ZOOM_TRANSITION };
+enum { RELIEF_ROWS = 9u, RELIEF_FLAG = 0x80u };
 typedef struct {
     uint8_t x, y, count;
     uint8_t tiles[PANEL_COLUMNS], attrs[PANEL_COLUMNS];
@@ -28,7 +29,15 @@ typedef struct {
 static volatile uint8_t next_scroll_row, next_panel_phase;
 static volatile uint8_t next_scroll_x, next_scroll_y, next_window_y, next_view_serial;
 static volatile uint8_t next_view_type, overlap_pending;
-static PanelRow panel_rows[PANEL_ROWS];
+typedef struct {
+    uint8_t x, y, count;
+    const uint8_t *tiles, *attrs;
+} ReliefRow;
+
+static union {
+    PanelRow panel[PANEL_ROWS];
+    ReliefRow relief[RELIEF_ROWS];
+} pending_rows;
 static ZoomCell zoom_cells[HAL_ZOOM_OVERLAP_MAX];
 static uint8_t staged_panel_rows, staged_overlap;
 volatile uint8_t mine_panel_rows_pending;
@@ -182,7 +191,7 @@ static void paint_bg_plane(uint8_t x, uint8_t y, uint8_t count, const uint8_t *s
 static void paint_panel_plane(uint8_t bank)
 {
     uint8_t rows = mine_panel_rows_pending;
-    const PanelRow *row = panel_rows;
+    const PanelRow *row = pending_rows.panel;
     VBK_REG = bank;
     while (rows--) {
         const uint8_t *source = bank ? row->attrs : row->tiles;
@@ -202,9 +211,22 @@ static void paint_panel_plane(uint8_t bank)
 static void paint_zoom_panel_rows(void)
 {
     uint8_t rows = mine_panel_rows_pending;
-    const PanelRow *row = panel_rows;
+    const PanelRow *row = pending_rows.panel;
     /* The panel begins below the top of the field. Paint both planes of each
      * row ahead of that row's first scanline after latching the camera. */
+    while (rows--) {
+        VBK_REG = 1u;
+        paint_bg_plane(row->x, row->y, row->count, row->attrs);
+        VBK_REG = 0u;
+        paint_bg_plane(row->x, row->y, row->count, row->tiles);
+        ++row;
+    }
+}
+
+static void paint_zoom_relief(void)
+{
+    uint8_t rows = mine_panel_rows_pending & (uint8_t)~RELIEF_FLAG;
+    const ReliefRow *row = pending_rows.relief;
     while (rows--) {
         VBK_REG = 1u;
         paint_bg_plane(row->x, row->y, row->count, row->attrs);
@@ -258,7 +280,9 @@ static void present_view(void) {
         enable_interrupts();
     }
 #endif
-    if (mine_panel_rows_pending) {
+    if (mine_panel_rows_pending & RELIEF_FLAG) {
+        paint_zoom_relief();
+    } else if (mine_panel_rows_pending) {
         if (next_view_type == LEGACY_VIEW) {
             paint_panel_plane(1u);
             paint_panel_plane(0u);
@@ -441,8 +465,8 @@ void hal_zoom_obj_pattern(uint8_t bank, uint8_t first, uint8_t count, const uint
 void hal_panel_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
                    const uint8_t *attrs) {
     PanelRow *row;
-    if (!count || count > PANEL_COLUMNS || staged_panel_rows == PANEL_ROWS) return;
-    row = &panel_rows[staged_panel_rows++];
+    if (!count || count > PANEL_COLUMNS || staged_panel_rows >= PANEL_ROWS) return;
+    row = &pending_rows.panel[staged_panel_rows++];
     row->x = x & MAP_MASK;
     row->y = y & MAP_MASK;
     row->count = count;
@@ -522,6 +546,22 @@ uint8_t hal_zoom_queue_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
     return hal_zoom_queue_span(x, y, 1u, &tile, &attr);
 }
 
+uint8_t hal_zoom_stage_relief(uint8_t x, uint8_t y, uint8_t count,
+                              const uint8_t *tiles, const uint8_t *attrs)
+{
+    uint8_t rows = staged_panel_rows & (uint8_t)~RELIEF_FLAG;
+    if (mine_panel_rows_pending || (rows && !(staged_panel_rows & RELIEF_FLAG)) || rows >= RELIEF_ROWS)
+        return 0u;
+    ReliefRow *row = &pending_rows.relief[rows];
+    row->x = x;
+    row->y = y;
+    row->count = count;
+    row->tiles = tiles;
+    row->attrs = attrs;
+    staged_panel_rows = RELIEF_FLAG | (rows + 1u);
+    return 1u;
+}
+
 void hal_zoom_discard(void)
 {
     staged_overlap = 0;
@@ -593,8 +633,11 @@ void hal_zoom_transition(void)
 
 void hal_zoom_pan_intent(uint8_t old_x, uint8_t old_y, int8_t dx, int8_t dy)
 {
-    if ((LCDC_REG & (ALTERNATE_BG | OBJECTS)) != OBJECTS ||
-        SCX_REG != old_x || SCY_REG != old_y || mine_panel_phase || mine_view_pending) return;
+    /* A cursor preview must leave any staged map or panel writes for the
+     * complete view submission. */
+    if (staged_overlap || staged_panel_rows || mine_view_pending || mine_panel_phase ||
+        (LCDC_REG & (ALTERNATE_BG | OBJECTS)) != OBJECTS ||
+        SCX_REG != old_x || SCY_REG != old_y) return;
     hal_hold_sprites();
     /* The first four detail objects are the reticle corners. Keep each stamp
      * in the field, so the trailing pair can lean even at an edge. */

@@ -41,6 +41,8 @@ A moving band of light crosses the surface sky through dawn, day, dusk and night
 
 JC commissioned the detail view on 2026-12-11. At 3×, a world cell spans 24 × 24 native pixels. The D-pad still moves one site at a time, and the camera follows the reticle horizontally and vertically. The Mine Office changes the view at the selected site. The same shaft, paid installations and ore shipment must remain observable through a change of scale. The hardware capacity test and native art studies precede integration. [Zoom contracts and measurements](references/undertaking/zoom.md)
 
+At 3×, the mine and gauges stay visible during a one-cell pan. The reticle can lean toward the requested site while the camera catches up. The worker, cart, lift and threats each use one complete silhouette. Regular and heavy drills face their working end and retain visible track beneath the machine. [Detail-view acceptance](acceptance/undertaking-zoom-fix/README.md)
+
 ## Cartridge build and acceptance
 
 The target is the ModRetro Chromatic, using a native CGB-mode ROM. The first playable checkpoint can establish an exact ROM that boots and lets the reviewer inspect, scroll and drive a recognizable operating mine. The full `mine-v1@r1` candidate adds the complete loop, both research paths, defended or recovered freight, native visual review, modeled state transitions and at least 90% each for executable lines and taken branch outcomes. Acceptance requires both successful outcomes and evidence that invalid orders and interrupted services preserve cash, equipment and cargo correctly.

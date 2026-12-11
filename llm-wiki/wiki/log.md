@@ -19,3 +19,7 @@ Added shared transition declarations, per-instance state capture, fault and reco
 ## [2026-12-10] ingest | Compact cartridge type
 
 Added a [local font and tile-layout experiment](../raw/compact-cartridge-type-2026-12-10.md) to the [native art topic](native-art.md). It records the drawing width, tracking and usable line length for two glyphs per CGB tile.
+
+## [2026-12-11] ingest | Timing and sprite scanout
+
+Added native field, reticle and object-image checks to [testing](testing.md) from paired emulator observations. [Source note](../raw/visual-scanout-2026-12-11.md)

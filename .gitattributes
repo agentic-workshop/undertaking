@@ -25,5 +25,11 @@ acceptance/undertaking-zoom/**/*.noi -text
 acceptance/undertaking-zoom/coverage/** -text
 acceptance/undertaking-zoom/coverage/llvm-lines.txt whitespace=-blank-at-eof
 
+# Preserve the new cartridge, linker output and profiling evidence byte for byte.
+acceptance/undertaking-zoom-fix/cartridge/** -text
+acceptance/undertaking-zoom-fix/coverage/** -text
+acceptance/undertaking-zoom-fix/cartridge/*.map whitespace=-trailing-space
+acceptance/undertaking-zoom-fix/coverage/llvm-lines.txt whitespace=-blank-at-eof
+
 # The deterministic atlas exporter terminates this generated bank with a blank line.
 mine/src/zoom_patterns_b.c whitespace=-blank-at-eof

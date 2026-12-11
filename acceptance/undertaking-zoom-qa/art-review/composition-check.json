@@ -1,0 +1,146 @@
+{
+  "sprite_composition": [
+    {
+      "case": "Loaded rail cart",
+      "capture": "native/starter-loaded-cart.png",
+      "frame": 1135,
+      "xy": [
+        24,
+        56
+      ],
+      "role": "cart_g1",
+      "flip_x": false,
+      "full_ink_omitted": 68,
+      "model_ink_matching_lcd": 168,
+      "model_ink_total": 168
+    },
+    {
+      "case": "Ascending loaded cage",
+      "capture": "native/starter-ascending-cage.png",
+      "frame": 1527,
+      "xy": [
+        72,
+        32
+      ],
+      "role": "cage_g1",
+      "flip_x": false,
+      "full_ink_omitted": 71,
+      "model_ink_matching_lcd": 191,
+      "model_ink_total": 191
+    },
+    {
+      "case": "Crane worker during transfer",
+      "capture": "native/yard-transfer-expanded-worker.png",
+      "frame": 1726,
+      "xy": [
+        0,
+        56
+      ],
+      "role": "worker_1",
+      "flip_x": true,
+      "full_ink_omitted": 55,
+      "model_ink_matching_lcd": 77,
+      "model_ink_total": 77
+    },
+    {
+      "case": "Crane cargo at the truck",
+      "capture": "native/yard-transfer-expanded-worker.png",
+      "frame": 1726,
+      "xy": [
+        96,
+        56
+      ],
+      "role": "crane_g1",
+      "flip_x": false,
+      "full_ink_omitted": 46,
+      "model_ink_matching_lcd": 133,
+      "model_ink_total": 133
+    },
+    {
+      "case": "Loaded truck",
+      "capture": "native/yard-transfer-expanded-worker.png",
+      "frame": 1726,
+      "xy": [
+        120,
+        56
+      ],
+      "role": "truck_g1",
+      "flip_x": false,
+      "full_ink_omitted": 70,
+      "model_ink_matching_lcd": 219,
+      "model_ink_total": 219
+    },
+    {
+      "case": "Running drill, even tick",
+      "capture": "native/starter-loaded-cart.png",
+      "frame": 1135,
+      "xy": [
+        0,
+        56
+      ],
+      "role": "plant_drill_running_0_obj",
+      "flip_x": false,
+      "full_ink_omitted": 86,
+      "model_ink_matching_lcd": 133,
+      "model_ink_total": 133
+    },
+    {
+      "case": "Running drill, odd tick",
+      "capture": "native/starter-drill-next-pose.png",
+      "frame": 1150,
+      "xy": [
+        0,
+        56
+      ],
+      "role": "plant_drill_running_1_obj",
+      "flip_x": false,
+      "full_ink_omitted": 86,
+      "model_ink_matching_lcd": 136,
+      "model_ink_total": 136
+    }
+  ],
+  "heavy_drill_underlay": [
+    {
+      "site": [
+        12,
+        52
+      ],
+      "frame": 38589,
+      "screen_xy": [
+        144,
+        8
+      ],
+      "machine_plate_ink": {
+        "plant_drill_track_basic": {
+          "matching": 83,
+          "tested": 83
+        },
+        "plant_heavy_drill_track_basic": {
+          "matching": 28,
+          "tested": 106
+        }
+      }
+    },
+    {
+      "site": [
+        12,
+        56
+      ],
+      "frame": 38589,
+      "screen_xy": [
+        144,
+        104
+      ],
+      "machine_plate_ink": {
+        "plant_drill": {
+          "matching": 83,
+          "tested": 83
+        },
+        "plant_heavy_drill": {
+          "matching": 9,
+          "tested": 106
+        }
+      }
+    }
+  ]
+}

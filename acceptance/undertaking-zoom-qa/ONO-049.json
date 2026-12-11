@@ -1,0 +1,40 @@
+{
+  "feature": "ONO-049",
+  "qa_execution": "complete",
+  "flashed_build_visual_verdict": "fail",
+  "rom_sha256": "18b33391c2844767f9f2797799ba3c5711c41ed2264173a4fbb9829c2f7debc1",
+  "noi_sha256": "79159f25d8f34a9d557e6cf589cb4b3ae92063d82d36177c550bd63084a42e8a",
+  "scope": "Independent PyBoy pad runs on the flashed image and a separate Binjgb run on the same ROM. Physical symptoms reported by the operator.",
+  "reported_findings": {
+    "west_pan_uniform_frames": 18,
+    "west_pan_destination_frame": 22,
+    "surface_entry_uniform_frames": 20,
+    "starter_sprite_hybrid_observed": true,
+    "complete_machine_present_in_drill_background": true
+  },
+  "follow_up": [
+    "ONO-050",
+    "ONO-051",
+    "ONO-052",
+    "ONO-053"
+  ],
+  "reviewers": {
+    "independent_replay": "backlog_audit reproduced the light native trace in isolation",
+    "sprite_art": "atlas_visual_qa and sprite_custody_qa independently compared LCD pixels with authored roles",
+    "cross_check": "Codex independently replayed Binjgb, reconstructed the starter drill cell, checked exact hashes and compared both trial candidates."
+  },
+  "evidence_sha256": {
+    "README.md": "7cf75c4f0a71ae179950809ad3a8597e7b4a88915e9d8defbe1bb2693ea10cc0",
+    "refresh/README.md": "81b1f5fb58883fee400fe7cc01ce620f1559fb4aca84fe4d75eca826b6e8a429",
+    "refresh/light-frames.json.gz": "e727f57b301587c02d0d4b523a17f0fae3e5353def9d852f3f9360ec43d41398",
+    "refresh/loaded-frames.json.gz": "3ae0efd6f430048d8a7fdf3d096b00c1fa19a26f5574b2cb043b88b1d575dfc8",
+    "sprites/README.md": "a965d960be1dbc2021a96924235f319535a34931b2cc63b6dad465fd01a25b2f",
+    "sprites/sprite-qa.json": "1eb49e34da90d21858c9553663983b21e4cb1048b81ed3b3287404e411e421fb",
+    "art-review/README.md": "8d535f01acb91c504cd7a6be1f35dfc0b1a141a83ff39e963791c3ad0f3a4006",
+    "art-review/composition-check.json": "615e402a5cd3d159343e3bd105ca4c0b704633177e41fbfea4058bd7747adad2",
+    "layers/starter-drill-layers.json": "7463ed3d925c22422622c763d56de8d85fb5bd2a539a1c3d1262ea80857457d6",
+    "browser/field.json": "9c966b1e7c573ecaa677dace46fb9e35ff5a0f3bd9ec85e6acdc99d6666120a0",
+    "verify_candidate.py": "b7945402468d5f6fdc733d039ac542ad3ef5190681376331d07291622bf6db94",
+    "comparison.json": "4953aba105c8458369d7f508ce0d81fae9020b8bcb6b7fbadb8606d499e94c3e"
+  }
+}
