@@ -1,15 +1,27 @@
 # UNDERTAKING
 
-**Chromatic campaign test** · [Download the full game checkpoint](acceptance/undertaking-campaign/cartridge/undertaking.gbc?raw=1) · [Controls, checksums and hardware notes](acceptance/undertaking-campaign/README.md)
+**[Download the Chromatic campaign · 49da9ceb](acceptance/undertaking-codex/release/49da9ceb/undertaking.gbc?raw=1)** · [Checksums](acceptance/undertaking-codex/release/49da9ceb/SHA256SUMS) · [Controls](mine/campaign/README.md) · [Hardware checklist](acceptance/undertaking-codex/handheld/README.md)
 
-A Game Boy Color mining simulator for the ModRetro Chromatic. Run a Victorian steam mine from the surface camp down. Sink the shaft, lay track and keep drills powered while creatures advance from below. Ore earns its keep when a cart, lift and crane deliver it to the surface truck.
+Ten years' wages bought a mine above Saint Orra. The first lift fails before the first sale. Ride into town for credit, sign a costly agreement and bring the pit back to life. Grow a House across three mines, two transport holdings and four urban works. A rider may be carrying bad news about a pit that is still paying you.
 
-[Download the playable ROM](mine/build/ono-sendai-mine.gbc?raw=1) · [Controls and build instructions](mine/README.md) · [Latest cartridge QA](acceptance/undertaking-zoom-fix/README.md)
+[Watch two openings on the same deed](acceptance/undertaking-codex/release/49da9ceb/first-shift.mp4?raw=1) · [Read the illustrated Field Codex](acceptance/undertaking-codex/release/49da9ceb/checks/codex/book/public/) · [Playtest results](acceptance/undertaking-codex/README.md)
 
-Choose **New Game** to start a shift. Move the reticle with the D-pad and press **A** for orders at the selected site. Press **Select** for the Mine Office, where **Zoom to 3×** takes you into the detailed view. Press **Start** for the Codex.
+| Before the accident | On the road | In Saint Orra | In the books |
+| --- | --- | --- | --- |
+| ![First pit at 3×](acceptance/undertaking-codex/release/49da9ceb/checks/compare/stay/before.png) | ![Regional hex map](acceptance/undertaking-codex/release/49da9ceb/checks/sealed/region.png) | ![City wards](acceptance/undertaking-codex/release/49da9ceb/checks/sealed/town.png) | ![Loaded and empty cart](acceptance/undertaking-codex/release/49da9ceb/checks/codex/book/public/cart-1.png) |
 
-The local browser preview runs the cartridge alongside a graph that follows a load of ore through the mine. To launch it from a checkout, run `python3 mine/tools/preview/serve.py` and open `http://127.0.0.1:8773/`.
+## Play the campaign
 
-The [ChatGPT Sites build](site/README.md) packages the same cartridge and browser player for hosting.
+The reviewed 1 MiB Game Boy Color image is `acceptance/undertaking-codex/release/49da9ceb/undertaking.gbc`. Back up your existing game and save before any cartridge write. Physical testing and power-off save retention are still open. The [temporary bookmark alternative](acceptance/undertaking-codex/release/49da9ceb/undertaking-volatile.gbc?raw=1) loses its bookmark at power-off.
+
+Choose **Enter**. On **A new deed** press Select for seed 51A7 and A to sign. In the mine, move the reticle with the D-pad. A opens orders, B retraces, Select opens the Mine Office and A+B toggles 1× / 3×. Press Start for **Info / Codex**. After fitting the drum, press B from the field to open the House. Start there opens the Journal.
+
+To play on a computer, build with `make -C mine campaign-player` and open `mine/build/campaign/Undertaking.html`. It embeds the same ROM. See the [build instructions](mine/campaign/README.md#build-and-check) and [replay checks](acceptance/undertaking-codex/README.md#reproduce-or-check-a-download).
+
+## Earlier builds
+
+[First drum and workshops · d000a433](acceptance/undertaking-campaign/editions/d000a433/README.md) · [First complete campaign · 0e8d9167](acceptance/undertaking-campaign/README.md#first-checkpoint-0e8d9167) · [First journey](mine/house/README.md)
+
+The [standalone mine](mine/README.md) uses its own [ROM](mine/build/ono-sendai-mine.gbc?raw=1) and [qualification](acceptance/undertaking-zoom-fix/README.md). Run `python3 mine/tools/preview/serve.py` and open `http://127.0.0.1:8773/` to follow a load of ore through its freight graph. The [ChatGPT Sites build](site/README.md) defaults to this single-mine player.
 
 [Game design](PRD.md) · [Architecture](ARCHITECTURE.md) · [Notespike backlog](FEATURE_DECOMPOSITION.md)

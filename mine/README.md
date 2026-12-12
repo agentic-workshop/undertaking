@@ -1,5 +1,9 @@
 # UNDERTAKING
 
+**[Current Chromatic campaign · 49da9ceb](../acceptance/undertaking-codex/README.md)** · [Download the reviewed ROM](../acceptance/undertaking-codex/release/49da9ceb/undertaking.gbc?raw=1) · [Campaign controls](campaign/README.md)
+
+## Standalone mine and local preview
+
 Operate a Victorian steam mine from the surface to the deepest workings. The reticle is yours. The workers, carts, lift and defences run on the shift clock.
 
 [Play the local cartridge](http://127.0.0.1:8773/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
