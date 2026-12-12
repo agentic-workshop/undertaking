@@ -1,4 +1,5 @@
 #include "album.h"
+#include "transfer.h"
 #include "hal.h"
 #include "game.h"
 #ifdef MINE_BANKED_ROM
@@ -116,6 +117,7 @@ static void fail(uint8_t why)
 
 static void apply(uint8_t code,uint8_t arg)
 {
+    if (code==ACT_TRAVEL) passage_start(BY_RAIL);
     U.open_cash=R.cash;
     U.has_bill=code==ACT_WAIT || code==ACT_WORK;
     uint8_t result=campaign_act(code,arg);
@@ -179,11 +181,13 @@ static void select_item(uint8_t op,uint8_t ref)
         break;
     case OP_SOUND: R.muted^=1u; page_beep(6); break;
     case OP_SAVE:
+        passage_start(TO_FILE);
         U.result=campaign_save();
         if (U.result) fail(U.result);
         else { push(PG_FILE,0); page_beep(3); }
         break;
     case OP_LOAD:
+        passage_start(FROM_FILE);
         U.result=campaign_restore();
         if (U.result) fail(U.result);
         else {

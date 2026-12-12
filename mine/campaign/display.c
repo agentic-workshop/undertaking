@@ -1,6 +1,7 @@
 #include <string.h>
 #include <gb/gb.h>
 #include "album.h"
+#include "transfer.h"
 #include "hal.h"
 #include "face.h"
 #define v house_video
@@ -105,16 +106,47 @@ static void flags(void)
     }
 }
 
+void passage_start(uint8_t type) MINE_BANKED
+{
+    const char *label=U.line[5];
+    if (type==TO_FILE) label="Signing";
+    else if (type==FROM_FILE) label="Reopening";
+    uint8_t width=measure(label);
+    if (width>80u) { label="Night mail"; width=measure(label); }
+    uint8_t left=(80u-width)>>1;
+    memset(v.line,0,160u);
+    print(left,label,PAPER);
+    if (left>=7u) {
+        for (uint8_t i=1;i+4u<left;++i) {
+            ink(i,4,i==2u ? GOLD : ETCH);
+            ink(79u-i,4,i==2u ? GOLD : ETCH);
+        }
+    }
+    hal_hold_sprites();
+    hal_extra_obj(46u,10u,v.line);
+    passage_picture(type==BY_RAIL);
+    U.in_transit=1;
+    hal_view(0,144,0);
+    hal_vsync();
+}
+
 void page_render(uint8_t partial) MINE_BANKED
 {
     uint8_t same=U.initialized && U.start==U.last_start && U.art==U.last_art;
     /* Keeping a book open during a transaction preserves its portrait
      * animation. No loading card for a new price or another shift. */
-    if (same && U.page==U.last_page) partial=1;
+    if (U.in_transit) partial=0;
+    else if (same && U.page==U.last_page) partial=1;
     if (!partial) {
-        hal_view(0,144,0);
-        for (uint8_t i=0;i<14u;++i) hal_hide_sprite(i);
-        hal_vsync();
+        /* Hold the previous OAM through the upload. Map flags and the
+         * new cursor must never peek through the curtain. */
+        hal_hold_sprites();
+        for (uint8_t i=0;i<(U.in_transit ? 40u : 14u);++i) hal_hide_sprite(i);
+        if (!U.in_transit) {
+            hal_view(0,144,0);
+            hal_vsync();
+            hal_hold_sprites();
+        }
         if (!U.initialized) {
             hal_obj_palette(0,enamel);
             hal_obj_palette(1,signal);
@@ -150,6 +182,11 @@ void page_render(uint8_t partial) MINE_BANKED
     U.last_page=U.page;
     U.last_art=U.art;
     if (!partial) { hal_show_objects(1); hal_view(0,0,0); }
+    if (U.in_transit) {
+        hal_vsync();
+        passage_end();
+        U.in_transit=0;
+    }
 }
 
 void page_motion(void) MINE_BANKED

@@ -174,7 +174,9 @@ export function settlement(template) {
       out+='static const uint8_t wind_'+i+'_'+k+'[]={'+change.join(',')+'};\n';
       relief.push('wind_'+i+'_'+k);
     }
-    while(book.data.length<127)book.data.push(book.data[0]);
+    // 160..255, then 106..127 in VRAM bank 1. Keep 8..15 for the moth.
+    if(book.data.length>118)throw Error('Yard '+i+' needs '+book.data.length+' of 118 patterns');
+    while(book.data.length<96)book.data.push(book.data[0]);
     const n=book.data.length;
     out+='static const uint8_t yard_'+i+'[]={\n'+book.data.map(t=>'    '+t.join(',')+',').join('\n')+'\n};\n';
     out+='static const uint8_t ids_'+i+'[]={'+ids.join(',')+'};\n';

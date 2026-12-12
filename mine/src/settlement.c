@@ -27,14 +27,19 @@ uint8_t settlement_stage_for(const SimState *sim) MINE_BANKED
     return SETTLEMENT_WORKSHOP;
 }
 
-/* Slots 160..255 are above the HUD, 106..127 follow the compact panel,
- * 8..15 follow the foxfire tile. The remaining patterns use free bank-zero BG. */
+/* Slots 160..255 are above the HUD, 106..127 follow the compact panel.
+ * The original yard also borrows 8..15 and free bank-zero BG. The
+ * campaign atlas fits in 118 patterns, leaving the moth intact. */
 static void load_art(const SettlementArt *art)
 {
     hal_panel_tiles(160, 96, art->ink);
+#ifdef MINE_CAMPAIGN
+    if (art->count > 96u) hal_panel_tiles(106, art->count - 96u, art->ink + 96u * 16u);
+#else
     hal_panel_tiles(106, 22, art->ink + 96u * 16u);
     hal_panel_tiles(8, 8, art->ink + 118u * 16u);
     hal_extra_bg(ART_BG_COUNT, art->count - 126u, art->ink + 126u * 16u);
+#endif
 }
 
 uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MINE_BANKED
@@ -47,6 +52,11 @@ uint8_t settlement_update(const SimState *sim, uint8_t scroll, uint8_t reset) MI
         hal_obj_palette(SETTLEMENT_SKY_OBJ_PALETTE, settlement_sky_obj_palette);
     }
     if (reset || camera != scroll) settlement_invalidate_light();
+#ifdef MINE_CAMPAIGN
+    /* A field rebuilt below ground has surrendered these slots to the
+     * other camera or a House page. Reload on the first trip to daylight. */
+    if (reset == 2u) buildings = 0u;
+#endif
     if (scroll >= SUBSURFACE) {
         uint8_t restore = camera != SUBSURFACE || reset;
         camera = SUBSURFACE;
@@ -105,11 +115,13 @@ static void sky_motion(const SimState *sim, uint8_t subframe, SettlementDisc *di
     travel = (uint16_t)(time & (SETTLEMENT_LIGHT_TICKS - 1u)) * MINE_FRAMES_PER_TICK + subframe;
     shade = travel / (LIGHT_FRAMES / SETTLEMENT_LIGHT_STEPS);
     step = phase * SETTLEMENT_LIGHT_STEPS + shade;
+#ifdef MINE_CAMPAIGN
+    uint8_t district = (sim->seed >> 14u) ^ 1u;
+#endif
     if (*previous_step != step) {
         *previous_step = step;
 #ifdef MINE_CAMPAIGN
         /* The other two leases flip different high seed bits. */
-        uint8_t district = (sim->seed >> 14u) ^ 1u;
         if (district) weather_light(district, step, band);
         else
 #endif
@@ -158,19 +170,16 @@ void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
         uint8_t id = source[x];
 #ifdef MINE_CAMPAIGN
         attrs[x] = colors[x] | 8u;
+        tiles[x] = id < 96u ? 160u + id : 106u + id - 96u;
 #else
         attrs[x] = ART_P_VIOLET | 8u;
-#endif
         if (id < 96u) tiles[x] = 160u + id;
         else if (id < 118u) tiles[x] = 106u + id - 96u;
         else if (id < 126u) tiles[x] = 8u + id - 118u;
         else {
-#ifdef MINE_CAMPAIGN
-            attrs[x] &= 7u;
-#else
             attrs[x] = ART_P_VIOLET;
-#endif
             tiles[x] = ART_BG_COUNT + id - 126u;
         }
+#endif
     }
 }

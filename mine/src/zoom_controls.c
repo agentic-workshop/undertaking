@@ -54,13 +54,13 @@ static void request(uint8_t scale, uint8_t x_tiles, uint8_t y_tiles)
 
 static uint8_t refocus(uint8_t cell, uint8_t extent, uint8_t maximum)
 {
+    /* Choose the smaller origin when the exact centre is half a tile. */
+    int16_t start = (int16_t)cell * 3 + 1 - extent / 2;
 #ifdef MINE_CAMPAIGN
     /* From the yard, frame the whole winding wheel and the hill line.
      * The cage remains visible. Deeper targets still centre on the face. */
     if (extent==UI_VIEW_ROWS && cell<=WORLD_SURFACE_Y) return 0;
 #endif
-    /* Choose the smaller origin when the exact centre is half a tile. */
-    int16_t start = (int16_t)cell * 3 + 1 - extent / 2;
     if (start < 0) return 0;
     if (start > maximum) return maximum;
     return (uint8_t)start;

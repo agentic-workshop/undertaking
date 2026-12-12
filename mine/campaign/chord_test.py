@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """ONO-082. Verify A+B at the native LCD and on every mine panel, pad only."""
+import hashlib
 import json
+import re
 import sys
 from importlib.metadata import version
 from pathlib import Path
+from struct import unpack_from
 
 if __package__:
     from .deep_test import Deep
-    from .camera_test import Camera
+    from .camera_test import Camera, colors
     from .playtest import ROM, digest, intro
 else:
     from deep_test import Deep
-    from camera_test import Camera
+    from camera_test import Camera, colors
     from playtest import ROM, digest, intro
 from native import (ACTIVE, PAUSED, SEED_EDITOR, RESTART_CONFIRM, FIELD, CONTEXT, BUILD, TECH,
                     INFO, STATUS, CONFIRM_BUILD, CONFIRM_TECH, CONFIRM_REPAIR, DISPATCH, CONFIRM_SITE)
@@ -20,6 +23,9 @@ from native import (ACTIVE, PAUSED, SEED_EDITOR, RESTART_CONFIRM, FIELD, CONTEXT
 class Chords(Deep):
     def __init__(self, folder):
         super().__init__(folder)
+        self.cart = ROM.read_bytes()
+        self.emblem = None
+        self.sky = {}
         self.cases = []
         self.holds = []
         self.request = self.s["_mine_zoom_request"]
@@ -68,6 +74,55 @@ class Chords(Deep):
             return [], []
         return self.lens.menu_text(), self.lens.focused_menu_rows()
 
+    def backdrop(self):
+        # The floating panel never covers these upper and lower strips.
+        pixels = self.p.screen.image.tobytes()
+        return memoryview(pixels[:40*640]+pixels[112*640:128*640]).cast("I")
+
+    def check_emblem(self):
+        """Check the native House moth against its mirrored 2bpp tiles and CGB inks."""
+        source = Path(__file__).with_name("spindle.inc").read_text()
+        ink = bytes(int(b,16) for b in re.findall(r"0x([0-9a-fA-F]{2})", source))
+        assert len(ink) == 128 and ink in self.cart
+        addr = self.s["_mine_bg_palettes"]
+        offset = (addr>>16)*16384 + (addr&16383)
+        palette = colors(self.cart[offset:offset+64])
+        image = self.p.screen.image
+        for y in range(32):
+            for x in range(32):
+                col = min(x, 31-x)
+                pos = 16*(2*(y//8) + col//8) + 2*(y%8)
+                mask = 1 << (7-col%8)
+                shade = bool(ink[pos]&mask) + 2*bool(ink[pos+1]&mask)
+                bank = 3 if col < 8 else 4 if 8 <= y < 24 else 0
+                assert image.getpixel((64+x,48+y))[:3] == palette[4*bank+shade], (
+                    "incorrect House emblem", self.p.frame_count, x, y)
+
+    def skyline(self, label):
+        """Compare all 80 upper-yard tiles to the current SettlementArt ROM record."""
+        self.wait(self.settled_mine)
+        self.advance(2)
+        self.wait(self.settled_mine)
+        view = self.ready_view()
+        assert view["scale"] == 1 and view["reticle"] == [19,0] and view["y"] == 0
+        stage = self.m[self.s["_settlement_stage"]]
+        addr = self.s["_settlement_art"]
+        offset = (addr>>16)*16384
+        rom = self.cart[offset:offset+16384]
+        count, art, layout, *_, attrs = unpack_from("<B7H", rom, (addr&16383) + 15*stage)
+        self.capture(label)
+        self.captures[label].update(page="FIELD", scale=1, site=view["reticle"])
+        for i in range(80):
+            pos = 0x9800 + (i//20)*32 + i%20
+            tile, attr = self.m[0,pos], self.m[1,pos]
+            address = 0x8800 + (tile^128)*16
+            index = rom[(layout&16383)+i]
+            expected = (art&16383) + 16*index
+            actual = bytes(self.m[(attr>>3)&1,address:address+16])
+            assert index < count and attr&0x67 == rom[(attrs&16383)+i]
+            assert actual == rom[expected:expected+16], (label, stage, "stale skyline", i)
+        self.sky[label] = dict(frame=self.p.frame_count, stage=stage, tiles_checked=80)
+
     def switch(self, label, gap=0, held=4, repeat=None, phase=None):
         """Positive gap starts A first, negative starts B first. All times are LCD frames."""
         self.wait(self.settled_mine, 180)
@@ -80,6 +135,7 @@ class Chords(Deep):
         if phase is not None:
             # Issue the chord even when the next tick's redraw is still in progress.
             self.advance(phase)
+        scene = self.backdrop()
         busy = not self.lens.ready()
         start = self.p.frame_count
         if repeat:
@@ -92,6 +148,8 @@ class Chords(Deep):
         requests = [old]
         blank, shutter, pending = [], [], 0
         latched = shutter_tick = None
+        prior_shutter = False
+        emblems = 0
         for dt in range(released + 100):
             for at, key, duration in events:
                 if dt == at:
@@ -117,6 +175,19 @@ class Chords(Deep):
                     shutter_tick = tick
                 assert tick == shutter_tick, (label, frame, "tick during shutter")
             raw = memoryview(self.p.screen.image.tobytes()).cast("I")
+            # PyBoy exposes the newly latched LCDC one frame before its scanout.
+            if prior_shutter:
+                emblems += 1
+                shot = f"shutter-to-{target}x"
+                if emblems == 5 and shot not in self.captures:
+                    self.capture(shot)
+                    self.captures[shot].update(page="SHUTTER", destination=target)
+                field = hashlib.sha256(raw[:160*128]).hexdigest()
+                if self.emblem is None:
+                    self.check_emblem()
+                    self.emblem = field
+                assert field == self.emblem, (label, frame, "shutter changed")
+            prior_shutter = bool(lcd & 8)
             if len(set(raw[:160*128])) == 1:
                 blank.append(frame)
                 assert not latched, (label, frame, "blank after latch")
@@ -131,7 +202,8 @@ class Chords(Deep):
         else:
             raise AssertionError((label, start, requests, self.lens.view(), self.identity()))
         assert requests == [old, target], (label, requests)
-        assert not shutter or shutter[-1] - shutter[0] + 1 == len(shutter), (label, shutter)
+        assert shutter and shutter[-1] - shutter[0] + 1 == len(shutter) == emblems, (label, shutter)
+        assert not blank, (label, "blank scanout", blank)
         after = self.ready_view()
         assert after["generation"] == (before["generation"]+1) & 255 and after["scale"] == target
         assert not frozen or frozen == Camera.canonical(self), (label, "paused state changed")
@@ -139,6 +211,8 @@ class Chords(Deep):
         expected = [row.replace(f"ZOOM TO {target}X", f"ZOOM TO {old}X") for row in text]
         assert self.menu() == (expected, focus), (label, expected, focus, self.menu())
         assert self.p.screen.tilemap_position_list[0] == [after["scx"],after["scy"],0,128]
+        changed = sum(a != b for a,b in zip(scene, self.backdrop()))
+        assert changed > 160, (label, "unchanged field", changed)
         if phase is None:
             self.capture(label)
             self.captures[label].update(page="FIELD", scale=target, site=after["reticle"])
@@ -147,8 +221,13 @@ class Chords(Deep):
                                mine=self.r("active"), mode=guard[3], interaction=guard[4],
                                selection=guard[2], panel=expected, focus=focus,
                                paused_sha256=frozen, settled_frames=latched-start,
+                               backdrop_changed_pixels=changed,
                                busy_at_press=busy, pending_frames=pending,
                                shutter_frames=len(shutter), uniform_frames=len(blank)))
+
+    def pair(self, label, gap=0, **kwargs):
+        self.switch(label, gap, **kwargs)
+        self.switch(label+"-return", -gap)
 
     def action(self, key, interaction=FIELD, mode=ACTIVE):
         observed = self.pad(key)
@@ -172,17 +251,17 @@ class Chords(Deep):
         self.switch("broken-return", gap=2)
         self.action("start", mode=PAUSED)
         self.action("down", mode=PAUSED)
-        self.switch("new-deed", gap=-2)
+        self.pair("new-deed", gap=-2)
         self.action("a", mode=SEED_EDITOR)
         self.action("right", mode=SEED_EDITOR)
-        self.switch("seed")
+        self.pair("seed")
         self.action("a", mode=RESTART_CONFIRM)
-        self.switch("restart", gap=-1)
+        self.pair("restart", gap=-1)
         self.action("b", mode=SEED_EDITOR)
         self.action("b", mode=PAUSED)
         self.action("b")
         self.action("a", CONTEXT)
-        self.switch("damaged-lift", gap=1)
+        self.pair("damaged-lift", gap=1)
         self.action("a", CONFIRM_REPAIR)
         cost = self.state(intro.ORDERS)
         self.switch("repair", repeat="a")
@@ -198,23 +277,25 @@ class Chords(Deep):
 
     def office(self):
         self.action("select", DISPATCH)
-        self.switch("office")
+        self.pair("office")
         self.action("down", DISPATCH)
-        self.switch("office-house", repeat="b")
+        self.pair("office-house", repeat="b")
         self.action("down", DISPATCH)
         self.action("a", STATUS)
         self.action("right", STATUS)
-        self.switch("accounts", gap=2)
+        self.pair("accounts", gap=2)
         self.action("b", DISPATCH)
         self.action("down", DISPATCH)
         self.action("a", TECH)
         self.action("down", TECH)
-        self.switch("research", gap=-2)
+        self.pair("research", gap=-2)
         self.action("a", CONFIRM_TECH)
-        self.switch("research-order", gap=1)
+        self.pair("research-order", gap=1)
         self.action("b", TECH)
         self.action("b", DISPATCH)
         self.action("select")
+        self.zoom()
+        assert self.lens.view()["scale"] == 3
         self.zoom()
         assert self.lens.view()["scale"] == 1
 
@@ -223,25 +304,25 @@ class Chords(Deep):
         self.action("a", CONTEXT)
         self.focus("TUNNEL")
         self.action("a", CONFIRM_SITE)
-        self.switch("tunnel-order", gap=-2)
+        self.pair("tunnel-order", gap=-2)
         self.action("b", CONTEXT)
         self.action("b")
         self.goto(12,4)
         self.action("a", CONTEXT)
         self.focus("INFO")
         self.action("a", INFO)
-        self.switch("inspect", gap=-1)
+        self.pair("inspect", gap=-1)
         self.action("b", CONTEXT)
         self.focus("BUILD")
         self.action("a", BUILD)
-        self.switch("build", gap=1)
+        self.pair("build", gap=1)
         self.action("a", CONFIRM_BUILD)
-        self.switch("boiler-order", repeat="a")
+        self.pair("boiler-order", repeat="a")
         self.action("start", CONFIRM_BUILD, PAUSED)
         self.action("down", CONFIRM_BUILD, PAUSED)
-        self.switch("paused-order", held=76)
+        self.pair("paused-order", held=76)
         self.action("start", CONFIRM_BUILD)
-        self.switch("resume-order", gap=2)
+        self.pair("resume-order", gap=2)
         cost = self.state(intro.ORDERS)
         self.action("a")
         assert self.state(intro.ORDERS) == cost+22
@@ -253,12 +334,19 @@ class Chords(Deep):
         # of skew between switches in each direction. Include busy scanouts.
         for i in range(40):
             self.switch(f"cadence-{i:02}", gap=(0,1,-1,2,-2)[i%5], phase=i//2)
+        self.goto(19,0)
+        self.skyline("sky-before")
+        self.switch("sky-detail")
+        self.goto(19,63)
+        self.switch("deep-overview")
+        self.goto(19,0)
+        self.skyline("sky-return")
         self.goto(19,63)
         self.switch("edge")
         self.switch("edge-return", repeat="b")
         self.action("start", mode=PAUSED)
         self.action("down", mode=PAUSED)
-        self.switch("house-journal", gap=-2)
+        self.pair("house-journal", gap=-2)
         self.action("b")
         self.key("b", "MINE")
         self.travel(1)
@@ -282,13 +370,16 @@ def qualify(folder: Path):
     finally:
         report, _ = t.stop()
     assert hashes == (digest(ROM), digest(ROM.with_suffix(".noi")))
-    assert {c["interaction"] for c in t.cases} == set(range(11))
-    assert {c["mode"] for c in t.cases} == {ACTIVE, PAUSED, SEED_EDITOR, RESTART_CONFIRM}
+    for scale in (1, 3):
+        cases = [c for c in t.cases if c["from_scale"] == scale]
+        assert {c["interaction"] for c in cases} == set(range(11))
+        assert {c["mode"] for c in cases} == {ACTIVE, PAUSED, SEED_EDITOR, RESTART_CONFIRM}
     report.pop("hold_frames")
     report.update(passed=True, rom_sha256=hashes[0], symbols_sha256=hashes[1],
                   stats={name:dict(peak=max(c[name] for c in t.cases),
                                    total=sum(c[name] for c in t.cases))
                          for name in ("settled_frames","pending_frames","shutter_frames","uniform_frames")},
+                  shutter_rgba_sha256=t.emblem, skyline=t.sky,
                   busy_inputs=sum(c["busy_at_press"] for c in t.cases),
                   pyboy=version("pyboy"), seed="51A7", loan=2, probe_sha256=digest(Path(__file__)),
                   method="Cold boot. All input by pad. Frame-boundary LCD, OAM and memory reads.",

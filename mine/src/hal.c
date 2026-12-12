@@ -1,4 +1,7 @@
 #include "hal.h"
+#ifdef MINE_CAMPAIGN
+#include "transfer.h"
+#endif
 #include "art_assets.h"
 #include <gb/gb.h>
 #include <gb/cgb.h>
@@ -628,6 +631,9 @@ void hal_zoom_prepare_transition(void)
     fill_win_rect(0u, 2u, 20u, 16u, ART_P_PANEL | 0x08u);
     VBK_REG = 0u;
     fill_win_rect(0u, 2u, 20u, 16u, ART_PANEL_EMPTY);
+#ifdef MINE_CAMPAIGN
+    passage_lens();
+#endif
     VBK_REG = bank;
 }
 

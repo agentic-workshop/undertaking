@@ -37,7 +37,7 @@ typedef struct {
 typedef struct {
     uint8_t page, ref, cursor, choices, art, start, ready, frame;
     uint8_t invalid, mask, depth, city, code, arg, result, has_bill;
-    uint8_t wake, before, intro, first, tint, mark, quiet, seal;
+    uint8_t wake, in_transit, intro, first, tint, mark, quiet, seal;
     Bookmark back[16];
     uint8_t opcode[12], param[12], row[12];
     uint8_t style[18];

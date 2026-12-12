@@ -102,7 +102,7 @@ static void focus_surface(void)
 void ui_title_init(void) MINE_BANKED
 {
     memset(&ui, 0, sizeof ui);
-#ifdef MINE_HOUSE
+#ifdef MINE_CAMPAIGN
     /* This absolute record is outside the C startup zero-fill. */
     house.page = H_FIELD;
 #endif
@@ -417,6 +417,7 @@ static bool showing_zoom_recovery(void)
     return recovery_notice && ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
 }
 
+#ifdef MINE_CAMPAIGN
 static uint8_t switch_lens(void)
 {
     if (!zoom_request_scale(destination_scale(), ui.x, ui.y)) return 0;
@@ -424,6 +425,8 @@ static uint8_t switch_lens(void)
         update_scroll(mine_zoom_request.y_tiles);
     return 1;
 }
+
+#endif
 
 static void activate_dispatch(void)
 {
@@ -452,7 +455,15 @@ static void activate_dispatch(void)
         notice = "AT SURFACE";
         break;
     case DISPATCH_ZOOM:
+#ifdef MINE_CAMPAIGN
         if (switch_lens()) interaction(MINE_INTERACTION_SET_ZOOM);
+#else
+        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {
+            if (mine_zoom_request.scale == MINE_ZOOM_1X)
+                update_scroll(mine_zoom_request.y_tiles);
+            interaction(MINE_INTERACTION_SET_ZOOM);
+        }
+#endif
         break;
     }
 }

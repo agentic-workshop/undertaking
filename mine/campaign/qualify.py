@@ -22,6 +22,7 @@ SUITES = {
     "sprites": (ROOT / "sprite_test.py", "sprites/qualification.json"),
     "camera": (ROOT / "camera_test.py", "camera/qualification.json"),
     "chord": (ROOT / "chord_test.py", "chord/qualification.json"),
+    "passages": (ROOT / "passage_test.py", "passages/passages.json"),
     "epilogues": (ROOT / "epilogue_test.py", "epilogues/epilogues.json"),
     "weather": (ROOT / "weather_test.py", "weather/weather.json"),
     "industrial": (ROOT / "industrial_test.py", "industrial/industrial.json"),
