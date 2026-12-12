@@ -28,8 +28,9 @@ static void back(void);
 
 static void push(uint8_t page,uint8_t ref)
 {
-    /* Following a lead consumes the receipt just like closing it. */
-    if (U.page==PG_NEWS && U.depth) back();
+    /* A lead replaces its receipt or refusal. Bookmark the original
+     * selection so B returns to the order that opened it. */
+    if ((U.page==PG_NEWS || U.page==PG_BAD) && U.depth) back();
     if (U.page==page && U.ref==ref) return;
     if (U.depth==16) {
         memmove(U.back,U.back+1,15u*sizeof(Bookmark));

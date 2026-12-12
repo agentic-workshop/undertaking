@@ -77,7 +77,8 @@ static void works(void)
     hint(8,"The crew keep at least $24.");
     order(10,ACT_WITHDRAW,id,"Draw surplus    "); money(10,sim_investment_cash());
     order(11,ACT_DEPOSIT,id,"Send to pit    $24");
-    review(12,ACT_LOCAL_BUILD,id,"East gallery    $23");
+    if (campaign_east_drill()) hint(12,"East drill installed");
+    else review(12,ACT_LOCAL_BUILD,id,"East gallery    $23");
     option(13,PG_UPKEEP,id,"Service & patrols");
     if (!id) option(14,PG_NOTE,0,"Opening agreement");
     option(15,PG_SHIFT,0,"Run the works");
@@ -124,15 +125,15 @@ static void land(void)
         row(8,"A working drill, a new face");
         row(9,"and $28 in the pit till.");
     } else if (p==DEPOT_YARD) {
-        row(8,"Faster travel. Each freight");
-        row(9,"run saves $2 on charges.");
+        row(8,"Long rides take less time.");
+        row(9,"Away pits save $2 per load.");
     } else {
         row(8,"Mail is a shift faster.");
         row(9,"One shift at grade two.");
     }
     if (!h->owned) {
         review(11,ACT_BUY,p,"Take the lease    "); money(11,campaign_price(p));
-        option(12,OP_TOWN,0,"Seek city credit");
+        option(12,OP_TOWN,0,"Ride to Saint Orra");
     } else {
         option(11,PG_UPKEEP,p,"Service & patrols");
         option(12,PG_POST,p,"Appoint a steward");

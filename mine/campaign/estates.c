@@ -98,14 +98,22 @@ static uint8_t upkeep(uint8_t id)
     return OKAY;
 }
 
+/* The selected pit is live on both the local order and its review page.
+ * Inspect the actual installation so removal in command reopens the offer. */
+uint8_t campaign_east_drill(void) MINE_BANKED
+{
+    BuildingKind drill=world_building(WORLD_BACKUP_DRILL_X,world_recovery_y());
+    return drill==B_DRILL || drill==B_HEAVY_DRILL;
+}
+
 /* Commission the protected eastern gallery. Use the same placement
  * checks as the mine. Restore the entire pit if any order fails. */
 static uint8_t gallery(uint8_t id)
 {
     uint8_t x=SHAFT_X+1u,y=world_recovery_y(),d=WORLD_BACKUP_DRILL_X;
+    if (campaign_east_drill()) return ALREADY;
     if (!campaign_enough(23)) return SHORT_CASH;
     if (mine_sim.debt || !world_ore_remaining(d,y)) return NO_DRILL;
-    if (world_building(d,y)==B_DRILL || world_building(d,y)==B_HEAVY_DRILL) return ALREADY;
     campaign_archive();
     uint16_t old=mine_sim.cash;
     mine_sim.cash+=23;

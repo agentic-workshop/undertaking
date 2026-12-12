@@ -33,11 +33,12 @@ static void ward(void)
     if (h->owned) { add(7,"   Support   "); num(7,R.votes[w]); }
     gold(8,h->owned ? faults[h->fault] : "Guest fee   $4");
     if (h->owned) { add(8,"    "); add(8,person(h->officer)); }
-    option(9,PG_MILL,w,"Refine   "); add(9,wares[good]); add(9,"   x"); num(9,R.inventory[good]);
+    option(9,PG_MILL,w,"Refine   "); add(9,wares[good]); add(9,"   Held "); num(9,R.inventory[good]);
     if (h->owned) {
         if (R.votes[w]<5) {
             order(10,ACT_CANVASS,w,"Canvass   +1    "); money(10,10u+R.votes[w]*2u);
-            order(11,ACT_MERCY,w,"Call in a debt   +2    x"); num(11,R.leverage);
+            order(11,ACT_MERCY,w,"Call in a debt   +"); num(11,R.votes[w]==4 ? 1 : 2);
+            add(11,"   Leverage "); num(11,R.leverage);
         } else hint(10,"Full support");
         option(12,PG_NOTEBOOK,w,"Lend to "); add(12,families[R.dynasty[w]]);
         option(13,PG_UPKEEP,id,"Service & patrols");
@@ -60,9 +61,9 @@ static void mill(void)
     status_line(6);
     for (uint8_t i=0;i<2;++i) {
         uint8_t a=campaign_supplies(good,i);
-        row(7u+i,i ? "And   " : "Use   "); add(7u+i,wares[a]); add(7u+i,"    x"); num(7u+i,R.inventory[a]);
+        row(7u+i,"Use 1 "); add(7u+i,wares[a]); add(7u+i,"    Held   "); num(7u+i,R.inventory[a]);
     }
-    gold(9,"Yield   "); add(9,wares[good]); add(9,"    Held   "); num(9,R.inventory[good]);
+    gold(9,"Yield 1 "); add(9,wares[good]); add(9,"    Held   "); num(9,R.inventory[good]);
     if (R.research<campaign_need(good)) {
         option(10,PG_LAB,0,"Need College    Rank "); num(10,campaign_need(good));
     } else if (h->fault) option(10,PG_UPKEEP,w+DISTRICT,"Restore service");
@@ -144,15 +145,15 @@ static void laboratory(void)
 static void recipes(void)
 {
     headline(0,"THE FOUR ARTS");
-    caption(1,"Study rank   ",R.research);
+    caption(1,"Study rank ",R.research); add(1,"   Use 1 of each input.");
     for (uint8_t w=0;w<WARDS;++w) {
         uint8_t y=3u+3u*w,good=GLASS+w;
         option(y,OP_STREET,w,wards[w]); add(y,"    "); add(y,wares[good]);
         if (campaign_need(good)>R.research) { add(y,"   R"); num(y,campaign_need(good)); }
         for (uint8_t i=0;i<2;++i) {
             uint8_t a=campaign_supplies(good,i);
-            if (i) add(y+1u,"  +  "); else gold(y+1u,"   ");
-            add(y+1u,wares[a]); add(y+1u," x"); num(y+1u,R.inventory[a]);
+            if (i) add(y+1u,"  +  "); else gold(y+1u,"   Held   ");
+            add(y+1u,wares[a]); add(y+1u," "); num(y+1u,R.inventory[a]);
         }
     }
     if (R.where!=CITY) option(15,OP_TOWN,0,"Travel to Saint Orra");

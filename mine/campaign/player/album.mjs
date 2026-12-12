@@ -1,7 +1,7 @@
 // ONO-069. Pack saved emulator frames, with no running emulator or network.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { skyline } from './skyline.mjs';
 
@@ -185,6 +185,93 @@ if (weather) {
 
 
 if (lenses.length) sections.push({ name: 'Mine views', plates: lenses });
+
+// These two replays measure more transitions than they photograph.
+// Check the reports against the complete run when available.
+const manifest = json(join(tests, 'qualification.json'));
+function replay(name, file) {
+  const dir = find(name);
+  const listed = manifest.suites?.[name];
+  if (!listed && (!dir || !existsSync(join(dir, file)))) return;
+  const path = listed ? join(tests, listed.report) : join(dir, file);
+  const raw = readFileSync(path);
+  const data = JSON.parse(raw.toString('utf8'));
+  if (!data.passed || (listed && (sha(raw) !== listed.sha256 || manifest.rom_sha256 !== data.rom_sha256)))
+    throw Error('Check the playtest report at ' + path);
+  return { dir:dirname(path), data };
+}
+
+const switches = [];
+const chord = replay('chord', 'qualification.json');
+if (chord) {
+  const { dir, data: { captures, seed, cases } } = chord;
+  function compare(title, caption, views) {
+    const shots = Object.entries(views).map(([label, name]) => capture(dir, name, label, captures[name]));
+    switches.push(plate([title, caption], seed, shots));
+  }
+  function pair(name, title, caption, back = name + '-return') {
+    compare(title, caption, { '3× view':name, '1× return':back });
+  }
+  // Lead with the headframe, full descent and return, then the second pit.
+  pair('repaired', 'The winding house', 'Press A and B together in the mine. The worker and the repaired cage come into view beneath the wheel. Press again to see the first gallery below them.');
+  switches[0].detail = cases.length + ' switches tested';
+  compare('Back to the skyline', 'Follow the cursor down the eastern edge to row 63 and back. Compare the roofs and ridgeline in the two wide views. The moon has moved on.',
+    { '1× start':'sky-before', '3×':'sky-detail', 'Row 63':'deep-overview', '1× back':'sky-return' });
+  pair('second-mine', 'Red Abbey', 'Cold light shines through the spokes at the second pit. Pull back to see how its first gallery sits beneath the town.', 'second-return');
+  compare('The shutter', 'An engraved eye closes over the works while the lens changes. The gauges stay in view. The red cross on the lift still calls for repairs.',
+    { 'To 3×':'shutter-to-3x', '3×':'broken', 'To 1×':'shutter-to-1x', '1×':'broken-return' });
+  pair('new-deed', 'A pause at the pit', 'The shift stops with New Deed selected. Both views leave the choice in the same place.');
+  pair('seed', 'Four figures', 'The second digit of a prospective deed is under the cursor. Changing scale leaves the old House in possession.');
+  pair('restart', 'One last warning', 'The deed needs a separate confirmation. The player backs out and keeps the mine.');
+  pair('damaged-lift', 'A broken lift', 'The foreman has priced the repair at $12. The pit could also spend $22 on armour.');
+  pair('repair', 'The repair bill', 'The $12 quote stays open across both views. Only a separate press of A puts the crew to work.');
+  pair('office', 'The office shortcut', 'Select still opens the mine office. The highlighted line names the scale available from here.');
+  pair('office-house', 'An open door', 'House and Town remains selected. The owner can check the pit one more time before leaving.');
+  pair('accounts', 'Coal and wages', 'The second page of the accounts stays open. With $24 held back in reserve, $34 of the till is free to spend.');
+  pair('research', 'The research list', 'Extraction is marked for review. The House could spend its spare cash on a faster cart or a heavier drill.');
+  pair('research-order', 'A quicker drill', 'Research would cut the drilling cycle from eighteen ticks to fourteen. The quote stays on screen.');
+  pair('tunnel-order', 'A tunnel at depth eight', 'At the edge of the first gallery, a $2 order would open a passage two cells high.');
+  pair('inspect', 'Beside the wheel', 'There is air at the selected site. The inspection stays open while the view changes behind it.');
+  pair('build', 'A site for steam', 'The same patch of ground can take a boiler. The building list stays on its first line.');
+  pair('boiler-order', 'A boiler on order', 'The pit can afford the $22 boiler. The order still needs a signature.');
+  pair('paused-order', 'An interruption', 'The shift pauses with the boiler order waiting. Holding both buttons changes scale once.');
+  pair('resume-order', 'The quote survives', 'On resuming, the same quote is waiting. The pit only pays when the player confirms the order.');
+  pair('off-center', 'East of the lift', 'In the close view the cursor sits over uncut rock. The survey puts it just beyond the end of the gallery.');
+  pair('edge', 'The far corner', 'At the lower right corner of the survey the cursor comes to rest against the edge of the rock.');
+  pair('house-journal', 'A bookmark underground', 'The House journal stays selected even with the cursor sixty-three rows below the skyline.');
+  sections.push({ name:'A+B', plates:switches });
+}
+
+const journeys = [];
+const passages = replay('passages', 'passages.json');
+if (passages) {
+  const { dir, data: { cards, seed, outbound, restored } } = passages;
+  const notes = {
+    lease:['The train to Red Abbey', 'The first journey takes one shift. A new lease waits at the far end of the line.'],
+    city:['Into Saint Orra', 'The House has spent $53 on the second lease. Both pits keep working while the owner travels to the Exchange.'],
+    second:['Back to Red Abbey', 'The same train takes the owner back. This time the House owns the pit and can put a steward in charge.'],
+    far:['Orphan Hill', 'It takes two shifts to reach the salt claim. The pits send in money on the way, but the House still falls short of the price.'],
+    home:['Home to Nine Bells', 'Two shifts later, the owner is back at the first pit. The House has $81 and the mine has another $28 in its till.'],
+    signing:['Signing the journal', 'A seal and quill appear as the cartridge records the two leases. The House signs at shift nine.'],
+    reopening:['A return ticket', 'The journey starts again from a cold boot. Compare the restored accounts with the arrival at Nine Bells. Both purses are intact.'],
+  };
+  for (const card of cards) {
+    const name = card.label;
+    if (!notes[name]) continue;
+    const reopening = name === 'reopening';
+    const { captures } = reopening ? restored : outbound;
+    // Lead with the brief train or book image so it is visible in the filmstrip.
+    const views = [[card.plate === 'train' ? 'Train' : 'Journal', name],
+      ['Before', name + '-before'], ['After', name + '-after']];
+    const shots = views.map(([label, key]) =>
+      capture(join(dir, reopening ? 'return' : 'outbound'), key, label, captures[key]));
+    const entry = plate(notes[name], seed, shots);
+    entry.detail = card.shifts ? card.distance + ' hexes · ' + card.shifts + (card.shifts === 1 ? ' shift' : ' shifts')
+      : card.lcd_frames + ' frames on screen';
+    journeys.push(entry);
+  }
+  if (journeys.length) sections.push({ name:'Passages', plates:journeys });
+}
 
 const depths = {
   east: ['The eastern works', 'A pair of lamps picks out the drill and the waiting cart against layers of dark stone.'],
@@ -403,8 +490,8 @@ const pick = (group, name) => group.find(p => p.shots[0].name === name && !p.sec
 const start = name => pick(routes[0].plates, name);
 const highlights = [
   start('title'), start('inez'), start('saint-orra'), start('creditor'), pick(lenses,'headframe'),
-  pick(lenses,'aurora-noon-3x'), pick(lenses,'loaded-cart-3x') || pick(lenses,'loaded-cart'), pick(descent,'deep'), pick(descent,'counterfire'), pick(descent,'gem-crane'), start('house'),
-  start('region'), pick(industry, 'first-batch-before'), pick(industry, 'recall-night-post'), country[0], officers[1], officers[3], start('town'), start('college'),
+  pick(switches,'sky-before'), pick(lenses,'aurora-noon-3x'), pick(lenses,'loaded-cart-3x') || pick(lenses,'loaded-cart'), pick(descent,'deep'), pick(descent,'counterfire'), pick(descent,'gem-crane'), start('house'),
+  start('region'), pick(journeys,'lease'), pick(industry, 'first-batch-before'), pick(industry, 'recall-night-post'), country[0], officers[1], officers[3], start('town'), start('college'),
   start('binding'), start('council'),
 ].filter(Boolean);
 if (highlights.length) sections.unshift({ name: 'Highlights', plates: highlights });

@@ -14,12 +14,13 @@ static void chapel(void)
     if (R.pact) {
         row(11,"Your name is written under");
         gold(12,powers[R.patron]);
+        if (R.crisis) caption(13,"Tonic held    ",R.inventory[TONIC]);
     } else {
         row(11,"Two outcasts want the chair");
         row(12,"beneath the mountain.");
-        option(13,PG_OATH,0,"Offer a Tonic   x"); num(13,R.inventory[TONIC]);
+        option(13,PG_OATH,0,"Offer 1 Tonic    Held "); num(13,R.inventory[TONIC]);
     }
-    if (R.crisis) { order(14,ACT_WARD,0,"Tonic for 5 shifts   T"); num(14,R.clock); }
+    if (R.crisis) { order(14,ACT_WARD,0,"1 Tonic for 5 shifts   T"); num(14,R.clock); }
     option(15,PG_WORLD,0,"Regional map");
     option(16,OP_TOWN,0,"Return to town");
 }
@@ -57,6 +58,7 @@ static void paths(void)
         }
     }
     if (R.pact) { row(8,"Oath to "); add(8,powers[R.patron]); }
+    else row(8,"Then Tonic, ally's ore, Seal");
     caption(12,"Leverage    ",R.leverage);
     row(13,"A favour softens the cost.");
     row(14,"Defiance costs two more.");
@@ -202,9 +204,9 @@ static void clash(void)
     gold(11,"Trial "); num(11,R.round+1u); add(11,"    Resolve "); num(11,R.strength);
     add(11,"    T"); num(11,R.clock);
     row(12,rite(R.route)->ask[R.round]);
-    order(13,ACT_ADVANCE,0,"Give "); add(13,wares[good]); add(13," x"); num(13,R.inventory[good]);
+    order(13,ACT_ADVANCE,0,"Give 1 "); add(13,wares[good]); add(13,"   Held "); num(13,R.inventory[good]);
     add(13,"    -"); num(13,power>=2u ? power-2u : 0);
-    order(14,ACT_ADVANCE,1,"Leverage x"); num(14,R.leverage); add(14,"    -"); num(14,power-1u);
+    order(14,ACT_ADVANCE,1,"Use 1 leverage   Held "); num(14,R.leverage); add(14,"    -"); num(14,power-1u);
     order(15,ACT_ADVANCE,2,"Defy    -"); num(15,power+2u);
     order(16,ACT_FLEE,0,"Withdraw    1 shift");
     footer("A Answer    At zero you fall");

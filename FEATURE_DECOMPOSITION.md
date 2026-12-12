@@ -33,6 +33,9 @@
 | [ONO-080](FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md) | Preserve the previous journal on a missed write. |
 | [ONO-081](FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md) | Mark long journeys and changes of scale in the world. |
 | [ONO-082](FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md) | Switch mine scale with the two face buttons. |
+| [ONO-098](FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md) | Price repeat lending from the last signed accounts. |
+| [ONO-099](FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md) | Show the true cost and return to the corrected order. |
+| [ONO-100](FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md) | Carry a signed campaign between playtest builds. |
 | [ONO-057](FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md) | Integrate the three operating pits, regional chart, growing city, credit, staged mail, politics, endgame, save format and both native mine lenses. |
 
 ## Illustrated field Codex

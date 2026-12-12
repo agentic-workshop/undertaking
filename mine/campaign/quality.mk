@@ -2,7 +2,7 @@
 CAMPAIGN_JOBS ?= 4
 BROWSER_PYTHON ?= python3
 C_TEST_FLAGS := -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign
-$(COUT)/balance: campaign/balance_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/country.h
+$(COUT)/balance: campaign/balance_test.c campaign/lending_test.inc $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/country.h
 	@mkdir -p $(@D)
 	$(HOST_CC) $(C_TEST_FLAGS) campaign/balance_test.c $(C_HOST) -o "$@"
 
@@ -20,6 +20,7 @@ campaign-host: $(COUT)/test $(COUT)/layout $(COUT)/journal-test $(COUT)/balance 
 	$(COUT)/journal-test
 	$(COUT)/settlement-test
 	$(COUT)/balance > $(COUT)/balance.json
+	$(COUT)/balance --lending > $(COUT)/lending.json
 
 campaign-qualify: campaign-host campaign-player
 	"$(REPLAY_PYTHON)" -B campaign/qualify.py --jobs $(CAMPAIGN_JOBS)

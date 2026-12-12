@@ -63,11 +63,11 @@ static void goal(void)
         row(11,"paid work or the city Bank.");
         option(13,OP_ATLAS,RED_PIT,"Find  "); add(13,site(RED_PIT));
     } else if (g<=G_COUNCIL) {
-        row(7,"Buy three city workshops.");
-        row(8,"At 3 support each, they");
-        row(9,"vote for you. Canvass or");
-        row(10,"lend $26 to a rival, wait");
-        row(11,"four shifts and call it in.");
+        row(7,"Lease three city workshops.");
+        row(8,"Each open ward at 3 support");
+        row(9,"has a vote. Canvass or lend");
+        row(10,"$26 to a rival. Four shifts");
+        row(11,"later, call in the debt.");
         option(13,OP_TOWN,0,"Visit Saint Orra");
     } else if (g<=G_SEAL) {
         row(7,"Study twice at the College.");
@@ -79,9 +79,9 @@ static void goal(void)
     } else if (g==G_ELECT) {
         row(7,"The Council needs two mines,");
         row(8,"three votes and one Seal.");
-        row(9,"An idle pit costs $18 bond.");
-        row(10,"The Council trusts your");
-        row(11,"last signed report.");
+        row(9,"Bond by last signed report");
+        row(10,"2+ pits working    No bond");
+        row(11,"One    $18      None    $36");
         option(13,OP_TOWN,0,"Visit Saint Orra");
     } else {
         row(7,"Three demands in the dark.");
@@ -89,6 +89,7 @@ static void goal(void)
         row(9,"your remaining resolve.");
         row(10,"Ash Chapel takes a Tonic");
         row(11,"to buy five more shifts.");
+        if (!R.pact) row(12,"Swear there to crown a rival.");
         option(13,OP_ATLAS,PEAK,"Find Mount Orra");
     }
     option(14,PG_SHIFT,0,"Run the works");
@@ -102,8 +103,8 @@ static void books(void)
     status_line(1);
     row(3,"House receipts    "); money(3,R.receipts);
     row(4,"House outlay    "); money(4,R.expenses);
-    row(5,"New credit    "); money(5,R.borrowed);
-    row(6,"Still due    "); money(6,R.debt);
+    row(5,"City loans taken    "); money(5,R.borrowed);
+    row(6,"City debt    "); money(6,R.debt);
     if (R.debt) { add(6,"   Term "); num(6,R.deadline); }
     row(7,"Leverage   "); num(7,R.leverage); add(7,"     Heat   "); num(7,R.heat);
     caption(9,"Ore sold    ",R.extracted);
@@ -120,20 +121,20 @@ static void help(void)
 {
     headline(0,"THE FIELD GUIDE");
     gold(1,"Time");
-    row(2,"Travel, work and research");
-    row(3,"advance every property.");
-    row(4,"Maps and menus pause time.");
+    row(2,"Travel, work and College");
+    row(3,"study advance all holdings.");
+    row(4,"House maps and menus pause.");
     gold(5,"Direct command");
     row(6,"A on a tile for orders.");
     row(7,"Select opens Mine Office.");
     row(8,"A+B switches 1x and 3x.");
     row(9,"B on bare view opens House.");
     row(10,"64 mine ticks run a shift.");
-    gold(11,"Appointment");
-    row(12,"An officer pays for trouble");
-    row(13,"up to their rank. A regent");
-    row(14,"guards absent ward votes.");
-    row(15,"Severe delays can kill.");
+    gold(11,"Stewards and repairs");
+    row(12,"Match authority to severity.");
+    row(13,"Pits pay. House pays elsewhere.");
+    row(14,"A regent can defend your votes.");
+    row(15,"Delay can cost a life.");
     option(16,PG_GOAL,0,"Next objective");
 }
 

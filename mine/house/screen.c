@@ -246,7 +246,12 @@ static void dialogue(void)
     case H_DISPATCH:
         say("INEZ SHAW","Drum burst. Pell lost a hand.","I rode all night to tell you.",0);
         pair(13,"Drum and fitting",money(sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y)));
+#ifdef MINE_CAMPAIGN
+        choices(house.book.till >= sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y) ?
+                "Back to town" : "Find money in town",0,0);
+#else
         choices("Find money in town",0,0);
+#endif
         break;
     case H_AT_MINE:
         say("INEZ SHAW","You beat the rider home.","The lift drum burst. Pell","lost a hand.");

@@ -30,8 +30,13 @@ typedef struct {
 static const BookPage pages[BOOK_PAGE_COUNT] = {
     {
         { "TILL", "ORE MINED" },
+#ifdef MINE_CAMPAIGN
+        { "Pit cash.", "! means unpaid", "running costs.",
+          "Ore taken out.", "See sold ore in", "Mine Office >", "Economy." }
+#else
         { "Cash on hand.", "! lights up when", "you owe money.",
           "Total extracted.", "Select Economy", "shows ore sold.", "" }
+#endif
     },
     {
         { "CREW", "THREATS" },
@@ -51,12 +56,21 @@ static const BookPage pages[BOOK_PAGE_COUNT] = {
     {
         { "RESERVE", "SPENDABLE CASH" },
         { "Normal orders", "keep $24 back.", "$44 leaves $20.",
+#ifdef MINE_CAMPAIGN
+          "Pit debt blocks", "normal orders.", "See Economy >", "Right, Accounts." }
+#else
           "Debt blocks", "normal orders.", "See Funds under", "Select Economy." }
+#endif
     },
     {
         { "CREDIT COVERS", "$48 CREDIT CAP" },
+#ifdef MINE_CAMPAIGN
+        { "Wages, key coal,", "repairs except", "turrets & drum.",
+          "Use the reserve,", "then borrow.", "Sales & salvage", "pay pit debt." }
+#else
         { "Wages, first", "essential coal &", "non-turret fixes",
           "Use the reserve,", "then borrow.", "Sales & salvage", "pay debt." }
+#endif
     },
     {
         { "RECOVERY", "RECOVERY ROUTE" },

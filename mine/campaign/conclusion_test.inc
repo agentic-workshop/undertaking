@@ -35,9 +35,9 @@ static void trials(Passages *voices)
             for (uint8_t i=0;i<3;++i)
                 assert(U.row[i]==13+i && U.opcode[i]==OP_ACTION+ACT_ADVANCE && U.param[i]==i);
             assert(U.row[3]==16 && U.opcode[3]==OP_ACTION+ACT_FLEE && !U.param[3]);
-            snprintf(want,sizeof want,"Give %s x99    -%u",wares[good],p>=2u?p-2u:0u);
+            snprintf(want,sizeof want,"Give 1 %s   Held 99    -%u",wares[good],p>=2u?p-2u:0u);
             assert(!strcmp(U.line[13],want));
-            snprintf(want,sizeof want,"Leverage x99    -%u",p-1u);
+            snprintf(want,sizeof want,"Use 1 leverage   Held 99    -%u",p-1u);
             assert(!strcmp(U.line[14],want));
             snprintf(want,sizeof want,"Defy    -%u",p+2u);
             assert(!strcmp(U.line[15],want));

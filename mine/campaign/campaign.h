@@ -74,6 +74,8 @@ typedef struct {
     uint8_t price[GOODS], supply[GOODS], inventory[GOODS];
     uint8_t posts[PLACES], found[5], bargain[5], name[PITS], mineral[PITS];
     uint8_t votes[WARDS], dynasty[WARDS], maturity[WARDS], claim[WARDS];
+    /* loan_terms reserves one bit for each family with a repaid advance.
+     * A v4 record predating renewals will offer the first terms again. */
     uint8_t press, bonus, aid, loan_terms, deal, owed, limit, roll, strikes;
     uint8_t insight, regent, old_note, act_value, act_cost, act_good;
     uint8_t ready, muted, field_timer, notices, letters, unread, special, fatigue;
@@ -164,6 +166,8 @@ uint8_t campaign_supplies(uint8_t ware, uint8_t side) MINE_BANKED;
 uint8_t campaign_ability(uint8_t i, uint8_t id) MINE_BANKED;
 uint8_t campaign_goal(void) MINE_BANKED;
 uint8_t campaign_toll(uint8_t route, uint8_t round) MINE_BANKED;
+uint8_t campaign_lending_quote(uint8_t ward) MINE_BANKED;
+uint8_t campaign_east_drill(void) MINE_BANKED;
 uint8_t campaign_offer(uint8_t id) MINE_BANKED;
 uint8_t campaign_need(uint8_t ware) MINE_BANKED;
 

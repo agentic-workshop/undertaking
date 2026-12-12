@@ -189,8 +189,11 @@ static void holding(void)
 {
     launch(0x51a7,GROWTH_NOTE);
     do_it(ACT_WITHDRAW,0);
+    assert(!campaign_east_drill());
     do_it(ACT_LOCAL_BUILD,0);
-    assert(campaign_yield(0)==2);
+    assert(campaign_yield(0)==2 && campaign_east_drill());
+    uint16_t till=R.cash;
+    assert(till<23u && campaign_act(ACT_LOCAL_BUILD,0)==ALREADY && R.cash==till);
     do_it(ACT_WAIT,3);
     assert(house.inspected==AUDIT_CLEAR);
     earn(campaign_price(RED_PIT));

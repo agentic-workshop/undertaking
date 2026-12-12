@@ -545,8 +545,11 @@ static void methods(void)
     printf("]}");
 }
 
+#include "lending_test.inc"
+
 int main(int argc,char **argv)
 {
+    if (argc==2 && !strcmp(argv[1],"--lending")) return lending();
     if (argc==1) {
         openings();
         methods();

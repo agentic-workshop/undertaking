@@ -127,13 +127,30 @@ static uint8_t canvass(uint8_t ward)
     return campaign_next();
 }
 
+/* The first advance earns the family rate. Further notes are backed by
+ * the latest signed evidence of a shipment or by this ward's standing order.
+ * With neither, a patron may still spend $4 to secure a future favour.
+ * Prices lock at signature, even across a change of reports or a save. */
+uint8_t campaign_lending_quote(uint8_t ward) MINE_BANKED
+{
+    uint8_t face=34u+R.dynasty[ward];
+    if (!(R.loan_terms&(1u<<ward))) return face;
+    const Ledger *local=&R.site[DISTRICT+ward].known;
+    if (local->units && !local->fault) return face;
+    for (uint8_t i=0;i<PITS;++i) {
+        const Ledger *pit=&R.site[i].known;
+        if (!pit->fault && pit->units) return face;
+    }
+    return 22;
+}
+
 static uint8_t advance(uint8_t ward)
 {
     if (R.maturity[ward]) return WAIT_DUE;
     if (!campaign_enough(26)) return SHORT_CASH;
     campaign_pay(26);
     R.maturity[ward]=4;
-    R.claim[ward]=34u+R.dynasty[ward];
+    R.claim[ward]=campaign_lending_quote(ward);
     R.act_cost=26;
     campaign_record(EV_LENT,ward,R.claim[ward]);
     return OKAY;

@@ -17,7 +17,8 @@ def check_inputs(html, report):
     packed = json.loads(html.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0])
     assert sha256(html.encode()).hexdigest() == report["html_sha256"]
     images = [b64decode(data, validate=True) for data in packed["images"]]
-    assert len(set(images)) == report["unique_pngs"]
+    assert len(set(images)) == len(images) == report["unique_pngs"]
+    assert report["captures"] == len(report["sources"])
     for path, item in report["sources"].items():
         original = (BUILD / path).read_bytes()
         assert sha256(original).hexdigest() == item["sha256"]
@@ -25,6 +26,48 @@ def check_inputs(html, report):
     plates = [p for sec in packed["sections"] for p in sec["plates"]] + packed["afterwords"]
     assert {s["image"] for p in plates for s in p["shots"]} == set(range(len(images)))
     return images, packed["sections"], packed["afterwords"]
+
+
+def check_replays(images, sections, afterwords):
+    # The dedicated routes must use the real captured frames, including
+    # before/after shots, without making a hidden image public.
+    manifest = OUT / "qualification.json"
+    suites = json.loads(manifest.read_text())["suites"] if manifest.exists() else {}
+    groups = {s["name"]: s["plates"] for s in sections}
+    hidden = {s["image"] for group in [*groups.values(), afterwords]
+              for p in group if p["secret"] for s in p["shots"]}
+    counts = {}
+    for source, title in [("chord", "A+B"), ("passages", "Passages")]:
+        if source not in suites:
+            continue
+        data = json.loads((OUT / suites[source]["report"]).read_text())
+        plates = groups[title]
+        assert not any(p["secret"] for p in plates)
+        shots = [s for p in plates for s in p["shots"]]
+        assert not hidden.intersection(s["image"] for s in shots)
+        if source == "chord":
+            # The opening deed is already in the seed playthrough.
+            expected = {n: c for n, c in data["captures"].items() if n != "deed"}
+            assert [p["shots"][0]["name"] for p in plates[:3]] == ["repaired", "sky-before", "second-mine"]
+            assert [s["name"] for s in plates[1]["shots"]] == ["sky-before", "sky-detail", "deep-overview", "sky-return"]
+            counts["switches"] = len(data["cases"])
+        else:
+            assert [p["shots"][0]["name"] for p in plates] == [c["label"] for c in data["cards"]]
+            expected = {}
+            for card in data["cards"]:
+                key = card["label"]
+                run = data["restored" if key == "reopening" else "outbound"]
+                for name in (key, key + "-before", key + "-after"):
+                    expected[name] = run["captures"][name]
+            counts["passages"] = len(data["cards"])
+        assert len(shots) == len(expected)
+        assert {s["name"] for s in shots} == set(expected)
+        for shot in shots:
+            meta = expected[shot["name"]]
+            assert shot["frame"] == meta["frame"]
+            assert sha256(images[shot["image"]]).hexdigest() == meta["sha256"]
+        counts[source + "_captures"] = len(shots)
+    return counts
 
 
 def exercise(page, html, images, sections, afterwords):
@@ -79,6 +122,20 @@ def exercise(page, html, images, sections, afterwords):
         assert header.inner_text() == public[-1]["title"]
         press("Home")
         assert header.inner_text() == public[0]["title"]
+
+    # The first two comparisons lead from the 3× headframe to the return
+    # skyline. Exercise both the desktop tab and the keyboard shortcut.
+    if any(group["name"] == "A+B" for group in sections):
+        page.get_by_role("button", name="A+B", exact=True).click()
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=OUT / "album-headframe.png")
+        press("ArrowRight")
+        for label in ("1× start", "3×", "Row 63", "1× back"):
+            assert page.locator('.choices [aria-pressed="true"]').inner_text() == label
+            if label == "1× back":
+                page.screenshot(path=OUT / "album-skyline.png")
+            press("v")
+        assert page.locator('.choices [aria-pressed="true"]').inner_text() == "1× start"
 
     page.select_option("select", "0")
     first = sections[0]["plates"][0]
@@ -139,6 +196,7 @@ def exercise(page, html, images, sections, afterwords):
         lock.click()
         page.locator("#reveal").click()
         assert lock.get_attribute("aria-pressed") == "true"
+        assert page.locator("nav").bounding_box()["height"] <= 52
         assert strip.count() == len(secret)
         verify_choices(secret)
         assert [p["title"] for p in secret] == strip.evaluate_all("buttons => buttons.map(b => b.title)")
@@ -156,6 +214,7 @@ def exercise(page, html, images, sections, afterwords):
         page.set_viewport_size({"width": w, "height": h})
         page.evaluate("new Promise(resolve => requestAnimationFrame(() => resolve()))")
         size = screen.bounding_box()
+        assert page.locator("nav").bounding_box()["height"] <= 52, w
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
         assert size["x"] >= 0 and size["x"] + size["width"] <= w, (w, size)
         assert size["width"] % 160 == 0 and size["height"] == size["width"] * 144 / 160
@@ -179,11 +238,12 @@ def main():
     html = (BUILD / "Playtest-Album.html").read_text(encoding="utf-8")
     report = json.loads((OUT / "album.json").read_text())
     images, sections, afterwords = check_inputs(html, report)
+    replays = check_replays(images, sections, afterwords)
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=which("chromium"), headless=True)
         context = browser.new_context(viewport={"width": 1280, "height": 850}, offline=True)
         result = exercise(context.new_page(), html, images, sections, afterwords)
-        result.update(passed=True, chromium=browser.version, html_sha256=report["html_sha256"],
+        result.update(passed=True, replays=replays, chromium=browser.version, html_sha256=report["html_sha256"],
                       captures=report["captures"], unique_pngs=len(images))
         browser.close()
     (OUT / "album-qa.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -31,6 +31,8 @@ SUITES = {
     "journal": (PROOFS / "journal/journal_replay.py", "journal/journal.json"),
     "portraits": (ROOT / "portrait_test.py", "portraits/portraits.json"),
     "risk": (ROOT / "risk_test.py", "risk/risk.json"),
+    "lending": (ROOT / "lending_test.py", "lending/lending.json"),
+    "returns": (ROOT / "return_test.py", "returns/returns.json"),
     "score": (ROOT / "audio_test.py", "score/score.json"),
     "opening": (PROOFS / "opening/prompts.py", "opening/prompts.json"),
     "continuity": (ROOT / "continuity_test.py", "continuity/continuity.json"),

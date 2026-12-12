@@ -83,7 +83,6 @@ def setup(t):
     log(t, "too-soon", True)
     t.nav("DEMAND")
     log(t, "commission", True)
-    t.key("b", "BAD", allow_error=True)
     assert state(t) == pending
     t.back("LOANS")
     t.save("pending-journal")
@@ -190,7 +189,10 @@ def overlap(t, saved):
     assert t.r("expenses") == prior["expenses"] + 5
     after = log(t, "prior-collected", True)
     t.district(8)
-    t.act("TRADE", error="CLOSED")
+    assert "guarded" in t.lines()[14]
+    assert E["OP_REVIEW"] + E["ACT_TRADE"] not in [
+        t.u("opcode", n) for n in range(t.u("choices"))]
+    log(t, "warehouse-closed", True)
     assert state(t) == after
     return dict(after=after)
 

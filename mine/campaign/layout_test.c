@@ -79,6 +79,9 @@ static void walk(uint16_t seed,uint8_t state)
         R.letters=99;
         R.leverage=99;
         R.heat=18;
+        R.loan_terms=15;
+        R.strikes=state;
+        R.site[0].known.units=state==2;
         R.hearing=state==1 ? 9 : 0;
         R.fine=state<=2 ? 143 : 0;
         U.has_bill=1;
@@ -100,7 +103,7 @@ static void walk(uint16_t seed,uint8_t state)
             h->known.cost=65535;
             if (i>=DISTRICT) {
                 R.votes[i-DISTRICT]=state;
-                R.maturity[i-DISTRICT]=4;
+                R.maturity[i-DISTRICT]=state==1 ? 4 : 0;
                 R.claim[i-DISTRICT]=41;
             }
         }

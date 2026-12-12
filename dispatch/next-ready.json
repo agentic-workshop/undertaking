@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:08:11.545887143Z",
+  "generated_at": "2026-12-12T13:22:43.484754935Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -983,6 +983,101 @@
       ],
       "packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md",
       "feature_packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md"
+    },
+    {
+      "id": "ONO-098",
+      "title": "Price repeat lending from the last signed accounts",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "lending",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-lending",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/trade.c",
+        "mine/campaign/finance.c",
+        "mine/campaign/council.c",
+        "mine/campaign/balance_test.c",
+        "mine/campaign/lending_test.inc",
+        "mine/campaign/lending_test.py",
+        "acceptance/undertaking-campaign/lending/"
+      ],
+      "packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md",
+      "feature_packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md"
+    },
+    {
+      "id": "ONO-099",
+      "title": "Show the true cost and return to the corrected order",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "receipts",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-receipts",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/land.c",
+        "mine/campaign/estates.c",
+        "mine/campaign/navigation.c",
+        "mine/campaign/borough.c",
+        "mine/campaign/conclusion.c",
+        "mine/campaign/desk.c",
+        "mine/campaign/return_test.py",
+        "mine/campaign/risk_test.py",
+        "mine/house/screen.c",
+        "mine/src/book.c",
+        "acceptance/undertaking-campaign/receipts/"
+      ],
+      "packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md",
+      "feature_packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md"
+    },
+    {
+      "id": "ONO-100",
+      "title": "Carry a signed campaign between playtest builds",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "transfer",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-transfer",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-campaign/transfer/",
+        "acceptance/undertaking-campaign/transfer/"
+      ],
+      "packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md",
+      "feature_packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md"
     }
   ],
   "ready_dispatch_features": [
@@ -1827,6 +1922,101 @@
       ],
       "packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md",
       "feature_packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md"
+    },
+    {
+      "id": "ONO-098",
+      "title": "Price repeat lending from the last signed accounts",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "lending",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-lending",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/trade.c",
+        "mine/campaign/finance.c",
+        "mine/campaign/council.c",
+        "mine/campaign/balance_test.c",
+        "mine/campaign/lending_test.inc",
+        "mine/campaign/lending_test.py",
+        "acceptance/undertaking-campaign/lending/"
+      ],
+      "packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md",
+      "feature_packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md"
+    },
+    {
+      "id": "ONO-099",
+      "title": "Show the true cost and return to the corrected order",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "receipts",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-receipts",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/land.c",
+        "mine/campaign/estates.c",
+        "mine/campaign/navigation.c",
+        "mine/campaign/borough.c",
+        "mine/campaign/conclusion.c",
+        "mine/campaign/desk.c",
+        "mine/campaign/return_test.py",
+        "mine/campaign/risk_test.py",
+        "mine/house/screen.c",
+        "mine/src/book.c",
+        "acceptance/undertaking-campaign/receipts/"
+      ],
+      "packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md",
+      "feature_packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md"
+    },
+    {
+      "id": "ONO-100",
+      "title": "Carry a signed campaign between playtest builds",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "transfer",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-056"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "campaign-transfer",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-campaign/transfer/",
+        "acceptance/undertaking-campaign/transfer/"
+      ],
+      "packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md",
+      "feature_packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md"
     }
   ],
   "blocked_features": [
@@ -1990,7 +2180,10 @@
         "ONO-079",
         "ONO-080",
         "ONO-081",
-        "ONO-082"
+        "ONO-082",
+        "ONO-098",
+        "ONO-099",
+        "ONO-100"
       ],
       "incomplete_dependencies": [
         "ONO-058",
@@ -2017,7 +2210,10 @@
         "ONO-079",
         "ONO-080",
         "ONO-081",
-        "ONO-082"
+        "ONO-082",
+        "ONO-098",
+        "ONO-099",
+        "ONO-100"
       ],
       "missing_dependencies": [
         "ONO-058",
@@ -2044,7 +2240,10 @@
         "ONO-079",
         "ONO-080",
         "ONO-081",
-        "ONO-082"
+        "ONO-082",
+        "ONO-098",
+        "ONO-099",
+        "ONO-100"
       ],
       "owner_surface": "mine-cartridge",
       "delegation_class": "manual",
@@ -2441,14 +2640,17 @@
       "ONO-084",
       "ONO-085",
       "ONO-086",
-      "ONO-087"
+      "ONO-087",
+      "ONO-100"
     ],
     [
       "ONO-074",
       "ONO-077",
       "ONO-079",
       "ONO-080",
-      "ONO-082"
+      "ONO-082",
+      "ONO-098",
+      "ONO-099"
     ],
     [
       "ONO-081"

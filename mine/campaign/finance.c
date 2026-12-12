@@ -89,13 +89,24 @@ static void confirm(void)
         gold(8,creditors[a]);
         row(9,a==1 ? "Take $48. Return $56." : a==2 ? "Take $90. Return $126." : "Take $70. Return $84.");
         row(10,a==1 ? "$4 a shift. Term 16." : a==2 ? "$7 a shift. Term 19." : "Due in twelve shifts.");
-        row(11,a==3 ? "Default costs a ward vote." : "Arrears bring heat & fees.");
+        if (a==3) {
+            row(11,"Default wipes support in");
+            row(12,"your best ward, or adds");
+            row(13,"fees if you have no support.");
+        } else row(11,"Arrears bring heat & fees.");
         break;
     case ACT_LEND:
         gold(8,"House of "); add(8,families[R.dynasty[a]]);
-        row(9,"Advance $26. Collect "); money(9,34u+R.dynasty[a]);
-        row(10,"and one leverage in four");
-        row(11,"shifts. Call it in for votes.");
+        row(9,"Advance $26. Collect "); money(9,campaign_lending_quote(a));
+        row(10,"Plus 1 leverage in 4 shifts.");
+        if (!(R.loan_terms&(1u<<a))) {
+            row(11,"First note at family rates.");
+            row(12,"Renew on signed output.");
+        } else {
+            gold(11,campaign_lending_quote(a)==22u ? "No output. Favour costs $4." : "Signed output backs you.");
+            row(12,"Use the latest reports from");
+            row(13,"any pit or this ward.");
+        }
         break;
     case ACT_QUASH:
         gold(8,"The customs clerk");
@@ -113,9 +124,10 @@ static void confirm(void)
     case ACT_STAND:
         gold(8,"The office of Lord Provost");
         row(9,"Two pits, 3 votes, 1 Seal.");
-        row(10,"Each idle pit costs $18.");
-        row(11,"By last post you owe   "); money(11,campaign_surety());
-        gold(12,R.crisis ? "Time is running out." : "This wakes the Sleeper.");
+        row(10,"2 working pits or $18");
+        row(11,"per pit short, by last post.");
+        row(12,"Bond due   "); money(12,campaign_surety());
+        gold(13,R.crisis ? "Time is running out." : "This wakes the Sleeper.");
         break;
     case ACT_PACT:
         gold(8,powers[a]);
@@ -180,7 +192,8 @@ void page_finance(void) MINE_BANKED
         row(11,"I own two judges. A third");
         row(12,"is about to need a doctor.");
         review(13,ACT_CREDIT,2,"Take $90    Owe $126");
-        review(14,ACT_TRADE,0,"Steal $34    Heat +4");
+        if (R.strikes>=3u) hint(14,"The warehouse is guarded.");
+        else review(14,ACT_TRADE,0,"Steal $34    Heat +4");
         option(15,PG_FINANCE,0,"Other arrangements");
         option(16,OP_TOWN,0,"Town map");
         break;
@@ -216,9 +229,12 @@ void page_finance(void) MINE_BANKED
             gold(9,"You collect   "); money(9,R.claim[w]);
             add(9,"   in "); num(9,R.maturity[w]);
         } else {
-            row(9,"They ask $26. Return   "); money(9,34u+R.dynasty[w]);
+            uint8_t quote=campaign_lending_quote(w);
+            row(9,"They ask $26. Return   "); money(9,quote);
             row(10,"Four shifts. One leverage.");
-            review(11,ACT_LEND,w,"Issue the note");
+            review(11,ACT_LEND,w,quote==22u ? "Buy a favour   Net -$4" : "Issue the note");
+            if (R.loan_terms&(1u<<w))
+                hint(12,quote==22u ? "No signed output to back it." : "Backed by signed output.");
         }
         caption(13,"Leverage now   ",R.leverage);
         option(14,PG_SHIFT,0,"Run the works");

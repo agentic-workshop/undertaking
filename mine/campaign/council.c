@@ -80,6 +80,7 @@ void campaign_politics(void) MINE_BANKED
     customs();
     for (uint8_t i=0;i<WARDS;++i) {
         if (R.maturity[i] && !--R.maturity[i]) {
+            R.loan_terms|=1u<<i;
             campaign_gain(R.claim[i]);
             if (R.leverage<99) ++R.leverage;
             campaign_record(EV_REPAID,DISTRICT+i,R.claim[i]);
