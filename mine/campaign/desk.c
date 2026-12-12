@@ -208,6 +208,7 @@ static void journal(void)
         option(12,PG_PRIMER,PR_INDEX,"Terms and goods");
         option(13,PG_RECIPES,GLASS,"Recipe map");
         option(14,PG_PATHS,0,"The three paths");
+        option(15,OP_CODEX,0,"Read Codex");
         hint(16,"Right   Sound, restore & new");
     } else {
         option(9,OP_SOUND,0,R.muted ? "Sound   Off" : "Sound   On");

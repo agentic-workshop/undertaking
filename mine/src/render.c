@@ -5,6 +5,9 @@
 
 #include "art_assets.h"
 #include "book.h"
+#ifdef MINE_CAMPAIGN
+#include "codex/reader/reader.h"
+#endif
 #include "game.h"
 #include "hal.h"
 #include "hud.h"
@@ -1192,7 +1195,14 @@ void render_frame(void) MINE_BANKED
     uint8_t book_from_title = ui.mode == MINE_MODE_TITLE_CODEX;
     uint8_t resume_display = 0u;
     if (ui.mode == MINE_MODE_TITLE) screen = SCREEN_TITLE;
-    else if (ui.mode == MINE_MODE_CODEX || book_from_title) screen = SCREEN_BOOK;
+    else if (ui.mode == MINE_MODE_CODEX || book_from_title) {
+#ifdef MINE_CAMPAIGN
+        codex_visit(book_from_title);
+        return;
+#else
+        screen = SCREEN_BOOK;
+#endif
+    }
     else screen = SCREEN_MINE;
 
     if (screen != previous) {
@@ -1219,7 +1229,9 @@ void render_frame(void) MINE_BANKED
     }
 
     if (screen == SCREEN_TITLE) title_render(screen != previous);
+#ifndef MINE_CAMPAIGN
     else if (screen == SCREEN_BOOK) book_render(screen != previous, book_from_title);
+#endif
     else render_field();
     if (resume_display) hal_enable();
 }

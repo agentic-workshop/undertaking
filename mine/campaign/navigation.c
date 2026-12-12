@@ -6,6 +6,7 @@
 #include "game.h"
 #ifdef MINE_BANKED_ROM
 #include <gb/gb.h>
+#include "codex/reader/reader.h"
 #endif
 #include <string.h>
 
@@ -202,6 +203,9 @@ static void select_item(uint8_t op,uint8_t ref)
         push(PG_CONFIRM,ref);
     } else if (op>=OP_ACTION) apply(op-OP_ACTION,ref);
     else switch (op) {
+#ifdef MINE_BANKED_ROM
+    case OP_CODEX: codex_journal(); break;
+#endif
     case OP_ACCEPT: back(); apply(U.code,U.arg); break;
     case OP_BACK: back(); break;
     case OP_ENTER: campaign_detail(R.where); break;
@@ -391,7 +395,11 @@ void campaign_play(void) MINE_BANKED
         if ((pad&15u)!=(previous&15u)) repeat=16;
         else if ((pad&15u) && !--repeat) { pressed|=pad&15u; repeat=6; }
         previous=pad;
-        if (pressed) page_key(pressed);
+        if (pressed) {
+            uint8_t reading_now=U.page==PG_GUIDE && (pressed&UI_A) && U.opcode[U.cursor]==OP_CODEX;
+            page_key(pressed);
+            if (reading_now) { previous=hal_pad(); repeat=16; }
+        }
     }
     U.ready=0;
     U.page=PG_NONE;

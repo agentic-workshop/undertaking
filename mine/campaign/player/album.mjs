@@ -50,7 +50,7 @@ const scenes = {
   welcome: ['A separate till', 'Inez’s advice is to keep the pit and the House accounts apart. A dividend taken too soon can leave nothing for a repair.'],
   inspection: ['The first note', 'One sale at a time, the creditor takes a share. The account shows the balance still owed.'],
   house: ['The House', 'From this desk the House can read dispatches, appoint officers and leave one operation running while it visits another.'],
-  region: ['Beyond the toll road', 'The regional map puts a fare and a journey time on each move. The other holdings keep working while their owner travels.'],
+  region: ['Beyond the toll road', 'The map quotes the journey in shifts. The cash beside it stays in your purse. Other holdings keep working while you travel.'],
   claim: ['A second lease', 'The next claim needs two sums of money. One buys the lease. The other stays behind to run the pit.'],
   'second-pit': ['Two pits to mind', 'The new pit has a till of its own. Its owner can take command in person or entrust the works to a steward.'],
   town: ['The Exchange', 'In the streets of Saint Orra, the Exchange sits among the workshops and institutions that trade, study and refine the haul.'],

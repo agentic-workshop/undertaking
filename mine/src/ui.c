@@ -190,7 +190,9 @@ static void title_input(uint8_t pressed)
         sim_init(MINE_DEFAULT_SEED);
         start_shift();
     } else {
+#ifndef MINE_CAMPAIGN
         book_open();
+#endif
         mode(MINE_MODE_OPEN_CODEX);
     }
 }
@@ -228,7 +230,9 @@ static void pause_input(uint8_t pressed)
         seed_digit = 0;
         mode(MINE_MODE_EDIT_SEED);
     } else if (pressed & UI_A) {
+#ifndef MINE_CAMPAIGN
         book_open();
+#endif
         mode(MINE_MODE_OPEN_CODEX);
     } else {
         pause_selection = move_selection(pause_selection, pressed, PAUSE_COUNT);
@@ -239,7 +243,9 @@ static void codex_input(uint8_t pressed)
 {
     if ((pressed & UI_START) && ui.mode == MINE_MODE_CODEX) mode(MINE_MODE_RESUME);
     else if (pressed & (UI_B | UI_START)) mode(MINE_MODE_BACK_CODEX);
+#ifndef MINE_CAMPAIGN
     else book_input(pressed);
+#endif
 }
 
 static void edit_seed(uint8_t pressed)

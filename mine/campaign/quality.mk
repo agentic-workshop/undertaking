@@ -28,3 +28,17 @@ campaign-qualify: campaign-host campaign-player
 	"$(BROWSER_PYTHON)" -B campaign/player_test.py --all-endings
 	$(NODE) campaign/player/album.mjs
 	"$(BROWSER_PYTHON)" -B campaign/player/album_test.py
+
+$(COUT)/trail-test: $(CB)/navigation/trail.c $(CB)/navigation/trail_test.c $(CB_HEADERS) $(COUT)/codex_audit.h campaign/quality.mk
+	$(HOST_CC) $(C_TEST_FLAGS) -DCODEX_AUDIT -I$(COUT) $(filter %.c,$^) -o "$@"
+
+.PHONY: codex-host
+codex-host: $(COUT)/trail-test $(CB_GENERATED)
+	$(COUT)/trail-test > $(COUT)/trail.json
+	$(NODE) $(CB)/compiler/verify.mjs $(COUT) > $(COUT)/compiler.json
+campaign-host: codex-host
+
+.PHONY: codex-qualify
+codex-qualify: campaign-qualify
+	"$(REPLAY_PYTHON)" -B ../acceptance/undertaking-codex/qualify.py \
+	  --node "$(NODE)" --browser-python "$(BROWSER_PYTHON)" --jobs $(CAMPAIGN_JOBS)

@@ -1,6 +1,9 @@
 #include <string.h>
 #include <gb/gb.h>
 #include "album.h"
+#include "codex/reader/reader.h"
+#include "codex/specimens/plates.h"
+#include "codex/engraving/engraving.h"
 #include "transfer.h"
 #include "hal.h"
 #include "face.h"
@@ -18,13 +21,52 @@ static const uint8_t pins[]={
     0x3c,0,0x7e,0x18,0x7e,0x18,0x66,0x18,0x3c,0,0x7e,0x18,0x3c,0,0,0
 };
 
+/* The title covers the window. A paused mine uses its shutter on the
+ * alternate map. Compose the stamp on the hidden map before showing it. */
+void codex_curtain(void) MINE_BANKED
+{
+    static const uint8_t dark[16]={0};
+    static const uint8_t row[20]={95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95};
+    static const uint8_t attr[20]={8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8};
+    static const uint8_t seal[8]={87,88,89,90,91,92,93,94};
+    hal_sky_disable();
+    hal_hold_sprites();
+    for (uint8_t i=0;i<40u;++i) hal_hide_sprite(i);
+    house_marks();
+    hal_zoom_bg_pattern(1u,87u,8u,house_seal);
+    hal_zoom_bg_pattern(1u,95u,1u,dark);
+    for (uint8_t i=0;i<18u;++i) hal_bg_row(0,i,20,row,attr);
+    hal_bg_row(8,8,4,seal,attr);
+    hal_bg_row(8,9,4,seal+4,attr);
+    /* The overview latch enables objects in VBlank, while all are hidden. */
+    hal_zoom_overview_view(0,144,0,0);
+    hal_vsync();
+    hal_bg_palettes(1u,house_brass);
+}
+
+/* The packer measures each label independently. On LCD row 11 a leading
+ * X byte and a separator let four labelled instruments share one line. */
+static void captions(char *s)
+{
+    while (*s) {
+        uint8_t x=(uint8_t)*s++;
+        char *end=s;
+        while (*end && *end!=1) ++end;
+        if (!*end) { print(x,s,PAPER); return; }
+        *end=0;
+        print(x,s,PAPER);
+        *end=1;
+        s=end+1;
+    }
+}
+
 /* A five-row engraving can use up to 128 tiles. The window is signed
  * 8800 addressing. The last 160 text tiles live in VRAM bank one. */
 static void print_line(uint8_t y,uint8_t map)
 {
     const char *s=U.line[y];
     uint8_t style=U.style[y];
-    uint8_t x=style==4 ? 14u : 5u,w=measure(s);
+    uint8_t x=style==5 ? 25u : style==4 ? 14u : 5u,w=style==CAPTION_ROW ? 0 : measure(s);
     uint8_t color=style==2 || style==3 ? GOLD : PAPER;
     uint8_t tile=y>=10u ? 96u+(y-10u)*20u : 20u*y+(U.start==5u ? 28u : 0u);
     uint8_t bank=y>=10u;
@@ -52,7 +94,8 @@ static void print_line(uint8_t y,uint8_t map)
     if (style==4) {
         ink(6,3,ETCH); ink(7,2,ETCH); ink(8,3,ETCH); ink(7,4,ETCH);
     }
-    print(x,s,color);
+    if (style==CAPTION_ROW) captions(U.line[y]);
+    else print(x,s,color);
     if (v.invalid && !U.invalid) U.invalid=y+1u;
     hal_zoom_bg_pattern(bank,tile,20,v.line);
 }
@@ -141,13 +184,15 @@ void page_render(uint8_t partial) MINE_BANKED
     uint8_t same=U.initialized && U.start==U.last_start && U.art==U.last_art;
     /* Keeping a book open during a transaction preserves its portrait
      * animation. No loading card for a new price or another shift. */
-    if (U.in_transit) partial=0;
+    uint8_t reader=U.page==PG_CODEX;
+    uint8_t changing=reader || U.last_page==PG_CODEX;
+    if (U.in_transit || changing) partial=0;
     else if (same && U.page==U.last_page) partial=1;
     if (!partial) {
         /* Hold the previous OAM through the upload. Map flags and the
          * new cursor must never peek through the curtain. */
         hal_hold_sprites();
-        for (uint8_t i=0;i<(U.in_transit || U.last_art==I_PIPES || U.last_art==I_SOCKET ? 40u : 14u);++i) hal_hide_sprite(i);
+        for (uint8_t i=0;i<(changing || U.in_transit || U.last_art==I_PIPES || U.last_art==I_SOCKET ? 40u : 14u);++i) hal_hide_sprite(i);
         if (!U.in_transit) {
             hal_view(0,144,0);
             hal_vsync();
@@ -168,11 +213,20 @@ void page_render(uint8_t partial) MINE_BANKED
         case I_MASTER: load_master(); break;
         case I_WELL: load_veil(); break;
         case I_RIDER: load_rider(); break;
+        case I_DISTRICT: case I_ATLAS: codex_engrave(U.art); break;
         case I_PIPES: works_load(0); break;
         case I_SOCKET: works_load(1u+U.ref); break;
         default: paint_scene(U.art); break;
         }
         flags();
+        if (reader) {
+            if (reading.plate) {
+                codex_load(reading.plate);
+                codex_point(reading.plate,0);
+            } else if (reading.list) {
+                codex_list(U.opcode,U.choices,U.cursor|(reading.list&DIRECTORY_ASIDE ? 0x80u : 0));
+            }
+        }
     }
     page_point();
     for (uint8_t y=U.start;y<18;++y) {

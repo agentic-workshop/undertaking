@@ -397,6 +397,15 @@ static const uint8_t marks[] = {
     0x60,0, 0xd0,0x60, 0xe8,0x70, 0xf4,0x78, 0xe8,0x70, 0xd0,0x60, 0x60,0, 0,0
 };
 
+#ifdef MINE_CAMPAIGN
+/* The title and the pause menu can open the Field Codex without ever
+ * visiting Saint Orra. Both must install the same door and line marks. */
+void house_marks(void) MINE_BANKED
+{
+    hal_load_obj(2,marks);
+}
+#endif
+
 static void point(void)
 {
     if (house.page == H_TOWN) {

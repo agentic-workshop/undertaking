@@ -139,7 +139,7 @@ static void walk(uint16_t seed,uint8_t state)
         uint8_t size=1;
         R.where=CITY;
         switch (p) {
-        case PG_CALL: continue;
+        case PG_CALL: case PG_CODEX: continue; /* Indexed layouts have a separate glyph audit. */
         case PG_RIDE: case PG_WORLD: size=HEXES; break;
         case PG_UPKEEP: case PG_REPORT: case PG_TOWN: size=TITLES; break;
         case PG_POST: size=TITLES+1; break;

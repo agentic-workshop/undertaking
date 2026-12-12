@@ -46,9 +46,9 @@
 
 ## Illustrated field Codex
 
-**Planned on 12 December 2026 at JC’s request.** The [brief and native layout studies](references/undertaking/codex/README.md) set out one linkable reference for the title, mine and House. Keep the playtest ROM available while the reader changes. [ONO-096](FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) integrates ONO-083 through ONO-095 on top of the qualified campaign. The [Codex gate](gates/UNDERTAKING-CODEX.md) separates the cartridge and offline tests from a later hardware observation, ONO-097.
+**Built for JC’s cartridge playtest on 12 December 2026.** The [brief and native layout studies](references/undertaking/codex/README.md) set out one linkable reference for the title, mine and House. Keep the playtest ROM available while the reader changes. [ONO-096](FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) integrates ONO-083 through ONO-095 on top of the qualified campaign. The [Codex gate](gates/UNDERTAKING-CODEX.md) separates the cartridge and offline tests from a later hardware observation, ONO-097.
 
-The catalogue, pad model, typography, mine specimens and House illustrations can start in parallel. Once the catalogue is stable, four editors can work separately. The compiler joins the type and catalogue contracts. The reader can use fixtures before every article is ready. The replay pass needs the finished text and all three entrances.
+The catalogue, pad model, typography, mine specimens and House illustrations proceeded in parallel. Four subject collections feed the compiler. The real pad replay validates the linked reader from all three entrances. The [catalogue](mine/campaign/codex/catalogue/README.md) explains how to add a subject, change a rule or link a new article.
 
 | Packet | Deliverable | Depends on |
 | --- | --- | --- |

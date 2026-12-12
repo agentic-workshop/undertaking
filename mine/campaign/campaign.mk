@@ -8,11 +8,13 @@ C_CORE := $(addprefix src/,fsm.c world.c world_ore.c world_sites.c placement.c s
 C_MODEL := vault journal survey letters shifts estates trade council sleeper country socket
 C_FOLIOS := illustrations folio0 folio1 folio2 folio3 folio4 folio5 folio6 folio7 folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16 \
     facade0 facade1 facade2 facade3 facade4 facade5 facade6 facade7 facade8
-C_APP := $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
+C_BOOK_BANKS := 5 9 12 13 14 17
+C_BOOK := reader trail codex_pages specimens engraving $(addprefix codex_bank,$(C_BOOK_BANKS))
+C_APP := $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h
 C_BASE := $(patsubst build/obj/%,$(COUT)/obj/%,$(OBJECTS))
-C_OBJECTS := $(filter-out $(COUT)/obj/title.o $(COUT)/obj/title_art.o,$(C_BASE)) $(COUT)/obj/elevation.o $(COUT)/obj/weather.o $(addprefix $(COUT)/,$(addsuffix .o,story screen $(C_FIRST) $(C_APP) $(C_FOLIOS)))
+C_OBJECTS := $(filter-out $(COUT)/obj/title.o $(COUT)/obj/title_art.o $(COUT)/obj/book.o,$(C_BASE)) $(COUT)/obj/elevation.o $(COUT)/obj/weather.o $(addprefix $(COUT)/,$(addsuffix .o,story screen $(C_FIRST) $(C_APP) $(C_FOLIOS)))
 C_TRACK := Makefile campaign/campaign.mk
 
 .PHONY: campaign campaign-host campaign-qualify campaign-player
@@ -63,9 +65,9 @@ C_BANK_15 := vault journal survey
 C_BANK_16 := letters shifts
 C_BANK_17 := estates
 C_BANK_18 := trade council
-C_BANK_19 := sleeper illustrations
+C_BANK_19 := sleeper illustrations reader codex_pages
 C_BANK_20 := display
-C_BANK_21 := navigation
+C_BANK_21 := navigation trail
 C_BANK_22 := desk
 C_BANK_23 := land
 C_BANK_24 := borough
@@ -101,10 +103,40 @@ C_BANK_57 := folio16
 C_BANK_59 := transfer primer
 C_BANK_61 := works
 C_BANK_62 := socket
-C_BANK_60 := actors
+C_BANK_60 := actors specimens
 C_BANK_63 := country
 C_NUMBERS := 59 60 61 62 55 56 57 63 4 43 44 45 46 47 48 49 50 51 52 53 54 28 29 30 31 32 33 34 35 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 $(foreach n,$(C_NUMBERS),$(eval $(addprefix $(COUT)/,$(addsuffix .o,$(C_BANK_$(n)))): BANK_FLAGS := -Wf-bo$(n)))
+# The reader materialises only the selected page in the existing Album.
+# Its six text banks fit in the gaps next to the campaign illustrations.
+$(foreach n,$(C_BOOK_BANKS),$(eval $(COUT)/codex_bank$(n).o: BANK_FLAGS := -Wf-bo$(n)))
+$(COUT)/engraving.o: BANK_FLAGS := -Wf-bo41
+CB := campaign/codex
+CB_HEADERS := $(wildcard $(CB)/*/*.h)
+CB_SOURCES := $(wildcard $(CB)/entries/*/*.mjs $(CB)/catalogue/*.mjs $(CB)/compiler/*.mjs $(CB)/pages/*.mjs)
+CB_GENERATED := $(addprefix $(COUT)/,codex.json codex_audit.h codex_pages.h codex_pages.c $(addsuffix .c,$(addprefix codex_bank,$(C_BOOK_BANKS))))
+ifneq ($(words $(wildcard $(CB_GENERATED))),$(words $(CB_GENERATED)))
+.PHONY: $(COUT)/codex.stamp
+endif
+$(COUT)/codex.stamp: $(CB_SOURCES) $(CB_HEADERS) $(wildcard $(CB)/specimens/*.mjs $(CB)/engraving/*.mjs) $(wildcard house/art/*.mjs campaign/art/*.mjs campaign/mine/*.mjs) \
+    src/art_assets.c src/zoom_assets.h campaign/crossing.inc assets/glyphs.txt $(C_CORE) $(C_HEADERS) $(wildcard campaign/*.c) campaign/album.h house/screen.c house/story.c src/ui.c src/hud.c
+	@mkdir -p $(@D)
+	$(NODE) $(CB)/compiler/pack.mjs $(COUT)
+	@touch $@
+$(CB_GENERATED): $(COUT)/codex.stamp
+	@test -f "$@"
+$(COUT)/specimens.c: campaign/art/works.mjs $(wildcard $(CB)/specimens/* $(CB)/pages/*.mjs campaign/mine/*.mjs house/art/*.mjs) src/art_assets.c src/zoom_assets.h campaign/crossing.inc assets/glyphs.txt $(COUT)/face.h
+	$(NODE) $(CB)/specimens/export.mjs $(COUT)
+$(COUT)/engraving.c: $(wildcard $(CB)/engraving/*) campaign/art/city.mjs campaign/art/region.mjs campaign/art/pens.mjs campaign/album.h campaign/survey.c house/art/ink.mjs
+	@mkdir -p $(@D)
+	$(NODE) $(CB)/engraving/export.mjs $(COUT)
+$(COUT)/trail.o: $(CB)/navigation/trail.c $(CB_HEADERS) $(C_HEADERS) $(C_TRACK)
+	@mkdir -p $(@D)
+	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
+$(COUT)/reader.o: $(CB)/reader/reader.c $(COUT)/codex_pages.h $(CB_HEADERS) $(C_HEADERS) $(C_TRACK)
+	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
+$(addprefix $(COUT)/,$(addsuffix .o,$(C_BOOK))) $(COUT)/obj/render.o $(COUT)/display.o $(COUT)/navigation.o: $(CB_HEADERS) campaign/album.h
+$(COUT)/codex_pages.o: $(COUT)/codex_pages.h
 $(COUT)/%.o: house/%.c $(C_HEADERS) $(C_TRACK) $(COUT)/face.h
 	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
 $(COUT)/%.o: $(COUT)/%.c $(C_HEADERS) $(C_TRACK)

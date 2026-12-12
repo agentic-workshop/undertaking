@@ -35,9 +35,11 @@ Keep the technology tree, basic rules and routes to essential services learnable
 
 ## Illustrated field Codex
 
-**Backlog requested by JC on 12 December 2026.** Give the in-game Codex its own subject menus, linked articles and a consistent appearance across the title, pause menu and House. A player should be able to recognise a machine at either scale, follow an illustrated route to the cause of a stoppage, and go straight back to the same unconfirmed order. Reuse actual sprites and hand-drawn scenes. Keep the book safe to open without a deed, and keep delayed dispatches and story secrets intact.
+**Cartridge playtest requested by JC on 12 December 2026.** The Field Codex provides the same illustrated articles at the title, on mine pause and in the House Journal. A player should be able to recognise a machine at either scale, follow an illustrated route to the cause of a stoppage, and go straight back to the same unconfirmed order. Reuse actual sprites and hand-drawn scenes. Keep the book safe to open without a deed, and keep delayed dispatches and story secrets intact.
 
-The [design studies](references/undertaking/codex/README.md) explore page layouts, categories, index aliases and controls. These are working proposals for ONO-083 through ONO-097. The [reader gate](gates/UNDERTAKING-CODEX.md) and physical reading test are separate from the [campaign checkpoint](acceptance/undertaking-campaign/README.md).
+A player can start with a symptom, a machine name or a business term. Up and Down choose a line. Left and Right turn numbered pages. A follows a link, B retraces, Select opens Contents and Start exits. By way of example, look up Empty truck in A to Z, follow the freight links and retrace the route. A definition of Salt includes the mineral, where to obtain it and the two products that need it. Leverage names a favour owed to the House and shows what it buys.
+
+The [design studies](references/undertaking/codex/README.md) informed the 94 articles, 235 aliases and 251 public pages. After the awakening, six pages may explain more in the running game. The title never reveals personal reports, the chosen power or a recorded ending. The [reader gate](gates/UNDERTAKING-CODEX.md), physical reading test and [campaign checkpoint](acceptance/undertaking-campaign/README.md) have separate verdicts.
 
 ## Player loop
 

@@ -2,11 +2,15 @@
 """ONO-062. Observe native campaign play from cold boot, with pad input only."""
 import hashlib
 import json
+import re
+import subprocess
 import sys
 from collections import Counter
+from functools import cache
 from importlib.metadata import version
 from pathlib import Path
 from struct import unpack, unpack_from
+from tempfile import TemporaryDirectory
 
 if __package__:
     from .playtest import Run, BUILD, intro
@@ -26,15 +30,40 @@ HUD = [149,61,128,129,130,150,61,131,132,133,151,61,61,134,135,152,61,61,136,137
        153,138,139,140,141,154,61,61,142,143,155,61,61,144,145,156,61,146,147,148]
 
 
+@cache
+def pattern_tables():
+    """Regenerate reference bytes privately, without relying on linker scratch files."""
+    with TemporaryDirectory() as dest:
+        subprocess.run(["node", "campaign/mine/export.mjs", dest], cwd=Path(__file__).resolve().parents[1],
+                       stdout=subprocess.DEVNULL, check=True)
+        tables = []
+        for letter in "abc":
+            source = (Path(dest) / "obj" / f"zoom_patterns_{letter}.c").read_text()
+            body = source.split("patterns[]={", 1)[1].split("};", 1)[0]
+            tables.append(bytes(map(int, re.findall(r"\d+", body))))
+        return tables
+
+
 def patterns(rom, symbols):
-    """Each generated atlas bank ends with a packed sequence of 2bpp patterns."""
+    """Locate each private 2bpp array in its writer's linked section, then read the ROM."""
     atlas = json.loads((BUILD / "atlas.json").read_text())
+    counts = [1008, atlas["backgroundPatterns"]-1008, atlas["objectPatterns"]]
     images = []
-    for letter, count in zip("abc", [1008, atlas["backgroundPatterns"]-1008, atlas["objectPatterns"]]):
-        bank = symbols[f"_zoom_patterns_{letter}_write"] >> 16
-        end = bank * 16384 + symbols[f"l__CODE_{bank}"]
-        start = end - 16*count
-        assert 0 < start - bank*16384 < 256
+    for letter, count, expected in zip("abc", counts, pattern_tables()):
+        writer = symbols[f"_zoom_patterns_{letter}_write"]
+        bank = writer >> 16
+        section = symbols[f"s__CODE_{bank}"]
+        length = symbols[f"l__CODE_{bank}"]
+        assert section == (bank << 16) + 0x4000 and section <= writer < section + length
+        base = bank * 0x4000
+        assert 0 < length <= 0x4000 and base + length <= len(rom)
+        # The engraving can follow the sprite table in the same bank. Require
+        # one complete, byte-exact copy without assuming where that table ends.
+        assert len(expected) == 16*count > 0
+        start = rom.find(expected, base, base + length)
+        assert start != -1 and rom.find(expected, start+1, base+length) == -1, (letter, bank)
+        end = start + len(expected)
+        assert not start <= base + writer - section < end
         images.append([rom[i:i+16] for i in range(start, end, 16)])
     return images[0]+images[1], images[2]
 

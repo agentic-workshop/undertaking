@@ -626,11 +626,18 @@ void hal_zoom_overview_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_
 void hal_zoom_prepare_transition(void)
 {
     uint8_t bank = VBK_REG;
-    /* The window starts at row 0. The alternate BG starts at row 2. */
+    /* The window starts at row 0. The alternate BG starts at row 2.
+     * On return from a book the bottom two rows also cover the HUD
+     * while its glyphs and actual meter readings are being rebuilt. */
+#ifdef MINE_CAMPAIGN
+    enum { SHUTTER_ROWS = 18 };
+#else
+    enum { SHUTTER_ROWS = 16 };
+#endif
     VBK_REG = 1u;
-    fill_win_rect(0u, 2u, 20u, 16u, ART_P_PANEL | 0x08u);
+    fill_win_rect(0u, 2u, 20u, SHUTTER_ROWS, ART_P_PANEL | 0x08u);
     VBK_REG = 0u;
-    fill_win_rect(0u, 2u, 20u, 16u, ART_PANEL_EMPTY);
+    fill_win_rect(0u, 2u, 20u, SHUTTER_ROWS, ART_PANEL_EMPTY);
 #ifdef MINE_CAMPAIGN
     passage_lens();
 #endif
@@ -640,7 +647,14 @@ void hal_zoom_prepare_transition(void)
 void hal_zoom_transition(void)
 {
     hal_zoom_discard();
-    stage_view(ZOOM_TRANSITION, 0u, 0u, 16u, 128u, 0u, 0u);
+#ifdef MINE_CAMPAIGN
+    /* A lens change keeps its live gauges. A House or Codex return
+     * keeps them hidden until the completed scene latches in VBlank. */
+    uint8_t window_y = mine_window_y == 144u ? 144u : 128u;
+#else
+    const uint8_t window_y = 128u;
+#endif
+    stage_view(ZOOM_TRANSITION, 0u, 0u, 16u, window_y, 0u, 0u);
 }
 
 void hal_zoom_pan_intent(uint8_t old_x, uint8_t old_y, int8_t dx, int8_t dy)

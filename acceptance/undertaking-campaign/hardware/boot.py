@@ -50,7 +50,7 @@ def replay(data, symbols, battery, fill):
     ui, house, album = (symbols[k] for k in ("_ui", "_house", "_album"))
     low = 0xe000
 
-    def observe(key, mode, page, bank, choice=None):
+    def observe(key, mode, page, bank, choice=None, reading=False):
         nonlocal low
         if key:
             gb.button(key, delay=4)
@@ -62,7 +62,14 @@ def replay(data, symbols, battery, fill):
         check(low >= 0xdc40, f"{where} stack reached ${low:04X}")
         check(mem[0xff4d] & 128 and mem[0xff40] & 128, f"{where} speed or LCD off")
         check((mem[0xff70] & 7 or 1) == bank, f"{where} wrong WRAM bank")
-        check(mem[ui + 4] == mode and mem[house] == page, f"{where} unexpected UI or House page")
+        # The illustrated title reader borrows the House display bank.
+        # The title's own House record is dormant in the field bank.
+        actual_page = mem[1, house] if reading else mem[house]
+        check(mem[ui + 4] == mode and actual_page == page, f"{where} unexpected UI or House page")
+        if reading:
+            check(mem[album] == 59 and mem[album + 6] == 1, f"{where} Codex did not settle")
+            check(mem[symbols["_reading"]:symbols["_reading"]+4] == [0, 0, 0, 0],
+                  f"{where} wrong Codex selection")
         if choice is not None:
             check(mem[ui + 9] == choice, f"{where} title selector")
         screen = gb.screen.image
@@ -78,7 +85,10 @@ def replay(data, symbols, battery, fill):
         # A-first would initialize the House and miss the title regression.
         observe(None, 6, 0, 1, 0)
         observe("up", 6, 0, 1, 1)
-        observe("a", 7, 0, 1)  # Codex
+        if "_reading" in symbols:
+            observe("a", 7, 0, 2, reading=True)  # Campaign Contents
+        else:
+            observe("a", 7, 0, 1)  # Earlier nine folios
         observe("b", 6, 0, 1, 1)
         observe("down", 6, 0, 1, 0)
         observe("a", 1, 16, 2)  # PG_ORIGIN
