@@ -12,7 +12,9 @@ archive of playtest/chromatic-0e8d9167.
     (cd mine && node house/pack.mjs --campaign)
 
 Use undertaking.gbc and Undertaking.html from the archive's mine/build/campaign.
-NEW.gbc is the current battery-backed build.
+NEW.gbc is the current battery-backed build. Supply --candidate-player NEW.html
+to play the middle shift through its own offline player too. The original
+HTML still handles both ends of the exchange.
 
 The main interpreter needs Playwright and Pillow. Set --pyboy, PYBOY_PYTHON
 or REPLAY_PYTHON to a Python with PyBoy and Pillow. Chromium can be specified
@@ -37,7 +39,8 @@ RELEASE = "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f"
 CHECKPOINT_HTML = "6beb16490024e6e3ffda460c6eba8dd634e18ed9a4e4b9a3037acce1cececef6"
 WORKS = ["select", "up", "up", "up", "a"]
 QUAY = WORKS + ["down", "down", "a"]
-KEY = {"a": "z", "up": "ArrowUp", "down": "ArrowDown", "start": "Enter", "select": "Shift"}
+KEY = {"a": "z", "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft",
+       "right": "ArrowRight", "start": "Enter", "select": "Shift"}
 
 # Pad edges through the first town visit from checkpoint/sealed/run.json.
 # Keeping this short prefix here lets the test run beside either build.
@@ -65,15 +68,21 @@ def digest(data):
 def identities(args):
     previous = args.release.read_bytes()
     candidate = args.candidate.read_bytes()
-    html = args.player.read_bytes()
     assert digest(previous) == RELEASE, "Use the 0e8d9167 cartridge for --release"
     assert candidate != previous, "Specify a distinct candidate for the cross-version check"
     assert len(candidate) > 0x149 and candidate[0x147] == 0x1b and candidate[0x149] == 2, (
         "Expected MBC5 + battery and 8 KiB RAM")
-    embedded = re.search(rb"const rom=decode\('([A-Za-z0-9+/=]+)'\)", html)
-    assert embedded and b64decode(embedded[1], validate=True) == previous, "Wrong embedded cartridge"
+
+    def embedded(path, rom):
+        html = path.read_bytes()
+        match = re.search(rb"const rom=decode\('([A-Za-z0-9+/=]+)'\)", html)
+        assert match and b64decode(match[1], validate=True) == rom, f"Wrong cartridge in {path}"
+        return digest(html)
+
+    original = embedded(args.player, previous)
     return dict(release_sha256=RELEASE, candidate_sha256=digest(candidate),
-                html_sha256=digest(html), identical_checkpoint_html=digest(html) == CHECKPOINT_HTML)
+                html_sha256=original, identical_checkpoint_html=original == CHECKPOINT_HTML,
+                candidate_html_sha256=embedded(args.candidate_player, candidate) if args.candidate_player else None)
 
 
 def battery(out, name):
@@ -136,6 +145,11 @@ def native(args):
         for key in order:
             step(key)
         step("start", 40, "journal")
+        if label == "candidate-12":
+            # The Save order is still on the first page. Check the return
+            # after inspecting options before committing the next shift.
+            step("right", 40, "options")
+            step("left", 40, "journal-back")
         step("a", 250, "signed")
         if label == "candidate-12":
             # The decorative seal glints asynchronously. Preserve the first
@@ -169,13 +183,13 @@ def native(args):
         play(new, "browser-11", "candidate-resigned", [])
         play(new, "candidate-resigned", "candidate-12", QUAY)
         play(new, "candidate-12", "candidate-cold")
-        play(old, "candidate-12", "return-13", QUAY)
     else:
+        play(old, "browser-12" if args.candidate_player else "candidate-12", "return-13", QUAY)
         play(new, "browser-13", "final-cold")
         play(old, "control-13", "control-cold")
 
 
-def transfer(engine, args, source, shift):
+def transfer(engine, args, source, shift, *, candidate=False):
     """A new profile imports a file, plays a shift and exports through the UI."""
     out = args.out
     url = "https://offline.invalid/Undertaking.html"
@@ -184,7 +198,8 @@ def transfer(engine, args, source, shift):
     context = engine.new_context(offline=True, accept_downloads=True, viewport=dict(width=1100, height=820))
     # An offline, isolated origin allows storage and reload. The route serves
     # the original HTML bytes from memory. Only the animation clock is driven.
-    context.route(url, lambda route: route.fulfill(content_type="text/html", body=args.player.read_bytes()))
+    player = args.candidate_player if candidate else args.player
+    context.route(url, lambda route: route.fulfill(content_type="text/html", body=player.read_bytes()))
     context.add_init_script("""
         const raf = window.requestAnimationFrame;
         window.requestAnimationFrame = cb => cb.name==='frame' ? (window.draw=cb) : raf(cb);
@@ -257,6 +272,9 @@ def transfer(engine, args, source, shift):
     for key in QUAY:
         step(key)
     step("start", 40, stamp + "-journal")
+    if candidate:
+        step("right", 40, stamp + "-options")
+        step("left", 40, stamp + "-journal-back")
     step("a", 250, stamp + "-signed")
     committed = guide()
     assert committed == f"Saved at shift {shift+1}", committed
@@ -275,7 +293,7 @@ def transfer(engine, args, source, shift):
                 errors=errors, unexpected_requests=requests, download_sha256=digest(backup))
 
 
-def check_saves(out):
+def check_saves(out, both):
     # First file on each line was written by the pinned native control.
     # Both journal pages and all unused bytes must survive every exchange.
     saves = {}
@@ -284,8 +302,8 @@ def check_saves(out):
         (1, 9, "native-09", []),
         (2, 10, "native-10", ["imported-10"]),
         (3, 11, "control-11", ["browser-11", "reopen-11"]),
-        (4, 11, "control-resigned", ["candidate-resigned"]),
-        (5, 12, "control-12", ["candidate-12", "imported-12"]),
+        (4, 11, "control-resigned", ["candidate-resigned"] + (["imported-11"] if both else [])),
+        (5, 12, "control-12", ["candidate-12", "imported-12"] + (["browser-12", "reopen-12"] if both else [])),
         (6, 13, "control-13", ["return-13", "browser-13", "reopen-13"]),
     ]:
         current = battery(out, control)
@@ -307,7 +325,7 @@ def check_saves(out):
     return saves
 
 
-def check_lcd(out):
+def check_lcd(out, both):
     from PIL import Image
     pixels = bytes(i >> 3 for i in range(256))
 
@@ -317,7 +335,7 @@ def check_lcd(out):
         return image.tobytes().translate(pixels)
 
     frames = {}
-    for left, right in [
+    checks = [
         ("control-11-town", "browser-10-town"),
         ("control-11-journal", "browser-11-journal"),
         ("control-11-signed", "browser-11-signed"),
@@ -330,7 +348,15 @@ def check_lcd(out):
         ("control-13-signed", "browser-13-signed"),
         ("control-cold-town", "reopen-13-town"),
         ("control-cold-town", "final-cold-town"),
-    ]:
+    ]
+    if both:
+        # The ticket and town precede the extra shift. The journal follows it.
+        checks.extend(("candidate-12-" + name, "browser-11-" + name)
+                      for name in ("resume", "town"))
+        checks.extend(("candidate-12-" + name, "browser-12-" + name)
+                      for name in ("journal", "options", "journal-back", "signed"))
+        checks.append(("candidate-cold-town", "reopen-12-town"))
+    for left, right in checks:
         screen = lcd(left)
         assert screen == lcd(right), (left, right)
         frames[left + " + " + right] = digest(screen)
@@ -338,8 +364,46 @@ def check_lcd(out):
     assert a[40*160*3:] == b[40*160*3:], "Signed text changed"
     seal = dict(changed_pixels=sum(a[i:i+3] != b[i:i+3] for i in range(0, len(a), 3)),
                 exact_after_frames=int((out / "seal-offset.txt").read_text()), same_text=True)
+    journal = check_journal(lcd)
     print("PASS", len(frames), "full LCD matches. Shift 12 decorative seal", seal)
-    return dict(rgb555_sha256=frames, seal=seal)
+    return dict(rgb555_sha256=frames, seal=seal, journal=journal)
+
+
+def check_journal(lcd):
+    """Follow the existing commands across the candidate journal's new pages."""
+    old, guide, options, back = (lcd(name) for name in (
+        "control-12-journal", "candidate-12-journal", "candidate-12-options",
+        "candidate-12-journal-back"))
+    stride = 160 * 3
+
+    def row(image, n):
+        return image[n*8*stride:(n+1)*8*stride]
+
+    # The glint above the title moves while turning pages. Everything from
+    # the title down, including the Save cursor, must return pixel for pixel.
+    assert guide[40*stride:] == back[40*stride:]
+    if row(guide, 17) == row(old, 17):
+        # A single-page candidate uses right and left to move the cursor.
+        assert guide[40*stride:] == old[40*stride:]
+        assert row(options, 9) != row(guide, 9)
+        return dict(pages=1, body_sha256=digest(guide[40*stride:]))
+
+    # Date, seed, saved shift, Save, Objective and Controls survive in place.
+    for i in range(6, 12):
+        assert row(old, i) == row(guide, i), i
+    for i in (6, 7):
+        assert row(old, i) == row(options, i), i
+    assert row(old, 13) == row(guide, 14)       # Paths
+    assert row(old, 15) == row(options, 13)     # New deed
+    assert row(old, 16) == row(options, 11)     # Restore
+    # Sound is now the selected order. Include its new cursor, x=0..8,
+    # using the original Save cursor and the original Sound label.
+    cursor, sound = row(old, 9), row(old, 14)
+    expected = b"".join(cursor[i:i+27] + sound[i+27:i+stride] for i in range(0, len(sound), stride))
+    assert row(options, 9) == expected
+    assert row(guide, 17) != row(options, 17)
+    return dict(pages=2, body_sha256=digest(guide[40*stride:]),
+                options_sha256=digest(options[40*stride:]))
 
 
 def main():
@@ -349,6 +413,7 @@ def main():
     parser.add_argument("--release", type=Path, required=True, help="Pinned 0e8d9167 cartridge")
     parser.add_argument("--candidate", type=Path, required=True, help="New cartridge with battery RAM")
     parser.add_argument("--player", type=Path, required=True, help="Offline HTML embedding the pinned ROM")
+    parser.add_argument("--candidate-player", type=Path, help="Offline HTML embedding the new cartridge")
     parser.add_argument("--out", type=Path, required=True, help="New or empty proof directory")
     parser.add_argument("--pyboy", default=os.getenv("PYBOY_PYTHON") or os.getenv("REPLAY_PYTHON")
                         or os.getenv("PYTHON") or sys.executable, help="Python interpreter with PyBoy")
@@ -386,11 +451,13 @@ def main():
         report["chromium"] = engine.version
         report["forward"] = transfer(engine, args, "native-10", 10)
         run("candidate")
-        report["return"] = transfer(engine, args, "candidate-12", 12)
+        if args.candidate_player:
+            report["middle"] = transfer(engine, args, "control-resigned", 11, candidate=True)
+        report["return"] = transfer(engine, args, "browser-12" if args.candidate_player else "candidate-12", 12)
         engine.close()
     run("finish")
-    report["saves"] = check_saves(out)
-    report["lcd"] = check_lcd(out)
+    report["saves"] = check_saves(out, bool(args.candidate_player))
+    report["lcd"] = check_lcd(out, bool(args.candidate_player))
     report["passed"] = True
     (out / "browser.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS", out / "browser.json")

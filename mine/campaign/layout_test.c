@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "album.h"
+#include "socket.h"
+#include "primer.h"
 #include "face.h"
 
 static unsigned rows, cards, errors, widest;
@@ -15,11 +17,12 @@ void page_render(uint8_t n) {(void)n;}
 void hal_vsync(void) {}
 uint8_t hal_pad(void) {return 0;}
 
-static void card(uint8_t page,uint8_t ref)
+static void measure_page(uint8_t page,uint8_t ref,uint8_t leaf)
 {
     U.invalid=0;
     U.page=page;
     U.ref=ref;
+    U.leaf=leaf;
     page_build();
     ++cards;
     if (U.invalid) {
@@ -27,7 +30,12 @@ static void card(uint8_t page,uint8_t ref)
         ++errors;
     }
     assert(U.choices<=12u);
-    assert(U.choices || page==PG_WORLD || page==PG_TOWN);
+    assert(U.choices || page==PG_WORLD || page==PG_TOWN || page==PG_RECIPES);
+    assert(U.leaves && U.leaves<=9 && U.leaf==leaf && leaf<U.leaves);
+    if (U.leaves>1) {
+        assert(U.line[17][5]=='1'+leaf && U.line[17][7]=='0'+U.leaves);
+        assert(strstr(U.line[17],"L/R") && strstr(U.line[17],"B Back"));
+    }
     if (U.art) assert(U.start==5 || U.start==10 || U.start==14);
     unsigned occupied=0;
     for (unsigned n=0;n<U.choices;++n) {
@@ -49,12 +57,26 @@ static void card(uint8_t page,uint8_t ref)
         unsigned margin=U.style[y]==4 ? 14 : y==17 ? 0 : 5;
         if (len+margin>widest) widest=len+margin;
         if (len+margin>159u) {
-            fprintf(stderr,"page %02u.%u line %u at %u px  %s\n",page,ref,y,len+margin,U.line[y]);
+            fprintf(stderr,"page %02u.%u leaf %u line %u at %u px  %s\n",page,ref,leaf,y,len+margin,U.line[y]);
             ++errors;
         }
         ++rows;
     }
 }
+
+static void card(uint8_t page,uint8_t ref)
+{
+    U.cursor=0;
+    measure_page(page,ref,0);
+    uint8_t leaves=U.leaves;
+    if (leaves>1) {
+        for (uint8_t i=1;i<leaves;++i) measure_page(page,ref,i);
+        U.leaf=0;
+        page_build();
+    }
+}
+
+#include "primer_test.inc"
 
 static void walk(uint16_t seed,uint8_t state)
 {
@@ -123,9 +145,10 @@ static void walk(uint16_t seed,uint8_t state)
         case PG_POST: size=TITLES+1; break;
         case PG_MINE: case PG_WORKS: size=PITS; break;
         case PG_LAND: size=DISTRICT; break;
-        case PG_MILL: case PG_WARD: case PG_NOTEBOOK: size=WARDS; break;
+        case PG_SOCKET: case PG_MILL: case PG_WARD: case PG_NOTEBOOK: size=WARDS; break;
         case PG_OFFICER: case PG_WATCH: size=STAFF; break;
-        case PG_GOOD: size=GOODS; break;
+        case PG_PRIMER: size=PR_TOTAL; break;
+        case PG_GOOD: case PG_RECIPES: size=GOODS; break;
         case PG_BAD: size=RISK+1; break;
         case PG_END: case PG_SCORE:
             for (R.ending=1;R.ending<=DEVOURED;++R.ending) card(p,0);
@@ -137,6 +160,15 @@ static void walk(uint16_t seed,uint8_t state)
             R.route=0;
             continue;
         case PG_CONFIRM: {
+            U.code=ACT_FIT;
+            for (uint8_t j=0;j<FITTINGS;++j) {
+                U.arg=j;
+                R.press=0;
+                card(p,j);
+                R.press=255;
+                card(p,j);
+            }
+            R.press=0;
             static const uint8_t actions[]={ACT_BUY,ACT_GUARD,ACT_UPGRADE,ACT_LOCAL_BUILD,
               ACT_ASSIGN,ACT_CREDIT,ACT_LEND,ACT_TRADE,ACT_STAND,ACT_PACT,ACT_QUASH};
             for(uint8_t i=0;i<sizeof actions;++i) {
@@ -204,6 +236,7 @@ int main(void)
             }
         }
     }
+    primer_test();
     if (errors) return 1;
     printf("PASS %u page layouts, %u nonempty lines, maximum right edge %u/160 pixels\n",cards,rows,widest);
     return 0;

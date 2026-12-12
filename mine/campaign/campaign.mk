@@ -5,10 +5,10 @@ CROM := $(COUT)/undertaking.gbc
 CFLAGS_GAME := -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT)
 CART_BANKS := 64
 C_CORE := $(addprefix src/,fsm.c world.c world_ore.c world_sites.c placement.c sim.c sim_freight.c sim_combat.c sim_research.c)
-C_MODEL := vault journal survey letters shifts estates trade council sleeper country
+C_MODEL := vault journal survey letters shifts estates trade council sleeper country socket
 C_FOLIOS := illustrations folio0 folio1 folio2 folio3 folio4 folio5 folio6 folio7 folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16 \
     facade0 facade1 facade2 facade3 facade4 facade5 facade6 facade7 facade8
-C_APP := $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory
+C_APP := $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h
 C_BASE := $(patsubst build/obj/%,$(COUT)/obj/%,$(OBJECTS))
@@ -40,7 +40,7 @@ $(COUT)/pit.stamp: $(wildcard campaign/mine/*.mjs campaign/mine/*.inc) $(wildcar
 $(COUT)/actors.o: $(COUT)/actors.h
 $(COUT)/transfer.o: campaign/crossing.inc campaign/spindle.inc
 $(COUT)/transfer.o $(COUT)/navigation.o $(COUT)/display.o $(COUT)/layout $(COUT)/obj/hal.o: campaign/transfer.h
-$(COUT)/obj/game.o $(COUT)/obj/ui.o $(COUT)/obj/zoom_controls.o: campaign/controls.h
+$(COUT)/screen.o $(COUT)/obj/game.o $(COUT)/obj/ui.o $(COUT)/obj/zoom_controls.o: campaign/controls.h
 $(C_INK) $(COUT)/actors.h: $(COUT)/pit.stamp
 	@test -f "$@"
 $(COUT)/obj/zoom_patterns_a.o: BANK_FLAGS := -Wf-bo39
@@ -98,10 +98,12 @@ C_BANK_54 := facade8
 C_BANK_55 := folio14
 C_BANK_56 := folio15
 C_BANK_57 := folio16
-C_BANK_59 := transfer
+C_BANK_59 := transfer primer
+C_BANK_61 := works
+C_BANK_62 := socket
 C_BANK_60 := actors
 C_BANK_63 := country
-C_NUMBERS := 59 60 55 56 57 63 4 43 44 45 46 47 48 49 50 51 52 53 54 28 29 30 31 32 33 34 35 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+C_NUMBERS := 59 60 61 62 55 56 57 63 4 43 44 45 46 47 48 49 50 51 52 53 54 28 29 30 31 32 33 34 35 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 $(foreach n,$(C_NUMBERS),$(eval $(addprefix $(COUT)/,$(addsuffix .o,$(C_BANK_$(n)))): BANK_FLAGS := -Wf-bo$(n)))
 $(COUT)/%.o: house/%.c $(C_HEADERS) $(C_TRACK) $(COUT)/face.h
 	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
@@ -113,6 +115,14 @@ $(COUT)/%.o: campaign/%.c $(C_HEADERS) $(C_TRACK)
 $(addprefix $(COUT)/,$(addsuffix .o,display navigation desk land borough finance conclusion directory $(C_FOLIOS))): campaign/album.h
 $(addprefix $(COUT)/,$(addsuffix .o,desk land borough finance conclusion directory)): campaign/type.h
 $(COUT)/display.o $(COUT)/screen.o: house/letterpress.h
+$(COUT)/works.c: campaign/art/works.mjs house/art/ink.mjs campaign/mine/press.mjs
+	@mkdir -p $(@D)
+	$(NODE) $< $(COUT)
+$(COUT)/works.o: campaign/album.h
+$(COUT)/primer.o $(COUT)/socket.o: campaign/album.h campaign/type.h
+$(COUT)/primer.o $(COUT)/desk.o $(COUT)/directory.o $(COUT)/finance.o $(COUT)/borough.o $(COUT)/navigation.o $(COUT)/land.o $(COUT)/layout: campaign/primer.h
+$(COUT)/socket.o $(COUT)/trade.o $(COUT)/borough.o $(COUT)/navigation.o: campaign/socket.h
+$(COUT)/test $(COUT)/journal-test $(COUT)/layout $(COUT)/settlement-test $(COUT)/balance: campaign/socket.h campaign/type.h campaign/album.h
 $(COUT)/display.o: $(COUT)/face.h
 $(COUT)/country.o $(COUT)/estates.o $(COUT)/directory.o $(COUT)/land.o: campaign/country.h
 $(COUT)/country.o $(COUT)/test: campaign/album.h campaign/type.h
@@ -125,7 +135,7 @@ C_DRAWN := $(COUT)/cover.h $(addprefix $(COUT)/,$(addsuffix .c,$(C_FOLIOS)))
 ifneq ($(words $(wildcard $(C_DRAWN))),$(words $(C_DRAWN)))
 .PHONY: $(COUT)/atlas.stamp
 endif
-$(COUT)/atlas.stamp: $(wildcard campaign/art/*.mjs) campaign/album.h campaign/survey.c campaign/navigation.c house/art/ink.mjs assets/glyphs.txt
+$(COUT)/atlas.stamp: $(filter-out campaign/art/works.mjs,$(wildcard campaign/art/*.mjs)) campaign/album.h campaign/survey.c campaign/navigation.c house/art/ink.mjs assets/glyphs.txt
 	$(NODE) campaign/art/export.mjs $(COUT)
 	@touch $@
 $(C_DRAWN): $(COUT)/atlas.stamp
@@ -142,12 +152,12 @@ $(C_GENERATED): $(COUT)/first.stamp
 	@test -f "$@"
 
 C_HOST := $(addprefix campaign/,$(addsuffix .c,$(C_MODEL))) house/story.c $(C_CORE)
-$(COUT)/test: campaign/campaign_test.c campaign/country_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK)
+$(COUT)/test: campaign/campaign_test.c campaign/country_test.c campaign/socket_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK)
 	@mkdir -p $(@D)
 	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign \
-		campaign/campaign_test.c campaign/country_test.c $(C_HOST) -o "$@"
-C_PAGES := $(addprefix campaign/,$(addsuffix .c,navigation desk land borough finance conclusion directory))
-$(COUT)/layout: campaign/layout_test.c campaign/conclusion_test.inc $(C_HOST) $(C_PAGES) $(C_HEADERS) $(C_TRACK) campaign/album.h campaign/type.h $(COUT)/face.h
+		campaign/campaign_test.c campaign/country_test.c campaign/socket_test.c $(C_HOST) -o "$@"
+C_PAGES := $(addprefix campaign/,$(addsuffix .c,navigation desk land borough finance conclusion directory primer))
+$(COUT)/layout: campaign/layout_test.c campaign/conclusion_test.inc campaign/primer_test.inc $(C_HOST) $(C_PAGES) $(C_HEADERS) $(C_TRACK) campaign/album.h campaign/type.h $(COUT)/face.h
 	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT) \
 		campaign/layout_test.c $(C_HOST) $(C_PAGES) -o "$@"
 include campaign/quality.mk

@@ -1,4 +1,4 @@
-#include "campaign.h"
+#include "socket.h"
 
 /* Each ward owns a different transformation. Craft by hand for a fee,
  * or put an appointed officer in charge of a standing instruction. */
@@ -23,6 +23,30 @@ uint8_t campaign_offer(uint8_t id) MINE_BANKED
     return R.price[id]-2u-(R.heat>=6u);
 }
 
+/* A double mould makes a single piece if there is just one shelf left.
+ * Full shelves still refuse the entire order before the inputs are spent. */
+uint8_t socket_output(uint8_t ward) MINE_BANKED
+{
+    if (ward>1u || !R.site[DISTRICT+ward].owned || R.inventory[GLASS+ward]>=98u) return 1;
+    return R.press&(1u<<(ward ? TWIN_PHIAL : TWIN_MOULD)) ? 2 : 1;
+}
+
+uint8_t socket_quiet(uint8_t ward) MINE_BANKED
+{
+    if ((ward!=1 && ward!=2) || !R.site[DISTRICT+ward].owned) return 0;
+    return (R.press&(1u<<(ward==1 ? COLD_STILL : GOVERNOR)))!=0;
+}
+
+/* A buyer pays for the work, once per batch. Raising the Exchange bid
+ * instead would reward buying its stock and selling it straight back. */
+static uint8_t premium(uint8_t ward)
+{
+    if (ward==0 && (R.press&(1u<<CUTTING_WHEEL))) return 4;
+    if (ward==2 && (R.press&(1u<<SCRAP_PRESS))) return 6;
+    if (ward==3 && (R.press&(1u<<CROWN_STAMP))) return 10;
+    return 0;
+}
+
 static uint8_t refine(uint8_t ward,uint8_t staffed)
 {
     Holding *h=&R.site[DISTRICT+ward];
@@ -30,23 +54,48 @@ static uint8_t refine(uint8_t ward,uint8_t staffed)
     if (study[ward]>R.research) return NEED_TECH;
     if (h->fault) return CLOSED;
     if (!R.inventory[left] || !R.inventory[right]) return NEED_GOODS;
-    if (R.inventory[ware]>=99u) return FULL;
-    uint8_t toll=h->owned ? (staffed ? 1u : 0u) : 4u;
+    /* Reserve space for unattended production until its mail arrives.
+     * A purchase in town can still fill that space before delivery, in
+     * which case the normal warehouse overflow rule applies. */
+    uint16_t stored=R.inventory[ware];
+    if (staffed) {
+        stored+=h->cargo;
+        if (h->due) stored+=h->letter.cargo;
+    }
+    if (stored>=99u) return FULL;
+    uint8_t quiet=socket_quiet(ward),units=socket_output(ward);
+    if (stored==98u) units=1;
+    uint8_t toll=h->owned ? (staffed && !quiet) : 4u;
     if (!campaign_enough(toll)) return SHORT_CASH;
+    uint8_t extra=h->owned ? premium(ward) : 0;
     campaign_pay(toll);
-    h->spent+=toll;
+    h->spent=h->spent>65535u-toll ? 65535u : h->spent+toll;
     --R.inventory[left];
     --R.inventory[right];
-    ++R.crafted;
-    if (R.agitation<250u) ++R.agitation;
+    R.crafted=R.crafted>65535u-units ? 65535u : R.crafted+units;
+    if (!quiet && R.agitation<250u) {
+        R.agitation+=units;
+        if (R.agitation>250u) R.agitation=250u;
+    }
+    h->earned=h->earned>65535u-extra ? 65535u : h->earned+extra;
     if (staffed) {
+        /* Both goods and premiums wait for the ordinary signed report. */
         h->cost+=toll;
-        if (h->cargo<99u) ++h->cargo;
-        h->units=1;
+        h->gross+=extra;
+        h->remitted+=extra;
+        h->cargo+=units;
+        h->units=units;
     } else {
-        ++R.inventory[ware];
+        R.inventory[ware]+=units;
+        if (extra) {
+            campaign_gain(extra);
+            h->known.till=h->earned;
+        }
+        if (ward==3 && h->owned && (R.press&(1u<<PROOF_DIE)) && R.leverage<99u)
+            ++R.leverage;
         R.act_good=ware;
         R.act_cost=toll;
+        R.act_value=extra;
     }
     return OKAY;
 }
@@ -83,7 +132,7 @@ void campaign_market(void) MINE_BANKED
     if (R.turn) {
         for (uint8_t i=0;i<WARDS;++i) {
             Holding *h=&R.site[DISTRICT+i];
-            if (h->autonomous && h->officer && !R.officer[h->officer-1u].dead && !h->fault) refine(i,1);
+            if (h->owned && h->autonomous && h->officer && !R.officer[h->officer-1u].dead && !h->fault) refine(i,1);
         }
     }
 }
@@ -171,6 +220,7 @@ static uint8_t leverage(uint8_t ward)
 uint8_t campaign_economy(uint8_t code,uint8_t arg) MINE_BANKED
 {
     if (R.where!=CITY) return BAD_SITE;
+    if (code==ACT_FIT) return socket_fit(arg);
     if (code==ACT_BUY_GOOD || code==ACT_SELL_GOOD) return exchange(code,arg);
     if (code==ACT_STUDY) {
         if (R.research>=2u) return FULL;

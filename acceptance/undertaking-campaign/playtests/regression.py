@@ -10,36 +10,40 @@ from pathlib import Path
 from playtest import BUILD, E, ROM, Run, intro
 
 
-def private_repair(t):
-    """Earn the full fitting price before riding and beat the messenger."""
+def pit_closure(t):
+    """The former late windfall now stops on the first shift, even at home."""
     t.key("a", "ORIGIN")
     t.pick_seed(0x51A7)
     t.tap("down", intro.DEED)
     t.tap("a", duration=84)
-    t.wait(lambda: t.state(intro.CASH) >= 67, 6500)
-    t.tap("b", intro.DEED)
-    t.tap("a", intro.TOWN)
-    t.wait(lambda: t.house(intro.CONDITION) == 2, 100)
-    t.tap("a", intro.STATION)
-    t.tap("a", intro.EARLY)
-    t.capture("beat-the-rider")
-    t.tap("down", intro.EARLY)
-    t.tap("a", duration=68)
-    before = t.state(intro.ORDERS)
+    t.wait(lambda: t.house(intro.PAGE) == intro.EARLY and t.m[t.v + intro.READY], 700)
+    t.advance(5)
+    assert t.word(t.h + intro.BROKE) == t.word(t.h + intro.LEARNED) == 32
+    t.capture("on-the-spot")
+    t.tap("b", duration=68)
+    t.advance(6500)
+    assert t.state(intro.CASH) == 42 and not t.state(intro.SOLD)
+    assert t.house(intro.DRUM) == 52 and not t.house(intro.LOAN)
     t.tap("a", duration=25)
     t.tap("a")
-    t.capture("own-funds")
-    t.tap("a", duration=33)
-    paid = t.state(intro.ORDERS) - before
-    assert paid == 64 and t.r("ready") and t.m[t.sim + intro.LIFT_HP] == 20
-    assert not t.house(intro.LOAN) and not t.house(intro.DUE)
-    t.key("b", "INTRO")
-    t.pick("OP_HERE", target="MINE")
-    t.nav("WORKS")
-    t.nav("NOTE")
-    t.capture("no-creditor")
-    assert any("pit till" in line.lower() for line in t.lines()), t.dump()
-    return {"fitting_paid": paid, "loan": t.house(intro.LOAN)}
+    assert t.m[t.ui+5] == 1 and t.m[t.ui+7] and not t.r("ready")
+    t.capture("credit-required")
+    t.tap("b")
+    t.tap("b", intro.BOOK)
+    t.tap("a", intro.TOWN)
+    t.advance(360)
+    assert t.house(intro.PAGE) == intro.TOWN  # no duplicate rider
+    t.tap("up", intro.TOWN)
+    t.tap("a", intro.BANK)
+    t.tap("a", intro.OFFER)
+    t.tap("b", intro.BANK)
+    assert not t.house(intro.LOAN)
+    t.tap("a", intro.OFFER)
+    t.tap("a", intro.SIGNED)
+    t.capture("signed")
+    t.restore()
+    assert t.house(intro.LOAN) == 1 and t.r("ready")
+    return dict(supplier=52, fitting_paid=12, loan=t.house(intro.LOAN))
 
 
 def nested_trip(t):
@@ -89,6 +93,7 @@ def slow_post(t):
     t.recruit(0, 0)
     t.here()
     t.nav("REPORT", 0)
+    t.leaf(1)
     t.capture("local-steward")
     assert t.lease(0, "officer", "known") == 1 and "Inez Shaw" in " ".join(t.lines())
     t.travel(E["CITY"])
@@ -174,6 +179,8 @@ def develop(t):
     t.nav("TITLES")
     assert all(t.lease(i, "owned") for i in range(E["TITLES"]))
     t.capture("all-nine")
+    t.leaf(1)
+    t.capture("city-leases")
     return pits
 
 
@@ -265,7 +272,7 @@ def expansion(t):
 
 def qualify(folder: Path):
     evidence = {"rom_sha256": hashlib.sha256(ROM.read_bytes()).hexdigest(), "routes": {}}
-    for route in (private_repair, nested_trip, slow_post, expansion):
+    for route in (pit_closure, nested_trip, slow_post, expansion):
         t = Run(folder / route.__name__)
         try:
             observations = route(t)

@@ -239,6 +239,10 @@ uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
     uint8_t cost;
 
     if (reason != P_OK) return reason;
+#ifdef MINE_CAMPAIGN
+    /* The works will only release a drum against a signed instrument. */
+    if (house.drum && kind == B_ARMOURED_LIFT) return P_FUNDS;
+#endif
     if (machine_health(kind) && mine_sim.machine_count == SIM_MACHINE_CAPACITY
         && !find_machine(x, y)) return P_LIMIT;
     cost = sim_build_price(x, y, kind);
@@ -355,10 +359,13 @@ uint8_t sim_repair_reason(uint8_t x, uint8_t y)
     if (!cost) {
         return is_lift(x, y) || find_machine(x, y) ? P_OCCUPIED : P_KIND;
     }
+#ifdef MINE_CAMPAIGN
+    if (house.drum && is_lift(x, y)) return P_FUNDS;
+#endif
     if (sim_repair_uses_credit(x, y)) {
         return can_charge(cost) ? P_OK : P_FUNDS;
     }
-#ifdef MINE_HOUSE
+#if defined(MINE_HOUSE) && !defined(MINE_CAMPAIGN)
     if (is_lift(x, y)) return mine_sim.cash >= cost ? P_OK : P_FUNDS;
 #endif
     return sim_can_spend(cost) ? P_OK : P_FUNDS;
@@ -589,8 +596,14 @@ void sim_tick_with_utilities(uint8_t steam_available, uint8_t freight_available)
 
 void sim_tick(void)
 {
+#ifdef MINE_CAMPAIGN
+    if (house.condition != WORKING) {
+        house_first_shift();
+        return;
+    }
+#endif
     sim_tick_with_utilities(1, 1);
 #ifdef MINE_CAMPAIGN
-    if (house.condition == WORKING) campaign_tick();
+    campaign_tick();
 #endif
 }

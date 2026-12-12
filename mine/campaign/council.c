@@ -142,12 +142,13 @@ uint8_t campaign_finance(uint8_t code,uint8_t arg) MINE_BANKED
     }
     if (code==ACT_CREDIT && arg>=1u && arg<=3u) {
         if (R.debt) return WAIT_DUE;
+        if (principal[arg]>65535u-R.cash) return FULL;
         R.creditor=arg;
         R.debt=total[arg];
         R.deadline=duration[arg];
         R.act_value=principal[arg];
         campaign_gain(R.act_value);
-        R.borrowed+=R.act_value;
+        R.borrowed=campaign_total(R.borrowed,R.act_value);
         if (arg==2) R.heat=R.heat>253u ? 255u : R.heat+2u;
         campaign_record(EV_CREDIT,arg,R.debt);
         return OKAY;

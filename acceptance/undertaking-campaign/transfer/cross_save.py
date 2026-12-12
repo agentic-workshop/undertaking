@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""ONO-067 late-game compatibility, using pad input and raw 8 KiB images.
+"""ONO-100 late-game compatibility, using pad input and raw 8 KiB images.
 
 Usage: python -B cross_save.py RELEASE.gbc CANDIDATE.gbc --mine MINE --out OUTPUT
 
-Both ROMs need their own adjacent .noi files. MINE supplies the campaign
+Swap the ROM paths and use a second output directory for the reverse
+chain. Each run starts a fresh campaign on the first ROM, whose native
+replays control for differences in opening timing between releases.
+
+Both ROMs need their own adjacent .noi files. Use the newer MINE for the
 pad replay and packed v4 field declarations. No emulator snapshots, memory
 writes, battery repairs, ROM builds or edits to either source directory.
 """
@@ -86,22 +90,81 @@ def snapshot(t):
                 votes=[t.r("votes",i) for i in range(4)], mail=mail, **ledgers)
 
 
+def page(t, label):
+    """Each text line occupies a 160 by 8 LCD strip, including its cursor."""
+    assert t.page == "REPORT" and t.u("ref") == DEEP
+    t.capture(label)
+    image = t.p.screen.image
+    rows, ink = t.lines(), []
+    controls = {t.u("row",i): list(op) for i,op in enumerate(t.options())}
+    for y,text in enumerate(rows):
+        strip = image.crop((0, y*8, 160, (y+1)*8))
+        # Detect stale ink on empty lines and missing text on occupied ones.
+        assert (len(strip.getcolors()) > 1) == bool(text), (label,y,text)
+        ink.append(dict(style=t.u("style",y), control=controls.get(y),
+                        sha256=digest(strip.tobytes())))
+    return dict(rows=rows, ink=ink, lcd_sha256=digest(image.tobytes()))
+
+
 def report(t, name):
     t.desk()
     t.nav("TITLES")
     t.nav("REPORT", DEEP)
-    t.capture(name)
-    lines = t.lines()
+    first = page(t, name)
+    lines = first["rows"]
+    split = "_page_primer" in t.s  # The earlier Album has no leaf fields.
+    if split:
+        assert t.u("leaf") == 0 and t.u("leaves") == 2
+        t.leaf(1)
+        orders = page(t, name + "-orders")
+        assert orders["rows"][:3] == lines[:3] and orders["ink"][:3] == first["ink"][:3]
+        assert lines[11] == "Right   Steward & orders" and lines[14] == "How reports travel"
+        assert orders["rows"][4] == "Orders and authority"
+        assert lines[17].startswith("L/R  1/2") and orders["rows"][17].startswith("L/R  2/2")
+        assert first["ink"][14]["control"] == [pm.E["PG_PRIMER"], pm.E["PR_REPORT"]]
+        assert orders["ink"][15] == first["ink"][15] and orders["rows"][15] == lines[15]
+        t.leaf(0)
+        assert t.lines() == lines and digest(t.p.screen.image.tobytes()) == first["lcd_sha256"]
+        first["orders"] = orders
+    else:
+        assert lines[17] == "A Choose    B Back    Sel House"
+    gross, cost = (t.lease(DEEP,k,"known") for k in ("gross","cost"))
+    balance = 7 if split else 10
     fields = {1:[t.lease(DEEP,"tick","known")],
               2:[t.r("turn"), t.lease(DEEP,"due")],
               4:[t.lease(DEEP,"till","known")],
               5:[t.lease(DEEP,"stock","known")],
-              6:[t.lease(DEEP,k,"known") for k in ("units","gross")]}
-    for row, numbers in fields.items():
+              6:[t.lease(DEEP,"units","known"), gross],
+              balance:[cost,abs(gross-cost)]}
+    assert ("Net" if gross >= cost else "Loss") in lines[balance]
+    if t.lease(DEEP,"fault","known"):
+        fields[10 if split else 9] = [t.lease(DEEP,"strength","known")]
+    elif t.lease(DEEP,"cargo","known"):
+        fields[9] = [t.lease(DEEP,"cargo","known")]
+    for row,numbers in fields.items():
         assert [int(n) for n in re.findall(r"\d+",lines[row])] == numbers, lines
-    frame = digest(t.p.screen.image.tobytes())
     t.here()
-    return dict(rows=lines, lcd_sha256=frame)
+    return first
+
+
+def same_report(a, b):
+    """Compare every legacy row except the deliberately replaced footer."""
+    if ("orders" in a) == ("orders" in b):
+        assert a == b, "Same layout changed after a cold resume"
+        return
+    old, book = (a,b) if "orders" in b else (b,a)
+    orders = book["orders"]
+    # The old report already mixed accounts, people and commands. Follow
+    # each moved line to its new home and compare text, style, actual
+    # pixels and action parameters. Only new explanatory lines lack peers.
+    moved = {3:(orders,6), 7:(orders,5), 10:(book,7),
+             11:(orders,10), 12:(orders,11), 13:(orders,12), 14:(orders,13)}
+    if old["rows"][9].startswith("Severity"):
+        moved[9] = (book,10)
+    for y in range(17):
+        target, z = moved.get(y, (book,y))
+        for key in ("rows","ink"):
+            assert old[key][y] == target[key][z], (key,y,z,old[key][y],target[key][z])
 
 
 def late_game(t):
@@ -175,7 +238,8 @@ def session(folder, path, sequence, ram=None, previous=None, end=False):
             restored = snapshot(t)
             assert restored == previous["state"], (restored, previous["state"])
             visible = report(t,"restored-statement")
-            assert visible == previous["statement"], (visible,previous["statement"])
+            same_report(visible, previous["statement"])
+            assert snapshot(t) == restored
             result.update(restored=restored, restored_statement=visible)
         else:
             late_game(t)
@@ -222,7 +286,8 @@ def main():
     import playtest as pm
     assert pm.SIZE["Realm"]+44 == REALM
     fixed, nxt = a.release.resolve(), a.candidate.resolve()
-    report = dict(release=cart(fixed), candidate=cart(nxt), pyboy=version("pyboy"), sessions={})
+    report = dict(release=cart(fixed), candidate=cart(nxt), pyboy=version("pyboy"),
+                  script_sha256=digest(Path(__file__).read_bytes()), sessions={})
     stages=report["sessions"]
     one, r1 = session(a.out/"1-release",fixed,1)
     stages["release"] = one
@@ -237,6 +302,10 @@ def main():
     ref2, check2 = session(a.out/"control-2",fixed,2,r1,one)
     ref3, check3 = session(a.out/"control-3",fixed,3,check2,ref2)
     assert check2 == r2 and check3 == r3 and ref3["state"] == three["state"]
+    assert ref2["state"] == two["state"]
+    assert ref2["statement"] == three["restored_statement"]
+    assert ref3["statement"] == three["statement"]
+    same_report(ref2["statement"], two["statement"])
     report["control_sha256"] = [digest(check2),digest(check3)]
     assert report["release"] == cart(fixed) and report["candidate"] == cart(nxt)
     (a.out/"cross-save.json").write_text(json.dumps(report,indent=2)+"\n")
@@ -245,7 +314,7 @@ def main():
         old=run["state"]
         print(run["sequence"],old["house"]["turn"],old["house"]["cash"],old["known"]["tick"],
               old["mail"]["due"],old["freight"]["loads"],run["battery_sha256"][:12])
-    print("PASS released-game controls identical, resumed freight and ended",last["finish"])
+    print("PASS first-ROM controls identical, resumed freight and ended",last["finish"])
 
 
 if __name__ == "__main__":

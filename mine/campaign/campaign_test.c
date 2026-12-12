@@ -10,6 +10,7 @@
 #include "ui.h"
 
 void country_test(void);
+void socket_test(void);
 void campaign_damage_slot(uint8_t index);
 
 static unsigned traced;
@@ -19,7 +20,7 @@ static void launch(uint16_t seed,uint8_t note)
     house_reset();
     assert(house.page==H_DEED && !house.loan && !R.ready);
     house_act(UI_A);
-    for (unsigned i=0;i<24u && house.page==H_TOWN;++i) house_tick();
+    for (unsigned i=0;i<H_FIRST_BREAK+16u && house.page==H_TOWN;++i) house_tick();
     assert(house.page==H_DISPATCH && !mine_sim.lift.hp && house.book.till==mine_sim.cash);
     house_act(UI_A);
     if (note!=TITHES) house_act(UI_UP);
@@ -317,6 +318,7 @@ int main(int argc,char **argv)
     holding();
     saves();
     country_test();
+    socket_test();
     for (unsigned path=1;path<=3;++path) {
         unsigned min=65535,max=0,sum=0,money=0;
         for (unsigned i=0;i<256;++i) {

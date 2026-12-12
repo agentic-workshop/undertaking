@@ -38,7 +38,7 @@ enum Actions {
     ACT_RETIRE, ACT_BUY_GOOD, ACT_SELL_GOOD, ACT_STUDY, ACT_MAKE,
     ACT_AUTOMATE, ACT_CANVASS, ACT_LEND, ACT_CREDIT, ACT_SETTLE, ACT_SUMMIT,
     ACT_PACT, ACT_WARD, ACT_STAND, ACT_RITE, ACT_ADVANCE, ACT_FLEE, ACT_MERCY,
-    ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH
+    ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH, ACT_FIT
 };
 
 typedef struct {
@@ -76,6 +76,7 @@ typedef struct {
     uint8_t votes[WARDS], dynasty[WARDS], maturity[WARDS], claim[WARDS];
     /* loan_terms reserves one bit for each family with a repaid advance.
      * A v4 record predating renewals will offer the first terms again. */
+    /* Two socket bits per ward. Existing v4 journals start with empty fittings. */
     uint8_t press, bonus, aid, loan_terms, deal, owed, limit, roll, strikes;
     uint8_t insight, regent, old_note, act_value, act_cost, act_good;
     uint8_t ready, muted, field_timer, notices, letters, unread, special, fatigue;
@@ -136,6 +137,7 @@ uint16_t campaign_saved_turn(void) MINE_BANKED;
 uint8_t campaign_next(void) MINE_BANKED;
 uint8_t campaign_random(uint8_t bound) MINE_BANKED;
 uint8_t campaign_enough(uint16_t price) MINE_BANKED;
+uint16_t campaign_total(uint16_t current,uint16_t amount) MINE_BANKED;
 void campaign_pay(uint16_t price) MINE_BANKED;
 void campaign_gain(uint16_t amount) MINE_BANKED;
 uint8_t campaign_distance(uint8_t a, uint8_t b) MINE_BANKED;

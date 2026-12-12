@@ -34,6 +34,10 @@ SUITES = {
     "lending": (ROOT / "lending_test.py", "lending/lending.json"),
     "returns": (ROOT / "return_test.py", "returns/returns.json"),
     "score": (ROOT / "audio_test.py", "score/score.json"),
+    "foundry": (PROOFS / "foundry/graphics.py", "foundry/graphics.json"),
+    "workshop": (ROOT / "workshop_test.py", "workshop/workshop.json"),
+    "pages": (ROOT / "pages_test.py", "pages/pages.json"),
+    "mishap": (ROOT / "mishap_test.py", "mishap/mishap.json"),
     "opening": (PROOFS / "opening/prompts.py", "opening/prompts.json"),
     "continuity": (ROOT / "continuity_test.py", "continuity/continuity.json"),
     "playback": (ROOT / "playback.py", "deep/reproduction.json"),
@@ -69,6 +73,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=BUILD / "playtest")
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--keep-going", action="store_true", help="Report every independent failure")
     parser.add_argument("suites", nargs="*", metavar="suite", help=", ".join(SUITES))
     args = parser.parse_args()
     chosen = args.suites or list(SUITES)
@@ -78,6 +83,7 @@ def main():
     hashes = report["rom_sha256"], report["symbols_sha256"]
     root = args.out.resolve()
     results = {}
+    failed = []
     print("Testing", hashes[0], flush=True)
     # Queue the independent playback and hands-off branches only after
     # the original deep-shaft tape has been closed and verified.
@@ -91,6 +97,11 @@ def main():
                 results[name] = job.result()
             except Exception:
                 print("FAILED", name, flush=True)
+                if args.keep_going:
+                    import traceback
+                    traceback.print_exc()
+                    failed.append(name)
+                    continue
                 for other in pending:
                     other.cancel()
                 raise
@@ -99,6 +110,8 @@ def main():
                 for child in chosen:
                     if child in after:
                         pending[pool.submit(run, child, root, hashes)] = child
+    if failed:
+        raise SystemExit("Failed suites: " + ", ".join(failed))
     if set(results) == SUITES.keys():
         report["suites"] = {name: results[name] for name in SUITES}
         (root / "qualification.json").write_text(json.dumps(report, indent=2) + "\n")

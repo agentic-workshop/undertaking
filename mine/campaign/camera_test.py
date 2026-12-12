@@ -15,6 +15,9 @@ else:
 
 
 ROM = BUILD / "undertaking.gbc"
+# Anchor every route to the same simulation tick, independent of its LCD cadence.
+ORDER_TICK = 60
+LAST_TICK = ORDER_TICK + 124
 # Packed SDCC fields in sim.h and house.h. The live camera and controls are excluded.
 HOUSE_BYTES = 18 + 3*2 + 8 + 2 + 8 + 2
 CARTS = 36 + 24 * 11
@@ -316,7 +319,7 @@ class Camera(Run):
         if scale==3:
             self.residency(tx,ty,objects)
         self.reticle(size,col*size-x,row*size-y,objects)
-        if self.tracking and tick>=31 and tick not in self.states:
+        if self.tracking and tick>ORDER_TICK and tick not in self.states:
             self.states[tick] = self.canonical()
             self.tick_frames[tick] = self.frame
             for name,load in (("loaded-cart",sum(m[self.sim+CARTS+i*7+2] for i in range(4))),
@@ -370,7 +373,7 @@ class Camera(Run):
         """Pause and cancel a quoted order before paying once at the same tick."""
         self.tap("right")
         self.tap("right")
-        self.wait(lambda: self.ready() and self.state(intro.CLOCK)==30,300)
+        self.wait(lambda: self.ready() and self.state(intro.CLOCK)==ORDER_TICK,420)
         assert self.site==[12,4]
         start = self.canonical()
         before = self.state(intro.CASH), self.state(intro.ORDERS)
@@ -498,7 +501,7 @@ class Camera(Run):
         self.capture("headframe")
         start = self.build()
         self.tracking = True
-        self.wait(lambda: 31 in self.states)
+        self.wait(lambda: ORDER_TICK+1 in self.states)
         for key in ["left"]*4+["down"]*4:
             self.tap(key)
         self.wait(self.ready)
@@ -510,11 +513,11 @@ class Camera(Run):
                 self.zoom()
                 self.advance(1)
                 self.capture(cargo+"-switched")
-        self.wait(lambda: 154 in self.states,3000)
+        self.wait(lambda: LAST_TICK in self.states,3000)
         self.tracking = False
         assert {"loaded-cart","loaded-lift"} <= self.captures.keys()
         assert self.state(intro.SOLD)>0 and self.r("turn")>0
-        assert list(self.states)==list(range(31,155)), list(self.states)
+        assert list(self.states)==list(range(ORDER_TICK+1,LAST_TICK+1)), list(self.states)
         self.advance(1)
         self.capture("sold")
         if route!="mixed":
@@ -548,7 +551,7 @@ class Camera(Run):
             report["origins"] = len(origins)
             report["maximum_xy_pixels"] = limits
             # Ignore the approach to the gallery. No menu, movement or scale change here.
-            gaps = [self.tick_frames[k]-self.tick_frames[k-1] for k in range(46,155)]
+            gaps = [self.tick_frames[k]-self.tick_frames[k-1] for k in range(ORDER_TICK+16,LAST_TICK+1)]
             report["idle_tick_frames"] = timing(gaps)
             assert report["idle_tick_frames"]["p95"]<=24, report["idle_tick_frames"]
             assert self.frame_totals["y_wraps"]>=2
@@ -589,8 +592,8 @@ def qualify(folder: Path):
     assert (rom_hash,symbol_hash)==(intro.digest(ROM),intro.digest(symbols))
     report["comparison"] = dict(
         scope="Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
-        pause_and_cancel_unchanged=True, order="Boiler at (12,4), $22", order_tick=30,
-        before_order_sha256=reference[0], matched_ticks=len(reference[1]), first=31,last=154,
+        pause_and_cancel_unchanged=True, order="Boiler at (12,4), $22", order_tick=ORDER_TICK,
+        before_order_sha256=reference[0], matched_ticks=len(reference[1]), first=ORDER_TICK+1,last=LAST_TICK,
         trace_sha256=hashlib.sha256("".join(reference[1].values()).encode()).hexdigest())
     report["passed"] = True
     return report

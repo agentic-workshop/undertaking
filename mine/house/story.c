@@ -113,6 +113,9 @@ static void arrive(void)
     if (house.condition == CABLE_SNAPPED) {
         house.report = mine_sim.tick;
         house.condition = NEWS_RECEIVED;
+#ifdef MINE_CAMPAIGN
+        house.book = house.in_transit;
+#endif
         go(H_AT_MINE);
     } else {
         if (house.belt == LOOSE_BELT) house.belt = BELT_REPORTED;
@@ -218,19 +221,63 @@ static void belt_slips(void)
     }
 }
 
+#ifdef MINE_CAMPAIGN
+/* An emergency quote on the pit's means at the accident. Keep one quote
+ * even if the player changes the till while deciding. The starter shaft
+ * has spent $2 on coal and cannot have sold anything by T32. Its $24
+ * reserve gives $22..42 left. The works takes half the excess over $22
+ * on top of a $42 base. The smallest note still covers drum and labour. */
+uint8_t house_drum_bill(void) MINE_BANKED
+{
+    uint16_t till = house.in_transit.till;
+    if (till <= 22u) return 42u;
+    if (till >= 42u) return H_DRUM;
+    return 42u + ((uint8_t)(till - 22u) >> 1);
+}
+
+void house_first_shift(void) MINE_BANKED
+{
+    /* Stand the crew down. A stranded cart must never consume the
+     * fitting money, pay freight or keep the drill and threats alive.
+     * The rider alone still measures the distance to town. */
+    if (house.condition >= CABLE_SNAPPED) {
+        if (house.condition == CABLE_SNAPPED) ++mine_sim.tick;
+        return;
+    }
+    sim_tick_with_utilities(1, 1);
+    if (mine_sim.tick < H_FIRST_BREAK) return;
+    house.incident = mine_sim.tick;
+    mine_sim.lift.hp = 0;
+    mine_sim.crew = mine_sim.power = mine_sim.demand = mine_sim.powered = 0;
+    for (uint8_t i = 0; i < mine_sim.machine_count; ++i) {
+        SimMachine *m = &mine_sim.machines[i];
+        m->powered = 0;
+        if (m->kind == B_DRILL || m->kind == B_HEAVY_DRILL)
+            m->phase = MINE_DRILL_BLOCKED;
+    }
+    copy_ledger(&house.in_transit);
+    house.drum = house_drum_bill();
+    house.condition = CABLE_SNAPPED;
+    if (!house.away) arrive();
+}
+#endif
+
 void house_tick(void) MINE_BANKED
 {
     if (house.page != H_TOWN) return;
     sim_tick();
     ++house.steps;
+#ifndef MINE_CAMPAIGN
     if (house.condition == ON_THE_ROAD && house.steps == 3u) {
         house.incident = mine_sim.tick;
         mine_sim.lift.hp = 0;
         house.drum = H_DRUM;
         house.condition = CABLE_SNAPPED;
         copy_ledger(&house.in_transit);
-    } else if (house.condition == CABLE_SNAPPED &&
-               (uint16_t)(mine_sim.tick - house.incident) >= house.delay) {
+    } else
+#endif
+    if (house.condition == CABLE_SNAPPED &&
+        (uint16_t)(mine_sim.tick - house.incident) >= house.delay) {
         house.report = mine_sim.tick;
         house.condition = NEWS_RECEIVED;
         house.book = house.in_transit;

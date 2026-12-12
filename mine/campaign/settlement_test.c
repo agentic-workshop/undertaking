@@ -14,7 +14,7 @@ static void launch(uint16_t seed,uint8_t note)
     sim_init(seed);
     house_reset();
     house_act(UI_A);
-    for (unsigned n=0;n<24u && house.page==H_TOWN;++n) house_tick();
+    for (unsigned n=0;n<H_FIRST_BREAK+16u && house.page==H_TOWN;++n) house_tick();
     assert(house.page==H_DISPATCH && !mine_sim.lift.hp);
     house_act(UI_A);
     if (note!=TITHES) house_act(UI_UP);
@@ -250,20 +250,25 @@ static void exhaustion(void)
 {
     launch(0x51a7,REPAIR_NOTE);
     house_enter();
-    for (unsigned step=0;step<32 && world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)>5;++step) {
+    for (unsigned step=0;step<32 && world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)>3;++step) {
         if (R.site[0].fault) order(ACT_REPAIR,0);
         order(ACT_WAIT,1);
     }
     if (R.site[0].fault) order(ACT_REPAIR,0);
-    assert(world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)==3);
+    /* The T32 accident leaves two units in the drill. Crew shifts draw
+     * only from the seam, so one unit in the rock completes the last
+     * three-unit truck in the first shift back under personal command. */
+    assert(world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)==1);
+    assert(machine(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)->ore==2);
+    assert(mine_sim.extracted==47 && mine_sim.sold==45);
     campaign_detail(0);
-    for (unsigned t=0;t<2u*FIELD_TICKS;++t) sim_tick();
+    for (unsigned t=0;t<FIELD_TICKS;++t) sim_tick();
     const Holding *h=R.site;
     assert(!h->known.stock && h->known.units==3 && h->known.gross==15);
-    assert(mine_sim.extracted==mine_sim.sold);
+    assert(mine_sim.extracted==48 && mine_sim.sold==48);
     Stock before=audit();
     unsigned gross=h->earned, receipts=R.receipts, goods=sample(0);
-    for (unsigned shift=0;shift<4;++shift) {
+    for (unsigned shift=0;shift<5;++shift) {
         for (unsigned t=0;t<FIELD_TICKS;++t) sim_tick();
         assert(h->known.tick==R.turn && !h->known.units && !h->known.gross && !h->known.cost);
         assert(h->earned==gross && R.receipts==receipts && sample(0)==goods);

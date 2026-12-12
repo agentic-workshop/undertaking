@@ -119,17 +119,25 @@ uint8_t campaign_enough(uint16_t price) MINE_BANKED
     return R.cash>=price;
 }
 
+/* Lifetime figures stop at the largest value the journal can represent.
+ * The current purses and the current shift still settle independently. */
+uint16_t campaign_total(uint16_t current,uint16_t amount) MINE_BANKED
+{
+    uint16_t sum=current+amount;
+    return sum<current ? 65535u : sum;
+}
+
 void campaign_pay(uint16_t price) MINE_BANKED
 {
     R.cash-=price;
-    R.expenses+=price;
+    R.expenses=campaign_total(R.expenses,price);
 }
 
 void campaign_gain(uint16_t amount) MINE_BANKED
 {
     if (amount>65535u-R.cash) amount=65535u-R.cash;
     R.cash+=amount;
-    R.receipts+=amount;
+    R.receipts=campaign_total(R.receipts,amount);
 }
 
 uint8_t campaign_at(uint8_t hex) MINE_BANKED

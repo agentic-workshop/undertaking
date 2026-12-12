@@ -1,5 +1,6 @@
 #include "type.h"
 #include "country.h"
+#include "primer.h"
 
 static uint8_t post(uint8_t o)
 {
@@ -13,17 +14,19 @@ static void roster(void)
 {
     headline(0,"OFFICERS OF THE HOUSE");
     status_line(1);
-    for (uint8_t i=0;i<STAFF;++i) {
+    uint8_t first=U.leaf*3u;
+    for (uint8_t i=first;i<first+3u;++i) {
         const Officer *o=R.officer+i;
-        uint8_t y=3u+2u*i,id=post(i+1u);
+        uint8_t y=3u+3u*(i-first),id=post(i+1u);
         option(y,PG_OFFICER,i,people[o->name]); add(y,"    "); add(y,agents[o->trade]);
         add(y," "); num(y,o->grade+(o->victories>=4u));
         if (o->dead==DEAD) gold(y+1u,"   In memoriam");
         else if (!o->hired) { gold(y+1u,"   Fee    "); money(y+1u,o->cost); }
         else { gold(y+1u,"   "); add(y+1u,id==NONE ? "At liberty" : site(id)); }
     }
-    option(15,PG_POST,CITY_COUNCIL,"Regent    "); add(15,person(R.regent));
-    hint(16,"Trade +1. Four saves +1.");
+    hint(12,"Trade +1. Four saves +1.");
+    option(14,PG_POST,CITY_COUNCIL,"Regent    "); add(14,person(R.regent));
+    option(15,PG_PRIMER,PR_STEWARD,"How authority works");
 }
 
 static void interview(void)
@@ -103,12 +106,13 @@ static void steward(void)
 
 static void titles(void)
 {
-    headline(0,"LEASE REGISTER");
+    headline(0,U.leaf ? "LEASES   CITY" : "LEASES   REGION");
     status_line(1);
-    row(2,"As last reported. Age at right.");
-    for (uint8_t id=0;id<TITLES;++id) {
+    hint(2,"Age of report in shifts");
+    uint8_t first=U.leaf ? DISTRICT : 0;
+    for (uint8_t id=first;id<(U.leaf ? TITLES : DISTRICT);++id) {
         const Holding *h=R.site+id;
-        uint8_t y=4u+id;
+        uint8_t y=4u+2u*(id-first);
         if (h->owned) {
             option(y,PG_REPORT,id,site(id)); add(y,"   "); add(y,faults[h->known.fault]);
             add(y,"   "); num(y,R.turn-h->known.tick);
@@ -131,34 +135,43 @@ static void report(void)
     headline(0,site(id));
     gold(1,faults[l->fault]); add(1,"    Report   "); num(1,l->tick);
     caption(2,"Now   ",R.turn); add(2,"     Next mail   "); num(2,h->due);
-    if (id<PITS) {
-        row(4,"Pit till    "); money(4,l->till);
-        caption(5,"Ore under drills    ",l->stock);
-        caption(6,"Sold   ",l->units); add(6,"    Gross   "); money(6,l->gross);
-        row(10,"Costs   "); money(10,l->cost);
-        add(10,l->gross>=l->cost ? "    Net   " : "    Loss   ");
-        money(10,l->gross>=l->cost ? l->gross-l->cost : l->cost-l->gross);
+    if (!U.leaf) {
+        if (id<PITS) {
+            row(4,"Pit till    "); money(4,l->till);
+            caption(5,"Ore under drills    ",l->stock);
+            caption(6,"Sold   ",l->units); add(6,"    Gross   "); money(6,l->gross);
+            row(7,"Costs   "); money(7,l->cost);
+            add(7,l->gross>=l->cost ? "    Net   " : "    Loss   ");
+            money(7,l->gross>=l->cost ? l->gross-l->cost : l->cost-l->gross);
+        } else {
+            row(4,"Income to date    "); money(4,l->till);
+            row(5,"Costs to date    "); money(5,l->stock);
+            row(6,"Income   "); money(6,l->gross); add(6,"   Cost   "); money(6,l->cost);
+            if (id>=DISTRICT) { caption(7,"Made   ",l->units); add(7," "); add(7,wares[GLASS+id-DISTRICT]); }
+        }
+        if (l->cargo) { row(9,"Brought   "); num(9,l->cargo); add(9," "); add(9,wares[h->product]); }
+        if (l->fault) { gold(10,"Severity   "); num(10,l->strength); }
+        hint(11,"Right   Steward & orders");
+        if (id==HOME_PIT) option(13,PG_NOTE,0,"Opening agreement");
+        option(14,PG_PRIMER,PR_REPORT,"How reports travel");
+        option(15,PG_TITLES,0,"All holdings");
     } else {
-        row(4,"Rent to date    "); money(4,l->till);
-        row(5,"Costs to date    "); money(5,l->stock);
-        row(6,"Rent   "); money(6,l->gross); add(6,"   Cost   "); money(6,l->cost);
+        gold(4,"Orders and authority");
+        row(5,"On file    "); add(5,person(l->officer));
+        if (l->officer!=h->officer) { row(6,"Order   "); add(6,person(h->officer)); }
+        if (id>=DISTRICT) {
+            caption(7,"Support    ",l->sway);
+            if (h->autonomous) add(7,"    Auto");
+        }
+        if (l->fault) { gold(8,"Severity   "); num(8,l->strength); }
+        if (p!=R.where) option(10,OP_ATLAS,p,"Find on map");
+        else if (p==CITY) option(10,PG_WARD,id-DISTRICT,"Visit the ward");
+        else option(10,OP_HERE,0,"Visit in person");
+        option(11,PG_POST,id,"Appoint a steward");
+        option(12,PG_SHIFT,0,"Run the works");
+        option(13,PG_LETTERS,0,"Dispatches");
+        option(15,PG_TITLES,0,"All holdings");
     }
-    row(7,"On file    "); add(7,person(l->officer));
-    if (l->officer!=h->officer) { row(3,"Order   "); add(3,person(h->officer)); }
-    if (id==HOME_PIT) option(8,PG_NOTE,0,"Opening agreement");
-    if (id>=DISTRICT) {
-        caption(8,"Support    ",l->sway);
-        if (h->autonomous) add(8,"    Auto");
-    }
-    if (l->fault) { gold(9,"Severity   "); num(9,l->strength); }
-    else if (l->cargo) { row(9,"Brought   "); num(9,l->cargo); add(9," "); add(9,wares[h->product]); }
-    if (p!=R.where) option(11,OP_ATLAS,p,"Find on map");
-    else if (p==CITY) option(11,PG_WARD,id-DISTRICT,"Visit the ward");
-    else option(11,OP_HERE,0,"Visit in person");
-    option(12,PG_POST,id,"Appoint a steward");
-    option(13,PG_SHIFT,0,"Run the works");
-    option(14,PG_LETTERS,0,"Dispatches");
-    option(15,PG_TITLES,0,"All holdings");
 }
 
 static const char *const news[]={
@@ -173,9 +186,10 @@ static void letters(void)
 {
     headline(0,"THE NIGHT POST");
     caption(1,"Shift   ",R.turn); add(1,"    Latest first");
-    for (uint8_t i=0;i<R.notices;++i) {
+    uint8_t first=U.leaf*3u;
+    for (uint8_t i=first;i<R.notices && i<first+3u;++i) {
         const Chronicle *c=&R.log[(R.index+LOG_SIZE-1u-i)%LOG_SIZE];
-        uint8_t y=3u+2u*i,k=c->kind,id=c->ref;
+        uint8_t y=3u+4u*(i-first),k=c->kind,id=c->ref;
         gold(y,""); num(y,c->tick); add(y,"    "); add(y,k==EV_OFFICER && !c->value ? "Recalled" : news[k]);
         switch (k) {
         case EV_KILLED: case EV_FIX: case EV_ESCALATE: case EV_GUARD:
@@ -205,6 +219,7 @@ static void letters(void)
         }
     }
     if (!R.notices) row(4,"The night train is empty.");
+    option(15,PG_PRIMER,PR_REPORT,"How dispatches work");
     option(16,PG_TITLES,0,"All holdings");
 }
 

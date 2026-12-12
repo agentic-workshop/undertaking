@@ -11,7 +11,8 @@ enum Page {
     PG_WARD, PG_MILL, PG_COUNCIL, PG_VOTES, PG_LAB, PG_RECIPES, PG_MARKET,
     PG_GOOD, PG_FINANCE, PG_BANK, PG_CLUB, PG_LOANS, PG_NOTEBOOK, PG_PATRON,
     PG_CHAPEL, PG_MOUNT, PG_OATH, PG_CLASH, PG_END, PG_SCORE, PG_RESTART,
-    PG_CONFIRM, PG_BAD, PG_NEWS, PG_DEMAND, PG_PATHS, PG_WOKE, PG_ORIGIN, PG_RESTORE, PG_TOTAL
+    PG_CONFIRM, PG_BAD, PG_NEWS, PG_DEMAND, PG_PATHS, PG_WOKE, PG_ORIGIN, PG_RESTORE,
+    PG_PRIMER, PG_SOCKET, PG_TOTAL
 };
 
 enum Illus {
@@ -19,7 +20,7 @@ enum Illus {
     I_PIT, I_DESK, I_LAB, I_MILL, I_CHAPEL, I_RAIL, I_CROWN, I_PEAK,
     I_PAPER, I_CAVE, I_EXCHANGE, I_DOCK, I_SHORE, I_EXPRESS,
     I_BELL, I_STAG, I_MOTH, I_SEALED, I_USURPED, I_ASCENDED, I_DEVOURED,
-    I_FACE0, I_FACE1, I_FACE2, I_FACE3, I_FACE4, I_FACE5
+    I_FACE0, I_FACE1, I_FACE2, I_FACE3, I_FACE4, I_FACE5, I_PIPES, I_SOCKET
 };
 
 /* Operations below PG_TOTAL navigate. The middle range is reserved for
@@ -47,6 +48,7 @@ typedef struct {
     uint8_t last_page, last_art, last_start, old_style[18];
     char printed[18][40];
     uint16_t draft, open_cash;
+    uint8_t leaf, leaves;
 } Album;
 
 #ifdef MINE_BANKED_ROM
@@ -68,6 +70,8 @@ void page_key(uint8_t key) MINE_BANKED;
 void page_render(uint8_t partial) MINE_BANKED;
 void page_motion(void) MINE_BANKED;
 void page_point(void) MINE_BANKED;
+void works_load(uint8_t view) MINE_BANKED;
+void works_mark(uint8_t view,uint8_t focus,uint8_t flags,uint8_t frame) MINE_BANKED;
 void paint_scene(uint8_t art) MINE_BANKED;
 void page_beep(uint8_t sound) MINE_BANKED;
 void page_music(void) MINE_BANKED;

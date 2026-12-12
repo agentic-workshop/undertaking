@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from playtest import BUILD, E, MINE, ROM, SYMBOLS, Run, digest, read_symbols
+from playtest import BUILD, E, MINE, ROM, Run, digest, intro
 
 
 CHECKPOINT = MINE.parent / "acceptance/undertaking-campaign/cartridge/undertaking.gbc"
@@ -24,6 +24,7 @@ def accounts(t):
 def books(t):
     t.district(7)
     t.nav("LOANS")
+    t.leaf(1)
 
 
 def statement(t, name, fault):
@@ -73,12 +74,19 @@ def issue(t, name, ward, quote, kind):
 
 def signing(t, legacy):
     t.launch(note=2, seed=0x51A7)
+    opening = dict(incident=t.word(t.h + intro.BROKE), fuel=t.state(intro.FUEL),
+                   till=t.state(intro.CASH))
     t.nav("WORKS")
     t.act("WITHDRAW")
+    opening["draw"] = t.r("cash")
+    assert opening["draw"] == opening["till"] - 24
+    assert opening["incident"] == (3 if legacy else 32), opening
+    assert opening["fuel"] == (2 if legacy else 4), opening
     t.travel(E["CITY"])
     t.district(7)
     t.act("CREDIT", 1)
     t.nav("LOANS")
+    t.leaf(1)
     assert t.r("turn") == 1 and not t.r("loan_terms")
     issue(t, "first", 0, 37, "legacy" if legacy else "first")
     t.shifts(4)
@@ -98,7 +106,7 @@ def signing(t, legacy):
     t.capture("locked-promise")
     t.save()
     assert accounts(t) == arrived
-    return dict(hidden=hidden, saved=arrived)
+    return dict(opening=opening, hidden=hidden, saved=arrived)
 
 
 def renew(t, saved):
@@ -191,17 +199,26 @@ def run(folder, rom, action, arg, battery=None):
 def qualify(folder: Path):
     """No prepared fixtures. Each branch starts at boot with its own unmodified SRAM."""
     assert digest(CHECKPOINT) == "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f"
-    old = read_symbols(CHECKPOINT.with_suffix(".noi"))
-    # Run uses the current symbols for read-only observations.
-    for key in ("_realm", "_album", "_house", "_house_video", "_ui", "_mine_sim", "_mine_zoom_failure"):
-        assert SYMBOLS[key] == old[key], key
+    assert CHECKPOINT.with_suffix(".noi").is_file()
     result = dict(rom_sha256=digest(ROM), seed="51A7", journal_version=4)
     result["current"], current = run(folder / "current", ROM, signing, False)
     result["checkpoint"], original = run(folder / "checkpoint", CHECKPOINT, signing, True)
-    assert result["checkpoint"]["saved"] == dict(result["current"]["saved"], loan_terms=0)
+    # The later accident uses the first full boiler charge before fitting.
+    # On these pad inputs the new pit burns a second $2 charge before B.
+    old, new = result["checkpoint"]["opening"], result["current"]["opening"]
+    difference = old["draw"] - new["draw"]
+    assert difference == new["fuel"] - old["fuel"] == 2
+
+    def original_balances(book):
+        return dict(book, cash=book["cash"] + difference, receipts=book["receipts"] + difference)
+
+    for key in ("hidden", "saved"):
+        expected = original_balances(result["current"][key])
+        assert result["checkpoint"][key] == dict(expected, loan_terms=0)
     result["cold"], _ = run(folder / "cold", ROM, renew, result["current"]["saved"], current)
     result["migrated"], renewed = run(folder / "migrated", ROM, renew, result["checkpoint"]["saved"], original)
-    assert result["cold"]["saved"] == result["migrated"]["saved"]
+    for key in ("paid", "saved"):
+        assert original_balances(result["cold"][key]) == result["migrated"][key]
     result["settlement"], _ = run(folder / "settlement", ROM, collect, result["migrated"]["saved"], renewed)
     for source, target in (("current", "cold"), ("checkpoint", "migrated"), ("migrated", "settlement")):
         assert result[source]["battery_sha256"] == result[target]["loaded_sha256"]

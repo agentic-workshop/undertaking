@@ -79,7 +79,7 @@ void campaign_incident(uint8_t id) MINE_BANKED
         }
         if (can_pay) {
             h->cost+=fee;
-            h->spent+=fee;
+            h->spent=campaign_total(h->spent,fee);
             campaign_dispatch(id,EV_FIX,fee);
             return;
         }
@@ -176,26 +176,32 @@ static void gang(uint8_t id)
         return;
     }
     uint8_t note=id==HOME_PIT ? campaign_share(gross,drills) : 0;
-    s->cash+=gross-note;
+    /* A funded pit can already be full. Close the shift before fitting
+     * its proceeds into the two 16-bit balances, leaving any change in
+     * the till if the next envelope cannot carry all the surplus. */
+    uint32_t till=(uint32_t)s->cash+gross-note;
     s->revenue+=gross;
     s->sold+=units;
     s->extracted+=units;
-    if (duty>s->cash) duty=(uint8_t)s->cash;
-    s->cash-=duty;
+    if (duty>till) duty=(uint8_t)till;
+    till-=duty;
     s->wages_paid+=duty>>1;
     s->fuel_paid+=duty-(duty>>1);
-    h->earned+=gross;
-    h->spent+=duty+note;
+    h->earned=campaign_total(h->earned,gross);
+    h->spent=campaign_total(h->spent,duty+note);
     h->units=units;
     h->gross=gross;
     h->cost+=duty+note;
     R.extracted+=units;
     /* A tithe conveys the whole cargo, even the retained sample. */
     if (note<gross && h->cargo<97u) h->cargo+=1u+(units>=4u);
-    if (s->cash>SHIFT_RESERVE) {
-        h->remitted+=s->cash-SHIFT_RESERVE;
-        s->cash=SHIFT_RESERVE;
+    if (till>SHIFT_RESERVE) {
+        uint16_t remit=65535u-h->remitted;
+        if (till-SHIFT_RESERVE<remit) remit=(uint16_t)(till-SHIFT_RESERVE);
+        h->remitted+=remit;
+        till-=remit;
     }
+    s->cash=till>65535u ? 65535u : (uint16_t)till;
 }
 
 static void supporting(uint8_t id)
@@ -207,7 +213,7 @@ static void supporting(uint8_t id)
     h->units=0;
     h->gross=rent;
     h->remitted+=rent;
-    h->earned+=rent;
+    h->earned=campaign_total(h->earned,rent);
 }
 
 void campaign_industry(void) MINE_BANKED

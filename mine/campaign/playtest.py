@@ -33,7 +33,7 @@ def declarations():
     """Label observed bytes using the same packed SDCC layout."""
     enums, tables = {}, {}
     size = {"uint8_t": 1, "char": 1, "uint16_t": 2}
-    for filename in ("campaign.h", "album.h"):
+    for filename in ("campaign.h", "album.h", "primer.h", "socket.h"):
         src = (ROOT / filename).read_text()
         src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
         for _, body in re.findall(r"enum\s*(\w*)\s*{([^{}]+)};", src):
@@ -130,7 +130,8 @@ class Run(intro.Play):
                        ram_file=io.BytesIO(ram) if ram else None)
         self.p.set_emulation_speed(0)
         self.m = self.p.memory
-        self.s = SYMBOLS
+        symbols = rom.with_suffix(".noi")
+        self.s = read_symbols(symbols) if rom != ROM and symbols.exists() else SYMBOLS
         self.h = self.s["_house"]
         self.v = self.s["_house_video"]
         self.ui = self.s["_ui"]
@@ -266,8 +267,32 @@ class Run(intro.Play):
         op = E[opname] if isinstance(opname, str) else opname
         return next((i for i,(x,y) in enumerate(self.options()) if op==x and (arg is None or y==arg)), None)
 
+    def leaf(self, index):
+        """Use visible controls, including on the v4 single-leaf predecessor."""
+        if "_page_primer" not in self.s:
+            return
+        n=self.u("leaves")
+        assert 0<=index<n<=16, (index, self.dump())
+        for _ in range(n):
+            if self.u("leaf")==index:
+                return
+            self.key("right",self.page)
+        raise AssertionError((index, self.dump()))
+
+    def seek(self, op, arg=None, alternative=None):
+        n=self.u("leaves") if "_page_primer" in self.s else 1
+        for i in range(max(1,n)):
+            if i:
+                self.key("right",self.page)
+            row=self.find(op,arg)
+            if row is not None:
+                return row
+            if alternative is not None and self.find(alternative,arg) is not None:
+                return None
+        return None
+
     def pick(self, op, arg=None, target=None, allow_error=False):
-        row = self.find(op,arg)
+        row = self.seek(op,arg)
         assert row is not None, (op, arg, self.dump())
         count = self.u("choices")
         for _ in range(count):
@@ -284,7 +309,7 @@ class Run(intro.Play):
     def act(self, action, arg=0, error=None):
         code = E["ACT_"+action]
         op = E["OP_ACTION"]+code
-        if self.find(op, arg) is None:
+        if self.seek(op,arg,E["OP_REVIEW"]+code) is None:
             self.pick(E["OP_REVIEW"]+code,arg,"CONFIRM")
             self.pick("OP_ACCEPT",allow_error=bool(error))
         else:
@@ -370,6 +395,16 @@ class Run(intro.Play):
         self.capture("deed")
         self.key("a","deed")
         assert self.r("seed")==seed
+
+    def news(self):
+        self.wait(lambda: self.house(intro.PAGE) == intro.REPORT and
+                  self.m[self.v + intro.READY], 940)
+        self.advance(6)
+        assert self.house(intro.CONDITION) == 3 and not self.m[self.sim + intro.LIFT_HP]
+        assert self.word(self.h + intro.LEARNED) - self.word(self.h + intro.BROKE) == self.house(intro.LAG)
+        till = self.state(intro.CASH)
+        assert self.word(self.h + intro.TILL) == till
+        assert self.house(intro.DRUM) == 42 + (till - 22) // 2
 
     def launch(self, note=2, fresh=True, seed=0x51a7):
         if fresh:

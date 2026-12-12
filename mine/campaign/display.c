@@ -88,6 +88,12 @@ void page_point(void) MINE_BANKED
         if (!city) hal_sprite(4,hx(R.home)+4u,hy(R.home)+1u+((U.frame>>4)&1u),10u,0u);
     } else if (U.choices) hal_sprite(0,11u,16u+8u*U.row[U.cursor],1u,0u);
     else hal_hide_sprite(0);
+    if (U.art==I_PIPES)
+        works_mark(0,U.ref,(R.research<1u ? 32u : 0u)|(R.research<2u ? 64u : 0u),U.frame);
+    if (U.art==I_SOCKET) {
+        uint8_t focus=U.page==PG_SOCKET ? U.cursor : U.mark ? 2u : 3u;
+        works_mark(1u+U.ref,focus,(R.press>>(2u*U.ref))&3u,U.mark ? U.tint : U.frame);
+    }
 }
 
 static void flags(void)
@@ -141,7 +147,7 @@ void page_render(uint8_t partial) MINE_BANKED
         /* Hold the previous OAM through the upload. Map flags and the
          * new cursor must never peek through the curtain. */
         hal_hold_sprites();
-        for (uint8_t i=0;i<(U.in_transit ? 40u : 14u);++i) hal_hide_sprite(i);
+        for (uint8_t i=0;i<(U.in_transit || U.last_art==I_PIPES || U.last_art==I_SOCKET ? 40u : 14u);++i) hal_hide_sprite(i);
         if (!U.in_transit) {
             hal_view(0,144,0);
             hal_vsync();
@@ -162,6 +168,8 @@ void page_render(uint8_t partial) MINE_BANKED
         case I_MASTER: load_master(); break;
         case I_WELL: load_veil(); break;
         case I_RIDER: load_rider(); break;
+        case I_PIPES: works_load(0); break;
+        case I_SOCKET: works_load(1u+U.ref); break;
         default: paint_scene(U.art); break;
         }
         flags();
@@ -192,11 +200,11 @@ void page_render(uint8_t partial) MINE_BANKED
 void page_motion(void) MINE_BANKED
 {
     uint8_t f=U.frame,mask;
-    if ((U.art>=I_BANK && U.art<=I_MASTER && U.art!=I_WELL) || U.art>=I_FACE0) {
+    if ((U.art>=I_BANK && U.art<=I_MASTER && U.art!=I_WELL) || (U.art>=I_FACE0 && U.art<=I_FACE5)) {
         mask=(f>=93u && f<100u) || (f>=203u && f<208u);
         if ((f>=10u && f<18u) || (f>=23u && f<30u) ||
             (f>=39u && f<50u) || (f>=61u && f<67u)) mask|=2;
-        if ((U.art==I_MASTER || U.art>=I_FACE0) && (f&16u)) mask|=4;
+        if ((U.art==I_MASTER || (U.art>=I_FACE0 && U.art<=I_FACE5)) && (f&16u)) mask|=4;
     } else if (U.art>=I_BELL && U.art<=I_MOTH) {
         /* Eyes close briefly. The two constellations stay out of phase. */
         mask=((f>>3)&6u) | (f>=91u && f<100u) | (f>=205u && f<210u);
@@ -209,7 +217,9 @@ void page_motion(void) MINE_BANKED
         }
         U.mask=mask;
     }
-    if (!(f&15u)) page_point();
+    if (U.mark && U.tint<40u) {
+        if (!(++U.tint&3u)) page_point();
+    } else if (!(f&15u)) page_point();
     ++U.frame;
     page_music();
 }

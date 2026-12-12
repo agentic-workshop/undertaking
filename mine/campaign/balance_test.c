@@ -1,6 +1,6 @@
 /* ONO-066. Host economics, not an emulator replay or a player forecast.
- * Use the linked game model and real opening. Only house controls,
- * sim_repair and campaign_act change play. No memory fixtures or saved runs.
+ * Use the linked model and real opening. The accounting checks create
+ * their own journals. The economic careers start from new games.
  * Run without arguments for JSON or pass seed, note, strategy, credit, rite
  * to replay one career with a per-order trace on stderr. */
 #include <assert.h>
@@ -22,7 +22,7 @@ static void open_house(uint16_t seed,uint8_t note)
     sim_init(seed);
     house_reset();
     house_act(UI_A);
-    for (unsigned i=0;i<24 && house.page==H_TOWN;++i) house_tick();
+    for (unsigned i=0;i<H_FIRST_BREAK+16u && house.page==H_TOWN;++i) house_tick();
     assert(house.page==H_DISPATCH && !mine_sim.lift.hp);
     house_act(UI_A);
     if (note!=TITHES) house_act(UI_UP);
@@ -545,12 +545,124 @@ static void methods(void)
     printf("]}");
 }
 
+/* Long, legal careers exercise each cumulative account without modifying
+ * the model. Only the historical totals stop growing at the journal limit. */
+static void accounting_limits(void)
+{
+    open_house(0x51a7,GROWTH_NOTE);
+    order(ACT_WITHDRAW,0);
+    unsigned cash=R.cash;
+    for (unsigned i=1;i<=2732;++i) {
+        order(ACT_DEPOSIT,0);
+        order(ACT_WITHDRAW,0);
+        assert(!R.turn && R.cash==cash && mine_sim.cash==SIM_CASH_RESERVE);
+        assert(R.expenses==(24*i>65535 ? 65535 : 24*i));
+        assert(R.receipts==(cash+24*i>65535 ? 65535 : cash+24*i));
+    }
+    order(ACT_TRAVEL,R.posts[CITY]);
+    for (unsigned i=0;i<2000 && R.cash<12000;++i) order(ACT_WORK,0);
+    cash=R.cash;
+    for (unsigned i=0;i<1366;++i) {
+        order(ACT_CREDIT,1);
+        order(ACT_SETTLE,0);
+    }
+    assert(R.borrowed==65535 && R.cash==cash-8*1366 && !R.debt);
+    order(ACT_BUY,DISTRICT);
+    const Holding *h=&R.site[DISTRICT];
+    unsigned rent=0,bills=0;
+    for (unsigned i=0;i<61000;++i) {
+        if (h->fault) {
+            bills+=campaign_bill(DISTRICT);
+            order(ACT_REPAIR,DISTRICT);
+        }
+        order(ACT_WORK,0);
+        rent+=h->gross;
+        assert(h->earned==(rent>65535 ? 65535 : rent));
+        assert(h->spent==(bills>65535 ? 65535 : bills));
+    }
+    assert(rent>65535 && bills>65535 && R.cash==65535);
+    assert(campaign_act(ACT_CREDIT,1)==FULL && !R.debt);
+    assert(campaign_save()==OKAY);
+    order(ACT_WORK,0);
+    assert(campaign_restore()==OKAY);
+    assert(R.expenses==65535 && R.receipts==65535 && R.borrowed==65535);
+    assert(h->known.till==65535 && h->known.stock==65535);
+}
+
+/* Compare the same near-full pit under a crew and under direct command.
+ * Gross freight must survive splitting between the till and the post. */
+static void full_till(void)
+{
+    open_house(0x51a7,GROWTH_NOTE);
+    order(ACT_WITHDRAW,0);
+    for (unsigned i=0;i<12000 && R.cash<65535;++i) order(ACT_WORK,0);
+    if (R.site[0].fault) order(ACT_REPAIR,0);
+    for (unsigned i=0;i<2729;++i) order(ACT_DEPOSIT,0);
+    assert(campaign_act(ACT_DEPOSIT,0)==FULL);
+    assert(mine_sim.cash==65524 && R.cash==30);
+    assert(campaign_save()==OKAY);
+    order(ACT_WAIT,1);
+    assert(R.site[0].gross==15 && R.site[0].cost==7);
+    assert(mine_sim.cash==SHIFT_RESERVE && R.cash==65534);
+    assert(campaign_act(ACT_WITHDRAW,0)==FULL);
+    assert(mine_sim.cash==SHIFT_RESERVE && R.cash==65534);
+
+    assert(campaign_restore()==OKAY);
+    assert(mine_sim.cash==65524 && R.cash==30);
+    campaign_detail(0);
+    unsigned money=R.cash+mine_sim.cash+mine_sim.wages_paid+mine_sim.fuel_paid+house.paid;
+    unsigned sales=mine_sim.revenue;
+    for (unsigned i=0;i<2*FIELD_TICKS && mine_sim.revenue==sales;++i) sim_tick();
+    house_enter();
+    assert(mine_sim.revenue>sales && mine_sim.cash>65000 && R.cash>30);
+    assert(money+mine_sim.revenue-sales==R.cash+mine_sim.cash+
+           mine_sim.wages_paid+mine_sim.fuel_paid+house.paid);
+}
+
+/* A second route to the ceiling uses the last drill after a dry shutdown.
+ * The job fund for a replacement gallery must not overflow the pit either. */
+static void full_gallery(void)
+{
+    open_house(0x51a7,REPAIR_NOTE);
+    for (unsigned i=0;i<32 && world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)>3;++i) {
+        if (R.site[0].fault) order(ACT_REPAIR,0);
+        order(ACT_WAIT,1);
+    }
+    if (R.site[0].fault) order(ACT_REPAIR,0);
+    campaign_detail(0);
+    for (unsigned i=0;i<FIELD_TICKS;++i) sim_tick();
+    house_enter();
+    assert(mine_sim.sold==48);
+    order(ACT_WITHDRAW,0);
+    for (unsigned i=0;i<12000 && R.cash<65535;++i) order(ACT_WORK,0);
+    for (unsigned i=0;i<2729;++i) order(ACT_DEPOSIT,0);
+    assert(mine_sim.cash==65520 && R.cash==39 && campaign_save()==OKAY);
+    order(ACT_LOCAL_BUILD,0);
+    assert(mine_sim.cash==65520 && R.cash==16 && campaign_east_drill());
+
+    assert(campaign_restore()==OKAY);
+    campaign_detail(0);
+    assert(sim_build(9,WORLD_SURFACE_Y,B_CRANE)==P_OK);
+    house_enter();
+    order(ACT_DEPOSIT,0);
+    assert(mine_sim.cash==65532 && R.cash==15);
+    campaign_detail(0);
+    assert(sim_retire_drill(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y)==P_OK);
+    house_enter();
+    assert(mine_sim.salvage==6 && mine_sim.cash==65535 && R.cash==18);
+}
+
 #include "lending_test.inc"
+#include "opening_test.inc"
 
 int main(int argc,char **argv)
 {
+    if (argc==2 && !strcmp(argv[1],"--opening")) return opening_test();
     if (argc==2 && !strcmp(argv[1],"--lending")) return lending();
     if (argc==1) {
+        accounting_limits();
+        full_till();
+        full_gallery();
         openings();
         methods();
         solvency();
@@ -583,6 +695,6 @@ int main(int argc,char **argv)
         puts("");
         return 0;
     }
-    fprintf(stderr,"usage: %s [seed note [policy] city_credit [rite]]\n",argv[0]);
+    fprintf(stderr,"usage: %s [--opening | --lending | seed note [policy] city_credit [rite]]\n",argv[0]);
     return 2;
 }

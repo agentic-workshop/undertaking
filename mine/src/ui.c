@@ -99,6 +99,13 @@ static void focus_surface(void)
     zoom_focus_surface(ui.x, ui.y);
 }
 
+#ifdef MINE_CAMPAIGN
+void ui_find_lift(void) MINE_BANKED
+{
+    focus_surface();
+}
+#endif
+
 void ui_title_init(void) MINE_BANKED
 {
     memset(&ui, 0, sizeof ui);
@@ -792,6 +799,12 @@ static void cash_denial(uint8_t id, bool research, uint8_t cost)
         metric(" CREDIT $", credit);
         needed = needed > credit ? needed - credit : 0;
     } else if (rule == CASH_REOPENING) {
+#ifdef MINE_CAMPAIGN
+        if (house.drum && id == ORDER_REPAIR) {
+            put("RIDE FOR CREDIT  B BACK");
+            return;
+        }
+#endif
         metric("REOPEN TILL $", mine->cash);
     } else {
         needed += SIM_CASH_RESERVE + mine->debt;

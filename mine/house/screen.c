@@ -2,6 +2,7 @@
 #ifdef MINE_CAMPAIGN
 #include "campaign.h"
 #include "score.h"
+#include "controls.h"
 #endif
 #include "face.h"
 #include "hal.h"
@@ -85,6 +86,10 @@ static const char *const places[] = { "Exchange Bank", "Cinder Club", "Pit Stati
 static void site_panel(void)
 {
     pair(15,places[house.site],money(house.book.till));
+#ifdef MINE_CAMPAIGN
+    if (house.loan && house.site != DEPOT) pair(17,"+ Move  B Station","Select  Ledger");
+    else
+#endif
     pair(17,house.site == DEPOT ? "+ Move  A Ride" : "+ Move  A Enter","Select  Ledger");
 }
 
@@ -154,16 +159,41 @@ static void ledger(void)
     if (house.condition == NEWS_RECEIVED)
         pair(2,house.drum ? "Drum and fitting" : "Fitting only",money(sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y)));
     else pair(2,house.away ? "Last lift report" : "Lift",house.book.lift ? "Running" : "Stopped");
+#ifdef MINE_CAMPAIGN
+    if (house.condition < NEWS_RECEIVED) pair(3,"Clock","Paused here");
+    else if (!house.loan) pair(3,"Pit idle","No wages");
+    else if (house.away) pair(3,"B on map","Pit Station");
+    else pair(3,"A at lift","Fit drum");
+#else
     pair(3,"Superintendent",house.foreman ? "I. Shaw" : "Vacant");
+#endif
     if (house.condition < NEWS_RECEIVED) pair(4,"Rider's journey",number(house.delay,'T'));
     else if ((uint16_t)(house.report - house.incident) == house.delay) pair(4,"Dispatch lag",number(house.delay,'T'));
     else pair(4,"Report","In person");
-    heading(5,"OBLIGATIONS");
-    pair(6,"Contract",contracts[house.loan]);
-    pair(7,"Advanced",money(house_principal(house.loan)));
-    pair(8,"Collected",money(house.book.paid));
-    if (house.loan == TITHES) pair(9,"Loads owed",number(house.book.balance,0));
-    else pair(9,"Balance",money(house.book.balance));
+#ifdef MINE_CAMPAIGN
+    if (!house.loan) {
+        /* Keep the old page while the quote is still on the road. */
+        if (house.condition < NEWS_RECEIVED) {
+            heading(5,"SAINT ORRA");
+            pair(6,"Wait for the rider","On town map");
+            pair(7,"B on map","Pit Station");
+        } else {
+            heading(5,"FIND CREDIT");
+            pair(6,"Drum from advance",money(house.drum));
+            pair(7,"Fitting at mine",money(sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y)-house.drum));
+        }
+        pair(8,"Up from station","Bank");
+        pair(9,"Across the street","Club or well");
+    } else
+#endif
+    {
+        heading(5,"OBLIGATIONS");
+        pair(6,"Contract",contracts[house.loan]);
+        pair(7,"Advanced",money(house_principal(house.loan)));
+        pair(8,"Collected",money(house.book.paid));
+        if (house.loan == TITHES) pair(9,"Loads owed",number(house.book.balance,0));
+        else pair(9,"Balance",money(house.book.balance));
+    }
     heading(10,"CORRESPONDENCE");
     if (house.book.audit == AUDIT_CALLED) pair(11,"No new drill","Fee $40");
     else if (house.book.audit == AUDIT_CLEAR) pair(11,"Site audit","Passed");
@@ -177,16 +207,25 @@ static void ledger(void)
     else if (house.condition >= NEWS_RECEIVED) pair(12,"Word received",number(house.report,'T'));
     else pair(12,"Last report","All clear");
     if (house.foreman) pair(13,"Shaw's authority","Up to $6");
+#ifdef MINE_CAMPAIGN
+    else if (house.loan && house.condition != WORKING) pair(13,"Drum paid",money(house_drum_bill()));
+#else
     else if (house.loan && house.condition != WORKING) pair(13,"Drum paid","$52");
+#endif
     else if (house.loan && !house.book.balance) pair(13,"Claim","Settled");
     else if (house.loan) pair(13,"Per sale",house.loan == TITHES ? "All" : house.loan == CLUB_NOTE ? "One half" : "One quarter");
     else pair(13,"Credit",house.market == 0u ? "Steady" : house.market == 1u ? "Easy" : "Tight");
+#ifdef MINE_CAMPAIGN
+    if (house.away) choices("Ask at Pit Station","Back to town map",0);
+    else choices("Ride to town",house.condition == NEWS_RECEIVED ? "Inspect the lift" : "Back to work",0);
+#else
     if (house.away) choices("Pit Station","Return to town",0);
     else {
         const char *last = house_has_note() ? "Pay off note" : "Back to work";
         if (house_choices()==3u) choices("Ride to town","Appoint Shaw",last);
         else choices("Ride to town",last,0);
     }
+#endif
 }
 
 static void bargain(void)
@@ -230,11 +269,29 @@ static void encounter(void)
         if (house.site == BANK) say(name,"The register is closed.","One lien on a pit is enough.","");
         else if (house.site == CLUB) say(name,"Already spoken for?","Pity. I liked your nerve.","");
         else say(name,"Something has your name.","I can taste the ink.","");
-    } else if (house.site == BANK) say(name,"We buy by the truckload.","If your pit needs capital,","come to me first.");
+    } else if (house.site == BANK) {
+#ifdef MINE_CAMPAIGN
+        say(name,"We buy by the truckload.","Wait in the square for","word from the pit.");
+#else
+        say(name,"We buy by the truckload.","If your pit needs capital,","come to me first.");
+#endif
+    }
     else if (house.site == CLUB) say(name,"Father came here with a","revolver and a good name.","The name went first.");
     else say(name,"The ground knows your name.","When the cable sings,","come back to me.");
     choices("Step outside",0,0);
 }
+
+#ifdef MINE_CAMPAIGN
+static void drum_quote(void)
+{
+    uint8_t total = sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y);
+    print(34,money(house.drum),GOLD);
+    print(58,"+ fitting",PAPER);
+    print(97,money(total-house.drum),GOLD);
+    print(123,"=",PAPER);
+    pair(13,"Drum",money(total));
+}
+#endif
 
 static void dialogue(void)
 {
@@ -245,17 +302,26 @@ static void dialogue(void)
         break;
     case H_DISPATCH:
         say("INEZ SHAW","Drum burst. Pell lost a hand.","I rode all night to tell you.",0);
-        pair(13,"Drum and fitting",money(sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y)));
 #ifdef MINE_CAMPAIGN
-        choices(house.book.till >= sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y) ?
-                "Back to town" : "Find money in town",0,0);
+        drum_quote();
+        choices("A  Find a lender in town",0,0);
 #else
+        pair(13,"Drum and fitting",money(sim_repair_cost(SHAFT_X,WORLD_SURFACE_Y)));
         choices("Find money in town",0,0);
 #endif
         break;
     case H_AT_MINE:
+#ifdef MINE_CAMPAIGN
+        if (house.incident == house.report)
+            say("INEZ SHAW","The drum burst. Get a rag.","Pell's lost a hand.",0);
+        else
+            say("INEZ SHAW","You beat the rider. Drum","burst. Pell lost a hand.",0);
+        drum_quote();
+        choices("Ride for credit","Inspect the lift",0);
+#else
         say("INEZ SHAW","You beat the rider home.","The lift drum burst. Pell","lost a hand.");
         choices("Back to town","Inspect the lift",0);
+#endif
         break;
     case H_TELLER:
         say(names[BANK],"One line in my register.","What shall I say you need","the money for?");
@@ -272,7 +338,11 @@ static void dialogue(void)
     case H_OFFER: bargain(); break;
     case H_SIGNED:
         heading(10,"THE DRUM IS YOURS");
+#ifdef MINE_CAMPAIGN
+        pair(11,"Supplier paid",money(house_drum_bill()));
+#else
         pair(11,"Supplier paid","$52");
+#endif
         pair(12,"Known till",money(house.book.till));
 #ifdef MINE_CAMPAIGN
         pair(13,"A to fix lift","Then B opens House");
@@ -522,6 +592,7 @@ void house_play(void) MINE_BANKED
     v.invalid = v.art = v.ready = 0;
     memset(v.line,0,sizeof v.line);
 #ifdef MINE_CAMPAIGN
+    if (house.page == H_AT_MINE) ui_find_lift();
     if (house.page == H_CAMPAIGN) {
         campaign_bank(BOOK_BANK,0);
         v.ready = v.art = v.invalid = 0;

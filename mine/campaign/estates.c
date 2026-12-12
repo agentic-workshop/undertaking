@@ -90,7 +90,7 @@ static uint8_t upkeep(uint8_t id)
             }
         }
     }
-    h->spent+=bill;
+    h->spent=campaign_total(h->spent,bill);
     h->fault=h->since=0;
     h->timer=9u+campaign_random(6);
     campaign_record(EV_FIX,id,bill);
@@ -116,7 +116,9 @@ static uint8_t gallery(uint8_t id)
     if (mine_sim.debt || !world_ore_remaining(d,y)) return NO_DRILL;
     campaign_archive();
     uint16_t old=mine_sim.cash;
-    mine_sim.cash+=23;
+    /* The House supplies the complete $23 route. The only pit money
+     * the placement checks need to see is its usual cash reserve. */
+    mine_sim.cash=23u+(old<SIM_CASH_RESERVE ? old : SIM_CASH_RESERVE);
     if ((!world_is_gallery_pad(x,y) && sim_build(x,y,B_TUNNEL)!=P_OK) ||
         (!world_is_gallery_pad(d,y) && sim_build(d,y,B_TUNNEL)!=P_OK) ||
         (!world_is_lit(x,y) && sim_build(x,y,B_LAMP)!=P_OK) ||
@@ -127,7 +129,7 @@ static uint8_t gallery(uint8_t id)
     }
     campaign_pay(23);
     R.act_cost=23;
-    if (mine_sim.cash>old) mine_sim.cash=old;
+    mine_sim.cash=old;
     campaign_credit(id);
     campaign_record(EV_SUPPLY,id,23);
     return OKAY;
@@ -190,12 +192,14 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
     else if (code==ACT_WITHDRAW) {
         uint16_t amount=sim_investment_cash();
         if (!amount) return NO_TRANSFER;
+        if (amount>65535u-R.cash) return FULL;
         mine_sim.cash-=amount;
         campaign_gain(amount);
         R.act_value=amount>255u ? 255u : (uint8_t)amount;
     } else if (code==ACT_DEPOSIT) {
         if (!campaign_enough(24)) return SHORT_CASH;
-        if (mine_sim.cash>65511u) return FULL;
+        /* Leave room to settle any outstanding service bill in upkeep. */
+        if (mine_sim.cash>65511u-mine_sim.debt) return FULL;
         campaign_pay(24);
         mine_sim.cash+=24;
         R.act_cost=24;

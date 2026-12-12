@@ -1,4 +1,5 @@
 #include "type.h"
+#include "primer.h"
 
 static const char *const reason[]={
     "Agreed.","Short of House funds.","Visit the property first.","The shelf is bare.",
@@ -144,8 +145,26 @@ static void confirm(void)
 
 static void loans_book(void)
 {
-    headline(0,"THE NOTE BOOK");
+    headline(0,U.leaf ? "CREDIT   ADVANCES" : "CREDIT   DEBTS");
     status_line(1);
+    if (U.leaf) {
+        gold(3,"Families in your debt");
+        row(4,"A note ties up $26 for four");
+        row(5,"shifts. Collect 1 leverage");
+        row(6,"plus the sum on the note.");
+        for (uint8_t i=0;i<WARDS;++i) {
+            if (R.where==CITY) option(i+8u,PG_NOTEBOOK,i,families[R.dynasty[i]]);
+            else row(i+8u,families[R.dynasty[i]]);
+            if (R.maturity[i]) {
+                add(i+8u,"    "); money(i+8u,R.claim[i]); add(i+8u," in "); num(i+8u,R.maturity[i]);
+            } else add(i+8u,"    Open");
+        }
+        option(13,PG_PRIMER,PR_ADVANCE,"First and repeat loans");
+        option(14,PG_PRIMER,PR_LEVERAGE,"What is leverage?");
+        if (R.where!=CITY) option(15,OP_TOWN,0,"Travel to Saint Orra");
+        else option(15,PG_SHIFT,0,"Run the works");
+        return;
+    }
     gold(3,creditors[R.creditor]);
     if (R.debt) {
         row(4,"Owed   "); money(4,R.debt); add(4,"    Term left   "); num(4,R.deadline);
@@ -158,18 +177,13 @@ static void loans_book(void)
         row(6,"Writ   "); money(6,R.fine); add(6," left   $5 per shift");
     }
     caption(7,"Leverage   ",R.leverage); add(7,"    Heat   "); num(7,R.heat);
-    for (uint8_t i=0;i<WARDS;++i) {
-        if (R.where==CITY) option(i+8u,PG_NOTEBOOK,i,families[R.dynasty[i]]);
-        else row(i+8u,families[R.dynasty[i]]);
-        if (R.maturity[i]) {
-            add(i+8u,"    "); money(i+8u,R.claim[i]); add(i+8u," in "); num(i+8u,R.maturity[i]);
-        } else add(i+8u,"    Open");
-    }
-    if (R.where==CITY && R.hearing) review(12,ACT_QUASH,0,"Quash writ   2 leverage");
-    option(13,PG_NOTE,0,"Opening agreement");
-    if (R.where==CITY) option(14,PG_FINANCE,0,"Seek financing");
-    else option(14,OP_TOWN,0,"Travel to Saint Orra");
-    option(15,PG_SHIFT,0,"Run the works");
+    if (R.where==CITY && R.hearing) review(9,ACT_QUASH,0,"Quash writ   2 leverage");
+    option(10,PG_PRIMER,PR_LEVERAGE,"What is leverage?");
+    option(11,PG_NOTE,0,"Opening agreement");
+    if (R.where==CITY) option(12,PG_FINANCE,0,"Seek financing");
+    else option(12,OP_TOWN,0,"Travel to Saint Orra");
+    option(13,PG_SHIFT,0,"Run the works");
+    hint(15,"Right   Lend to a family");
 }
 
 void page_finance(void) MINE_BANKED
@@ -212,6 +226,7 @@ void page_finance(void) MINE_BANKED
         status_line(6);
         gold(8,creditors[R.creditor]);
         if (R.creditor) { add(8,"    Due "); money(8,R.debt); }
+        option(9,PG_PRIMER,PR_CREDIT,"How credit works");
         option(10,PG_BANK,0,"Exchange Bank");
         option(11,PG_CLUB,0,"Cinder Club");
         option(12,PG_PATRON,0,"The Marquis");
@@ -236,7 +251,7 @@ void page_finance(void) MINE_BANKED
             if (R.loan_terms&(1u<<w))
                 hint(12,quote==22u ? "No signed output to back it." : "Backed by signed output.");
         }
-        caption(13,"Leverage now   ",R.leverage);
+        option(13,PG_PRIMER,PR_LEVERAGE,"Leverage now   "); num(13,R.leverage);
         option(14,PG_SHIFT,0,"Run the works");
         option(15,PG_WARD,w,"Visit the ward");
         option(16,PG_LOANS,0,"See all loans");

@@ -62,6 +62,12 @@ void house_repaired(void) MINE_BANKED;
 void house_resume_view(void) MINE_BANKED;
 void house_act(uint8_t pressed) MINE_BANKED;
 void house_tick(void) MINE_BANKED;
+#ifdef MINE_CAMPAIGN
+/* One running clock whether Shaw can reach us on foot or has to ride. */
+enum { H_FIRST_BREAK=32 };
+void house_first_shift(void) MINE_BANKED;
+uint8_t house_drum_bill(void) MINE_BANKED;
+#endif
 uint8_t house_choices(void) MINE_BANKED;
 uint8_t house_has_note(void) MINE_BANKED;
 uint8_t house_principal(uint8_t loan) MINE_BANKED;

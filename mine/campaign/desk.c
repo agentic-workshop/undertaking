@@ -1,4 +1,5 @@
 #include "type.h"
+#include "primer.h"
 
 static const char *const next_goal[]={
     "Fund a second mine", "Lease a second mine", "Buy three city wards",
@@ -21,17 +22,26 @@ static void desk(void)
     option(14,PG_SHIFT,0,"Run the works");
     option(15,PG_GOAL,0,next_goal[campaign_goal()]);
     option(16,PG_GUIDE,0,"Save & field guide");
-    footer("A Choose    B Back    Start Save");
+    footer("A Pick    B Back   Start Guide");
 }
 
 static void run(void)
 {
-    art(I_PIT,5,"THE SHIFT BELL");
+    art(I_PIT,5,U.leaf ? "SHIFT   REPORTS" : "SHIFT   ORDERS");
     status_line(6);
-    caption(7,"Leases   ",campaign_count(N_SITES)); add(7,"    Distress   "); num(7,campaign_count(N_REPORTS));
-    caption(8,"In stock   ",campaign_count(N_STOCK)); add(8," lines    Mail   "); num(8,R.letters);
+    if (U.leaf) {
+        caption(8,"Leases   ",campaign_count(N_SITES)); add(8,"   Distress   "); num(8,campaign_count(N_REPORTS));
+        caption(9,"Stock   ",campaign_count(N_STOCK)); add(9," lines    Mail   "); num(9,R.letters);
+        hint(11,"Dividends travel by post.");
+        option(13,PG_LETTERS,0,"Read dispatches");
+        option(14,PG_TITLES,0,"Inspect the books");
+        option(15,PG_BOOK,0,"General ledger");
+        option(16,PG_PRIMER,PR_REPORT,"How reports travel");
+        return;
+    }
+    row(8,"All holdings work each shift.");
     if (R.crisis) { gold(9,"Orra falls in "); num(9,R.clock); add(9," shifts"); }
-    else hint(9,"Cash rides with the mail.");
+    else hint(9,"A paid job takes one shift.");
     if (U.has_bill) {
         uint8_t gain=R.cash>=U.open_cash;
         gold(10,gain ? "House cash change    +" : "House cash change    -");
@@ -40,9 +50,8 @@ static void run(void)
     order(11,ACT_WAIT,1,"Run one shift");
     order(12,ACT_WAIT,3,"Run three shifts");
     order(13,ACT_WORK,0,R.where==CITY ? "Work the quay   +$9" : "Work a gang   +$6");
-    option(14,PG_LETTERS,0,"Read dispatches");
-    option(15,PG_TITLES,0,"Inspect the books");
-    option(16,PG_GOAL,0,"What's next?");
+    option(15,PG_GOAL,0,"What's next?");
+    hint(16,"Right   Reports & dividends");
 }
 
 static void goal(void)
@@ -75,7 +84,7 @@ static void goal(void)
         row(9,"Bind them at Seal Court.");
         row(10,"Every works takes guests.");
         row(11,"Buy inputs at the Exchange.");
-        option(13,PG_RECIPES,0,"Read recipes");
+        option(13,PG_RECIPES,GLASS,"Recipe map");
     } else if (g==G_ELECT) {
         row(7,"The Council needs two mines,");
         row(8,"three votes and one Seal.");
@@ -99,43 +108,132 @@ static void goal(void)
 
 static void books(void)
 {
-    headline(0,"GENERAL LEDGER");
+    static const char *const heading[]={"LEDGER   HOUSE","LEDGER   INFLUENCE","LEDGER   INDUSTRY"};
+    headline(0,heading[U.leaf]);
     status_line(1);
-    row(3,"House receipts    "); money(3,R.receipts);
-    row(4,"House outlay    "); money(4,R.expenses);
-    row(5,"City loans taken    "); money(5,R.borrowed);
-    row(6,"City debt    "); money(6,R.debt);
-    if (R.debt) { add(6,"   Term "); num(6,R.deadline); }
-    row(7,"Leverage   "); num(7,R.leverage); add(7,"     Heat   "); num(7,R.heat);
-    caption(9,"Ore sold    ",R.extracted);
-    caption(10,"Refinements    ",R.crafted);
-    caption(11,"Public advances    ",R.markets);
-    caption(12,"House studies    ",R.research);
-    if (R.crisis) gold(13,powers[R.sleeper]);
-    else { gold(13,"Tremors    "); num(13,R.agitation); }
-    option(15,PG_NOTE,0,"Opening agreement");
-    option(16,PG_LOANS,0,"Debts & advances");
+    if (U.leaf==0) {
+        gold(3,"House cash only");
+        row(4,"Receipts    "); money(4,R.receipts);
+        row(5,"Outlay    "); money(5,R.expenses);
+        row(7,"City loans taken    "); money(7,R.borrowed);
+        row(8,"City debt    "); money(8,R.debt);
+        if (R.debt) { add(8,"   Term "); num(8,R.deadline); }
+        hint(10,"Each pit keeps its own till.");
+        option(12,PG_NOTE,0,"Opening agreement");
+        option(13,PG_LOANS,0,"Debts & advances");
+        option(14,PG_TITLES,0,"Pit & ward reports");
+        option(15,PG_PRIMER,PR_HOUSE,"How cash moves");
+    } else if (U.leaf==1) {
+        gold(3,"Favours owed to you");
+        caption(4,"Leverage   ",R.leverage); add(4,"     Heat   "); num(4,R.heat);
+        hint(6,"Lend or fill a commission.");
+        hint(7,"Call in favours for votes");
+        hint(8,"or to bury a customs writ.");
+        caption(10,"Votes held   ",campaign_count(N_KNOWN_VOTES));
+        option(12,PG_PRIMER,PR_LEVERAGE,"What is leverage?");
+        option(13,PG_PRIMER,PR_HEAT,"Heat & hearings");
+        option(14,PG_LOANS,0,"Debts & advances");
+        option(15,OP_TOWN,0,R.where==CITY ? "Town map" : "Travel to Saint Orra");
+    } else {
+        gold(3,"Production to date");
+        caption(4,"Ore sold    ",R.extracted);
+        caption(5,"Goods made    ",R.crafted);
+        caption(7,"Public advances    ",R.markets);
+        caption(8,"House studies    ",R.research);
+        if (R.crisis) gold(10,powers[R.sleeper]);
+        else { gold(10,"Tremors    "); num(10,R.agitation); }
+        option(12,PG_BAG,0,"Warehouse");
+        option(13,PG_RECIPES,GLASS,"Recipe map");
+        option(14,PG_PRIMER,PR_STUDY,"How study works");
+        option(15,PG_PRIMER,PR_ORDER,"Standing orders");
+    }
 }
 
 static void help(void)
 {
-    headline(0,"THE FIELD GUIDE");
-    gold(1,"Time");
-    row(2,"Travel, work and College");
-    row(3,"study advance all holdings.");
-    row(4,"House maps and menus pause.");
-    gold(5,"Direct command");
-    row(6,"A on a tile for orders.");
-    row(7,"Select opens Mine Office.");
-    row(8,"A+B switches 1x and 3x.");
-    row(9,"B on bare view opens House.");
-    row(10,"64 mine ticks run a shift.");
-    gold(11,"Stewards and repairs");
-    row(12,"Match authority to severity.");
-    row(13,"Pits pay. House pays elsewhere.");
-    row(14,"A regent can defend your votes.");
-    row(15,"Delay can cost a life.");
-    option(16,PG_GOAL,0,"Next objective");
+    if (!U.leaf) {
+        headline(0,"GUIDE   THE BOOKS");
+        gold(2,"On a list");
+        row(3,"Up or Down    Move the quill");
+        row(4,"Left or Right    Turn page");
+        row(5,"A    Open or place an order");
+        row(6,"B    Back one step");
+        gold(8,"On a map");
+        row(9,"D-pad    Move between sites");
+        row(10,"A    Inspect the location");
+        gold(12,"In House books");
+        row(13,"Select   House   Start   Guide");
+        option(15,PG_PRIMER,PR_INDEX,"Terms and goods");
+        option(16,PG_GOAL,0,"Next objective");
+    } else if (U.leaf==1) {
+        headline(0,"GUIDE   AT THE PIT");
+        gold(2,"From the mine view");
+        row(3,"A on a tile opens its orders.");
+        row(4,"B on bare view opens House.");
+        row(5,"A+B switches 1x and 3x.");
+        row(6,"Start pauses the pit.");
+        gold(8,"Select opens Mine Office");
+        row(9,"See accounts, research new");
+        row(10,"gear or return to the lift.");
+        row(12,"64 mine ticks run a shift.");
+        option(14,PG_PRIMER,PR_PIT,"Read a pit account");
+        option(15,PG_PRIMER,PR_CARGO,"Freight and dividends");
+    } else {
+        headline(0,"GUIDE   WHILE AWAY");
+        gold(2,"Time");
+        row(3,"Travel, work and College");
+        row(4,"study advance all holdings.");
+        row(5,"House maps and menus pause.");
+        gold(7,"Stewards and repairs");
+        row(8,"Match authority to severity.");
+        row(9,"Pits pay. House pays elsewhere.");
+        row(10,"A regent can defend your votes.");
+        row(11,"Delay can cost a life.");
+        option(13,PG_PRIMER,PR_STEWARD,"Appointing officers");
+        option(14,PG_PRIMER,PR_REPORT,"Dispatch delay");
+        option(15,PG_GOAL,0,"Next objective");
+    }
+}
+
+static void journal(void)
+{
+    art(I_PAPER,5,U.leaf ? "JOURNAL   OPTIONS" : "JOURNAL   FIELD GUIDE");
+    status_line(6);
+    row(7,"Seed   "); seed_text(7);
+    if (campaign_slot()) { add(7,"     Saved   "); num(7,campaign_saved_turn()); }
+    if (!U.leaf) {
+        option(9,OP_SAVE,0,campaign_volatile() ? "Set a temporary bookmark" : "Save to cartridge");
+        option(10,PG_GOAL,0,"Next objective");
+        option(11,PG_HELP,0,"Controls & time");
+        option(12,PG_PRIMER,PR_INDEX,"Terms and goods");
+        option(13,PG_RECIPES,GLASS,"Recipe map");
+        option(14,PG_PATHS,0,"The three paths");
+        hint(16,"Right   Sound, restore & new");
+    } else {
+        option(9,OP_SOUND,0,R.muted ? "Sound   Off" : "Sound   On");
+        if (campaign_slot()) option(11,PG_RESTORE,0,"Return to saved shift");
+        else hint(11,"No signed journal yet.");
+        option(13,PG_RESTART,0,"Begin another deed");
+        hint(15,"A new deed leaves your last");
+        hint(16,"save intact until you sign.");
+    }
+}
+
+static void warehouse(void)
+{
+    art(I_DOCK,5,U.leaf ? "WAREHOUSE   PRODUCTS" : "WAREHOUSE   RAW");
+    status_line(6);
+    hint(7,"Pick a good to see its uses.");
+    uint8_t start=U.leaf ? RAW : 0;
+    for (uint8_t i=start; i<(U.leaf ? GOODS : RAW); ++i) {
+        uint8_t y=i-start+9u;
+        option(y,PG_PRIMER,PR_CINDER+i,wares[i]);
+        add(y,"    Held "); num(y,R.inventory[i]);
+    }
+    option(14,PG_RECIPES,GLASS,"Recipe map");
+    option(15,PG_PATHS,0,"Mountain provisions");
+    if (R.where==CITY) option(16,PG_MARKET,0,"Visit Exchange");
+    else option(16,OP_TOWN,0,"Travel to market");
 }
 
 void page_desk(void) MINE_BANKED
@@ -182,33 +280,9 @@ void page_desk(void) MINE_BANKED
     case PG_DESK: desk(); break;
     case PG_GOAL: goal(); break;
     case PG_SHIFT: run(); break;
-    case PG_GUIDE:
-        art(I_PAPER,5,"THE JOURNAL");
-        status_line(6);
-        row(7,"Seed   "); seed_text(7);
-        if (campaign_slot()) { add(7,"     Saved   "); num(7,campaign_saved_turn()); }
-        option(9,OP_SAVE,0,campaign_volatile() ? "Set a temporary bookmark" : "Save to cartridge");
-        option(10,PG_GOAL,0,"Next objective");
-        option(11,PG_HELP,0,"Controls & time");
-        option(12,PG_RECIPES,0,"Refinery recipes");
-        option(13,PG_PATHS,0,"The three paths");
-        option(14,OP_SOUND,0,R.muted ? "Sound   Off" : "Sound   On");
-        option(15,PG_RESTART,0,"Begin another deed");
-        if (campaign_slot()) option(16,PG_RESTORE,0,"Return to saved shift");
-        footer("A Choose     B Back");
-        break;
+    case PG_GUIDE: journal(); break;
     case PG_HELP: help(); break;
-    case PG_BAG:
-        art(I_DOCK,5,"THE WAREHOUSE");
-        status_line(6);
-        for (uint8_t i=0;i<GOODS;++i) {
-            row(i+7u,wares[i]); add(i+7u,"    "); num(i+7u,R.inventory[i]);
-        }
-        option(14,PG_RECIPES,0,"Refinery recipes");
-        option(15,PG_PATHS,0,"Mountain provisions");
-        if (R.where==CITY) option(16,PG_MARKET,0,"Visit Exchange");
-        else option(16,OP_TOWN,0,"Travel to market");
-        break;
+    case PG_BAG: warehouse(); break;
     case PG_BOOK: books(); break;
     case PG_RESTORE:
         art(I_PAPER,5,"BREAK THE SEAL");

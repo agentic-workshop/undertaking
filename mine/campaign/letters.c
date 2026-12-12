@@ -135,6 +135,22 @@ void campaign_dispatch(uint8_t id,uint8_t message,uint8_t charge) MINE_BANKED
     h->charge=charge;
 }
 
+/* A command session can retire several drills between ticks. Make room
+ * for their actual salvage values on entry and after each truck. Send
+ * only the excess with the next statement. A truck is already posted
+ * when this runs, so a till smaller than the truck has wrapped once. */
+static void room_for_salvage(Holding *h,uint8_t truck)
+{
+    uint16_t limit=65535u;
+    if (mine_sim.cash>=truck && mine_sim.cash<=65535u-SIM_MACHINE_CAPACITY*127u) return;
+    for (uint8_t i=0;i<mine_sim.machine_count;++i) limit-=mine_sim.drill_basis[i]>>1;
+    if (mine_sim.cash<truck || mine_sim.cash>limit) {
+        uint16_t excess=mine_sim.cash-limit;
+        h->remitted=campaign_total(h->remitted,excess);
+        mine_sim.cash=limit;
+    }
+}
+
 uint8_t campaign_sale(uint8_t amount) MINE_BANKED
 {
     /* The mine keeps the actual payment. A sample retained from every
@@ -142,6 +158,7 @@ uint8_t campaign_sale(uint8_t amount) MINE_BANKED
     uint8_t old=campaign_bank(BOOK_BANK,0);
     Holding *h=&R.site[R.active];
     if (h->cargo<99u && !(R.active==HOME_PIT && house.loan==TITHES && house.balance)) ++h->cargo;
+    room_for_salvage(h,amount);
     R.last_sale=amount;
     uint8_t first=R.active==HOME_PIT;
     campaign_bank(old,0);
@@ -155,14 +172,17 @@ void campaign_accounts(uint8_t post) MINE_BANKED
 {
     const SimState *s=&mine_sim;
     Holding *h=&R.site[R.active];
+    if (!post) room_for_salvage(h,0);
+    /* Mine meter differences intentionally use unsigned wrap, unlike
+     * the lifetime holding totals to which each difference is posted. */
     uint16_t spent=s->wages_paid+s->fuel_paid+s->spent;
     if (R.active==HOME_PIT) spent+=house.paid;
     if (post) {
         uint16_t units=s->sold-R.field_sales;
         uint16_t gross=s->revenue-R.field_income,cost=spent-R.field_cost;
         if (units || gross || cost) {
-            h->earned+=gross;
-            h->spent+=cost;
+            h->earned=campaign_total(h->earned,gross);
+            h->spent=campaign_total(h->spent,cost);
             h->gross=gross;
             h->cost=cost;
             h->units=units>255 ? 255 : (uint8_t)units;
