@@ -31,6 +31,12 @@ Keep the technology tree, basic rules and routes to essential services learnable
 
 **Boundaries.** This campaign uses a bounded cast of rival families, contracts and incidents. It has one city. A separate simulation of every rival's company, multi-city play, iOS controls and network services are outside this cartridge playtest. Physical sign-off requires an identified device and the actual image. Existing release-specific criteria follow.
 
+## Illustrated field Codex
+
+**Backlog requested by JC on 12 December 2026.** Give the in-game Codex its own subject menus, linked articles and a consistent appearance across the title, pause menu and House. A player should be able to recognise a machine at either scale, follow an illustrated route to the cause of a stoppage, and go straight back to the same unconfirmed order. Reuse actual sprites and hand-drawn scenes. Keep the book safe to open without a deed, and keep delayed dispatches and story secrets intact.
+
+The [design studies](references/undertaking/codex/README.md) explore page layouts, categories, index aliases and controls. These are working proposals for ONO-083 through ONO-097. The [reader gate](gates/UNDERTAKING-CODEX.md) and physical reading test are separate from the [campaign checkpoint](acceptance/undertaking-campaign/README.md).
+
 ## Player loop
 
 1. Inspect a working mine from the surface. Watch the starter drill fill a cart, the cart run on rails to the shaft, the lift bring ore to the surface crane, and the crane load the truck. The truck pays when it leaves. Fuel and wages draw from the same account that pays for equipment and research.

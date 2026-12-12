@@ -35,6 +35,30 @@
 | [ONO-082](FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md) | Switch mine scale with the two face buttons. |
 | [ONO-057](FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md) | Integrate the three operating pits, regional chart, growing city, credit, staged mail, politics, endgame, save format and both native mine lenses. |
 
+## Illustrated field Codex
+
+**Planned on 12 December 2026 at JC’s request.** The [brief and native layout studies](references/undertaking/codex/README.md) set out one linkable reference for the title, mine and House. Keep the playtest ROM available while the reader changes. [ONO-096](FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) integrates ONO-083 through ONO-095 on top of the qualified campaign. The [Codex gate](gates/UNDERTAKING-CODEX.md) separates the cartridge and offline tests from a later hardware observation, ONO-097.
+
+The catalogue, pad model, typography, mine specimens and House illustrations can start in parallel. Once the catalogue is stable, four editors can work separately. The compiler joins the type and catalogue contracts. The reader can use fixtures before every article is ready. The replay pass needs the finished text and all three entrances.
+
+| Packet | Deliverable | Depends on |
+| --- | --- | --- |
+| [ONO-083](FEATURES/ONO-083-index-the-codex-by-subject-and-by-name.md) | Index the Codex by subject and by name. | ONO-036, ONO-056 |
+| [ONO-084](FEATURES/ONO-084-navigate-articles-and-return-to-the-selected-line.md) | Navigate articles and return to the selected line. | ONO-036 |
+| [ONO-085](FEATURES/ONO-085-set-a-consistent-illustrated-page-at-native-size.md) | Set a consistent illustrated page at native size. | ONO-036, ONO-056 |
+| [ONO-086](FEATURES/ONO-086-show-working-mine-sprites-beside-their-explanations.md) | Show working mine sprites beside their explanations. | ONO-036 |
+| [ONO-087](FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md) | Reuse House portraits and chapter illustrations. | ONO-056 |
+| [ONO-088](FEATURES/ONO-088-explain-the-gauges-and-troubleshoot-a-working-pit.md) | Explain the gauges and troubleshoot a working pit. | ONO-083 |
+| [ONO-089](FEATURES/ONO-089-trace-an-absent-holding-from-order-to-dispatch.md) | Trace an absent holding from order to dispatch. | ONO-083 |
+| [ONO-090](FEATURES/ONO-090-connect-credit-and-refining-to-the-city-economy.md) | Connect credit and refining to the city economy. | ONO-083 |
+| [ONO-091](FEATURES/ONO-091-reveal-the-mountain-without-spoiling-the-deed.md) | Reveal the mountain without spoiling the deed. | ONO-083 |
+| [ONO-092](FEATURES/ONO-092-compile-and-check-the-linked-reference-book.md) | Compile and check the linked reference book. | ONO-083, ONO-085 |
+| [ONO-093](FEATURES/ONO-093-draw-the-linked-book-on-the-cartridge.md) | Draw the linked book on the cartridge. | ONO-084, ONO-085, ONO-086, ONO-087, ONO-092 |
+| [ONO-094](FEATURES/ONO-094-open-the-same-book-from-the-title-mine-and-house.md) | Open the same book from the title mine and House. | ONO-093 |
+| [ONO-095](FEATURES/ONO-095-read-every-article-from-the-game-boy-pad.md) | Read every article from the Game Boy pad. | ONO-088, ONO-089, ONO-090, ONO-091, ONO-094 |
+| [ONO-096](FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) | Qualify and package the illustrated Codex. | ONO-057, ONO-095 |
+| [ONO-097](FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md) | Read the Codex on a physical Chromatic. | ONO-096 |
+
 ## The first journey to town
 
 [ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) builds on the [mine and zoom work](#undertaking-zoom-build) through ONO-052. Its separate `house` target joins the working lift to a seeded city view, conversations, delayed reports and four financing terms. The creditor collects from the existing truck sales. A later boiler fault tests a first appointment. The [guide](mine/house/README.md) and [receipt](acceptance/undertaking-house/ONO-056.json) cover this playtest. The regular cartridge, hosted player and physical device gate retain their existing release identities.

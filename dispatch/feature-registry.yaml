@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-12T12:39:27.037360287Z
+updated_at: 2026-12-12T13:04:06.281847584Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -2912,4 +2912,462 @@ features:
   status_reviewer: null
   lane: shortcut
   pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-083
+  title: Index the Codex by subject and by name
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-036
+  - ONO-056
+  blocks: []
+  owner_surface: codex-catalogue
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/catalogue/
+  - acceptance/undertaking-codex/catalogue/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-083-index-the-codex-by-subject-and-by-name.md
+  feature_packet_path: FEATURES/ONO-083-index-the-codex-by-subject-and-by-name.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: catalogue
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-084
+  title: Navigate articles and return to the selected line
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-036
+  blocks: []
+  owner_surface: codex-navigation
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/navigation/
+  - acceptance/undertaking-codex/navigation/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-084-navigate-articles-and-return-to-the-selected-line.md
+  feature_packet_path: FEATURES/ONO-084-navigate-articles-and-return-to-the-selected-line.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: navigation
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-085
+  title: Set a consistent illustrated page at native size
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-036
+  - ONO-056
+  blocks: []
+  owner_surface: codex-pages
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/pages/
+  - acceptance/undertaking-codex/pages/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-085-set-a-consistent-illustrated-page-at-native-size.md
+  feature_packet_path: FEATURES/ONO-085-set-a-consistent-illustrated-page-at-native-size.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: pages
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-086
+  title: Show working mine sprites beside their explanations
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-036
+  blocks: []
+  owner_surface: codex-specimens
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/specimens/
+  - acceptance/undertaking-codex/specimens/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-086-show-working-mine-sprites-beside-their-explanations.md
+  feature_packet_path: FEATURES/ONO-086-show-working-mine-sprites-beside-their-explanations.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: specimens
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-087
+  title: Reuse House portraits and chapter illustrations
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: codex-engraving
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/engraving/
+  - acceptance/undertaking-codex/engraving/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md
+  feature_packet_path: FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: engraving
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-088
+  title: Explain the gauges and troubleshoot a working pit
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-083
+  blocks: []
+  owner_surface: codex-mine
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/entries/mine/
+  - acceptance/undertaking-codex/mine/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-088-explain-the-gauges-and-troubleshoot-a-working-pit.md
+  feature_packet_path: FEATURES/ONO-088-explain-the-gauges-and-troubleshoot-a-working-pit.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: mine
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-089
+  title: Trace an absent holding from order to dispatch
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-083
+  blocks: []
+  owner_surface: codex-house
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/entries/house/
+  - acceptance/undertaking-codex/house/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-089-trace-an-absent-holding-from-order-to-dispatch.md
+  feature_packet_path: FEATURES/ONO-089-trace-an-absent-holding-from-order-to-dispatch.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: house
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-090
+  title: Connect credit and refining to the city economy
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-083
+  blocks: []
+  owner_surface: codex-industry
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/entries/industry/
+  - acceptance/undertaking-codex/industry/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-090-connect-credit-and-refining-to-the-city-economy.md
+  feature_packet_path: FEATURES/ONO-090-connect-credit-and-refining-to-the-city-economy.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: industry
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-091
+  title: Reveal the mountain without spoiling the deed
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-083
+  blocks: []
+  owner_surface: codex-veil
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/entries/mountain/
+  - acceptance/undertaking-codex/veil/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-091-reveal-the-mountain-without-spoiling-the-deed.md
+  feature_packet_path: FEATURES/ONO-091-reveal-the-mountain-without-spoiling-the-deed.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: veil
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-092
+  title: Compile and check the linked reference book
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-083
+  - ONO-085
+  blocks: []
+  owner_surface: codex-compiler
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/compiler/
+  - acceptance/undertaking-codex/compiler/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-092-compile-and-check-the-linked-reference-book.md
+  feature_packet_path: FEATURES/ONO-092-compile-and-check-the-linked-reference-book.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: compiler
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-093
+  title: Draw the linked book on the cartridge
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-084
+  - ONO-085
+  - ONO-086
+  - ONO-087
+  - ONO-092
+  blocks: []
+  owner_surface: codex-reader
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/reader/
+  - mine/campaign/campaign.mk
+  - acceptance/undertaking-codex/reader/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-093-draw-the-linked-book-on-the-cartridge.md
+  feature_packet_path: FEATURES/ONO-093-draw-the-linked-book-on-the-cartridge.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: reader
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-094
+  title: Open the same book from the title mine and House
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-093
+  blocks: []
+  owner_surface: codex-entrances
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/src/ui.c
+  - mine/src/game.c
+  - mine/src/render.c
+  - mine/campaign/desk.c
+  - mine/campaign/navigation.c
+  - mine/campaign/display.c
+  - mine/campaign/album.h
+  - mine/campaign/codex/caller/
+  - acceptance/undertaking-codex/entrances/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-094-open-the-same-book-from-the-title-mine-and-house.md
+  feature_packet_path: FEATURES/ONO-094-open-the-same-book-from-the-title-mine-and-house.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: entrances
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-095
+  title: Read every article from the Game Boy pad
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-088
+  - ONO-089
+  - ONO-090
+  - ONO-091
+  - ONO-094
+  blocks: []
+  owner_surface: codex-replay
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/codex/replay/
+  - mine/campaign/qualify.py
+  - mine/campaign/quality.mk
+  - acceptance/undertaking-codex/replay/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-095-read-every-article-from-the-game-boy-pad.md
+  feature_packet_path: FEATURES/ONO-095-read-every-article-from-the-game-boy-pad.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: replay
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-096
+  title: Qualify and package the illustrated Codex
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-057
+  - ONO-095
+  blocks: []
+  owner_surface: codex-integration
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - mine/campaign/README.md
+  - mine/campaign/player/
+  - acceptance/undertaking-codex/release/
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md
+  feature_packet_path: FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md
+  satisfies_gates:
+  - UNDERTAKING-CODEX
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: integration
+  pillar: undertaking-codex
+  program: project-ono-sendai
+- id: ONO-097
+  title: Read the Codex on a physical Chromatic
+  status: planned
+  priority: P2
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: codex-handheld
+  read_scope:
+  - references/undertaking/codex/
+  - gates/UNDERTAKING-CODEX.md
+  - mine/
+  write_scope:
+  - acceptance/undertaking-codex/handheld/
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md
+  feature_packet_path: FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: handheld
+  pillar: undertaking-codex
   program: project-ono-sendai

@@ -4,6 +4,21 @@
 
 **2026-12-10 · Accepted by JC.** Notespike owns project design, architecture, build scope and acceptance. The [local wiki](llm-wiki/wiki/index.md) owns reusable ModRetro development knowledge. This keeps the case for a technical option available across games while giving the selected solution one project record.
 
+## Illustrated field Codex
+
+**12 December 2026 · ONO-083 through ONO-097 · Proposed by Codex for JC’s review.** JC requested a common visual language, wiki-style submenus and reuse of the game’s pixel art. The [working brief](references/undertaking/codex/README.md) and [acceptance gate](gates/UNDERTAKING-CODEX.md) cover a future campaign reader. The controls and memory arrangement below are proposals.
+
+**Data and navigation.** Compile one catalogue of stable subject IDs, aliases, leaves, art keys and typed links. Index ranges and linked articles can share records. Store the text in banked ROM. Measure it with the cartridge font in the build. Check overflow, missing art, unknown glyphs, orphaned articles and visibility before linking. The current [reader](mine/src/book.c) has nine folios, one page byte and a literal single-digit counter. Keep that implementation available to the original targets.
+
+**Entry and return.** A reader frame holds an article ID, leaf, focus and scroll. A bounded trail belongs to the reader alone. The [campaign stack](mine/campaign/album.h) must retain the transaction below the journal. The [normal menu dispatcher](mine/campaign/navigation.c) can advance time, change the active map cell and consume a receipt. Reader links therefore need a separate input path without game actions. An optional fact drawn from a deed may use only information already visible to the player. Title help works without a save.
+
+**Display and memory.** The measured development link at `c31c9a7b` has 38 free bytes in fixed WRAM, four spare bytes in the Album, 159 bytes in fixed ROM, 12,873 bytes free in ROM bank 5 and empty banks 61 and 62. Recalculate on the integration link. Use a reader-only scratch area after proving its lifetime across all callers. The compositor, title and House can each need the same display scratch during handoff. Keep the version 4 journal unchanged.
+
+**Illustrations.** Reuse House banners and type. Active cargo poses come from the [masked mine atlas](mine/campaign/mine/actors.mjs). A three-tile-wide pose needs up to nine 8 × 8 objects and 144 bytes before metadata. Three in a row leave just one of ten scanline slots free for a marker. Place matching small icons on another row. Count every Y-visible object, even when X is outside the screen. A five-row banner and text can use the existing Window layout if the interleaf and specimen slots retain distinct ownership.
+
+**Qualification.** The [current renderer](mine/src/render.c) hides objects while reading and restores only the first two background palettes and HUD on a normal overview return. Illustrated pages need full scene restoration on every exit. The early baseline on `c31c9a7b` included five uniform frames entering the title reader, six leaving it and eight during a 36–38 frame return to a pending 3× order. Re-measure from actual scanout. Keep a coherent image visible during legitimate transfers. Verify selection, colours, held cargo, silence at the title, journal, deadlines and the next command at both scales.
+
+
 ## The first journey to town
 
 **2026-12-12 · ONO-056 · Working decisions by Codex for JC's playtest.** JC owns the direction for attention, credit, city form and the 4 MiB cartridge ceiling. This experiment tests those ideas on the existing simulation. [Packet](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) · [Replay and budget](acceptance/undertaking-house/ONO-056.json)
