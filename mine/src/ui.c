@@ -7,14 +7,21 @@
 #include "minerals.h"
 #include "sim.h"
 #include "zoom_controls.h"
+#ifdef MINE_HOUSE
+#include "house.h"
+#endif
 
 #define SCROLL_MAX (WORLD_H - UI_VIEW_ROWS)
 #define RECOVERY_ROWS 3u
 #define VISIBLE_OPTIONS (UI_MENU_MAX_ROWS - 2u)
 #define DETAIL_COLUMN 17u
 
-enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL };
-enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE, DISPATCH_ZOOM, DISPATCH_COUNT };
+enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL, ORDER_HOUSE };
+enum { DISPATCH_STATUS, DISPATCH_TECH, DISPATCH_SURFACE, DISPATCH_ZOOM,
+#ifdef MINE_HOUSE
+       DISPATCH_HOUSE,
+#endif
+       DISPATCH_COUNT };
 enum { NUMBER_PLAIN, NUMBER_PRICE, NUMBER_CREDIT };
 enum { CASH_ORDINARY, CASH_REOPENING, CASH_ESSENTIAL };
 enum { PAUSE_RESUME, PAUSE_NEW_SHIFT, PAUSE_CODEX, PAUSE_COUNT };
@@ -109,6 +116,9 @@ static void start_shift(void)
     recovery_notice = 0;
     zoom_reset();
     focus_surface();
+#ifdef MINE_HOUSE
+    house_reset();
+#endif
     mode(MINE_MODE_START);
 }
 
@@ -303,6 +313,9 @@ static void site_palette(void)
         if ((machine && machine->hp < machine->max_hp) ||
             (is_lift() && sim_state()->lift.hp < sim_state()->lift.max_hp))
             add_order(&site_orders[site_count++], ORDER_REPAIR);
+#ifdef MINE_HOUSE
+        if (is_lift()) add_order(&site_orders[site_count++], ORDER_HOUSE);
+#endif
         if (unlit)
             add_order(&site_orders[site_count++], B_LAMP);
         switch (kind) {
@@ -341,6 +354,12 @@ static void activate_context(void)
     const Order *order = &site_orders[ui.selection];
     context_selection = ui.selection;
     switch (order->id) {
+#ifdef MINE_HOUSE
+    case ORDER_HOUSE:
+        interaction(MINE_INTERACTION_BACK);
+        house_enter();
+        break;
+#endif
     case ORDER_INFO:
         interaction(MINE_INTERACTION_OPEN_INSPECT);
         break;
@@ -378,6 +397,13 @@ static bool showing_zoom_recovery(void)
 static void activate_dispatch(void)
 {
     switch (ui.selection) {
+#ifdef MINE_HOUSE
+    case DISPATCH_HOUSE:
+        interaction(MINE_INTERACTION_EXIT);
+        house_enter();
+        focus_surface();
+        break;
+#endif
     case DISPATCH_STATUS:
         interaction(MINE_INTERACTION_OPEN_STATUS);
         break;
@@ -669,6 +695,9 @@ static uint8_t cash_rule(uint8_t id, bool research, uint8_t cost)
 {
     if (!research) {
         if (id == ORDER_REPAIR && sim_repair_uses_credit(ui.x, ui.y)) return CASH_ESSENTIAL;
+#ifdef MINE_HOUSE
+        if (id == ORDER_REPAIR && is_lift()) return CASH_REOPENING;
+#endif
         if (id < B_COUNT && sim_investment_cash() < cost &&
             sim_build_uses_recovery_cash(ui.x, ui.y, id)) return CASH_REOPENING;
     }
@@ -744,6 +773,9 @@ static const char *order_label(uint8_t id)
     case ORDER_BUILD: return "BUILD";
     case ORDER_REPAIR: return "REPAIR";
     case ORDER_SELL_DRILL: return "SELL DRILL";
+#ifdef MINE_HOUSE
+    case ORDER_HOUSE: return "HOUSE AND TOWN";
+#endif
     default: return building_labels[id];
     }
 }
@@ -835,6 +867,9 @@ static void option_line(uint8_t row, uint8_t count)
         if (ui.interaction == MINE_INTERACTION_DISPATCH) {
             if (index == DISPATCH_ZOOM)
                 label = destination_scale() == MINE_ZOOM_3X ? "ZOOM TO 3X" : "ZOOM TO 1X";
+#ifdef MINE_HOUSE
+            else if (index == DISPATCH_HOUSE) label = "HOUSE AND TOWN";
+#endif
             else label = dispatch_labels[index];
         } else if (ui.interaction == MINE_INTERACTION_RESEARCH) {
             put(research_labels[index]);

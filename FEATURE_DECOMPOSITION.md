@@ -2,6 +2,10 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## The first journey to town
+
+[ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) builds on the [mine and zoom work](#undertaking-zoom-build) through ONO-052. Its separate `house` target joins the working lift to a seeded city view, conversations, delayed reports and four financing terms. The creditor collects from the existing truck sales. A later boiler fault tests a first appointment. The [guide](mine/house/README.md) and [receipt](acceptance/undertaking-house/ONO-056.json) cover this playtest. The regular cartridge, hosted player and physical device gate retain their existing release identities.
+
 ## Undertaking opening and the living mine
 
 `undertaking-opening@r1` unites three commissioned features. The native reading screen, surface and cave animation, and title have independent packets. The final integration replays them on the same 128 KiB cartridge and verifies the model, handheld budgets, browser play and coverage. [Build scope](dispatch/build-scopes.json)

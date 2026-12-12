@@ -19,6 +19,9 @@
 #include "zoom_controls.h"
 #include "zoom_render.h"
 #include "zoom_projection.h"
+#ifdef MINE_HOUSE
+#include "house.h"
+#endif
 
 enum {
     TILE_PIXELS = 8,
@@ -1204,6 +1207,36 @@ void render_animate(void) MINE_BANKED
     if (field_scale == FIELD_OVERVIEW && mine_zoom_request.scale != FIELD_DETAIL) render_update(0u);
     else render_field();
 }
+
+#ifdef MINE_HOUSE
+/* The visit borrows both VRAM pattern banks. Rebuild the active camera
+ * from the current simulation without starting another shift. */
+void house_resume_view(void) MINE_BANKED
+{
+    /* Restore the overview behind the same blank map used during a zoom
+     * change. Keep the LCD running all the way back to the field. */
+    static const uint8_t row[20] = {
+        ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,
+        ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,
+        ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,
+        ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY,ART_PANEL_EMPTY
+    };
+    static const uint8_t pane[20] = {8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8};
+    hal_view(0u,144u,0u);
+    hal_vsync();
+    hal_show_objects(0u);
+    hal_panel_tiles(ART_PANEL_EMPTY,1u,mine_panel_tiles+ART_PANEL_EMPTY*16u);
+    hal_window_row(0u,0u,20u,row,pane);
+    hal_window_row(0u,1u,20u,row,pane);
+    hal_zoom_prepare_transition();
+    hal_zoom_transition();
+    hal_vsync();
+    field_scale = FIELD_OVERVIEW;
+    render_init();
+    render_frame();
+    hal_vsync();
+}
+#endif
 
 void render_set_ambient_time(uint8_t subframe) MINE_BANKED
 {

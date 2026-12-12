@@ -127,18 +127,20 @@ def main():
             ["panel_model_test", "Assertion"],
         )
         name = "tunnel-missing-roof-mutation"
+        # Darwin prints "function name" and glibc prints a C signature.
+        # Match the file, function and failed assertion on either host.
         results[name] = runtime_mutation(
             target / name, "tests/scenarios/free_tunnels_test.c", "src/world.c",
             "if (!rock(world_terrain_cells[y - 2u][x])) {",
             "if (0u && !rock(world_terrain_cells[y - 2u][x])) {", name,
-            ["function refuse_cut", "sim_build_reason(x, y, B_TUNNEL) == reason"],
+            ["free_tunnels_test.c", "refuse_cut", "Assertion", "sim_build_reason(x, y, B_TUNNEL) == reason"],
         )
         name = "defence-short-flight-mutation"
         results[name] = runtime_mutation(
             target / name, "tests/defence_fx_test.c", "src/sim_combat.c",
             "machine->timer = SHOT_FLIGHT_TICKS;",
             "machine->timer = SHOT_FLIGHT_TICKS - 1u;", name,
-            ["function attack_and_render", "machine->timer == 2"],
+            ["defence_fx_test.c", "attack_and_render", "Assertion", "machine->timer == 2"],
         )
         name = "title-bypassed-mutation"
         results[name] = runtime_mutation(

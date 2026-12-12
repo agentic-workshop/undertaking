@@ -4,6 +4,8 @@ Operate a Victorian steam mine from the surface to the deepest workings. The ret
 
 [Play the local cartridge](http://127.0.0.1:8773/) · [Cartridge ROM](build/ono-sendai-mine.gbc) · [Product brief](../PRD.md) · [Architecture and tuning](../ARCHITECTURE.md)
 
+**The first journey to town** is a [separate cartridge playtest](house/README.md). Run `make -C mine house-player` from the repository root to package it for offline play. The normal targets below still use the qualified release.
+
 **Follow an ore load.** The [live freight preview](http://127.0.0.1:8773/) opens on the colliery title screen. Choose **New Game** and leave the field running to watch the first load. Open **Transition history** for the observed game ticks, or **Machine state graph** for the underlying machine states. The sale receipt stays visible until you choose **Follow next load**. Start this view locally with `python3 tools/preview/serve.py --port 8773` from the mine directory.
 
 **Step through the shipment.** Open [handoff playback](http://127.0.0.1:8773/?step=1) or choose **Step mode** during live play. Press **Next handoff** to advance to the next transfer. The highlight follows the load on the mine screen, including both holders while the crane loads the truck. **Resume live** continues the same shift. Some transfers share one cartridge tick and one picture. Each press reveals the next custody change within that picture.

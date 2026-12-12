@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-11T13:11:48.769503Z
+updated_at: 2026-12-12T09:38:34.720800398Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -2121,5 +2121,34 @@ features:
   - acceptance/undertaking-sites/ONO-055.json
   status_updated_at: 2026-12-11T13:11:48.769375Z
   status_source: ship
+  status_reviewer: Codex
+  program: project-ono-sendai
+- id: ONO-056
+  title: Play the first journey to town and negotiate a repair
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-052
+  blocks: []
+  owner_surface: mine-cartridge
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/
+  - acceptance/undertaking-house/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md
+  feature_packet_path: FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-house/ONO-056.json
+  status_updated_at: 2026-12-12T09:38:34.720799056Z
+  status_source: feature complete
   status_reviewer: Codex
   program: project-ono-sendai

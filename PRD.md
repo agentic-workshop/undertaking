@@ -1,8 +1,22 @@
 # Project Ono Sendai product brief
 
-**Stage** • Single-mine cartridge prototype. **Decision owner** • JC.
+**Stage** • Single-mine cartridge release and a separate playable opening in town. **Decision owner** • JC.
 
 JC commissioned a fresh cartridge game on 2026-12-10. Moonmoss supplied earlier toolchain and playtest evidence. *Undertaking* is an original Victorian mining simulation set in one underground section. The player is the overseer. A reticle selects sites and equipment, and the miners, freight and defences work autonomously.
+
+## The House and the mountain
+
+**Direction from JC, 2026-12-12.** The overseer has spent their savings on a first lease. Established families own the city. A ruinous accident is the first opportunity to acquire influence, and every source of capital wants something in return. A player can lie about the use of a loan without a persuasion roll. Whether anyone discovers the lie depends on what gets built, what is recorded and who looks. Eventually the House should be able to extend loans and call in obligations of its own.
+
+Attention has a location. The player can take command at one holding. The others keep working, paying dividends or failing in their absence. Information has to travel. Officers can settle trouble within their authority and send word when it exceeds their means. The ambition is to let a well-run holding recede from view until something changes, while leaving room for the player to misjudge its stability.
+
+**Visual direction.** The city is European. Give it mansards, ornate ironwork, clock faces, stone stairs and glazed train sheds. The frontier comes through in the rail dust, the revolvers and the terms people offer one another. Work at the Chromatic's actual 160 × 144 pixels. Model volume with small changes of hue, broken highlights and selective dithering. Reserve neon for the forbidden substances and their influence. Use a reticle, contextual orders, a legible ledger and small animated portraits.
+
+**Opening under playtest.** [ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) adds one visitable town to the working mine. Leave the pit, receive a dated report, negotiate, fit a new lift drum and decide whether to put Shaw in charge. The [playtest guide](mine/house/README.md) records the implemented controls and terms. Saint Orra, the cast, prices, delays, inspection trigger and appointment threshold are working choices for review. The regular release retains the opening and mine controls described below.
+
+**Later campaign scope.** One growing city anchors a regional hex map of mines, depots and outposts. A holding must carry its costs and withstand a second pressure. Underground it is the things in the dark. In the city it is politics, criminal influence and rival control of neighbourhoods. Officers can move between duties and be lost. Purchased and extracted materials feed crafting, refinement, logistics and research. Competing claims on the House should make personal intervention costly.
+
+Keep the technology tree, basic rules and routes to essential services learnable across runs. Vary workable geology, urban form, markets, industry, personnel and control through the seed. Starting advancement is a separate setting. On a 4 MiB cartridge, use bounded entities and conditional events for the other powers. One hidden Sleeper shapes the dominant economy. Prosperity brings the awakening, while opposition, alliance or pacts with a rival change how it comes about.
 
 ## Player loop
 

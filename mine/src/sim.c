@@ -1,6 +1,9 @@
 #include <string.h>
 #include "minerals.h"
 #include "sim_internal.h"
+#ifdef MINE_HOUSE
+#include "house.h"
+#endif
 
 #define DRILL_BUFFER 8u
 #define FUEL_PRICE 2u
@@ -179,6 +182,9 @@ void sim_record_sale(uint8_t load, uint8_t tier)
     mine_sim.sold += load;
     mine_sim.cash += sales;
     mine_sim.revenue += sales;
+#ifdef MINE_HOUSE
+    house_collect(sales);
+#endif
     settle_debt();
 }
 
@@ -194,6 +200,9 @@ uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind)
     uint8_t depth, distance;
 
     if (!cost || x >= WORLD_W || y >= WORLD_H) return 0;
+#ifdef MINE_HOUSE
+    if (kind == B_ARMOURED_LIFT) cost += house.drum;
+#endif
     if (y <= WORLD_FIRST_LEVEL_Y) depth = 0;
     else depth = y - WORLD_FIRST_LEVEL_Y;
     if (kind == B_SINK) return cost + depth / WORLD_SINK_STEP;
@@ -252,6 +261,9 @@ uint8_t sim_build(uint8_t x, uint8_t y, uint8_t kind)
     if (kind == B_ARMOURED_LIFT) {
         mine_sim.lift.max_hp = 32;
         mine_sim.lift.hp = mine_sim.lift.max_hp;
+#ifdef MINE_HOUSE
+        house_repaired();
+#endif
     } else {
         install_machine(x, y, kind, cost);
     }
@@ -315,6 +327,9 @@ uint8_t sim_repair_cost(uint8_t x, uint8_t y)
     uint8_t missing;
     if (is_lift(x, y)) {
         missing = mine_sim.lift.max_hp - mine_sim.lift.hp;
+#ifdef MINE_HOUSE
+        if (house.drum) return house.drum + 2u + (missing >> 1);
+#endif
     } else {
         machine = find_machine(x, y);
         if (!machine) return 0;
@@ -325,6 +340,9 @@ uint8_t sim_repair_cost(uint8_t x, uint8_t y)
 
 uint8_t sim_repair_uses_credit(uint8_t x, uint8_t y)
 {
+#ifdef MINE_HOUSE
+    if (house.drum && is_lift(x, y)) return 0;
+#endif
     return is_lift(x, y) || !is_turret(world_building(x, y));
 }
 
@@ -337,6 +355,9 @@ uint8_t sim_repair_reason(uint8_t x, uint8_t y)
     if (sim_repair_uses_credit(x, y)) {
         return can_charge(cost) ? P_OK : P_FUNDS;
     }
+#ifdef MINE_HOUSE
+    if (is_lift(x, y)) return mine_sim.cash >= cost ? P_OK : P_FUNDS;
+#endif
     return sim_can_spend(cost) ? P_OK : P_FUNDS;
 }
 
@@ -351,6 +372,9 @@ uint8_t sim_repair(uint8_t x, uint8_t y)
     charge(cost, &repairs_owed, &mine_sim.spent);
     if (is_lift(x, y)) {
         mine_sim.lift.hp = mine_sim.lift.max_hp;
+#ifdef MINE_HOUSE
+        house_repaired();
+#endif
     } else {
         machine = find_machine(x, y);
         machine->hp = machine->max_hp;

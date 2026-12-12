@@ -6,6 +6,9 @@
 #include "ui.h"
 #include "render.h"
 #include "zoom_controls.h"
+#ifdef MINE_HOUSE
+#include "house.h"
+#endif
 
 static uint8_t repeat_timer, simulation_timer, observed_serial;
 static uint8_t detail_tick_render_pending, detail_direction_wait, detail_tick_holds;
@@ -157,6 +160,18 @@ void game_frame(void) {
         uint8_t camera_x = mine_zoom_request.x_tiles;
         uint8_t camera_y = mine_zoom_request.y_tiles;
         ui_input(pressed);
+#ifdef MINE_HOUSE
+        if (house.page) {
+            house_play();
+            simulation_timer = 0;
+            detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
+            detail_allow_late_pad = detail_pending_pad = 0u;
+            mine_pad_sample = hal_pad();
+            repeat_timer = 14u;
+            game_observe_view();
+            return;
+        }
+#endif
         if (field && !(pressed & 0xf0u) && (ui.x != old_x || ui.y != old_y)) {
             detail_direction_wait = 2u;
             show_pan_intent(camera_x, camera_y);

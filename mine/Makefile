@@ -119,3 +119,7 @@ zoom-playtest: rom
 
 qualify: check
 	$(MAKE) -k playtest zoom-playtest
+
+ifneq ($(filter house%,$(MAKECMDGOALS)),)
+include house/house.mk
+endif

@@ -1,0 +1,137 @@
+{
+  "feature_id": "ONO-056",
+  "date": "2026-12-12",
+  "reviewer": "Codex",
+  "verdict": "pass",
+  "target": "make -C mine house",
+  "scope": "Optional emulator playtest of the opening on Game Boy Color",
+  "baseline_commit": "f70ef198de98697bfcbcff81e10c725def586919",
+  "inputs": {
+    "file": "inputs.sha256",
+    "bytes": 7333,
+    "sha256": "aaf324b50ce268248d696e0af1adb2c50a4a1e93e20dd5cb6eb2f73be836940c"
+  },
+  "rom_sha256": "990509135a7b0a6e80572f7e857c5e84fc3cea005ee02a0e2bc59698bc2492c3",
+  "cartridge": {
+    "file": "undertaking-house.gbc",
+    "bytes": 262144,
+    "sha256": "990509135a7b0a6e80572f7e857c5e84fc3cea005ee02a0e2bc59698bc2492c3"
+  },
+  "symbols": {
+    "file": "undertaking-house.noi",
+    "bytes": 16970,
+    "sha256": "631433d7d3ac4cf87bc2756cecd7baacdf10879420ee8dfc1e3d9c0b96565275"
+  },
+  "standalone_player": {
+    "file": "Undertaking.html",
+    "bytes": 505916,
+    "sha256": "06d18b3e900b2e7d45a312e9679bb6fdda71c6cf46024fe8b11f8eb6418dbb2a",
+    "rebuild": "make -C mine house-player",
+    "directory": "mine/build/house"
+  },
+  "reproducibility": "The local and clean Linux builds produced identical cartridge, symbols, standalone HTML, replay JSON, native captures and balance table.",
+  "tools": [
+    "GBDK 4.5.0",
+    "Clang 21.1.8",
+    "Node 24.22.3",
+    "PyBoy 2.9.0",
+    "Binjgb",
+    "Chromium 156.0.8078.79"
+  ],
+  "commands": [
+    "make -C mine house-test house-player",
+    "cd mine && python3 house/player_test.py",
+    "mine/build/house/story-test | sed -n 's/^BALANCE //p'",
+    "make -C mine check (separate clean copy)"
+  ],
+  "evidence": [
+    {
+      "file": "native-replay.json",
+      "bytes": 29880,
+      "sha256": "6b6219e7a027447d04b4a534b6e64cb49ec38d95a39439c8e88c3c821d32c536"
+    },
+    {
+      "file": "offline.json",
+      "bytes": 4006,
+      "sha256": "5f6b11f0d0571ad89327573aa138fde5d9c7fbb9121ac50bd84a6bb7f91b3006"
+    },
+    {
+      "file": "host-checks.txt",
+      "bytes": 644,
+      "sha256": "619cea25968b07f3fe9de98edb466185fddf42095a9188dd44924826d0839c28"
+    },
+    {
+      "file": "balance.csv",
+      "bytes": 474,
+      "sha256": "504464dc3caae4c6646a8e847a71d27f47c76c149b1886208b5c1da7fbcd9510"
+    }
+  ],
+  "replay": {
+    "routes": [
+      "opening",
+      "growth",
+      "club",
+      "well",
+      "zoom"
+    ],
+    "emulated_frames": 18346,
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pad_only": true,
+    "screenshot_count": 30,
+    "street_frame_hashes": 160,
+    "max_house_objects_captured": 10,
+    "max_house_objects_per_scanline_captured": 4,
+    "minimum_sampled_stack_margin_bytes": 597,
+    "fixed_wram_free_bytes": 15,
+    "objects_checked": 41,
+    "banked_call_sites": 125
+  },
+  "observations": [
+    "The 160 × 144 LCD combines hand-authored 8 × 8 tiles and eight background palettes per scene. At native size the clock, glazed station, brass reticle and luminous well remain distinct. Changing the seed from 51A7 to 57A7 changes the skyline and swaps the street frontage.",
+    "On 51A7 the lift stops on tick 3. On tick 4 the player still carries a running-lift report. The dispatch arrives on tick 13. A fast return permits discovery in person. New information stays off the travelling ledger until it reaches the player.",
+    "Four agreements are reviewed, cancelled and signed in different runs. Fitting restores the same shift. The first six units sold for $30. The repair note collected $7, leaving $69 due. Other runs record the inspection, club deduction and third tithe.",
+    "After the first sale, Shaw can take charge of small bills. The appointed and vacant routes show a settled belt and an escalation. Cash notes can be retired without violating the reserve. The well accepts only shipment proceeds.",
+    "The host tests exercised every 16-bit parameter set, 256 first deductions and 2,048 matched 500-tick projections. Each projected claim was settled or affordable above reserve. The same tests passed under AddressSanitizer and UndefinedBehaviorSanitizer.",
+    "Chromium ran the standalone HTML bytes with networking disabled and both keyboard and touch input. All five portraits, five distinct moving street frames, the broken and running lift orders, the fitting charge and ledger controls agreed with the PyBoy references at RGB555 precision. The exact regions and digests are in offline.json."
+  ],
+  "original_mine": {
+    "result": "pass",
+    "release_unchanged_sha256": "bf573055ddc419e936ced9e4620ebae33ea2172a2ef222be44f3e7c70334524e",
+    "clean_linux_sha256": "1fb1201ae4b3fb403daf2e9e52c52f8f3f00d85e5125518d6aed56b265ef9e7d",
+    "production_line_coverage_percent": 97.8,
+    "production_branch_coverage_percent": 90.24,
+    "negative_checks": 11,
+    "note": "The existing production coverage gate applies to the ordinary mine. The House target has its own tests. Both Linux builds of the ordinary game reproduced the same bytes. The previously qualified binary in the repository remains unchanged.",
+    "preview_regression": {
+      "javascript_tests_passed": 27,
+      "python_tests_passed": 14,
+      "local_package": "With both targets present in a separate working copy, the normal Sites packager selected the byte-identical qualified mine cartridge. No publication took place."
+    }
+  },
+  "limits": [
+    "A single mine, one generated view of Saint Orra per seed, one outstanding agreement and one appointment. No persistent save or wider campaign.",
+    "Per-frame stack samples cannot exclude shorter peaks. No physical Chromatic test, Mac browser test, public release or Sites change.",
+    "The terms and cast are provisional. The balance table covers two opening policies and does not establish overall game balance."
+  ],
+  "offline_package": {
+    "file": "Undertaking-first-journey.zip",
+    "bytes": 456250,
+    "sha256": "02bac90e042764bb4965cae99288825e1e155c708a3262342b39f5d5e43a4eda"
+  }
+}
