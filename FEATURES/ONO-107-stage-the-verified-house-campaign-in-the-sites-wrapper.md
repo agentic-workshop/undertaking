@@ -1,6 +1,6 @@
 # ONO-107 Stage the verified House campaign in the Sites wrapper
 
-Status: in_progress
+Status: completed
 Priority: P2
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -44,4 +44,4 @@ Exercise the ordinary and opt-in builds in isolation. Check digest mismatches be
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/site/ONO-107.json

@@ -1,0 +1,40 @@
+{
+  "feature": "ONO-107",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "49da9ceb",
+  "build": "undertaking-site@49da9ceb",
+  "scope": [
+    "ONO-107"
+  ],
+  "base_build": "undertaking-codex@49da9ceb",
+  "implementation_commit": "bb65049b825769e45c6ebe2858104d4fa28c5e61",
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "html_sha256": "47000a20d266482bd3408e181fe34d7d3488cbca29da4840979604435a8fc270",
+  "evidence": [
+    "site/README.md",
+    "site/scripts/package-undertaking.py",
+    "mine/house/pack.mjs",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/kit.json",
+    "acceptance/undertaking-campaign/site/README.md",
+    "acceptance/undertaking-campaign/site/staging.py",
+    "acceptance/undertaking-campaign/site/staging.json",
+    "acceptance/undertaking-campaign/site/archive.json",
+    "acceptance/undertaking-campaign/site/browser.py",
+    "acceptance/undertaking-campaign/site/native.py",
+    "acceptance/undertaking-campaign/site/results/browser.json",
+    "acceptance/undertaking-campaign/site/results/codex.png",
+    "acceptance/undertaking-campaign/site/results/export.png"
+  ],
+  "observations": [
+    "Built both Sites targets in separate checkouts. Node 22.13.0 and 24.22.3 produced the reviewed player and cartridge. The default stage matched its predecessor for all files.",
+    "The packager rejected drift in either source and rejected an explicit ROM override. The previous valid stage survived each rejection.",
+    "The production worker on loopback redirected to the local player despite a request to track main. All four visits returned the icon. Chromium recorded no outside requests or page errors.",
+    "21 keyboard inputs reproduced all 11 reader LCDs with zero frame offset. The title reader exited without creating a save.",
+    "A separate browser profile resumed shift 9, saved shift 10 and reopened the journal. PyBoy read the browser save and reproduced all 8192 bytes of the second export. Both resumed screens matched."
+  ],
+  "limitations": [
+    "The worker ran locally. No hosted Site, access settings or publishing workflow was changed.",
+    "Physical display and cartridge power-off retention still require hardware."
+  ]
+}
