@@ -2,6 +2,23 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Saint Orra and the Reach
+
+On 13 December 2026 JC requested a procedural city, visible neighbourhood control, a scrollable region, player-built railways and contextual lessons. The next cartridge builds on the illustrated Codex. The [design](PRD.md#saint-orra-and-the-reach) and [memory plan](ARCHITECTURE.md#street-and-railway-surveys) keep both editions compatible on import.
+
+| Packet | Work |
+| --- | --- |
+| [ONO-108](FEATURES/ONO-108-survey-the-extended-reach-and-preserve-old-deeds.md) | Survey the extended Reach and preserve old deeds. |
+| [ONO-109](FEATURES/ONO-109-shape-saint-orra-by-deed-and-district.md) | Shape Saint Orra by deed and district. |
+| [ONO-110](FEATURES/ONO-110-engrave-streets-and-contiguous-house-influence.md) | Engrave streets and contiguous House influence. |
+| [ONO-111](FEATURES/ONO-111-commission-railways-across-the-reach.md) | Commission railways across the Reach. |
+| [ONO-112](FEATURES/ONO-112-draw-the-scrolling-hex-railway-atlas.md) | Draw the scrolling hex railway atlas. |
+| [ONO-113](FEATURES/ONO-113-guide-the-first-deed-through-play.md) | Guide the first deed through play. |
+| [ONO-114](FEATURES/ONO-114-extend-controller-replays-for-the-reach.md) | Extend controller replays for the Reach. |
+| [ONO-115](FEATURES/ONO-115-open-the-countryside-to-new-enterprises.md) | Open the countryside to new enterprises. |
+| [ONO-116](FEATURES/ONO-116-teach-the-city-and-railways-in-the-house-books.md) | Teach the city and railways in the House books. |
+| [ONO-117](FEATURES/ONO-117-qualify-the-reach-on-cartridge-and-in-the-player.md) | Qualify the Reach on cartridge and in the player. |
+
 ## The House campaign
 
 [`undertaking-campaign@d000a433`](acceptance/undertaking-campaign/ONO-057.json) extends ONO-056. JC requested a parallel campaign build on 12 December 2026. ONO-057 reviews 34 parallel packets, integrates the changes and qualifies one ROM plus a temporary-bookmark variant. The review includes the new opening, paged books, credit checks and machine sockets. The original cartridge, the first-journey playtest and the hosted observer keep their own build identities. [Campaign gate](gates/UNDERTAKING-CAMPAIGN.md) · [How to play](mine/campaign/README.md)

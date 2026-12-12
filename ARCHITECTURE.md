@@ -4,6 +4,15 @@
 
 **2026-12-10 · Accepted by JC.** Notespike owns project design, architecture, build scope and acceptance. The [local wiki](llm-wiki/wiki/index.md) owns reusable ModRetro development knowledge. This keeps the case for a technical option available across games while giving the selected solution one project record.
 
+## Street and railway surveys
+
+**13 December 2026 · ONO-108 through ONO-117.** JC set the goals of growing urban influence, building transport networks and learning in play. Codex chose the following implementation for qualification on the [Reach build](FEATURE_DECOMPOSITION.md#saint-orra-and-the-reach).
+
+* Keep the original 35 addresses as an inset in a 17 × 13 odd-row hex chart. The outer ring and the 13 × 11 town are deterministic functions of the deed. Looking at either must consume no economic random numbers. Both detailed and overview lenses share a cursor. Resolve coordinates and territory through the same functions in the paint and action paths.
+* Twenty stations have 190 possible unordered pairs. A 24-byte bit set records the choices. Derive fares, connections and service from the track actually commissioned. A crossing alone creates no interchange. Stations anchor passenger routes and new commercial undertakings. District frontages affect the value of the next block and contribute to the ward books.
+* Extend the 912-byte packed version 4 Realm by 94 bytes. The first 1,024 bytes of each WRAM bank are mirrored while operating remote pits. Keep the book and mine overlays at $D400 and move the Codex trail to $DC40 in the book bank only. The stack must stay at or above $DC80. Two alternating checksummed slots still fit in 8 KiB. Version 5 can read and extend a version 4 game. A new save targets the opposite slot.
+* The cartridge grows from 64 to 128 banks, within the supplied 4 MiB limit. Keep every new handler banked and the offline player on the identical cartridge. Use [the hardware notes](references/undertaking/codex-cartridge.md) and a distinct device pass before claiming physical confirmation.
+
 ## Staging the campaign for Sites
 
 **12 December 2026 · [ONO-107](FEATURES/ONO-107-stage-the-verified-house-campaign-in-the-sites-wrapper.md).** JC requested one game codebase for cartridge and browser. Codex implemented a separate build command for the existing Sites wrapper. It uses the same [Binjgb packer](mine/house/pack.mjs) as local play, pinned to [the reviewed kit](acceptance/undertaking-codex/release/49da9ceb/checks/kit.json). The release digest ensures that a stray developer build cannot enter the staged campaign. The worker serves its own player, without following a publication pointer to a different game. The default single-mine workflow retains the telemetry and main-tracking path. [Local staging and browser tests](acceptance/undertaking-campaign/site/README.md) cover the separation. Publication and the audience remain separate decisions.

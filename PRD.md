@@ -18,6 +18,14 @@ Attention has a location. The player can take command at one holding. The others
 
 Keep the technology tree, basic rules and routes to essential services learnable across runs. Vary workable geology, urban form, markets, industry, personnel and control through the seed. Starting advancement is a separate setting. On a 4 MiB cartridge, use bounded entities and conditional events for the other powers. One hidden Sleeper shapes the dominant economy. Prosperity brings the awakening, while opposition, alliance or pacts with a rival change how it comes about.
 
+## Saint Orra and the Reach
+
+**Requested by JC on 13 December 2026.** The street you choose and the shape of your railway should change the fortunes of the House. Saint Orra must be a city in its own right. Give every deed a street plan, districts with rival interests and room for the visible growth of a commercial empire. The player should be able to point at the edge of their influence, identify the next useful block and weigh its purchase against investment elsewhere. Keep core institutions available in every town.
+
+Extend the chart beyond the first workings. Let players explore the new sites, quote a line between two stations, build branches and change how passengers, mail and goods travel. A small House can still walk the old roads. The owner of a railway can turn a remote opportunity into a continuing source of value. Keep the work and its effects visible at handheld size.
+
+A guided deed should teach one idea at the point of use, tell the player why it matters and leave a clear next move. Reading should cost neither time nor money. A returning owner can play unguided. For implementation and tests see [the Reach packets](FEATURE_DECOMPOSITION.md#saint-orra-and-the-reach).
+
 ## Campaign playtest
 
 **2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.

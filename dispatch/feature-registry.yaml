@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-12T15:29:08.915433449Z
+updated_at: 2026-12-12T23:53:59.781270382Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -3730,5 +3730,315 @@ features:
   status_source: feature complete
   status_reviewer: Codex / integration
   lane: player
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-108
+  title: Survey the extended Reach and preserve old deeds
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-integration
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/
+  - acceptance/undertaking-codex/
+  - mine/src/
+  - references/undertaking/
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-108-survey-the-extended-reach-and-preserve-old-deeds.md
+  feature_packet_path: FEATURES/ONO-108-survey-the-extended-reach-and-preserve-old-deeds.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: integration
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-109
+  title: Shape Saint Orra by deed and district
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-town
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/streets.c
+  - mine/campaign/streets.h
+  - mine/campaign/streets_test.c
+  - mine/campaign/blocks.c
+  - mine/campaign/borough.c
+  - mine/campaign/council.c
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-109-shape-saint-orra-by-deed-and-district.md
+  feature_packet_path: FEATURES/ONO-109-shape-saint-orra-by-deed-and-district.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: town
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-110
+  title: Engrave streets and contiguous House influence
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-town-art
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/cityscape.c
+  - mine/campaign/cityscape.h
+  - mine/campaign/scenery/city*
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-110-engrave-streets-and-contiguous-house-influence.md
+  feature_packet_path: FEATURES/ONO-110-engrave-streets-and-contiguous-house-influence.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: town_art
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-111
+  title: Commission railways across the Reach
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-rail
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/rail*.c
+  - mine/campaign/rail.h
+  - mine/campaign/lines.c
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-111-commission-railways-across-the-reach.md
+  feature_packet_path: FEATURES/ONO-111-commission-railways-across-the-reach.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: rail
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-112
+  title: Draw the scrolling hex railway atlas
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-rail-art
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/atlas*.c
+  - mine/campaign/atlas.h
+  - mine/campaign/scenery/atlas*
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-112-draw-the-scrolling-hex-railway-atlas.md
+  feature_packet_path: FEATURES/ONO-112-draw-the-scrolling-hex-railway-atlas.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: rail_art
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-113
+  title: Guide the first deed through play
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-tutorial
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/tutor*
+  - mine/campaign/desk.c
+  - mine/house/screen.c
+  - mine/house/story.c
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-113-guide-the-first-deed-through-play.md
+  feature_packet_path: FEATURES/ONO-113-guide-the-first-deed-through-play.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: tutorial
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-114
+  title: Extend controller replays for the Reach
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-replay
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/*test.py
+  - mine/campaign/qualify.py
+  - acceptance/undertaking-campaign/
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-114-extend-controller-replays-for-the-reach.md
+  feature_packet_path: FEATURES/ONO-114-extend-controller-replays-for-the-reach.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: replay
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-115
+  title: Open the countryside to new enterprises
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-country
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/reach.*
+  - mine/campaign/frontier*.c
+  - mine/campaign/range.c
+  - mine/campaign/land.c
+  - mine/campaign/reach_test.c
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-115-open-the-countryside-to-new-enterprises.md
+  feature_packet_path: FEATURES/ONO-115-open-the-countryside-to-new-enterprises.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: country
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-116
+  title: Teach the city and railways in the House books
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-reader
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/codex/
+  - mine/campaign/primer.c
+  - mine/campaign/primer.h
+  - mine/campaign/primer_test.inc
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-116-teach-the-city-and-railways-in-the-house-books.md
+  feature_packet_path: FEATURES/ONO-116-teach-the-city-and-railways-in-the-house-books.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: reader
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-117
+  title: Qualify the Reach on cartridge and in the player
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: reach-qualification
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/
+  - mine/house/pack.mjs
+  - site/
+  - acceptance/undertaking-campaign/
+  - acceptance/undertaking-codex/
+  - acceptance/undertaking-reach/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-117-qualify-the-reach-on-cartridge-and-in-the-player.md
+  feature_packet_path: FEATURES/ONO-117-qualify-the-reach-on-cartridge-and-in-the-player.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: qualification
   pillar: undertaking-campaign
   program: project-ono-sendai
