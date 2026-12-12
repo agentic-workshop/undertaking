@@ -36,6 +36,12 @@
 | [ONO-098](FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md) | Price repeat lending from the last signed accounts. |
 | [ONO-099](FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md) | Show the true cost and return to the corrected order. |
 | [ONO-100](FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md) | Carry a signed campaign between playtest builds. |
+| [ONO-101](FEATURES/ONO-101-let-the-first-shift-run-before-the-drum-bursts.md) | Let the first shift run before the drum bursts. |
+| [ONO-102](FEATURES/ONO-102-turn-the-pages-of-the-house-ledgers.md) | Turn the pages of the House ledgers. |
+| [ONO-103](FEATURES/ONO-103-define-the-goods-and-the-currencies-of-power.md) | Define the goods and the currencies of power. |
+| [ONO-104](FEATURES/ONO-104-trace-the-seven-goods-through-a-living-machine.md) | Trace the seven goods through a living machine. |
+| [ONO-105](FEATURES/ONO-105-install-working-upgrades-in-refinery-and-factory-sockets.md) | Install working upgrades in refinery and factory sockets. |
+| [ONO-106](FEATURES/ONO-106-play-the-workshop-and-credit-changes-to-the-end.md) | Play the workshop and credit changes to the end. |
 | [ONO-057](FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md) | Integrate the three operating pits, regional chart, growing city, credit, staged mail, politics, endgame, save format and both native mine lenses. |
 
 ## Illustrated field Codex
