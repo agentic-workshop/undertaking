@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-12T15:07:44.322956473Z
+updated_at: 2026-12-12T15:12:57.8447131Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -3699,5 +3699,35 @@ features:
   status_source: feature complete
   status_reviewer: Codex / balance
   lane: workshop
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-107
+  title: Stage the verified House campaign in the Sites wrapper
+  status: in_progress
+  priority: P2
+  depends_on:
+  - ONO-096
+  blocks: []
+  owner_surface: campaign-player
+  read_scope:
+  - mine/
+  - acceptance/undertaking-codex/
+  - site/
+  write_scope:
+  - mine/house/pack.mjs
+  - site/
+  - acceptance/undertaking-campaign/site/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-107-stage-the-verified-house-campaign-in-the-sites-wrapper.md
+  feature_packet_path: FEATURES/ONO-107-stage-the-verified-house-campaign-in-the-sites-wrapper.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: player
   pillar: undertaking-campaign
   program: project-ono-sendai

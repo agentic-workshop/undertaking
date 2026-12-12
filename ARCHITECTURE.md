@@ -4,6 +4,10 @@
 
 **2026-12-10 · Accepted by JC.** Notespike owns project design, architecture, build scope and acceptance. The [local wiki](llm-wiki/wiki/index.md) owns reusable ModRetro development knowledge. This keeps the case for a technical option available across games while giving the selected solution one project record.
 
+## Staging the campaign for Sites
+
+**12 December 2026 · [ONO-107](FEATURES/ONO-107-stage-the-verified-house-campaign-in-the-sites-wrapper.md).** JC requested one game codebase for cartridge and browser. Codex implemented a separate build command for the existing Sites wrapper. It uses the same [Binjgb packer](mine/house/pack.mjs) as local play, pinned to [the reviewed kit](acceptance/undertaking-codex/release/49da9ceb/checks/kit.json). The release digest ensures that a stray developer build cannot enter the staged campaign. The worker serves its own player, without following a publication pointer to a different game. The default single-mine workflow retains the telemetry and main-tracking path. [Local staging and browser tests](acceptance/undertaking-campaign/site/README.md) cover the separation. Publication and the audience remain separate decisions.
+
 ## Illustrated field Codex
 
 **12 December 2026 · ONO-083 through ONO-096.** JC asked for linked subject menus, illustrated explanations and a consistent way back to play. Codex implemented the following decisions for the [reader gate](gates/UNDERTAKING-CODEX.md). Physical reading on Player 01 remains ONO-097.

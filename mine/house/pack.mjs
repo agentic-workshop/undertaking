@@ -4,12 +4,17 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-const campaign=process.argv.includes('--campaign');
+import {parseArgs} from 'node:util';
+const {values:{campaign,input,output}}=parseArgs({options:{
+  campaign:{type:'boolean'}, input:{type:'string'}, output:{type:'string'}
+}});
+if ((input===undefined)!==(output===undefined))
+  throw Error('Specify --input and --output together');
 const out=campaign?'build/campaign':'build/house';
 const emulator='../SignalLostResearchStation/build/web/js';
-const rom=readFileSync(join(out,campaign?'undertaking.gbc':'undertaking-house.gbc'));
+const rom=readFileSync(input??join(out,campaign?'undertaking.gbc':'undertaking-house.gbc'));
 const sha=createHash('sha256').update(rom).digest('hex');
-const file=join(out,'Undertaking.html');
+const file=output??join(out,'Undertaking.html');
 let packed=readFileSync(campaign?'campaign/player.html':'house/player.html','utf8')
   .replace('/* RUNTIME */',()=>readFileSync(join(emulator,'binjgb.js'),'utf8'))
   .replace('/* LICENSE */',()=>readFileSync(join(emulator,'README.md'),'utf8'))

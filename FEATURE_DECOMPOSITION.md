@@ -68,6 +68,10 @@ The catalogue, pad model, typography, mine specimens and House illustrations pro
 | [ONO-096](FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) | Qualify and package the illustrated Codex. | ONO-057, ONO-095 |
 | [ONO-097](FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md) | Read the Codex on a physical Chromatic. | ONO-096 |
 
+## Campaign on the web
+
+[ONO-107](FEATURES/ONO-107-stage-the-verified-house-campaign-in-the-sites-wrapper.md) stages the reviewed cartridge with the existing offline player inside the Sites wrapper. The choice is explicit. The single-mine build and publication workflow retain their current defaults. This local packaging check depends on ONO-096 and leaves the handheld test independent.
+
 ## The first journey to town
 
 [ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) builds on the [mine and zoom work](#undertaking-zoom-build) through ONO-052. Its separate `house` target joins the working lift to a seeded city view, conversations, delayed reports and four financing terms. The creditor collects from the existing truck sales. A later boiler fault tests a first appointment. The [guide](mine/house/README.md) and [receipt](acceptance/undertaking-house/ONO-056.json) cover this playtest. The regular cartridge, hosted player and physical device gate retain their existing release identities.
