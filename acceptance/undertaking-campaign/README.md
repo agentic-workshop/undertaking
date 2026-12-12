@@ -1,5 +1,7 @@
 # Undertaking · Chromatic playtests
 
+**[Get the illustrated cartridge 49da9ceb](../undertaking-codex/README.md)** for the current campaign, illustrated Field Codex, save compatibility results and physical test sheet.
+
 **[Get the revised cartridge d000a433](editions/d000a433/README.md)** for the first-shift accident, mandatory advance, paged ledgers, recipe map and working sockets. The original test below retains its own ROM and checks.
 
 ## First checkpoint 0e8d9167

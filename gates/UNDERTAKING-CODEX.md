@@ -1,6 +1,21 @@
 # UNDERTAKING-CODEX
 
-**Planned for the illustrated Field Codex.** [ONO-096](../FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) reviews a linked cartridge with ONO-083 through ONO-095. [Reader brief](../references/undertaking/codex/README.md) · [Work breakdown](../FEATURE_DECOMPOSITION.md#illustrated-field-codex)
+**Passed in emulation on 12 December 2026.** Codex reviewed [undertaking-codex@49da9ceb](../acceptance/undertaking-codex/README.md) from source `5cbb9a83f85abc8cd816f159ba1d3533cb4f0048`. [Verdict and scope](../acceptance/undertaking-codex/integration/ONO-096.json) · [Qualified files](../acceptance/undertaking-codex/release/49da9ceb/SHA256SUMS) · [Pending physical test](../acceptance/undertaking-codex/handheld/README.md)
+
+| Product | SHA-256 |
+| --- | --- |
+| Primary | `49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a` |
+| Volatile | `deb5a7cd4424524fe8dc8ead81134ea479f007ba117ae794865c9a1a24a06ba1` |
+| Symbols | `0fb714816337a02bf4de768debc59048074d5575243749854c269d6130203e0c` |
+| Player | `47000a20d266482bd3408e181fe34d7d3488cbca29da4840979604435a8fc270` |
+
+The [native replay](../acceptance/undertaking-codex/release/49da9ceb/checks/codex/book/coverage.json) followed 814 choices across all 251 public screens. It exercised six alternate passages on current and older saves. Six cold replays reproduced 314 captures. The [caller checks](../acceptance/undertaking-codex/release/49da9ceb/checks/codex/qualification.json) include an early Back press during the shutter. The [campaign tests](../acceptance/undertaking-codex/release/49da9ceb/checks/qualification.json) cover the first drum through all four endings.
+
+On PyBoy the illustrated contents appeared in 23 LCD frames versus 7 for the older guide. Returning to a paused pit took 29 frames at 1× and 42 at 3×, versus 10 and 35 previously. SameBoy reported one frame less on each return. See [current](../acceptance/undertaking-codex/release/49da9ceb/checks/cores/reader.json) and [prior](../acceptance/undertaking-codex/release/49da9ceb/checks/cores/prior.json). The deliberate interleaf protects partial updates. Native paired reader images agreed exactly. Two unsynchronized field captures on the long mine run differed in 16 and 39 moving pixels. Of 136 browser campaign comparisons two needed an adjacent frame or matching animation phase. The [release notes](../acceptance/undertaking-codex/README.md#what-was-checked) identify those cases. Hardware legibility, button feel and save retention await ONO-097. The existing Site and past checkpoints were left in place.
+
+## Reviewed scope
+
+[ONO-096](../FEATURES/ONO-096-qualify-and-package-the-illustrated-codex.md) reviews a linked cartridge with ONO-083 through ONO-095. [Reader brief](../references/undertaking/codex/README.md) · [Work breakdown](../FEATURE_DECOMPOSITION.md#illustrated-field-codex)
 
 ## Find an answer and get back
 

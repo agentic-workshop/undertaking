@@ -1,0 +1,701 @@
+{
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "symbols_sha256": "0fb714816337a02bf4de768debc59048074d5575243749854c269d6130203e0c",
+  "manifest_sha256": "bffadad2988198ecfee5a3fb091609a7380a1022f14a58a9e730bf2d3c45eb66",
+  "boot_sha256": "01a7f5653241af177ab16959231121745cc25915b10cd6773dfe68d7a6b67cdb",
+  "sameboy_version": "1.0.5 CGB-E",
+  "pyboy_version": "2.9.0",
+  "pyboy": {
+    "boot_frame": 27,
+    "sessions": [
+      {
+        "quiet_frames": 413,
+        "quiet_peak": 0,
+        "opening_peak": 7,
+        "last_tail_frame": 2,
+        "title_peak": 5,
+        "to_matching_title": 10
+      },
+      {
+        "quiet_frames": 383,
+        "quiet_peak": 0,
+        "opening_peak": 3,
+        "last_tail_frame": 1,
+        "title_peak": 13,
+        "to_matching_title": 12
+      }
+    ],
+    "screens": {
+      "title": {
+        "frame": 30,
+        "sha256": "e10a957d2c0a2cfdd06b61273c598f141d41193c4c9d045f0c083d32b07506b6"
+      },
+      "selected": {
+        "frame": 37,
+        "sha256": "079fa38083504224715918075bb51c4e529da3b20a981ac23be4535d9fe4df6c"
+      },
+      "contents": {
+        "frame": 126,
+        "sha256": "2a88a6584907f77c40db17f985e281c5836a009eea97d536f1a5f50904b3bc55",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "freight": {
+        "frame": 172,
+        "sha256": "82d331eea68efda3322ded5ca001d36707c2f0c6b974c9acaf21bf7a67fc7ecf",
+        "topic": "freight",
+        "leaf": 0,
+        "row": 0,
+        "depth": 1,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "route": {
+        "frame": 195,
+        "sha256": "6fe4c13e8e16be347edc641ef7a951695bf8e798bb24880a83958a1efe7bebad",
+        "topic": "ore_route",
+        "leaf": 0,
+        "row": 0,
+        "depth": 2,
+        "plate": "ROUTE",
+        "art": "RAIL"
+      },
+      "stalled": {
+        "frame": 227,
+        "sha256": "5eedb9f937022a127ce991a3bd11696db99078e4f05c56026260d2e6cc228261",
+        "topic": "stalled_loads",
+        "leaf": 0,
+        "row": 0,
+        "depth": 3,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "cage": {
+        "frame": 247,
+        "sha256": "3bf52aef5453c6b76db7587eb0610880a7cdf1ffe68f31c2120ee7a42efe41de",
+        "topic": "lift",
+        "leaf": 0,
+        "row": 0,
+        "depth": 4,
+        "plate": "CAGE",
+        "art": "PIT"
+      },
+      "retraced": {
+        "frame": 271,
+        "sha256": "5eedb9f937022a127ce991a3bd11696db99078e4f05c56026260d2e6cc228261",
+        "topic": "stalled_loads",
+        "leaf": 0,
+        "row": 0,
+        "depth": 3,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "cart": {
+        "frame": 313,
+        "sha256": "fbf97890f01090bfa10919e2c3a0fed127565dc567e54456c7c2eeccbe14f155",
+        "topic": "cart",
+        "leaf": 0,
+        "row": 0,
+        "depth": 4,
+        "plate": "CART",
+        "art": "RAIL"
+      },
+      "drill": {
+        "frame": 332,
+        "sha256": "49224935bb2dee5448ea8099ed51f5b94f57e9ea7d3c354f3896411e36d905d9",
+        "topic": "drill",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "DRILL",
+        "art": "PIT"
+      },
+      "drill-turn": {
+        "frame": 348,
+        "sha256": "fad7dd86303234df8eb573fc62b946e84f1eb3decfbda051a2e0cac8f966d3e6",
+        "topic": "drill",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "DRILL",
+        "art": "PIT"
+      },
+      "inez": {
+        "frame": 435,
+        "sha256": "76d80ebf7e3d0f9983934777beebf21e679079743cf333621944a01b888f2aac",
+        "topic": "steward",
+        "leaf": 0,
+        "row": 0,
+        "depth": 8,
+        "plate": "NONE",
+        "art": "RIDER"
+      },
+      "train": {
+        "frame": 539,
+        "sha256": "6b9d62354229f239d8b05cfcccfbd224a7791d3d0b5c42db43922ab60ab18c5c",
+        "topic": "travel_time",
+        "leaf": 0,
+        "row": 0,
+        "depth": 11,
+        "plate": "TRAIN",
+        "art": "EXPRESS"
+      },
+      "after-start": {
+        "frame": 552,
+        "sha256": "079fa38083504224715918075bb51c4e529da3b20a981ac23be4535d9fe4df6c"
+      },
+      "again": {
+        "frame": 689,
+        "sha256": "2a88a6584907f77c40db17f985e281c5836a009eea97d536f1a5f50904b3bc55",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "statement": {
+        "frame": 885,
+        "sha256": "de6e29ca728e597d642577096a7fb9303e2196b0f7444b9abd38faf409290ab0",
+        "topic": "statements",
+        "leaf": 1,
+        "row": 0,
+        "depth": 4,
+        "plate": "NONE",
+        "art": "NONE"
+      },
+      "relay": {
+        "frame": 960,
+        "sha256": "3122e84996b9592ea348eed078d9033988b4dc14076395fe736a2ce09400b860",
+        "topic": "relay",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "symptom": {
+        "frame": 1032,
+        "sha256": "b8a3c4c778809eec9d4a0600d746838c565e19f10a3f173fe8ffc9f54544ff78",
+        "topic": "index_MNO",
+        "leaf": 2,
+        "row": 6,
+        "depth": 2,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "after-back": {
+        "frame": 1087,
+        "sha256": "079fa38083504224715918075bb51c4e529da3b20a981ac23be4535d9fe4df6c"
+      },
+      "paused-1x": {
+        "frame": 1255,
+        "sha256": "41d663bf4c46cb90e3457d99cf9dccaa4c05df1b470e95e3a7ca734d125ddd2d"
+      },
+      "reader-1x": {
+        "frame": 1283,
+        "sha256": "2a88a6584907f77c40db17f985e281c5836a009eea97d536f1a5f50904b3bc55",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "back-1x": {
+        "frame": 1315,
+        "sha256": "41d663bf4c46cb90e3457d99cf9dccaa4c05df1b470e95e3a7ca734d125ddd2d"
+      },
+      "paused-3x": {
+        "frame": 1342,
+        "sha256": "48467dbf09abec6c518c6daa37544f7976346d3ab36698391c8fd001acd7341f"
+      },
+      "reader-3x": {
+        "frame": 1370,
+        "sha256": "2a88a6584907f77c40db17f985e281c5836a009eea97d536f1a5f50904b3bc55",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "back-3x": {
+        "frame": 1415,
+        "sha256": "48467dbf09abec6c518c6daa37544f7976346d3ab36698391c8fd001acd7341f"
+      }
+    },
+    "lcd_disabled": [],
+    "uniform": [],
+    "mine": [
+      {
+        "sha256": "46ec7677920654f5998176435dc7d6733275b7941e272aa7833d1ba5473db5d5",
+        "scale": 1,
+        "return_frames": 29
+      },
+      {
+        "sha256": "55357e3101e650123c44d5ff44c9bc65eb50f677432cd8e0b1ea1308e41900f6",
+        "scale": 3,
+        "return_frames": 42
+      }
+    ],
+    "frames": 1415,
+    "max_visible_oam": 31,
+    "max_sprites_per_line": 10,
+    "sampled_low_sp": "0xdea8"
+  },
+  "sameboy": {
+    "boot_frame": 28,
+    "sessions": [
+      {
+        "quiet_frames": 413,
+        "quiet_peak": 1,
+        "opening_peak": 9677,
+        "last_tail_frame": 6,
+        "title_peak": 11546,
+        "to_matching_title": 9,
+        "book": {
+          "vram_writes": 93224,
+          "palette_writes": 1432,
+          "direct_oam": 0,
+          "dma": 290,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 403432,
+          "clipped": 0,
+          "apu_writes": 1,
+          "power_down": 0,
+          "triggers": 0
+        },
+        "return_to_title": {
+          "vram_writes": 5273,
+          "palette_writes": 64,
+          "direct_oam": 0,
+          "dma": 60,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 48219,
+          "clipped": 0,
+          "apu_writes": 21,
+          "power_down": 0,
+          "triggers": 5
+        }
+      },
+      {
+        "quiet_frames": 383,
+        "quiet_peak": 1,
+        "opening_peak": 11149,
+        "last_tail_frame": 6,
+        "title_peak": 11466,
+        "to_matching_title": 11,
+        "book": {
+          "vram_writes": 90120,
+          "palette_writes": 1096,
+          "direct_oam": 0,
+          "dma": 223,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 379323,
+          "clipped": 0,
+          "apu_writes": 1,
+          "power_down": 0,
+          "triggers": 0
+        },
+        "return_to_title": {
+          "vram_writes": 5273,
+          "palette_writes": 64,
+          "direct_oam": 0,
+          "dma": 62,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 49826,
+          "clipped": 0,
+          "apu_writes": 12,
+          "power_down": 0,
+          "triggers": 3
+        }
+      }
+    ],
+    "screens": {
+      "title": {
+        "frame": 31,
+        "sha256": "a63e94d8fe97c1dcf807838c23af4421d6a06fb69e99b6a33efd4b852d48aa82"
+      },
+      "selected": {
+        "frame": 38,
+        "sha256": "98170b290564b20c8099bf5dd49ef229835bb93648871d9fb8825066c04ab5d4"
+      },
+      "contents": {
+        "frame": 127,
+        "sha256": "13c6a5c7f34f66737d35b18151db666ed287503942c8e8ae18bf7f7a98e80b23",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "freight": {
+        "frame": 173,
+        "sha256": "9994591bbf253b644f13fa7c428fdf4715a9e0fa899a0c09c6138e036dd62775",
+        "topic": "freight",
+        "leaf": 0,
+        "row": 0,
+        "depth": 1,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "route": {
+        "frame": 196,
+        "sha256": "ee63fa45c9e23617ec27fa9e8f142270b91a09b8f6bd8ec449d673e6adcefc37",
+        "topic": "ore_route",
+        "leaf": 0,
+        "row": 0,
+        "depth": 2,
+        "plate": "ROUTE",
+        "art": "RAIL"
+      },
+      "stalled": {
+        "frame": 228,
+        "sha256": "175a785ccd9409ab409850dad49a92b4f07a023c673cd437fb4f72263f03b5e9",
+        "topic": "stalled_loads",
+        "leaf": 0,
+        "row": 0,
+        "depth": 3,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "cage": {
+        "frame": 248,
+        "sha256": "95a5f715ee74a53e948ad840600ef26ea76d189b6e0fd2d26f37c70e04198047",
+        "topic": "lift",
+        "leaf": 0,
+        "row": 0,
+        "depth": 4,
+        "plate": "CAGE",
+        "art": "PIT"
+      },
+      "retraced": {
+        "frame": 272,
+        "sha256": "175a785ccd9409ab409850dad49a92b4f07a023c673cd437fb4f72263f03b5e9",
+        "topic": "stalled_loads",
+        "leaf": 0,
+        "row": 0,
+        "depth": 3,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "cart": {
+        "frame": 314,
+        "sha256": "c679256ddc65483fd1dfe6ad6b257841cffc8758e5d5c440f71dcfcf70e14271",
+        "topic": "cart",
+        "leaf": 0,
+        "row": 0,
+        "depth": 4,
+        "plate": "CART",
+        "art": "RAIL"
+      },
+      "drill": {
+        "frame": 333,
+        "sha256": "48b720368b07852d11f5640ac003073d348f33090bcaccb7b97bbb12174c1be7",
+        "topic": "drill",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "DRILL",
+        "art": "PIT"
+      },
+      "drill-turn": {
+        "frame": 349,
+        "sha256": "a36f01ea3dd727dd196af9ade978623a40147b4ebade56c7e77b444fb9f2035e",
+        "topic": "drill",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "DRILL",
+        "art": "PIT"
+      },
+      "inez": {
+        "frame": 436,
+        "sha256": "1deed4e7ca793009b8fa585591b53e3b0451db29ce88289a5abe1bbf8349b9ee",
+        "topic": "steward",
+        "leaf": 0,
+        "row": 0,
+        "depth": 8,
+        "plate": "NONE",
+        "art": "RIDER"
+      },
+      "train": {
+        "frame": 540,
+        "sha256": "d2eef297f93841d89a18be8855161e0261d1b197573171457e9819827185e916",
+        "topic": "travel_time",
+        "leaf": 0,
+        "row": 0,
+        "depth": 11,
+        "plate": "TRAIN",
+        "art": "EXPRESS"
+      },
+      "after-start": {
+        "frame": 552,
+        "sha256": "98170b290564b20c8099bf5dd49ef229835bb93648871d9fb8825066c04ab5d4"
+      },
+      "again": {
+        "frame": 689,
+        "sha256": "13c6a5c7f34f66737d35b18151db666ed287503942c8e8ae18bf7f7a98e80b23",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "statement": {
+        "frame": 885,
+        "sha256": "9944606100ffd4f868894f317ba6672396cf11906079782fb29655f1f71a5b10",
+        "topic": "statements",
+        "leaf": 1,
+        "row": 0,
+        "depth": 4,
+        "plate": "NONE",
+        "art": "NONE"
+      },
+      "relay": {
+        "frame": 960,
+        "sha256": "ee32842a6436c2c85be87d922595911f4d261e4b19ca21965626d8ae51309b6a",
+        "topic": "relay",
+        "leaf": 0,
+        "row": 0,
+        "depth": 5,
+        "plate": "NONE",
+        "art": "RAIL"
+      },
+      "symptom": {
+        "frame": 1032,
+        "sha256": "cbd15c1b50aa07046e6c6308ad831174de53f288d2cb64a704d0742115d8a8d7",
+        "topic": "index_MNO",
+        "leaf": 2,
+        "row": 6,
+        "depth": 2,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "after-back": {
+        "frame": 1086,
+        "sha256": "98170b290564b20c8099bf5dd49ef229835bb93648871d9fb8825066c04ab5d4"
+      },
+      "paused-1x": {
+        "frame": 1252,
+        "sha256": "f3a8b5e36dcf6917060d1053699fd731b5ae70142af3ac98175c3bfb98cd91d4"
+      },
+      "reader-1x": {
+        "frame": 1280,
+        "sha256": "13c6a5c7f34f66737d35b18151db666ed287503942c8e8ae18bf7f7a98e80b23",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "back-1x": {
+        "frame": 1311,
+        "sha256": "f3a8b5e36dcf6917060d1053699fd731b5ae70142af3ac98175c3bfb98cd91d4"
+      },
+      "paused-3x": {
+        "frame": 1337,
+        "sha256": "f7526618b58d10d57b0f4ef2c7354353c4584aafedb25c95039d894f3cd16fbd"
+      },
+      "reader-3x": {
+        "frame": 1365,
+        "sha256": "13c6a5c7f34f66737d35b18151db666ed287503942c8e8ae18bf7f7a98e80b23",
+        "topic": "contents",
+        "leaf": 0,
+        "row": 0,
+        "depth": 0,
+        "plate": "NONE",
+        "art": "PAPER"
+      },
+      "back-3x": {
+        "frame": 1409,
+        "sha256": "f7526618b58d10d57b0f4ef2c7354353c4584aafedb25c95039d894f3cd16fbd"
+      }
+    },
+    "lcd_disabled": [],
+    "uniform": [],
+    "title_and_reader": {
+      "vram_writes": 193898,
+      "palette_writes": 2656,
+      "direct_oam": 0,
+      "dma": 642,
+      "blocked_vram": 0,
+      "blocked_palette": 0,
+      "blocked_oam": 0,
+      "active_dma": 0,
+      "active_scroll": 0,
+      "active_lcdc": 0,
+      "empty_obj_switches": 0,
+      "lcd_off": 0,
+      "ram_writes": 0,
+      "ram_reads": 0,
+      "samples": 886426,
+      "clipped": 0,
+      "apu_writes": 39,
+      "power_down": 0,
+      "triggers": 9
+    },
+    "mine": [
+      {
+        "sha256": "46ec7677920654f5998176435dc7d6733275b7941e272aa7833d1ba5473db5d5",
+        "scale": 1,
+        "return_frames": 28,
+        "counters": {
+          "vram_writes": 16744,
+          "palette_writes": 586,
+          "direct_oam": 0,
+          "dma": 28,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 47415,
+          "clipped": 0,
+          "apu_writes": 2,
+          "power_down": 0,
+          "triggers": 0
+        }
+      },
+      {
+        "sha256": "55357e3101e650123c44d5ff44c9bc65eb50f677432cd8e0b1ea1308e41900f6",
+        "scale": 3,
+        "return_frames": 41,
+        "counters": {
+          "vram_writes": 20888,
+          "palette_writes": 614,
+          "direct_oam": 0,
+          "dma": 28,
+          "blocked_vram": 0,
+          "blocked_palette": 0,
+          "blocked_oam": 0,
+          "active_dma": 0,
+          "active_scroll": 0,
+          "active_lcdc": 0,
+          "empty_obj_switches": 0,
+          "lcd_off": 0,
+          "ram_writes": 0,
+          "ram_reads": 0,
+          "samples": 57863,
+          "clipped": 0,
+          "apu_writes": 2,
+          "power_down": 0,
+          "triggers": 0
+        }
+      }
+    ],
+    "frames": 1409,
+    "max_visible_oam": 31,
+    "max_sprites_per_line": 10,
+    "sampled_low_sp": "0xdea8",
+    "all_frames": {
+      "frames": 1409,
+      "lowest_sp": 56979,
+      "rom_bank_max": 60,
+      "svbk_mask": 7,
+      "svbk_writes": 2492,
+      "banked_irqs": 0,
+      "vram_writes": 265462,
+      "blocked_vram": 0,
+      "palette_writes": 5072,
+      "blocked_palette": 0,
+      "ram_reads": 4,
+      "ram_writes": 0,
+      "ram_enabled": 0,
+      "double_speed": 1,
+      "samples": 1130937,
+      "peak": 11632,
+      "clipped": 0,
+      "lcd_off": 9,
+      "direct_oam": 0,
+      "blocked_oam": 0,
+      "active_scroll": 0,
+      "dma": 801,
+      "active_dma": 0,
+      "active_lcdc": 2,
+      "apu_writes": 103,
+      "power_down": 2,
+      "triggers": 18,
+      "empty_obj_switches": 2
+    }
+  },
+  "mismatched_pixels": {
+    "title": 0,
+    "selected": 0,
+    "contents": 0,
+    "freight": 0,
+    "route": 0,
+    "stalled": 0,
+    "cage": 0,
+    "retraced": 0,
+    "cart": 0,
+    "drill": 0,
+    "drill-turn": 0,
+    "inez": 0,
+    "train": 0,
+    "after-start": 0,
+    "again": 0,
+    "statement": 0,
+    "relay": 0,
+    "symptom": 0,
+    "after-back": 0,
+    "paused-1x": 0,
+    "reader-1x": 0,
+    "back-1x": 0,
+    "paused-3x": 0,
+    "reader-3x": 0,
+    "back-3x": 0
+  },
+  "buttons": 67,
+  "hold_frames": 4,
+  "pad_sha256": "ee96b0130025c13cdf70e58a3dafac1536b295c2643308ebdb2cd8ed133c9751"
+}

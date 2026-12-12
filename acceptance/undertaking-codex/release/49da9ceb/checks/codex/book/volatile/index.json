@@ -1,0 +1,566 @@
+{
+  "screens": {
+    "contents": {
+      "key": "contents",
+      "id": 0,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 0,
+      "template": "section",
+      "known": false,
+      "art": {
+        "art": "PAPER",
+        "plate": "NONE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 18,
+        "peak": 4,
+        "obj_tiles": 17,
+        "obj_palettes": 3
+      }
+    },
+    "freight": {
+      "key": "freight",
+      "id": 5,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 1,
+      "template": "section",
+      "known": false,
+      "art": {
+        "art": "RAIL",
+        "plate": "NONE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 18,
+        "peak": 4,
+        "obj_tiles": 16,
+        "obj_palettes": 4
+      }
+    },
+    "last": {
+      "key": "freight",
+      "id": 5,
+      "leaf": 1,
+      "focus": 0,
+      "depth": 1,
+      "template": "section",
+      "known": false,
+      "art": {
+        "art": "RAIL",
+        "plate": "NONE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 11,
+        "peak": 3,
+        "obj_tiles": 10,
+        "obj_palettes": 4
+      }
+    },
+    "ore-route": {
+      "key": "ore_route",
+      "id": 46,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 2,
+      "template": "specimen",
+      "known": false,
+      "art": {
+        "art": "RAIL",
+        "plate": "ROUTE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 31,
+        "peak": 9,
+        "obj_tiles": 30,
+        "obj_palettes": 5
+      }
+    },
+    "stalled": {
+      "key": "stalled_loads",
+      "id": 47,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 3,
+      "template": "article",
+      "known": false,
+      "art": {
+        "art": "RAIL",
+        "plate": "NONE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 1,
+        "peak": 1,
+        "obj_tiles": 0,
+        "obj_palettes": 1
+      }
+    },
+    "lift": {
+      "key": "lift",
+      "id": 51,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 4,
+      "template": "specimen",
+      "known": false,
+      "art": {
+        "art": "PIT",
+        "plate": "CAGE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 21,
+        "peak": 6,
+        "obj_tiles": 17,
+        "obj_palettes": 5
+      }
+    },
+    "steam": {
+      "key": "steam",
+      "id": 32,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 5,
+      "template": "specimen",
+      "known": false,
+      "art": {
+        "art": "PIT",
+        "plate": "GAUGES_BASE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 5,
+        "peak": 4,
+        "obj_tiles": 4,
+        "obj_palettes": 2
+      }
+    },
+    "lift-back": {
+      "key": "lift",
+      "id": 51,
+      "leaf": 0,
+      "focus": 1,
+      "depth": 4,
+      "template": "specimen",
+      "known": false,
+      "art": {
+        "art": "PIT",
+        "plate": "CAGE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 21,
+        "peak": 6,
+        "obj_tiles": 17,
+        "obj_palettes": 5
+      }
+    },
+    "home": {
+      "key": "contents",
+      "id": 0,
+      "leaf": 0,
+      "focus": 0,
+      "depth": 5,
+      "template": "section",
+      "known": false,
+      "art": {
+        "art": "PAPER",
+        "plate": "NONE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 18,
+        "peak": 4,
+        "obj_tiles": 17,
+        "obj_palettes": 3
+      }
+    },
+    "retraced": {
+      "key": "lift",
+      "id": 51,
+      "leaf": 0,
+      "focus": 1,
+      "depth": 4,
+      "template": "specimen",
+      "known": false,
+      "art": {
+        "art": "PIT",
+        "plate": "CAGE",
+        "mask": 0,
+        "phase": 0,
+        "objects": 21,
+        "peak": 6,
+        "obj_tiles": 17,
+        "obj_palettes": 5
+      }
+    }
+  },
+  "steps": [
+    {
+      "frame": 208,
+      "button": "a",
+      "origin": null,
+      "dest": [
+        0,
+        0,
+        0
+      ],
+      "depth": 0,
+      "changed": 5,
+      "ready": 22,
+      "displayed": 23,
+      "elapsed": 25
+    },
+    {
+      "frame": 233,
+      "button": "down",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        0,
+        1
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 240,
+      "button": "down",
+      "origin": [
+        0,
+        0,
+        1
+      ],
+      "dest": [
+        0,
+        0,
+        2
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 247,
+      "button": "down",
+      "origin": [
+        0,
+        0,
+        2
+      ],
+      "dest": [
+        0,
+        0,
+        3
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 254,
+      "button": "down",
+      "origin": [
+        0,
+        0,
+        3
+      ],
+      "dest": [
+        0,
+        0,
+        4
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 261,
+      "button": "a",
+      "origin": [
+        0,
+        0,
+        4
+      ],
+      "dest": [
+        5,
+        0,
+        0
+      ],
+      "depth": 1,
+      "changed": 5,
+      "ready": 15,
+      "displayed": 16,
+      "elapsed": 18
+    },
+    {
+      "frame": 279,
+      "button": "right",
+      "origin": [
+        5,
+        0,
+        0
+      ],
+      "dest": [
+        5,
+        1,
+        0
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 11,
+      "displayed": 12,
+      "elapsed": 14
+    },
+    {
+      "frame": 293,
+      "button": "left",
+      "origin": [
+        5,
+        1,
+        0
+      ],
+      "dest": [
+        5,
+        0,
+        0
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 13,
+      "displayed": 14,
+      "elapsed": 16
+    },
+    {
+      "frame": 309,
+      "button": "down",
+      "origin": [
+        5,
+        0,
+        0
+      ],
+      "dest": [
+        5,
+        0,
+        1
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 316,
+      "button": "up",
+      "origin": [
+        5,
+        0,
+        1
+      ],
+      "dest": [
+        5,
+        0,
+        0
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 323,
+      "button": "a",
+      "origin": [
+        5,
+        0,
+        0
+      ],
+      "dest": [
+        46,
+        0,
+        0
+      ],
+      "depth": 2,
+      "changed": 5,
+      "ready": 20,
+      "displayed": 21,
+      "elapsed": 23
+    },
+    {
+      "frame": 346,
+      "button": "down",
+      "origin": [
+        46,
+        0,
+        0
+      ],
+      "dest": [
+        46,
+        0,
+        1
+      ],
+      "depth": 2,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 353,
+      "button": "a",
+      "origin": [
+        46,
+        0,
+        1
+      ],
+      "dest": [
+        47,
+        0,
+        0
+      ],
+      "depth": 3,
+      "changed": 5,
+      "ready": 22,
+      "displayed": 23,
+      "elapsed": 25
+    },
+    {
+      "frame": 378,
+      "button": "a",
+      "origin": [
+        47,
+        0,
+        0
+      ],
+      "dest": [
+        51,
+        0,
+        0
+      ],
+      "depth": 4,
+      "changed": 5,
+      "ready": 17,
+      "displayed": 18,
+      "elapsed": 20
+    },
+    {
+      "frame": 398,
+      "button": "down",
+      "origin": [
+        51,
+        0,
+        0
+      ],
+      "dest": [
+        51,
+        0,
+        1
+      ],
+      "depth": 4,
+      "changed": 3,
+      "ready": 2,
+      "displayed": 3,
+      "elapsed": 7
+    },
+    {
+      "frame": 405,
+      "button": "a",
+      "origin": [
+        51,
+        0,
+        1
+      ],
+      "dest": [
+        32,
+        0,
+        0
+      ],
+      "depth": 5,
+      "changed": 5,
+      "ready": 17,
+      "displayed": 18,
+      "elapsed": 20
+    },
+    {
+      "frame": 425,
+      "button": "b",
+      "origin": [
+        32,
+        0,
+        0
+      ],
+      "dest": [
+        51,
+        0,
+        1
+      ],
+      "depth": 4,
+      "changed": 5,
+      "ready": 17,
+      "displayed": 18,
+      "elapsed": 20
+    },
+    {
+      "frame": 445,
+      "button": "select",
+      "origin": [
+        51,
+        0,
+        1
+      ],
+      "dest": [
+        0,
+        0,
+        0
+      ],
+      "depth": 5,
+      "changed": 3,
+      "ready": 15,
+      "displayed": 16,
+      "elapsed": 18
+    },
+    {
+      "frame": 463,
+      "button": "b",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dest": [
+        51,
+        0,
+        1
+      ],
+      "depth": 4,
+      "changed": 5,
+      "ready": 18,
+      "displayed": 19,
+      "elapsed": 21
+    },
+    {
+      "frame": 484,
+      "button": "start",
+      "origin": [
+        51,
+        0,
+        1
+      ],
+      "dest": null,
+      "depth": 0,
+      "ready": 10,
+      "elapsed": 15
+    }
+  ]
+}

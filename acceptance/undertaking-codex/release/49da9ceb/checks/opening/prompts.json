@@ -1,0 +1,3703 @@
+{
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "pyboy": "2.9.0",
+  "probe_sha256": "0e4efb4e280da7ec3254ab8aa589679f3772472dc36e4a7d255dfb9ffeb5870b",
+  "method": "Pad only from cold boot. Native LCD text checks and read-only account probes.",
+  "routes": {
+    "growth-fee": {
+      "seed": "51A7",
+      "loan": 2,
+      "due": 88,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 85,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 40,
+          "collected": 3,
+          "paid": 6,
+          "balance": 122,
+          "inspection": 1,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 9,
+          "balance": 119,
+          "inspection": 1,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80",
+            "Due",
+            "$88"
+          ],
+          "12": [
+            "1/4 per sale",
+            "May audit on sale 2"
+          ],
+          "13": [
+            "No new drill at audit",
+            "+$40 due"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Growth    Due   $122",
+          "Taken to date    $6",
+          "One quarter of every sale.",
+          "Misuse found. $40 called.",
+          "Settle now   $122",
+          "Shift 2  House $44",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Run shifts for dividends.",
+          "Give Inez charge of the pit.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Red Abbey",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1520,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "GOAL",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "up"
+          ],
+          [
+            977,
+            "a"
+          ],
+          [
+            998,
+            "down"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1061,
+            "a"
+          ],
+          [
+            1129,
+            "a"
+          ],
+          [
+            1154,
+            "a"
+          ],
+          [
+            1172,
+            "a"
+          ],
+          [
+            1204,
+            "b"
+          ],
+          [
+            1233,
+            "a"
+          ],
+          [
+            1257,
+            "down"
+          ],
+          [
+            1265,
+            "a"
+          ],
+          [
+            1274,
+            "a"
+          ],
+          [
+            1282,
+            "select"
+          ],
+          [
+            1305,
+            "down"
+          ],
+          [
+            1313,
+            "down"
+          ],
+          [
+            1321,
+            "down"
+          ],
+          [
+            1329,
+            "down"
+          ],
+          [
+            1337,
+            "down"
+          ],
+          [
+            1345,
+            "a"
+          ],
+          [
+            1370,
+            "a"
+          ],
+          [
+            1394,
+            "select"
+          ],
+          [
+            1418,
+            "up"
+          ],
+          [
+            1426,
+            "up"
+          ],
+          [
+            1434,
+            "a"
+          ],
+          [
+            1458,
+            "select"
+          ],
+          [
+            1481,
+            "a"
+          ],
+          [
+            1503,
+            "down"
+          ],
+          [
+            1511,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1274,
+            "WAIT",
+            1,
+            1,
+            36
+          ],
+          [
+            1282,
+            "WAIT",
+            1,
+            2,
+            44
+          ],
+          [
+            1520,
+            "WAIT",
+            1,
+            3,
+            52
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1040,
+            "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1061,
+            "sha256": "87c8ed34e901c75c18b3529add232850d1a8fa30e68af9ec00b92df0bfbbf609",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "lift": {
+            "frame": 1154,
+            "sha256": "df4c2933720d2d8a7c6ec4fc92625e01d68fd62d9556b8009898da82c3cf7638",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "fitting": {
+            "frame": 1172,
+            "sha256": "e89f86a01a73647ac48f90b2ff2d48640ab5b7e4655e065480621deb37bbe9da",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "overview": {
+            "frame": 1204,
+            "sha256": "63333365686cdce5b68f7fa8b931de859cae21c0cb7cb7bc0910b120060e984b",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "welcome": {
+            "frame": 1233,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "second-sale": {
+            "frame": 1394,
+            "sha256": "7f65f9d800fd29f020d131a18419ec0a4c7b338c2786726c0769b36e4f02f5d0",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 44,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 122
+          },
+          "second-sale-goal": {
+            "frame": 1458,
+            "sha256": "5845eaab35abd20470edcb3aec18c825db01cb93047f6d38fd1049168a5ac4ab",
+            "page": "GOAL",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 44,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 122
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 11,
+            "median": 24,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 10,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 3,
+            "median": 9,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "growth-built": {
+      "seed": "51A7",
+      "loan": 2,
+      "due": 88,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 85,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 25,
+          "fee": 0,
+          "collected": 6,
+          "paid": 9,
+          "balance": 79,
+          "inspection": 2,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 25,
+          "fee": 0,
+          "collected": 6,
+          "paid": 15,
+          "balance": 73,
+          "inspection": 2,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80",
+            "Due",
+            "$88"
+          ],
+          "12": [
+            "1/4 per sale",
+            "May audit on sale 2"
+          ],
+          "13": [
+            "No new drill at audit",
+            "+$40 due"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "east-built": [
+          "MINE WORKS",
+          "Shift 1  House $13",
+          "Pit   $28   Arrears   $0",
+          "The crew keep at least $24.",
+          "Draw surplus    $4",
+          "Send to pit    $24",
+          "East drill installed",
+          "Service & patrols",
+          "Opening agreement",
+          "Run the works",
+          "Take command",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Growth    Due   $79",
+          "Taken to date    $9",
+          "One quarter of every sale.",
+          "Inspection passed.",
+          "Settle now   $79",
+          "Shift 2  House $28",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Run shifts for dividends.",
+          "Give Inez charge of the pit.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Red Abbey",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1710,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "CONFIRM",
+          "DESK",
+          "GOAL",
+          "INTRO",
+          "MINE",
+          "NEWS",
+          "NOTE",
+          "ORIGIN",
+          "WORKS"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "up"
+          ],
+          [
+            977,
+            "a"
+          ],
+          [
+            998,
+            "down"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1061,
+            "a"
+          ],
+          [
+            1129,
+            "a"
+          ],
+          [
+            1154,
+            "a"
+          ],
+          [
+            1172,
+            "a"
+          ],
+          [
+            1204,
+            "b"
+          ],
+          [
+            1233,
+            "a"
+          ],
+          [
+            1257,
+            "a"
+          ],
+          [
+            1280,
+            "a"
+          ],
+          [
+            1290,
+            "b"
+          ],
+          [
+            1311,
+            "down"
+          ],
+          [
+            1319,
+            "a"
+          ],
+          [
+            1328,
+            "up"
+          ],
+          [
+            1336,
+            "a"
+          ],
+          [
+            1358,
+            "down"
+          ],
+          [
+            1366,
+            "down"
+          ],
+          [
+            1374,
+            "a"
+          ],
+          [
+            1393,
+            "a"
+          ],
+          [
+            1413,
+            "b"
+          ],
+          [
+            1434,
+            "b"
+          ],
+          [
+            1456,
+            "down"
+          ],
+          [
+            1464,
+            "a"
+          ],
+          [
+            1473,
+            "select"
+          ],
+          [
+            1495,
+            "down"
+          ],
+          [
+            1503,
+            "down"
+          ],
+          [
+            1511,
+            "down"
+          ],
+          [
+            1519,
+            "down"
+          ],
+          [
+            1527,
+            "down"
+          ],
+          [
+            1535,
+            "a"
+          ],
+          [
+            1561,
+            "a"
+          ],
+          [
+            1584,
+            "select"
+          ],
+          [
+            1608,
+            "up"
+          ],
+          [
+            1616,
+            "up"
+          ],
+          [
+            1624,
+            "a"
+          ],
+          [
+            1648,
+            "select"
+          ],
+          [
+            1671,
+            "a"
+          ],
+          [
+            1693,
+            "down"
+          ],
+          [
+            1701,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1290,
+            "WITHDRAW",
+            0,
+            0,
+            32
+          ],
+          [
+            1328,
+            "WAIT",
+            1,
+            1,
+            36
+          ],
+          [
+            1413,
+            "LOCAL_BUILD",
+            0,
+            1,
+            13
+          ],
+          [
+            1473,
+            "WAIT",
+            1,
+            2,
+            28
+          ],
+          [
+            1710,
+            "WAIT",
+            1,
+            3,
+            43
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1040,
+            "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1061,
+            "sha256": "87c8ed34e901c75c18b3529add232850d1a8fa30e68af9ec00b92df0bfbbf609",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "lift": {
+            "frame": 1154,
+            "sha256": "df4c2933720d2d8a7c6ec4fc92625e01d68fd62d9556b8009898da82c3cf7638",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "fitting": {
+            "frame": 1172,
+            "sha256": "e89f86a01a73647ac48f90b2ff2d48640ab5b7e4655e065480621deb37bbe9da",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "overview": {
+            "frame": 1204,
+            "sha256": "63333365686cdce5b68f7fa8b931de859cae21c0cb7cb7bc0910b120060e984b",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "welcome": {
+            "frame": 1233,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "east-built": {
+            "frame": 1434,
+            "sha256": "2d65e5863a3b61f643344d6200d0d79857117c187f65139b19f4bfa9db64f83d",
+            "page": "WORKS",
+            "seed": "51A7",
+            "turn": 1,
+            "cash": 13,
+            "where": 0,
+            "tick": 44,
+            "sold": 3,
+            "due": 85
+          },
+          "second-sale": {
+            "frame": 1584,
+            "sha256": "25209be312080c0d3a2787786f36f41de31dbd9610457c79b4897a729622e99e",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 28,
+            "where": 0,
+            "tick": 44,
+            "sold": 8,
+            "due": 79
+          },
+          "second-sale-goal": {
+            "frame": 1648,
+            "sha256": "5845eaab35abd20470edcb3aec18c825db01cb93047f6d38fd1049168a5ac4ab",
+            "page": "GOAL",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 28,
+            "where": 0,
+            "tick": 44,
+            "sold": 8,
+            "due": 79
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 18,
+            "median": 23.0,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 14,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 4,
+            "median": 9.0,
+            "worst": 10
+          }
+        }
+      }
+    },
+    "growth-quiet": {
+      "seed": "51A6",
+      "loan": 2,
+      "due": 88,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 85,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 6,
+          "balance": 82,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 9,
+          "balance": 79,
+          "inspection": 0,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80",
+            "Due",
+            "$88"
+          ],
+          "12": [
+            "1/4 per sale",
+            "May audit on sale 2"
+          ],
+          "13": [
+            "No new drill at audit",
+            "+$40 due"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Growth    Due   $82",
+          "Taken to date    $6",
+          "One quarter of every sale.",
+          "No inspection on sale 2.",
+          "Settle now   $82",
+          "Shift 2  House $44",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Run shifts for dividends.",
+          "Give Inez charge of the pit.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Crown Drift",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1550,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "GOAL",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "right"
+          ],
+          [
+            248,
+            "right"
+          ],
+          [
+            256,
+            "right"
+          ],
+          [
+            264,
+            "down"
+          ],
+          [
+            272,
+            "a"
+          ],
+          [
+            301,
+            "a"
+          ],
+          [
+            967,
+            "a"
+          ],
+          [
+            988,
+            "up"
+          ],
+          [
+            1009,
+            "a"
+          ],
+          [
+            1030,
+            "down"
+          ],
+          [
+            1051,
+            "a"
+          ],
+          [
+            1072,
+            "a"
+          ],
+          [
+            1093,
+            "a"
+          ],
+          [
+            1161,
+            "a"
+          ],
+          [
+            1186,
+            "a"
+          ],
+          [
+            1204,
+            "a"
+          ],
+          [
+            1236,
+            "b"
+          ],
+          [
+            1265,
+            "a"
+          ],
+          [
+            1288,
+            "down"
+          ],
+          [
+            1296,
+            "a"
+          ],
+          [
+            1305,
+            "a"
+          ],
+          [
+            1314,
+            "select"
+          ],
+          [
+            1336,
+            "down"
+          ],
+          [
+            1344,
+            "down"
+          ],
+          [
+            1352,
+            "down"
+          ],
+          [
+            1360,
+            "down"
+          ],
+          [
+            1368,
+            "down"
+          ],
+          [
+            1376,
+            "a"
+          ],
+          [
+            1401,
+            "a"
+          ],
+          [
+            1424,
+            "select"
+          ],
+          [
+            1448,
+            "up"
+          ],
+          [
+            1456,
+            "up"
+          ],
+          [
+            1464,
+            "a"
+          ],
+          [
+            1488,
+            "select"
+          ],
+          [
+            1511,
+            "a"
+          ],
+          [
+            1533,
+            "down"
+          ],
+          [
+            1541,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1305,
+            "WAIT",
+            1,
+            1,
+            36
+          ],
+          [
+            1314,
+            "WAIT",
+            1,
+            2,
+            44
+          ],
+          [
+            1550,
+            "WAIT",
+            1,
+            3,
+            52
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1072,
+            "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+            "page": "opening-7",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1093,
+            "sha256": "87c8ed34e901c75c18b3529add232850d1a8fa30e68af9ec00b92df0bfbbf609",
+            "page": "opening-8",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "lift": {
+            "frame": 1186,
+            "sha256": "32d72baf69f7b0ad7efdc842d48d10ee93f81840a995f18be1f2d40feed89351",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "fitting": {
+            "frame": 1204,
+            "sha256": "746596bf2c98567f40ef46a846a3c61b256e28b568d430ceea42b3bc7540b155",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "overview": {
+            "frame": 1236,
+            "sha256": "2c1b2513c8b875dad643e29559229e150ae6467d31a77738df5db3172c501134",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "welcome": {
+            "frame": 1265,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "second-sale": {
+            "frame": 1424,
+            "sha256": "c8f798f18b1b14f534da5090c0960a42c9ebef3863036fb839be216503ffffa8",
+            "page": "NOTE",
+            "seed": "51A6",
+            "turn": 2,
+            "cash": 44,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 82
+          },
+          "second-sale-goal": {
+            "frame": 1488,
+            "sha256": "b231b7c6c35e3ecdd150ee4cc891081abbd115a77ce6335ce67f1b68d8bd8673",
+            "page": "GOAL",
+            "seed": "51A6",
+            "turn": 2,
+            "cash": 44,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 82
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 11,
+            "median": 24,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 14,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 3,
+            "median": 9,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "post-fee": {
+      "seed": "51A7",
+      "loan": 2,
+      "due": 88,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 85,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 40,
+          "collected": 3,
+          "paid": 6,
+          "balance": 122,
+          "inspection": 1,
+          "delivery": 1
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 9,
+          "balance": 119,
+          "inspection": 1,
+          "delivery": 2
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80",
+            "Due",
+            "$88"
+          ],
+          "12": [
+            "1/4 per sale",
+            "May audit on sale 2"
+          ],
+          "13": [
+            "No new drill at audit",
+            "+$40 due"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "in-transit": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 1",
+          "Growth    Due   $85",
+          "Taken to date    $3",
+          "One quarter of every sale.",
+          "Sale 2 may test expansion.",
+          "No new drill? $40 called.",
+          "Visit first pit",
+          "Shift 2  House $36",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "in-transit-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Sale 2 may test your claim.",
+          "East drill or risk $40.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Red Abbey",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Growth    Due   $122",
+          "Taken to date    $6",
+          "One quarter of every sale.",
+          "Misuse found. $40 called.",
+          "Visit first pit",
+          "Shift 3  House $44",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Run shifts for dividends.",
+          "Give Inez charge of the pit.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Red Abbey",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1810,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "GOAL",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN",
+          "RIDE",
+          "SHIFT",
+          "WILD",
+          "WORLD"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "up"
+          ],
+          [
+            977,
+            "a"
+          ],
+          [
+            998,
+            "down"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1061,
+            "a"
+          ],
+          [
+            1129,
+            "a"
+          ],
+          [
+            1154,
+            "a"
+          ],
+          [
+            1172,
+            "a"
+          ],
+          [
+            1204,
+            "b"
+          ],
+          [
+            1233,
+            "a"
+          ],
+          [
+            1257,
+            "down"
+          ],
+          [
+            1265,
+            "a"
+          ],
+          [
+            1274,
+            "select"
+          ],
+          [
+            1295,
+            "down"
+          ],
+          [
+            1303,
+            "a"
+          ],
+          [
+            1319,
+            "right"
+          ],
+          [
+            1329,
+            "a"
+          ],
+          [
+            1352,
+            "a"
+          ],
+          [
+            1383,
+            "select"
+          ],
+          [
+            1405,
+            "down"
+          ],
+          [
+            1413,
+            "down"
+          ],
+          [
+            1421,
+            "down"
+          ],
+          [
+            1429,
+            "down"
+          ],
+          [
+            1437,
+            "down"
+          ],
+          [
+            1445,
+            "a"
+          ],
+          [
+            1470,
+            "a"
+          ],
+          [
+            1494,
+            "select"
+          ],
+          [
+            1518,
+            "up"
+          ],
+          [
+            1526,
+            "up"
+          ],
+          [
+            1534,
+            "a"
+          ],
+          [
+            1558,
+            "select"
+          ],
+          [
+            1581,
+            "up"
+          ],
+          [
+            1589,
+            "up"
+          ],
+          [
+            1597,
+            "up"
+          ],
+          [
+            1605,
+            "a"
+          ],
+          [
+            1627,
+            "a"
+          ],
+          [
+            1636,
+            "select"
+          ],
+          [
+            1658,
+            "down"
+          ],
+          [
+            1666,
+            "down"
+          ],
+          [
+            1674,
+            "down"
+          ],
+          [
+            1682,
+            "down"
+          ],
+          [
+            1690,
+            "down"
+          ],
+          [
+            1698,
+            "a"
+          ],
+          [
+            1723,
+            "a"
+          ],
+          [
+            1746,
+            "select"
+          ],
+          [
+            1770,
+            "up"
+          ],
+          [
+            1778,
+            "up"
+          ],
+          [
+            1786,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1274,
+            "WAIT",
+            1,
+            1,
+            36
+          ],
+          [
+            1383,
+            "TRAVEL",
+            24,
+            2,
+            36
+          ],
+          [
+            1636,
+            "WAIT",
+            1,
+            3,
+            44
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1040,
+            "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1061,
+            "sha256": "87c8ed34e901c75c18b3529add232850d1a8fa30e68af9ec00b92df0bfbbf609",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "lift": {
+            "frame": 1154,
+            "sha256": "df4c2933720d2d8a7c6ec4fc92625e01d68fd62d9556b8009898da82c3cf7638",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "fitting": {
+            "frame": 1172,
+            "sha256": "e89f86a01a73647ac48f90b2ff2d48640ab5b7e4655e065480621deb37bbe9da",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "overview": {
+            "frame": 1204,
+            "sha256": "63333365686cdce5b68f7fa8b931de859cae21c0cb7cb7bc0910b120060e984b",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "welcome": {
+            "frame": 1233,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "in-transit": {
+            "frame": 1494,
+            "sha256": "6d3202de13c575f9ab8a83616578b96234bf271ec13b7498978a34742657ad91",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 36,
+            "where": 255,
+            "tick": 44,
+            "sold": 6,
+            "due": 122
+          },
+          "in-transit-goal": {
+            "frame": 1558,
+            "sha256": "503eba606cc77dc1ff536c4b9a9fc65a8ac675f165a62ca3631add070d017a3b",
+            "page": "GOAL",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 36,
+            "where": 255,
+            "tick": 44,
+            "sold": 6,
+            "due": 122
+          },
+          "second-sale": {
+            "frame": 1746,
+            "sha256": "ef6e4946dfc12bfe4ec22101fe7c0101561f7660828617ff87fe2f722e7b3856",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 3,
+            "cash": 44,
+            "where": 255,
+            "tick": 44,
+            "sold": 9,
+            "due": 119
+          },
+          "second-sale-goal": {
+            "frame": 1810,
+            "sha256": "5845eaab35abd20470edcb3aec18c825db01cb93047f6d38fd1049168a5ac4ab",
+            "page": "GOAL",
+            "seed": "51A7",
+            "turn": 3,
+            "cash": 44,
+            "where": 255,
+            "tick": 44,
+            "sold": 9,
+            "due": 119
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 20,
+            "median": 24.0,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 21,
+            "median": 8,
+            "worst": 10
+          },
+          "action": {
+            "count": 2,
+            "median": 9.0,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "post-quiet": {
+      "seed": "51A6",
+      "loan": 2,
+      "due": 88,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 85,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 6,
+          "balance": 82,
+          "inspection": 0,
+          "delivery": 1
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 9,
+          "balance": 79,
+          "inspection": 0,
+          "delivery": 2
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80",
+            "Due",
+            "$88"
+          ],
+          "12": [
+            "1/4 per sale",
+            "May audit on sale 2"
+          ],
+          "13": [
+            "No new drill at audit",
+            "+$40 due"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "in-transit": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 1",
+          "Growth    Due   $85",
+          "Taken to date    $3",
+          "One quarter of every sale.",
+          "Sale 2 may test expansion.",
+          "No new drill? $40 called.",
+          "Visit first pit",
+          "Shift 2  House $36",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "in-transit-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Sale 2 may test your claim.",
+          "East drill or risk $40.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Crown Drift",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Growth    Due   $82",
+          "Taken to date    $6",
+          "One quarter of every sale.",
+          "No inspection on sale 2.",
+          "Visit first pit",
+          "Shift 3  House $44",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "second-sale-goal": [
+          "THE AMBITION",
+          "Lease a second mine",
+          "Draw surplus at Mine works.",
+          "Run shifts for dividends.",
+          "Give Inez charge of the pit.",
+          "Ride to a claim. Short? Try",
+          "paid work or the city Bank.",
+          "Find  Crown Drift",
+          "Run the works",
+          "The three paths",
+          "Regional map",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1841,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "GOAL",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN",
+          "RIDE",
+          "SHIFT",
+          "WILD",
+          "WORLD"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "right"
+          ],
+          [
+            248,
+            "right"
+          ],
+          [
+            256,
+            "right"
+          ],
+          [
+            264,
+            "down"
+          ],
+          [
+            272,
+            "a"
+          ],
+          [
+            301,
+            "a"
+          ],
+          [
+            967,
+            "a"
+          ],
+          [
+            988,
+            "up"
+          ],
+          [
+            1009,
+            "a"
+          ],
+          [
+            1030,
+            "down"
+          ],
+          [
+            1051,
+            "a"
+          ],
+          [
+            1072,
+            "a"
+          ],
+          [
+            1093,
+            "a"
+          ],
+          [
+            1161,
+            "a"
+          ],
+          [
+            1186,
+            "a"
+          ],
+          [
+            1204,
+            "a"
+          ],
+          [
+            1236,
+            "b"
+          ],
+          [
+            1265,
+            "a"
+          ],
+          [
+            1288,
+            "down"
+          ],
+          [
+            1296,
+            "a"
+          ],
+          [
+            1305,
+            "select"
+          ],
+          [
+            1327,
+            "down"
+          ],
+          [
+            1335,
+            "a"
+          ],
+          [
+            1351,
+            "right"
+          ],
+          [
+            1361,
+            "a"
+          ],
+          [
+            1384,
+            "a"
+          ],
+          [
+            1415,
+            "select"
+          ],
+          [
+            1437,
+            "down"
+          ],
+          [
+            1445,
+            "down"
+          ],
+          [
+            1453,
+            "down"
+          ],
+          [
+            1461,
+            "down"
+          ],
+          [
+            1469,
+            "down"
+          ],
+          [
+            1477,
+            "a"
+          ],
+          [
+            1502,
+            "a"
+          ],
+          [
+            1526,
+            "select"
+          ],
+          [
+            1550,
+            "up"
+          ],
+          [
+            1558,
+            "up"
+          ],
+          [
+            1566,
+            "a"
+          ],
+          [
+            1590,
+            "select"
+          ],
+          [
+            1613,
+            "up"
+          ],
+          [
+            1621,
+            "up"
+          ],
+          [
+            1629,
+            "up"
+          ],
+          [
+            1637,
+            "a"
+          ],
+          [
+            1659,
+            "a"
+          ],
+          [
+            1668,
+            "select"
+          ],
+          [
+            1689,
+            "down"
+          ],
+          [
+            1697,
+            "down"
+          ],
+          [
+            1705,
+            "down"
+          ],
+          [
+            1713,
+            "down"
+          ],
+          [
+            1721,
+            "down"
+          ],
+          [
+            1729,
+            "a"
+          ],
+          [
+            1754,
+            "a"
+          ],
+          [
+            1777,
+            "select"
+          ],
+          [
+            1801,
+            "up"
+          ],
+          [
+            1809,
+            "up"
+          ],
+          [
+            1817,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1305,
+            "WAIT",
+            1,
+            1,
+            36
+          ],
+          [
+            1415,
+            "TRAVEL",
+            12,
+            2,
+            36
+          ],
+          [
+            1668,
+            "WAIT",
+            1,
+            3,
+            44
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1072,
+            "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+            "page": "opening-7",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1093,
+            "sha256": "87c8ed34e901c75c18b3529add232850d1a8fa30e68af9ec00b92df0bfbbf609",
+            "page": "opening-8",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "lift": {
+            "frame": 1186,
+            "sha256": "32d72baf69f7b0ad7efdc842d48d10ee93f81840a995f18be1f2d40feed89351",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "fitting": {
+            "frame": 1204,
+            "sha256": "746596bf2c98567f40ef46a846a3c61b256e28b568d430ceea42b3bc7540b155",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 88
+          },
+          "overview": {
+            "frame": 1236,
+            "sha256": "2c1b2513c8b875dad643e29559229e150ae6467d31a77738df5db3172c501134",
+            "page": "opening-0",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "welcome": {
+            "frame": 1265,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A6",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 88
+          },
+          "in-transit": {
+            "frame": 1526,
+            "sha256": "6d3202de13c575f9ab8a83616578b96234bf271ec13b7498978a34742657ad91",
+            "page": "NOTE",
+            "seed": "51A6",
+            "turn": 2,
+            "cash": 36,
+            "where": 255,
+            "tick": 44,
+            "sold": 6,
+            "due": 82
+          },
+          "in-transit-goal": {
+            "frame": 1590,
+            "sha256": "6a353e62c2f1b9e7eda192f7d38b6a1a39af0c12c21bbc0ad32a1831b04db396",
+            "page": "GOAL",
+            "seed": "51A6",
+            "turn": 2,
+            "cash": 36,
+            "where": 255,
+            "tick": 44,
+            "sold": 6,
+            "due": 82
+          },
+          "second-sale": {
+            "frame": 1777,
+            "sha256": "48516dd767bcf3d24f9b3346da7581ec0ab173fd379bdf4dd57c4a22d3e72b0a",
+            "page": "NOTE",
+            "seed": "51A6",
+            "turn": 3,
+            "cash": 44,
+            "where": 255,
+            "tick": 44,
+            "sold": 9,
+            "due": 79
+          },
+          "second-sale-goal": {
+            "frame": 1841,
+            "sha256": "b231b7c6c35e3ecdd150ee4cc891081abbd115a77ce6335ce67f1b68d8bd8673",
+            "page": "GOAL",
+            "seed": "51A6",
+            "turn": 3,
+            "cash": 44,
+            "where": 255,
+            "tick": 44,
+            "sold": 9,
+            "due": 79
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 20,
+            "median": 24.0,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 25,
+            "median": 8,
+            "worst": 10
+          },
+          "action": {
+            "count": 2,
+            "median": 9.0,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "repair": {
+      "seed": "51A7",
+      "loan": 1,
+      "due": 76,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 3,
+          "balance": 73,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 6,
+          "balance": 70,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 3,
+          "paid": 9,
+          "balance": 67,
+          "inspection": 0,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$64"
+          ],
+          "12": [
+            "Total due",
+            "$76"
+          ],
+          "13": [
+            "Per sale",
+            "One quarter"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$54"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $54 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Repair    Due   $70",
+          "Taken to date    $6",
+          "One quarter of every sale.",
+          "Settle now   $70",
+          "Shift 2  House $28",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1432,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "up"
+          ],
+          [
+            977,
+            "a"
+          ],
+          [
+            998,
+            "a"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1108,
+            "a"
+          ],
+          [
+            1133,
+            "a"
+          ],
+          [
+            1151,
+            "a"
+          ],
+          [
+            1183,
+            "b"
+          ],
+          [
+            1212,
+            "a"
+          ],
+          [
+            1236,
+            "down"
+          ],
+          [
+            1244,
+            "a"
+          ],
+          [
+            1253,
+            "a"
+          ],
+          [
+            1261,
+            "select"
+          ],
+          [
+            1283,
+            "down"
+          ],
+          [
+            1291,
+            "down"
+          ],
+          [
+            1299,
+            "down"
+          ],
+          [
+            1307,
+            "down"
+          ],
+          [
+            1315,
+            "down"
+          ],
+          [
+            1323,
+            "a"
+          ],
+          [
+            1348,
+            "a"
+          ],
+          [
+            1369,
+            "select"
+          ],
+          [
+            1393,
+            "a"
+          ],
+          [
+            1415,
+            "down"
+          ],
+          [
+            1423,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1253,
+            "WAIT",
+            1,
+            1,
+            20
+          ],
+          [
+            1261,
+            "WAIT",
+            1,
+            2,
+            28
+          ],
+          [
+            1432,
+            "WAIT",
+            1,
+            3,
+            36
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1019,
+            "sha256": "d0854a9cafabb33b1ed18672311eeac5ce4de218d69aead0363f8acc0fbeb545",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1040,
+            "sha256": "cedc91d5ff64525fa0df56bb1d8610dd42782af4e9a30bdbc8c3f43ef85f404f",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 76
+          },
+          "lift": {
+            "frame": 1133,
+            "sha256": "52a56305b295f5f967f7fa221bcfd47f9298d7a68b42cbfe5a828fa22f03fb1b",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 76
+          },
+          "fitting": {
+            "frame": 1151,
+            "sha256": "9b76929efd4fb6720ea56e053c8e38958bdb41851e53a70bed780602a92044b8",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 76
+          },
+          "overview": {
+            "frame": 1183,
+            "sha256": "39d972b9d56d478b8c12bca5ab745902668b5ab563f5ce770e5c5c9457f39dd4",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 76
+          },
+          "welcome": {
+            "frame": 1212,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 76
+          },
+          "second-sale": {
+            "frame": 1369,
+            "sha256": "0ec55a7bf71a332329d32367abdfa441015f87eba1c89b27ccdd744c72714621",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 28,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 70
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 9,
+            "median": 24,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 8,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 3,
+            "median": 9,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "club": {
+      "seed": "51A7",
+      "loan": 3,
+      "due": 128,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 7,
+          "paid": 7,
+          "balance": 121,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 0,
+          "collected": 7,
+          "paid": 14,
+          "balance": 114,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 7,
+          "paid": 21,
+          "balance": 107,
+          "inspection": 0,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$88"
+          ],
+          "12": [
+            "Total due",
+            "$128"
+          ],
+          "13": [
+            "Per sale",
+            "One half"
+          ],
+          "15": [
+            "Sign the note"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$78"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $78 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Club    Due   $114",
+          "Taken to date    $14",
+          "One half of every sale.",
+          "Settle now   $114",
+          "Shift 2  House $44",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1453,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "up"
+          ],
+          [
+            977,
+            "right"
+          ],
+          [
+            998,
+            "a"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1061,
+            "a"
+          ],
+          [
+            1129,
+            "a"
+          ],
+          [
+            1154,
+            "a"
+          ],
+          [
+            1172,
+            "a"
+          ],
+          [
+            1204,
+            "b"
+          ],
+          [
+            1233,
+            "a"
+          ],
+          [
+            1257,
+            "down"
+          ],
+          [
+            1265,
+            "a"
+          ],
+          [
+            1274,
+            "a"
+          ],
+          [
+            1282,
+            "select"
+          ],
+          [
+            1304,
+            "down"
+          ],
+          [
+            1312,
+            "down"
+          ],
+          [
+            1320,
+            "down"
+          ],
+          [
+            1328,
+            "down"
+          ],
+          [
+            1336,
+            "down"
+          ],
+          [
+            1344,
+            "a"
+          ],
+          [
+            1369,
+            "a"
+          ],
+          [
+            1390,
+            "select"
+          ],
+          [
+            1414,
+            "a"
+          ],
+          [
+            1436,
+            "down"
+          ],
+          [
+            1444,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1274,
+            "WAIT",
+            1,
+            1,
+            40
+          ],
+          [
+            1282,
+            "WAIT",
+            1,
+            2,
+            44
+          ],
+          [
+            1453,
+            "WAIT",
+            1,
+            3,
+            48
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1040,
+            "sha256": "214349befc6d0fcc7c53d6ec2b563198d02479c5fbe680b03003b7622137b47c",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1061,
+            "sha256": "822f02ad3b2a63eca6e84800ce8a0ba0996c59051603c6ae32704541d90a1529",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 128
+          },
+          "lift": {
+            "frame": 1154,
+            "sha256": "6e0bc3ef15efb17f43399301fa772e3a7d0e9b804c149c29a8c1301b0b656359",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 128
+          },
+          "fitting": {
+            "frame": 1172,
+            "sha256": "2189364c076d1d1400f1379bedc0250d3037d7861b422483ab5cbd3c5fc78ceb",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 128
+          },
+          "overview": {
+            "frame": 1204,
+            "sha256": "065fdf28b1e67e0136cecaa3cccf3c4c4e8787c0580818fd1753b1a35b14057e",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 128
+          },
+          "welcome": {
+            "frame": 1233,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 128
+          },
+          "second-sale": {
+            "frame": 1390,
+            "sha256": "ce100d42fe34b80b3a64c091fab707a8bfba745288b0d9584537913d5913797d",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 44,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 114
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 9,
+            "median": 24,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 8,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 3,
+            "median": 9,
+            "worst": 9
+          }
+        }
+      }
+    },
+    "tithe": {
+      "seed": "51A7",
+      "loan": 4,
+      "due": 3,
+      "sales": [
+        {
+          "sale": 1,
+          "gross": 15,
+          "fee": 0,
+          "collected": 15,
+          "paid": 15,
+          "balance": 2,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 2,
+          "gross": 15,
+          "fee": 0,
+          "collected": 15,
+          "paid": 30,
+          "balance": 1,
+          "inspection": 0,
+          "delivery": 0
+        },
+        {
+          "sale": 3,
+          "gross": 15,
+          "fee": 0,
+          "collected": 15,
+          "paid": 45,
+          "balance": 0,
+          "inspection": 0,
+          "delivery": 0
+        }
+      ],
+      "verified": {
+        "offer": {
+          "11": [
+            "Advance",
+            "$80"
+          ],
+          "12": [
+            "Your price",
+            "3 whole loads"
+          ],
+          "13": [
+            "First claim",
+            "All proceeds"
+          ],
+          "15": [
+            "Give my word"
+          ],
+          "16": [
+            "Reconsider"
+          ]
+        },
+        "signed": {
+          "11": [
+            "Supplier paid",
+            "$52"
+          ],
+          "12": [
+            "Known till",
+            "$70"
+          ],
+          "13": [
+            "A to fix lift",
+            "Then B opens House"
+          ],
+          "15": [
+            "Return to the mine"
+          ],
+          "16": [
+            "Stay in town"
+          ]
+        },
+        "lift": [
+          "LIFT             X 10 DEPTH 4",
+          "REPAIR                     $12",
+          "HOUSE AND TOWN"
+        ],
+        "fitting": [
+          "FIX LIFT? THEN B OPENS HOUSE",
+          "REPAIR                     $12",
+          "TILL $70 / CREDIT LEFT $48",
+          "A CONFIRM    B CANCEL"
+        ],
+        "welcome": [
+          "INEZ SHAW",
+          "Keep the pit's till separate.",
+          "Draw a dividend at Mine works.",
+          "Hire me for $8, then post me.",
+          "Open the pit books",
+          "Plan the next lease",
+          "Save & field guide",
+          "B Mine    Select House"
+        ],
+        "second-sale": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 2",
+          "Tithe    Due   1 load",
+          "Taken to date    $30",
+          "The first three shipments.",
+          "Payable in kind",
+          "Shift 2  House $24",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ],
+        "paid": [
+          "THE FIRST NOTE",
+          "Nine Bells    Shift 3",
+          "Tithe    Due   0 loads",
+          "Taken to date    $45",
+          "The first three shipments.",
+          "Paid in full",
+          "Shift 3  House $24",
+          "File this note",
+          "A Choose    B Back    Sel House"
+        ]
+      },
+      "trace": {
+        "frames": 1539,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 775,
+        "sampled_sprites": 8,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "BOOK",
+          "DESK",
+          "INTRO",
+          "MINE",
+          "NOTE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            232,
+            "select"
+          ],
+          [
+            240,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            935,
+            "a"
+          ],
+          [
+            956,
+            "right"
+          ],
+          [
+            977,
+            "a"
+          ],
+          [
+            998,
+            "a"
+          ],
+          [
+            1019,
+            "a"
+          ],
+          [
+            1040,
+            "a"
+          ],
+          [
+            1108,
+            "a"
+          ],
+          [
+            1133,
+            "a"
+          ],
+          [
+            1151,
+            "a"
+          ],
+          [
+            1183,
+            "b"
+          ],
+          [
+            1212,
+            "a"
+          ],
+          [
+            1236,
+            "down"
+          ],
+          [
+            1244,
+            "a"
+          ],
+          [
+            1253,
+            "a"
+          ],
+          [
+            1261,
+            "select"
+          ],
+          [
+            1283,
+            "down"
+          ],
+          [
+            1291,
+            "down"
+          ],
+          [
+            1299,
+            "down"
+          ],
+          [
+            1307,
+            "down"
+          ],
+          [
+            1315,
+            "down"
+          ],
+          [
+            1323,
+            "a"
+          ],
+          [
+            1348,
+            "a"
+          ],
+          [
+            1369,
+            "select"
+          ],
+          [
+            1393,
+            "a"
+          ],
+          [
+            1415,
+            "down"
+          ],
+          [
+            1423,
+            "a"
+          ],
+          [
+            1432,
+            "select"
+          ],
+          [
+            1453,
+            "down"
+          ],
+          [
+            1461,
+            "down"
+          ],
+          [
+            1469,
+            "down"
+          ],
+          [
+            1477,
+            "down"
+          ],
+          [
+            1485,
+            "down"
+          ],
+          [
+            1493,
+            "a"
+          ],
+          [
+            1518,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            1253,
+            "WAIT",
+            1,
+            1,
+            24
+          ],
+          [
+            1261,
+            "WAIT",
+            1,
+            2,
+            24
+          ],
+          [
+            1432,
+            "WAIT",
+            1,
+            3,
+            24
+          ]
+        ],
+        "captures": {
+          "offer": {
+            "frame": 1019,
+            "sha256": "34e6a6647389e87c1c62f075ae8996a21cf2e6bf56baae89be5e40c3ab1eebfb",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "signed": {
+            "frame": 1040,
+            "sha256": "57180d9d4c45c6c026a317d0b5b5d99ba050e206156d39852cdab101a6e9c283",
+            "page": "opening-8",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 3
+          },
+          "lift": {
+            "frame": 1133,
+            "sha256": "7eb4c8db3703a91cf56273d2111020780b3a96f9e1d9230b14451b7db7dacac1",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 3
+          },
+          "fitting": {
+            "frame": 1151,
+            "sha256": "affb88d7d1ee30e8593770b6e431e9970578a55a8cea03c3e0f80615a5b7d1a8",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 3
+          },
+          "overview": {
+            "frame": 1183,
+            "sha256": "de7f32f8e76c4db6be1314ae68738edb6708d26bc6b01e7cf15beb4f6cf48e74",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 3
+          },
+          "welcome": {
+            "frame": 1212,
+            "sha256": "7a85ccf3d01e4760b5d10ca0e22b49f6f198b64f546b6ed17466e8f1ce4ada6f",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 44,
+            "sold": 0,
+            "due": 3
+          },
+          "second-sale": {
+            "frame": 1369,
+            "sha256": "eca25fcba8075e95858e962c95d7a6e7678fe737bae6e9433eb8f4ee57d20bb5",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 2,
+            "cash": 24,
+            "where": 0,
+            "tick": 44,
+            "sold": 6,
+            "due": 1
+          },
+          "paid": {
+            "frame": 1539,
+            "sha256": "73dbbaeccc3881571a48cdc416170ecdbaa6ac2e7dc25926490aadaf3f1600f5",
+            "page": "NOTE",
+            "seed": "51A7",
+            "turn": 3,
+            "cash": 24,
+            "where": 0,
+            "tick": 44,
+            "sold": 9,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 12,
+            "median": 24.0,
+            "worst": 32
+          },
+          "cursor": {
+            "count": 13,
+            "median": 8,
+            "worst": 8
+          },
+          "action": {
+            "count": 3,
+            "median": 9,
+            "worst": 9
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}

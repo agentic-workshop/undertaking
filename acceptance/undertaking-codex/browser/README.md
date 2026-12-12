@@ -33,3 +33,20 @@ python3 -B "$checks/replay.py" --build "$build" \
 The test verifies the embedded ROM byte for byte, then drives keyboard, touch, a simulated standard D-pad and a simulated left stick through the title route. It compares full 160 × 144 images at five bits per colour channel and records any adjacent LCD latch. The in-game route checks pause, zoom, the House Journal and return focus. It samples one cycle of idle Journal artwork before opening the reader so the returned screen must match an observed frame. Results are in `browser.json`.
 
 Both checks supply the standalone HTML to a fresh, offline Chromium origin in memory. They require no server or network. This does not test a physical gamepad, a handheld or the host’s local-file policy.
+
+## Carry a save through the two players
+
+Use the packed previous player from the d000a433 kit. To reconstruct that exact HTML without recompiling its ROM, run the following in a clone with the previous playtest in its history.
+
+```sh
+old=$(mktemp -d)
+git archive 345069dadb06ff06d212697eade6d1e2c7427781 \
+  mine/campaign mine/house/pack.mjs SignalLostResearchStation/build/web/js | tar -xf - -C "$old"
+mkdir -p "$old/mine/build/campaign"
+cp acceptance/undertaking-campaign/editions/d000a433/undertaking.gbc "$old/mine/build/campaign/"
+(cd "$old/mine" && node house/pack.mjs --campaign)
+python3 -B acceptance/undertaking-codex/browser/exchange.py \
+  --prior "$old/mine/build/campaign/Undertaking.html" --pyboy "$REPLAY_PYTHON" --out "$old/exchange"
+```
+
+[The exchange test](exchange.py) checks both embedded games, imports a signed shift 9, saves at shift 10, opens the download in the illustrated player, saves at shift 11 and returns to the previous player for shift 12. Each transfer uses a fresh offline browser context. Independent PyBoy controls compare each full 8 KiB file and 14 native views. The [record](../release/49da9ceb/checks/transfer/d000a433/browser/exchange.json) includes the two HTML digests. No player save is distributed.

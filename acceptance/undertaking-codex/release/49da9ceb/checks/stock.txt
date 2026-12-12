@@ -1,0 +1,123 @@
+PASS tests/combat_test.c (32690 trace records)
+PASS tests/defence_fx_test.c (3844 trace records)
+PASS tests/host/hal_test.c (0 trace records)
+PASS tests/host/panel_model_test.c (1052 trace records)
+PASS tests/host/zoom_atlas_test.c (0 trace records)
+PASS tests/host/zoom_projection_test.c (0 trace records)
+PASS tests/minerals_test.c (4488 trace records)
+PASS tests/placement_test.c (0 trace records)
+PASS tests/render_test.c (541 trace records)
+PASS tests/research_test.c (16627 trace records)
+PASS tests/scenarios/deep_exchange_test.c (3315 trace records)
+PASS tests/scenarios/development_test.c (2892 trace records)
+PASS tests/scenarios/drill_recovery_test.c (2324 trace records)
+PASS tests/scenarios/drill_retirement_test.c (3506 trace records)
+PASS tests/scenarios/economy_paths_test.c (2805 trace records)
+PASS tests/scenarios/free_tunnels_test.c (928 trace records)
+PASS tests/scenarios/interruption_test.c (276 trace records)
+PASS tests/scenarios/shared_freight_test.c (203 trace records)
+PASS tests/scenarios/shared_rail_test.c (677 trace records)
+PASS tests/scenarios/traffic_stress_test.c (37084 trace records)
+PASS tests/scenarios/zoom_flow_test.c (439 trace records)
+PASS tests/settlement_test.c (629 trace records)
+PASS tests/sim_test.c (77930 trace records)
+PASS tests/title_test.c (13 trace records)
+PASS tests/ui_test.c (641 trace records)
+PASS tests/world_test.c (0 trace records)
+PASS tests/zoom_controls_test.c (491 trace records)
+PASS tests/combat_test.c
+PASS tests/defence_fx_test.c
+PASS tests/fsm_test.c
+PASS tests/host/hal_test.c
+PASS tests/host/panel_model_test.c
+PASS tests/host/zoom_atlas_test.c
+PASS tests/host/zoom_projection_test.c
+PASS tests/minerals_test.c
+PASS tests/placement_test.c
+PASS tests/render_test.c
+PASS tests/research_test.c
+PASS tests/scenarios/deep_exchange_test.c
+PASS tests/scenarios/development_test.c
+PASS tests/scenarios/drill_recovery_test.c
+PASS tests/scenarios/drill_retirement_test.c
+PASS tests/scenarios/economy_paths_test.c
+PASS tests/scenarios/free_tunnels_test.c
+PASS tests/scenarios/interruption_test.c
+PASS tests/scenarios/shared_freight_test.c
+PASS tests/scenarios/shared_rail_test.c
+PASS tests/scenarios/traffic_stress_test.c
+PASS tests/scenarios/zoom_flow_test.c
+PASS tests/settlement_test.c
+PASS tests/sim_test.c
+PASS tests/title_test.c
+PASS tests/ui_test.c
+PASS compact contextual palette, mine office, order confirmation and seed controls
+PASS tests/world_test.c
+PASS tests/zoom_controls_test.c
+TOTAL                            5497/5626  97.71%    3552/3936  90.24%
+PASS production coverage at 90% line and branch thresholds
+PASS coverage CLI rejected low-branch-coverage
+PASS coverage CLI rejected low-line-coverage
+PASS coverage CLI rejected unlisted-runtime
+PASS coverage CLI rejected missing-runtime
+PASS coverage CLI rejected steam-distribution-mutation
+PASS coverage CLI rejected shaft-debit-mutation
+PASS coverage CLI rejected panel-skipped-phase-mutation
+PASS coverage CLI rejected tunnel-missing-roof-mutation
+PASS coverage CLI rejected defence-short-flight-mutation
+PASS coverage CLI rejected title-bypassed-mutation
+PASS coverage CLI rejected zoom-switch-cash-mutation
+PASS zoom pad, 35 captures and 33 settled checkpoints
+PASS living-strata: 17 settled checkpoints, 27 native LCD captures
+PASS defence: 15 settled checkpoints, 13 native LCD captures
+PASS minerals: 31 settled checkpoints, 17 native LCD captures
+PASS steam-and-investment: 42 settled checkpoints, 18 native LCD captures
+PASS track-and-tunnels: 34 settled checkpoints, 6 native LCD captures
+PASS mine-field-guide: 16 settled checkpoints, 15 native LCD captures
+PASS undertaking: 17 settled checkpoints, 18 LCD captures
+PASS cold-start: 2 settled checkpoints, 1 LCD captures
+PASS undertaking-sky 1fb1201ae4b3fb403daf2e9e52c52f8f3f00d85e5125518d6aed56b265ef9e7d
+PASS ROM identity
+PASS fixed-input recording identity
+PASS functional state assertions
+PASS paid expansion route
+PASS refused and cancelled orders
+PASS model agreement
+PASS all camera offsets
+PASS camera VBlank latch
+PASS active tick pacing
+PASS visible field input response
+PASS visible contextual panel response
+PASS visible shift replacement response
+PASS native OAM budget
+PASS capacity stress
+PASS panel opening completion
+PASS visible focus completion
+PASS native floating panel and fixed HUD
+PASS candidate symbols and transition manifest
+PASS native feature replay living-strata
+PASS native feature replay defence
+PASS native feature replay minerals
+PASS native feature replay steam-and-investment
+PASS native feature replay track-and-tunnels
+PASS native feature replay mine-field-guide
+PASS native feature replay undertaking
+PASS native feature replay undertaking-sky
+PASS cold Start produces the same new game
+PASS archived native wildlife motion
+PASS 65536 House parameter sets, 4 town variants, 3 credit markets, 8 rider times
+PASS 256 full opening journeys, first deductions for all four sources from real freight
+PASS 2048 matched projections, all claims settled or affordable above the reserve
+PASS escrow, cancellation, no duplicate lien, final payment, tithe, inspected and unchecked declarations
+PASS in-transit sales stay unknown, including during signature
+PASS fast returns, no duplicate dispatch, clock rollover, self-finance
+PASS shortfall, cancelled redemption, full payoff and no cash substitution at the well
+PASS authority limit, escalation, dated ledger and repair receipt
+PASS opening 6870 frames, minimum sampled SP 0xdf0b
+PASS growth 3287 frames, minimum sampled SP 0xdf0b
+PASS club 2690 frames, minimum sampled SP 0xdf0b
+PASS well 4394 frames, minimum sampled SP 0xdf0b
+PASS zoom 1105 frames, minimum sampled SP 0xde95
+PASS c90a6b770bcd91ca6a6e5d090f58134dbe9281619abc6aaffb861d1c3ab3ed48 build/house/playtest/native-replay.json
+1fb1201ae4b3fb403daf2e9e52c52f8f3f00d85e5125518d6aed56b265ef9e7d  build/ono-sendai-mine.gbc
+c90a6b770bcd91ca6a6e5d090f58134dbe9281619abc6aaffb861d1c3ab3ed48  build/house/undertaking-house.gbc

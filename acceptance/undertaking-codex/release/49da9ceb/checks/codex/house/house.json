@@ -1,0 +1,6660 @@
+{
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "symbols_sha256": "0fb714816337a02bf4de768debc59048074d5575243749854c269d6130203e0c",
+  "replay": "At case frame save the listed route. All fork tapes start at PyBoy frame 200. Play guide_pad, then pad. Fork back_pad in place of the first A after leaving Journal. Use 4-frame presses unless reader.holds overrides them.",
+  "volatile_sha256": "deb5a7cd4424524fe8dc8ead81134ea479f007ba117ae794865c9a1a24a06ba1",
+  "pyboy": "2.9.0",
+  "cases": [
+    {
+      "label": "unsigned",
+      "route": "first",
+      "frame": 1306,
+      "snapshot": "8a9f28823c6fe9ee55f761ef4bfa375514d1697319e9b803209777d912eba8bf",
+      "page": "WORKS",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 2,
+      "depth": 1,
+      "state": {
+        "realm": "b6e916c7ee1264d1dac104bace1cdf9d648f896dc02640553f1c6de9ac4f3026",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005"
+        ],
+        "engine": "59ee6357814ef184fe521fd7cf50ca523dcb5048997c3935a1c58bf9fee0c4da",
+        "world": "8be895f9abfdb1d32e12a8aff42fe8ca44e5d9932a233eefb5017995beb6b16d",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 23,
+        "due": 0,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "first_note",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "e8e486fa96a40b840ce379b6794f80cfb8037631c206a579e019e667bd976373",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 183
+          },
+          {
+            "frame": 383,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 398,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              1
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 405,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              1
+            ],
+            "dest": [
+              0,
+              1,
+              2
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 412,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              2
+            ],
+            "dest": [
+              10,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 433,
+            "button": "a",
+            "origin": [
+              10,
+              0,
+              0
+            ],
+            "dest": [
+              78,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 25,
+            "displayed": 26,
+            "elapsed": 28
+          },
+          {
+            "frame": 461,
+            "button": "start",
+            "origin": [
+              78,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": [
+          [
+            200,
+            "a",
+            180
+          ],
+          [
+            461,
+            "start",
+            180
+          ]
+        ]
+      },
+      "back": "MINE",
+      "next": [
+        "CONFIRM",
+        "NEWS"
+      ],
+      "return_frames": [
+        20,
+        19
+      ],
+      "first_lcd": "697ede1e4c94139cab582683b7035a4d5766ef941dee52797881a42462630741",
+      "silent_frames": 0,
+      "audible_on_return": 41,
+      "after": {
+        "turn": 0,
+        "cash": 9,
+        "debt": 0,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          221,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          383,
+          "right"
+        ],
+        [
+          398,
+          "down"
+        ],
+        [
+          405,
+          "down"
+        ],
+        [
+          412,
+          "a"
+        ],
+        [
+          433,
+          "a"
+        ],
+        [
+          461,
+          "start"
+        ],
+        [
+          649,
+          "b"
+        ],
+        [
+          674,
+          "a"
+        ],
+        [
+          693,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "roster",
+      "route": "first",
+      "frame": 1406,
+      "snapshot": "62ba01427f6454e16d6355221c54c771aca44ec134d255e9e19606b64292ba9c",
+      "page": "OFFICERS",
+      "leaf": 1,
+      "ref": 0,
+      "cursor": 2,
+      "depth": 3,
+      "state": {
+        "realm": "b6e916c7ee1264d1dac104bace1cdf9d648f896dc02640553f1c6de9ac4f3026",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005"
+        ],
+        "engine": "59ee6357814ef184fe521fd7cf50ca523dcb5048997c3935a1c58bf9fee0c4da",
+        "world": "8be895f9abfdb1d32e12a8aff42fe8ca44e5d9932a233eefb5017995beb6b16d",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 23,
+        "due": 0,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "contents",
+        "exit": "b",
+        "ready": 22,
+        "first_guide": "e8e486fa96a40b840ce379b6794f80cfb8037631c206a579e019e667bd976373",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "b",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 22,
+            "elapsed": 27
+          }
+        ],
+        "holds": []
+      },
+      "back": "DESK",
+      "next": [
+        "OFFICER"
+      ],
+      "return_frames": [
+        22,
+        22
+      ],
+      "first_lcd": "c03b965543996d211b2e24fcbab73d43604c43f9b5c688800b0419bf2a574f14",
+      "silent_frames": 0,
+      "audible_on_return": 16,
+      "after": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          223,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "b"
+        ],
+        [
+          248,
+          "b"
+        ],
+        [
+          276,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "map",
+      "route": "first",
+      "frame": 1480,
+      "snapshot": "266772390a3e660f0677cb2bec2143d71b6722cb4f2f6a868dda1355a7ec9f1d",
+      "page": "WORLD",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 3,
+      "state": {
+        "realm": "2717e76f23b4b09ea07c9d0d0b24cec7a3fde4b559cdc92eeeae8dfe4cc33d5b",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005"
+        ],
+        "engine": "59ee6357814ef184fe521fd7cf50ca523dcb5048997c3935a1c58bf9fee0c4da",
+        "world": "8be895f9abfdb1d32e12a8aff42fe8ca44e5d9932a233eefb5017995beb6b16d",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 0,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "travel_time",
+        "exit": "start",
+        "ready": 19,
+        "first_guide": "e8e486fa96a40b840ce379b6794f80cfb8037631c206a579e019e667bd976373",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              1
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              1
+            ],
+            "dest": [
+              9,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 263,
+            "button": "down",
+            "origin": [
+              9,
+              0,
+              0
+            ],
+            "dest": [
+              9,
+              0,
+              1
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 270,
+            "button": "down",
+            "origin": [
+              9,
+              0,
+              1
+            ],
+            "dest": [
+              9,
+              0,
+              2
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 277,
+            "button": "down",
+            "origin": [
+              9,
+              0,
+              2
+            ],
+            "dest": [
+              9,
+              0,
+              3
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 284,
+            "button": "a",
+            "origin": [
+              9,
+              0,
+              3
+            ],
+            "dest": [
+              74,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 19,
+            "displayed": 20,
+            "elapsed": 22
+          },
+          {
+            "frame": 306,
+            "button": "start",
+            "origin": [
+              74,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 19,
+            "elapsed": 24
+          }
+        ],
+        "holds": []
+      },
+      "back": "DESK",
+      "next": [
+        "RIDE"
+      ],
+      "return_frames": [
+        14,
+        14
+      ],
+      "first_lcd": "7ae4d456d8b1f58cdee1236dcc8921ca698940120f3484b66b546e4befd09d8e",
+      "silent_frames": 0,
+      "audible_on_return": 34,
+      "after": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          224,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "down"
+        ],
+        [
+          243,
+          "a"
+        ],
+        [
+          263,
+          "down"
+        ],
+        [
+          270,
+          "down"
+        ],
+        [
+          277,
+          "down"
+        ],
+        [
+          284,
+          "a"
+        ],
+        [
+          306,
+          "start"
+        ],
+        [
+          330,
+          "b"
+        ],
+        [
+          350,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "train",
+      "route": "first",
+      "frame": 1502,
+      "snapshot": "4fa762dcb6a1ad4c9a914f404c415588e5fc639f513d15a5af238f36a178495d",
+      "page": "RIDE",
+      "leaf": 0,
+      "ref": 17,
+      "cursor": 0,
+      "depth": 4,
+      "state": {
+        "realm": "2717e76f23b4b09ea07c9d0d0b24cec7a3fde4b559cdc92eeeae8dfe4cc33d5b",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005"
+        ],
+        "engine": "59ee6357814ef184fe521fd7cf50ca523dcb5048997c3935a1c58bf9fee0c4da",
+        "world": "8be895f9abfdb1d32e12a8aff42fe8ca44e5d9932a233eefb5017995beb6b16d",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 0,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 0,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "contents",
+        "exit": "b",
+        "ready": 22,
+        "first_guide": "e8e486fa96a40b840ce379b6794f80cfb8037631c206a579e019e667bd976373",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 183
+          },
+          {
+            "frame": 383,
+            "button": "b",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 22,
+            "elapsed": 27
+          }
+        ],
+        "holds": [
+          [
+            200,
+            "a",
+            180
+          ],
+          [
+            383,
+            "b",
+            180
+          ]
+        ]
+      },
+      "back": "WORLD",
+      "next": [
+        "TOWN"
+      ],
+      "return_frames": [
+        18,
+        17
+      ],
+      "first_lcd": "b80e5517c2703cb6e88386b930c4a9daeae459e2d31458319c310cb523f90a34",
+      "silent_frames": 0,
+      "audible_on_return": 36,
+      "after": {
+        "turn": 1,
+        "cash": 32,
+        "debt": 0,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          222,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          383,
+          "b"
+        ],
+        [
+          571,
+          "b"
+        ],
+        [
+          594,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "town",
+      "route": "first",
+      "frame": 1540,
+      "snapshot": "e7ea27445d1e3cf5e6aa8d2a0fca16ee830f4c213546d94c862b7134f181f428",
+      "page": "TOWN",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 0,
+      "state": {
+        "realm": "a16ab2534645d6629ea79bc6fc8617ea6f632d05cb49022a9adfbbda5d895dd0",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "f785377e757c1b3a79bc74b34288085c34fa5721389e4dd98efcf34e24e7ad38"
+        ],
+        "engine": "1453a5872261cc7212fab65277e60c25a6707b2e5846ec461782bf7f3a551da6",
+        "world": "8d5d192f972c49d61540420fa19d40ca4e585656ad48d8f2f36f314ec5d5c3f4",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 1,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 1,
+        "cargo": 1,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "wards",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "9f07482a2347e5522231bb565a7eb3811d4358c427fd68dcb57c54dbd51bf35b",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "up",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              6
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "up",
+            "origin": [
+              0,
+              1,
+              6
+            ],
+            "dest": [
+              0,
+              1,
+              5
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 250,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              5
+            ],
+            "dest": [
+              13,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 16,
+            "displayed": 17,
+            "elapsed": 19
+          },
+          {
+            "frame": 269,
+            "button": "a",
+            "origin": [
+              13,
+              0,
+              0
+            ],
+            "dest": [
+              104,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 25,
+            "displayed": 26,
+            "elapsed": 28
+          },
+          {
+            "frame": 297,
+            "button": "start",
+            "origin": [
+              104,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "WORLD",
+      "next": [
+        "WARD"
+      ],
+      "return_frames": [
+        14,
+        14
+      ],
+      "first_lcd": "696477a804d44d828daccb322224ab36d867fedd24dad3aed1c0d8d9c7c288bd",
+      "silent_frames": 0,
+      "audible_on_return": 35,
+      "after": {
+        "turn": 1,
+        "cash": 32,
+        "debt": 0,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          224,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "up"
+        ],
+        [
+          243,
+          "up"
+        ],
+        [
+          250,
+          "a"
+        ],
+        [
+          269,
+          "a"
+        ],
+        [
+          297,
+          "start"
+        ],
+        [
+          322,
+          "b"
+        ],
+        [
+          342,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "offer",
+      "route": "first",
+      "frame": 1578,
+      "snapshot": "481048f6fc5504d905d91be5bd543d111a021db4d3d6547b4df709fffd68f955",
+      "page": "BANK",
+      "leaf": 0,
+      "ref": 7,
+      "cursor": 0,
+      "depth": 1,
+      "state": {
+        "realm": "a16ab2534645d6629ea79bc6fc8617ea6f632d05cb49022a9adfbbda5d895dd0",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "f785377e757c1b3a79bc74b34288085c34fa5721389e4dd98efcf34e24e7ad38"
+        ],
+        "engine": "1453a5872261cc7212fab65277e60c25a6707b2e5846ec461782bf7f3a551da6",
+        "world": "8d5d192f972c49d61540420fa19d40ca4e585656ad48d8f2f36f314ec5d5c3f4",
+        "claims": [
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 1,
+        "cash": 32,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 0,
+        "unread": 0,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 1,
+        "cargo": 1,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "bank",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "9f07482a2347e5522231bb565a7eb3811d4358c427fd68dcb57c54dbd51bf35b",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              1
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              1
+            ],
+            "dest": [
+              0,
+              1,
+              2
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 250,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              2
+            ],
+            "dest": [
+              10,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 271,
+            "button": "down",
+            "origin": [
+              10,
+              0,
+              0
+            ],
+            "dest": [
+              10,
+              0,
+              1
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 278,
+            "button": "a",
+            "origin": [
+              10,
+              0,
+              1
+            ],
+            "dest": [
+              79,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 299,
+            "button": "start",
+            "origin": [
+              79,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "TOWN",
+      "next": [
+        "CONFIRM",
+        "NEWS"
+      ],
+      "return_frames": [
+        18,
+        18
+      ],
+      "first_lcd": "891fc0cc33cc493c8b9b70bec9d0f340958139e8aed269bc61875b64d8cce853",
+      "silent_frames": 0,
+      "audible_on_return": 41,
+      "after": {
+        "turn": 1,
+        "cash": 80,
+        "debt": 56,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          223,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "down"
+        ],
+        [
+          243,
+          "down"
+        ],
+        [
+          250,
+          "a"
+        ],
+        [
+          271,
+          "down"
+        ],
+        [
+          278,
+          "a"
+        ],
+        [
+          299,
+          "start"
+        ],
+        [
+          324,
+          "b"
+        ],
+        [
+          348,
+          "a"
+        ],
+        [
+          368,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "report",
+      "route": "first",
+      "frame": 2206,
+      "snapshot": "94a33324dcca4b3b0cce5b934d37fc8a37c398764b375dbf2d87d92da5b65a78",
+      "page": "REPORT",
+      "leaf": 1,
+      "ref": 0,
+      "cursor": 1,
+      "depth": 6,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "f6988a34bbbe97b9cdb7e66b6a6738c70630180e3df42336bf7aa18cd168655f",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "statements",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "up",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              0,
+              7
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 228,
+            "button": "a",
+            "origin": [
+              0,
+              0,
+              7
+            ],
+            "dest": [
+              8,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 248,
+            "button": "down",
+            "origin": [
+              8,
+              0,
+              0
+            ],
+            "dest": [
+              8,
+              0,
+              1
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 255,
+            "button": "down",
+            "origin": [
+              8,
+              0,
+              1
+            ],
+            "dest": [
+              8,
+              0,
+              2
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 262,
+            "button": "a",
+            "origin": [
+              8,
+              0,
+              2
+            ],
+            "dest": [
+              64,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 24,
+            "displayed": 25,
+            "elapsed": 27
+          },
+          {
+            "frame": 289,
+            "button": "start",
+            "origin": [
+              64,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "TITLES",
+      "next": [
+        "POST"
+      ],
+      "return_frames": [
+        20,
+        20
+      ],
+      "first_lcd": "0a8561e0b8419b071f70f2cacafabe4b67041a2ae06124c45b88750dd9d081be",
+      "silent_frames": 166,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "letters": 1,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          224,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "up"
+        ],
+        [
+          228,
+          "a"
+        ],
+        [
+          248,
+          "down"
+        ],
+        [
+          255,
+          "down"
+        ],
+        [
+          262,
+          "a"
+        ],
+        [
+          289,
+          "start"
+        ],
+        [
+          314,
+          "b"
+        ],
+        [
+          340,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "unread",
+      "route": "first",
+      "frame": 2286,
+      "snapshot": "b27c6d64e6d26b0d1c3532b51d4b996da210ccba1ce0b24980a6c53ac644a477",
+      "page": "DESK",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 6,
+      "depth": 4,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "f6988a34bbbe97b9cdb7e66b6a6738c70630180e3df42336bf7aa18cd168655f",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "contents",
+        "exit": "b",
+        "ready": 22,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 183
+          },
+          {
+            "frame": 383,
+            "button": "b",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 22,
+            "elapsed": 27
+          }
+        ],
+        "holds": [
+          [
+            200,
+            "a",
+            180
+          ],
+          [
+            383,
+            "b",
+            180
+          ]
+        ]
+      },
+      "back": "NOTEBOOK",
+      "next": [
+        "LETTERS"
+      ],
+      "return_frames": [
+        20,
+        20
+      ],
+      "first_lcd": "daaff4be5570ac4f854d06710d2732ba2a2aad81591b15b602f18a704ed48ec7",
+      "silent_frames": 419,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "letters": 0,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          222,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          383,
+          "b"
+        ],
+        [
+          571,
+          "b"
+        ],
+        [
+          597,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "payments",
+      "route": "first",
+      "frame": 2316,
+      "snapshot": "96fe8272b8b237f18f148611ac2b3101797f352ac7118d5f8d6c17e519724c6d",
+      "page": "SHIFT",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 5,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "f6988a34bbbe97b9cdb7e66b6a6738c70630180e3df42336bf7aa18cd168655f",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "lending",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              1
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              1
+            ],
+            "dest": [
+              0,
+              1,
+              2
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 250,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              2
+            ],
+            "dest": [
+              10,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 271,
+            "button": "up",
+            "origin": [
+              10,
+              0,
+              0
+            ],
+            "dest": [
+              10,
+              0,
+              7
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 278,
+            "button": "up",
+            "origin": [
+              10,
+              0,
+              7
+            ],
+            "dest": [
+              10,
+              0,
+              6
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 285,
+            "button": "a",
+            "origin": [
+              10,
+              0,
+              6
+            ],
+            "dest": [
+              84,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 25,
+            "displayed": 26,
+            "elapsed": 28
+          },
+          {
+            "frame": 313,
+            "button": "start",
+            "origin": [
+              84,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "DESK",
+      "next": [
+        "SHIFT",
+        "SHIFT"
+      ],
+      "return_frames": [
+        17,
+        17
+      ],
+      "first_lcd": "51a99f1b94d826c4eca6070a09c817028b505ad36f5434a0281546e8274f73e1",
+      "silent_frames": 179,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 6,
+        "cash": 99,
+        "debt": 36,
+        "letters": 2,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          220,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "down"
+        ],
+        [
+          243,
+          "down"
+        ],
+        [
+          250,
+          "a"
+        ],
+        [
+          271,
+          "up"
+        ],
+        [
+          278,
+          "up"
+        ],
+        [
+          285,
+          "a"
+        ],
+        [
+          313,
+          "start"
+        ],
+        [
+          338,
+          "b"
+        ],
+        [
+          361,
+          "a"
+        ],
+        [
+          370,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "two-trails",
+      "route": "first",
+      "frame": 2686,
+      "snapshot": "55f4b8a80db29de78888007e255e5fa30e85f3d92709f5628aa4a21b36e6be2c",
+      "page": "TITLES",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 15,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "f6988a34bbbe97b9cdb7e66b6a6738c70630180e3df42336bf7aa18cd168655f",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "glass",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              1
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              1
+            ],
+            "dest": [
+              0,
+              1,
+              2
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 250,
+            "button": "down",
+            "origin": [
+              0,
+              1,
+              2
+            ],
+            "dest": [
+              0,
+              1,
+              3
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 257,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              3
+            ],
+            "dest": [
+              11,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 16,
+            "displayed": 17,
+            "elapsed": 19
+          },
+          {
+            "frame": 276,
+            "button": "down",
+            "origin": [
+              11,
+              0,
+              0
+            ],
+            "dest": [
+              11,
+              0,
+              1
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 283,
+            "button": "down",
+            "origin": [
+              11,
+              0,
+              1
+            ],
+            "dest": [
+              11,
+              0,
+              2
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 290,
+            "button": "down",
+            "origin": [
+              11,
+              0,
+              2
+            ],
+            "dest": [
+              11,
+              0,
+              3
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 297,
+            "button": "down",
+            "origin": [
+              11,
+              0,
+              3
+            ],
+            "dest": [
+              11,
+              0,
+              4
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 304,
+            "button": "a",
+            "origin": [
+              11,
+              0,
+              4
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 325,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 3,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 345,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 4,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 365,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 5,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 385,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 6,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 405,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 7,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 425,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 8,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 445,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 9,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 465,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 10,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 485,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 11,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 505,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 12,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 525,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 13,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 545,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 14,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 565,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 15,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 585,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 16,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 605,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 16,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 625,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 16,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 645,
+            "button": "a",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": [
+              88,
+              0,
+              0
+            ],
+            "depth": 16,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 665,
+            "button": "a",
+            "origin": [
+              88,
+              0,
+              0
+            ],
+            "dest": [
+              91,
+              0,
+              0
+            ],
+            "depth": 16,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 685,
+            "button": "start",
+            "origin": [
+              91,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "REPORT",
+      "next": [
+        "REPORT"
+      ],
+      "return_frames": [
+        22,
+        22
+      ],
+      "first_lcd": "81b1a474ec05ac6a2d6db0870a46a6fea33016df65d26961fbe4a241a4b4c988",
+      "silent_frames": 562,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "letters": 1,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          222,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "down"
+        ],
+        [
+          243,
+          "down"
+        ],
+        [
+          250,
+          "down"
+        ],
+        [
+          257,
+          "a"
+        ],
+        [
+          276,
+          "down"
+        ],
+        [
+          283,
+          "down"
+        ],
+        [
+          290,
+          "down"
+        ],
+        [
+          297,
+          "down"
+        ],
+        [
+          304,
+          "a"
+        ],
+        [
+          325,
+          "a"
+        ],
+        [
+          345,
+          "a"
+        ],
+        [
+          365,
+          "a"
+        ],
+        [
+          385,
+          "a"
+        ],
+        [
+          405,
+          "a"
+        ],
+        [
+          425,
+          "a"
+        ],
+        [
+          445,
+          "a"
+        ],
+        [
+          465,
+          "a"
+        ],
+        [
+          485,
+          "a"
+        ],
+        [
+          505,
+          "a"
+        ],
+        [
+          525,
+          "a"
+        ],
+        [
+          545,
+          "a"
+        ],
+        [
+          565,
+          "a"
+        ],
+        [
+          585,
+          "a"
+        ],
+        [
+          605,
+          "a"
+        ],
+        [
+          625,
+          "a"
+        ],
+        [
+          645,
+          "a"
+        ],
+        [
+          665,
+          "a"
+        ],
+        [
+          685,
+          "start"
+        ],
+        [
+          710,
+          "b"
+        ],
+        [
+          738,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ],
+        [
+          224,
+          "b"
+        ],
+        [
+          248,
+          "b"
+        ],
+        [
+          272,
+          "b"
+        ],
+        [
+          296,
+          "b"
+        ],
+        [
+          320,
+          "b"
+        ],
+        [
+          344,
+          "b"
+        ],
+        [
+          368,
+          "b"
+        ],
+        [
+          392,
+          "b"
+        ],
+        [
+          416,
+          "b"
+        ],
+        [
+          440,
+          "b"
+        ],
+        [
+          464,
+          "b"
+        ],
+        [
+          482,
+          "b"
+        ],
+        [
+          508,
+          "b"
+        ],
+        [
+          529,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "lease",
+      "route": "first",
+      "frame": 2774,
+      "snapshot": "c5e2789ad09aadd4ac8823e2e71d40341b39a466a2a5f26e0372b8a81a1e430a",
+      "page": "WARD",
+      "leaf": 0,
+      "ref": 1,
+      "cursor": 1,
+      "depth": 1,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "f6988a34bbbe97b9cdb7e66b6a6738c70630180e3df42336bf7aa18cd168655f",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "support",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 236,
+            "button": "up",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              6
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 243,
+            "button": "up",
+            "origin": [
+              0,
+              1,
+              6
+            ],
+            "dest": [
+              0,
+              1,
+              5
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 250,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              5
+            ],
+            "dest": [
+              13,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 16,
+            "displayed": 17,
+            "elapsed": 19
+          },
+          {
+            "frame": 269,
+            "button": "down",
+            "origin": [
+              13,
+              0,
+              0
+            ],
+            "dest": [
+              13,
+              0,
+              1
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 276,
+            "button": "a",
+            "origin": [
+              13,
+              0,
+              1
+            ],
+            "dest": [
+              105,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 25,
+            "displayed": 26,
+            "elapsed": 28
+          },
+          {
+            "frame": 304,
+            "button": "start",
+            "origin": [
+              105,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": []
+      },
+      "back": "TOWN",
+      "next": [
+        "CONFIRM",
+        "WARD"
+      ],
+      "return_frames": [
+        18,
+        18
+      ],
+      "first_lcd": "d8e18ba1dd6b5d7e0432a825526c75929dd8c274089ba631514d1972e1bef7fa",
+      "silent_frames": 197,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 4,
+        "cash": 17,
+        "debt": 44,
+        "letters": 1,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          222,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "right"
+        ],
+        [
+          236,
+          "up"
+        ],
+        [
+          243,
+          "up"
+        ],
+        [
+          250,
+          "a"
+        ],
+        [
+          269,
+          "down"
+        ],
+        [
+          276,
+          "a"
+        ],
+        [
+          304,
+          "start"
+        ],
+        [
+          329,
+          "b"
+        ],
+        [
+          353,
+          "a"
+        ],
+        [
+          371,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "v4",
+      "route": "restored",
+      "frame": 368,
+      "snapshot": "6c67efd24f39c92e0675e33987a5636ae3a8b5eba75a33b8f93bbc7719b05849",
+      "page": "SHIFT",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 2,
+      "state": {
+        "realm": "197e9f9fec434755362354afd429232e02fe7de39fbf6caed4140a2a4d9ece81",
+        "house": [
+          "26b9634bb23070a27b1cc777d4ba6ac5f443eabe2be1470465d8fa67648513c5",
+          "50c7460c02c791b3e8f0962dc3c10b7fdf6039f49120af24c3cd36ac79993fda"
+        ],
+        "engine": "46a2f95cb16ed5fb91cd52f74e3ef4138f253553614dea5e31443d466d831596",
+        "world": "59fc09411fc7f60e60aa23c0b0f5ba4b2ad5ebc1fbe44e0424e8b95c7dadff35",
+        "claims": [
+          "13e095d83f8cbf992fdc2369bd7128af1130e93b898b316e7c7c8e6ed51d2bfa",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "f138dc635f0e9e10755fa85438d088876e1454dca366f8a1dd4ddc5c93ba2b17"
+      },
+      "conditions": {
+        "turn": 4,
+        "cash": 54,
+        "debt": 44,
+        "deadline": 13,
+        "letters": 1,
+        "unread": 4,
+        "muted": 1,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 17,
+        "due": 2,
+        "cargo": 2,
+        "maturity": 1,
+        "tick": 44
+      },
+      "reader": {
+        "article": "contents",
+        "exit": "b",
+        "ready": 22,
+        "first_guide": "4e6225550d8a3df41c2a4ee151480a1bff1c382fe950907e00dffff9de9b97d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "b",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 22,
+            "elapsed": 27
+          }
+        ],
+        "holds": []
+      },
+      "back": "DESK",
+      "next": [
+        "SHIFT"
+      ],
+      "return_frames": [
+        17,
+        17
+      ],
+      "first_lcd": "51a99f1b94d826c4eca6070a09c817028b505ad36f5434a0281546e8274f73e1",
+      "silent_frames": 80,
+      "audible_on_return": 0,
+      "after": {
+        "turn": 5,
+        "cash": 87,
+        "debt": 40,
+        "letters": 2,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          220,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "b"
+        ],
+        [
+          248,
+          "b"
+        ],
+        [
+          271,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "temporary",
+      "route": "temporary",
+      "frame": 1510,
+      "snapshot": "98b69d158d208880fe8e5ec52d5164b8fb2878bcf931f175c67105548070d625",
+      "page": "SHIFT",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 2,
+      "depth": 2,
+      "state": {
+        "realm": "2b5356d9c2835b3d4750330b0ac244a1c8a8f33e41cb220302f0a3cdb3170293",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "97e753499da20c0797857310b35b3b34effb124a9938d1ca1f648461e18c7dcd"
+        ],
+        "engine": "d9b51f342372b702401ecb9757c80aa7e193e287f81c47ce045980a864857c8a",
+        "world": "f841e87d5c3daf31cfc7a18cd5c640f8e6c093c68ada5d42d03281af08de0baa",
+        "claims": [
+          "5daca4753c9b709aad7ae3dc1bb5135f50b6f13026acf6de12f07e0987790684",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "3733afd90f1b1bc5a2ca4ecf68cf9f1f4dd8c5f5e98d3c7c8e6248675bceccba"
+      },
+      "conditions": {
+        "turn": 2,
+        "cash": 56,
+        "debt": 0,
+        "deadline": 0,
+        "letters": 1,
+        "unread": 1,
+        "muted": 0,
+        "crisis": 0,
+        "clock": 0,
+        "focus": 23,
+        "due": 0,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 44
+      },
+      "reader": {
+        "article": "journal",
+        "exit": "start",
+        "ready": 21,
+        "first_guide": "1ec62a7bf7cbef99fae3055a402f3105599cbb4b53f378d98cb88358ff5c14d1",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 21
+          },
+          {
+            "frame": 221,
+            "button": "up",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              0,
+              7
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 228,
+            "button": "a",
+            "origin": [
+              0,
+              0,
+              7
+            ],
+            "dest": [
+              8,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 248,
+            "button": "right",
+            "origin": [
+              8,
+              0,
+              0
+            ],
+            "dest": [
+              8,
+              1,
+              0
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 10,
+            "displayed": 11,
+            "elapsed": 13
+          },
+          {
+            "frame": 261,
+            "button": "a",
+            "origin": [
+              8,
+              1,
+              0
+            ],
+            "dest": [
+              70,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 23,
+            "displayed": 24,
+            "elapsed": 26
+          },
+          {
+            "frame": 287,
+            "button": "start",
+            "origin": [
+              70,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 21,
+            "elapsed": 26
+          }
+        ],
+        "holds": []
+      },
+      "back": "DESK",
+      "next": [
+        "SHIFT"
+      ],
+      "return_frames": [
+        17,
+        17
+      ],
+      "first_lcd": "2a13c0aa677b5002ca80280588918540838781023dcf802277f801d1c1b10389",
+      "silent_frames": 0,
+      "audible_on_return": 17,
+      "after": {
+        "turn": 3,
+        "cash": 70,
+        "debt": 0,
+        "letters": 1,
+        "clock": 0
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          221,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          221,
+          "up"
+        ],
+        [
+          228,
+          "a"
+        ],
+        [
+          248,
+          "right"
+        ],
+        [
+          261,
+          "a"
+        ],
+        [
+          287,
+          "start"
+        ],
+        [
+          313,
+          "b"
+        ],
+        [
+          336,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "clock",
+      "route": "late",
+      "frame": 6435,
+      "snapshot": "a7be3ce492f15684f87b7eb90ceb361063669ed310e160b5012b492d0fc74c52",
+      "page": "SHIFT",
+      "leaf": 0,
+      "ref": 0,
+      "cursor": 0,
+      "depth": 2,
+      "state": {
+        "realm": "60a330dfd3798e5ad1f6737eab30eec8d2668e535d73fe16cce31bce7ad69861",
+        "house": [
+          "e0a0aa84fc66963dec58a8866f798880cb2152e37084db54bfb6862f7691e005",
+          "b782b118d559ae2b4fbce5b30499d7ed9304b43a2fb84666e908e081ddb23d1b"
+        ],
+        "engine": "c459b441dd560522d1f4c10d7aa879e492f3378e809bf9e0c2fd37ce0435c30b",
+        "world": "f1d3c7ffe65bacd2fa6585d3d097907ede30fcb98a6ab525cfaba2dcf46478ef",
+        "claims": [
+          "efab72743cce81fb0598a249f326014f6faaaf72f3fd9badce7c77120f792fcb",
+          "23cff765a00eb60e88004fc73f176a3982a47dcfd1f67a55cd401d4797c9d4e1",
+          "7636c9f8da9a82f9a9fcd804a25795a9c900e1c7e19f7442a7b113c8ccd64eb2"
+        ],
+        "journal": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "conditions": {
+        "turn": 20,
+        "cash": 35,
+        "debt": 12,
+        "deadline": 5,
+        "letters": 3,
+        "unread": 56,
+        "muted": 0,
+        "crisis": 1,
+        "clock": 28,
+        "focus": 17,
+        "due": 2,
+        "cargo": 0,
+        "maturity": 0,
+        "tick": 0
+      },
+      "reader": {
+        "article": "clock",
+        "exit": "start",
+        "ready": 20,
+        "first_guide": "dbee701c21e21e60e7bfc74f22aa6ca793fb31a40021263356f47109bb01e799",
+        "moves": [
+          {
+            "frame": 200,
+            "button": "a",
+            "origin": null,
+            "dest": [
+              0,
+              0,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 18,
+            "displayed": 19,
+            "elapsed": 183
+          },
+          {
+            "frame": 383,
+            "button": "right",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              0
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 12,
+            "displayed": 13,
+            "elapsed": 15
+          },
+          {
+            "frame": 398,
+            "button": "up",
+            "origin": [
+              0,
+              1,
+              0
+            ],
+            "dest": [
+              0,
+              1,
+              6
+            ],
+            "depth": 0,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 405,
+            "button": "a",
+            "origin": [
+              0,
+              1,
+              6
+            ],
+            "dest": [
+              14,
+              0,
+              0
+            ],
+            "depth": 1,
+            "changed": 5,
+            "ready": 17,
+            "displayed": 18,
+            "elapsed": 20
+          },
+          {
+            "frame": 425,
+            "button": "up",
+            "origin": [
+              14,
+              0,
+              0
+            ],
+            "dest": [
+              14,
+              0,
+              7
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 432,
+            "button": "up",
+            "origin": [
+              14,
+              0,
+              7
+            ],
+            "dest": [
+              14,
+              0,
+              6
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 439,
+            "button": "up",
+            "origin": [
+              14,
+              0,
+              6
+            ],
+            "dest": [
+              14,
+              0,
+              5
+            ],
+            "depth": 1,
+            "changed": 3,
+            "ready": 2,
+            "displayed": 3,
+            "elapsed": 7
+          },
+          {
+            "frame": 446,
+            "button": "a",
+            "origin": [
+              14,
+              0,
+              5
+            ],
+            "dest": [
+              114,
+              0,
+              0
+            ],
+            "depth": 2,
+            "changed": 5,
+            "ready": 22,
+            "displayed": 23,
+            "elapsed": 25
+          },
+          {
+            "frame": 471,
+            "button": "start",
+            "origin": [
+              114,
+              0,
+              0
+            ],
+            "dest": null,
+            "depth": 0,
+            "ready": 20,
+            "elapsed": 25
+          }
+        ],
+        "holds": [
+          [
+            200,
+            "a",
+            180
+          ],
+          [
+            471,
+            "start",
+            180
+          ]
+        ]
+      },
+      "back": "DESK",
+      "next": [
+        "SHIFT"
+      ],
+      "return_frames": [
+        17,
+        17
+      ],
+      "first_lcd": "66aea8c0e64c5b61736ecd762a1c550e61034ba534b54b90db7aff19290773a8",
+      "silent_frames": 0,
+      "audible_on_return": 17,
+      "after": {
+        "turn": 21,
+        "cash": 37,
+        "debt": 8,
+        "letters": 4,
+        "clock": 27
+      },
+      "guide_pad": [
+        [
+          200,
+          "start"
+        ],
+        [
+          220,
+          "up"
+        ]
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          383,
+          "right"
+        ],
+        [
+          398,
+          "up"
+        ],
+        [
+          405,
+          "a"
+        ],
+        [
+          425,
+          "up"
+        ],
+        [
+          432,
+          "up"
+        ],
+        [
+          439,
+          "up"
+        ],
+        [
+          446,
+          "a"
+        ],
+        [
+          471,
+          "start"
+        ],
+        [
+          659,
+          "b"
+        ],
+        [
+          682,
+          "a"
+        ]
+      ],
+      "back_pad": [
+        [
+          200,
+          "b"
+        ]
+      ]
+    }
+  ],
+  "routes": {
+    "first": {
+      "frames": 2774,
+      "min_sp": "0xdf47",
+      "sampled_stack_margin": 775,
+      "sampled_sprites": 6,
+      "sampled_sprites_per_line": 3,
+      "pages": [
+        "BANK",
+        "CONFIRM",
+        "DESK",
+        "FILE",
+        "GUIDE",
+        "INTRO",
+        "LOANS",
+        "MINE",
+        "NEWS",
+        "NOTEBOOK",
+        "OFFICERS",
+        "ORIGIN",
+        "REPORT",
+        "RIDE",
+        "SHIFT",
+        "TITLES",
+        "TOWN",
+        "WARD",
+        "WORKS",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          240,
+          "a"
+        ],
+        [
+          269,
+          "a"
+        ],
+        [
+          935,
+          "a"
+        ],
+        [
+          956,
+          "up"
+        ],
+        [
+          977,
+          "a"
+        ],
+        [
+          998,
+          "down"
+        ],
+        [
+          1019,
+          "a"
+        ],
+        [
+          1040,
+          "a"
+        ],
+        [
+          1061,
+          "a"
+        ],
+        [
+          1129,
+          "a"
+        ],
+        [
+          1154,
+          "a"
+        ],
+        [
+          1172,
+          "a"
+        ],
+        [
+          1204,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "a"
+        ],
+        [
+          1280,
+          "a"
+        ],
+        [
+          1290,
+          "down"
+        ],
+        [
+          1298,
+          "down"
+        ],
+        [
+          1306,
+          "select"
+        ],
+        [
+          1327,
+          "down"
+        ],
+        [
+          1335,
+          "down"
+        ],
+        [
+          1343,
+          "down"
+        ],
+        [
+          1351,
+          "a"
+        ],
+        [
+          1376,
+          "right"
+        ],
+        [
+          1390,
+          "down"
+        ],
+        [
+          1398,
+          "down"
+        ],
+        [
+          1406,
+          "b"
+        ],
+        [
+          1430,
+          "up"
+        ],
+        [
+          1438,
+          "up"
+        ],
+        [
+          1446,
+          "a"
+        ],
+        [
+          1462,
+          "right"
+        ],
+        [
+          1472,
+          "up"
+        ],
+        [
+          1480,
+          "a"
+        ],
+        [
+          1502,
+          "a"
+        ],
+        [
+          1524,
+          "right"
+        ],
+        [
+          1532,
+          "up"
+        ],
+        [
+          1540,
+          "right"
+        ],
+        [
+          1548,
+          "up"
+        ],
+        [
+          1556,
+          "a"
+        ],
+        [
+          1578,
+          "a"
+        ],
+        [
+          1598,
+          "a"
+        ],
+        [
+          1615,
+          "b"
+        ],
+        [
+          1634,
+          "down"
+        ],
+        [
+          1642,
+          "down"
+        ],
+        [
+          1650,
+          "a"
+        ],
+        [
+          1675,
+          "right"
+        ],
+        [
+          1698,
+          "a"
+        ],
+        [
+          1721,
+          "a"
+        ],
+        [
+          1742,
+          "a"
+        ],
+        [
+          1760,
+          "b"
+        ],
+        [
+          1777,
+          "select"
+        ],
+        [
+          1798,
+          "up"
+        ],
+        [
+          1806,
+          "up"
+        ],
+        [
+          1814,
+          "up"
+        ],
+        [
+          1822,
+          "a"
+        ],
+        [
+          1844,
+          "down"
+        ],
+        [
+          1852,
+          "a"
+        ],
+        [
+          1862,
+          "b"
+        ],
+        [
+          1884,
+          "b"
+        ],
+        [
+          1902,
+          "start"
+        ],
+        [
+          1923,
+          "right"
+        ],
+        [
+          1940,
+          "a"
+        ],
+        [
+          1948,
+          "b"
+        ],
+        [
+          1966,
+          "start"
+        ],
+        [
+          1987,
+          "a"
+        ],
+        [
+          2052,
+          "b"
+        ],
+        [
+          2075,
+          "b"
+        ],
+        [
+          2094,
+          "select"
+        ],
+        [
+          2116,
+          "down"
+        ],
+        [
+          2124,
+          "down"
+        ],
+        [
+          2132,
+          "a"
+        ],
+        [
+          2159,
+          "a"
+        ],
+        [
+          2183,
+          "right"
+        ],
+        [
+          2198,
+          "down"
+        ],
+        [
+          2206,
+          "b"
+        ],
+        [
+          2230,
+          "b"
+        ],
+        [
+          2254,
+          "down"
+        ],
+        [
+          2262,
+          "down"
+        ],
+        [
+          2270,
+          "down"
+        ],
+        [
+          2278,
+          "down"
+        ],
+        [
+          2286,
+          "down"
+        ],
+        [
+          2294,
+          "a"
+        ],
+        [
+          2316,
+          "b"
+        ],
+        [
+          2339,
+          "down"
+        ],
+        [
+          2347,
+          "down"
+        ],
+        [
+          2355,
+          "down"
+        ],
+        [
+          2363,
+          "down"
+        ],
+        [
+          2371,
+          "down"
+        ],
+        [
+          2379,
+          "a"
+        ],
+        [
+          2406,
+          "a"
+        ],
+        [
+          2430,
+          "up"
+        ],
+        [
+          2438,
+          "a"
+        ],
+        [
+          2462,
+          "a"
+        ],
+        [
+          2486,
+          "up"
+        ],
+        [
+          2494,
+          "a"
+        ],
+        [
+          2518,
+          "a"
+        ],
+        [
+          2542,
+          "up"
+        ],
+        [
+          2550,
+          "a"
+        ],
+        [
+          2574,
+          "a"
+        ],
+        [
+          2598,
+          "up"
+        ],
+        [
+          2606,
+          "a"
+        ],
+        [
+          2630,
+          "a"
+        ],
+        [
+          2654,
+          "up"
+        ],
+        [
+          2662,
+          "a"
+        ],
+        [
+          2686,
+          "select"
+        ],
+        [
+          2710,
+          "a"
+        ],
+        [
+          2727,
+          "left"
+        ],
+        [
+          2735,
+          "up"
+        ],
+        [
+          2743,
+          "a"
+        ],
+        [
+          2766,
+          "down"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          1290,
+          "WITHDRAW",
+          0,
+          0,
+          32
+        ],
+        [
+          1524,
+          "TRAVEL",
+          17,
+          1,
+          32
+        ],
+        [
+          1615,
+          "CREDIT",
+          1,
+          1,
+          80
+        ],
+        [
+          1760,
+          "LEND",
+          0,
+          1,
+          54
+        ],
+        [
+          1862,
+          "WAIT",
+          3,
+          4,
+          54
+        ]
+      ],
+      "captures": {
+        "title": {
+          "frame": 200,
+          "page": "opening-0",
+          "rgb": "24a89d6d84fee9a369d51e8dcd2293e10016cc8b6351e1497848f9d2925145da"
+        },
+        "deed": {
+          "frame": 240,
+          "page": "ORIGIN",
+          "rgb": "d5a4c11627d56c4a54b5149aa935faceea8ca7b4436efbd367d5a699aadfdbd2"
+        },
+        "inez": {
+          "frame": 269,
+          "page": "opening-2",
+          "rgb": "d7db66fa3c8df95ad8b954dba428bb4eebf324b69809990c6d267d7da545be00"
+        },
+        "saint-orra": {
+          "frame": 290,
+          "page": "opening-1",
+          "rgb": "7507a894227410c5da485e0cce6406ef464e9f942c607bc533759e4244c6021c"
+        },
+        "accident": {
+          "frame": 935,
+          "page": "opening-3",
+          "rgb": "cfe44215c13169410cdd035056f55cce7a8ed170a6a6c4d0712f23f4769368fc"
+        },
+        "creditor": {
+          "frame": 998,
+          "page": "opening-4",
+          "rgb": "da5d5f7762c8d2feee2b16a9924b7d2db8b428bbcdf27892dd3b782d066f8fa5"
+        },
+        "offer": {
+          "frame": 1040,
+          "page": "opening-7",
+          "rgb": "fc23dd0e9a46f4ec8544fdd2ad60b4f33e882a2ff4ecc40e662166e040751f33"
+        },
+        "fitting": {
+          "frame": 1172,
+          "page": "opening-0",
+          "rgb": "363bf622ea329a8ff05f72fc3704cfb2c805ee6b28198616cbd10dca685cf4fc"
+        },
+        "overview": {
+          "frame": 1204,
+          "page": "opening-0",
+          "rgb": "9b6aab8df52424c94b5251a5727881b36b29df9b96b10d4acb5ea3b036684738"
+        },
+        "welcome": {
+          "frame": 1233,
+          "page": "INTRO",
+          "rgb": "f95e90ee42db4566850c02af204a4b1421940018b64539d2106b26012cd98562"
+        },
+        "journal": {
+          "frame": 2052,
+          "page": "FILE",
+          "rgb": "d5d2bd9482e8eced6c73fad4a0283ace67c1c830da407530afe1e41c7892959a"
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 51,
+          "median": 23,
+          "worst": 65
+        },
+        "cursor": {
+          "count": 47,
+          "median": 8,
+          "worst": 23
+        },
+        "action": {
+          "count": 3,
+          "median": 10,
+          "worst": 10
+        }
+      }
+    },
+    "restored": {
+      "frames": 368,
+      "min_sp": "0xdf82",
+      "sampled_stack_margin": 834,
+      "sampled_sprites": 4,
+      "sampled_sprites_per_line": 2,
+      "pages": [
+        "DESK",
+        "RESUME",
+        "SHIFT",
+        "TOWN"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          250,
+          "a"
+        ],
+        [
+          297,
+          "select"
+        ],
+        [
+          322,
+          "up"
+        ],
+        [
+          330,
+          "up"
+        ],
+        [
+          338,
+          "up"
+        ],
+        [
+          346,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "ticket": {
+          "frame": 250,
+          "page": "RESUME",
+          "rgb": "555f4531cc85c9269923ce3a14d0f0986d7a644aaebea0714597691c2ed5b14d"
+        },
+        "restored": {
+          "frame": 297,
+          "page": "TOWN",
+          "rgb": "f4eab9c6918e02a6efa7d04c510b472405a03cb5d1549ac593a6df6232aaec70"
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 4,
+          "median": 36.0,
+          "worst": 50
+        },
+        "cursor": {
+          "count": 3,
+          "median": 8,
+          "worst": 8
+        }
+      }
+    },
+    "temporary": {
+      "frames": 1614,
+      "min_sp": "0xdf47",
+      "sampled_stack_margin": 775,
+      "sampled_sprites": 1,
+      "sampled_sprites_per_line": 1,
+      "pages": [
+        "DESK",
+        "FILE",
+        "GUIDE",
+        "INTRO",
+        "MINE",
+        "ORIGIN",
+        "RESTORE",
+        "SHIFT"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          240,
+          "a"
+        ],
+        [
+          269,
+          "a"
+        ],
+        [
+          935,
+          "a"
+        ],
+        [
+          956,
+          "up"
+        ],
+        [
+          977,
+          "a"
+        ],
+        [
+          998,
+          "down"
+        ],
+        [
+          1019,
+          "a"
+        ],
+        [
+          1040,
+          "a"
+        ],
+        [
+          1061,
+          "a"
+        ],
+        [
+          1129,
+          "a"
+        ],
+        [
+          1154,
+          "a"
+        ],
+        [
+          1172,
+          "a"
+        ],
+        [
+          1204,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "select"
+        ],
+        [
+          1279,
+          "up"
+        ],
+        [
+          1287,
+          "up"
+        ],
+        [
+          1295,
+          "up"
+        ],
+        [
+          1303,
+          "a"
+        ],
+        [
+          1325,
+          "down"
+        ],
+        [
+          1333,
+          "down"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1350,
+          "start"
+        ],
+        [
+          1369,
+          "a"
+        ],
+        [
+          1397,
+          "b"
+        ],
+        [
+          1421,
+          "b"
+        ],
+        [
+          1441,
+          "a"
+        ],
+        [
+          1450,
+          "b"
+        ],
+        [
+          1472,
+          "a"
+        ],
+        [
+          1494,
+          "down"
+        ],
+        [
+          1502,
+          "down"
+        ],
+        [
+          1510,
+          "start"
+        ],
+        [
+          1531,
+          "right"
+        ],
+        [
+          1548,
+          "down"
+        ],
+        [
+          1556,
+          "a"
+        ],
+        [
+          1572,
+          "down"
+        ],
+        [
+          1580,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          1350,
+          "WORK",
+          0,
+          1,
+          42
+        ],
+        [
+          1450,
+          "WORK",
+          0,
+          2,
+          56
+        ]
+      ],
+      "captures": {
+        "title": {
+          "frame": 200,
+          "page": "opening-0",
+          "rgb": "24a89d6d84fee9a369d51e8dcd2293e10016cc8b6351e1497848f9d2925145da"
+        },
+        "deed": {
+          "frame": 240,
+          "page": "ORIGIN",
+          "rgb": "d5a4c11627d56c4a54b5149aa935faceea8ca7b4436efbd367d5a699aadfdbd2"
+        },
+        "inez": {
+          "frame": 269,
+          "page": "opening-2",
+          "rgb": "d7db66fa3c8df95ad8b954dba428bb4eebf324b69809990c6d267d7da545be00"
+        },
+        "saint-orra": {
+          "frame": 290,
+          "page": "opening-1",
+          "rgb": "7507a894227410c5da485e0cce6406ef464e9f942c607bc533759e4244c6021c"
+        },
+        "accident": {
+          "frame": 935,
+          "page": "opening-3",
+          "rgb": "cfe44215c13169410cdd035056f55cce7a8ed170a6a6c4d0712f23f4769368fc"
+        },
+        "creditor": {
+          "frame": 998,
+          "page": "opening-4",
+          "rgb": "da5d5f7762c8d2feee2b16a9924b7d2db8b428bbcdf27892dd3b782d066f8fa5"
+        },
+        "offer": {
+          "frame": 1040,
+          "page": "opening-7",
+          "rgb": "fc23dd0e9a46f4ec8544fdd2ad60b4f33e882a2ff4ecc40e662166e040751f33"
+        },
+        "fitting": {
+          "frame": 1172,
+          "page": "opening-0",
+          "rgb": "363bf622ea329a8ff05f72fc3704cfb2c805ee6b28198616cbd10dca685cf4fc"
+        },
+        "overview": {
+          "frame": 1204,
+          "page": "opening-0",
+          "rgb": "9b6aab8df52424c94b5251a5727881b36b29df9b96b10d4acb5ea3b036684738"
+        },
+        "welcome": {
+          "frame": 1233,
+          "page": "INTRO",
+          "rgb": "f95e90ee42db4566850c02af204a4b1421940018b64539d2106b26012cd98562"
+        },
+        "journal": {
+          "frame": 1397,
+          "page": "FILE",
+          "rgb": "035e686565355cb0b7a5e5b7d77dc2a4bd2822c578720569cfa8f0fef691088c"
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 15,
+          "median": 22,
+          "worst": 34
+        },
+        "cursor": {
+          "count": 11,
+          "median": 8,
+          "worst": 17
+        },
+        "action": {
+          "count": 2,
+          "median": 9.0,
+          "worst": 9
+        }
+      }
+    },
+    "late": {
+      "frames": 6435,
+      "min_sp": "0xdf47",
+      "sampled_stack_margin": 775,
+      "sampled_sprites": 16,
+      "sampled_sprites_per_line": 5,
+      "pages": [
+        "BANK",
+        "CONFIRM",
+        "COUNCIL",
+        "DESK",
+        "GOOD",
+        "INTRO",
+        "LAB",
+        "LAND",
+        "MARKET",
+        "MILL",
+        "MINE",
+        "NEWS",
+        "NOTE",
+        "NOTEBOOK",
+        "OFFICER",
+        "OFFICERS",
+        "ORIGIN",
+        "RECIPES",
+        "REPORT",
+        "RIDE",
+        "SHIFT",
+        "TITLES",
+        "TOWN",
+        "UPKEEP",
+        "VOTES",
+        "WARD",
+        "WATCH",
+        "WOKE",
+        "WORKS",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          240,
+          "a"
+        ],
+        [
+          269,
+          "a"
+        ],
+        [
+          935,
+          "a"
+        ],
+        [
+          956,
+          "up"
+        ],
+        [
+          977,
+          "a"
+        ],
+        [
+          998,
+          "down"
+        ],
+        [
+          1019,
+          "a"
+        ],
+        [
+          1040,
+          "a"
+        ],
+        [
+          1061,
+          "a"
+        ],
+        [
+          1129,
+          "a"
+        ],
+        [
+          1154,
+          "a"
+        ],
+        [
+          1172,
+          "a"
+        ],
+        [
+          1204,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "a"
+        ],
+        [
+          1280,
+          "a"
+        ],
+        [
+          1290,
+          "down"
+        ],
+        [
+          1298,
+          "down"
+        ],
+        [
+          1306,
+          "a"
+        ],
+        [
+          1324,
+          "a"
+        ],
+        [
+          1344,
+          "b"
+        ],
+        [
+          1365,
+          "select"
+        ],
+        [
+          1387,
+          "up"
+        ],
+        [
+          1395,
+          "up"
+        ],
+        [
+          1403,
+          "up"
+        ],
+        [
+          1411,
+          "a"
+        ],
+        [
+          1433,
+          "down"
+        ],
+        [
+          1441,
+          "a"
+        ],
+        [
+          1451,
+          "down"
+        ],
+        [
+          1459,
+          "a"
+        ],
+        [
+          1467,
+          "b"
+        ],
+        [
+          1490,
+          "b"
+        ],
+        [
+          1513,
+          "down"
+        ],
+        [
+          1521,
+          "a"
+        ],
+        [
+          1541,
+          "select"
+        ],
+        [
+          1565,
+          "down"
+        ],
+        [
+          1573,
+          "down"
+        ],
+        [
+          1581,
+          "down"
+        ],
+        [
+          1589,
+          "a"
+        ],
+        [
+          1614,
+          "a"
+        ],
+        [
+          1634,
+          "a"
+        ],
+        [
+          1642,
+          "a"
+        ],
+        [
+          1661,
+          "a"
+        ],
+        [
+          1679,
+          "a"
+        ],
+        [
+          1699,
+          "select"
+        ],
+        [
+          1723,
+          "down"
+        ],
+        [
+          1731,
+          "a"
+        ],
+        [
+          1747,
+          "left"
+        ],
+        [
+          1757,
+          "up"
+        ],
+        [
+          1765,
+          "up"
+        ],
+        [
+          1773,
+          "a"
+        ],
+        [
+          1796,
+          "a"
+        ],
+        [
+          1822,
+          "a"
+        ],
+        [
+          1840,
+          "a"
+        ],
+        [
+          1868,
+          "select"
+        ],
+        [
+          1891,
+          "up"
+        ],
+        [
+          1899,
+          "up"
+        ],
+        [
+          1907,
+          "up"
+        ],
+        [
+          1915,
+          "a"
+        ],
+        [
+          1937,
+          "down"
+        ],
+        [
+          1945,
+          "a"
+        ],
+        [
+          1960,
+          "b"
+        ],
+        [
+          1983,
+          "b"
+        ],
+        [
+          2005,
+          "select"
+        ],
+        [
+          2028,
+          "down"
+        ],
+        [
+          2036,
+          "a"
+        ],
+        [
+          2052,
+          "right"
+        ],
+        [
+          2062,
+          "right"
+        ],
+        [
+          2070,
+          "down"
+        ],
+        [
+          2078,
+          "a"
+        ],
+        [
+          2100,
+          "a"
+        ],
+        [
+          2123,
+          "select"
+        ],
+        [
+          2148,
+          "down"
+        ],
+        [
+          2156,
+          "down"
+        ],
+        [
+          2164,
+          "a"
+        ],
+        [
+          2190,
+          "a"
+        ],
+        [
+          2214,
+          "select"
+        ],
+        [
+          2238,
+          "a"
+        ],
+        [
+          2256,
+          "left"
+        ],
+        [
+          2264,
+          "down"
+        ],
+        [
+          2272,
+          "a"
+        ],
+        [
+          2294,
+          "a"
+        ],
+        [
+          2314,
+          "a"
+        ],
+        [
+          2331,
+          "b"
+        ],
+        [
+          2350,
+          "select"
+        ],
+        [
+          2375,
+          "a"
+        ],
+        [
+          2393,
+          "down"
+        ],
+        [
+          2401,
+          "a"
+        ],
+        [
+          2423,
+          "down"
+        ],
+        [
+          2431,
+          "a"
+        ],
+        [
+          2449,
+          "a"
+        ],
+        [
+          2475,
+          "select"
+        ],
+        [
+          2498,
+          "a"
+        ],
+        [
+          2516,
+          "left"
+        ],
+        [
+          2524,
+          "down"
+        ],
+        [
+          2532,
+          "a"
+        ],
+        [
+          2555,
+          "down"
+        ],
+        [
+          2563,
+          "a"
+        ],
+        [
+          2581,
+          "a"
+        ],
+        [
+          2607,
+          "select"
+        ],
+        [
+          2630,
+          "a"
+        ],
+        [
+          2648,
+          "up"
+        ],
+        [
+          2656,
+          "a"
+        ],
+        [
+          2678,
+          "down"
+        ],
+        [
+          2686,
+          "a"
+        ],
+        [
+          2704,
+          "a"
+        ],
+        [
+          2730,
+          "select"
+        ],
+        [
+          2753,
+          "up"
+        ],
+        [
+          2761,
+          "up"
+        ],
+        [
+          2769,
+          "up"
+        ],
+        [
+          2777,
+          "a"
+        ],
+        [
+          2799,
+          "down"
+        ],
+        [
+          2807,
+          "down"
+        ],
+        [
+          2815,
+          "a"
+        ],
+        [
+          2826,
+          "b"
+        ],
+        [
+          2849,
+          "b"
+        ],
+        [
+          2873,
+          "select"
+        ],
+        [
+          2896,
+          "down"
+        ],
+        [
+          2904,
+          "down"
+        ],
+        [
+          2912,
+          "down"
+        ],
+        [
+          2920,
+          "a"
+        ],
+        [
+          2945,
+          "down"
+        ],
+        [
+          2953,
+          "a"
+        ],
+        [
+          2973,
+          "a"
+        ],
+        [
+          2981,
+          "a"
+        ],
+        [
+          3004,
+          "up"
+        ],
+        [
+          3012,
+          "up"
+        ],
+        [
+          3020,
+          "a"
+        ],
+        [
+          3038,
+          "a"
+        ],
+        [
+          3058,
+          "select"
+        ],
+        [
+          3082,
+          "a"
+        ],
+        [
+          3100,
+          "right"
+        ],
+        [
+          3108,
+          "a"
+        ],
+        [
+          3134,
+          "down"
+        ],
+        [
+          3142,
+          "down"
+        ],
+        [
+          3150,
+          "down"
+        ],
+        [
+          3158,
+          "a"
+        ],
+        [
+          3178,
+          "select"
+        ],
+        [
+          3200,
+          "up"
+        ],
+        [
+          3208,
+          "up"
+        ],
+        [
+          3216,
+          "up"
+        ],
+        [
+          3224,
+          "a"
+        ],
+        [
+          3246,
+          "down"
+        ],
+        [
+          3254,
+          "down"
+        ],
+        [
+          3262,
+          "a"
+        ],
+        [
+          3273,
+          "b"
+        ],
+        [
+          3296,
+          "b"
+        ],
+        [
+          3316,
+          "a"
+        ],
+        [
+          3337,
+          "a"
+        ],
+        [
+          3355,
+          "b"
+        ],
+        [
+          3372,
+          "select"
+        ],
+        [
+          3394,
+          "a"
+        ],
+        [
+          3412,
+          "left"
+        ],
+        [
+          3420,
+          "down"
+        ],
+        [
+          3428,
+          "a"
+        ],
+        [
+          3455,
+          "down"
+        ],
+        [
+          3463,
+          "down"
+        ],
+        [
+          3471,
+          "down"
+        ],
+        [
+          3479,
+          "a"
+        ],
+        [
+          3499,
+          "select"
+        ],
+        [
+          3521,
+          "up"
+        ],
+        [
+          3529,
+          "up"
+        ],
+        [
+          3537,
+          "up"
+        ],
+        [
+          3545,
+          "a"
+        ],
+        [
+          3567,
+          "down"
+        ],
+        [
+          3575,
+          "down"
+        ],
+        [
+          3583,
+          "a"
+        ],
+        [
+          3594,
+          "a"
+        ],
+        [
+          3604,
+          "b"
+        ],
+        [
+          3627,
+          "b"
+        ],
+        [
+          3647,
+          "a"
+        ],
+        [
+          3668,
+          "a"
+        ],
+        [
+          3686,
+          "b"
+        ],
+        [
+          3703,
+          "select"
+        ],
+        [
+          3725,
+          "a"
+        ],
+        [
+          3743,
+          "up"
+        ],
+        [
+          3751,
+          "a"
+        ],
+        [
+          3777,
+          "down"
+        ],
+        [
+          3785,
+          "down"
+        ],
+        [
+          3793,
+          "down"
+        ],
+        [
+          3801,
+          "a"
+        ],
+        [
+          3821,
+          "select"
+        ],
+        [
+          3843,
+          "up"
+        ],
+        [
+          3851,
+          "up"
+        ],
+        [
+          3859,
+          "up"
+        ],
+        [
+          3867,
+          "a"
+        ],
+        [
+          3889,
+          "down"
+        ],
+        [
+          3897,
+          "down"
+        ],
+        [
+          3905,
+          "a"
+        ],
+        [
+          3916,
+          "b"
+        ],
+        [
+          3939,
+          "b"
+        ],
+        [
+          3959,
+          "a"
+        ],
+        [
+          3980,
+          "a"
+        ],
+        [
+          3998,
+          "b"
+        ],
+        [
+          4015,
+          "select"
+        ],
+        [
+          4037,
+          "up"
+        ],
+        [
+          4045,
+          "up"
+        ],
+        [
+          4053,
+          "up"
+        ],
+        [
+          4061,
+          "a"
+        ],
+        [
+          4083,
+          "down"
+        ],
+        [
+          4091,
+          "a"
+        ],
+        [
+          4107,
+          "up"
+        ],
+        [
+          4115,
+          "a"
+        ],
+        [
+          4125,
+          "b"
+        ],
+        [
+          4149,
+          "b"
+        ],
+        [
+          4171,
+          "select"
+        ],
+        [
+          4194,
+          "a"
+        ],
+        [
+          4212,
+          "right"
+        ],
+        [
+          4220,
+          "a"
+        ],
+        [
+          4246,
+          "down"
+        ],
+        [
+          4254,
+          "down"
+        ],
+        [
+          4262,
+          "a"
+        ],
+        [
+          4273,
+          "select"
+        ],
+        [
+          4296,
+          "a"
+        ],
+        [
+          4314,
+          "left"
+        ],
+        [
+          4322,
+          "down"
+        ],
+        [
+          4330,
+          "a"
+        ],
+        [
+          4357,
+          "down"
+        ],
+        [
+          4365,
+          "down"
+        ],
+        [
+          4373,
+          "a"
+        ],
+        [
+          4384,
+          "select"
+        ],
+        [
+          4407,
+          "a"
+        ],
+        [
+          4425,
+          "up"
+        ],
+        [
+          4433,
+          "a"
+        ],
+        [
+          4459,
+          "down"
+        ],
+        [
+          4467,
+          "down"
+        ],
+        [
+          4475,
+          "a"
+        ],
+        [
+          4486,
+          "select"
+        ],
+        [
+          4509,
+          "a"
+        ],
+        [
+          4527,
+          "right"
+        ],
+        [
+          4535,
+          "down"
+        ],
+        [
+          4543,
+          "a"
+        ],
+        [
+          4568,
+          "a"
+        ],
+        [
+          4587,
+          "b"
+        ],
+        [
+          4607,
+          "a"
+        ],
+        [
+          4626,
+          "b"
+        ],
+        [
+          4647,
+          "a"
+        ],
+        [
+          4668,
+          "select"
+        ],
+        [
+          4694,
+          "a"
+        ],
+        [
+          4712,
+          "right"
+        ],
+        [
+          4720,
+          "a"
+        ],
+        [
+          4746,
+          "down"
+        ],
+        [
+          4754,
+          "a"
+        ],
+        [
+          4773,
+          "a"
+        ],
+        [
+          4781,
+          "select"
+        ],
+        [
+          4805,
+          "a"
+        ],
+        [
+          4823,
+          "left"
+        ],
+        [
+          4831,
+          "up"
+        ],
+        [
+          4839,
+          "a"
+        ],
+        [
+          4866,
+          "down"
+        ],
+        [
+          4874,
+          "down"
+        ],
+        [
+          4882,
+          "down"
+        ],
+        [
+          4890,
+          "down"
+        ],
+        [
+          4898,
+          "a"
+        ],
+        [
+          4918,
+          "a"
+        ],
+        [
+          4929,
+          "b"
+        ],
+        [
+          4948,
+          "down"
+        ],
+        [
+          4956,
+          "down"
+        ],
+        [
+          4964,
+          "down"
+        ],
+        [
+          4972,
+          "down"
+        ],
+        [
+          4980,
+          "a"
+        ],
+        [
+          5002,
+          "a"
+        ],
+        [
+          5012,
+          "select"
+        ],
+        [
+          5037,
+          "a"
+        ],
+        [
+          5055,
+          "left"
+        ],
+        [
+          5063,
+          "a"
+        ],
+        [
+          5089,
+          "a"
+        ],
+        [
+          5111,
+          "a"
+        ],
+        [
+          5121,
+          "select"
+        ],
+        [
+          5146,
+          "a"
+        ],
+        [
+          5164,
+          "left"
+        ],
+        [
+          5172,
+          "down"
+        ],
+        [
+          5180,
+          "a"
+        ],
+        [
+          5207,
+          "down"
+        ],
+        [
+          5215,
+          "a"
+        ],
+        [
+          5234,
+          "a"
+        ],
+        [
+          5242,
+          "select"
+        ],
+        [
+          5266,
+          "a"
+        ],
+        [
+          5284,
+          "right"
+        ],
+        [
+          5292,
+          "a"
+        ],
+        [
+          5318,
+          "down"
+        ],
+        [
+          5326,
+          "down"
+        ],
+        [
+          5334,
+          "down"
+        ],
+        [
+          5342,
+          "down"
+        ],
+        [
+          5350,
+          "a"
+        ],
+        [
+          5370,
+          "a"
+        ],
+        [
+          5381,
+          "b"
+        ],
+        [
+          5400,
+          "down"
+        ],
+        [
+          5408,
+          "down"
+        ],
+        [
+          5416,
+          "down"
+        ],
+        [
+          5424,
+          "down"
+        ],
+        [
+          5432,
+          "a"
+        ],
+        [
+          5454,
+          "a"
+        ],
+        [
+          5464,
+          "select"
+        ],
+        [
+          5488,
+          "a"
+        ],
+        [
+          5506,
+          "left"
+        ],
+        [
+          5514,
+          "down"
+        ],
+        [
+          5522,
+          "a"
+        ],
+        [
+          5545,
+          "a"
+        ],
+        [
+          5567,
+          "a"
+        ],
+        [
+          5578,
+          "select"
+        ],
+        [
+          5604,
+          "a"
+        ],
+        [
+          5621,
+          "up"
+        ],
+        [
+          5629,
+          "a"
+        ],
+        [
+          5656,
+          "down"
+        ],
+        [
+          5664,
+          "a"
+        ],
+        [
+          5683,
+          "a"
+        ],
+        [
+          5691,
+          "select"
+        ],
+        [
+          5715,
+          "a"
+        ],
+        [
+          5733,
+          "left"
+        ],
+        [
+          5741,
+          "up"
+        ],
+        [
+          5749,
+          "a"
+        ],
+        [
+          5776,
+          "a"
+        ],
+        [
+          5798,
+          "a"
+        ],
+        [
+          5808,
+          "select"
+        ],
+        [
+          5833,
+          "a"
+        ],
+        [
+          5851,
+          "left"
+        ],
+        [
+          5859,
+          "a"
+        ],
+        [
+          5885,
+          "a"
+        ],
+        [
+          5907,
+          "a"
+        ],
+        [
+          5917,
+          "select"
+        ],
+        [
+          5942,
+          "a"
+        ],
+        [
+          5960,
+          "left"
+        ],
+        [
+          5968,
+          "down"
+        ],
+        [
+          5976,
+          "a"
+        ],
+        [
+          6003,
+          "down"
+        ],
+        [
+          6011,
+          "a"
+        ],
+        [
+          6030,
+          "a"
+        ],
+        [
+          6038,
+          "select"
+        ],
+        [
+          6062,
+          "a"
+        ],
+        [
+          6080,
+          "left"
+        ],
+        [
+          6088,
+          "up"
+        ],
+        [
+          6096,
+          "a"
+        ],
+        [
+          6123,
+          "a"
+        ],
+        [
+          6145,
+          "a"
+        ],
+        [
+          6155,
+          "select"
+        ],
+        [
+          6180,
+          "a"
+        ],
+        [
+          6198,
+          "right"
+        ],
+        [
+          6206,
+          "a"
+        ],
+        [
+          6231,
+          "down"
+        ],
+        [
+          6239,
+          "a"
+        ],
+        [
+          6265,
+          "b"
+        ],
+        [
+          6287,
+          "up"
+        ],
+        [
+          6295,
+          "a"
+        ],
+        [
+          6316,
+          "a"
+        ],
+        [
+          6337,
+          "down"
+        ],
+        [
+          6345,
+          "a"
+        ],
+        [
+          6363,
+          "select"
+        ],
+        [
+          6389,
+          "up"
+        ],
+        [
+          6397,
+          "up"
+        ],
+        [
+          6405,
+          "up"
+        ],
+        [
+          6413,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          1290,
+          "WITHDRAW",
+          0,
+          0,
+          32
+        ],
+        [
+          1344,
+          "LOCAL_BUILD",
+          0,
+          0,
+          9
+        ],
+        [
+          1451,
+          "WAIT",
+          3,
+          3,
+          50
+        ],
+        [
+          1467,
+          "WORK",
+          0,
+          4,
+          71
+        ],
+        [
+          1642,
+          "HIRE",
+          0,
+          4,
+          63
+        ],
+        [
+          1699,
+          "ASSIGN",
+          1,
+          4,
+          63
+        ],
+        [
+          1822,
+          "TRAVEL",
+          8,
+          5,
+          63
+        ],
+        [
+          1868,
+          "BUY",
+          1,
+          5,
+          10
+        ],
+        [
+          1960,
+          "WAIT",
+          3,
+          8,
+          73
+        ],
+        [
+          2123,
+          "TRAVEL",
+          17,
+          9,
+          73
+        ],
+        [
+          2331,
+          "CREDIT",
+          1,
+          9,
+          121
+        ],
+        [
+          2475,
+          "BUY",
+          5,
+          9,
+          89
+        ],
+        [
+          2607,
+          "BUY",
+          6,
+          9,
+          52
+        ],
+        [
+          2730,
+          "BUY",
+          7,
+          9,
+          13
+        ],
+        [
+          2826,
+          "WORK",
+          0,
+          10,
+          35
+        ],
+        [
+          2981,
+          "HIRE",
+          1,
+          10,
+          19
+        ],
+        [
+          3058,
+          "ASSIGN",
+          74,
+          10,
+          19
+        ],
+        [
+          3273,
+          "WORK",
+          0,
+          11,
+          30
+        ],
+        [
+          3355,
+          "LEND",
+          0,
+          11,
+          4
+        ],
+        [
+          3594,
+          "WORK",
+          0,
+          12,
+          26
+        ],
+        [
+          3604,
+          "WORK",
+          0,
+          13,
+          37
+        ],
+        [
+          3686,
+          "LEND",
+          1,
+          13,
+          11
+        ],
+        [
+          3916,
+          "WORK",
+          0,
+          14,
+          44
+        ],
+        [
+          3998,
+          "LEND",
+          2,
+          14,
+          18
+        ],
+        [
+          4107,
+          "WAIT",
+          3,
+          17,
+          123
+        ],
+        [
+          4125,
+          "WAIT",
+          1,
+          18,
+          171
+        ],
+        [
+          4273,
+          "MERCY",
+          0,
+          18,
+          171
+        ],
+        [
+          4384,
+          "MERCY",
+          1,
+          18,
+          171
+        ],
+        [
+          4486,
+          "MERCY",
+          2,
+          18,
+          171
+        ],
+        [
+          4587,
+          "STUDY",
+          0,
+          19,
+          159
+        ],
+        [
+          4626,
+          "STUDY",
+          0,
+          20,
+          129
+        ],
+        [
+          4781,
+          "BUY_GOOD",
+          1,
+          20,
+          120
+        ],
+        [
+          4929,
+          "REPAIR",
+          5,
+          20,
+          109
+        ],
+        [
+          5012,
+          "MAKE",
+          0,
+          20,
+          109
+        ],
+        [
+          5121,
+          "MAKE",
+          2,
+          20,
+          109
+        ],
+        [
+          5242,
+          "BUY_GOOD",
+          1,
+          20,
+          100
+        ],
+        [
+          5381,
+          "REPAIR",
+          6,
+          20,
+          93
+        ],
+        [
+          5464,
+          "MAKE",
+          1,
+          20,
+          93
+        ],
+        [
+          5578,
+          "MAKE",
+          3,
+          20,
+          89
+        ],
+        [
+          5691,
+          "BUY_GOOD",
+          1,
+          20,
+          80
+        ],
+        [
+          5808,
+          "MAKE",
+          0,
+          20,
+          80
+        ],
+        [
+          5917,
+          "MAKE",
+          2,
+          20,
+          80
+        ],
+        [
+          6038,
+          "BUY_GOOD",
+          1,
+          20,
+          71
+        ],
+        [
+          6155,
+          "MAKE",
+          0,
+          20,
+          71
+        ],
+        [
+          6337,
+          "STAND",
+          0,
+          20,
+          35
+        ]
+      ],
+      "captures": {
+        "title": {
+          "frame": 200,
+          "page": "opening-0",
+          "rgb": "24a89d6d84fee9a369d51e8dcd2293e10016cc8b6351e1497848f9d2925145da"
+        },
+        "deed": {
+          "frame": 240,
+          "page": "ORIGIN",
+          "rgb": "d5a4c11627d56c4a54b5149aa935faceea8ca7b4436efbd367d5a699aadfdbd2"
+        },
+        "inez": {
+          "frame": 269,
+          "page": "opening-2",
+          "rgb": "d7db66fa3c8df95ad8b954dba428bb4eebf324b69809990c6d267d7da545be00"
+        },
+        "saint-orra": {
+          "frame": 290,
+          "page": "opening-1",
+          "rgb": "7507a894227410c5da485e0cce6406ef464e9f942c607bc533759e4244c6021c"
+        },
+        "accident": {
+          "frame": 935,
+          "page": "opening-3",
+          "rgb": "cfe44215c13169410cdd035056f55cce7a8ed170a6a6c4d0712f23f4769368fc"
+        },
+        "creditor": {
+          "frame": 998,
+          "page": "opening-4",
+          "rgb": "da5d5f7762c8d2feee2b16a9924b7d2db8b428bbcdf27892dd3b782d066f8fa5"
+        },
+        "offer": {
+          "frame": 1040,
+          "page": "opening-7",
+          "rgb": "fc23dd0e9a46f4ec8544fdd2ad60b4f33e882a2ff4ecc40e662166e040751f33"
+        },
+        "fitting": {
+          "frame": 1172,
+          "page": "opening-0",
+          "rgb": "363bf622ea329a8ff05f72fc3704cfb2c805ee6b28198616cbd10dca685cf4fc"
+        },
+        "overview": {
+          "frame": 1204,
+          "page": "opening-0",
+          "rgb": "9b6aab8df52424c94b5251a5727881b36b29df9b96b10d4acb5ea3b036684738"
+        },
+        "welcome": {
+          "frame": 1233,
+          "page": "INTRO",
+          "rgb": "f95e90ee42db4566850c02af204a4b1421940018b64539d2106b26012cd98562"
+        },
+        "inspection": {
+          "frame": 1541,
+          "page": "NOTE",
+          "rgb": "3caab0753c6dbc2cfddd2d8d2ab3441c3d5c779c012dea66e9da7bf2bad9de23"
+        },
+        "house": {
+          "frame": 1723,
+          "page": "DESK",
+          "rgb": "556688219f6e1706e2ffd2f6c454886fb1831d3e0462cea151607a07baee4b71"
+        },
+        "region": {
+          "frame": 1773,
+          "page": "WORLD",
+          "rgb": "9e5906f1bdadc53333f6873277985fbd0f8e979f89f1947dbc4223161d620b6e"
+        },
+        "claim": {
+          "frame": 1822,
+          "page": "LAND",
+          "rgb": "eae116d0064f4e433f51edb7b28fb546d0786104410ef0ee4b6832153b0d63b6"
+        },
+        "second-pit": {
+          "frame": 1868,
+          "page": "MINE",
+          "rgb": "e29fab27488593c510985038a13b0d0d052d1ded8597e53ac58c731e6d6b6be2"
+        },
+        "town": {
+          "frame": 2123,
+          "page": "TOWN",
+          "rgb": "28aad6dc6ce19fcafd16baf1d6c7b6e04f3afef66cf70eeb1230be277f0a4cf0"
+        },
+        "leases": {
+          "frame": 2190,
+          "page": "TITLES",
+          "rgb": "86c6b5bd67368537ff391824f3ddba285896b32cef5fabc873b66e28b962ba4f"
+        },
+        "by-post": {
+          "frame": 2214,
+          "page": "REPORT",
+          "rgb": "bef24ac981abaa8965e8bb49f41378fb09eba9fd9e4308978f16ac7d2810a439"
+        },
+        "lender": {
+          "frame": 3316,
+          "page": "NOTEBOOK",
+          "rgb": "8da9cc6897f1287ad00990669dae5ab10d67efc8d86c2d4e714c7c8feaa36c45"
+        },
+        "college": {
+          "frame": 4568,
+          "page": "LAB",
+          "rgb": "4b545d539f94c7a161b5fb9a48925720bc0e6b894852a8296c09c7f579a8cd97"
+        },
+        "recipes": {
+          "frame": 4668,
+          "page": "RECIPES",
+          "rgb": "015fe46d0ba07c5d275d551c9b4528f86a88e0cd0abbd890f8febc5aa2d17f26"
+        },
+        "exchange": {
+          "frame": 4746,
+          "page": "MARKET",
+          "rgb": "9ded2b6106fd92f9f5f20b077a0c12242f2a1da3dbba28c6902cbe3ee94c02dc"
+        },
+        "binding": {
+          "frame": 5567,
+          "page": "MILL",
+          "rgb": "d585083617b856de47a71cc2c18518aa83e1617b071f6679021a150f872ddfc4"
+        },
+        "borough": {
+          "frame": 6198,
+          "page": "TOWN",
+          "rgb": "9de6d6c5b5cdf1ed26199d4e55bea98f245dcc33409823184af05b22a16345c5"
+        },
+        "council": {
+          "frame": 6231,
+          "page": "COUNCIL",
+          "rgb": "e67fd36096122bf30a829287d9de43f9b1358b71ad37c1368ee4a806d7d385ff"
+        },
+        "votes": {
+          "frame": 6265,
+          "page": "VOTES",
+          "rgb": "6978346f4a8fbe25d9d419d0ba2d0859960626819acf42a93fd5c5aea3426473"
+        },
+        "awakening": {
+          "frame": 6337,
+          "page": "WOKE",
+          "rgb": "08f5650d598f35bd7f8369fb75a1cba018022a720e02dbd8d0d495e629926671"
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 179,
+          "median": 22,
+          "worst": 32
+        },
+        "cursor": {
+          "count": 135,
+          "median": 8,
+          "worst": 10
+        },
+        "action": {
+          "count": 29,
+          "median": 10,
+          "worst": 16
+        }
+      }
+    }
+  }
+}

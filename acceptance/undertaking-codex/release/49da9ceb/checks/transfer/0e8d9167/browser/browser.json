@@ -1,0 +1,245 @@
+{
+  "release_sha256": "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f",
+  "candidate_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "html_sha256": "6beb16490024e6e3ffda460c6eba8dd634e18ed9a4e4b9a3037acce1cececef6",
+  "identical_checkpoint_html": true,
+  "candidate_html_sha256": "47000a20d266482bd3408e181fe34d7d3488cbca29da4840979604435a8fc270",
+  "script_sha256": "88064274eca1bc23329dbb960a65a3ef313f1f88ddea22e571a5c7eb06e1076b",
+  "method": "Raw v4 SRAM, controller input, manual file chooser and downloads, cold boots.",
+  "scope": "Offline Chromium origin and PyBoy. No file URL storage, physical cartridge or flash retention test.",
+  "pyboy": "2.9.0",
+  "chromium": "156.0.8078.79",
+  "forward": {
+    "source": "native-10",
+    "confirmation": "Open shift 10? Restarting loses unsaved play. The browser save only changes when you save in the game.",
+    "trial": "Open copy \u00b7 Shift 10",
+    "committed": "Saved at shift 11",
+    "errors": [],
+    "unexpected_requests": [],
+    "download_sha256": "88bc2975e20a9a5e5d92e1d5661b6b85ff5279b009c25f517eb0dda210759930"
+  },
+  "middle": {
+    "source": "control-resigned",
+    "confirmation": "Open shift 11? Restarting loses unsaved play. The browser save only changes when you save in the game.",
+    "trial": "Open copy \u00b7 Shift 11",
+    "committed": "Saved at shift 12",
+    "errors": [],
+    "unexpected_requests": [],
+    "download_sha256": "1068c9d66c2e046702c1609e5ad0ea4b744d2d16284294c04267cdcf3abdd0b2"
+  },
+  "return": {
+    "source": "browser-12",
+    "confirmation": "Open shift 12? Restarting loses unsaved play. The browser save only changes when you save in the game.",
+    "trial": "Open copy \u00b7 Shift 12",
+    "committed": "Saved at shift 13",
+    "errors": [],
+    "unexpected_requests": [],
+    "download_sha256": "026f44cb28a9f5b4b135321991ab2402cd9b704a181b574463f52dba69ab2aab"
+  },
+  "saves": {
+    "native-09": {
+      "bytes": 8192,
+      "sha256": "b597c15e6ff495b7f5049e5aa50611c776021413286f495e88dec220014d64f7",
+      "slots": [
+        {
+          "sequence": 1,
+          "shift": 9,
+          "cash": 75,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "1512",
+          "payload_sha256": "3cb4ba89db8f0a779645a873fc742495c648d219391ce38177a8b88c072033f6"
+        },
+        null
+      ],
+      "identical": []
+    },
+    "native-10": {
+      "bytes": 8192,
+      "sha256": "1b562a738d53b8f2c9f803a6ce9e6208c1c72530fa4cb93f6b3e84f1ee7bb688",
+      "slots": [
+        {
+          "sequence": 1,
+          "shift": 9,
+          "cash": 75,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "1512",
+          "payload_sha256": "3cb4ba89db8f0a779645a873fc742495c648d219391ce38177a8b88c072033f6"
+        },
+        {
+          "sequence": 2,
+          "shift": 10,
+          "cash": 86,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "edd0",
+          "payload_sha256": "396704234149c76b9a835f64d2942cb34d3fb6938d95581af02a1664a6f86f27"
+        }
+      ],
+      "identical": [
+        "imported-10"
+      ]
+    },
+    "control-11": {
+      "bytes": 8192,
+      "sha256": "88bc2975e20a9a5e5d92e1d5661b6b85ff5279b009c25f517eb0dda210759930",
+      "slots": [
+        {
+          "sequence": 3,
+          "shift": 11,
+          "cash": 95,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "eeb2",
+          "payload_sha256": "f0a49587e3f70ebe07e6206eec143ac9f7112a8f6f9a42f25c92db11a672569f"
+        },
+        {
+          "sequence": 2,
+          "shift": 10,
+          "cash": 86,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "edd0",
+          "payload_sha256": "396704234149c76b9a835f64d2942cb34d3fb6938d95581af02a1664a6f86f27"
+        }
+      ],
+      "identical": [
+        "browser-11",
+        "reopen-11"
+      ]
+    },
+    "control-resigned": {
+      "bytes": 8192,
+      "sha256": "18d50d31f80be8ab7a2c5531142a6f3ae2152d464bf66923286db9574e402903",
+      "slots": [
+        {
+          "sequence": 3,
+          "shift": 11,
+          "cash": 95,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "eeb2",
+          "payload_sha256": "f0a49587e3f70ebe07e6206eec143ac9f7112a8f6f9a42f25c92db11a672569f"
+        },
+        {
+          "sequence": 4,
+          "shift": 11,
+          "cash": 95,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "8966",
+          "payload_sha256": "f0a49587e3f70ebe07e6206eec143ac9f7112a8f6f9a42f25c92db11a672569f"
+        }
+      ],
+      "identical": [
+        "candidate-resigned",
+        "imported-11"
+      ]
+    },
+    "control-12": {
+      "bytes": 8192,
+      "sha256": "1068c9d66c2e046702c1609e5ad0ea4b744d2d16284294c04267cdcf3abdd0b2",
+      "slots": [
+        {
+          "sequence": 5,
+          "shift": 12,
+          "cash": 115,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "d99a",
+          "payload_sha256": "6e471e16e2adb85dfd4ca839f6d09f77c7426ac990c4f540e228f36bdf250a87"
+        },
+        {
+          "sequence": 4,
+          "shift": 11,
+          "cash": 95,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "8966",
+          "payload_sha256": "f0a49587e3f70ebe07e6206eec143ac9f7112a8f6f9a42f25c92db11a672569f"
+        }
+      ],
+      "identical": [
+        "candidate-12",
+        "imported-12",
+        "browser-12",
+        "reopen-12"
+      ]
+    },
+    "control-13": {
+      "bytes": 8192,
+      "sha256": "026f44cb28a9f5b4b135321991ab2402cd9b704a181b574463f52dba69ab2aab",
+      "slots": [
+        {
+          "sequence": 5,
+          "shift": 12,
+          "cash": 115,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "d99a",
+          "payload_sha256": "6e471e16e2adb85dfd4ca839f6d09f77c7426ac990c4f540e228f36bdf250a87"
+        },
+        {
+          "sequence": 6,
+          "shift": 13,
+          "cash": 124,
+          "seed": "51A7",
+          "owned_mask": 3,
+          "length": 2267,
+          "crc16": "b931",
+          "payload_sha256": "61073775817706c0f1be642e83835a90e0bada0d9d69e29c7a9fadad1a295b68"
+        }
+      ],
+      "identical": [
+        "return-13",
+        "browser-13",
+        "reopen-13"
+      ]
+    }
+  },
+  "lcd": {
+    "rgb555_sha256": {
+      "control-11-town + browser-10-town": "8b91fd5a3b5b069f5f270d20bedbcdea2f80307f10e6e774a850d46e0fe39cf2",
+      "control-11-journal + browser-11-journal": "371a8ddf60627b2564d940bbd9fdbcdf72c952eea51bc77a20d83781b00092f6",
+      "control-11-signed + browser-11-signed": "698bc0a859ac7dc2229058d7df2e1a058a529ca451611c818cc4d9379e15aa44",
+      "reopen-11-town + candidate-resigned-town": "47b36d754bbbfbd9aadb181496df81223e673e5b14f6f9737a4b9b106335ab8e",
+      "candidate-resigned-town + candidate-12-town": "47b36d754bbbfbd9aadb181496df81223e673e5b14f6f9737a4b9b106335ab8e",
+      "control-12-signed + candidate-12-phase": "149bdb9ea12d47d2cfe9984ab8ee182ee610450f97bbe66ef74c0d867e5be049",
+      "candidate-cold-town + browser-12-town": "7ff0480b6f7857dfa0fdcdf8ed47a92b214a0b099d9fd647cb4fe17decbf88cd",
+      "candidate-cold-town + return-13-town": "7ff0480b6f7857dfa0fdcdf8ed47a92b214a0b099d9fd647cb4fe17decbf88cd",
+      "control-13-town + return-13-town": "7ff0480b6f7857dfa0fdcdf8ed47a92b214a0b099d9fd647cb4fe17decbf88cd",
+      "control-13-signed + browser-13-signed": "05b0702dddae579f4f02a79075af24b95e4d5df2f83887628fbfef1aea58d3e3",
+      "control-cold-town + reopen-13-town": "e201bf0c2e5d5f530334e18c05e2aa75f7863fac7a581907e594a9be47c179fa",
+      "control-cold-town + final-cold-town": "e201bf0c2e5d5f530334e18c05e2aa75f7863fac7a581907e594a9be47c179fa",
+      "candidate-12-resume + browser-11-resume": "d16aeff1fd3db88b92cf8faf9a7482372f02c87d84ed2b216078364f2a5ec069",
+      "candidate-12-town + browser-11-town": "47b36d754bbbfbd9aadb181496df81223e673e5b14f6f9737a4b9b106335ab8e",
+      "candidate-12-journal + browser-12-journal": "edf238496832f2d81d0b3d61d9863d00af98a61cc78cc114403c776da07da67c",
+      "candidate-12-options + browser-12-options": "e73064be8634f9e0e32e18a156845795861c34830248ca9eca4a31719f36801c",
+      "candidate-12-journal-back + browser-12-journal-back": "ab09d9e04663226c7989e0ffff4cd6a0d3db0366d52bedca340af879a84478c7",
+      "candidate-12-signed + browser-12-signed": "5adaea5bf76194bcef4f401a69d116d525c91ce27dd11953e34b060ad98eef23",
+      "candidate-cold-town + reopen-12-town": "7ff0480b6f7857dfa0fdcdf8ed47a92b214a0b099d9fd647cb4fe17decbf88cd"
+    },
+    "seal": {
+      "changed_pixels": 6,
+      "exact_after_frames": 2,
+      "same_text": true
+    },
+    "journal": {
+      "pages": 2,
+      "body_sha256": "a3d428470b88ed970b363cfd72184d46af9ffdd5b93bb037fec6cb746e4d3d96",
+      "options_sha256": "bf1d596e0f13e6900d15f4ae58f2ee8c030e445cecac673b6aea73e4cd7927d4"
+    }
+  },
+  "passed": true
+}

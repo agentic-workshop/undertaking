@@ -1,0 +1,4604 @@
+{
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "symbols_sha256": "0fb714816337a02bf4de768debc59048074d5575243749854c269d6130203e0c",
+  "checks": [
+    {
+      "label": "first",
+      "topic": "drum",
+      "scale": 1,
+      "reticle": [
+        10,
+        4
+      ],
+      "exit_key": "b",
+      "held": 4,
+      "first_matching_lcd": 30,
+      "settled": 30,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "6547b87046945484801d50928f4ce9317359c43dcdd5ec81b0b38522bb3a9ea6",
+      "simulation": {
+        "ui": {
+          "x": 10,
+          "y": 4,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 42,
+          "extracted": 0,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 2,
+          "wages_paid": 0,
+          "spent": 0,
+          "tick": 2,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 30,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 30,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 2,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 368,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 396,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 403,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            2,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 17,
+          "displayed": 18,
+          "elapsed": 20
+        },
+        {
+          "frame": 423,
+          "button": "down",
+          "origin": [
+            2,
+            0,
+            0
+          ],
+          "dest": [
+            2,
+            0,
+            1
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 430,
+          "button": "down",
+          "origin": [
+            2,
+            0,
+            1
+          ],
+          "dest": [
+            2,
+            0,
+            2
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 437,
+          "button": "a",
+          "origin": [
+            2,
+            0,
+            2
+          ],
+          "dest": [
+            25,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 465,
+          "button": "a+b",
+          "origin": [
+            25,
+            0,
+            0
+          ],
+          "dest": [
+            25,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 472,
+          "button": "b",
+          "origin": [
+            25,
+            0,
+            0
+          ],
+          "dest": [
+            2,
+            0,
+            2
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 18,
+          "displayed": 19,
+          "elapsed": 21
+        },
+        {
+          "frame": 493,
+          "button": "b",
+          "origin": [
+            2,
+            0,
+            2
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 17,
+          "displayed": 18,
+          "elapsed": 20
+        }
+      ],
+      "holds": []
+    },
+    {
+      "label": "fit",
+      "topic": "first_note",
+      "scale": 3,
+      "reticle": [
+        10,
+        4
+      ],
+      "exit_key": "start",
+      "held": 85,
+      "first_matching_lcd": null,
+      "settled": 87,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "d03c70f7699886a6433f527110371cdcff1b02e9b09c2f82421e5deafebb324b",
+      "simulation": {
+        "ui": {
+          "x": 10,
+          "y": 4,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 1,
+          "interaction": 8,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 70,
+          "extracted": 2,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 2,
+          "wages_paid": 0,
+          "spent": 52,
+          "tick": 32,
+          "seed": 20903,
+          "debt": 0,
+          "power": 0,
+          "demand": 0,
+          "powered": 0,
+          "fuel": 0,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 0,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 14,
+            "ore": 2,
+            "powered": 0,
+            "tier": 1,
+            "phase": 2,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 0,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 1272,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 88
+        },
+        {
+          "frame": 1360,
+          "button": "right",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            1,
+            0
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 12,
+          "displayed": 13,
+          "elapsed": 15
+        },
+        {
+          "frame": 1375,
+          "button": "down",
+          "origin": [
+            0,
+            1,
+            0
+          ],
+          "dest": [
+            0,
+            1,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 1382,
+          "button": "down",
+          "origin": [
+            0,
+            1,
+            1
+          ],
+          "dest": [
+            0,
+            1,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 1389,
+          "button": "a",
+          "origin": [
+            0,
+            1,
+            2
+          ],
+          "dest": [
+            10,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 18,
+          "displayed": 19,
+          "elapsed": 21
+        },
+        {
+          "frame": 1410,
+          "button": "a",
+          "origin": [
+            10,
+            0,
+            0
+          ],
+          "dest": [
+            78,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 1438,
+          "button": "a+b",
+          "origin": [
+            78,
+            0,
+            0
+          ],
+          "dest": [
+            78,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        }
+      ],
+      "holds": [
+        [
+          1272,
+          "a",
+          85
+        ],
+        [
+          1445,
+          "start",
+          85
+        ]
+      ]
+    },
+    {
+      "label": "full-cart",
+      "topic": "cart",
+      "scale": 1,
+      "reticle": [
+        10,
+        4
+      ],
+      "exit_key": "b",
+      "held": 80,
+      "first_matching_lcd": 31,
+      "settled": 82,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "f1b3f4a12b6d42f3b18ff5c3db54fee8997de0ef8de025644146e1b5ac25aa93",
+      "simulation": {
+        "ui": {
+          "x": 10,
+          "y": 4,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 54,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 6,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 65,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 31,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 31,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 11,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 4,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 2195,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 83
+        },
+        {
+          "frame": 2278,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2285,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2292,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            2
+          ],
+          "dest": [
+            0,
+            0,
+            3
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2299,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            3
+          ],
+          "dest": [
+            0,
+            0,
+            4
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2306,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            4
+          ],
+          "dest": [
+            5,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 15,
+          "displayed": 16,
+          "elapsed": 18
+        },
+        {
+          "frame": 2324,
+          "button": "down",
+          "origin": [
+            5,
+            0,
+            0
+          ],
+          "dest": [
+            5,
+            0,
+            1
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2331,
+          "button": "down",
+          "origin": [
+            5,
+            0,
+            1
+          ],
+          "dest": [
+            5,
+            0,
+            2
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2338,
+          "button": "down",
+          "origin": [
+            5,
+            0,
+            2
+          ],
+          "dest": [
+            5,
+            0,
+            3
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2345,
+          "button": "down",
+          "origin": [
+            5,
+            0,
+            3
+          ],
+          "dest": [
+            5,
+            0,
+            4
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2352,
+          "button": "a",
+          "origin": [
+            5,
+            0,
+            4
+          ],
+          "dest": [
+            50,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 18,
+          "displayed": 19,
+          "elapsed": 21
+        },
+        {
+          "frame": 2373,
+          "button": "a+b",
+          "origin": [
+            50,
+            0,
+            0
+          ],
+          "dest": [
+            50,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 2380,
+          "button": "b",
+          "origin": [
+            50,
+            0,
+            0
+          ],
+          "dest": [
+            5,
+            0,
+            4
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 17,
+          "displayed": 18,
+          "elapsed": 20
+        },
+        {
+          "frame": 2400,
+          "button": "b",
+          "origin": [
+            5,
+            0,
+            4
+          ],
+          "dest": [
+            0,
+            0,
+            4
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        }
+      ],
+      "holds": [
+        [
+          2195,
+          "a",
+          80
+        ],
+        [
+          2419,
+          "b",
+          80
+        ]
+      ]
+    },
+    {
+      "label": "offer-1x",
+      "topic": "gallery",
+      "scale": 1,
+      "reticle": [
+        11,
+        8
+      ],
+      "exit_key": "b",
+      "held": 4,
+      "first_matching_lcd": 31,
+      "settled": 31,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "4c9cb25311aec30ef121aa4c432ef2496608ea698919f9c3624e92f100dd2076",
+      "simulation": {
+        "ui": {
+          "x": 11,
+          "y": 8,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 10,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 54,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 6,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 66,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 30,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 30,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 12,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 3,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 2572,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 2600,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2607,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2614,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            2
+          ],
+          "dest": [
+            0,
+            0,
+            3
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2621,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            3
+          ],
+          "dest": [
+            4,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 15,
+          "displayed": 16,
+          "elapsed": 18
+        },
+        {
+          "frame": 2639,
+          "button": "down",
+          "origin": [
+            4,
+            0,
+            0
+          ],
+          "dest": [
+            4,
+            0,
+            1
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2646,
+          "button": "down",
+          "origin": [
+            4,
+            0,
+            1
+          ],
+          "dest": [
+            4,
+            0,
+            2
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2653,
+          "button": "a",
+          "origin": [
+            4,
+            0,
+            2
+          ],
+          "dest": [
+            39,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 22,
+          "displayed": 23,
+          "elapsed": 25
+        },
+        {
+          "frame": 2678,
+          "button": "a+b",
+          "origin": [
+            39,
+            0,
+            0
+          ],
+          "dest": [
+            39,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 2685,
+          "button": "b",
+          "origin": [
+            39,
+            0,
+            0
+          ],
+          "dest": [
+            4,
+            0,
+            2
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 17,
+          "displayed": 18,
+          "elapsed": 20
+        },
+        {
+          "frame": 2705,
+          "button": "b",
+          "origin": [
+            4,
+            0,
+            2
+          ],
+          "dest": [
+            0,
+            0,
+            3
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        }
+      ],
+      "holds": []
+    },
+    {
+      "label": "offer-3x",
+      "topic": "lift",
+      "scale": 3,
+      "reticle": [
+        11,
+        8
+      ],
+      "exit_key": "b",
+      "held": 4,
+      "first_matching_lcd": 40,
+      "settled": 40,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "4c9cb25311aec30ef121aa4c432ef2496608ea698919f9c3624e92f100dd2076",
+      "simulation": {
+        "ui": {
+          "x": 11,
+          "y": 8,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 10,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 54,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 6,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 66,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 30,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 30,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 12,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 3,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 2810,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 2838,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2845,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2852,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            2
+          ],
+          "dest": [
+            0,
+            0,
+            3
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2859,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            3
+          ],
+          "dest": [
+            0,
+            0,
+            4
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2866,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            4
+          ],
+          "dest": [
+            5,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 15,
+          "displayed": 16,
+          "elapsed": 18
+        },
+        {
+          "frame": 2884,
+          "button": "up",
+          "origin": [
+            5,
+            0,
+            0
+          ],
+          "dest": [
+            5,
+            0,
+            7
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2891,
+          "button": "up",
+          "origin": [
+            5,
+            0,
+            7
+          ],
+          "dest": [
+            5,
+            0,
+            6
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2898,
+          "button": "up",
+          "origin": [
+            5,
+            0,
+            6
+          ],
+          "dest": [
+            5,
+            0,
+            5
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 2905,
+          "button": "a",
+          "origin": [
+            5,
+            0,
+            5
+          ],
+          "dest": [
+            51,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 18,
+          "displayed": 19,
+          "elapsed": 21
+        },
+        {
+          "frame": 2926,
+          "button": "a+b",
+          "origin": [
+            51,
+            0,
+            0
+          ],
+          "dest": [
+            51,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 2933,
+          "button": "b",
+          "origin": [
+            51,
+            0,
+            0
+          ],
+          "dest": [
+            5,
+            0,
+            5
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 17,
+          "displayed": 18,
+          "elapsed": 20
+        },
+        {
+          "frame": 2953,
+          "button": "b",
+          "origin": [
+            5,
+            0,
+            5
+          ],
+          "dest": [
+            0,
+            0,
+            4
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        }
+      ],
+      "holds": []
+    },
+    {
+      "label": "decide",
+      "topic": "leverage",
+      "scale": 3,
+      "reticle": [
+        11,
+        8
+      ],
+      "exit_key": "start",
+      "held": 4,
+      "first_matching_lcd": null,
+      "settled": 39,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "4c9cb25311aec30ef121aa4c432ef2496608ea698919f9c3624e92f100dd2076",
+      "simulation": {
+        "ui": {
+          "x": 11,
+          "y": 8,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 1,
+          "interaction": 10,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 54,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 6,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 66,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 30,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 30,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 12,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 3,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 3039,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 3067,
+          "button": "right",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            1,
+            0
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 12,
+          "displayed": 13,
+          "elapsed": 15
+        },
+        {
+          "frame": 3082,
+          "button": "down",
+          "origin": [
+            0,
+            1,
+            0
+          ],
+          "dest": [
+            0,
+            1,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3089,
+          "button": "down",
+          "origin": [
+            0,
+            1,
+            1
+          ],
+          "dest": [
+            0,
+            1,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3096,
+          "button": "a",
+          "origin": [
+            0,
+            1,
+            2
+          ],
+          "dest": [
+            10,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 18,
+          "displayed": 19,
+          "elapsed": 21
+        },
+        {
+          "frame": 3117,
+          "button": "up",
+          "origin": [
+            10,
+            0,
+            0
+          ],
+          "dest": [
+            10,
+            0,
+            7
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3124,
+          "button": "a",
+          "origin": [
+            10,
+            0,
+            7
+          ],
+          "dest": [
+            85,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 3152,
+          "button": "a+b",
+          "origin": [
+            85,
+            0,
+            0
+          ],
+          "dest": [
+            85,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        }
+      ],
+      "holds": []
+    },
+    {
+      "label": "bedrock",
+      "topic": "depth",
+      "scale": 3,
+      "reticle": [
+        19,
+        63
+      ],
+      "exit_key": "b",
+      "held": 4,
+      "first_matching_lcd": 38,
+      "settled": 38,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "5b5958e680adeba7bab26d95dec196229857f9c4e83c624a3b230d33c5b5e5b8",
+      "simulation": {
+        "ui": {
+          "x": 19,
+          "y": 63,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 52,
+          "extracted": 8,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 6,
+          "wages_paid": 0,
+          "spent": 66,
+          "tick": 79,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 4,
+          "powered": 9,
+          "fuel": 17,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 17,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 7,
+            "ore": 2,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 10,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 4,
+            "timer": 0,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 5,
+          "target": 8,
+          "load": 0,
+          "tier": 0,
+          "phase": 1,
+          "timer": 1,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 3584,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 3612,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3619,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3626,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            2
+          ],
+          "dest": [
+            3,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 15,
+          "displayed": 16,
+          "elapsed": 18
+        },
+        {
+          "frame": 3644,
+          "button": "up",
+          "origin": [
+            3,
+            0,
+            0
+          ],
+          "dest": [
+            3,
+            0,
+            7
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3651,
+          "button": "up",
+          "origin": [
+            3,
+            0,
+            7
+          ],
+          "dest": [
+            3,
+            0,
+            6
+          ],
+          "depth": 1,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 3658,
+          "button": "a",
+          "origin": [
+            3,
+            0,
+            6
+          ],
+          "dest": [
+            34,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 19,
+          "displayed": 20,
+          "elapsed": 22
+        },
+        {
+          "frame": 3680,
+          "button": "a+b",
+          "origin": [
+            34,
+            0,
+            0
+          ],
+          "dest": [
+            34,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 3687,
+          "button": "b",
+          "origin": [
+            34,
+            0,
+            0
+          ],
+          "dest": [
+            3,
+            0,
+            6
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        },
+        {
+          "frame": 3706,
+          "button": "b",
+          "origin": [
+            3,
+            0,
+            6
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        }
+      ],
+      "holds": []
+    },
+    {
+      "label": "sky",
+      "topic": "till",
+      "scale": 1,
+      "reticle": [
+        19,
+        0
+      ],
+      "exit_key": "b",
+      "held": 4,
+      "first_matching_lcd": 31,
+      "settled": 31,
+      "distinct_exit_lcds": 8,
+      "state_sha256": "2f9b09fda416ae034712dd216aaffc30ae80b14a3c08b62c2d71596804882fb5",
+      "simulation": {
+        "ui": {
+          "x": 19,
+          "y": 0,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 2,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 46,
+          "extracted": 10,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 8,
+          "wages_paid": 4,
+          "spent": 66,
+          "tick": 100,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 4,
+          "powered": 10,
+          "fuel": 28,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 2,
+          "truck_tier": 1,
+          "truck_timer": 9,
+          "truck_away": 0,
+          "crane_load": 4,
+          "crane_tier": 1,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 28,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 1,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 10,
+            "ore": 4,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 4,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "moves": [
+        {
+          "frame": 4129,
+          "button": "a",
+          "origin": null,
+          "dest": [
+            0,
+            0,
+            0
+          ],
+          "depth": 0,
+          "changed": 6,
+          "ready": 25,
+          "displayed": 26,
+          "elapsed": 28
+        },
+        {
+          "frame": 4157,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 4164,
+          "button": "down",
+          "origin": [
+            0,
+            0,
+            1
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 3,
+          "ready": 2,
+          "displayed": 3,
+          "elapsed": 7
+        },
+        {
+          "frame": 4171,
+          "button": "a",
+          "origin": [
+            0,
+            0,
+            2
+          ],
+          "dest": [
+            3,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 15,
+          "displayed": 16,
+          "elapsed": 18
+        },
+        {
+          "frame": 4189,
+          "button": "a",
+          "origin": [
+            3,
+            0,
+            0
+          ],
+          "dest": [
+            28,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": 5,
+          "ready": 19,
+          "displayed": 20,
+          "elapsed": 22
+        },
+        {
+          "frame": 4211,
+          "button": "a+b",
+          "origin": [
+            28,
+            0,
+            0
+          ],
+          "dest": [
+            28,
+            0,
+            0
+          ],
+          "depth": 2,
+          "changed": null,
+          "ready": 1,
+          "displayed": 1,
+          "elapsed": 7
+        },
+        {
+          "frame": 4218,
+          "button": "b",
+          "origin": [
+            28,
+            0,
+            0
+          ],
+          "dest": [
+            3,
+            0,
+            0
+          ],
+          "depth": 1,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        },
+        {
+          "frame": 4237,
+          "button": "b",
+          "origin": [
+            3,
+            0,
+            0
+          ],
+          "dest": [
+            0,
+            0,
+            2
+          ],
+          "depth": 0,
+          "changed": 5,
+          "ready": 16,
+          "displayed": 17,
+          "elapsed": 19
+        }
+      ],
+      "holds": []
+    }
+  ],
+  "sky": {
+    "after-daylight": {
+      "frame": 4299,
+      "stage": 0,
+      "tiles_checked": 80
+    }
+  },
+  "replay": {
+    "frames": 4299,
+    "min_sp": "0xdea8",
+    "sampled_stack_margin": 616,
+    "sampled_sprites": 21,
+    "sampled_sprites_per_line": 6,
+    "pages": [
+      "INTRO",
+      "MINE",
+      "ORIGIN"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        232,
+        "select"
+      ],
+      [
+        240,
+        "a"
+      ],
+      [
+        269,
+        "down"
+      ],
+      [
+        290,
+        "a"
+      ],
+      [
+        350,
+        "start"
+      ],
+      [
+        360,
+        "up"
+      ],
+      [
+        368,
+        "a"
+      ],
+      [
+        396,
+        "down"
+      ],
+      [
+        403,
+        "a"
+      ],
+      [
+        423,
+        "down"
+      ],
+      [
+        430,
+        "down"
+      ],
+      [
+        437,
+        "a"
+      ],
+      [
+        465,
+        "a"
+      ],
+      [
+        465,
+        "b"
+      ],
+      [
+        472,
+        "b"
+      ],
+      [
+        493,
+        "b"
+      ],
+      [
+        513,
+        "b"
+      ],
+      [
+        546,
+        "b"
+      ],
+      [
+        1010,
+        "a"
+      ],
+      [
+        1031,
+        "up"
+      ],
+      [
+        1052,
+        "a"
+      ],
+      [
+        1073,
+        "down"
+      ],
+      [
+        1094,
+        "a"
+      ],
+      [
+        1115,
+        "a"
+      ],
+      [
+        1136,
+        "a"
+      ],
+      [
+        1204,
+        "a"
+      ],
+      [
+        1218,
+        "a"
+      ],
+      [
+        1257,
+        "start"
+      ],
+      [
+        1264,
+        "up"
+      ],
+      [
+        1272,
+        "a"
+      ],
+      [
+        1360,
+        "right"
+      ],
+      [
+        1375,
+        "down"
+      ],
+      [
+        1382,
+        "down"
+      ],
+      [
+        1389,
+        "a"
+      ],
+      [
+        1410,
+        "a"
+      ],
+      [
+        1438,
+        "a"
+      ],
+      [
+        1438,
+        "b"
+      ],
+      [
+        1445,
+        "start"
+      ],
+      [
+        1535,
+        "a"
+      ],
+      [
+        1541,
+        "b"
+      ],
+      [
+        1570,
+        "a"
+      ],
+      [
+        1594,
+        "down"
+      ],
+      [
+        1602,
+        "down"
+      ],
+      [
+        1610,
+        "a"
+      ],
+      [
+        2176,
+        "start"
+      ],
+      [
+        2187,
+        "up"
+      ],
+      [
+        2195,
+        "a"
+      ],
+      [
+        2278,
+        "down"
+      ],
+      [
+        2285,
+        "down"
+      ],
+      [
+        2292,
+        "down"
+      ],
+      [
+        2299,
+        "down"
+      ],
+      [
+        2306,
+        "a"
+      ],
+      [
+        2324,
+        "down"
+      ],
+      [
+        2331,
+        "down"
+      ],
+      [
+        2338,
+        "down"
+      ],
+      [
+        2345,
+        "down"
+      ],
+      [
+        2352,
+        "a"
+      ],
+      [
+        2373,
+        "a"
+      ],
+      [
+        2373,
+        "b"
+      ],
+      [
+        2380,
+        "b"
+      ],
+      [
+        2400,
+        "b"
+      ],
+      [
+        2419,
+        "b"
+      ],
+      [
+        2504,
+        "b"
+      ],
+      [
+        2509,
+        "right"
+      ],
+      [
+        2514,
+        "down"
+      ],
+      [
+        2519,
+        "down"
+      ],
+      [
+        2524,
+        "down"
+      ],
+      [
+        2529,
+        "down"
+      ],
+      [
+        2534,
+        "a"
+      ],
+      [
+        2547,
+        "a"
+      ],
+      [
+        2557,
+        "start"
+      ],
+      [
+        2564,
+        "up"
+      ],
+      [
+        2572,
+        "a"
+      ],
+      [
+        2600,
+        "down"
+      ],
+      [
+        2607,
+        "down"
+      ],
+      [
+        2614,
+        "down"
+      ],
+      [
+        2621,
+        "a"
+      ],
+      [
+        2639,
+        "down"
+      ],
+      [
+        2646,
+        "down"
+      ],
+      [
+        2653,
+        "a"
+      ],
+      [
+        2678,
+        "a"
+      ],
+      [
+        2678,
+        "b"
+      ],
+      [
+        2685,
+        "b"
+      ],
+      [
+        2705,
+        "b"
+      ],
+      [
+        2724,
+        "b"
+      ],
+      [
+        2758,
+        "b"
+      ],
+      [
+        2795,
+        "start"
+      ],
+      [
+        2802,
+        "up"
+      ],
+      [
+        2810,
+        "a"
+      ],
+      [
+        2838,
+        "down"
+      ],
+      [
+        2845,
+        "down"
+      ],
+      [
+        2852,
+        "down"
+      ],
+      [
+        2859,
+        "down"
+      ],
+      [
+        2866,
+        "a"
+      ],
+      [
+        2884,
+        "up"
+      ],
+      [
+        2891,
+        "up"
+      ],
+      [
+        2898,
+        "up"
+      ],
+      [
+        2905,
+        "a"
+      ],
+      [
+        2926,
+        "a"
+      ],
+      [
+        2926,
+        "b"
+      ],
+      [
+        2933,
+        "b"
+      ],
+      [
+        2953,
+        "b"
+      ],
+      [
+        2972,
+        "b"
+      ],
+      [
+        3015,
+        "b"
+      ],
+      [
+        3024,
+        "start"
+      ],
+      [
+        3031,
+        "up"
+      ],
+      [
+        3039,
+        "a"
+      ],
+      [
+        3067,
+        "right"
+      ],
+      [
+        3082,
+        "down"
+      ],
+      [
+        3089,
+        "down"
+      ],
+      [
+        3096,
+        "a"
+      ],
+      [
+        3117,
+        "up"
+      ],
+      [
+        3124,
+        "a"
+      ],
+      [
+        3152,
+        "a"
+      ],
+      [
+        3152,
+        "b"
+      ],
+      [
+        3159,
+        "start"
+      ],
+      [
+        3201,
+        "a"
+      ],
+      [
+        3210,
+        "right"
+      ],
+      [
+        3218,
+        "right"
+      ],
+      [
+        3223,
+        "right"
+      ],
+      [
+        3228,
+        "right"
+      ],
+      [
+        3233,
+        "right"
+      ],
+      [
+        3238,
+        "right"
+      ],
+      [
+        3246,
+        "right"
+      ],
+      [
+        3251,
+        "right"
+      ],
+      [
+        3256,
+        "down"
+      ],
+      [
+        3261,
+        "down"
+      ],
+      [
+        3269,
+        "down"
+      ],
+      [
+        3274,
+        "down"
+      ],
+      [
+        3280,
+        "down"
+      ],
+      [
+        3286,
+        "down"
+      ],
+      [
+        3291,
+        "down"
+      ],
+      [
+        3298,
+        "down"
+      ],
+      [
+        3303,
+        "down"
+      ],
+      [
+        3308,
+        "down"
+      ],
+      [
+        3314,
+        "down"
+      ],
+      [
+        3319,
+        "down"
+      ],
+      [
+        3326,
+        "down"
+      ],
+      [
+        3331,
+        "down"
+      ],
+      [
+        3336,
+        "down"
+      ],
+      [
+        3342,
+        "down"
+      ],
+      [
+        3347,
+        "down"
+      ],
+      [
+        3354,
+        "down"
+      ],
+      [
+        3359,
+        "down"
+      ],
+      [
+        3364,
+        "down"
+      ],
+      [
+        3370,
+        "down"
+      ],
+      [
+        3375,
+        "down"
+      ],
+      [
+        3382,
+        "down"
+      ],
+      [
+        3387,
+        "down"
+      ],
+      [
+        3392,
+        "down"
+      ],
+      [
+        3398,
+        "down"
+      ],
+      [
+        3403,
+        "down"
+      ],
+      [
+        3410,
+        "down"
+      ],
+      [
+        3415,
+        "down"
+      ],
+      [
+        3420,
+        "down"
+      ],
+      [
+        3426,
+        "down"
+      ],
+      [
+        3431,
+        "down"
+      ],
+      [
+        3438,
+        "down"
+      ],
+      [
+        3443,
+        "down"
+      ],
+      [
+        3448,
+        "down"
+      ],
+      [
+        3454,
+        "down"
+      ],
+      [
+        3459,
+        "down"
+      ],
+      [
+        3466,
+        "down"
+      ],
+      [
+        3471,
+        "down"
+      ],
+      [
+        3476,
+        "down"
+      ],
+      [
+        3482,
+        "down"
+      ],
+      [
+        3487,
+        "down"
+      ],
+      [
+        3494,
+        "down"
+      ],
+      [
+        3499,
+        "down"
+      ],
+      [
+        3504,
+        "down"
+      ],
+      [
+        3510,
+        "down"
+      ],
+      [
+        3515,
+        "down"
+      ],
+      [
+        3522,
+        "down"
+      ],
+      [
+        3527,
+        "down"
+      ],
+      [
+        3532,
+        "down"
+      ],
+      [
+        3538,
+        "down"
+      ],
+      [
+        3543,
+        "down"
+      ],
+      [
+        3550,
+        "down"
+      ],
+      [
+        3555,
+        "down"
+      ],
+      [
+        3560,
+        "down"
+      ],
+      [
+        3566,
+        "start"
+      ],
+      [
+        3576,
+        "up"
+      ],
+      [
+        3584,
+        "a"
+      ],
+      [
+        3612,
+        "down"
+      ],
+      [
+        3619,
+        "down"
+      ],
+      [
+        3626,
+        "a"
+      ],
+      [
+        3644,
+        "up"
+      ],
+      [
+        3651,
+        "up"
+      ],
+      [
+        3658,
+        "a"
+      ],
+      [
+        3680,
+        "a"
+      ],
+      [
+        3680,
+        "b"
+      ],
+      [
+        3687,
+        "b"
+      ],
+      [
+        3706,
+        "b"
+      ],
+      [
+        3725,
+        "b"
+      ],
+      [
+        3766,
+        "b"
+      ],
+      [
+        3788,
+        "up"
+      ],
+      [
+        3793,
+        "up"
+      ],
+      [
+        3799,
+        "up"
+      ],
+      [
+        3804,
+        "up"
+      ],
+      [
+        3809,
+        "up"
+      ],
+      [
+        3814,
+        "up"
+      ],
+      [
+        3819,
+        "up"
+      ],
+      [
+        3824,
+        "up"
+      ],
+      [
+        3829,
+        "up"
+      ],
+      [
+        3834,
+        "up"
+      ],
+      [
+        3839,
+        "up"
+      ],
+      [
+        3844,
+        "up"
+      ],
+      [
+        3849,
+        "up"
+      ],
+      [
+        3854,
+        "up"
+      ],
+      [
+        3859,
+        "up"
+      ],
+      [
+        3864,
+        "up"
+      ],
+      [
+        3869,
+        "up"
+      ],
+      [
+        3875,
+        "up"
+      ],
+      [
+        3880,
+        "up"
+      ],
+      [
+        3885,
+        "up"
+      ],
+      [
+        3890,
+        "up"
+      ],
+      [
+        3895,
+        "up"
+      ],
+      [
+        3900,
+        "up"
+      ],
+      [
+        3905,
+        "up"
+      ],
+      [
+        3910,
+        "up"
+      ],
+      [
+        3915,
+        "up"
+      ],
+      [
+        3920,
+        "up"
+      ],
+      [
+        3925,
+        "up"
+      ],
+      [
+        3930,
+        "up"
+      ],
+      [
+        3936,
+        "up"
+      ],
+      [
+        3941,
+        "up"
+      ],
+      [
+        3946,
+        "up"
+      ],
+      [
+        3951,
+        "up"
+      ],
+      [
+        3956,
+        "up"
+      ],
+      [
+        3961,
+        "up"
+      ],
+      [
+        3966,
+        "up"
+      ],
+      [
+        3971,
+        "up"
+      ],
+      [
+        3976,
+        "up"
+      ],
+      [
+        3981,
+        "up"
+      ],
+      [
+        3986,
+        "up"
+      ],
+      [
+        3991,
+        "up"
+      ],
+      [
+        3996,
+        "up"
+      ],
+      [
+        4001,
+        "up"
+      ],
+      [
+        4006,
+        "up"
+      ],
+      [
+        4011,
+        "up"
+      ],
+      [
+        4016,
+        "up"
+      ],
+      [
+        4021,
+        "up"
+      ],
+      [
+        4027,
+        "up"
+      ],
+      [
+        4032,
+        "up"
+      ],
+      [
+        4037,
+        "up"
+      ],
+      [
+        4043,
+        "up"
+      ],
+      [
+        4048,
+        "up"
+      ],
+      [
+        4053,
+        "up"
+      ],
+      [
+        4059,
+        "up"
+      ],
+      [
+        4064,
+        "up"
+      ],
+      [
+        4069,
+        "up"
+      ],
+      [
+        4074,
+        "up"
+      ],
+      [
+        4079,
+        "up"
+      ],
+      [
+        4084,
+        "up"
+      ],
+      [
+        4089,
+        "up"
+      ],
+      [
+        4095,
+        "up"
+      ],
+      [
+        4100,
+        "up"
+      ],
+      [
+        4105,
+        "up"
+      ],
+      [
+        4110,
+        "start"
+      ],
+      [
+        4121,
+        "up"
+      ],
+      [
+        4129,
+        "a"
+      ],
+      [
+        4157,
+        "down"
+      ],
+      [
+        4164,
+        "down"
+      ],
+      [
+        4171,
+        "a"
+      ],
+      [
+        4189,
+        "a"
+      ],
+      [
+        4211,
+        "a"
+      ],
+      [
+        4211,
+        "b"
+      ],
+      [
+        4218,
+        "b"
+      ],
+      [
+        4237,
+        "b"
+      ],
+      [
+        4256,
+        "b"
+      ],
+      [
+        4290,
+        "b"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [],
+    "captures": {
+      "deed": {
+        "frame": 240,
+        "sha256": "3a85752c93eac5be0b4c1e7b53e94c42c18b250eb951aa799d48d8f7bf2e492b",
+        "page": "ORIGIN",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "first-before": {
+        "frame": 368,
+        "sha256": "1e70f9290db8a2dcee75af0b3089ac68279e3438d18e179d267bfb5d51d6d614",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 2,
+        "sold": 0,
+        "due": 0
+      },
+      "first-reader": {
+        "frame": 465,
+        "sha256": "0c8fecb8cbd8f200f02a501d88ee81cf466867a1a3a65aeeaac0f4ce40ee358d",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 2,
+        "sold": 0,
+        "due": 0
+      },
+      "first-after": {
+        "frame": 546,
+        "sha256": "1e70f9290db8a2dcee75af0b3089ac68279e3438d18e179d267bfb5d51d6d614",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 2,
+        "sold": 0,
+        "due": 0
+      },
+      "first-resume": {
+        "frame": 551,
+        "sha256": "eeff6d84091af47c859b30ff2f0cf292548276919f3ff33ad3ecc38563d4a98a",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 2,
+        "sold": 0,
+        "due": 0
+      },
+      "shutter-to-3x": {
+        "frame": 1235,
+        "sha256": "35663f30c58b7cc876f762aa6172d5017f5f93a86c585c36bd47d498429cc9f4",
+        "page": "SHUTTER",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88,
+        "destination": 3
+      },
+      "fit-at-detail": {
+        "frame": 1257,
+        "sha256": "986913cf2f8a5a75bea4497dd356a035f72fca5f2f8f3a2ac09f9fad297f2928",
+        "page": "FIELD",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88,
+        "scale": 3,
+        "site": [
+          10,
+          4
+        ]
+      },
+      "fit-before": {
+        "frame": 1272,
+        "sha256": "4631e76304ec3d3e998542b222675ad39aeadcc8af887017cfddc9319f551b5b",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88
+      },
+      "fit-reader": {
+        "frame": 1438,
+        "sha256": "e485ccbc9305b5a86a971ac30e0f675f59d1e7f0ecb839e3d76a185c948dbba7",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88
+      },
+      "fit-after": {
+        "frame": 1535,
+        "sha256": "986913cf2f8a5a75bea4497dd356a035f72fca5f2f8f3a2ac09f9fad297f2928",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88
+      },
+      "fit-resume": {
+        "frame": 1535,
+        "sha256": "986913cf2f8a5a75bea4497dd356a035f72fca5f2f8f3a2ac09f9fad297f2928",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 32,
+        "sold": 0,
+        "due": 88
+      },
+      "shutter-to-1x": {
+        "frame": 1687,
+        "sha256": "495a82431f61fc961e718809639d8d45a6fad38b56ac659753289e716d9d5527",
+        "page": "SHUTTER",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 34,
+        "sold": 0,
+        "due": 88,
+        "destination": 1
+      },
+      "switch-back": {
+        "frame": 1697,
+        "sha256": "20945c5b8d8084af2ef631f626330061c86547f320b21141d1a39eb7e375f012",
+        "page": "FIELD",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 35,
+        "sold": 0,
+        "due": 88,
+        "scale": 1,
+        "site": [
+          10,
+          4
+        ]
+      },
+      "full-cart-before": {
+        "frame": 2195,
+        "sha256": "ca6810a34ea83efa6ae0f8e514ada12612e1747ce18c0439cf4622cc3c699b53",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 65,
+        "sold": 0,
+        "due": 88
+      },
+      "full-cart-reader": {
+        "frame": 2373,
+        "sha256": "fbf97890f01090bfa10919e2c3a0fed127565dc567e54456c7c2eeccbe14f155",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 65,
+        "sold": 0,
+        "due": 88
+      },
+      "full-cart-after": {
+        "frame": 2504,
+        "sha256": "ca6810a34ea83efa6ae0f8e514ada12612e1747ce18c0439cf4622cc3c699b53",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 65,
+        "sold": 0,
+        "due": 88
+      },
+      "full-cart-resume": {
+        "frame": 2509,
+        "sha256": "8aa791af4d199d083e2aa83ce26f1d375851b4545ea20ce0a116e65b75ecf453",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 65,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-1x-before": {
+        "frame": 2572,
+        "sha256": "fd3764ada978b212cbf1f7b07f5b4ee54179b2baf96c20085b6408649318ad34",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-1x-reader": {
+        "frame": 2678,
+        "sha256": "cd68bae6cd566732267f0fa7253eff253c3a5d2ec0fa24b900223568ac570c12",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-1x-after": {
+        "frame": 2758,
+        "sha256": "fd3764ada978b212cbf1f7b07f5b4ee54179b2baf96c20085b6408649318ad34",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-1x-resume": {
+        "frame": 2768,
+        "sha256": "69d9b4c1fa8ddd0b3189ec8c92419831892be6ba0d0f5fba6e546eafbe059f0a",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "detail": {
+        "frame": 2795,
+        "sha256": "b29069be3fe504528f6d8da7cf2903a5de612b864a1021f4dbabcf5b1bef8895",
+        "page": "FIELD",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88,
+        "scale": 3,
+        "site": [
+          11,
+          8
+        ]
+      },
+      "offer-3x-before": {
+        "frame": 2810,
+        "sha256": "e1df62dc18cd6100c982441fd3e2f1c1847ce0f36019b784652b3589f8de291e",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-3x-reader": {
+        "frame": 2926,
+        "sha256": "3bf52aef5453c6b76db7587eb0610880a7cdf1ffe68f31c2120ee7a42efe41de",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-3x-after": {
+        "frame": 3015,
+        "sha256": "e1df62dc18cd6100c982441fd3e2f1c1847ce0f36019b784652b3589f8de291e",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "offer-3x-resume": {
+        "frame": 3024,
+        "sha256": "b29069be3fe504528f6d8da7cf2903a5de612b864a1021f4dbabcf5b1bef8895",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "decide-before": {
+        "frame": 3039,
+        "sha256": "e1df62dc18cd6100c982441fd3e2f1c1847ce0f36019b784652b3589f8de291e",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "decide-reader": {
+        "frame": 3152,
+        "sha256": "56b9c4c0cf149db4d9cabdcfbf021380116cf20dc52e3a21586f2f136d80bb40",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "decide-after": {
+        "frame": 3201,
+        "sha256": "b29069be3fe504528f6d8da7cf2903a5de612b864a1021f4dbabcf5b1bef8895",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "decide-resume": {
+        "frame": 3201,
+        "sha256": "b29069be3fe504528f6d8da7cf2903a5de612b864a1021f4dbabcf5b1bef8895",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 66,
+        "sold": 0,
+        "due": 88
+      },
+      "bedrock-before": {
+        "frame": 3584,
+        "sha256": "4cf8cca5f98b174f80f27dc0c041e994e4799bf6fdc3165572422a14ea406f46",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 79,
+        "sold": 0,
+        "due": 88
+      },
+      "bedrock-reader": {
+        "frame": 3680,
+        "sha256": "cacdaf0944918551da1586fec8de988697950d13ddba06efef8869c6864ee9c3",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 79,
+        "sold": 0,
+        "due": 88
+      },
+      "bedrock-after": {
+        "frame": 3766,
+        "sha256": "4cf8cca5f98b174f80f27dc0c041e994e4799bf6fdc3165572422a14ea406f46",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 79,
+        "sold": 0,
+        "due": 88
+      },
+      "bedrock-resume": {
+        "frame": 3771,
+        "sha256": "40d977edb8cc22c2a35a0c06c4c1408138a968972ac98cbfb2fee2aa82b9824e",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 79,
+        "sold": 0,
+        "due": 88
+      },
+      "to-daylight": {
+        "frame": 3788,
+        "sha256": "697c1652de89cd208ca8b23d9e299735bf6a10955216791690b5574da8b83999",
+        "page": "FIELD",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 80,
+        "sold": 0,
+        "due": 88,
+        "scale": 1,
+        "site": [
+          19,
+          63
+        ]
+      },
+      "sky-before": {
+        "frame": 4129,
+        "sha256": "167e344f80d328b429900d5c28e12378a9615240cd2586b67bae550c21fb0ca7",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 0,
+        "tick": 100,
+        "sold": 0,
+        "due": 88
+      },
+      "sky-reader": {
+        "frame": 4211,
+        "sha256": "c190c1834398581efbd3b1c7e443bed027843fa478d9698d6e3b7537fb04c74e",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 0,
+        "tick": 100,
+        "sold": 0,
+        "due": 88
+      },
+      "sky-after": {
+        "frame": 4290,
+        "sha256": "167e344f80d328b429900d5c28e12378a9615240cd2586b67bae550c21fb0ca7",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 0,
+        "tick": 100,
+        "sold": 0,
+        "due": 88
+      },
+      "sky-resume": {
+        "frame": 4297,
+        "sha256": "683fd91831cf5b9fd9c07cd2312c5576f5da1c910c0988a2477ceeb566fd06d3",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 0,
+        "tick": 101,
+        "sold": 0,
+        "due": 88
+      },
+      "after-daylight": {
+        "frame": 4299,
+        "sha256": "d7101bc5f72589091e3d9e687611096e6724321c7515ac272b5a1a7c2c9776fc",
+        "page": "FIELD",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 0,
+        "tick": 101,
+        "sold": 0,
+        "due": 88,
+        "scale": 1,
+        "site": [
+          19,
+          0
+        ]
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 5,
+        "median": 29,
+        "worst": 69
+      },
+      "cursor": {
+        "count": 3,
+        "median": 8,
+        "worst": 8
+      }
+    }
+  }
+}
