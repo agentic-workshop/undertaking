@@ -1,0 +1,22 @@
+{
+  "feature": "ONO-104",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/foundry/graphics.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/foundry/rank-0-glass.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/foundry/rank-1-seal.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/foundry/front-4.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/workshop.json"
+  ],
+  "observations": [
+    "The cold 51A7 replay used 181 inputs to inspect seven goods, four workshop fronts and their fitting choices. It verified 1,149 frames across 29 views at 160 by 144 pixels.",
+    "Glass connects to Cinder and Salt. At rank 0 Coil and Seal were locked. Rank 1 opened Coil and rank 2 opened Seal. The recorded lock masks were 96, 64 and 0.",
+    "Packed art occupied 15,329 bytes in bank 61. Among 328 generated poses, maxima were 28 objects and 10 on a scanline. The emulator sampled at most 23 and 9 respectively."
+  ],
+  "limitations": [
+    "The busiest generated scanline reaches the ten-object limit. The observed replay peaks cover the sampled poses on one deed."
+  ]
+}

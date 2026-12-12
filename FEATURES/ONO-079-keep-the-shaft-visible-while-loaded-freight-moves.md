@@ -1,6 +1,6 @@
 # ONO-079 Keep the shaft visible while loaded freight moves
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Cold boot the deep route and hold the pad after the photographed stops. Count fl
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/continuity/ONO-079.json

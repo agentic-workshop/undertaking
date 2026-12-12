@@ -1,6 +1,6 @@
 # ONO-066 Measure agency and solvency across economic strategies
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Re-run on the integrated host build, report the spread of outcomes and evaluate 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/balance/ONO-066.json

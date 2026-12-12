@@ -1,6 +1,6 @@
 # ONO-058 Meet officers in hand drawn animated portraits
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Generate the tiles, prove the patch and palette budgets and inspect the resultin
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/portraits/ONO-058.json

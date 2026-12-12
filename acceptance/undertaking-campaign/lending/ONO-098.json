@@ -1,0 +1,20 @@
+{
+  "feature": "ONO-098",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/lending.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/lending/lending.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt"
+  ],
+  "observations": [
+    "On 51A7, the pit stopped on shift 7. The last signed return still showed three units from shift 4. A $37 promise survived the zero-output report on shift 10 and paid on shift 11 after both current and earlier v4 reloads.",
+    "The inactive renewal advanced $26 for $22 back in four shifts and one leverage. A new family still offered $40. In the model, productive Glassworks restored $37 while staffing alone or work in an unrelated ward left the return at $22.",
+    "Across 65,536 seeds on each of three paths, active lenders succeeded without extra work. No inactive lender did so unaided. All recovered with ordinary work in at most 11 jobs."
+  ],
+  "limitations": [
+    "The sweep compares fixed six-cycle policies. The controller replay uses one deed. Earlier v4 journals have no renewal history for already settled clients."
+  ]
+}

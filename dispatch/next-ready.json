@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:40:43.686014114Z",
+  "generated_at": "2026-12-12T14:37:40.496339178Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -57,7 +57,42 @@
     "ONO-052",
     "ONO-054",
     "ONO-055",
-    "ONO-056"
+    "ONO-056",
+    "ONO-057",
+    "ONO-058",
+    "ONO-059",
+    "ONO-060",
+    "ONO-061",
+    "ONO-062",
+    "ONO-063",
+    "ONO-064",
+    "ONO-065",
+    "ONO-066",
+    "ONO-067",
+    "ONO-068",
+    "ONO-069",
+    "ONO-070",
+    "ONO-071",
+    "ONO-072",
+    "ONO-073",
+    "ONO-074",
+    "ONO-075",
+    "ONO-076",
+    "ONO-077",
+    "ONO-078",
+    "ONO-079",
+    "ONO-080",
+    "ONO-081",
+    "ONO-082",
+    "ONO-098",
+    "ONO-099",
+    "ONO-100",
+    "ONO-101",
+    "ONO-102",
+    "ONO-103",
+    "ONO-104",
+    "ONO-105",
+    "ONO-106"
   ],
   "ready_features": [
     {
@@ -143,714 +178,9 @@
       "feature_packet_path": "FEATURES/ONO-053-qualify-the-corrected-3x-view-in-motion-and-on-chromatic.md"
     },
     {
-      "id": "ONO-058",
-      "title": "Meet officers in hand drawn animated portraits",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "portraits",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-portraits",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/art/portraits.mjs",
-        "acceptance/undertaking-campaign/portraits/"
-      ],
-      "packet_path": "FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md",
-      "feature_packet_path": "FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md"
-    },
-    {
-      "id": "ONO-059",
-      "title": "Run the campaign cartridge in the offline player",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "player",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-player",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/pack.mjs",
-        "mine/campaign/player.html",
-        "mine/campaign/player_test.py",
-        "mine/campaign/player/",
-        "acceptance/undertaking-campaign/player/"
-      ],
-      "packet_path": "FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md",
-      "feature_packet_path": "FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md"
-    },
-    {
-      "id": "ONO-060",
-      "title": "Audit campaign compatibility with the supplied Codex cartridge",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "hardware",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-hardware",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "references/undertaking/codex-cartridge.md",
-        "acceptance/undertaking-campaign/hardware/"
-      ],
-      "packet_path": "FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md",
-      "feature_packet_path": "FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md"
-    },
-    {
-      "id": "ONO-061",
-      "title": "Playtest the House from the pad and catalogue regressions",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "playtests",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-playtests",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/playtests/"
-      ],
-      "packet_path": "FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md",
-      "feature_packet_path": "FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md"
-    },
-    {
-      "id": "ONO-062",
-      "title": "Exercise the campaign cameras in motion",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "camera",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-camera",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/camera_test.py",
-        "acceptance/undertaking-campaign/camera/"
-      ],
-      "packet_path": "FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md",
-      "feature_packet_path": "FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md"
-    },
-    {
-      "id": "ONO-063",
-      "title": "Discover the territory beyond the leases",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "country",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-country",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/country.c",
-        "mine/campaign/country.h",
-        "mine/campaign/country_test.c",
-        "acceptance/undertaking-campaign/country/"
-      ],
-      "packet_path": "FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md",
-      "feature_packet_path": "FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md"
-    },
-    {
-      "id": "ONO-064",
-      "title": "Reduce detailed camera latency during a shift",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "motion",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-motion",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/zoom_render.c",
-        "mine/src/render.c",
-        "mine/campaign/mine/elevation.inc",
-        "mine/src/hal.c",
-        "acceptance/undertaking-campaign/motion/"
-      ],
-      "packet_path": "FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md",
-      "feature_packet_path": "FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md"
-    },
-    {
-      "id": "ONO-065",
-      "title": "Score the frontier and the awakening on the Chromatic",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "score",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-score",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/score.c",
-        "mine/campaign/score.h",
-        "mine/campaign/audio_test.py",
-        "acceptance/undertaking-campaign/score/"
-      ],
-      "packet_path": "FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md",
-      "feature_packet_path": "FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md"
-    },
-    {
-      "id": "ONO-066",
-      "title": "Measure agency and solvency across economic strategies",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/balance_test.c",
-        "mine/campaign/balance_report.py",
-        "acceptance/undertaking-campaign/balance/"
-      ],
-      "packet_path": "FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md",
-      "feature_packet_path": "FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md"
-    },
-    {
-      "id": "ONO-067",
-      "title": "Keep three mature mines in the cartridge journal",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "journal",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-journal",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/journal.c",
-        "mine/campaign/journal_test.c",
-        "acceptance/undertaking-campaign/journal/"
-      ],
-      "packet_path": "FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md",
-      "feature_packet_path": "FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md"
-    },
-    {
-      "id": "ONO-068",
-      "title": "Play a working mine down to bedrock",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "deep",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-deep",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/deep_test.py",
-        "acceptance/undertaking-campaign/deep/"
-      ],
-      "packet_path": "FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md",
-      "feature_packet_path": "FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md"
-    },
-    {
-      "id": "ONO-069",
-      "title": "Show the playtests in an offline screenshot album",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "album",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-album",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/player/album.mjs",
-        "mine/campaign/player/album.html",
-        "acceptance/undertaking-campaign/album/"
-      ],
-      "packet_path": "FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md",
-      "feature_packet_path": "FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md"
-    },
-    {
-      "id": "ONO-070",
-      "title": "Let the Sleeper collect on the decisions of the House",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "endings",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-endings",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/conclusion.c",
-        "mine/campaign/conclusion_test.inc",
-        "acceptance/undertaking-campaign/endings/"
-      ],
-      "packet_path": "FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md",
-      "feature_packet_path": "FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md"
-    },
-    {
-      "id": "ONO-071",
-      "title": "Keep mine objects at full scale in the detailed view",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "sprites",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-sprites",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/mine/actors.mjs",
-        "mine/campaign/sprite_test.py",
-        "mine/campaign/actors.c",
-        "acceptance/undertaking-campaign/sprites/"
-      ],
-      "packet_path": "FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md",
-      "feature_packet_path": "FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md"
-    },
-    {
-      "id": "ONO-072",
-      "title": "Give the three mine districts different light",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "weather",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-weather",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/mine/weather.mjs",
-        "mine/campaign/weather_test.py",
-        "acceptance/undertaking-campaign/weather/"
-      ],
-      "packet_path": "FEATURES/ONO-072-give-the-three-mine-districts-different-light.md",
-      "feature_packet_path": "FEATURES/ONO-072-give-the-three-mine-districts-different-light.md"
-    },
-    {
-      "id": "ONO-073",
-      "title": "Operate an automated ward from the House",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "industry",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-industry",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/industrial_test.py",
-        "acceptance/undertaking-campaign/industry/"
-      ],
-      "packet_path": "FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md",
-      "feature_packet_path": "FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md"
-    },
-    {
-      "id": "ONO-074",
-      "title": "Play the working shaft on a second CGB core",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "secondcore",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-secondcore",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/hardware/",
-        "acceptance/undertaking-campaign/secondcore/"
-      ],
-      "packet_path": "FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md",
-      "feature_packet_path": "FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md"
-    },
-    {
-      "id": "ONO-075",
-      "title": "Teach the return to the House at the broken lift",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "opening",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-opening",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/screen.c",
-        "mine/src/ui.c",
-        "acceptance/undertaking-campaign/opening/"
-      ],
-      "packet_path": "FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md",
-      "feature_packet_path": "FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md"
-    },
-    {
-      "id": "ONO-076",
-      "title": "Enforce a repeat theft and contest the writ",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "risk",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-risk",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/risk_test.py",
-        "mine/campaign/council.c",
-        "mine/campaign/finance.c",
-        "acceptance/undertaking-campaign/risk/"
-      ],
-      "packet_path": "FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md",
-      "feature_packet_path": "FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md"
-    },
-    {
-      "id": "ONO-077",
-      "title": "Watch the deep shift run at full scale",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "motion",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-motion",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/reel.py",
-        "acceptance/undertaking-campaign/motion/"
-      ],
-      "packet_path": "FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md",
-      "feature_packet_path": "FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md"
-    },
-    {
-      "id": "ONO-078",
-      "title": "Balance away shifts against shifts at the pit",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "settlement",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-settlement",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/settlement_test.c",
-        "acceptance/undertaking-campaign/settlement/"
-      ],
-      "packet_path": "FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md",
-      "feature_packet_path": "FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md"
-    },
-    {
-      "id": "ONO-079",
-      "title": "Keep the shaft visible while loaded freight moves",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "continuity",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-continuity",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/hal.c",
-        "mine/src/zoom_render.c",
-        "mine/campaign/continuity_test.py",
-        "acceptance/undertaking-campaign/continuity/"
-      ],
-      "packet_path": "FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md",
-      "feature_packet_path": "FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md"
-    },
-    {
-      "id": "ONO-080",
-      "title": "Preserve the previous journal on a missed write",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "recovery",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-recovery",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/journal.c",
-        "acceptance/undertaking-campaign/recovery/"
-      ],
-      "packet_path": "FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md",
-      "feature_packet_path": "FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md"
-    },
-    {
-      "id": "ONO-081",
-      "title": "Mark long journeys and changes of scale in the world",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "crossing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-crossing",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/transfer.c",
-        "mine/campaign/crossing.inc",
-        "mine/src/hal.c",
-        "mine/campaign/display.c",
-        "mine/campaign/navigation.c",
-        "acceptance/undertaking-campaign/crossing/"
-      ],
-      "packet_path": "FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md",
-      "feature_packet_path": "FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md"
-    },
-    {
-      "id": "ONO-082",
-      "title": "Switch mine scale with the two face buttons",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "shortcut",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-shortcut",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/game.c",
-        "mine/src/ui.c",
-        "mine/src/zoom_controls.c",
-        "mine/campaign/chord_test.py",
-        "mine/campaign/player.html",
-        "mine/campaign/player_test.py",
-        "acceptance/undertaking-campaign/shortcut/"
-      ],
-      "packet_path": "FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md",
-      "feature_packet_path": "FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md"
-    },
-    {
       "id": "ONO-083",
       "title": "Index the Codex by subject and by name",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -878,7 +208,7 @@
     {
       "id": "ONO-084",
       "title": "Navigate articles and return to the selected line",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -905,7 +235,7 @@
     {
       "id": "ONO-085",
       "title": "Set a consistent illustrated page at native size",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -933,7 +263,7 @@
     {
       "id": "ONO-086",
       "title": "Show working mine sprites beside their explanations",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -960,7 +290,7 @@
     {
       "id": "ONO-087",
       "title": "Reuse House portraits and chapter illustrations",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -983,990 +313,13 @@
       ],
       "packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md",
       "feature_packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md"
-    },
-    {
-      "id": "ONO-098",
-      "title": "Price repeat lending from the last signed accounts",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "lending",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-lending",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/trade.c",
-        "mine/campaign/finance.c",
-        "mine/campaign/council.c",
-        "mine/campaign/balance_test.c",
-        "mine/campaign/lending_test.inc",
-        "mine/campaign/lending_test.py",
-        "acceptance/undertaking-campaign/lending/"
-      ],
-      "packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md",
-      "feature_packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md"
-    },
-    {
-      "id": "ONO-099",
-      "title": "Show the true cost and return to the corrected order",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "receipts",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-receipts",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/land.c",
-        "mine/campaign/estates.c",
-        "mine/campaign/navigation.c",
-        "mine/campaign/borough.c",
-        "mine/campaign/conclusion.c",
-        "mine/campaign/desk.c",
-        "mine/campaign/return_test.py",
-        "mine/campaign/risk_test.py",
-        "mine/house/screen.c",
-        "mine/src/book.c",
-        "acceptance/undertaking-campaign/receipts/"
-      ],
-      "packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md",
-      "feature_packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md"
-    },
-    {
-      "id": "ONO-100",
-      "title": "Carry a signed campaign between playtest builds",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "transfer",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-transfer",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/transfer/",
-        "acceptance/undertaking-campaign/transfer/"
-      ],
-      "packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md",
-      "feature_packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md"
-    },
-    {
-      "id": "ONO-101",
-      "title": "Let the first shift run before the drum bursts",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "mishap",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-mishap",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/",
-        "mine/src/sim.c",
-        "mine/campaign/opening_test.inc",
-        "mine/campaign/mishap_test.py",
-        "acceptance/undertaking-campaign/mishap/"
-      ],
-      "packet_path": "FEATURES/ONO-101-let-the-first-shift-run-before-the-drum-bursts.md",
-      "feature_packet_path": "FEATURES/ONO-101-let-the-first-shift-run-before-the-drum-bursts.md"
-    },
-    {
-      "id": "ONO-102",
-      "title": "Turn the pages of the House ledgers",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "pages",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-pages",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/navigation.c",
-        "mine/campaign/album.h",
-        "mine/campaign/type.h",
-        "mine/campaign/pages_test.py",
-        "acceptance/undertaking-campaign/pages/"
-      ],
-      "packet_path": "FEATURES/ONO-102-turn-the-pages-of-the-house-ledgers.md",
-      "feature_packet_path": "FEATURES/ONO-102-turn-the-pages-of-the-house-ledgers.md"
-    },
-    {
-      "id": "ONO-103",
-      "title": "Define the goods and the currencies of power",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "primer",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-primer",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/primer.c",
-        "mine/campaign/primer.h",
-        "acceptance/undertaking-campaign/primer/"
-      ],
-      "packet_path": "FEATURES/ONO-103-define-the-goods-and-the-currencies-of-power.md",
-      "feature_packet_path": "FEATURES/ONO-103-define-the-goods-and-the-currencies-of-power.md"
-    },
-    {
-      "id": "ONO-104",
-      "title": "Trace the seven goods through a living machine",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "foundry",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-foundry",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/art/works.mjs",
-        "mine/campaign/display.c",
-        "mine/campaign/borough.c",
-        "acceptance/undertaking-campaign/foundry/"
-      ],
-      "packet_path": "FEATURES/ONO-104-trace-the-seven-goods-through-a-living-machine.md",
-      "feature_packet_path": "FEATURES/ONO-104-trace-the-seven-goods-through-a-living-machine.md"
-    },
-    {
-      "id": "ONO-105",
-      "title": "Install working upgrades in refinery and factory sockets",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "fittings",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-fittings",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/socket.c",
-        "mine/campaign/socket.h",
-        "mine/campaign/socket_test.c",
-        "mine/campaign/trade.c",
-        "acceptance/undertaking-campaign/fittings/"
-      ],
-      "packet_path": "FEATURES/ONO-105-install-working-upgrades-in-refinery-and-factory-sockets.md",
-      "feature_packet_path": "FEATURES/ONO-105-install-working-upgrades-in-refinery-and-factory-sockets.md"
-    },
-    {
-      "id": "ONO-106",
-      "title": "Play the workshop and credit changes to the end",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "workshop",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-workshop",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/workshop_test.py",
-        "mine/campaign/playtest.py",
-        "mine/campaign/layout_test.c",
-        "mine/campaign/qualify.py",
-        "acceptance/undertaking-campaign/workshop/"
-      ],
-      "packet_path": "FEATURES/ONO-106-play-the-workshop-and-credit-changes-to-the-end.md",
-      "feature_packet_path": "FEATURES/ONO-106-play-the-workshop-and-credit-changes-to-the-end.md"
     }
   ],
   "ready_dispatch_features": [
     {
-      "id": "ONO-058",
-      "title": "Meet officers in hand drawn animated portraits",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "portraits",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-portraits",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/art/portraits.mjs",
-        "acceptance/undertaking-campaign/portraits/"
-      ],
-      "packet_path": "FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md",
-      "feature_packet_path": "FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md"
-    },
-    {
-      "id": "ONO-059",
-      "title": "Run the campaign cartridge in the offline player",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "player",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-player",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/pack.mjs",
-        "mine/campaign/player.html",
-        "mine/campaign/player_test.py",
-        "mine/campaign/player/",
-        "acceptance/undertaking-campaign/player/"
-      ],
-      "packet_path": "FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md",
-      "feature_packet_path": "FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md"
-    },
-    {
-      "id": "ONO-060",
-      "title": "Audit campaign compatibility with the supplied Codex cartridge",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "hardware",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-hardware",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "references/undertaking/codex-cartridge.md",
-        "acceptance/undertaking-campaign/hardware/"
-      ],
-      "packet_path": "FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md",
-      "feature_packet_path": "FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md"
-    },
-    {
-      "id": "ONO-061",
-      "title": "Playtest the House from the pad and catalogue regressions",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "playtests",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-playtests",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/playtests/"
-      ],
-      "packet_path": "FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md",
-      "feature_packet_path": "FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md"
-    },
-    {
-      "id": "ONO-062",
-      "title": "Exercise the campaign cameras in motion",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "camera",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-camera",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/camera_test.py",
-        "acceptance/undertaking-campaign/camera/"
-      ],
-      "packet_path": "FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md",
-      "feature_packet_path": "FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md"
-    },
-    {
-      "id": "ONO-063",
-      "title": "Discover the territory beyond the leases",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "country",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-country",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/country.c",
-        "mine/campaign/country.h",
-        "mine/campaign/country_test.c",
-        "acceptance/undertaking-campaign/country/"
-      ],
-      "packet_path": "FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md",
-      "feature_packet_path": "FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md"
-    },
-    {
-      "id": "ONO-064",
-      "title": "Reduce detailed camera latency during a shift",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "motion",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-motion",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/zoom_render.c",
-        "mine/src/render.c",
-        "mine/campaign/mine/elevation.inc",
-        "mine/src/hal.c",
-        "acceptance/undertaking-campaign/motion/"
-      ],
-      "packet_path": "FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md",
-      "feature_packet_path": "FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md"
-    },
-    {
-      "id": "ONO-065",
-      "title": "Score the frontier and the awakening on the Chromatic",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "score",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-score",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/score.c",
-        "mine/campaign/score.h",
-        "mine/campaign/audio_test.py",
-        "acceptance/undertaking-campaign/score/"
-      ],
-      "packet_path": "FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md",
-      "feature_packet_path": "FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md"
-    },
-    {
-      "id": "ONO-066",
-      "title": "Measure agency and solvency across economic strategies",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/balance_test.c",
-        "mine/campaign/balance_report.py",
-        "acceptance/undertaking-campaign/balance/"
-      ],
-      "packet_path": "FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md",
-      "feature_packet_path": "FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md"
-    },
-    {
-      "id": "ONO-067",
-      "title": "Keep three mature mines in the cartridge journal",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "journal",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-journal",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/journal.c",
-        "mine/campaign/journal_test.c",
-        "acceptance/undertaking-campaign/journal/"
-      ],
-      "packet_path": "FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md",
-      "feature_packet_path": "FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md"
-    },
-    {
-      "id": "ONO-068",
-      "title": "Play a working mine down to bedrock",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "deep",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-deep",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/deep_test.py",
-        "acceptance/undertaking-campaign/deep/"
-      ],
-      "packet_path": "FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md",
-      "feature_packet_path": "FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md"
-    },
-    {
-      "id": "ONO-069",
-      "title": "Show the playtests in an offline screenshot album",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "album",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-album",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/player/album.mjs",
-        "mine/campaign/player/album.html",
-        "acceptance/undertaking-campaign/album/"
-      ],
-      "packet_path": "FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md",
-      "feature_packet_path": "FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md"
-    },
-    {
-      "id": "ONO-070",
-      "title": "Let the Sleeper collect on the decisions of the House",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "endings",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-endings",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/conclusion.c",
-        "mine/campaign/conclusion_test.inc",
-        "acceptance/undertaking-campaign/endings/"
-      ],
-      "packet_path": "FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md",
-      "feature_packet_path": "FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md"
-    },
-    {
-      "id": "ONO-071",
-      "title": "Keep mine objects at full scale in the detailed view",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "sprites",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-sprites",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/mine/actors.mjs",
-        "mine/campaign/sprite_test.py",
-        "mine/campaign/actors.c",
-        "acceptance/undertaking-campaign/sprites/"
-      ],
-      "packet_path": "FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md",
-      "feature_packet_path": "FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md"
-    },
-    {
-      "id": "ONO-072",
-      "title": "Give the three mine districts different light",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "weather",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-weather",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/mine/weather.mjs",
-        "mine/campaign/weather_test.py",
-        "acceptance/undertaking-campaign/weather/"
-      ],
-      "packet_path": "FEATURES/ONO-072-give-the-three-mine-districts-different-light.md",
-      "feature_packet_path": "FEATURES/ONO-072-give-the-three-mine-districts-different-light.md"
-    },
-    {
-      "id": "ONO-073",
-      "title": "Operate an automated ward from the House",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "industry",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-industry",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/industrial_test.py",
-        "acceptance/undertaking-campaign/industry/"
-      ],
-      "packet_path": "FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md",
-      "feature_packet_path": "FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md"
-    },
-    {
-      "id": "ONO-074",
-      "title": "Play the working shaft on a second CGB core",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "secondcore",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-secondcore",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/hardware/",
-        "acceptance/undertaking-campaign/secondcore/"
-      ],
-      "packet_path": "FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md",
-      "feature_packet_path": "FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md"
-    },
-    {
-      "id": "ONO-075",
-      "title": "Teach the return to the House at the broken lift",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "opening",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-opening",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/screen.c",
-        "mine/src/ui.c",
-        "acceptance/undertaking-campaign/opening/"
-      ],
-      "packet_path": "FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md",
-      "feature_packet_path": "FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md"
-    },
-    {
-      "id": "ONO-076",
-      "title": "Enforce a repeat theft and contest the writ",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "risk",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-risk",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/risk_test.py",
-        "mine/campaign/council.c",
-        "mine/campaign/finance.c",
-        "acceptance/undertaking-campaign/risk/"
-      ],
-      "packet_path": "FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md",
-      "feature_packet_path": "FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md"
-    },
-    {
-      "id": "ONO-077",
-      "title": "Watch the deep shift run at full scale",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "motion",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-motion",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/reel.py",
-        "acceptance/undertaking-campaign/motion/"
-      ],
-      "packet_path": "FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md",
-      "feature_packet_path": "FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md"
-    },
-    {
-      "id": "ONO-078",
-      "title": "Balance away shifts against shifts at the pit",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "settlement",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-settlement",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/settlement_test.c",
-        "acceptance/undertaking-campaign/settlement/"
-      ],
-      "packet_path": "FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md",
-      "feature_packet_path": "FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md"
-    },
-    {
-      "id": "ONO-079",
-      "title": "Keep the shaft visible while loaded freight moves",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "continuity",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-continuity",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/hal.c",
-        "mine/src/zoom_render.c",
-        "mine/campaign/continuity_test.py",
-        "acceptance/undertaking-campaign/continuity/"
-      ],
-      "packet_path": "FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md",
-      "feature_packet_path": "FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md"
-    },
-    {
-      "id": "ONO-080",
-      "title": "Preserve the previous journal on a missed write",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "recovery",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-recovery",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/journal.c",
-        "acceptance/undertaking-campaign/recovery/"
-      ],
-      "packet_path": "FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md",
-      "feature_packet_path": "FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md"
-    },
-    {
-      "id": "ONO-081",
-      "title": "Mark long journeys and changes of scale in the world",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "crossing",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-crossing",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/transfer.c",
-        "mine/campaign/crossing.inc",
-        "mine/src/hal.c",
-        "mine/campaign/display.c",
-        "mine/campaign/navigation.c",
-        "acceptance/undertaking-campaign/crossing/"
-      ],
-      "packet_path": "FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md",
-      "feature_packet_path": "FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md"
-    },
-    {
-      "id": "ONO-082",
-      "title": "Switch mine scale with the two face buttons",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "shortcut",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-shortcut",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/src/game.c",
-        "mine/src/ui.c",
-        "mine/src/zoom_controls.c",
-        "mine/campaign/chord_test.py",
-        "mine/campaign/player.html",
-        "mine/campaign/player_test.py",
-        "acceptance/undertaking-campaign/shortcut/"
-      ],
-      "packet_path": "FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md",
-      "feature_packet_path": "FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md"
-    },
-    {
       "id": "ONO-083",
       "title": "Index the Codex by subject and by name",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -1994,7 +347,7 @@
     {
       "id": "ONO-084",
       "title": "Navigate articles and return to the selected line",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2021,7 +374,7 @@
     {
       "id": "ONO-085",
       "title": "Set a consistent illustrated page at native size",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2049,7 +402,7 @@
     {
       "id": "ONO-086",
       "title": "Show working mine sprites beside their explanations",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2076,7 +429,7 @@
     {
       "id": "ONO-087",
       "title": "Reuse House portraits and chapter illustrations",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2099,278 +452,6 @@
       ],
       "packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md",
       "feature_packet_path": "FEATURES/ONO-087-reuse-house-portraits-and-chapter-illustrations.md"
-    },
-    {
-      "id": "ONO-098",
-      "title": "Price repeat lending from the last signed accounts",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "lending",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-lending",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/trade.c",
-        "mine/campaign/finance.c",
-        "mine/campaign/council.c",
-        "mine/campaign/balance_test.c",
-        "mine/campaign/lending_test.inc",
-        "mine/campaign/lending_test.py",
-        "acceptance/undertaking-campaign/lending/"
-      ],
-      "packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md",
-      "feature_packet_path": "FEATURES/ONO-098-price-repeat-lending-from-the-last-signed-accounts.md"
-    },
-    {
-      "id": "ONO-099",
-      "title": "Show the true cost and return to the corrected order",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "receipts",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-receipts",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/land.c",
-        "mine/campaign/estates.c",
-        "mine/campaign/navigation.c",
-        "mine/campaign/borough.c",
-        "mine/campaign/conclusion.c",
-        "mine/campaign/desk.c",
-        "mine/campaign/return_test.py",
-        "mine/campaign/risk_test.py",
-        "mine/house/screen.c",
-        "mine/src/book.c",
-        "acceptance/undertaking-campaign/receipts/"
-      ],
-      "packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md",
-      "feature_packet_path": "FEATURES/ONO-099-show-the-true-cost-and-return-to-the-corrected-order.md"
-    },
-    {
-      "id": "ONO-100",
-      "title": "Carry a signed campaign between playtest builds",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "transfer",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-transfer",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-campaign/transfer/",
-        "acceptance/undertaking-campaign/transfer/"
-      ],
-      "packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md",
-      "feature_packet_path": "FEATURES/ONO-100-carry-a-signed-campaign-between-playtest-builds.md"
-    },
-    {
-      "id": "ONO-101",
-      "title": "Let the first shift run before the drum bursts",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "mishap",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-mishap",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/house/",
-        "mine/src/sim.c",
-        "mine/campaign/opening_test.inc",
-        "mine/campaign/mishap_test.py",
-        "acceptance/undertaking-campaign/mishap/"
-      ],
-      "packet_path": "FEATURES/ONO-101-let-the-first-shift-run-before-the-drum-bursts.md",
-      "feature_packet_path": "FEATURES/ONO-101-let-the-first-shift-run-before-the-drum-bursts.md"
-    },
-    {
-      "id": "ONO-102",
-      "title": "Turn the pages of the House ledgers",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "pages",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-pages",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/navigation.c",
-        "mine/campaign/album.h",
-        "mine/campaign/type.h",
-        "mine/campaign/pages_test.py",
-        "acceptance/undertaking-campaign/pages/"
-      ],
-      "packet_path": "FEATURES/ONO-102-turn-the-pages-of-the-house-ledgers.md",
-      "feature_packet_path": "FEATURES/ONO-102-turn-the-pages-of-the-house-ledgers.md"
-    },
-    {
-      "id": "ONO-103",
-      "title": "Define the goods and the currencies of power",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "primer",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-primer",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/primer.c",
-        "mine/campaign/primer.h",
-        "acceptance/undertaking-campaign/primer/"
-      ],
-      "packet_path": "FEATURES/ONO-103-define-the-goods-and-the-currencies-of-power.md",
-      "feature_packet_path": "FEATURES/ONO-103-define-the-goods-and-the-currencies-of-power.md"
-    },
-    {
-      "id": "ONO-104",
-      "title": "Trace the seven goods through a living machine",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "foundry",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-foundry",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/art/works.mjs",
-        "mine/campaign/display.c",
-        "mine/campaign/borough.c",
-        "acceptance/undertaking-campaign/foundry/"
-      ],
-      "packet_path": "FEATURES/ONO-104-trace-the-seven-goods-through-a-living-machine.md",
-      "feature_packet_path": "FEATURES/ONO-104-trace-the-seven-goods-through-a-living-machine.md"
-    },
-    {
-      "id": "ONO-105",
-      "title": "Install working upgrades in refinery and factory sockets",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "fittings",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-fittings",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/socket.c",
-        "mine/campaign/socket.h",
-        "mine/campaign/socket_test.c",
-        "mine/campaign/trade.c",
-        "acceptance/undertaking-campaign/fittings/"
-      ],
-      "packet_path": "FEATURES/ONO-105-install-working-upgrades-in-refinery-and-factory-sockets.md",
-      "feature_packet_path": "FEATURES/ONO-105-install-working-upgrades-in-refinery-and-factory-sockets.md"
-    },
-    {
-      "id": "ONO-106",
-      "title": "Play the workshop and credit changes to the end",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "workshop",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-056"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "campaign-workshop",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/campaign/workshop_test.py",
-        "mine/campaign/playtest.py",
-        "mine/campaign/layout_test.c",
-        "mine/campaign/qualify.py",
-        "acceptance/undertaking-campaign/workshop/"
-      ],
-      "packet_path": "FEATURES/ONO-106-play-the-workshop-and-credit-changes-to-the-end.md",
-      "feature_packet_path": "FEATURES/ONO-106-play-the-workshop-and-credit-changes-to-the-end.md"
     }
   ],
   "blocked_features": [
@@ -2498,145 +579,9 @@
       "feature_packet_path": "FEATURES/NOTESPIKE-SEED-005-populate-reference-corpus.md"
     },
     {
-      "id": "ONO-057",
-      "title": "Carry the House from the first lease to the Sleeper",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "integration",
-      "satisfies_gates": [
-        "UNDERTAKING-CAMPAIGN"
-      ],
-      "depends_on": [
-        "ONO-056",
-        "ONO-058",
-        "ONO-059",
-        "ONO-060",
-        "ONO-061",
-        "ONO-062",
-        "ONO-063",
-        "ONO-064",
-        "ONO-065",
-        "ONO-066",
-        "ONO-067",
-        "ONO-068",
-        "ONO-069",
-        "ONO-070",
-        "ONO-071",
-        "ONO-072",
-        "ONO-073",
-        "ONO-074",
-        "ONO-075",
-        "ONO-076",
-        "ONO-077",
-        "ONO-078",
-        "ONO-079",
-        "ONO-080",
-        "ONO-081",
-        "ONO-082",
-        "ONO-098",
-        "ONO-099",
-        "ONO-100",
-        "ONO-101",
-        "ONO-102",
-        "ONO-103",
-        "ONO-104",
-        "ONO-105",
-        "ONO-106"
-      ],
-      "incomplete_dependencies": [
-        "ONO-058",
-        "ONO-059",
-        "ONO-060",
-        "ONO-061",
-        "ONO-062",
-        "ONO-063",
-        "ONO-064",
-        "ONO-065",
-        "ONO-066",
-        "ONO-067",
-        "ONO-068",
-        "ONO-069",
-        "ONO-070",
-        "ONO-071",
-        "ONO-072",
-        "ONO-073",
-        "ONO-074",
-        "ONO-075",
-        "ONO-076",
-        "ONO-077",
-        "ONO-078",
-        "ONO-079",
-        "ONO-080",
-        "ONO-081",
-        "ONO-082",
-        "ONO-098",
-        "ONO-099",
-        "ONO-100",
-        "ONO-101",
-        "ONO-102",
-        "ONO-103",
-        "ONO-104",
-        "ONO-105",
-        "ONO-106"
-      ],
-      "missing_dependencies": [
-        "ONO-058",
-        "ONO-059",
-        "ONO-060",
-        "ONO-061",
-        "ONO-062",
-        "ONO-063",
-        "ONO-064",
-        "ONO-065",
-        "ONO-066",
-        "ONO-067",
-        "ONO-068",
-        "ONO-069",
-        "ONO-070",
-        "ONO-071",
-        "ONO-072",
-        "ONO-073",
-        "ONO-074",
-        "ONO-075",
-        "ONO-076",
-        "ONO-077",
-        "ONO-078",
-        "ONO-079",
-        "ONO-080",
-        "ONO-081",
-        "ONO-082",
-        "ONO-098",
-        "ONO-099",
-        "ONO-100",
-        "ONO-101",
-        "ONO-102",
-        "ONO-103",
-        "ONO-104",
-        "ONO-105",
-        "ONO-106"
-      ],
-      "owner_surface": "mine-cartridge",
-      "delegation_class": "manual",
-      "parallel_safe": false,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "mine/",
-        "acceptance/undertaking-campaign/",
-        "PRD.md",
-        "ARCHITECTURE.md",
-        "FEATURE_DECOMPOSITION.md"
-      ],
-      "packet_path": "FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md",
-      "feature_packet_path": "FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md"
-    },
-    {
       "id": "ONO-088",
       "title": "Explain the gauges and troubleshoot a working pit",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2667,7 +612,7 @@
     {
       "id": "ONO-089",
       "title": "Trace an absent holding from order to dispatch",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2698,7 +643,7 @@
     {
       "id": "ONO-090",
       "title": "Connect credit and refining to the city economy",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2729,7 +674,7 @@
     {
       "id": "ONO-091",
       "title": "Reveal the mountain without spoiling the deed",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2760,7 +705,7 @@
     {
       "id": "ONO-092",
       "title": "Compile and check the linked reference book",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2794,7 +739,7 @@
     {
       "id": "ONO-093",
       "title": "Draw the linked book on the cartridge",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2838,7 +783,7 @@
     {
       "id": "ONO-094",
       "title": "Open the same book from the title mine and House",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2876,7 +821,7 @@
     {
       "id": "ONO-095",
       "title": "Read every article from the Game Boy pad",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2921,7 +866,7 @@
     {
       "id": "ONO-096",
       "title": "Qualify and package the illustrated Codex",
-      "status": "planned",
+      "status": "in_progress",
       "priority": "P1",
       "program": "project-ono-sendai",
       "pillar": "undertaking-codex",
@@ -2934,11 +879,9 @@
         "ONO-095"
       ],
       "incomplete_dependencies": [
-        "ONO-057",
         "ONO-095"
       ],
       "missing_dependencies": [
-        "ONO-057",
         "ONO-095"
       ],
       "owner_surface": "codex-integration",
@@ -2989,49 +932,11 @@
   "proposal_features": [],
   "parallel_batches": [
     [
-      "ONO-058",
-      "ONO-059",
-      "ONO-060",
-      "ONO-061",
-      "ONO-062",
-      "ONO-063",
-      "ONO-064",
-      "ONO-065",
-      "ONO-066",
-      "ONO-067",
-      "ONO-068",
-      "ONO-069",
-      "ONO-070",
-      "ONO-071",
-      "ONO-072",
-      "ONO-073",
-      "ONO-075",
-      "ONO-076",
-      "ONO-078",
       "ONO-083",
       "ONO-084",
       "ONO-085",
       "ONO-086",
-      "ONO-087",
-      "ONO-100",
-      "ONO-101",
-      "ONO-102",
-      "ONO-103",
-      "ONO-104",
-      "ONO-105",
-      "ONO-106"
-    ],
-    [
-      "ONO-074",
-      "ONO-077",
-      "ONO-079",
-      "ONO-080",
-      "ONO-082",
-      "ONO-098",
-      "ONO-099"
-    ],
-    [
-      "ONO-081"
+      "ONO-087"
     ]
   ],
   "warnings": []

@@ -1,6 +1,6 @@
 # ONO-090 Connect credit and refining to the city economy
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

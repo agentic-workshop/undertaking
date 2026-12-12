@@ -1,6 +1,6 @@
 # ONO-075 Teach the return to the House at the broken lift
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Inspect native contract and repair captures and verify the original cartridges r
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/opening/ONO-075.json

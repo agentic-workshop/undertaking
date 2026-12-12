@@ -1,0 +1,22 @@
+{
+  "feature": "ONO-065",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/score/score.json",
+    "mine/campaign/score.c",
+    "mine/campaign/audio_test.py"
+  ],
+  "observations": [
+    "Six Tolls for Saint Orra uses two pulse voices, wave bass and noise. Ten 48 kHz PyBoy excerpts cover the title, first ride, accident, credit, mine, House, streets, awakening and a loss and a victory.",
+    "Each excerpt used all four channels. Per-side peaks ranged from 7 to 17 on the recorded unsigned 0–60 scale. The first note measured 588 Hz and the cursor sounded for four frames.",
+    "The guide had 60 silent frames after the title decay. Muting through menus and field held the peak at zero for 428 frames. Restoring sound produced a peak of 16. The ending check recorded 120 silent frames after the cadence."
+  ],
+  "limitations": [
+    "The archive records numerical levels and a medley digest. Emulator levels do not establish the handheld speaker's loudness, balance or fidelity."
+  ]
+}

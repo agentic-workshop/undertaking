@@ -1,0 +1,24 @@
+{
+  "feature": "ONO-060",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/boot.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/sameboy.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/report.json",
+    "references/undertaking/codex-cartridge.md",
+    "acceptance/undertaking-campaign/hardware/README.md"
+  ],
+  "observations": [
+    "Both CGB images are 1,048,576 bytes. Header bytes at $0147 through $0149 are 1B 05 02 for MBC5 with 8 KiB save RAM and 19 05 00 for the temporary image. The cartridge note cites the reported 4 MiB flash and identifies unresolved board assumptions.",
+    "The linker left 38 fixed WRAM bytes free. PyBoy tested both images with initial RAM fills 00, 10, 55 and FF. Each trial ran 900 frames.",
+    "SameBoy CGB-E reached ROM bank 63 and recorded no blocked VRAM or palette writes during the three journal routes. Only the retained-RAM case resumed on cold restart. The volatile route made zero cartridge RAM reads or writes."
+  ],
+  "limitations": [
+    "Player 01 remains open. These header, source and emulator checks cannot determine the supplied board's actual mapper, independent RAM capacity, save retention, firmware behavior or physical display timing."
+  ]
+}

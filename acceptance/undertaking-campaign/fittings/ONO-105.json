@@ -1,0 +1,22 @@
+{
+  "feature": "ONO-105",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/workshop.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/fitted/quote-7.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/fitted/eight-fittings.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/resume/restored.png"
+  ],
+  "observations": [
+    "On 51A7, eight confirmed installations on shift 69 put two fittings in each shop. House cash fell from $215 to $115. The orders used three Glass, one Tonic, three Coil and one Seal, leaving raw goods intact.",
+    "The cold journal reload preserved mask 255. Against the unfitted control on shift 70, standing Tonic rose from one unit to two and its fee fell from $1 to zero. Hand production yielded two Glass. Seal paid $10 and one leverage.",
+    "Host checks covered ownership, components, study, cash, duplicate purchases, capped stock and blocked production. All 256 masks were exercised over 2,048 hand and standing batches."
+  ],
+  "limitations": [
+    "The complete mask sweep runs in the host model. The emulator compares a fitted career with its own unfitted control and checks the signed reload."
+  ]
+}

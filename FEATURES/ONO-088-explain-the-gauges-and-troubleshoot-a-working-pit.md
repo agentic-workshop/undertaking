@@ -1,6 +1,6 @@
 # ONO-088 Explain the gauges and troubleshoot a working pit
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

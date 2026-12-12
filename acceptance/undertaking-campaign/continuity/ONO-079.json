@@ -1,0 +1,135 @@
+{
+  "feature": "ONO-079",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/continuity/continuity.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/pad.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/reproduction.json",
+    "mine/campaign/continuity_test.py",
+    "acceptance/undertaking-campaign/motion/frames.json",
+    "acceptance/undertaking-campaign/motion/west.gif",
+    "acceptance/undertaking-campaign/motion/gem-hoist.gif",
+    "acceptance/undertaking-campaign/motion/gem-crane.gif"
+  ],
+  "observations": [
+    "The 2,208-input cold replay matched 31 native LCDs. The east and west galleries, impact at depth 56, loaded hoist and surface crane each ran 480 further frames with the controls released.",
+    "Across those 2,400 frames and 345,600 scanlines, no field went flat, no new solid row appeared and every anchor showed movement. The minimum field palette was 17 colours. Objects peaked at 22 per frame and six per scanline.",
+    "The additional held-direction replay below matched each original PNG and state hash before moving. Its 2,400 frames had zero flat fields, hidden maps or split scrolls, with a peak of eight objects per scanline."
+  ],
+  "limitations": [
+    "Each continuation branches from a verified state reached by the pad. Only the stationary views require each detailed row and the reticle to remain in the original position."
+  ],
+  "held_direction": {
+    "method": "In PyBoy 2.9.0 with sound disabled, replay deep/pad.json from cold boot up to each frame, withholding any input at that frame. Load an in-memory copy and hold the listed direction for 480 frames. Hash the successive native 160×144 RGBA buffers. Count fields with at most three colours, unexpected LCDC or window position, and unequal scroll settings between rows. Count 8×8 objects even when clipped horizontally.",
+    "frames_per_anchor": 480,
+    "frames": 2400,
+    "scanlines": 345600,
+    "anchors": {
+      "east": {
+        "frame": 8023,
+        "direction": "left",
+        "reticle_from": [
+          13,
+          8
+        ],
+        "reticle_to": [
+          0,
+          8
+        ],
+        "scroll_positions": 11,
+        "min_field_colors": 16,
+        "flat_fields": 0,
+        "hidden_fields": 0,
+        "split_scrolls": 0,
+        "peak_sprites": 4,
+        "peak_per_line": 2,
+        "rgba_sha256": "7d1d052d1fe3fea49b295d4068a5ada88ce785458df2c279feee1758b822bb95"
+      },
+      "west": {
+        "frame": 8109,
+        "direction": "right",
+        "reticle_from": [
+          7,
+          8
+        ],
+        "reticle_to": [
+          19,
+          8
+        ],
+        "scroll_positions": 11,
+        "min_field_colors": 19,
+        "flat_fields": 0,
+        "hidden_fields": 0,
+        "split_scrolls": 0,
+        "peak_sprites": 4,
+        "peak_per_line": 2,
+        "rgba_sha256": "a90afb92d6efbabb698206a18501b4009eb352087811742880816dfc1bdeb2a1"
+      },
+      "impact": {
+        "frame": 26649,
+        "direction": "up",
+        "reticle_from": [
+          9,
+          57
+        ],
+        "reticle_to": [
+          9,
+          4
+        ],
+        "scroll_positions": 32,
+        "min_field_colors": 10,
+        "flat_fields": 0,
+        "hidden_fields": 0,
+        "split_scrolls": 0,
+        "peak_sprites": 22,
+        "peak_per_line": 8,
+        "rgba_sha256": "5081515d38d900fd2cab0f79debba24de25339a9916e0ac5ec243f968fe91a69"
+      },
+      "gem-hoist": {
+        "frame": 35045,
+        "direction": "up",
+        "reticle_from": [
+          10,
+          51
+        ],
+        "reticle_to": [
+          10,
+          0
+        ],
+        "scroll_positions": 32,
+        "min_field_colors": 9,
+        "flat_fields": 0,
+        "hidden_fields": 0,
+        "split_scrolls": 0,
+        "peak_sprites": 4,
+        "peak_per_line": 2,
+        "rgba_sha256": "a8fe6e9116cc4f17c230443da349d0f52fe25145f421b6b4d414553f3908ccfe"
+      },
+      "gem-crane": {
+        "frame": 36199,
+        "direction": "down",
+        "reticle_from": [
+          12,
+          4
+        ],
+        "reticle_to": [
+          12,
+          56
+        ],
+        "scroll_positions": 32,
+        "min_field_colors": 9,
+        "flat_fields": 0,
+        "hidden_fields": 0,
+        "split_scrolls": 0,
+        "peak_sprites": 4,
+        "peak_per_line": 2,
+        "rgba_sha256": "e63b0db0db0b73b3a0f43cc1f6ac51ed7a811f2cb0d69c2912942617d4f420e5"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # ONO-071 Keep mine objects at full scale in the detailed view
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Replay the reported scene at depth twelve plus denser and sparse layouts. Inspec
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/sprites/ONO-071.json

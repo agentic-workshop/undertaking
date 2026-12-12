@@ -1,0 +1,47 @@
+{
+  "feature": "ONO-058",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/portraits/portraits.json",
+    "mine/campaign/art/portraits.mjs",
+    "mine/campaign/art/export.mjs",
+    "mine/campaign/survey.c",
+    "mine/campaign/directory.c",
+    "mine/campaign/portrait_test.py"
+  ],
+  "observations": [
+    "I replayed the interviews on deeds 51A7 and CAFE and reproduced the recorded runs. At native size the six new sitters have distinct outlines, including a hearing trumpet, goggles, a bird, wire spectacles, gold rings and a peaked cap.",
+    "Each new 160 × 80 portrait showed four distinct states across rest, voice, glint and blink. Inez showed three. Each face’s palette data, pattern stream, map, attributes and patch table matched the cartridge bytes.",
+    "Each roster has Inez and five officers. The five names advance by five modulo twelve. Reducing their indices modulo six visits five different portraits for every possible starting offset. I checked all twelve offsets."
+  ],
+  "limitations": [
+    "The roster proof covers all starting offsets. The visual replay used two deeds."
+  ],
+  "face_0_to_5": {
+    "patterns": [
+      209,
+      214,
+      207,
+      214,
+      213,
+      217
+    ],
+    "pattern_limit": 256,
+    "patches": [
+      19,
+      18,
+      10,
+      16,
+      17,
+      18
+    ],
+    "patch_limit": 24,
+    "palettes": 8,
+    "pens_per_palette": 4
+  }
+}

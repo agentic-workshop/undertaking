@@ -1,6 +1,6 @@
 # ONO-099 Show the true cost and return to the corrected order
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -49,4 +49,4 @@ Reproduce the stale rejection under a hearing deadline and after recruiting. Ver
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/receipts/ONO-099.json

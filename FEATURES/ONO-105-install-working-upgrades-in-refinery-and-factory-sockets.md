@@ -1,6 +1,6 @@
 # ONO-105 Install working upgrades in refinery and factory sockets
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Verify price, inventory, study and ownership safeguards, capped output, standing
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/fittings/ONO-105.json

@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-063",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/country-replay/country.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/opening.json",
+    "mine/campaign/country_test.c",
+    "mine/campaign/country.c",
+    "acceptance/undertaking-campaign/country/country_replay.py"
+  ],
+  "observations": [
+    "The host survey enumerated all 65,536 deeds and found 27 distinct wild sites per deed. The host checked public surveys, eight private terms, capped rewards, fees, saved flags and refusal of spent sites.",
+    "On deed 0000 the pad visited 27 distinct encounters in nine inquiries. Each showed at least two choices. Nineteen public filings and eight private deals each cost one shift. All 27 omens differed.",
+    "A restart after visit five preserved public and private decisions, the receipt and the refusal to repeat an investigation. The opening model recorded no unfunded reopenings in 524,288 trials."
+  ],
+  "limitations": [
+    "The full map replay uses seed zero. The all-seed checks cover generation and reopening separately. They do not guarantee the outcome of every sequence of private deals."
+  ]
+}

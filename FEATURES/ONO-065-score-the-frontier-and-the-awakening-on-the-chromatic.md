@@ -1,6 +1,6 @@
 # ONO-065 Score the frontier and the awakening on the Chromatic
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Measure finite envelopes and levels from actual emulator audio and check the men
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/score/ONO-065.json

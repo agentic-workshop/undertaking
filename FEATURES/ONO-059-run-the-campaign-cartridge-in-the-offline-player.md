@@ -1,6 +1,6 @@
 # ONO-059 Run the campaign cartridge in the offline player
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Verify the embedded byte hash, offline play, entry, navigation and journal recov
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/player/ONO-059.json

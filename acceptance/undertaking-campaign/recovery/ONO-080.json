@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-080",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/recovery/recovery.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/sameboy.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "mine/campaign/journal.c",
+    "mine/campaign/journal_test.c",
+    "acceptance/undertaking-campaign/recovery/recovery.py"
+  ],
+  "observations": [
+    "The writer compares House, pit and sparse terrain bytes with SRAM, verifies the header and validates the completed slot. In SameBoy 1.0.5 CGB-E a successful second save restored shift six, $76 and 28 ore under the drill.",
+    "Blocking a single write to cash, terrain mask, ore or ownership produced “Could not verify save.” each time. The first slot retained its hash. All four cold restarts restored the same shift-three state with $52 and 37 ore.",
+    "With RAM unavailable, the battery image offered a temporary bookmark and cold boot returned to a new deed. The host also tested 3,449 torn-write prefixes, 27,600 single-bit errors and 15 malformed records with matching checksums."
+  ],
+  "limitations": [
+    "The four missed writes were injected in the second slot on an emulator. Physical flash behaviour, power interruption and battery retention remain untested."
+  ]
+}

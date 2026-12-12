@@ -1,0 +1,557 @@
+[
+  {
+    "rom_sha256": "c7f4b30f2632426206abe04b1568a8f18751a46d017f1d70fe9c12c51b46bd21",
+    "symbols_sha256": "69ff72d618d892e1081f0e27ff7ab5ea826bf25ca3f7d9eb0688fb8549f8249c",
+    "probe_sha256": "2b6ce905e280cfb07de928fdf73340588eff8a1823437bd18a80b82cf561b504",
+    "pyboy": "2.9.0",
+    "seed": "51A7",
+    "loan": 2,
+    "comparison": {
+      "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+      "pause_and_cancel_unchanged": true,
+      "order": "Boiler at (12,4), $22",
+      "order_tick": 30,
+      "before_order_sha256": "2cf0e5164d519bc2dabe4698cbb06fb9d8879965bc3def988241b306d1624a30",
+      "matched_ticks": 124,
+      "first": 31,
+      "last": 154,
+      "trace_sha256": "29c0de34cb9ca6099ba81773fb6082098cdd497cb5e6847c9bb3d4397430aa76"
+    },
+    "qualification_sha256": "5e1754b9d02b1c2a466e4f0f3ddadc51d69c34e35a4347dd29496cd62d993738",
+    "three_x": {
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 19,
+        "worst": 20
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 4
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 9,
+        "worst": 11
+      },
+      "peak": {
+        "sprites": 38,
+        "sprites_per_line": 9,
+        "visible_bg_slots": 261,
+        "pinned_bg_slots": 290,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 35
+      },
+      "sampled_stack_margin": 605,
+      "ordinary_min_field_colors": 6,
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 4797,
+        "hud_decoded": 2388,
+        "transition_frames": 52,
+        "transition_uniform": 43,
+        "transition_alternate": 43,
+        "settled_3x": 2225,
+        "cache_frames": 2225,
+        "bg_checks": 406837,
+        "obj_checks": 48960,
+        "reticles": 2226,
+        "window_pixel_checks": 38400,
+        "motion_frames": 2262,
+        "steps": 245,
+        "diagonal_pans": 18,
+        "x_wraps": 6,
+        "y_wraps": 10,
+        "settled_1x": 3
+      },
+      "logs": {
+        "pad.csv": "72fb86385d355f2712d1a0d0720b20451f99586f567e1cc22741f858cf4e6cbe",
+        "positions.csv": "975125a41a3a3571c01f75b0e0a8b8d6c59b2ff7f7a459ec468966da8b07a02e",
+        "taps.csv": "0ef30e23edd89b2463844a33e7494db4e564f743ff44a1099c10ec3c6f4be1d6",
+        "simulation.csv": "01c078951994ab805ce95c24288e4fbf074b5f007ecac920c023632bcb597dd0"
+      }
+    },
+    "first_entry": {
+      "frame": 929,
+      "site": [
+        10,
+        4
+      ],
+      "to_scale": 3,
+      "settled": 24,
+      "uniform": 21
+    },
+    "loaded_cart_entry": {
+      "frame": 2002,
+      "site": [
+        8,
+        8
+      ],
+      "to_scale": 3,
+      "settled": 20,
+      "uniform": 17
+    },
+    "pan_tap": {
+      "frame": "3853",
+      "button": "left",
+      "column": "10",
+      "row": "0",
+      "pan": "1",
+      "first_ink": "3",
+      "destination": "11"
+    },
+    "matched_png": [
+      "headframe",
+      "pause",
+      "quote",
+      "boiler",
+      "gallery",
+      "loaded-cart",
+      "loaded-lift",
+      "sold",
+      "west"
+    ],
+    "columns": {
+      "lens": [
+        {
+          "frame": 929,
+          "scxy": [
+            0,
+            0
+          ],
+          "rgba_sha256": "bd9e15cb82acaca19444efc5abab99bda88ff57fcba259d83dc08b1ab1d9d097"
+        },
+        {
+          "frame": 937,
+          "scxy": [
+            0,
+            16
+          ],
+          "rgba_sha256": "9000b9752f8c63d70d6acc1e4b6ec1b80424c92172aeb252587686cfb13688dc"
+        },
+        {
+          "frame": 949,
+          "scxy": [
+            0,
+            16
+          ],
+          "rgba_sha256": "9000b9752f8c63d70d6acc1e4b6ec1b80424c92172aeb252587686cfb13688dc"
+        },
+        {
+          "frame": 954,
+          "scxy": [
+            168,
+            0
+          ],
+          "rgba_sha256": "d11e04be9581ecb9fea0e8de6dc8fab4186f9d4f729e947c926f08ea2d9945b2"
+        }
+      ],
+      "pan": [
+        {
+          "frame": 3853,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "8dd6df8093c07971de937418233af7f48fb12fed184cadd34df1e15e8b27c3b0"
+        },
+        {
+          "frame": 3856,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "51ea07aec5f443600a093ddb70bfe96baaaf00fab56d78dfdce39efa2ee2181d"
+        },
+        {
+          "frame": 3860,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "51ea07aec5f443600a093ddb70bfe96baaaf00fab56d78dfdce39efa2ee2181d"
+        },
+        {
+          "frame": 3864,
+          "scxy": [
+            240,
+            0
+          ],
+          "rgba_sha256": "b68febf58bf072a62f5a0916816c3fe712f323be41525cbba2962993764066c6"
+        }
+      ]
+    }
+  },
+  {
+    "rom_sha256": "20e9ee5d85c79a3e04184065986cd4c0bdf967b0dfa8d88a571db98b01d7c6e9",
+    "symbols_sha256": "bbf7af86237f53c575af547e4018d3e96f9d98b387669e8232748dbf349cb07e",
+    "probe_sha256": "2b6ce905e280cfb07de928fdf73340588eff8a1823437bd18a80b82cf561b504",
+    "pyboy": "2.9.0",
+    "seed": "51A7",
+    "loan": 2,
+    "comparison": {
+      "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+      "pause_and_cancel_unchanged": true,
+      "order": "Boiler at (12,4), $22",
+      "order_tick": 30,
+      "before_order_sha256": "2cf0e5164d519bc2dabe4698cbb06fb9d8879965bc3def988241b306d1624a30",
+      "matched_ticks": 124,
+      "first": 31,
+      "last": 154,
+      "trace_sha256": "29c0de34cb9ca6099ba81773fb6082098cdd497cb5e6847c9bb3d4397430aa76"
+    },
+    "qualification_sha256": "1cbb9dd2cfd646ced7195c028e9798cef1b2e79a87ef50c0429ecb9cd6d59578",
+    "three_x": {
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 18,
+        "worst": 20
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 3
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 8,
+        "worst": 8
+      },
+      "peak": {
+        "sprites": 38,
+        "sprites_per_line": 9,
+        "visible_bg_slots": 259,
+        "pinned_bg_slots": 290,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 35
+      },
+      "sampled_stack_margin": 623,
+      "ordinary_min_field_colors": 6,
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 4649,
+        "hud_decoded": 2418,
+        "transition_frames": 48,
+        "transition_uniform": 39,
+        "transition_alternate": 39,
+        "settled_3x": 2255,
+        "cache_frames": 2255,
+        "bg_checks": 410218,
+        "obj_checks": 49521,
+        "reticles": 2256,
+        "window_pixel_checks": 38400,
+        "motion_frames": 2192,
+        "steps": 245,
+        "diagonal_pans": 18,
+        "x_wraps": 6,
+        "y_wraps": 10,
+        "settled_1x": 3
+      },
+      "logs": {
+        "pad.csv": "e209b9612aceedb39766f80603497d0cfea75452433de02bf37e1ed009e3a53c",
+        "positions.csv": "b97aca4b56e63d327638ac6ae01a7f7e24afca39d98106a2c900cac5c9abb90e",
+        "taps.csv": "5623ebbc4844942bb658566a32949895ed030d7dd1fc09e507bfa7c7fa46ba4b",
+        "simulation.csv": "0855fb4d6df0e1d175c883c79bf185b22aca4ba99a63db4ebb27db315d1be4a1"
+      }
+    },
+    "first_entry": {
+      "frame": 929,
+      "site": [
+        10,
+        4
+      ],
+      "to_scale": 3,
+      "settled": 20,
+      "uniform": 17
+    },
+    "loaded_cart_entry": {
+      "frame": 2002,
+      "site": [
+        8,
+        8
+      ],
+      "to_scale": 3,
+      "settled": 18,
+      "uniform": 15
+    },
+    "pan_tap": {
+      "frame": "3754",
+      "button": "left",
+      "column": "10",
+      "row": "0",
+      "pan": "1",
+      "first_ink": "3",
+      "destination": "8"
+    },
+    "matched_png": [
+      "headframe",
+      "pause",
+      "quote",
+      "boiler",
+      "gallery",
+      "loaded-cart",
+      "loaded-lift",
+      "sold",
+      "west"
+    ],
+    "columns": {
+      "lens": [
+        {
+          "frame": 929,
+          "scxy": [
+            0,
+            0
+          ],
+          "rgba_sha256": "bd9e15cb82acaca19444efc5abab99bda88ff57fcba259d83dc08b1ab1d9d097"
+        },
+        {
+          "frame": 937,
+          "scxy": [
+            0,
+            16
+          ],
+          "rgba_sha256": "9000b9752f8c63d70d6acc1e4b6ec1b80424c92172aeb252587686cfb13688dc"
+        },
+        {
+          "frame": 949,
+          "scxy": [
+            168,
+            0
+          ],
+          "rgba_sha256": "d11e04be9581ecb9fea0e8de6dc8fab4186f9d4f729e947c926f08ea2d9945b2"
+        },
+        {
+          "frame": 950,
+          "scxy": [
+            168,
+            0
+          ],
+          "rgba_sha256": "d11e04be9581ecb9fea0e8de6dc8fab4186f9d4f729e947c926f08ea2d9945b2"
+        }
+      ],
+      "pan": [
+        {
+          "frame": 3754,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "8f511ece6534fe00ad544920fca36762407855659388440f6845204087d49682"
+        },
+        {
+          "frame": 3757,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "fd924e1262c46d48afebeb530dd991b1690f573179629d5ec754161c14743333"
+        },
+        {
+          "frame": 3761,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "fd924e1262c46d48afebeb530dd991b1690f573179629d5ec754161c14743333"
+        },
+        {
+          "frame": 3762,
+          "scxy": [
+            240,
+            0
+          ],
+          "rgba_sha256": "3ee5c91ae9f717fd2377b2e11af7eb02f615d02f340c3cb0b18fb83bed1c0c18"
+        }
+      ]
+    }
+  },
+  {
+    "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+    "symbols_sha256": "b50544a36306e4f71dc652c48e995807eb79b782500ed85532f9074ff48cd300",
+    "probe_sha256": "a5e20eda5f24e6bfb1e87e03e007c9ed996b9e2afe38a3255c42a1249397bce0",
+    "pyboy": "2.9.0",
+    "seed": "51A7",
+    "loan": 2,
+    "comparison": {
+      "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+      "pause_and_cancel_unchanged": true,
+      "order": "Boiler at (12,4), $22",
+      "order_tick": 60,
+      "before_order_sha256": "17964d1d61b2e1b63f6dc763b6f8b4fe6fff08590489a24d60cbac1a7f2e1723",
+      "matched_ticks": 124,
+      "first": 61,
+      "last": 184,
+      "trace_sha256": "d8a464f86cd96797c12d951e8460563d6ef6032df8624c4e0c610d3438c88705"
+    },
+    "qualification_sha256": "f7842a1d4c6463983b2915f3a188b93b820706f1dbf43bd10eb7df6509fcfc48",
+    "three_x": {
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 21,
+        "worst": 21
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 4
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 7,
+        "worst": 7
+      },
+      "peak": {
+        "sprites": 18,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 262,
+        "pinned_bg_slots": 301,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 10
+      },
+      "sampled_stack_margin": 616,
+      "ordinary_min_field_colors": 6,
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 4934,
+        "hud_decoded": 2459,
+        "transition_frames": 54,
+        "transition_uniform": 0,
+        "transition_alternate": 38,
+        "settled_3x": 2289,
+        "cache_frames": 2289,
+        "bg_checks": 439589,
+        "obj_checks": 12155,
+        "reticles": 2290,
+        "window_pixel_checks": 38400,
+        "motion_frames": 2206,
+        "steps": 245,
+        "diagonal_pans": 18,
+        "x_wraps": 6,
+        "y_wraps": 10,
+        "settled_1x": 3
+      },
+      "logs": {
+        "pad.csv": "be12c602d4ffa4e1202649ed10010904e2c367c9be29456f5659999f36c16390",
+        "positions.csv": "10f15fb3478e953fb0a7d408157e22b9c2807706d83ebb1db68486cad4f89973",
+        "taps.csv": "d1fa5f199672fa30a1ca61444e2d7f628c7ed05a0125aeb56b15c45c30cc32cd",
+        "simulation.csv": "9c52dbfa5b66bca9494d000000709f1433deae5461b979cb464d3a57a253c876"
+      }
+    },
+    "first_entry": {
+      "frame": 1365,
+      "site": [
+        10,
+        4
+      ],
+      "to_scale": 3,
+      "settled": 21,
+      "uniform": 0
+    },
+    "loaded_cart_entry": {
+      "frame": 1976,
+      "site": [
+        8,
+        8
+      ],
+      "to_scale": 3,
+      "settled": 19,
+      "uniform": 0
+    },
+    "pan_tap": {
+      "frame": "4469",
+      "button": "left",
+      "column": "10",
+      "row": "0",
+      "pan": "1",
+      "first_ink": "3",
+      "destination": "7"
+    },
+    "matched_png": [
+      "headframe",
+      "pause",
+      "quote",
+      "boiler",
+      "gallery",
+      "loaded-cart",
+      "loaded-lift",
+      "sold",
+      "west"
+    ],
+    "columns": {
+      "lens": [
+        {
+          "frame": 1365,
+          "scxy": [
+            0,
+            0
+          ],
+          "rgba_sha256": "9d4c57bdecf59871438b54440af4e26c24767ca0cd4dc99a15d9b6198693a26e"
+        },
+        {
+          "frame": 1373,
+          "scxy": [
+            0,
+            16
+          ],
+          "rgba_sha256": "804e9480b60d9cb410b036238b962c72e73d7270f2931f7013f15a4e6f8b4061"
+        },
+        {
+          "frame": 1385,
+          "scxy": [
+            0,
+            16
+          ],
+          "rgba_sha256": "804e9480b60d9cb410b036238b962c72e73d7270f2931f7013f15a4e6f8b4061"
+        },
+        {
+          "frame": 1387,
+          "scxy": [
+            168,
+            0
+          ],
+          "rgba_sha256": "929d581649b21117a8f42fbfae5d78ea76b15b7b368ab6c136ead7a83c33229e"
+        }
+      ],
+      "pan": [
+        {
+          "frame": 4469,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "89beee9c99a22abdc24fe8bc0cad4c28257da19ce8ae199ca1731a7ea759e002"
+        },
+        {
+          "frame": 4472,
+          "scxy": [
+            8,
+            0
+          ],
+          "rgba_sha256": "07f7535683f47e7620eadf1342193fe7d0ff89417f5a957eb785e5c4f1ceda45"
+        },
+        {
+          "frame": 4476,
+          "scxy": [
+            240,
+            0
+          ],
+          "rgba_sha256": "6e59cb201d3483392148ec02a7fe93fa4709f6accfd72241d579b31a3fea1391"
+        },
+        {
+          "frame": 4476,
+          "scxy": [
+            240,
+            0
+          ],
+          "rgba_sha256": "6e59cb201d3483392148ec02a7fe93fa4709f6accfd72241d579b31a3fea1391"
+        }
+      ]
+    }
+  }
+]

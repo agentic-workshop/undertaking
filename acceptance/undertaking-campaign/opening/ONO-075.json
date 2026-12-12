@@ -1,0 +1,28 @@
+{
+  "feature": "ONO-075",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/opening/prompts.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/mishap/ride/offer.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/mishap/ride/signed.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/mishap/ride/fitting.png",
+    "acceptance/undertaking-campaign/opening/prompts.py",
+    "acceptance/undertaking-house/growth-note.png",
+    "acceptance/undertaking-house/fitting.png",
+    "acceptance/undertaking-house/undertaking-house.gbc",
+    "acceptance/undertaking-zoom-fix/cartridge/ono-sendai-mine.gbc"
+  ],
+  "observations": [
+    "Eight cold starts covered all four notes. The signed card shows “A to fix lift” and “Then B opens House”. The $12 repair prompt repeats the House control and retains A confirm and B cancel.",
+    "The $80 growth offer quotes $88 due, a quarter per sale, a possible audit on sale two and $40 extra without a new drill. At 51A7 the second sale collected $3 and added $40, taking $85 due to $122. Building the drill avoided the fee. The 51A6 run skipped the audit.",
+    "The archived House and zoom-fix ROMs retain “PLACE ORDER?” and lack the new repair heading. The House capture retains “May audit”. The campaign ROM contains “FIX LIFT? THEN B OPENS HOUSE” and the sale-two terms."
+  ],
+  "limitations": [
+    "The original releases were checked by archived ROM strings and House screenshots. The new controller replay covers the campaign cartridge."
+  ]
+}

@@ -1,6 +1,6 @@
 # ONO-076 Enforce a repeat theft and contest the writ
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Use the cartridge controls. Verify money and timing, capture both outcomes and r
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/risk/ONO-076.json

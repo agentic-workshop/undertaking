@@ -1,6 +1,6 @@
 # ONO-094 Open the same book from the title mine and House
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

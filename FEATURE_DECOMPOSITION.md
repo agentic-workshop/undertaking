@@ -4,7 +4,7 @@
 
 ## The House campaign
 
-`undertaking-campaign@r1` extends ONO-056. JC requested a parallel campaign build on 2026-12-12. The independent packets use separate files or disposable test copies. ONO-057 reviews those results, integrates the accepted changes and qualifies one ROM and a header-only no-save variant. The original cartridge, the first-journey playtest and the hosted observer keep their own build identities. [Campaign gate](gates/UNDERTAKING-CAMPAIGN.md) · [How to play](mine/campaign/README.md)
+[`undertaking-campaign@d000a433`](acceptance/undertaking-campaign/ONO-057.json) extends ONO-056. JC requested a parallel campaign build on 12 December 2026. ONO-057 reviews 34 parallel packets, integrates the changes and qualifies one ROM plus a temporary-bookmark variant. The review includes the new opening, paged books, credit checks and machine sockets. The original cartridge, the first-journey playtest and the hosted observer keep their own build identities. [Campaign gate](gates/UNDERTAKING-CAMPAIGN.md) · [How to play](mine/campaign/README.md)
 
 | Packet | Work |
 | --- | --- |

@@ -1,6 +1,6 @@
 # ONO-064 Reduce detailed camera latency during a shift
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Repeat the ONO-062 camera suite and inspect captured native frames before and af
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/motion/ONO-064.json

@@ -1,6 +1,6 @@
 # ONO-098 Price repeat lending from the last signed accounts
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -45,4 +45,4 @@ Compare active and inactive bankers on every seed and all three paths. Check an 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/lending/ONO-098.json

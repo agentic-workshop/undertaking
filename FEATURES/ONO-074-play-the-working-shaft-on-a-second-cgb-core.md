@@ -1,6 +1,6 @@
 # ONO-074 Play the working shaft on a second CGB core
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Record the source core, boot, controller route, native frames and actual timing 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/secondcore/ONO-074.json

@@ -1,0 +1,27 @@
+{
+  "feature": "ONO-067",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/journal/journal.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/recovery/recovery.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/sameboy.json",
+    "mine/campaign/journal.c",
+    "mine/campaign/journal_test.c",
+    "acceptance/undertaking-campaign/journal/journal_replay.py"
+  ],
+  "observations": [
+    "Version 4 reserves 16 header bytes per 4 KiB slot. The packed 912-byte Realm plus three claims of at most 995 bytes needs at most 3,897 of 4,080 payload bytes. The temporary copy uses 6,075 of 6,144 bytes.",
+    "The codec rerun covered every starter seed and 512 funded three-pit restores at four gallery spacings. The largest tested mature payload was 3,475 bytes. It preserved 5,411 loaded carts across the runs and exercised 260 alternating saves.",
+    "The host rejected 3,449 interrupted write prefixes, 27,600 single-bit faults and 15 malformed records with valid checksums. In PyBoy, intact and corrupted battery files booted into shifts 11 and 9 respectively with matching Realm and three-claim hashes.",
+    "SameBoy accepted the shift 6 control. Dropping one cash, terrain mask, ore or ownership mask byte produced 'Could not verify save.' Each failed replacement rebooted into the intact shift 3 record."
+  ],
+  "limitations": [
+    "The size bound applies to layouts produced by the game's terrain and construction rules. Write-fault tests cover the specified corruptions. Actual cartridge retention and arbitrary electrical failures remain unverified."
+  ]
+}

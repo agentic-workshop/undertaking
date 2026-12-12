@@ -1,0 +1,26 @@
+{
+  "feature": "ONO-074",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/report.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/pad.csv",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/pyboy/orders.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/sameboy/orders.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/pyboy/synchronized.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/sameboy/synchronized.png",
+    "acceptance/undertaking-campaign/secondcore/README.md"
+  ],
+  "observations": [
+    "PyBoy 2.9.0 and SameBoy 1.0.5 CGB-E accepted 680 four-frame presses and 75 orders each. The report identifies the Open ModRetro boot by SHA-256. The pad record gives each core its own start frames as menus became ready.",
+    "All five simulation snapshots agreed. At depth 12 the overview and detail matched at tick 106, as did the synchronized and held views at tick 112. All nine HUD comparisons matched.",
+    "First visibility in three switches took 21, 15 and 20 frames on PyBoy and 20, 14 and 19 on SameBoy. Neither core showed a uniform field on these switches. SameBoy recorded zero blocked field writes to VRAM, palettes or OAM."
+  ],
+  "limitations": [
+    "PyBoy ran 7,447 frames and SameBoy 7,184. The first overview differed by 16 field pixels and the second switch by 39. This verifies a controller route on two emulators. Physical display timing is untested."
+  ]
+}

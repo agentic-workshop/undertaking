@@ -1,0 +1,26 @@
+{
+  "feature": "ONO-068",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/pad.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/reproduction.json",
+    "mine/campaign/deep_test.py",
+    "mine/campaign/playback.py",
+    "mine/src/world.h",
+    "acceptance/undertaking-campaign/motion/README.md",
+    "acceptance/undertaking-campaign/motion/payout.png"
+  ],
+  "observations": [
+    "The 51A7 controller history records 2,208 inputs over 36,735 frames. Its independent input replay matched all 31 native LCD captures. All 31 capture hashes also occur in the edition's album.",
+    "The 258 orders included 12 sinks, 97 tunnels, 78 rails, 32 lamps, 15 heavy drills and research in extraction, gunnery, haulage and armour. The shaft reached the last buildable level at row 56. Deep shows 1× and Bottom shows 3×.",
+    "Six grade-three units reached the lift, crane and truck. Sales rose from 419 to 425, revenue from $2,290 to $2,362 and the till from $218 to $290. The final mine had all four research bits, 24 machines and no pit debt."
+  ],
+  "limitations": [
+    "This is one productive deed. Row 56 is the lowest permitted shaft level in the 64-row world. The full input history and capture hashes are archived with selected frame studies."
+  ]
+}

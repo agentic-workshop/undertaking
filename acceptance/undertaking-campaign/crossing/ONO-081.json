@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-081",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/passages/passages.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/chord/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/camera/qualification.json",
+    "mine/campaign/passage_test.py",
+    "mine/campaign/chord_test.py",
+    "acceptance/undertaking-campaign/motion/lens.png"
+  ],
+  "observations": [
+    "Five train cards ran 16–27 frames for Red Abbey, Saint Orra, Orphan Hill and Nine Bells. Each reached the quoted destination without another press. Two hexes cost one shift and four hexes cost two. Expenses stayed fixed, and cancelling the first ride left the ledger unchanged.",
+    "Signing lasted 78 frames and reopening lasted 58. The journal restored the same two holdings, shift 10, $85, mine tick 44 and home LCD after a cold start.",
+    "The House emblem held for 9–17 frames across 86 scale changes. The mine tick stayed fixed during each shutter and no shutter frame was uniform. In 4,934 ordinary detail frames the camera never hid the field, switched maps or split the scroll."
+  ],
+  "limitations": [
+    "The transition cards used all 40 objects and ten per scanline. The checks measure emulator LCD frames, with no physical timing verdict."
+  ]
+}

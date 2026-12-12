@@ -1,0 +1,22 @@
+{
+  "feature": "ONO-102",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/pages.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/book-2.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/help-1.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/campaign.json"
+  ],
+  "observations": [
+    "On 51A7 the 853-button replay visited 13 ledger states covering 27 leaves. The Book separates House, Influence and Industry. Start enters the Journal and Select opens the desk.",
+    "The replay checked 60 turns and 190 returns to parent rows and leaves. Holding Right for 80 frames on the report moved one page. Subsequent turns and returns retained the selection.",
+    "Across 5,822 LCD rows the widest measured text was 139 pixels. The host layout sweep reached a right edge of 153 out of 160 pixels. Four end-to-end campaign routes completed."
+  ],
+  "limitations": [
+    "The branch audit uses one deed. LCD text widths measure glyphs. The host sweep separately checks the full rendered line extents."
+  ]
+}

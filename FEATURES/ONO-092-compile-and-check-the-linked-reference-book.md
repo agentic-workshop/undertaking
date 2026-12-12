@@ -1,6 +1,6 @@
 # ONO-092 Compile and check the linked reference book
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

@@ -1,6 +1,6 @@
 # ONO-100 Carry a signed campaign between playtest builds
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Compare actual 8192-byte battery saves to a native control under identical order
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/transfer/ONO-100.json

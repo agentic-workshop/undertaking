@@ -1,6 +1,6 @@
 # ONO-102 Turn the pages of the House ledgers
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Measure printed widths, audit branches with pad input, replay the campaign.
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/pages/ONO-102.json

@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-071",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/sprites/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/camera/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/reproduction.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/pyboy/synchronized.png",
+    "mine/campaign/sprite_test.py",
+    "acceptance/undertaking-campaign/motion/west.gif"
+  ],
+  "observations": [
+    "PyBoy matched 41 bodies across nine pairs of 1× and 3× views, including sparse, busy and denser galleries. Each pair agreed on simulation state. At tick 115 both depth-12 turrets grew from 7×7 ink to 21×17 ink, each with 268 matched pixels across nine background tiles.",
+    "The moving truck matched 384 pixels across 16 visible columns when clipped, then 576 across all 24 columns. The three creatures at (8,8) remained visible at tick 801, with 27 objects on screen and 10 on one scanline.",
+    "The worst of 36 measured detail pans took seven LCD frames. The overview, detail and mixed routes agreed on all 124 ticks after the same $22 boiler order."
+  ],
+  "limitations": [
+    "The third overlapping creature uses a 16×24 profile with 16×21 visible ink before overlap. Other bodies partly occlude it. The crowded case reached the ten-object line limit."
+  ]
+}

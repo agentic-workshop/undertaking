@@ -1,6 +1,6 @@
 # ONO-060 Audit campaign compatibility with the supplied Codex cartridge
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Read the actual headers, check WRAM and save behavior, exercise uncertain boot s
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/hardware/ONO-060.json

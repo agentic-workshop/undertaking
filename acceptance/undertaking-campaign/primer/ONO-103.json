@@ -1,0 +1,35 @@
+{
+  "feature": "ONO-103",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/pages.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/bag-1.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/bag-2.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/workshop.json"
+  ],
+  "observations": [
+    "The index covers four subjects, seven goods and 19 other terms. The host checked 77,312 links across 256 deeds in town and field, including returns with pending mail.",
+    "The recorded ledger replay opened 32 contextual references, including all seven goods and leverage. The workshop route consulted Salt and later leverage on its path to the summit.",
+    "On B71D, Salt named Widow’s Cut and the option to spend House cash in town. It paired Salt with Cinder for Glass and Ichor for Tonic. Back restored the same Salt order and account totals."
+  ],
+  "limitations": [
+    "The extra B71D LCD walk is summarized inline. It checks one set of generated names and prices."
+  ],
+  "supplemental_replay": {
+    "seed": "B71D",
+    "method": "PyBoy 2.9.0. Open Salt from Exchange, return, then walk Terms and goods from the Journal. Compare each article with the cartridge glyphs and verify the parent selection after Back.",
+    "exchange_return": {
+      "ref": 1,
+      "leaf": 0,
+      "cursor": 4,
+      "row": 15
+    },
+    "distinct_pages": 31,
+    "lines_sha256": "70bfeee167fe7972d8d81df1989c149559bd392e62d0a8bff3e0ff4d7530bde0",
+    "serialization": "Compact Python JSON array in ascending article ID order, each entry the 18 decoded lines, UTF-8."
+  }
+}

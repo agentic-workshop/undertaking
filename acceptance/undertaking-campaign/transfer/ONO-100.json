@@ -1,0 +1,56 @@
+{
+  "feature": "ONO-100",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/transfer/forward/cross-save.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/transfer/back/cross-save.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/transfer/browser/browser.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/lending/lending.json",
+    "acceptance/undertaking-campaign/checkpoint/campaign.json"
+  ],
+  "observations": [
+    "Cold handoffs at shifts 34, 35 and 36 in each direction restored all six recorded states. Both directions matched native 8,192-byte battery controls after shifts 35 and 36. Three mines, loaded equipment, two cargo, $26 in transit and delayed reports survived. Both routes reached Sealed at 42.",
+    "The separate forward v4 lending transfer preserved the $37 promise due in one shift. The two fresh transfer campaigns reached shift 34 with different cash totals of $113 and $111. Each transfer was compared with its own starting state.",
+    "In the reverse lending replay, 0e8d9167 honoured both the $22 renewal and the $40 first promise signed on d000a433. Each reader collected $62 on shift 15 and reached four leverage. The older game left the renewal mask at 1 while the current game recorded both families at 3.",
+    "Offline Chromium imported and re-exported battery saves between cold emulator boots over shifts 9–13. The comparison covered 18 files including controls and 19 LCD pairs. The moving seal matched two frames later."
+  ],
+  "limitations": [
+    "The archive retains save hashes and decoded states. The older reader pays signed promises but cannot record a newly settled family for later renewal pricing. The transfer does not establish that later fitting effects work on the earlier reader.",
+    "These are emulator and browser transfers. Flash retention and physical SRAM behaviour remain untested."
+  ],
+  "previous_rom_sha256": "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f",
+  "supplemental_reverse_lending": {
+    "seed": "51A7",
+    "method": "Regenerate the lending report’s cold battery in PyBoy 2.9.0. Load it in each build, visit Loans, advance three shifts, read the two amounts due and advance one more. The current reader needs one extra Right to open the Advances leaf.",
+    "battery_sha256": "9162cafc389da9acfd82b2f621ec6e2e599e4ec389ad06e8c63ecb47086e92e3",
+    "loaded_at_shift": 11,
+    "old_buttons": 25,
+    "control_buttons": 26,
+    "displayed_at_shift_14": [
+      "Eberl    $22 in 1",
+      "Grau    $40 in 1"
+    ],
+    "both_at_shift_15": {
+      "cash": 100,
+      "receipts": 260,
+      "expenses": 160,
+      "debt": 0,
+      "leverage": 4,
+      "claim": [
+        0,
+        0
+      ],
+      "maturity": [
+        0,
+        0
+      ]
+    },
+    "renewal_mask_at_shift_15": {
+      "0e8d9167": 1,
+      "d000a433": 3
+    }
+  }
+}

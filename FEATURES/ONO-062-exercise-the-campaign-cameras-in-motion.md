@@ -1,6 +1,6 @@
 # ONO-062 Exercise the campaign cameras in motion
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Collect native screenshots, settled positions, timing and hardware budgets. Keep
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/camera/ONO-062.json

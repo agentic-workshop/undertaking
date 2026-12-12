@@ -1,6 +1,6 @@
 # ONO-089 Trace an absent holding from order to dispatch
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

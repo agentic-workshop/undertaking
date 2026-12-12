@@ -1,6 +1,6 @@
 # ONO-077 Watch the deep shift run at full scale
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Replay from boot with buttons only. Keep the pixels square and ensure output fra
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/motion/ONO-077.json

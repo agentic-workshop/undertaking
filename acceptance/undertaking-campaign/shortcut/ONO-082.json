@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-082",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/chord/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/camera/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/offline.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/album-qa.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "mine/campaign/chord_test.py"
+  ],
+  "observations": [
+    "Across 86 changes, simultaneous presses, offsets of one or two LCD frames in either order, a 60-frame hold and repeated taps with the other button down each toggled once. Eleven presses arrived during redraw. No switch spent money or left the mine.",
+    "Both scales kept the site, cursor and menu focus across two holdings, office and research panels, paused orders and the edge at (19,63). All 80 checked skyline tiles matched again after the return from underground. The pending repair and boiler cost $12 and $22 only on separate A confirmations. B and the Office zoom command still worked.",
+    "Chromium ran the same embedded cartridge in Binjgb. Z+X, two touch points and a simulated gamepad each switched 1× to 3× and back, matching the same sampled RGB555 rows at each scale."
+  ],
+  "limitations": [
+    "The camera may recenter to keep the selected cell visible. The offset tests cover up to two LCD frames. Browser gamepad and touch input were simulated, and physical controls remain untested."
+  ]
+}

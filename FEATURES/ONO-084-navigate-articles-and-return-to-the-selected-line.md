@@ -1,6 +1,6 @@
 # ONO-084 Navigate articles and return to the selected line
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

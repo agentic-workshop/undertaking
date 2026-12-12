@@ -1,0 +1,53 @@
+{
+  "feature": "ONO-099",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/returns/returns.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/risk.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/pages/pages.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/opening/prompts.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/industrial/industrial.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/sealed/run.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt"
+  ],
+  "observations": [
+    "On 9B46, commissions returned the refused writ to the Loans row. Dismissal went through on shift 29 with one shift left. Hiring and assigning a steward returned to the original mill order, which then started. Back restored town cell 8.",
+    "The Glass order separates one Cinder and one Salt from held stock, the one Glass yield and the $4 House fee. The risk replay distinguishes the $41 assessment from the $5 instalment and the two-leverage dismissal.",
+    "The travel guide identifies which actions advance the clock and which purse pays repairs. The city ledger shows a $48 bank advance owing $56 over 16 shifts and a four-shift term on family notes.",
+    "The industrial election quoted an $18 bond on shift 44. The sealed replay continued through the summit. Host checks covered 146,470 layouts with a maximum right edge of 153 pixels."
+  ],
+  "limitations": [
+    "The archived refusal replay covers 9B46. Additional B71D gallery and 51A7 surety results are recorded inline. Width checks alone cannot establish that every description is clear to a player."
+  ],
+  "supplemental_replay": {
+    "seed": "B71D",
+    "method": "PyBoy 2.9.0 controller input on the pinned cartridge, reading the order rows and account totals.",
+    "note": "Growth",
+    "checks": [
+      "The East drill quote displayed $23. B left the $32 House and $24 pit balances unchanged. Confirmation left $9 and $24 on shift 0. The installed drill replaced the purchase row.",
+      "After three thefts the warehouse was guarded and the theft order disappeared."
+    ]
+  },
+  "supplemental_surety": {
+    "seed": "51A7",
+    "method": "With three leases, review Stand at Council, cancel the quote, wait eight shifts and repeat, then five more. Each count uses the last signed reports.",
+    "shift": [
+      14,
+      22,
+      27
+    ],
+    "reported_open": [
+      2,
+      1,
+      0
+    ],
+    "bond": [
+      0,
+      18,
+      36
+    ]
+  }
+}

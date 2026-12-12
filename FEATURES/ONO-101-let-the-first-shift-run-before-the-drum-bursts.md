@@ -1,6 +1,6 @@
 # ONO-101 Let the first shift run before the drum bursts
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Host seed sweep and real controller replays of local, remote, repeat travel and 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/mishap/ONO-101.json

@@ -1,6 +1,6 @@
 # ONO-063 Discover the territory beyond the leases
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Check encounter rules, costs, receipts, layout and the ban on duplicate claims i
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/country/ONO-063.json

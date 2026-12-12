@@ -1,0 +1,21 @@
+{
+  "feature": "ONO-072",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/weather/weather.json",
+    "mine/campaign/weather_test.py"
+  ],
+  "observations": [
+    "Deed 51A7 showed scarlet at the first pit, aurora at seam 243C and violet at EC90. The first pit of deed 91A7 showed copper. The scarlet palette retained the stock digest and zero luma change.",
+    "The probe sampled all four skies at ticks 64, 128, 192 and 256 in both lenses. At least 77% of the sampled sky pixels matched the expected band in each of 32 native captures.",
+    "The palette sweep checked 9,984 RGB555 entries over 192 steps per day. The largest adjacent channel change was one level. Bank 58 used 15,107 of 16,384 bytes."
+  ],
+  "limitations": [
+    "Sky samples include silhouettes. The checks establish palette choice and channel continuity in emulation. Physical panel colour and brightness remain unmeasured."
+  ]
+}

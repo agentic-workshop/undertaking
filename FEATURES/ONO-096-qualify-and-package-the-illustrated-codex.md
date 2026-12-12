@@ -1,6 +1,6 @@
 # ONO-096 Qualify and package the illustrated Codex
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

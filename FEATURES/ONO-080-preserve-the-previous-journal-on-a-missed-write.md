@@ -1,6 +1,6 @@
 # ONO-080 Preserve the previous journal on a missed write
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Play on a second core, simulate a missing storage write, verify refusal and cold
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/recovery/ONO-080.json

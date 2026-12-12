@@ -1,6 +1,6 @@
 # ONO-078 Balance away shifts against shifts at the pit
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Exercise the bounded model with production C state, report observed transfers an
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/settlement/ONO-078.json

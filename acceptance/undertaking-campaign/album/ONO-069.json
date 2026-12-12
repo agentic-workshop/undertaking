@@ -1,0 +1,29 @@
+{
+  "feature": "ONO-069",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/album-qa.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/deep/pad.json",
+    "mine/campaign/player/album.mjs",
+    "mine/campaign/player/album.html",
+    "mine/campaign/player/album_test.py",
+    "mine/campaign/land.c",
+    "mine/campaign/estates.c"
+  ],
+  "observations": [
+    "The standalone album matched the recorded HTML digest. It references 481 captures through 455 distinct embedded PNGs. I checked that every image is 160 × 144 and all 31 deep-route capture hashes are present.",
+    "The album has 13 sections and eight afterwords. All 306 plates include captions. Chromium checked 466 public choices and 59 revealed choices, with 41 plates hidden initially.",
+    "At ten viewport widths from 320 to 1,920 pixels the viewer used integer scales from 2× to 5×. The playback test recorded no external requests. Both the enlarged pixel comparison and the original PNG download check passed."
+  ],
+  "limitations": [
+    "The historical caption 'Beyond the toll road' calls the amount next to the trip a fare. It is House cash. Travel costs shifts. This wording issue does not alter the captured image.",
+    "The spoiler control hides plates in the interface. The self-contained file contains their data. The repository archives the HTML hash and browser results separately from the distributed album."
+  ],
+  "html_sha256": "37212d55f89b46e56f1ca3d96aeaed2cd8c4659be9681d50db05a41ad42ac9d4"
+}

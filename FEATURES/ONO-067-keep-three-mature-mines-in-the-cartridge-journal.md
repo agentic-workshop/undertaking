@@ -1,6 +1,6 @@
 # ONO-067 Keep three mature mines in the cartridge journal
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Stress the actual save codec and cold boot the integrated ROM on intact and dama
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/journal/ONO-067.json

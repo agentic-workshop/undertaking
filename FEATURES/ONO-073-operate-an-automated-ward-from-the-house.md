@@ -1,6 +1,6 @@
 # ONO-073 Operate an automated ward from the House
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Check a ward automates with an employee, raw goods move through the value chain 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/industry/ONO-073.json

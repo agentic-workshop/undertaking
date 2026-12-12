@@ -1,6 +1,6 @@
 # ONO-104 Trace the seven goods through a living machine
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -42,4 +42,4 @@ Check generated tiles and sprites. Navigate all nodes in an emulator.
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/foundry/ONO-104.json

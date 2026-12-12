@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-062",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/camera/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/chord/qualification.json",
+    "acceptance/undertaking-campaign/motion/3x/pad.csv",
+    "acceptance/undertaking-campaign/motion/3x/taps.csv",
+    "acceptance/undertaking-campaign/motion/pan.png",
+    "acceptance/undertaking-campaign/motion/lens.png"
+  ],
+  "observations": [
+    "The 51A7 cold pad routes recorded 40 native captures across 1×, 3× and mixed play. Pause and cancellation left state unchanged. A $22 boiler at (12,4) on tick 60 led to identical state across all 124 ticks from 61 through 184.",
+    "The 3× trace covered 245 steps, 18 diagonal pans and 16 scroll wraps. In 4,934 ordinary fields there were no split scrolls, uniform pictures or alternate screens. Directional response was three frames at p95 and four at worst.",
+    "The 3× route peaked at 18 sprites, five on one line and 350 resident background slots. Sampled stack margin was 616 bytes. First 3× entry settled in 21 frames and all 36 measured pans finished within seven."
+  ],
+  "limitations": [
+    "OAM and stack readings are frame-boundary samples. The report stores capture and trace hashes. The linked motion evidence retains selected images and inputs. Physical camera response is unmeasured."
+  ]
+}

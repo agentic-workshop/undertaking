@@ -1,0 +1,27 @@
+{
+  "feature": "ONO-076",
+  "reviewer": "Codex / camera",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/risk.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/charged/hearing-1.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/charged/decision.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/charged/customs-letter.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/quashed/quash-terms.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/quashed/decision.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/risk/quashed/customs-letter.png",
+    "mine/campaign/risk_test.py"
+  ],
+  "observations": [
+    "Both branches loaded the same shift-six save with two strikes and heat eight. All recorded accounts agreed on shifts seven through nine. The final warning showed one shift left, $206 cash, heat seven and two leverage.",
+    "The projected bill was $41. Spending both leverage cancelled the hearing and left $206. Taking the writ retained both leverage, withheld $5 immediately and left $201 cash with $36 still due.",
+    "Both outcomes were saved and reloaded. The remaining $36 cleared by shift 18, leaving $165 through shift 19. The dismissed branch held at $206. The shortfall trial also exercised collection with only $1 available."
+  ],
+  "limitations": [
+    "The two outcomes share one high-heat journal. Collection was followed through shift 19 on these branches."
+  ]
+}

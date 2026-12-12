@@ -1,0 +1,25 @@
+{
+  "feature": "ONO-064",
+  "reviewer": "Codex / country",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/SHA256SUMS",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/camera/qualification.json",
+    "acceptance/undertaking-campaign/motion/README.md",
+    "acceptance/undertaking-campaign/motion/review.json",
+    "acceptance/undertaking-campaign/motion/pan.png",
+    "acceptance/undertaking-campaign/motion/lens.png"
+  ],
+  "observations": [
+    "The controlled renderer comparison used the same 51A7 west pan over the scroll boundary. The original took 11 frames and the motion-only build took eight. The 36-pan p95 fell from nine to eight. First 3× entry improved from 24 frames to 20.",
+    "On d000a433 the west pan and 36-pan p95 were seven frames. First 3× entry took 21 frames, including the emblem, with zero uniform fields. The loaded-cart entry took 19 frames.",
+    "The controls shared 124 consecutive simulation hashes after the same boiler order. With the revised opening, all three release camera routes agreed at ticks 61 through 184. The fullest bank used 16,257 of 16,384 bytes."
+  ],
+  "limitations": [
+    "The release includes later opening and art changes. Its idle tick p95 rose to 21 frames from 19 in the original and 18 in the motion-only build. Only the two development controls isolate the renderer change.",
+    "These measurements use emulator frames."
+  ]
+}

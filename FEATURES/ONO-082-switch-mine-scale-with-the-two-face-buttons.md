@@ -1,6 +1,6 @@
 # ONO-082 Switch mine scale with the two face buttons
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -45,4 +45,4 @@ Verify real cartridge button timings at both scales with a paused field, a pendi
 
 ## Execution Evidence
 
-The [physical playtest checkpoint](../acceptance/undertaking-campaign/README.md) records the image, inputs, captures and emulator tests for undertaking-campaign@0e8d9167. Codex reviewed the replay evidence. JC's hardware test is pending.
+- acceptance/undertaking-campaign/shortcut/ONO-082.json

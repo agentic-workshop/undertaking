@@ -1,6 +1,6 @@
 # ONO-081 Mark long journeys and changes of scale in the world
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -44,4 +44,4 @@ Check the card timing, destination and quoted fare. Keep the same simulation tic
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/crossing/ONO-081.json

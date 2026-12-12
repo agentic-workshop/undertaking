@@ -1,6 +1,6 @@
 # ONO-068 Play a working mine down to bedrock
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -40,4 +40,4 @@ Check deep construction, the running lift, advanced research and production on t
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/deep/ONO-068.json

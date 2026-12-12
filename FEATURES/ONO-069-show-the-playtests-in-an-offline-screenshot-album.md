@@ -1,6 +1,6 @@
 # ONO-069 Show the playtests in an offline screenshot album
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Inspect the standalone album at desktop and mobile sizes, verify captions and ex
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/album/ONO-069.json

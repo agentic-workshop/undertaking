@@ -1,0 +1,27 @@
+{
+  "feature": "ONO-106",
+  "reviewer": "Codex / balance",
+  "status": "pass",
+  "edition": "d000a433",
+  "rom_sha256": "d000a433e855309543f4794b0932a8418dd8e552b3f644b780d98fab88e34423",
+  "evidence": [
+    "acceptance/undertaking-campaign/editions/d000a433/checks/qualification.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/workshop.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/workshop/resume/ending.png",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/model/host.txt",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/campaign.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/offline.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/transfer/browser/browser.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/boot.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/sameboy.json",
+    "acceptance/undertaking-campaign/editions/d000a433/checks/hardware/secondcore/report.json"
+  ],
+  "observations": [
+    "The 1,048,576-byte cartridge and all 24 suite report digests matched the qualification record. On 51A7, the workshop replay reached study rank 2, fitted all eight sockets and resumed from battery to reach Sealed on shift 73 with 31 crafted and $148. Its main, fitted and resumed routes used 442, 95 and 166 button presses.",
+    "Separate controller careers on 51A7, CAFE, 62C9 and 19E2 reached the four endings at shifts 23, 29, 32 and 32. The host checked 768 settlement handoffs spanning four loan types.",
+    "PyBoy and SameBoy booted the cartridge and agreed on the sampled mine state and gauges during the 75-order comparison. Offline Chromium completed all four routes with 1,590 button events. Browser save transfers returned to cold emulator boots."
+  ],
+  "limitations": [
+    "Of 136 browser captures, 134 matched the same frame, one an adjacent frame and one differed in mine animation. The SameBoy comparison covered boot and the mine sequence. Two field captures differed by 16 and 39 pixels. Hardware testing remains separate."
+  ]
+}

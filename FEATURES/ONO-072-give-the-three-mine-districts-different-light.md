@@ -1,6 +1,6 @@
 # ONO-072 Give the three mine districts different light
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Check the native palettes across phases, three distinct mines, and two views. Pr
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/weather/ONO-072.json

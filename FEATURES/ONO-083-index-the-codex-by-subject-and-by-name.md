@@ -1,6 +1,6 @@
 # ONO-083 Index the Codex by subject and by name
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

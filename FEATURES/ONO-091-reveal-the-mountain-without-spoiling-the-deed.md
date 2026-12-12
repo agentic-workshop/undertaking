@@ -1,6 +1,6 @@
 # ONO-091 Reveal the mountain without spoiling the deed
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

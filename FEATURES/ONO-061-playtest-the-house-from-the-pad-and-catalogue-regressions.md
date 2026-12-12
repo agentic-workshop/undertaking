@@ -1,6 +1,6 @@
 # ONO-061 Playtest the House from the pad and catalogue regressions
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -39,4 +39,4 @@ Use real pad inputs, save repro steps and verify high impact repairs on the inte
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/playtests/ONO-061.json

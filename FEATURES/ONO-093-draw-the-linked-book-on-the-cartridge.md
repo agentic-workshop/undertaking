@@ -1,6 +1,6 @@
 # ONO-093 Draw the linked book on the cartridge
 
-Status: planned
+Status: in_progress
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex

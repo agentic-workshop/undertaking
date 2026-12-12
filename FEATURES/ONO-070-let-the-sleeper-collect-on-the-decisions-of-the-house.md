@@ -1,6 +1,6 @@
 # ONO-070 Let the Sleeper collect on the decisions of the House
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Test the text variants at 160 pixels and play the three routes plus a loss in th
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/endings/ONO-070.json

@@ -1,6 +1,6 @@
 # ONO-106 Play the workshop and credit changes to the end
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Replay settlements, four endings, browser transfers, and independent emulator bo
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/workshop/ONO-106.json

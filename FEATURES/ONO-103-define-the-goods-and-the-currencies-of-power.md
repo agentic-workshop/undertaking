@@ -1,6 +1,6 @@
 # ONO-103 Define the goods and the currencies of power
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -41,4 +41,4 @@ Render each term at cartridge width. Read from a live decision and return to it.
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-campaign/primer/ONO-103.json
