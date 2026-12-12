@@ -10,8 +10,8 @@
 #define CRANE_BATCH_SIZE 2u
 #define CRANE_BUFFER 8u
 
-static uint8_t drill_order[SIM_MACHINE_CAPACITY];
-static uint8_t lift_cursor, lift_cart;
+SIM_LOCAL uint8_t drill_order[SIM_MACHINE_CAPACITY];
+SIM_LOCAL uint8_t lift_cursor, lift_cart;
 
 void sim_freight_init(void) MINE_BANKED
 {

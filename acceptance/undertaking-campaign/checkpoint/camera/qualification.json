@@ -1,0 +1,1166 @@
+{
+  "rom_sha256": "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f",
+  "symbols_sha256": "22be0958469b195e86077b4f87d1f4fb1b578835a961c1ff874962aa629bbe29",
+  "pyboy": "2.9.0",
+  "probe_sha256": "a5c9fa3bca1a7b05f8e9e128e5f0bb411e23802263e8ee4286c06a550c6c02e9",
+  "method": "Pad from cold boot. 160 by 144 CGB LCD. SP and OAM sampled at frame boundaries.",
+  "seed": "51A7",
+  "loan": 2,
+  "routes": {
+    "1x": {
+      "frames": 5444,
+      "inputs": 130,
+      "holds": 6,
+      "positions": 281,
+      "sampled_sp_floor": "0xdeef",
+      "sampled_stack_margin": 687,
+      "wram_banks": {
+        "1": 4389,
+        "2": 3
+      },
+      "peak": {
+        "sprites": 10,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 95,
+        "pinned_bg_slots": 95,
+        "resident_bg_slots": 95,
+        "visible_obj_slots": 1
+      },
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 4360,
+        "hud_decoded": 3416,
+        "settled_1x": 3262,
+        "window_pixel_checks": 38400,
+        "reticles": 3263,
+        "motion_frames": 2032,
+        "steps": 267,
+        "diagonal_pans": 0,
+        "x_wraps": 0,
+        "y_wraps": 2,
+        "transition_frames": 32,
+        "transition_uniform": 22,
+        "transition_alternate": 22,
+        "settled_3x": 3,
+        "cache_frames": 3,
+        "bg_checks": 285,
+        "obj_checks": 12
+      },
+      "ordinary_min_field_colors": 6,
+      "switches": [
+        {
+          "frame": 4777,
+          "site": [
+            19,
+            63
+          ],
+          "to_scale": 3,
+          "settled": 18,
+          "uniform": 13
+        },
+        {
+          "frame": 4821,
+          "site": [
+            19,
+            63
+          ],
+          "to_scale": 1,
+          "settled": 14,
+          "uniform": 9
+        }
+      ],
+      "captures": {
+        "headframe": {
+          "frame": 908,
+          "sha256": "41679d88d0d8000aa7e34b3928098cf04e48c8374d8bae150b1330b07eb3a0d7",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 22,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            10,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "pause": {
+          "frame": 1081,
+          "sha256": "60fe41ba137706ba53fa215619e273bfb4f858b5557fe13b3147a13dca41b1b8",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "quote": {
+          "frame": 1201,
+          "sha256": "060a38db323ef1a4091dc66a71585188e6da6ab654b008a822193bdb51bb7034",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "boiler": {
+          "frame": 1209,
+          "sha256": "9cc5706e282e755fa91b37594d7fef5f7a4e8521a10872781055c1ef174d3ce5",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 36,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "gallery": {
+          "frame": 1357,
+          "sha256": "ca822d1239151f410197710683434e898b0e30369c42375873734466acebb2f3",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 40,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 36,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "loaded-cart": {
+          "frame": 1982,
+          "sha256": "e9201823bd1bc4eb5c9a83fb515244775526b6ea756438e0a1a74faf36b6bbc2",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 79,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 32,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "loaded-lift": {
+          "frame": 2334,
+          "sha256": "848bcc9c38e1c364f24aa48025d02cbf91fae028ca4ef33eab98126652be6357",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 0,
+          "where": 0,
+          "tick": 101,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 32,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "sold": {
+          "frame": 3182,
+          "sha256": "4c7a987625371d55311df657698ad920a20c05f5d251b20658bfc22c21b35cef",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 154,
+          "sold": 6,
+          "due": 81,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 47,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "west": {
+          "frame": 3243,
+          "sha256": "a332a1fd9f0acbdf59a3c72d5b7a8e116baa8f01da620b336a1449cff4297120",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 158,
+          "sold": 6,
+          "due": 81,
+          "site": [
+            0,
+            0
+          ],
+          "scale": 1,
+          "mine_cash": 47,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "east": {
+          "frame": 3822,
+          "sha256": "d5a853228853e9f179b8ed93921ebe5f6b7600289bb58a81656775cd5e377b02",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 194,
+          "sold": 12,
+          "due": 114,
+          "site": [
+            19,
+            0
+          ],
+          "scale": 1,
+          "mine_cash": 68,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "bottom-east": {
+          "frame": 4753,
+          "sha256": "28839ff5bcbac73516d093ed45f7a5ae77b68d11cc4406144497c286857d5231",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 252,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            19,
+            63
+          ],
+          "scale": 1,
+          "mine_cash": 83,
+          "origin": [
+            0,
+            384
+          ]
+        },
+        "bottom-switched": {
+          "frame": 4797,
+          "sha256": "422dfa762d8fb5a0f41636e98dccdcca717a563870620f31fc6f586b5980eba3",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 252,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            19,
+            63
+          ],
+          "scale": 3,
+          "mine_cash": 83,
+          "origin": [
+            320,
+            1408
+          ]
+        },
+        "bottom-west": {
+          "frame": 4949,
+          "sha256": "a9b5ecd7e0ae95fd18491257d42de7393e47f7ef640d5da99bc5e168596f7320",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 260,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            0,
+            63
+          ],
+          "scale": 1,
+          "mine_cash": 83,
+          "origin": [
+            0,
+            384
+          ]
+        },
+        "west-returned": {
+          "frame": 5297,
+          "sha256": "9521ed485012fe624b28dfafa43477eed6b81ac6b80708780549a1978bb08fe5",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 0,
+          "where": 0,
+          "tick": 282,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            0,
+            0
+          ],
+          "scale": 1,
+          "mine_cash": 81,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "return": {
+          "frame": 5414,
+          "sha256": "f87842809bfef5fc39be4c66f5de15ae72b0987f3434b9b94f02b2ad3522671e",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 0,
+          "where": 0,
+          "tick": 285,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            10,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 81,
+          "origin": [
+            0,
+            0
+          ]
+        }
+      },
+      "logs": {
+        "pad.csv": "6d9d2120a691be11cdb1c468f825d8d8ef7d8a82a52fd42175c348aa86ca7964",
+        "positions.csv": "130cf80faa1b9682e22cd39ddf13d9eef38252b03618d9b23a853b864b8111ba",
+        "taps.csv": "cfefe7af5c98a1764c6f556253a208612025b01bef547b0606f8a9d413042149",
+        "simulation.csv": "e0c155722c4f7be006f82f09924ec2388aeb6e25d5627bec2fe968e7bc058943"
+      },
+      "origins": 49,
+      "maximum_xy_pixels": [
+        0,
+        384
+      ],
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 16,
+        "worst": 16
+      },
+      "directional_response_frames": {
+        "count": 76,
+        "p95": 4,
+        "worst": 5
+      },
+      "pan_completion_frames": {
+        "count": 8,
+        "p95": 5,
+        "worst": 5
+      }
+    },
+    "3x": {
+      "frames": 5951,
+      "inputs": 110,
+      "holds": 6,
+      "positions": 259,
+      "sampled_sp_floor": "0xdea8",
+      "sampled_stack_margin": 616,
+      "wram_banks": {
+        "1": 4897,
+        "2": 2
+      },
+      "peak": {
+        "sprites": 21,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 266,
+        "pinned_bg_slots": 305,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 16
+      },
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 4843,
+        "hud_decoded": 2410,
+        "transition_frames": 56,
+        "transition_uniform": 38,
+        "transition_alternate": 38,
+        "settled_3x": 2240,
+        "cache_frames": 2240,
+        "bg_checks": 427428,
+        "obj_checks": 12612,
+        "reticles": 2241,
+        "window_pixel_checks": 38400,
+        "motion_frames": 2206,
+        "steps": 245,
+        "diagonal_pans": 18,
+        "x_wraps": 6,
+        "y_wraps": 10,
+        "settled_1x": 3
+      },
+      "ordinary_min_field_colors": 6,
+      "switches": [
+        {
+          "frame": 931,
+          "site": [
+            10,
+            4
+          ],
+          "to_scale": 3,
+          "settled": 21,
+          "uniform": 16
+        },
+        {
+          "frame": 5134,
+          "site": [
+            19,
+            63
+          ],
+          "to_scale": 1,
+          "settled": 14,
+          "uniform": 9
+        },
+        {
+          "frame": 5174,
+          "site": [
+            19,
+            63
+          ],
+          "to_scale": 3,
+          "settled": 21,
+          "uniform": 13
+        }
+      ],
+      "captures": {
+        "headframe": {
+          "frame": 953,
+          "sha256": "46b1d59afdf24ce3e2ec3894564cbee1973a5e01a0d4015b3a379f47369d30ef",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 22,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            10,
+            4
+          ],
+          "scale": 3,
+          "mine_cash": 58,
+          "origin": [
+            168,
+            0
+          ]
+        },
+        "pause": {
+          "frame": 1125,
+          "sha256": "676fd0d1a97d946245659a43f40736c2c0fc3f8cedbc2d25844a2003f8b91465",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 3,
+          "mine_cash": 58,
+          "origin": [
+            168,
+            0
+          ]
+        },
+        "quote": {
+          "frame": 1245,
+          "sha256": "ae39f871ef85838901b6512a4389f8e3d8be7e0885eb4255c40ec969697ffa35",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 3,
+          "mine_cash": 58,
+          "origin": [
+            168,
+            0
+          ]
+        },
+        "boiler": {
+          "frame": 1253,
+          "sha256": "51ec72c3ccf2f9f53692895abbbafc0f17832e4311f2bdfe1422d0610706ab9c",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 3,
+          "mine_cash": 36,
+          "origin": [
+            168,
+            0
+          ]
+        },
+        "gallery": {
+          "frame": 1402,
+          "sha256": "81d76fe86c023246d4a19eeccb79f0ecd138554ca278a3d4f2dcb9b46261706f",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 38,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 36,
+          "origin": [
+            168,
+            88
+          ]
+        },
+        "loaded-cart": {
+          "frame": 2134,
+          "sha256": "72d9d56d861c67680835ad41a68a736ffc997427df5289ad7340fe38f0691d0f",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 79,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 32,
+          "origin": [
+            168,
+            88
+          ]
+        },
+        "loaded-lift": {
+          "frame": 2537,
+          "sha256": "87dce5b06ead644c0d0308b84bd2769384875bad601548cfc83a56a6a5d24c28",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 0,
+          "where": 0,
+          "tick": 101,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 32,
+          "origin": [
+            168,
+            88
+          ]
+        },
+        "sold": {
+          "frame": 3512,
+          "sha256": "4770dbcccfa9db01fa5e065221c1d9a2b7b6214096940ff20f294bcb055e481a",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 154,
+          "sold": 6,
+          "due": 81,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 47,
+          "origin": [
+            168,
+            88
+          ]
+        },
+        "west": {
+          "frame": 3606,
+          "sha256": "7a425b8517d93a351cf28e684576b52845c607c5e1ec1342ec64f816bdd473da",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 157,
+          "sold": 6,
+          "due": 81,
+          "site": [
+            0,
+            0
+          ],
+          "scale": 3,
+          "mine_cash": 47,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "east": {
+          "frame": 4237,
+          "sha256": "651062deda801dd86458c73e87cbffc61e3bea81cbd4f742c89d2c4a57b3d3f1",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 185,
+          "sold": 12,
+          "due": 114,
+          "site": [
+            19,
+            0
+          ],
+          "scale": 3,
+          "mine_cash": 68,
+          "origin": [
+            320,
+            0
+          ]
+        },
+        "bottom-east": {
+          "frame": 5110,
+          "sha256": "afdd9e5d27c183f20e205bf82ec523328bf2d73551b1ba665c4b1d9acd2015cf",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 224,
+          "sold": 12,
+          "due": 114,
+          "site": [
+            19,
+            63
+          ],
+          "scale": 3,
+          "mine_cash": 62,
+          "origin": [
+            320,
+            1408
+          ]
+        },
+        "bottom-switched": {
+          "frame": 5150,
+          "sha256": "2efc39b4b37095f9716762f50769d7c6c34608249325bb9a088d6c8491410f6c",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 224,
+          "sold": 12,
+          "due": 114,
+          "site": [
+            19,
+            63
+          ],
+          "scale": 1,
+          "mine_cash": 62,
+          "origin": [
+            0,
+            384
+          ]
+        },
+        "bottom-west": {
+          "frame": 5340,
+          "sha256": "7847d6f82943fa9e05816dad2fc252cfef6d5ae19034f9af225972eb759958f0",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 232,
+          "sold": 12,
+          "due": 114,
+          "site": [
+            0,
+            63
+          ],
+          "scale": 3,
+          "mine_cash": 62,
+          "origin": [
+            0,
+            1408
+          ]
+        },
+        "west-returned": {
+          "frame": 5804,
+          "sha256": "5251cd61fd9c7af9804a3e11e990da859b04b4fb9c5b5cb284129d9190ca1265",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 254,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            0,
+            0
+          ],
+          "scale": 3,
+          "mine_cash": 83,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "return": {
+          "frame": 5921,
+          "sha256": "4e767f8aa7b6e89f7505f48bc232b2415d348265d579c7bf4b66027cabe3da5c",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 3,
+          "cash": 0,
+          "where": 0,
+          "tick": 256,
+          "sold": 18,
+          "due": 107,
+          "site": [
+            10,
+            4
+          ],
+          "scale": 3,
+          "mine_cash": 83,
+          "origin": [
+            168,
+            0
+          ]
+        }
+      },
+      "logs": {
+        "pad.csv": "3ada5813db318c072168e73cd4373ca76e41a8a5974f22ce80dbab6a9e13891c",
+        "positions.csv": "60704ae24418a878dca9f68adb80130eaa592df38967d3b226e3265820318fb6",
+        "taps.csv": "403d59be3c914a23d1a98eedf456b75f52732eb514de363aa2521fef661f9824",
+        "simulation.csv": "9d51ba20f6dabc8e53269c80f5c25186371a70195ec2c86274af33c0913bda13"
+      },
+      "origins": 172,
+      "maximum_xy_pixels": [
+        320,
+        1408
+      ],
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 21,
+        "worst": 21
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 4
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 7,
+        "worst": 7
+      }
+    },
+    "mixed": {
+      "frames": 3305,
+      "inputs": 41,
+      "holds": 0,
+      "positions": 13,
+      "sampled_sp_floor": "0xdec9",
+      "sampled_stack_margin": 649,
+      "wram_banks": {
+        "1": 2396,
+        "2": 2
+      },
+      "peak": {
+        "sprites": 12,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 174,
+        "pinned_bg_slots": 186,
+        "resident_bg_slots": 198,
+        "visible_obj_slots": 9
+      },
+      "observations": {
+        "split_scroll_frames": 0,
+        "ordinary_uniform": 0,
+        "ordinary_alternate": 0,
+        "ordinary_frames": 2364,
+        "hud_decoded": 1899,
+        "settled_1x": 1529,
+        "window_pixel_checks": 25600,
+        "reticles": 1748,
+        "transition_frames": 34,
+        "transition_uniform": 24,
+        "transition_alternate": 24,
+        "settled_3x": 220,
+        "cache_frames": 220,
+        "bg_checks": 37699,
+        "obj_checks": 1246
+      },
+      "ordinary_min_field_colors": 14,
+      "switches": [
+        {
+          "frame": 2006,
+          "site": [
+            8,
+            8
+          ],
+          "to_scale": 3,
+          "settled": 19,
+          "uniform": 14
+        },
+        {
+          "frame": 2445,
+          "site": [
+            8,
+            8
+          ],
+          "to_scale": 1,
+          "settled": 15,
+          "uniform": 10
+        }
+      ],
+      "captures": {
+        "headframe": {
+          "frame": 908,
+          "sha256": "41679d88d0d8000aa7e34b3928098cf04e48c8374d8bae150b1330b07eb3a0d7",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 22,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            10,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "pause": {
+          "frame": 1081,
+          "sha256": "60fe41ba137706ba53fa215619e273bfb4f858b5557fe13b3147a13dca41b1b8",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "quote": {
+          "frame": 1201,
+          "sha256": "060a38db323ef1a4091dc66a71585188e6da6ab654b008a822193bdb51bb7034",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 58,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "boiler": {
+          "frame": 1209,
+          "sha256": "9cc5706e282e755fa91b37594d7fef5f7a4e8521a10872781055c1ef174d3ce5",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 30,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            12,
+            4
+          ],
+          "scale": 1,
+          "mine_cash": 36,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "gallery": {
+          "frame": 1357,
+          "sha256": "ca822d1239151f410197710683434e898b0e30369c42375873734466acebb2f3",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 40,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 36,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "loaded-cart": {
+          "frame": 1982,
+          "sha256": "e9201823bd1bc4eb5c9a83fb515244775526b6ea756438e0a1a74faf36b6bbc2",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 79,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 32,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "loaded-cart-switched": {
+          "frame": 2026,
+          "sha256": "ba29aabc7ccb8adef78edc50573cee18cbf811f4d2ebdfe847b6111663e170e3",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 79,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 32,
+          "origin": [
+            120,
+            136
+          ]
+        },
+        "loaded-lift": {
+          "frame": 2421,
+          "sha256": "feb27c9a54c10b9c7677805381e71e4e259c0e758bfd335e5b0c6aaa69f8e8d8",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 0,
+          "where": 0,
+          "tick": 101,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 3,
+          "mine_cash": 32,
+          "origin": [
+            120,
+            136
+          ]
+        },
+        "loaded-lift-switched": {
+          "frame": 2461,
+          "sha256": "848bcc9c38e1c364f24aa48025d02cbf91fae028ca4ef33eab98126652be6357",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 0,
+          "where": 0,
+          "tick": 101,
+          "sold": 0,
+          "due": 88,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 32,
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "sold": {
+          "frame": 3305,
+          "sha256": "4c7a987625371d55311df657698ad920a20c05f5d251b20658bfc22c21b35cef",
+          "page": "FIELD",
+          "seed": "51A7",
+          "turn": 2,
+          "cash": 0,
+          "where": 0,
+          "tick": 154,
+          "sold": 6,
+          "due": 81,
+          "site": [
+            8,
+            8
+          ],
+          "scale": 1,
+          "mine_cash": 47,
+          "origin": [
+            0,
+            0
+          ]
+        }
+      },
+      "logs": {
+        "pad.csv": "60498ce90e1ad90fa5faf79b35cead64e703cabfd47122bfa262777c55e5d65a",
+        "positions.csv": "982f0d2997cd173be124ced84dc00577700df15f8fba2dc540106fd039e7b392",
+        "simulation.csv": "883b6794b7ba55a7cecb31441217f600565232325833fdd41d8973dd5f6b82ac"
+      }
+    }
+  },
+  "comparison": {
+    "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+    "pause_and_cancel_unchanged": true,
+    "order": "Boiler at (12,4), $22",
+    "order_tick": 30,
+    "before_order_sha256": "2cf0e5164d519bc2dabe4698cbb06fb9d8879965bc3def988241b306d1624a30",
+    "matched_ticks": 124,
+    "first": 31,
+    "last": 154,
+    "trace_sha256": "29c0de34cb9ca6099ba81773fb6082098cdd497cb5e6847c9bb3d4397430aa76"
+  },
+  "passed": true
+}

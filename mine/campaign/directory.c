@@ -1,0 +1,261 @@
+#include "type.h"
+#include "country.h"
+
+static uint8_t post(uint8_t o)
+{
+    if (R.regent==o) return CITY_COUNCIL;
+    for (uint8_t i=0;i<TITLES;++i)
+        if (R.site[i].officer==o) return i;
+    return NONE;
+}
+
+static void roster(void)
+{
+    headline(0,"OFFICERS OF THE HOUSE");
+    status_line(1);
+    for (uint8_t i=0;i<STAFF;++i) {
+        const Officer *o=R.officer+i;
+        uint8_t y=3u+2u*i,id=post(i+1u);
+        option(y,PG_OFFICER,i,people[o->name]); add(y,"    "); add(y,agents[o->trade]);
+        add(y," "); num(y,o->grade+(o->victories>=4u));
+        if (o->dead==DEAD) gold(y+1u,"   In memoriam");
+        else if (!o->hired) { gold(y+1u,"   Fee    "); money(y+1u,o->cost); }
+        else { gold(y+1u,"   "); add(y+1u,id==NONE ? "At liberty" : site(id)); }
+    }
+    option(15,PG_POST,CITY_COUNCIL,"Regent    "); add(15,person(R.regent));
+    hint(16,"Trade +1. Four saves +1.");
+}
+
+static void interview(void)
+{
+    uint8_t i=U.ref,j=post(i+1u);
+    const Officer *o=R.officer+i;
+    static const char *const line[]={
+        "A shaft is a mouth. Feed it.",
+        "The dead use the wires.",
+        "I know iron by its scream.",
+        "Your widow came to tea.",
+        "Every eye has a blind spot.",
+        "There is sap in the glass.",
+        "My father left me his eye."
+    };
+    uint8_t face=i && o->name ? 1u+(o->name-1u)%6u : 0;
+    art(face ? I_FACE0+face-1u : I_RIDER,10,people[o->name]);
+    row(11,line[face]);
+    row(12,agents[o->trade]); add(12,"   Rank "); num(12,o->grade+(o->victories>=4u));
+    add(12,"   Saves "); num(12,o->victories);
+    if (o->dead==DEAD) {
+        gold(13,"Lost in service.");
+        option(15,OP_BACK,0,"Remember");
+    } else if (!o->hired) {
+        row(13,"House   "); money(13,R.cash);
+        order(14,ACT_HIRE,i,"Retain for    "); money(14,o->cost);
+        option(15,PG_SHIFT,0,"Run the works");
+    } else {
+        gold(13,j==NONE ? "Available" : site(j));
+        option(14,PG_WATCH,i,"Choose a post");
+        if (j!=NONE) order(15,ACT_ASSIGN,j<<3,"Recall from duty");
+    }
+    option(16,OP_BACK,0,"Return");
+}
+
+static void jobs(void)
+{
+    uint8_t i=U.ref,y=4;
+    headline(0,person(i+1u));
+    row(1,"One appointment at a time.");
+    gold(2,"Post    Authority here");
+    for (uint8_t id=0;id<=CITY_COUNCIL;++id) {
+        if (id<TITLES && !R.site[id].owned) continue;
+        review(y,ACT_ASSIGN,(id<<3)+i+1u,site(id)); add(y,"    "); num(y,campaign_ability(i,id));
+        if (post(i+1u)==id) add(y,"   Held");
+        ++y;
+    }
+    option(15,OP_BACK,0,"Keep current post");
+}
+
+static void steward(void)
+{
+    uint8_t id=U.ref,at=id==CITY_COUNCIL ? R.regent : R.site[id].officer;
+    headline(0,site(id));
+    row(1,"Now   "); add(1,person(at));
+    if (id==CITY_COUNCIL) {
+        row(2,"Protects votes while away.");
+    } else row(2,"Authority caps crisis grade.");
+    status_line(3);
+    for (uint8_t i=0;i<STAFF;++i) {
+        const Officer *o=&R.officer[i];
+        uint8_t y=i+5u;
+        if (o->dead==DEAD) { row(y,"Lost   "); add(y,person(i+1u)); continue; }
+        if (!o->hired) {
+            option(y,PG_OFFICER,i,person(i+1u)); add(y,"    Hire "); money(y,o->cost);
+        } else {
+            review(y,ACT_ASSIGN,(id<<3)+i+1u,person(i+1u));
+            add(y,"    Rank "); num(y,campaign_ability(i,id));
+            if (at==i+1u) add(y,"   Here");
+        }
+    }
+    if (at) order(12,ACT_ASSIGN,id<<3,"Leave vacant");
+    option(13,PG_OFFICERS,0,"See full roster");
+    option(14,PG_SHIFT,0,"Run the works");
+    hint(16,"A transfer vacates old post.");
+}
+
+static void titles(void)
+{
+    headline(0,"LEASE REGISTER");
+    status_line(1);
+    row(2,"As last reported. Age at right.");
+    for (uint8_t id=0;id<TITLES;++id) {
+        const Holding *h=R.site+id;
+        uint8_t y=4u+id;
+        if (h->owned) {
+            option(y,PG_REPORT,id,site(id)); add(y,"   "); add(y,faults[h->known.fault]);
+            add(y,"   "); num(y,R.turn-h->known.tick);
+        } else {
+            if (id>=DISTRICT) option(y,OP_STREET,id-DISTRICT,site(id));
+            else option(y,OP_ATLAS,id,site(id));
+            add(y,"    Lease "); money(y,campaign_price(id));
+        }
+    }
+    option(14,PG_LETTERS,0,"Dispatches    "); num(14,R.letters);
+    option(15,PG_OFFICERS,0,"Officers & regent");
+    option(16,PG_SHIFT,0,"Run the works");
+}
+
+static void report(void)
+{
+    uint8_t id=U.ref,p=id>=DISTRICT ? CITY : id;
+    const Holding *h=R.site+id;
+    const Ledger *l=&h->known;
+    headline(0,site(id));
+    gold(1,faults[l->fault]); add(1,"    Report   "); num(1,l->tick);
+    caption(2,"Now   ",R.turn); add(2,"     Next mail   "); num(2,h->due);
+    if (id<PITS) {
+        row(4,"Pit till    "); money(4,l->till);
+        caption(5,"Ore under drills    ",l->stock);
+        caption(6,"Sold   ",l->units); add(6,"    Gross   "); money(6,l->gross);
+        row(10,"Costs   "); money(10,l->cost);
+        add(10,l->gross>=l->cost ? "    Net   " : "    Loss   ");
+        money(10,l->gross>=l->cost ? l->gross-l->cost : l->cost-l->gross);
+    } else {
+        row(4,"Rent to date    "); money(4,l->till);
+        row(5,"Costs to date    "); money(5,l->stock);
+        row(6,"Rent   "); money(6,l->gross); add(6,"   Cost   "); money(6,l->cost);
+    }
+    row(7,"On file    "); add(7,person(l->officer));
+    if (l->officer!=h->officer) { row(3,"Order   "); add(3,person(h->officer)); }
+    if (id==HOME_PIT) option(8,PG_NOTE,0,"Opening agreement");
+    if (id>=DISTRICT) {
+        caption(8,"Support    ",l->sway);
+        if (h->autonomous) add(8,"    Auto");
+    }
+    if (l->fault) { gold(9,"Severity   "); num(9,l->strength); }
+    else if (l->cargo) { row(9,"Brought   "); num(9,l->cargo); add(9," "); add(9,wares[h->product]); }
+    if (p!=R.where) option(11,OP_ATLAS,p,"Find on map");
+    else if (p==CITY) option(11,PG_WARD,id-DISTRICT,"Visit the ward");
+    else option(11,OP_HERE,0,"Visit in person");
+    option(12,PG_POST,id,"Appoint a steward");
+    option(13,PG_SHIFT,0,"Run the works");
+    option(14,PG_LETTERS,0,"Dispatches");
+    option(15,PG_TITLES,0,"All holdings");
+}
+
+static const char *const news[]={
+    "-","Lease signed","Fray","Guard held","Fixed","Seam dry","Dividend","Killed",
+    "Halted","Support","Favour called","Advanced","Repaid","Inspection",
+    "Sworn","Awake","Borrowed","Arrears","Town grows","Customs writ","Theft",
+    "East drill","Vote lost","Oath","Research","Elected","Reckoning","Survey",
+    "Appointed","Truce","Uprising"
+};
+
+static void letters(void)
+{
+    headline(0,"THE NIGHT POST");
+    caption(1,"Shift   ",R.turn); add(1,"    Latest first");
+    for (uint8_t i=0;i<R.notices;++i) {
+        const Chronicle *c=&R.log[(R.index+LOG_SIZE-1u-i)%LOG_SIZE];
+        uint8_t y=3u+2u*i,k=c->kind,id=c->ref;
+        gold(y,""); num(y,c->tick); add(y,"    "); add(y,k==EV_OFFICER && !c->value ? "Recalled" : news[k]);
+        switch (k) {
+        case EV_KILLED: case EV_FIX: case EV_ESCALATE: case EV_GUARD:
+        case EV_EMPTY: case EV_LEASE: case EV_SUPPLY: case EV_LOST:
+            option(y+1u,PG_REPORT,id,site(id));
+            if (k==EV_KILLED) { add(y+1u,"   "); add(y+1u,person(c->value)); }
+            else if (c->value && k!=EV_LOST) { add(y+1u,"    "); money(y+1u,c->value); }
+            break;
+        case EV_FOUND: country_label(y+1u,id); break;
+        case EV_OFFICER:
+            option(y+1u,PG_POST,id,site(id));
+            if (c->value) { add(y+1u,"   "); add(y+1u,person(c->value)); }
+            break;
+        case EV_WRIT:
+            option(y+1u,PG_LOANS,0,c->value ? "Fine   " : "Case dismissed");
+            if (c->value) money(y+1u,c->value);
+            break;
+        case EV_VOTE: case EV_LENT: case EV_FAVOUR:
+            row(y+1u,wards[id]); add(y+1u,"   "); num(y+1u,c->value); break;
+        case EV_AUDIT: option(y+1u,PG_NOTE,0,c->value==1 ? "$40 penalty" : "Cleared"); break;
+        case EV_WAKE: case EV_PACT: case EV_DARK: row(y+1u,powers[id]); break;
+        case EV_STUDY: row(y+1u,id==1 ? "Coils" : "Seals"); break;
+        case EV_BOOM: case EV_ELECTION: row(y+1u,"Saint Orra"); break;
+        case EV_REPAID: case EV_CREDIT: case EV_BREACH:
+            option(y+1u,PG_LOANS,0,id>=DISTRICT ? site(id) : "House debt"); break;
+        default: row(y+1u,"Cash    "); money(y+1u,c->value); break;
+        }
+    }
+    if (!R.notices) row(4,"The night train is empty.");
+    option(16,PG_TITLES,0,"All holdings");
+}
+
+static void news_card(void)
+{
+    uint8_t n=U.ref;
+    if (!n) { country_news(); return; }
+    art(n==ACT_PACT ? I_CHAPEL : I_PAPER,5,"RECORDED");
+    status_line(6);
+    if (n==ACT_PACT) {
+        gold(8,powers[R.patron]); row(9,"A second shadow follows.");
+    } else if (n==ACT_STUDY) {
+        gold(8,R.research==1 ? "Coils unlocked" : "Seals unlocked");
+        row(9,R.research==1 ? "Visit Engine Hall." : "Visit Seal Court.");
+    } else if (n==ACT_LEND) {
+        gold(8,"You hold the note.");
+        row(9,"Four shifts until collection.");
+    } else if (n==ACT_CREDIT) {
+        gold(8,"Your signature is enough.");
+        row(9,"House debt    "); money(9,R.debt);
+    } else if (n==ACT_LOCAL_BUILD) {
+        gold(8,"East gallery opened.");
+        row(9,"A second drill is installed.");
+    } else if (n==ACT_TRADE) {
+        gold(8,"No witnesses. So far.");
+        caption(9,"Heat   ",R.heat);
+        if (R.hearing) {
+            gold(8,"The customs clerk saw you.");
+            option(13,PG_LOANS,0,"Hearing in "); num(13,R.hearing); add(13,R.hearing==1u ? " shift" : " shifts");
+        }
+    } else if (n==ACT_QUASH) {
+        gold(8,"The clerk lost the file.");
+        row(9,"Hearing dismissed.");
+        caption(11,"Leverage left   ",R.leverage);
+    } else if (n==ACT_CONTRACT) gold(8,"One favour earned.");
+    else gold(8,"Debt cleared.");
+    if (R.act_value) { row(11,"Received    "); money(11,R.act_value); }
+    if (R.act_cost) { row(12,"Paid    "); money(12,R.act_cost); }
+    option(15,OP_BACK,0,"Continue");
+}
+
+void page_directory(void) MINE_BANKED
+{
+    switch (U.page) {
+    case PG_TITLES: titles(); break;
+    case PG_REPORT: report(); break;
+    case PG_LETTERS: letters(); break;
+    case PG_OFFICERS: roster(); break;
+    case PG_OFFICER: interview(); break;
+    case PG_WATCH: jobs(); break;
+    case PG_POST: steward(); break;
+    case PG_NEWS: news_card(); break;
+    }
+}

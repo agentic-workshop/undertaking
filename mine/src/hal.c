@@ -15,7 +15,13 @@ enum { PANEL_ROWS = 8, PANEL_COLUMNS = 18, MAP_SIDE = 32, MAP_MASK = MAP_SIDE - 
 enum { ALTERNATE_BG = 0x08u, OBJECTS = 0x02u };
 #define OVERVIEW_MAP 0x9800u
 enum { LEGACY_VIEW, ZOOM_VIEW, ZOOM_OVERVIEW, ZOOM_TRANSITION };
+#ifdef MINE_CAMPAIGN
+/* The same storage used for nine sky rows can also service a whole
+ * sixteen-row field. A foreground panel always owns this union alone. */
+enum { RELIEF_ROWS = 16u, RELIEF_FLAG = 0x80u };
+#else
 enum { RELIEF_ROWS = 9u, RELIEF_FLAG = 0x80u };
+#endif
 typedef struct {
     uint8_t x, y, count;
     uint8_t tiles[PANEL_COLUMNS], attrs[PANEL_COLUMNS];

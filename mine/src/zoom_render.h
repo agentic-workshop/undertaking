@@ -15,6 +15,9 @@ typedef struct {
     uint8_t settlement;
     uint8_t foxfire;
     uint8_t night;
+#ifdef MINE_CAMPAIGN
+    uint16_t tick;
+#endif
 } ZoomMapRequest;
 
 typedef enum {
@@ -27,7 +30,15 @@ enum { ZOOM_MAP_ROLE_ROWS = 8u };
 typedef struct {
     uint8_t world_y, revision, lift_y;
     uint8_t tiles[WORLD_W], attrs[WORLD_W];
+#ifdef MINE_CAMPAIGN
+    uint16_t tick;
+#endif
 } ZoomMapRoles;
+
+#ifdef MINE_CAMPAIGN
+void campaign_actors(ZoomMapRoles *row) MINE_BANKED;
+uint8_t campaign_objects(const SimState *sim) MINE_BANKED;
+#endif
 
 void zoom_map_invalidate(ZoomMapRoles *cache) MINE_BANKED;
 ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *panel,

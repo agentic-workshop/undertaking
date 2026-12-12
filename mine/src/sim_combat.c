@@ -41,11 +41,11 @@ static const ThreatProfile threat_profiles[] = {
 static const DefenceProfile normal_defence = {5, 12, 2};
 static const DefenceProfile arc_defence = {8, 8, 4};
 
-static uint16_t wave_rng;
-static uint8_t wave_countdown;
-static uint8_t wave_gap;
-static uint8_t wave_member;
-static uint8_t wave_order;
+SIM_LOCAL uint16_t wave_rng;
+SIM_LOCAL uint8_t wave_countdown;
+SIM_LOCAL uint8_t wave_gap;
+SIM_LOCAL uint8_t wave_member;
+SIM_LOCAL uint8_t wave_order;
 
 static uint8_t distance(uint8_t from, uint8_t to)
 {

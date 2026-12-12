@@ -4,6 +4,30 @@
 #include "ui.h"
 #include "world.h"
 
+#ifdef MINE_CAMPAIGN
+#include "controls.h"
+#include "hal.h"
+
+uint8_t lens_buttons(uint8_t pad,uint8_t previous) MINE_BANKED
+{
+    uint8_t held = previous & LENS_KEYS;
+    uint8_t face = pad & LENS_KEYS;
+    /* Treat a chord as held until both contacts clear. A delayed
+     * second finger after a committed single press must not also act. */
+    if (held == LENS_KEYS || (held && face == LENS_KEYS))
+        return (pad & (uint8_t)~LENS_KEYS) | held;
+    if (held || face == LENS_KEYS) return pad;
+    /* One button alone. Sample immediately for an edge seen late during
+     * a redraw, then allow two LCD frames of physical switch skew. */
+    for (uint8_t n=0;;++n) {
+        uint8_t live=hal_pad() & LENS_KEYS;
+        if (live == LENS_KEYS) return pad | LENS_KEYS;
+        if (!(live & face) || n == LENS_GRACE_FRAMES) return pad;
+        hal_vsync();
+    }
+}
+#endif
+
 #define DETAIL_TILES 3u
 #define DETAIL_X_MAX (WORLD_W * DETAIL_TILES - WORLD_W)
 #define DETAIL_Y_MAX (WORLD_H * DETAIL_TILES - UI_VIEW_ROWS)
@@ -30,6 +54,11 @@ static void request(uint8_t scale, uint8_t x_tiles, uint8_t y_tiles)
 
 static uint8_t refocus(uint8_t cell, uint8_t extent, uint8_t maximum)
 {
+#ifdef MINE_CAMPAIGN
+    /* From the yard, frame the whole winding wheel and the hill line.
+     * The cage remains visible. Deeper targets still centre on the face. */
+    if (extent==UI_VIEW_ROWS && cell<=WORLD_SURFACE_Y) return 0;
+#endif
     /* Choose the smaller origin when the exact centre is half a tile. */
     int16_t start = (int16_t)cell * 3 + 1 - extent / 2;
     if (start < 0) return 0;

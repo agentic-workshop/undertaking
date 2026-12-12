@@ -1,0 +1,330 @@
+#include "album.h"
+#include "hal.h"
+#include "game.h"
+#ifdef MINE_BANKED_ROM
+#include <gb/gb.h>
+#endif
+#include <string.h>
+
+#ifdef MINE_BANKED_ROM
+__at (0xd400) Album album;
+#else
+Album album;
+#endif
+typedef char AlbumFits[sizeof(Album)<=0x640u ? 1 : -1];
+
+/* Only the open card is materialised. The return stack is three bytes
+ * per visit and retains the selected row even across a confirmation. */
+static void jump(uint8_t page,uint8_t ref)
+{
+    U.has_bill=0;
+    U.page=page;
+    U.ref=ref;
+    U.cursor=0;
+}
+
+static void back(void);
+
+static void push(uint8_t page,uint8_t ref)
+{
+    /* Following a lead consumes the receipt just like closing it. */
+    if (U.page==PG_NEWS && U.depth) back();
+    if (U.page==page && U.ref==ref) return;
+    if (U.depth==16) {
+        memmove(U.back,U.back+1,15u*sizeof(Bookmark));
+        --U.depth;
+    }
+    Bookmark *b=U.back+U.depth++;
+    b->page=U.page;
+    b->ref=U.ref;
+    b->cursor=U.cursor;
+    jump(page,ref);
+}
+
+static void root(uint8_t page,uint8_t ref)
+{
+    U.depth=0;
+    jump(page,ref);
+}
+
+static void here(void)
+{
+    uint8_t p=R.where;
+    if (p==NONE) root(PG_WILD,0);
+    else if (p==CITY) root(PG_TOWN,0);
+    else if (p==CHAPEL) root(PG_CHAPEL,0);
+    else if (p==PEAK) root(PG_MOUNT,0);
+    else if (p<PITS && R.site[p].owned) root(PG_MINE,p);
+    else root(PG_LAND,p);
+}
+
+static void back(void)
+{
+    if (U.depth) {
+        const Bookmark *b=&U.back[--U.depth];
+        jump(b->page,b->ref);
+        U.cursor=b->cursor;
+    } else if (U.page==PG_RESUME) {
+        push(PG_ORIGIN,0);
+    } else if (U.page==PG_END || U.page==PG_CLASH) {
+        return;
+    } else if (U.page==PG_MINE) {
+        campaign_detail(R.where);
+    } else if (U.page==PG_WORLD || U.page==PG_DESK || U.page==PG_INTRO ||
+               U.page==PG_WOKE) here();
+    else {
+        R.focus=R.home;
+        root(PG_WORLD,0);
+    }
+}
+
+void page_build(void) MINE_BANKED
+{
+    U.choices=U.art=U.start=0;
+    memset(U.style,0,sizeof U.style);
+    for (uint8_t i=0;i<18;++i) U.line[i][0]=0;
+    strcpy(U.line[17],"A Choose    B Back    Sel House");
+    U.style[17]=2;
+    switch (U.page) {
+    case PG_WORLD: case PG_RIDE: case PG_WILD: case PG_LAND:
+    case PG_MINE: case PG_WORKS: case PG_UPKEEP: case PG_NOTE:
+        page_land(); break;
+    case PG_TOWN: case PG_WARD: case PG_MILL: case PG_COUNCIL: case PG_VOTES:
+    case PG_LAB: case PG_RECIPES: case PG_MARKET: case PG_GOOD:
+        page_borough(); break;
+    case PG_FINANCE: case PG_BANK: case PG_CLUB: case PG_LOANS:
+    case PG_NOTEBOOK: case PG_PATRON: case PG_CONFIRM: case PG_BAD: case PG_DEMAND:
+        page_finance(); break;
+    case PG_CHAPEL: case PG_MOUNT: case PG_OATH: case PG_CLASH:
+    case PG_END: case PG_SCORE: case PG_RESTART: case PG_PATHS: case PG_WOKE:
+        page_conclusion(); break;
+    case PG_REPORT: case PG_TITLES: case PG_WATCH: case PG_CALL:
+    case PG_OFFICERS: case PG_OFFICER: case PG_POST: case PG_LETTERS:
+    case PG_NEWS:
+        page_directory(); break;
+    default: page_desk(); break;
+    }
+    if (U.cursor>=U.choices) U.cursor=0;
+}
+
+static void fail(uint8_t why)
+{
+    U.result=why;
+    push(PG_BAD,why);
+    page_beep(4);
+}
+
+static void apply(uint8_t code,uint8_t arg)
+{
+    U.open_cash=R.cash;
+    U.has_bill=code==ACT_WAIT || code==ACT_WORK;
+    uint8_t result=campaign_act(code,arg);
+    if (result!=OKAY) {
+        fail(result);
+        return;
+    }
+    if (R.ending) { root(PG_END,0); page_beep(5); return; }
+    page_beep(3);
+    switch (code) {
+    case ACT_TRAVEL: here(); break;
+    case ACT_BUY:
+        if (arg<PITS) here();
+        break;
+    case ACT_ASSIGN: back(); break;
+    case ACT_STAND: root(PG_WOKE,0); break;
+    case ACT_RITE: root(PG_CLASH,0); break;
+    case ACT_ADVANCE: jump(PG_CLASH,0); break;
+    case ACT_FLEE: here(); break;
+    case ACT_SURVEY: push(PG_NEWS,0); break;
+    case ACT_CREDIT: case ACT_TRADE: case ACT_CONTRACT: case ACT_LEND:
+    case ACT_PACT: case ACT_STUDY: case ACT_LOCAL_BUILD: case ACT_SETTLE: case ACT_QUASH:
+        push(PG_NEWS,code); break;
+    default: break;
+    }
+    if (R.crisis && !U.wake) {
+        U.wake=1;
+        if (U.page==PG_NEWS) back();
+        if (U.page!=PG_WOKE) push(PG_WOKE,0);
+    }
+}
+
+static void select_item(uint8_t op,uint8_t ref)
+{
+    if (op<PG_TOTAL) {
+        if (op==PG_LETTERS) R.unread=R.letters=0;
+        if (op==PG_WORLD) R.focus=R.home;
+        push(op,ref);
+    } else if (op>=OP_REVIEW) {
+        U.code=op-OP_REVIEW;
+        U.arg=ref;
+        push(PG_CONFIRM,ref);
+    } else if (op>=OP_ACTION) apply(op-OP_ACTION,ref);
+    else switch (op) {
+    case OP_ACCEPT: back(); apply(U.code,U.arg); break;
+    case OP_BACK: back(); break;
+    case OP_ENTER: campaign_detail(R.where); break;
+    case OP_DESK: root(PG_DESK,0); break;
+    case OP_HERE: here(); break;
+    case OP_ATLAS:
+        R.focus=ref<PLACES ? R.posts[ref] : R.home;
+        push(PG_WORLD,0);
+        break;
+    case OP_TOWN:
+        if (R.where==CITY) here();
+        else { R.focus=R.posts[CITY]; push(PG_RIDE,R.focus); }
+        break;
+    case OP_STREET:
+        if (R.where==CITY) push(PG_WARD,ref);
+        else { R.focus=R.posts[CITY]; push(PG_RIDE,R.focus); }
+        break;
+    case OP_SOUND: R.muted^=1u; page_beep(6); break;
+    case OP_SAVE:
+        U.result=campaign_save();
+        if (U.result) fail(U.result);
+        else { push(PG_FILE,0); page_beep(3); }
+        break;
+    case OP_LOAD:
+        U.result=campaign_restore();
+        if (U.result) fail(U.result);
+        else {
+            U.wake=R.crisis;
+            if (R.ending) root(PG_END,0);
+            else if (R.route) root(PG_CLASH,0);
+            else here();
+        }
+        break;
+    case OP_LEAVE: push(PG_ORIGIN,0); break;
+    case OP_NEW: {
+        uint16_t seed=ref==2 ? U.draft : ref ? R.seed : (uint16_t)(R.seed*25173u+13849u);
+        sim_init(seed);
+        ui_init();
+        break;
+    }
+    }
+}
+
+/* A seed assigns an address once. Art, signs and controls share it. */
+uint8_t campaign_street(uint8_t cell) MINE_BANKED
+{
+    return R.street[cell];
+}
+
+static void select_map(void)
+{
+    if (U.page==PG_WORLD) {
+        if (R.focus!=R.home) push(PG_RIDE,R.focus);
+        else here();
+    } else {
+        static const uint8_t offices[5]={PG_MARKET,PG_COUNCIL,PG_LAB,PG_BANK,PG_CLUB};
+        uint8_t id=campaign_street(U.city);
+        push(id<WARDS ? PG_WARD : offices[id-WARDS],id);
+    }
+}
+
+static uint8_t steer(uint8_t pos,uint8_t w,uint8_t cells,uint8_t key)
+{
+    if (key&UI_UP) return pos>=w ? pos-w : pos+cells-w;
+    if (key&UI_DOWN) return pos+w<cells ? pos+w : pos+w-cells;
+    if (key&UI_LEFT) return pos%w ? pos-1u : pos+w-1u;
+    return (pos+1u)%w ? pos+1u : pos+1u-w;
+}
+
+static void draw_lots(void)
+{
+    uint16_t time=R.seed;
+#ifdef MINE_BANKED_ROM
+    time^=sys_time^((uint16_t)DIV_REG<<8);
+#endif
+    U.draft=(uint16_t)(time*25173u+13849u);
+    U.ref=0;
+}
+
+static void survey_key(uint8_t key)
+{
+    uint8_t shift=(3u-(U.ref&3u))*4u;
+    uint16_t mask=(uint16_t)15u<<shift;
+    if (key&UI_A) select_item(OP_NEW,2);
+    else if (key&UI_B) {
+        if (U.depth) back();
+    } else if (key&UI_START) draw_lots();
+    else if (key&UI_SELECT) { U.draft=MINE_DEFAULT_SEED; U.ref=0; }
+    else if (key&UI_LEFT) U.ref=(U.ref+3u)&3u;
+    else if (key&UI_RIGHT) U.ref=(U.ref+1u)&3u;
+    else {
+        uint16_t digit=(U.draft>>shift)+(key&UI_UP ? 1 : 15);
+        U.draft=(U.draft&~mask)|((digit&15u)<<shift);
+    }
+    U.first=1;
+    if (U.page==PG_ORIGIN) page_beep(0);
+}
+
+void page_key(uint8_t key) MINE_BANKED
+{
+    uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN;
+    U.ready=0;
+    if (U.page==PG_ORIGIN) { survey_key(key); return; }
+    if (key&0xf0u) {
+        if ((key&UI_B) || !(key&UI_A) || !U.choices || U.opcode[U.cursor]!=OP_SOUND)
+            page_beep(key&UI_B ? 2u : 1u);
+        if (key&UI_B) back();
+        else if (key&UI_A) {
+            if (map) select_map();
+            else if (U.choices) select_item(U.opcode[U.cursor],U.param[U.cursor]);
+        } else if (R.ready && !R.ending && !R.route && U.page!=PG_CONFIRM) {
+            /* A receipt is ephemeral. A later order can change all three
+             * result fields, so never leave one on the return stack. */
+            if (U.page==PG_NEWS) back();
+            if (key&UI_START) {
+                if (U.page==PG_GUIDE) back();
+                else push(PG_GUIDE,0);
+            } else if (U.page==PG_DESK) back();
+            else push(PG_DESK,0);
+        }
+        U.first=1;
+    } else if (map) {
+        if (U.page==PG_WORLD) R.focus=steer(R.focus,CHART_COLS,HEXES,key);
+        else U.city=steer(U.city,3,9,key);
+        U.first=2;
+        page_beep(0);
+    } else if (U.choices) {
+        if (key&(UI_DOWN|UI_RIGHT)) U.cursor=(U.cursor+1u)%U.choices;
+        else U.cursor=U.cursor ? U.cursor-1u : U.choices-1u;
+        page_beep(0);
+    }
+}
+
+void campaign_play(void) MINE_BANKED
+{
+    uint8_t previous=hal_pad(),repeat=14;
+    memset(&U,0,sizeof U);
+    U.city=4;
+    U.wake=R.crisis;
+    draw_lots();
+    if (!R.ready) root(campaign_slot() ? PG_RESUME : PG_ORIGIN,0);
+    else if (R.ending) root(PG_END,0);
+    else if (R.shown==2) { R.shown=1; root(PG_WOKE,0); }
+    else if (!R.shown) { R.shown=1; root(PG_INTRO,0); }
+    else here();
+    if (house.return_page==H_CAMPAIGN && !R.ending) {
+        house.return_page=H_FIELD;
+        push(PG_GUIDE,0);
+    }
+    U.first=1;
+    while (house.page==H_CAMPAIGN) {
+        if (U.first) {
+            page_build();
+            page_render(U.first==2);
+            U.first=0;
+        } else if (!U.ready) page_point();
+        U.ready=1;
+        hal_vsync();
+        page_motion();
+        uint8_t pad=hal_pad(),pressed=pad&(uint8_t)~previous;
+        if ((pad&15u)!=(previous&15u)) repeat=16;
+        else if ((pad&15u) && !--repeat) { pressed|=pad&15u; repeat=6; }
+        previous=pad;
+        if (pressed) page_key(pressed);
+    }
+    U.ready=0;
+    U.page=PG_NONE;
+}

@@ -7,8 +7,14 @@
 #include "minerals.h"
 #include "sim.h"
 #include "zoom_controls.h"
+#ifdef MINE_CAMPAIGN
+#include "controls.h"
+#endif
 #ifdef MINE_HOUSE
 #include "house.h"
+#ifdef MINE_CAMPAIGN
+#include "campaign.h"
+#endif
 #endif
 
 #define SCROLL_MAX (WORLD_H - UI_VIEW_ROWS)
@@ -96,6 +102,10 @@ static void focus_surface(void)
 void ui_title_init(void) MINE_BANKED
 {
     memset(&ui, 0, sizeof ui);
+#ifdef MINE_HOUSE
+    /* This absolute record is outside the C startup zero-fill. */
+    house.page = H_FIELD;
+#endif
     ui.mode = mine_fsm_initial(MINE_FSM_MODE);
     notice = "";
     recovery_notice = 0;
@@ -181,6 +191,9 @@ static void title_input(uint8_t pressed)
 static void pause_shift(void)
 {
     pause_selection = PAUSE_RESUME;
+#ifdef MINE_CAMPAIGN
+    draft_seed = campaign_seed();
+#endif
     mode(MINE_MODE_PAUSE);
 }
 
@@ -189,6 +202,16 @@ static void pause_input(uint8_t pressed)
     if ((pressed & (UI_START | UI_B)) || ((pressed & UI_A) && pause_selection == PAUSE_RESUME)) {
         mode(MINE_MODE_RESUME);
     } else if ((pressed & UI_A) && pause_selection == PAUSE_NEW_SHIFT) {
+#ifdef MINE_CAMPAIGN
+        if (house.condition == WORKING) {
+            mode(MINE_MODE_RESUME);
+            ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
+            focus_surface();
+            house_enter();
+            house.return_page = H_CAMPAIGN;
+            return;
+        }
+#endif
         uint16_t previous = seed_sequence;
         seed_sequence ^= sim_state()->tick;
         do {
@@ -394,6 +417,14 @@ static bool showing_zoom_recovery(void)
     return recovery_notice && ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD;
 }
 
+static uint8_t switch_lens(void)
+{
+    if (!zoom_request_scale(destination_scale(), ui.x, ui.y)) return 0;
+    if (mine_zoom_request.scale == MINE_ZOOM_1X)
+        update_scroll(mine_zoom_request.y_tiles);
+    return 1;
+}
+
 static void activate_dispatch(void)
 {
     switch (ui.selection) {
@@ -421,11 +452,7 @@ static void activate_dispatch(void)
         notice = "AT SURFACE";
         break;
     case DISPATCH_ZOOM:
-        if (zoom_request_scale(destination_scale(), ui.x, ui.y)) {
-            if (mine_zoom_request.scale == MINE_ZOOM_1X)
-                update_scroll(mine_zoom_request.y_tiles);
-            interaction(MINE_INTERACTION_SET_ZOOM);
-        }
+        if (switch_lens()) interaction(MINE_INTERACTION_SET_ZOOM);
         break;
     }
 }
@@ -486,7 +513,11 @@ static void commit(void)
         break;
     default:
         reason = sim_repair(ui.x, ui.y);
+#ifdef MINE_CAMPAIGN
+        success = "FIXED  B HOUSE";
+#else
         success = "REPAIRED";
+#endif
         break;
     }
     ui.last_reason = reason;
@@ -502,6 +533,13 @@ static void active_input(uint8_t pressed)
     }
     ui.last_reason = P_OK;
     if (pressed & UI_B) {
+#ifdef MINE_CAMPAIGN
+        if (ui.interaction == MINE_INTERACTION_FIELD && !mine_zoom_switching) {
+            focus_surface();
+            house_enter();
+            return;
+        }
+#endif
         back();
         return;
     }
@@ -512,7 +550,11 @@ static void active_input(uint8_t pressed)
             if (ui.interaction == MINE_INTERACTION_STATUS) ui.selection = DISPATCH_STATUS;
             else if (ui.interaction == MINE_INTERACTION_RESEARCH ||
                      ui.interaction == MINE_INTERACTION_CONFIRM_RESEARCH) ui.selection = DISPATCH_TECH;
+#ifdef MINE_CAMPAIGN
+            else ui.selection = DISPATCH_ZOOM;
+#else
             else ui.selection = DISPATCH_STATUS;
+#endif
             interaction(MINE_INTERACTION_OPEN_DISPATCH);
         }
         return;
@@ -541,7 +583,9 @@ static void active_input(uint8_t pressed)
     case MINE_INTERACTION_DISPATCH:
         if (pressed & UI_A) activate_dispatch();
         /* Preserve the existing one-press route from Economy to Surface. */
+#ifndef MINE_CAMPAIGN
         else if (ui.selection == DISPATCH_STATUS && (pressed & UI_UP)) ui.selection = DISPATCH_SURFACE;
+#endif
         else ui.selection = move_selection(ui.selection, pressed, DISPATCH_COUNT);
         break;
     case MINE_INTERACTION_BUILD:
@@ -572,6 +616,14 @@ static void active_input(uint8_t pressed)
 void ui_input(uint8_t pressed) MINE_BANKED
 {
     if (!pressed) return;
+#ifdef MINE_CAMPAIGN
+    if ((pressed & LENS_KEYS) == LENS_KEYS && ui.mode < MINE_MODE_CODEX) {
+        /* Keep any open quote, cursor or pause choice. Only the lens
+         * changes. In particular neither face button reaches commit(). */
+        if (!mine_zoom_switching && switch_lens()) recovery_notice = 0;
+        return;
+    }
+#endif
     if (showing_zoom_recovery() && mine_zoom_state == MINE_ZOOM_OVERVIEW)
         recovery_notice = 0;
     notice = "";
@@ -643,9 +695,17 @@ static void session_line(uint8_t row)
         switch (row) {
         case 0: put("SHIFT PAUSED"); break;
         case 1: put("RESUME"); break;
+#ifdef MINE_CAMPAIGN
+        case 2: put(house.condition == WORKING ? "HOUSE JOURNAL" : "NEW DEED"); break;
+#else
         case 2: put("NEW SHIFT"); break;
+#endif
         case 3: put("INFO / CODEX"); break;
+#ifdef MINE_CAMPAIGN
+        case 4: seed_line(house.condition == WORKING ? draft_seed : sim_state()->seed); break;
+#else
         case 4: seed_line(sim_state()->seed); break;
+#endif
         case 5: put("A CHOOSE    B RESUME"); break;
         }
     } else if (ui.mode == MINE_MODE_SEED_EDITOR) {
@@ -661,7 +721,11 @@ static void session_line(uint8_t row)
         switch (row) {
         case 0: put("RESTART SHIFT?"); break;
         case 1: seed_line(draft_seed); break;
+#ifdef MINE_CAMPAIGN
+        case 2: put("UNSAVED HOUSE WILL BE LOST"); break;
+#else
         case 2: put("CURRENT MINE WILL BE LOST"); break;
+#endif
         case 3: put("A START    B BACK"); break;
         }
     }
@@ -931,6 +995,12 @@ static void confirm_line(uint8_t row)
         }
         return;
     }
+#ifdef MINE_CAMPAIGN
+    if (!row && id == ORDER_REPAIR && is_lift() && house.condition == NEWS_RECEIVED) {
+        put("FIX LIFT? THEN B OPENS HOUSE");
+        return;
+    }
+#endif
     switch (row) {
     case 0: put("PLACE ORDER?"); break;
     case 1:

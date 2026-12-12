@@ -1,8 +1,8 @@
 # Project Ono Sendai product brief
 
-**Stage** • Single-mine cartridge release and a separate playable opening in town. **Decision owner** • JC.
+**Stage** • Full campaign under playtest alongside the single-mine release and first-journey study. **Decision owner** • JC.
 
-JC commissioned a fresh cartridge game on 2026-12-10. Moonmoss supplied earlier toolchain and playtest evidence. *Undertaking* is an original Victorian mining simulation set in one underground section. The player is the overseer. A reticle selects sites and equipment, and the miners, freight and defences work autonomously.
+JC commissioned a fresh cartridge game on 2026-12-10. Moonmoss supplied earlier toolchain and playtest evidence. *Undertaking* is an original economic strategy game for players who enjoy managing a mine by hand and deciding when to let someone else run it. A broke overseer becomes a creditor, a political power and finally a party to the fate of the city. A reticle selects sites and equipment. The miners, freight and defences work autonomously.
 
 ## The House and the mountain
 
@@ -14,9 +14,22 @@ Attention has a location. The player can take command at one holding. The others
 
 **Opening under playtest.** [ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) adds one visitable town to the working mine. Leave the pit, receive a dated report, negotiate, fit a new lift drum and decide whether to put Shaw in charge. The [playtest guide](mine/house/README.md) records the implemented controls and terms. Saint Orra, the cast, prices, delays, inspection trigger and appointment threshold are working choices for review. The regular release retains the opening and mine controls described below.
 
-**Later campaign scope.** One growing city anchors a regional hex map of mines, depots and outposts. A holding must carry its costs and withstand a second pressure. Underground it is the things in the dark. In the city it is politics, criminal influence and rival control of neighbourhoods. Officers can move between duties and be lost. Purchased and extracted materials feed crafting, refinement, logistics and research. Competing claims on the House should make personal intervention costly.
+**Campaign scope.** One growing city anchors a regional hex map of mines, depots and outposts. A holding must carry its costs and withstand a second pressure. Underground it is the things in the dark. In the city it is politics, criminal influence and rival control of neighbourhoods. Officers can move between duties and be lost. Purchased and extracted materials feed crafting, refinement, logistics and research. Competing claims on the House should make personal intervention costly.
 
 Keep the technology tree, basic rules and routes to essential services learnable across runs. Vary workable geology, urban form, markets, industry, personnel and control through the seed. Starting advancement is a separate setting. On a 4 MiB cartridge, use bounded entities and conditional events for the other powers. One hidden Sleeper shapes the dominant economy. Prosperity brings the awakening, while opposition, alliance or pacts with a rival change how it comes about.
+
+## Campaign playtest
+
+**2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.
+
+- Start with the cost of a failed lift. A player can pay from savings, make a truthful or false application, seek the Club or mortgage shipments to the well. The first creditor collects against that pit. Later, city credit binds the House. Lending turns a rival's future payment into influence.
+- Work a single pit in real time or run shifts through its books. Revisit the mine at the same coordinates in either camera. Paid construction, individual ore cells, services, unfinished shipments and damage belong to that lease. Dividends ride with dated reports. Operations at a distance can earn, stop, lose a steward or conceal trouble in transit.
+- Traverse 35 hexes. Choose among three mines, a freight depot, a relay and four workshops in one growing city. The 27 other hexes carry nine connected inquiries. Following a lead and signing a private bargain change what the House can learn and collect. The mountain and chapel remain present on every survey.
+- The Exchange anchors eight surrounding addresses. Variations in ore, families, public industry, prices and officers change the value of buying, making, assigning a steward or accepting a contract. The same research and recipes work in every seed. Keep a route back from poverty through paid work.
+- Win three votes, hold at least two mines and bring a Seal to stand for Lord Provost. The last filed statements govern surety on idle works. Prosperity or office wakes a single hidden power. Oppose it, call on another power or ally with it. Make three costly decisions at the summit. Defeat and victory both have a closing book.
+- Track the same 16-bit deed and rules on console and in the offline emulator. The screen has 160 × 144 pixels and the flash budget is 4 MiB. Keep the rules inside the cartridge, including the choice of ending. The offline player supplies device controls, sound and journal transfer.
+
+**Boundaries.** This campaign uses a bounded cast of rival families, contracts and incidents. It has one city. A separate simulation of every rival's company, multi-city play, iOS controls and network services are outside this cartridge playtest. Physical sign-off requires an identified device and the actual image. Existing release-specific criteria follow.
 
 ## Player loop
 
@@ -65,5 +78,5 @@ The `mine-enrichment@r1` revision introduced seeded visual variation, distinctiv
 
 The earlier mine-works revision adds the paid development loop and separates mine-wide and site controls. Its qualification includes a newly built haulage route, two development plans on the same geology, and timed native overlay checks. [Mine development](FEATURES/ONO-017-excavate-and-equip-a-mine-from-selected-cells.md) · [Mine Office and site palette](FEATURES/ONO-018-operate-a-compact-site-palette-and-mine-office.md)
 
-Emulator qualification binds the replays, native captures, model checks, timing and coverage evidence to the source inputs and exact ROM. Physical qualification uses that ROM on an identified Chromatic and cartridge under ONO-012. The wider game, audience and compatibility remain open. [Architecture](ARCHITECTURE.md) · [Named build and feature ownership](FEATURE_DECOMPOSITION.md) · [Emulator gate](gates/MINE-ROM.md) · [Physical gate](gates/MINE-CHROMATIC.md)
+Emulator qualification binds the replays, native captures, model checks, timing and coverage evidence to the source inputs and exact ROM. Physical qualification uses that ROM on an identified Chromatic and cartridge under ONO-012. The campaign has a [separate qualification contract](gates/UNDERTAKING-CAMPAIGN.md). [Architecture](ARCHITECTURE.md) · [Named build and feature ownership](FEATURE_DECOMPOSITION.md) · [Emulator gate](gates/MINE-ROM.md) · [Physical gate](gates/MINE-CHROMATIC.md)
 

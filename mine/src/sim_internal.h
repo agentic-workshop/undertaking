@@ -6,6 +6,13 @@
 
 extern SimState mine_sim;
 
+/* A campaign moves these otherwise local timers with the matching pit. */
+#ifdef MINE_CAMPAIGN
+#define SIM_LOCAL
+#else
+#define SIM_LOCAL static
+#endif
+
 uint8_t sim_can_spend(uint8_t cost);
 void sim_spend(uint8_t cost);
 void sim_record_sale(uint8_t load, uint8_t tier);

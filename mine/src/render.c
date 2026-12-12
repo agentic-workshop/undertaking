@@ -65,6 +65,15 @@ static union {
         uint8_t object_tags[40u];
     } detail;
 } surface_cache;
+#ifdef MINE_CAMPAIGN
+/* The field is rebuilt after a House visit. Lend its unused fixed bank
+ * drawing buffer to the temporary checkpoint copier during that visit. */
+typedef char TransferFits[sizeof(surface_cache)>=256u ? 1 : -1];
+uint8_t *campaign_buffer(void) MINE_BANKED
+{
+    return (uint8_t *)&surface_cache;
+}
+#endif
 static uint8_t cached_surface_valid[UI_VIEW_ROWS];
 static uint8_t cached_surface_revision[UI_VIEW_ROWS];
 static uint8_t starting_surface_revision[UI_VIEW_ROWS];
@@ -1070,6 +1079,13 @@ static void render_detail(void)
         request.foxfire = (sim->tick & 7u) == 1u;
         request.night = ((uint8_t)sim->tick >> 6u) == 2u;
         art_seed = sim->seed;
+#ifdef MINE_CAMPAIGN
+        request.tick=sim->tick;
+        /* Only release pins from a latched plane. A late second pan within
+         * this render must protect both the old and intermediate images. */
+        if (field_scale == FIELD_DETAIL && !mine_view_pending &&
+            (request.x != zoom_origin_x || request.y != zoom_origin_y)) zoom_map_retire();
+#endif
         ZoomMapResult update = zoom_map_update(&request, &prior, field_scale == FIELD_TRANSITION);
         if (update == ZOOM_MAP_READY && field_scale == FIELD_DETAIL &&
             !before && request.x == zoom_origin_x && request.y == zoom_origin_y &&
@@ -1121,10 +1137,16 @@ static void render_detail(void)
         sprite_count = 0u;
         sprite(ui.x, ui.y, ART_S_CURSOR, ART_O_ICE);
         zoom_sprites_cursor_done();
+#ifdef MINE_CAMPAIGN
+        zoom_threats = campaign_objects(sim);
+#else
         zoom_threats = threat_sprites(sim, sim->tick & 1u);
         sprite_count += zoom_freight_sprites(sim);
+#endif
         defence_effects(sim, sim->tick & 1u);
+#ifndef MINE_CAMPAIGN
         machine_sprites(sim, sim->tick & 1u);
+#endif
         zoom_sprites_detail();
         if (settlement_zoom_sky(sim, ambient_subframe, zoom_origin_y, &disc))
             hal_sky_palette(&mine_bg_palettes[ART_P_VIOLET * 4u]);

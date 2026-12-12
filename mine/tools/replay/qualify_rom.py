@@ -101,7 +101,7 @@ def read_rom_layout(symbols, bank_count, *, zoom=False):
     return banks
 
 
-def check_bank_references(symbols, objects):
+def check_bank_references(symbols, objects, *, tail_calls=False):
     """Check switchable ROM references at their SDCC-generated call sites."""
     audited = {}
     for obj in objects:
@@ -132,6 +132,11 @@ def check_bank_references(symbols, objects):
                     continue
                 expected = [f"lde,#b{name}", f"ldhl,#{name}", "call___sdcc_bcall_ehl"]
                 sequence = [re.sub(r"\s+", "", text) for _, text in instructions[index - 1:index + 2]]
+                # SDCC can tail-call the same bank-restoring trampoline when
+                # the caller immediately returns its result. Still require
+                # the exact two loads and the linked bank number.
+                if tail_calls and sequence[-1] == "jp___sdcc_bcall_ehl":
+                    expected[-1] = "jp___sdcc_bcall_ehl"
                 if sequence != expected or symbols.get(f"b{name}") != targets[name]:
                     raise ValueError(f"{assembly.name}:{line} has an unchecked reference to {name} "
                                      f"in ROM bank {targets[name]}")

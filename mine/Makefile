@@ -123,3 +123,7 @@ qualify: check
 ifneq ($(filter house%,$(MAKECMDGOALS)),)
 include house/house.mk
 endif
+
+ifneq ($(filter campaign%,$(MAKECMDGOALS)),)
+include campaign/campaign.mk
+endif

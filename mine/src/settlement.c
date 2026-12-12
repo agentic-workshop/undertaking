@@ -87,6 +87,10 @@ static void illuminate(uint8_t phase, uint8_t step, uint8_t band)
     hal_sky_frame(palette, ramp);
 }
 
+#ifdef MINE_CAMPAIGN
+void weather_light(uint8_t district, uint8_t step, uint8_t band) MINE_BANKED;
+#endif
+
 static void sky_motion(const SimState *sim, uint8_t subframe, SettlementDisc *disc,
                        uint8_t band, uint8_t *previous_step)
 {
@@ -103,7 +107,13 @@ static void sky_motion(const SimState *sim, uint8_t subframe, SettlementDisc *di
     step = phase * SETTLEMENT_LIGHT_STEPS + shade;
     if (*previous_step != step) {
         *previous_step = step;
-        illuminate(phase, shade, band);
+#ifdef MINE_CAMPAIGN
+        /* The other two leases flip different high seed bits. */
+        uint8_t district = (sim->seed >> 14u) ^ 1u;
+        if (district) weather_light(district, step, band);
+        else
+#endif
+            illuminate(phase, shade, band);
     }
     disc->tile = phase == 0u || phase == 3u ? SETTLEMENT_SUN : SETTLEMENT_MOON;
     if (!(phase & 1u)) travel += LIGHT_FRAMES;
@@ -141,14 +151,25 @@ void settlement_row(uint8_t y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
 {
     uint8_t x;
     const uint8_t *source = &layout[y * WORLD_W];
+#ifdef MINE_CAMPAIGN
+    const uint8_t *colors = settlement_art[settlement_stage].attributes + y * WORLD_W;
+#endif
     for (x = 0; x < WORLD_W; ++x) {
         uint8_t id = source[x];
+#ifdef MINE_CAMPAIGN
+        attrs[x] = colors[x] | 8u;
+#else
         attrs[x] = ART_P_VIOLET | 8u;
+#endif
         if (id < 96u) tiles[x] = 160u + id;
         else if (id < 118u) tiles[x] = 106u + id - 96u;
         else if (id < 126u) tiles[x] = 8u + id - 118u;
         else {
+#ifdef MINE_CAMPAIGN
+            attrs[x] &= 7u;
+#else
             attrs[x] = ART_P_VIOLET;
+#endif
             tiles[x] = ART_BG_COUNT + id - 126u;
         }
     }

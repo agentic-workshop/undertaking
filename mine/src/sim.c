@@ -1,6 +1,9 @@
 #include <string.h>
 #include "minerals.h"
 #include "sim_internal.h"
+#ifdef MINE_CAMPAIGN
+#include "campaign.h"
+#endif
 #ifdef MINE_HOUSE
 #include "house.h"
 #endif
@@ -23,8 +26,8 @@
 
 SimState mine_sim;
 
-static uint8_t fuel_owed, wages_owed, repairs_owed;
-static uint8_t payroll_timer, crew_work;
+SIM_LOCAL uint8_t fuel_owed, wages_owed, repairs_owed;
+SIM_LOCAL uint8_t payroll_timer, crew_work;
 
 const SimState *sim_state(void)
 {
@@ -587,4 +590,7 @@ void sim_tick_with_utilities(uint8_t steam_available, uint8_t freight_available)
 void sim_tick(void)
 {
     sim_tick_with_utilities(1, 1);
+#ifdef MINE_CAMPAIGN
+    if (house.condition == WORKING) campaign_tick();
+#endif
 }

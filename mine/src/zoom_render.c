@@ -22,8 +22,13 @@ enum {
     BG_BANK1_FIRST = 160u,
     BG_SLOTS = BG_BANK0_SLOTS + 256u - BG_BANK1_FIRST,
     BG_SLOT_BYTES = (BG_SLOTS + 7u) / 8u,
+#ifdef MINE_CAMPAIGN
+    BG_HOME_LOW_MULTIPLIER = 1u,
+    BG_PROBE_STEP = 93u,
+#else
     BG_HOME_LOW_MULTIPLIER = 17u,
     BG_PROBE_STEP = 37u,
+#endif
     BG_PATTERN_MASK = 0x07ffu,
     OBJ_SLOTS = 64u,
     OBJ_PALETTE_BANK = 8u,
@@ -73,7 +78,15 @@ static uint8_t relief_end[SKY_ROWS - 6u];
 static uint8_t previous_objects = ZOOM_OAM_CAPACITY, object_plane, object_mark;
 static int16_t object_camera_x, object_camera_y;
 static PanelBounds object_panel;
+#ifdef MINE_CAMPAIGN
+#include "ui.h"
+static uint16_t actor_tick;
+/* After the normal 24-cell queue fills, collect remaining changes from
+ * left to right. Each screen row requires only a single additional span. */
+static uint8_t spill_first, spill_end;
+#else
 static uint8_t object_roles[ZOOM_OAM_CAPACITY];
+#endif
 static uint8_t object_atmosphere, object_cursor;
 static uint8_t *object_tags;
 
@@ -112,6 +125,63 @@ static uint16_t bg_slot(uint8_t tile, uint8_t attr)
     return tile > ART_HUD_WARNING ? tile - 2u : tile;
 }
 
+#if defined(MINE_CAMPAIGN) && defined(MINE_BANKED_ROM)
+/* The etched yard can occupy 260 of the 350 slots at once. Release the
+ * previous viewport before the next pan, including continuous D-pad motion.
+ * DE = first of 20 tile ids, BC = 44-byte pin set. Same two gaps as bg_slot.
+ * Keep the low byte of the row end on the stack, even across a page break. */
+typedef char PinLayout[(ZOOM_FIELD_COLS==20 && BG_BANK0_SLOTS-BG_BANK1_FIRST==94 &&
+                        ART_HUD_WARNING==62 && BG_VRAM_BANK==8) ? 1 : -1];
+static void reference_row(const ZoomMapRow *line, uint8_t *present) __naked
+{
+    line; present;
+    __asm
+        ld hl, #20
+        add hl, de
+        push hl
+07101$:
+        ld hl, #20
+        add hl, de
+        bit 3, (hl)
+        ld a, (de)
+        ld h, #0
+        jr nz, 07102$
+        cp #63
+        jr c, 07103$
+        sub #2
+        jr 07103$
+07102$:
+        add #94
+        jr nc, 07103$
+        inc h
+07103$:
+        ld l, a
+        and #7
+        srl h
+        rr l
+        srl l
+        srl l
+        add hl, bc
+        push hl
+        add #<(_bg_slot_masks)
+        ld l, a
+        ld a, #>(_bg_slot_masks)
+        adc #0
+        ld h, a
+        ld a, (hl)
+        pop hl
+        or (hl)
+        ld (hl), a
+        inc de
+        ldhl sp, #0
+        ld a, (hl)
+        cp e
+        jr nz, 07101$
+        pop hl
+        ret
+    __endasm;
+}
+#else
 static void reference_row(const ZoomMapRow *line, uint8_t *present)
 {
     uint8_t i;
@@ -120,6 +190,7 @@ static void reference_row(const ZoomMapRow *line, uint8_t *present)
         present[slot >> 3u] |= bit_for(slot);
     }
 }
+#endif
 
 static uint8_t *requested_slots;
 
@@ -136,20 +207,34 @@ static inline uint8_t projected_attr(uint8_t flags, uint8_t base_attr, uint8_t b
            ((flags >> 1u) & BG_FLIP_Y);
 }
 
-/* Each high byte selects the start of its 256-pattern group in the slot ring. */
-/* Mix neighbouring atlas IDs before probing so similar rock patterns do
- * not crowd the same part of the ring when a new row enters. */
+/* Each high byte selects the home of a 256-pattern group. The campaign
+ * yard has long runs of adjacent atlas IDs. A half-page stagger and a
+ * stride of 93 reduce clustering on the entering strips. Both strides are
+ * coprime to 350, so a complete probe still visits every slot. */
 static const uint16_t bg_slot_home[] = {
+#ifdef MINE_CAMPAIGN
+    0u, 128u, 256u % BG_SLOTS, 384u % BG_SLOTS,
+    512u % BG_SLOTS, 640u % BG_SLOTS, 768u % BG_SLOTS, 896u % BG_SLOTS
+#else
     0u, 256u % BG_SLOTS, 512u % BG_SLOTS, 768u % BG_SLOTS,
     1024u % BG_SLOTS, 1280u % BG_SLOTS, 1536u % BG_SLOTS, 1792u % BG_SLOTS
+#endif
 };
 
 #ifdef MINE_BANKED_ROM
 /* Keep the native lease search and its fixed C layout in step. */
 typedef char ZoomSlotLayoutForSM83[BG_SLOTS == 350u && BG_BANK0_SLOTS == 254u &&
+#ifdef MINE_CAMPAIGN
+    BG_BANK1_FIRST == 160u && BG_HOME_LOW_MULTIPLIER == 1u && BG_PROBE_STEP == 93u &&
+#else
     BG_BANK1_FIRST == 160u && BG_HOME_LOW_MULTIPLIER == 17u && BG_PROBE_STEP == 37u &&
+#endif
     ART_HUD_FILL == 61u && offsetof(ZoomCache, patterns) == 0x520u ? 1 : -1];
 
+#ifdef MINE_CAMPAIGN
+void zoom_patterns_a_write(uint16_t index, uint8_t slot, uint8_t plane) MINE_BANKED;
+void zoom_patterns_b_write(uint16_t index, uint8_t slot, uint8_t plane) MINE_BANKED;
+#else
 static uint16_t upload_resolved_pattern(uint16_t packed, uint8_t base_attr, uint16_t slot)
 {
     uint16_t key = packed & BG_PATTERN_MASK;
@@ -161,6 +246,7 @@ static uint16_t upload_resolved_pattern(uint16_t packed, uint8_t base_attr, uint
     mine_zoom_cache.patterns[slot] = key;
     return ((uint16_t)projected_attr(packed >> 8u, base_attr, bank ? BG_VRAM_BANK : 0u) << 8u) | id;
 }
+#endif
 
 /* SDCC passes the packed pattern in DE and the base attribute in A. The
  * search keeps the candidate in BC and the original slot on the stack only
@@ -178,11 +264,13 @@ static uint16_t resolve_pattern(uint16_t packed, uint8_t base_attr) __naked
         ld h, #0
         ld bc, #_bg_slot_home
         add hl, bc
-        ; Multiply the low byte by 17 before adding it to the home group.
         ld a, e
+#ifndef MINE_CAMPAIGN
+        ; Multiply the low byte by 17 before adding it to the home group.
         swap a
         and #0xf0
         add a, e
+#endif
         add a, (hl)
         ld c, a
         inc hl
@@ -205,7 +293,11 @@ static uint16_t resolve_pattern(uint16_t packed, uint8_t base_attr) __naked
 06001$:
         ; Start at the home tag. It often already contains the art key.
         call 06010$
+#ifdef MINE_CAMPAIGN
+        jp z, 06005$
+#else
         jr z, 06005$
+#endif
         push bc
 06003$:
         ; If the tag missed, a clear lease permits a new upload at this slot.
@@ -218,7 +310,11 @@ static uint16_t resolve_pattern(uint16_t packed, uint8_t base_attr) __naked
         ; A leased slot belongs to another pattern. Advance by the probe
         ; stride, wrapping at 350. A return to the home slot means exhaustion.
         ld a, c
+#ifdef MINE_CAMPAIGN
+        add #93
+#else
         add #37
+#endif
         ld c, a
         jr nc, 06012$
         inc b
@@ -253,6 +349,67 @@ static uint16_t resolve_pattern(uint16_t packed, uint8_t base_attr) __naked
         or (hl)
         ld (hl), a
         pop hl
+#ifdef MINE_CAMPAIGN
+        ; BC = newly leased slot, DE = packed pattern. Store the tag and
+        ; use the campaign atlas split directly. The normal SDCC trampoline
+        ; preserves the ROM bank and the writer still guards each VRAM byte.
+        ld hl, #(_mine_zoom_cache + 0x520)
+        add hl, bc
+        add hl, bc
+        ld a, e
+        ld (hl+), a
+        ld a, d
+        and #7
+        ld (hl), a
+        push de
+        ld d, a
+        ld a, b
+        or a
+        jr nz, 06016$
+        ld a, c
+        cp #0xfe
+        jr nc, 06016$
+        cp #0x3d
+        jr c, 06017$
+        inc c
+        inc c
+        jr 06017$
+06016$:
+        ld b, #1
+        ld a, c
+        add #0xa2
+        ld c, a
+06017$:
+        ; C = tile, B = VBK. Match campaign/mine/export.mjs: 1008
+        ; patterns in atlas A, all remaining BG patterns in B.
+        push bc
+        ld a, e
+        sub #0xf0
+        ld l, a
+        ld a, d
+        sbc #3
+        jr c, 06018$
+        ld h, a
+        push hl
+        ld e, #b_zoom_patterns_b_write
+        ld hl, #_zoom_patterns_b_write
+        call ___sdcc_bcall_ehl
+        jr 06019$
+06018$:
+        push de
+        ld e, #b_zoom_patterns_a_write
+        ld hl, #_zoom_patterns_a_write
+        call ___sdcc_bcall_ehl
+06019$:
+        pop hl
+        pop bc
+        pop de
+        ld a, b
+        swap a
+        rrca
+        ld e, a
+        jr 06007$
+#else
         ; Supply the slot as the third argument to the C upload routine.
         ; SDCC discards it on return.
         pop af
@@ -260,6 +417,7 @@ static uint16_t resolve_pattern(uint16_t packed, uint8_t base_attr) __naked
         push bc
         push hl
         jp _upload_resolved_pattern
+#endif
 06005$:
         call 06011$
         or (hl)
@@ -491,7 +649,14 @@ compare:
             if (old && (!masked || (uint8_t)(i - panel->x) >= panel->width) &&
                 (old_id != row->tiles[i] || old_attr != row->attrs[i]) &&
                 !hal_zoom_queue_cell((request->x + i) & ZOOM_RING_MASK, tile_y & ZOOM_RING_MASK,
-                                     row->tiles[i], row->attrs[i])) return 0u;
+                                     row->tiles[i], row->attrs[i])) {
+#ifdef MINE_CAMPAIGN
+                if (!spill_end) spill_first = i;
+                spill_end = i + 1u;
+#else
+                return 0u;
+#endif
+            }
         } while (++i < end && ++sub_x < ZOOM_CELL_TILES);
         sub_x = 0u;
         ++world_x;
@@ -534,6 +699,9 @@ static uint8_t roles_stale(const ZoomMapRoles *roles, uint8_t world_y,
                            uint8_t revision, uint8_t lift_y)
 {
     return roles->world_y != world_y || roles->revision != revision ||
+#ifdef MINE_CAMPAIGN
+           (world_y>=WORLD_SURFACE_Y && world_y<=world_shaft_bottom() && roles->tick!=actor_tick) ||
+#endif
            lift_change(roles->lift_y, lift_y, world_y);
 }
 
@@ -543,13 +711,44 @@ static void refresh_roles(ZoomMapRoles *roles, uint8_t world_y, uint8_t revision
     roles->revision = revision;
     roles->lift_y = lift_y;
     render_zoom_roles(world_y, lift_y, roles->tiles, roles->attrs);
+#ifdef MINE_CAMPAIGN
+    roles->tick=actor_tick;
+    if (world_y>=WORLD_SURFACE_Y && world_y<=world_shaft_bottom()) campaign_actors(roles);
+#endif
 }
+
+#ifdef MINE_CAMPAIGN
+/* render_zoom_roles assigns a single role and palette above the yard.
+ * A fresh span has no overlap, machinery or old cell comparisons. Read
+ * the authored skyline with the current parallax and night parameters. */
+static uint8_t sky_span(ZoomMapRow *row, const ZoomMapRequest *request,
+                        uint8_t tile_y, const ZoomSpan *span)
+{
+    ZoomTile source[ZOOM_FIELD_COLS];
+    ZoomTile *in = source;
+    uint8_t *out = &row->tiles[span->first];
+    uint8_t *attrs = &row->attrs[span->first];
+    uint8_t count = span->count;
+    zoom_surface_span(request->settlement, request->x + span->first, tile_y,
+                      relief_target, request->night, count, source);
+    while (count--) {
+        uint16_t packed = resolve_pattern(*in++, ART_P_VIOLET);
+        if (packed == 0xffffu) return 0u;
+        *out++ = (uint8_t)packed;
+        *attrs++ = packed >> 8u;
+    }
+    return 1u;
+}
+#endif
 
 static uint8_t fill_entering_span(ZoomMapRow *row, const ZoomMapRequest *request,
                                   uint8_t tile_y, const ZoomSpan *span,
                                   const ZoomMapRoles *roles, uint8_t sub_y)
 {
     if (tile_y >= SKY_ROWS) return fill_geology_span(row, request, span, roles, sub_y);
+#ifdef MINE_CAMPAIGN
+    if (tile_y < WORLD_SURFACE_Y * ZOOM_CELL_TILES) return sky_span(row, request, tile_y, span);
+#endif
     return fill_detail_span(row, request, tile_y, span, roles, sub_y, NULL, 0, NULL);
 }
 
@@ -593,6 +792,9 @@ static ZoomMapResult build_hidden(const ZoomMapRequest *request)
             tile_y = request->y + row;
             world_y = zoom_cell_index[tile_y];
             if (next_rows[row].revision != world_row_revision(world_y) ||
+#ifdef MINE_CAMPAIGN
+                (world_y>=WORLD_SURFACE_Y && world_y<=world_shaft_bottom() && building.tick!=request->tick) ||
+#endif
                 lift_change(building.lift_y, request->lift_y, world_y) ||
                 (sky_changed && tile_y < SKY_ROWS) ||
                 (fox_changed && world_y >= WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET)) {
@@ -664,6 +866,9 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
     uint8_t dy = request->y - visible.y;
 
     if (request->x > ZOOM_DETAIL_MAX_X || request->y > ZOOM_DETAIL_MAX_Y) return ZOOM_MAP_FAILED;
+#ifdef MINE_CAMPAIGN
+    actor_tick=request->tick;
+#endif
     if (field_hidden) return build_hidden(request);
     if (!valid || visible.session != request->session ||
         !zoom_is_small_pan(&prior, &camera) ||
@@ -674,6 +879,9 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
     fox_changed = visible.foxfire != request->foxfire &&
                   request->y + ZOOM_FIELD_ROWS > (WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET) * ZOOM_CELL_TILES;
     if (!shift && !dy && !sky_changed && !fox_changed &&
+#ifdef MINE_CAMPAIGN
+        (visible.tick==request->tick || request->y>=(world_shaft_bottom()+1u)*ZOOM_CELL_TILES) &&
+#endif
         (visible.lift_y == request->lift_y ||
          request->x + ZOOM_FIELD_COLS <= SHAFT_X * ZOOM_CELL_TILES ||
          request->x >= (SHAFT_X + 1u) * ZOOM_CELL_TILES) &&
@@ -696,6 +904,9 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
     for (row = 0u; row < ZOOM_FIELD_ROWS; ++row, ++tile_y) {
         const uint8_t old_row = row + dy;
         ZoomMapRow *next = &next_rows[row];
+#ifdef MINE_CAMPAIGN
+        spill_end = 0;
+#endif
         if (!roles || !sub_y) {
             roles = &role_cache[world_y & ROLE_MASK];
             revision = world_row_revision(world_y);
@@ -744,6 +955,18 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
                 if (!fill_entering_span(next, request, tile_y, &entering, roles, sub_y)) goto hide;
                 write_span(next, request, row, &entering);
             }
+#ifdef MINE_CAMPAIGN
+            /* Keep the first changes in the fast VBlank queue. Publish
+             * extra changes using the pinned next plane, in scan order.
+             * A menu needs its own row buffer for animating the panel. */
+            if (spill_end) {
+                if (panel->height || ui_menu_rows() || mine_view_pending) goto hide;
+                if (!hal_zoom_stage_relief((request->x + spill_first) & ZOOM_RING_MASK,
+                                            tile_y & ZOOM_RING_MASK, spill_end - spill_first,
+                                            next->tiles + spill_first, next->attrs + spill_first))
+                    goto hide;
+            }
+#endif
         }
         sub_y += ZOOM_CELL_TILES;
         if (sub_y == ZOOM_CELL_TILES * ZOOM_CELL_TILES) {
@@ -765,8 +988,13 @@ void zoom_map_retire(void) MINE_BANKED
     if (!valid || relief_row || retire_row >= ZOOM_FIELD_ROWS) return;
     uint8_t *retained = mine_zoom_cache.referenced[visible_plane ^ 1u];
     if (!retire_row) memset(retained, 0, BG_SLOT_BYTES);
+#ifdef MINE_CAMPAIGN
+    while (retire_row < ZOOM_FIELD_ROWS)
+        reference_row(&mine_zoom_cache.rows[visible_plane][retire_row++], retained);
+#else
     reference_row(&mine_zoom_cache.rows[visible_plane][retire_row++], retained);
     reference_row(&mine_zoom_cache.rows[visible_plane][retire_row++], retained);
+#endif
     if (retire_row == ZOOM_FIELD_ROWS) {
         memcpy(mine_zoom_cache.referenced[visible_plane], retained, BG_SLOT_BYTES);
     }
@@ -854,6 +1082,75 @@ void zoom_sprites_begin(const ZoomMapRequest *request, const PanelBounds *panel)
     hal_hold_sprites();
 }
 
+#if defined(MINE_CAMPAIGN) && defined(MINE_BANKED_ROM)
+/* Fast path for the same 64-slot linear probe. The table fits in one page.
+ * DE = 11-bit key, C = slot, B = probes remaining, HL = tag address. */
+typedef char ObjectTagLayout[(offsetof(ZoomCache, object_patterns)==0x955u &&
+                             OBJ_SLOTS==64u && sizeof(ZoomObjectPattern)==2u) ? 1 : -1];
+void zoom_patterns_c_write(uint16_t index, uint8_t slot, uint8_t plane) MINE_BANKED;
+static uint8_t object_pattern(uint16_t key) __naked
+{
+    key;
+    __asm
+        ld a, d
+        swap a
+        or d
+        xor e
+        and #63
+        ld c, a
+        ld b, #64
+        add a, a
+        add #<(_mine_zoom_cache + 0x955)
+        ld l, a
+        ld h, #>(_mine_zoom_cache + 0x955)
+07301$:
+        ld a, (hl+)
+        cp e
+        jr nz, 07302$
+        ld a, (hl)
+        and #7
+        cp d
+        jr z, 07305$
+07302$:
+        ld a, (hl)
+        and #0xc0
+        jr z, 07304$
+        inc l
+        inc c
+        bit 6, c
+        jr z, 07303$
+        ld c, #0
+        ld l, #<(_mine_zoom_cache + 0x955)
+07303$:
+        dec b
+        jr nz, 07301$
+        ld a, #0xff
+        ret
+07304$:
+        ld (hl), d
+        dec l
+        ld (hl), e
+        inc l
+        ; Page C is the dedicated OBJ atlas. Plane 2 selects its sprite writer.
+        ld b, #2
+        push hl
+        push bc
+        push de
+        ld e, #b_zoom_patterns_c_write
+        ld hl, #_zoom_patterns_c_write
+        call ___sdcc_bcall_ehl
+        pop hl
+        pop bc
+        pop hl
+07305$:
+        ld a, (_object_mark)
+        or (hl)
+        ld (hl), a
+        ld a, c
+        ret
+    __endasm;
+}
+#else
 static uint8_t object_pattern(uint16_t key)
 {
     uint8_t low = (uint8_t)key, high = (uint8_t)(key >> 8u);
@@ -881,6 +1178,75 @@ static uint8_t object_pattern(uint16_t key)
     } while (i != start);
     return OBJ_NO_ROLE;
 }
+#endif
+
+#if defined(MINE_CAMPAIGN) && defined(MINE_BANKED_ROM)
+/* The caller has clipped every sprite to -7..120 in screen Y. Scan its
+ * one to eight visible lines before incrementing any of them. */
+typedef char ObjectLineLayout[(offsetof(ZoomCache, object_budget.scanline)==0x835u &&
+                              ZOOM_OAM_LINE_LIMIT==10u && ZOOM_OAM_FIELD_HEIGHT==128u) ? 1 : -1];
+static uint8_t lines_full(uint8_t biased_y) __naked
+{
+    biased_y;
+    __asm
+        ld b, #8
+        sub #16
+        jr nc, 07201$
+        add #8
+        ld b, a
+        xor a
+07201$:
+        ld hl, #(_mine_zoom_cache + 0x835)
+        add a, l
+        ld l, a
+        ld c, b
+07202$:
+        ld a, (hl+)
+        cp #10
+        ret nc
+        dec b
+        jr nz, 07202$
+07203$:
+        dec hl
+        inc (hl)
+        dec c
+        jr nz, 07203$
+        xor a
+        ret
+    __endasm;
+}
+
+static void change_object_lines(const ZoomObject *ob, uint8_t delta);
+
+/* Reserve complete stamps. Roll back earlier pieces on a full scanline.
+ * The field renderer stages the unmasked scene and applies panel clipping
+ * later. Keep the generic masked path for callers supplying a panel. */
+static uint8_t place_visible(const ZoomObjectStamp *stamp)
+{
+    ZoomObjectBudget *budget = &mine_zoom_cache.object_budget;
+    if (object_panel.height)
+        return zoom_object_stamp(budget, &object_panel, stamp, mine_zoom_cache.object_stage);
+    uint8_t count = stamp->count;
+    if (budget->count + count > ZOOM_OAM_CAPACITY) return 0u;
+    ZoomObject *out = &mine_zoom_cache.object_stage[budget->count];
+    const ZoomObjectPiece *piece = stamp->pieces;
+    uint8_t x = (uint8_t)(stamp->x + 8), y = (uint8_t)(stamp->y + 16);
+    uint8_t i;
+    for (i = 0u; i < count; ++i, ++piece, ++out) {
+        uint8_t row = y + piece->y;
+        if (lines_full(row)) {
+            while (i--) change_object_lines(--out, (uint8_t)-1);
+            return 0u;
+        }
+        out->y = row;
+        out->x = x + piece->x;
+        out->tile = piece->tile;
+        out->attr = piece->attr;
+    }
+    budget->count += count;
+    return count;
+}
+#endif
 
 static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t attr,
                          const ZoomObjRole *stamp)
@@ -913,13 +1279,21 @@ static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_
         ++piece;
         ++staged.count;
     }
+#if defined(MINE_CAMPAIGN) && defined(MINE_BANKED_ROM)
+    count = place_visible(&staged);
+#else
     count = zoom_object_stamp(&mine_zoom_cache.object_budget, &object_panel,
                                       &staged, mine_zoom_cache.object_stage);
+#endif
     for (i = 0u; i < count; ++i) {
         uint8_t slot = original_count + i;
         mine_zoom_oam_roles[slot] = art;
         if (object_tags) object_tags[slot] = art;
+#ifndef MINE_CAMPAIGN
         object_roles[slot] = role;
+#else
+        (void)role;
+#endif
     }
     return count;
 }
@@ -932,7 +1306,9 @@ static uint8_t add_role(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t
         (uint16_t)(y + ZOOM_CELL_PIXELS - 1u) >= ZOOM_FIELD_HEIGHT + ZOOM_CELL_PIXELS - 1u ||
         role == OBJ_NO_ROLE) return 0u;
     const ZoomObjRole *stamp = &zoom_obj_stamps[role];
+#ifndef MINE_CAMPAIGN
     if (stamp->compact != OBJ_NO_ROLE && art != ART_S_CURSOR) stamp = &zoom_obj_stamps[stamp->compact];
+#endif
     return add_stamp(x, y, art, role, attr, stamp);
 }
 
@@ -1016,6 +1392,7 @@ void zoom_sprites_resume(void) MINE_BANKED
 void zoom_sprites_detail(void) MINE_BANKED
 {
     ZoomObjectBudget *budget = &mine_zoom_cache.object_budget;
+#ifndef MINE_CAMPAIGN
     ZoomObject *sprites = mine_zoom_cache.object_stage;
     uint8_t *tags = object_tags ? object_tags : mine_zoom_oam_roles;
     uint8_t compacts = budget->count;
@@ -1048,6 +1425,7 @@ void zoom_sprites_detail(void) MINE_BANKED
             change_object_lines(small, 1u);
         }
     }
+#endif
     object_atmosphere = budget->count;
 }
 

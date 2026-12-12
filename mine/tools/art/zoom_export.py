@@ -375,11 +375,21 @@ enum ZoomBgRole {{
 
 enum ZoomArtObjRole {{
 {obj_enum}
+#ifdef MINE_CAMPAIGN
+    PROFILE_FUNGUS_0, PROFILE_FUNGUS_1, PROFILE_VINE_0, PROFILE_VINE_1,
+    PROFILE_OOZE_0, PROFILE_OOZE_1, PROFILE_HIT,
+    GLINT_CAGE, GLINT_CRANE, GLINT_TRUCK,
+#endif
     ZOOM_OBJ_ROLE_COUNT
 }};
 
+#ifdef MINE_CAMPAIGN
+extern const uint8_t zoom_bg_roles[];
+extern const ZoomTile zoom_bg_cells[][9];
+#else
 extern const uint8_t zoom_bg_roles[160];
 extern const ZoomTile zoom_bg_cells[ZOOM_BG_ROLE_COUNT][9];
+#endif
 extern const uint8_t zoom_obj_roles[116];
 extern const uint8_t zoom_obj_flip[116];
 extern const ZoomObjRole zoom_obj_stamps[ZOOM_OBJ_ROLE_COUNT];

@@ -2,9 +2,16 @@
 #include "house.h"
 #include "sim_internal.h"
 #include "ui.h"
+#ifdef MINE_CAMPAIGN
+#include "campaign.h"
+#endif
 
 #ifdef MINE_BANKED_ROM
+#ifdef MINE_CAMPAIGN
+__at (0xdc10) House house;
+#else
 __at (0xda10) House house;
+#endif
 #else
 House house;
 #endif
@@ -66,10 +73,20 @@ void house_reset(void) MINE_BANKED
     house.market = ((mine_sim.seed >> 5) + 1u) % 3u;
     copy_ledger(&house.book);
     go(H_DEED);
+#ifdef MINE_CAMPAIGN
+    campaign_reset();
+#endif
 }
 
 void house_enter(void) MINE_BANKED
 {
+#ifdef MINE_CAMPAIGN
+    if (house.condition == WORKING) {
+        campaign_open();
+        go(H_CAMPAIGN);
+        return;
+    }
+#endif
     if (house.belt == BELT_REPORTED) {
         const SimMachine *boiler = sim_machine_at(WORLD_START_BOILER_X, WORLD_SURFACE_Y);
         if (boiler && boiler->hp == boiler->max_hp) house.belt = BELT_REPAIRED;
@@ -130,21 +147,24 @@ void house_repaired(void) MINE_BANKED
     if (house.condition == NEWS_RECEIVED) {
         house.drum = 0;
         house.condition = WORKING;
+#ifdef MINE_CAMPAIGN
+        campaign_ready();
+#endif
     }
 }
 
-void house_collect(uint8_t gross) MINE_BANKED
+static uint8_t collect(uint8_t gross, uint8_t installed, uint16_t seed)
 {
-    if (!house.balance || !gross) return;
+    if (!house.balance || !gross) return 0;
     uint8_t amount = gross;
     ++house.sales;
     if (house.loan == TITHES) {
         --house.balance;
     } else {
-        if (house.loan == GROWTH_NOTE && house.sales == 2u && (mine_sim.seed & 1u)) {
+        if (house.loan == GROWTH_NOTE && house.sales == 2u && (seed & 1u)) {
             /* Only a site inspection reveals that the funded drill is absent.
              * No roll is made against the player's ability to persuade. */
-            if (drills() <= house.initial_drills) {
+            if (installed <= house.initial_drills) {
                 house.inspected = AUDIT_CALLED;
                 house.balance += 40u;
             } else {
@@ -157,8 +177,24 @@ void house_collect(uint8_t gross) MINE_BANKED
         house.balance -= amount;
     }
     house.paid += amount;
-    mine_sim.cash -= amount; /* Gross was posted by sim_record_sale. */
+    return amount;
 }
+
+void house_collect(uint8_t gross) MINE_BANKED
+{
+#ifdef MINE_CAMPAIGN
+    if (!gross) return;
+    if (house.condition == WORKING && !campaign_sale(gross)) return;
+#endif
+    if (house.balance) mine_sim.cash -= collect(gross, drills(), mine_sim.seed);
+}
+
+#ifdef MINE_CAMPAIGN
+uint8_t campaign_share(uint8_t gross, uint8_t installed) MINE_BANKED
+{
+    return collect(gross, installed, R.seed);
+}
+#endif
 
 /* One smaller, seeded incident gives the appointment a real consequence.
  * A steward can settle routine work, never borrow against the House. */

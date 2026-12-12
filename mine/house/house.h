@@ -7,7 +7,7 @@
 enum HousePage {
     H_FIELD, H_TOWN, H_DEED, H_DISPATCH, H_TELLER, H_BROKER, H_SHRINE,
     H_OFFER, H_SIGNED, H_BOOK, H_RETURN, H_FOREMAN, H_ENCOUNTER,
-    H_AT_MINE, H_FOLLOWUP, H_PAYOFF
+    H_AT_MINE, H_FOLLOWUP, H_PAYOFF, H_CAMPAIGN
 };
 enum HouseSite { BANK, CLUB, DEPOT, WELL };
 enum HouseLoan { NO_LOAN, REPAIR_NOTE, GROWTH_NOTE, CLUB_NOTE, TITHES };
@@ -44,7 +44,11 @@ typedef struct {
 } HouseVideo;
 
 #if defined(MINE_BANKED_ROM)
+#ifdef MINE_CAMPAIGN
+extern __at (0xdc10) House house;
+#else
 extern __at (0xda10) House house;
+#endif
 extern __at (0xda40) HouseVideo house_video;
 #else
 extern House house;

@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171020">
+<meta name="rom-sha256" content="CARTRIDGE_SHA256">
+<title>Undertaking · Saint Orra</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root {
+  color-scheme:dark;
+  --lcd:320px; --cream:#ffe3ac; --brass:#e5ab6e; --mint:#80f0c3; --iron:#100c17;
+  --key:44px; --rail:24px; --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  font:15px/1.4 var(--serif); color:var(--cream);
+}
+body {
+  margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center;
+  background:#110d1b; padding:env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body::before,body::after {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+}
+body::before {
+  background:url("data:image/png;base64,CARTRIDGE_SKYLINE") center bottom / 100% 100% no-repeat;
+  image-rendering:pixelated;
+}
+body::after {
+  background:radial-gradient(ellipse at 50% 46%, #160c2360 15%, #150f2270 72%, #0d0a18a0),
+    linear-gradient(transparent 25%, #180d2610 48%, #0e0b1c40 70%, #0f0b1cca);
+}
+main {
+  width:min(100%,max(500px,calc(var(--lcd) + 2 * var(--rail))));
+  display:grid; min-width:0; justify-items:center;
+  position:relative; padding:5px var(--rail) 8px;
+  background:linear-gradient(110deg,#51324155,#2a192e33 30%,#120e1c44 70%,#49293855),
+    linear-gradient(#362431 0%, #1b1223 20%, #231728 78%, #32202f 85%, #1d1324 98%);
+  border-radius:12px; box-shadow:0 0 0 2px #100a16,0 10px 0 -3px #170f1d,
+    0 11px 0 -2px #100910,0 29px 38px #110b19b3,0 0 70px #1a0e22a1,
+    inset 1px 0 #b2755c,inset -1px 0 #824948,inset 0 2px #dc9867,inset 0 -2px #82484a;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+main::before {
+  content:""; position:absolute; inset:5px; border-radius:8px;
+  box-shadow:0 0 0 1px #130d1b,inset 0 0 0 1px #765044; pointer-events:none;
+}
+svg { vertical-align:middle; width:20px; height:20px; stroke:currentColor; stroke-width:1.7;
+  fill:none; stroke-linecap:round; stroke-linejoin:round }
+button {
+  display:grid; place-items:center; position:relative; cursor:pointer; touch-action:manipulation;
+  background:none; border:0; color:inherit; font:inherit; margin:0; padding:0; min-width:0;
+  -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+button:disabled { opacity:.45; cursor:default }
+button:not([data-key]):hover:enabled { color:var(--mint) }
+header,nav { width:100%; display:flex; justify-content:space-between; align-items:center }
+header { min-height:53px; width:calc(100% + 2px); padding-top:1px; margin-bottom:6px }
+h1 { display:flex; align-items:center; gap:9px; margin:0; font:bold 14px/1 var(--serif);
+  text-transform:uppercase; letter-spacing:.18em; text-shadow:0 2px #110915; color:#f3c389 }
+.crest { width:38px; height:35px; stroke:none; fill:#e8a96d; shape-rendering:crispEdges }
+.tools { display:flex; align-items:center; gap:1px }
+.tools button { width:40px; height:42px; color:#edc197; border-radius:4px }
+#pause[aria-pressed=true] .off,#pause[aria-pressed=false] .on,
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on { display:none }
+#scale { width:46px; font:bold 14px/1 var(--mono) }
+#scale[aria-pressed=true] { color:var(--mint) }
+#files.present::after { content:""; position:absolute; right:6px; top:8px; width:6px; height:6px;
+  background:var(--mint); transform:rotate(45deg); box-shadow:0 0 4px #65bb95 }
+#files.warning::after { background:#ffb557; box-shadow:0 0 5px #ff6120 }
+figure {
+  position:relative; margin:0; padding:0; background:var(--iron);
+  box-shadow:0 0 0 6px #0b0812,0 0 0 7px #ba805a,0 0 0 10px #45232b,0 0 0 11px #855448,0 2px 0 12px #100c16;
+}
+figure::before,figure::after { content:""; position:absolute; top:-11px; bottom:-11px; width:4px;
+  background:linear-gradient(#ffc277 0 12px,transparent 12px calc(100% - 12px),#ffc277 calc(100% - 12px));
+  pointer-events:none }
+figure::before {left:-11px}
+figure::after {right:-11px}
+canvas {
+  display:block; width:var(--lcd); height:auto; image-rendering:crisp-edges; image-rendering:pixelated;
+  background:#110c1d;
+}
+#notice,#paused {
+  position:absolute; inset:0; margin:auto; height:fit-content; display:grid; place-content:center;
+  text-align:center; background:#170d21ed; padding:12px 4px;
+  border-top:1px solid #ba805a; border-bottom:1px solid #ba805a; font:13px/1.4 var(--mono);
+}
+#notice:empty {display:none}
+#paused { width:100%; color:var(--cream); text-transform:uppercase; gap:6px; font-weight:bold; letter-spacing:.2em }
+#paused small {color:var(--brass); font:12px/1.2 var(--mono); letter-spacing:0; text-transform:none}
+nav { max-width:535px; padding:30px 2px 17px; min-height:182px }
+[data-key] { touch-action:none; text-shadow:0 2px 2px #1b0f1b }
+[data-key].on,[data-key]:active { filter:brightness(1.4); translate:0 2px }
+#pad {
+  position:relative; display:grid; grid-template-columns:repeat(3,var(--key));
+  grid-template-rows:repeat(3,var(--key));
+  grid-template-areas:". up ." "left hub right" ". down .";
+  filter:drop-shadow(0 4px #0d0911) drop-shadow(0 0 1px #080610);
+}
+#pad button,#pad i {
+  color:#ebba83; background:linear-gradient(100deg,#59404c,#382637 80%);
+  border:1px solid #986550;
+}
+#pad button {
+  border-bottom:0; border-radius:6px 6px 0 0; color:#e9bb8b;
+  box-shadow:inset 0 2px #d9a37144,inset 2px 1px #d9a37118;
+}
+#pad button svg { width:17px; height:17px; fill:currentColor; stroke:none }
+[data-key=up] { grid-area:up }
+[data-key=left] { grid-area:left; transform:rotate(-90deg) }
+[data-key=right] { grid-area:right; transform:rotate(90deg) }
+[data-key=down] { grid-area:down; transform:rotate(180deg) }
+#pad i { grid-area:hub; border:0; background:radial-gradient(circle,#2b1c2e 18%,#160f1e 24%,#8a5d51 26% 28%,#432e3f 32% 45%,#463142 75%); }
+#meta {
+  position:relative; display:flex; justify-content:center; align-items:center; gap:14px;
+  padding:26px 5px 0;
+}
+#meta::before { content:""; width:57px; height:6px; position:absolute; top:2px;
+  background:radial-gradient(ellipse 2px 3px at center,#0d0915 85%,#8e524530 100%) 0 0/9px 6px; }
+#meta button {
+  height:42px; width:66px; border-radius:8px; color:#ffd49a; text-transform:uppercase;
+  font:600 11px/1 var(--mono); letter-spacing:.07em;
+  isolation:isolate;
+}
+#meta button::before { content:""; position:absolute; z-index:-1; inset:7px 0; border-radius:12px;
+  background:linear-gradient(#553445,#352236);
+  box-shadow:inset 0 1px #e29867,0 0 0 1px #1a0f1e,0 3px #110b16,0 4px #74454c; }
+kbd { font:normal 11px/1.4 var(--mono); color:#ceab99; text-transform:none;
+  position:absolute; bottom:-15px; letter-spacing:.01em; text-shadow:none }
+#action { display:flex; gap:12px; padding:0 2px; transform:translateY(11px) }
+#action button {
+  width:56px; height:56px; border-radius:50%; color:#ffe7b5;
+  background:radial-gradient(ellipse at 36% 19%,#ae545b,#792e48 60%,#451932);
+  box-shadow:inset 1px 2px 1px #ffc08075,inset -1px -2px 1px #451832,0 3px #340c22,
+    0 4px 0 1px #100919,0 0 0 1px #d0895c,0 0 0 4px #1b101c,0 0 0 5px #724548,0 6px 7px #110c1a;
+  font:bold 23px/1 var(--serif);
+}
+#action button:last-child { top:-31px }
+#action kbd { bottom:-27px }
+#flash {
+  pointer-events:none; position:absolute; left:0; right:0; bottom:4px;
+  text-align:center; font:12px/1.35 var(--mono); color:var(--mint);
+}
+#flash:empty { display:none }
+#flash.warning { color:#ffcf87 }
+dialog {
+  width:min(400px,94vw); max-height:92vh; max-height:92dvh; color:#f9d6a7;
+  border:1px solid #c28b61; border-radius:6px; padding:20px;
+  background:linear-gradient(#352033,#1c1426); box-shadow:0 18px 55px #0a071bbb;
+}
+dialog::backdrop { background:#0c0717ba }
+dialog header {min-height:35px;margin:0}
+dialog button { min-height:42px; border-radius:4px }
+h2 { margin:0; font:600 20px/1.3 var(--serif); letter-spacing:.04em }
+h3 { font:600 12px/1.2 var(--mono); text-transform:uppercase; letter-spacing:.12em;
+  border-bottom:1px solid #8d5b4f; padding:0 0 8px; margin:15px 0 10px; color:var(--brass) }
+dialog p {margin:8px 0}
+dialog strong {color:#ffedc2}
+dialog #close {width:42px}
+#save-status {font:bold 14px/1.45 var(--mono);color:var(--mint)}
+#storage {color:#f6b697}
+.file-actions { display:flex; gap:10px; margin:12px 0 }
+.file-actions button { flex:1; border:1px solid #9b6450; color:var(--cream); background:#482438;
+  font:600 13px/1.3 var(--mono); min-height:44px; padding:6px 0 }
+#transfer { color:#ffd3a4; font:13px/1.4 var(--mono) }
+#replace { background:#782843 }
+.usage {display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:0}
+.usage dt {font:13px/1.6 var(--mono); color:var(--brass)}
+.usage dd {margin:0; color:#f5dac3}
+@media (max-width:980px) {
+  body::before {background-size:auto 100%; background-position:25% bottom}
+}
+@media (max-width:500px) {
+  :root { --rail:16px; --key:44px }
+  main {width:min(100%,364px)}
+  nav { min-height:165px; padding:29px 0 18px }
+  #meta {gap:8px; flex-direction:column; padding-top:0}
+  #meta::before,kbd {display:none}
+  #meta button {width:66px; height:44px}
+  #action {gap:9px}
+  #action button {width:48px; height:48px}
+  .tools button {width:39px}
+  #scale {width:40px}
+  h1 {font-size:12px; letter-spacing:.14em; gap:6px}
+  .crest {width:31px}
+}
+@media (max-width:355px) {
+  :root {--rail:0px;--key:40px}
+  main {overflow:clip}
+  header,nav {width:calc(100% - 20px)}
+  .crest {width:25px}
+  .tools button,#scale {width:36px}
+  #action button {width:44px;height:44px}
+  #meta {gap:3px}
+}
+@media (orientation:landscape) and (min-width:430px) and (max-height:680px) {
+  :root {--key:clamp(34px,5.5vw,44px); --rail:0px}
+  body::before {background-size:100% 100%}
+  main {width:min(100%,calc(var(--lcd) + 356px)); grid-template-columns:1fr auto 1fr;
+    grid-template-rows:minmax(232px,auto); padding:19px 0 21px; align-items:center}
+  header,nav,.tools {display:contents}
+  h1, #meta::before,kbd {display:none}
+  figure {grid-area:1/2}
+  #pad {grid-area:1/1}
+  #action {grid-area:1/3; gap:11px; transform:translateY(0)}
+  #action button {width:48px;height:48px}
+  #meta {grid-area:1/3; align-self:end; padding:0; gap:5px}
+  #meta button {width:57px}
+  #files,#scale,#sound,#pause {grid-row:1; width:44px; align-self:start}
+  #files,#scale {grid-column:1}
+  #sound,#pause {grid-column:3}
+  #files,#pause {transform:translateX(23px)}
+  #scale,#sound {transform:translateX(-23px)}
+  #flash {position:static; grid-area:1/1; align-self:end; max-width:98px;
+    font-size:10px; line-height:1.2; text-shadow:0 1px #100c17}
+}
+@media (orientation:landscape) and (max-height:334px) {
+  main {padding:11px 0 13px}
+}
+@media (orientation:landscape) and (min-width:430px) and (max-width:599px) {
+  #meta button {width:49px; font-size:10px}
+  #meta {gap:3px; margin-left:8px}
+  #action {gap:7px; margin-left:8px}
+  #action button {width:43px; height:43px}
+  #pad {margin-right:8px}
+}
+@media (orientation:landscape) and (min-width:430px) and (max-height:264px) {
+  #pad {transform:translateY(17px)}
+  #action {transform:translateY(7px)}
+  #action button:last-child {top:-9px}
+}
+</style>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+  <path id="arrow" d="M1 14L8 3l7 11-7-3z"/>
+</defs></svg>
+<main>
+  <header>
+    <h1><svg class="crest" aria-hidden="true" viewBox="0 0 38 35">
+      <path d="M18 0h2v5h-2zm-9 3h2v2H9zm18 0h2v2h-2zM5 7h2v2H5zm26 0h2v2h-2zM0 16h6v2H0zm32 0h6v2h-6zM5 25h2v2H5zm26 0h2v2h-2zM18 29h2v6h-2z"/>
+      <path fill-rule="evenodd" d="M14 6h10v2h4v4h2v10h-2v4h-4v2H14v-2h-4v-4H8V12h2V8h4zm0 2v2h-2v3h-2v8h2v3h2v2h10v-2h2v-3h2v-8h-2v-3h-2V8z"/>
+      <path d="M10 16h3v-2h3v-2h6v2h3v2h3v2h-3v2h-3v2h-6v-2h-3v-2h-3zm4 0v2h3v2h4v-2h3v-2h-3v-2h-4v2z" fill-rule="evenodd"/>
+      <path d="M18 14h2v6h-2z" fill="#72ffd5"/>
+    </svg>Saint Orra</h1>
+    <div class="tools">
+      <button id="sound" aria-label="Sound" aria-pressed="false" title="Turn on sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="on" d="M16 9q2 3 0 6m3-9q5 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <button id="pause" aria-label="Pause" aria-pressed="false" title="Pause · Escape">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M8 5v14m8-14v14" stroke-width="3"/><path class="on" d="M7 4v16l12-8z"/></svg>
+      </button>
+      <button id="scale" aria-label="Native scale" aria-pressed="false" title="Use native size"></button>
+      <button id="files" aria-label="Quick start, save files and controls" title="Quick start, save files and controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6c-4 0-4-5 0-5h13M3 18V6q0-3 3-3h2v13M13 6h3v6l-1.5-1-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+  <figure>
+    <canvas width="160" height="144" aria-label="Undertaking. Use arrows to move, Z to choose and X to return."></canvas>
+    <p id="notice" role="status">Starting the cartridge…</p>
+    <button id="paused" hidden>Paused<small>Resume play</small></button>
+  </figure>
+  <nav aria-label="Game controls">
+    <div id="pad">
+      <button data-key="up" aria-label="Up" title="Up · ↑"><svg viewBox="0 0 16 16"><use href="#arrow"/></svg></button>
+      <button data-key="left" aria-label="Left" title="Left · ←"><svg viewBox="0 0 16 16"><use href="#arrow"/></svg></button>
+      <i aria-hidden="true"></i>
+      <button data-key="right" aria-label="Right" title="Right · →"><svg viewBox="0 0 16 16"><use href="#arrow"/></svg></button>
+      <button data-key="down" aria-label="Down" title="Down · ↓"><svg viewBox="0 0 16 16"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="meta">
+      <button data-key="select" aria-label="Select" title="Select · Shift">Select<kbd aria-hidden="true">Shift</kbd></button>
+      <button data-key="start" aria-label="Start" title="Start · Enter">Start<kbd aria-hidden="true">Enter</kbd></button>
+    </div>
+    <div id="action">
+      <button data-key="B" aria-label="B" title="Back · X">B<kbd aria-hidden="true">X</kbd></button>
+      <button data-key="A" aria-label="A" title="Choose · Z">A<kbd aria-hidden="true">Z</kbd></button>
+    </div>
+  </nav>
+  <output id="flash"></output>
+</main>
+<dialog aria-labelledby="dialog-title">
+  <header><h2 id="dialog-title">Field guide</h2>
+    <button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </header>
+  <h3>First lease</h3>
+  <p>Press <strong>Z</strong> or tap <strong>A</strong> to begin. Choose a seed and sign the deed. Ride to Saint Orra and wait in the street for a courier.</p>
+  <p>Find financing and go home. Select the broken lift, choose <strong>Repair</strong> and confirm. In the mine, press <strong>A + B</strong> together to switch between 1× and 3×. <strong>Select</strong> opens the office for zoom and orders.</p>
+  <h3>Cartridge journal</h3>
+  <p id="save-status"></p>
+  <p>After the opening repair, press <strong>B</strong> in the mine. In the House books, press <strong>Start</strong> and choose <strong>Save to cartridge</strong>.</p>
+  <p id="storage"></p>
+  <div class="file-actions">
+    <button id="export" disabled>Export .sav</button>
+    <button id="import">Import .sav</button>
+    <input id="upload" type="file" hidden accept=".sav">
+  </div>
+  <div class="file-actions"><button id="rollback" hidden></button></div>
+  <p id="transfer" role="status"></p>
+  <div class="file-actions" id="confirm" hidden>
+    <button id="cancel">Cancel</button>
+    <button id="replace">Load &amp; restart</button>
+  </div>
+  <h3>Keyboard</h3>
+  <dl class="usage">
+    <dt>Arrows · WASD</dt><dd>Move</dd>
+    <dt>Z · J</dt><dd>A / choose</dd>
+    <dt>X · K</dt><dd>B / back</dd>
+    <dt>Z + X</dt><dd>Change mine zoom</dd>
+    <dt>Shift</dt><dd>Select</dd>
+    <dt>Enter</dt><dd>Start</dd>
+    <dt>Escape</dt><dd>Pause or resume</dd>
+  </dl>
+  <p>On a standard gamepad, use the D-pad or left stick, bottom button for A, right button for B, Select and Start.</p>
+</dialog>
+<!-- Binjgb, Copyright (c) 2016 Ben Smith.
+     Fork with changes from Daid and other contributors.
+/* LICENSE */
+-->
+<script>/* RUNTIME */</script>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas');
+const dialog=document.querySelector('dialog');
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let native=false, flashTimer;
+function fit(){
+  const styles=getComputedStyle(document.body);
+  const w=document.body.clientWidth-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight);
+  const h=innerHeight-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom);
+  const wide=matchMedia('(orientation:landscape) and (min-width:430px) and (max-height:680px)').matches;
+  const width=w-(wide?Math.max(248,Math.min(294,w*.33+30)):w<356?0:w<=500?32:48);
+  const height=h-(wide?h<335?30:56:w<=500?265:273);
+  const scale=native?1:Math.max(1,Math.floor(Math.min(width/160,height/144)));
+  document.documentElement.style.setProperty('--lcd',scale*160+'px');
+  $('scale').textContent=scale+'×';
+  $('scale').title=native?'Fit display':'Use native size · 160 × 144';
+  $('scale').setAttribute('aria-pressed',String(native));
+}
+fit();
+addEventListener('resize',fit);
+$('scale').onclick=()=>{native=!native;fit()};
+function flash(message,persistent=false){
+  if(message&&!persistent&&$('flash').classList.contains('warning'))return;
+  clearTimeout(flashTimer);
+  $('flash').classList.toggle('warning',persistent);
+  $('flash').textContent=message;
+  if(!persistent)flashTimer=setTimeout(()=>$('flash').textContent='',3800);
+}
+
+// Validate the cartridge journal's envelope only. The ROM owns the
+// compressed data, the choice of slot and the entire game.
+const version=CARTRIDGE_SAVE_VERSION, storageKey='undertaking.journal.'+version;
+function checksum(data,sum){
+  for(const n of data){
+    sum^=n<<8;
+    for(let i=0;i<8;++i)sum=((sum<<1)^((sum&0x8000)?0x1021:0))&65535;
+  }
+  return sum;
+}
+function journal(bytes){
+  if(bytes?.length!==8192) return null;
+  const word=(a,i)=>a[i]|(a[i+1]<<8);
+  function slot(start){
+    const h=bytes.subarray(start+4080,start+4096),size=word(h,10);
+    if(h[0]!==0x55||h[1]!==0x54||h[2]!==version||(h[3]^h[4])!==255||
+       h[9]!==0x7c||!h[12]||h[12]>=8||!size||size>4080) return null;
+    const crc=checksum(bytes.subarray(start,start+size),0xffff);
+    if(checksum(h.subarray(7,13),crc^h[3])!==word(h,5))return null;
+    // journal.c writes the Realm seed as its first little-endian word.
+    return {sequence:h[3],turn:word(h,7),seed:word(bytes,start),start};
+  }
+  const a=slot(0),b=slot(4096);
+  if(!a||!b)return a||b;
+  const offset=(b.sequence-a.sequence)&255;
+  return offset&&offset<128?b:a;
+}
+
+// Opening a file is a trial. Only a later cartridge Save may replace the
+// browser journal. Keep one return copy across that change, even on reload.
+const backupKey=storageKey+'.previous';
+let archive=null, stored=null, storage='ok', incoming=null;
+let trial=false, original=null, backup=null;
+function unpack(text){
+  if(text?.length!==10924)return null;
+  try{
+    const bytes=decode(text);
+    return journal(bytes)?bytes:null;
+  }catch{return null}
+}
+function pack(bytes){return btoa(String.fromCharCode(...bytes))}
+function journalLabel(){
+  const warn=archive&&(trial||storage!=='ok');
+  $('files').classList.toggle('present',!!archive);
+  $('files').classList.toggle('warning',!!warn);
+  $('export').disabled=!archive;
+  $('save-status').textContent=!archive?'No saved shift yet':
+    (trial?'Open copy · Shift ':storage==='ok'?'Saved at shift ':'In this tab · Shift ')+journal(archive).turn;
+  $('storage').textContent=storage==='conflict'?'Another tab changed the save. Export this copy before closing.':
+    storage!=='ok'?'Browser storage is unavailable. Export a copy before closing.':
+    trial?'Choose Resume in the game, then save in the House to keep this copy. Closing now leaves the browser save unchanged.':
+    'This browser keeps the last save. Export a copy before moving the player or clearing browser data.';
+  const back=trial?original:backup;
+  $('rollback').hidden=!back;
+  if(back)$('rollback').textContent='Reopen previous save · Shift '+journal(back).turn;
+  flash(warn?(storage==='ok'?'Open copy · Save in game to keep':'Export your save before closing'):'',!!warn);
+}
+function keep(bytes){
+  // Only accept a newly signed page. If the game rejected a newer slot
+  // and removed its marker, the unchanged fallback is not a new save.
+  const next=journal(bytes);
+  if(!next||archive&&bytes.subarray(next.start,next.start+4096)
+    .every((n,i)=>n===archive[next.start+i]))return;
+  archive=bytes;
+  try{
+    if(localStorage.getItem(storageKey)!==stored)storage='conflict';
+    else{
+      // A new deed can replace both cartridge slots within two saves.
+      const prior=trial?original:unpack(stored);
+      const previous=journal(prior);
+      if(previous&&(trial||next.seed!==previous.seed||next.turn<previous.turn)){
+        localStorage.setItem(backupKey,pack(prior));
+        backup=prior;
+      }
+      const encoded=pack(bytes);
+      localStorage.setItem(storageKey,encoded);
+      stored=encoded;
+      storage='ok';
+      trial=false;
+      original=null;
+    }
+  }catch{storage='disabled'}
+  journalLabel();
+  if(storage==='ok')flash('Saved · Shift '+next.turn);
+}
+try{
+  stored=localStorage.getItem(storageKey);
+  archive=unpack(stored);
+  backup=unpack(localStorage.getItem(backupKey));
+}catch{storage='disabled'}
+journalLabel();
+addEventListener('storage',event=>{
+  if((event.key===storageKey||!event.key)&&event.newValue!==stored){
+    storage='conflict';
+    journalLabel();
+  }
+});
+$('export').onclick=()=>{
+  if(!archive)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([archive],{type:'application/octet-stream'}));
+  link.download='undertaking.sav';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+function cancelImport(){
+  incoming=null;
+  $('confirm').hidden=true;
+  $('upload').value='';
+  $('transfer').textContent='';
+}
+function offer(bytes){
+  incoming=bytes;
+  $('transfer').textContent='Open shift '+journal(bytes).turn+'? Restarting loses unsaved play. The browser save only changes when you save in the game.';
+  $('confirm').hidden=false;
+  $('confirm').scrollIntoView({block:'nearest'});
+}
+$('rollback').onclick=()=>{cancelImport();offer(trial?original:backup)};
+$('cancel').onclick=cancelImport;
+$('import').onclick=()=>{cancelImport();$('upload').click()};
+$('upload').onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  incoming=null;
+  $('confirm').hidden=true;
+  $('transfer').textContent='';
+  try{
+    const candidate=file.size===8192 && new Uint8Array(await file.arrayBuffer());
+    const save=journal(candidate);
+    if(!dialog.open || file!==$('upload').files[0])return;
+    if(!save){
+      $('transfer').textContent='Choose an 8 KiB Undertaking save from this version. Your current game is unchanged.';
+      return;
+    }
+    offer(candidate);
+  }catch{
+    $('transfer').textContent='Could not read this file. Your current game is unchanged.';
+  }
+};
+
+// Both normal playback and external controls go through the real joypad.
+const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',
+  KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',KeyZ:'A',KeyJ:'A',KeyX:'B',KeyK:'B',
+  Enter:'start',ShiftLeft:'select',ShiftRight:'select'};
+const held=new Map(),states=new Map();
+let paused=false,pollGamepads=true,neutralNeeded=true;
+let blurred=false;
+function idle(){return paused||dialog.open||document.hidden||blurred}
+function press(id,key,tap=false){
+  if(idle())return;
+  if(!tap)held.set(id,key);
+  states.get(key).min=4;
+}
+for(const b of document.querySelectorAll('button[data-key]')){
+  const key=b.dataset.key;
+  states.set(key,{button:b,down:false,min:0});
+  b.onpointerdown=event=>{
+    if(event.button!==0)return;
+    event.preventDefault();
+    b.setPointerCapture(event.pointerId);
+    press(event.pointerId,key);
+  };
+  b.onlostpointercapture=b.onpointercancel=b.onpointerup=event=>held.delete(event.pointerId);
+  b.onclick=event=>{if(event.detail===0)press('click',key,true)};
+  b.oncontextmenu=event=>event.preventDefault();
+}
+document.querySelectorAll('.tools button').forEach(b=>b.onpointerdown=e=>e.preventDefault());
+addEventListener('keydown',event=>{
+  if(dialog.open||event.altKey||event.metaKey||event.ctrlKey)return;
+  if(event.code==='Escape'&&!event.repeat){$('pause').click();return}
+  if(!keys[event.code] || (event.code==='Enter'&&event.target instanceof HTMLButtonElement))return;
+  event.preventDefault();
+  if(!event.repeat)press(event.code,keys[event.code]);
+});
+addEventListener('keyup',event=>held.delete(event.code));
+function gamepad(merged){
+  if(!pollGamepads||!navigator.getGamepads||!document.hasFocus())return;
+  try{
+    const pressed=new Set();
+    for(const pad of navigator.getGamepads()){
+      if(!pad?.connected||pad.mapping!=='standard') continue;
+      for(const [index,key] of [[0,'A'],[1,'B'],[8,'select'],[9,'start'],[12,'up'],[13,'down'],[14,'left'],[15,'right']]){
+        if(pad.buttons[index]?.pressed)pressed.add(key);
+      }
+      if(Math.abs(pad.axes[0])>.55)pressed.add(pad.axes[0]<0?'left':'right');
+      if(Math.abs(pad.axes[1])>.55)pressed.add(pad.axes[1]<0?'up':'down');
+    }
+    if(!pressed.size)neutralNeeded=false;
+    if(!neutralNeeded)for(const key of pressed)merged.add(key);
+  }catch{
+    // An embedding page can decline gamepad access. Avoid polling it again.
+    pollGamepads=false;
+  }
+}
+
+const sampleRate=44100,chunk=1024;
+let audio,filter,enabled=false,audioTime=0;
+function audioState(){
+  if(!audio)return;
+  audioTime=0;
+  if(enabled&&!idle())audio.resume().catch(()=>flash('Audio unavailable'));
+  else audio.suspend().catch(()=>{});
+}
+$('sound').onclick=()=>{
+  try{
+    if(!audio){
+      audio=new (window.AudioContext||window.webkitAudioContext)();
+      filter=audio.createBiquadFilter();
+      filter.type='highpass';
+      filter.frequency.value=40;
+      filter.connect(audio.destination);
+    }
+    enabled=!enabled;
+    $('sound').setAttribute('aria-pressed',String(enabled));
+    $('sound').title=enabled?'Mute':'Turn on sound';
+    audioState();
+  }catch{flash('Audio unavailable')}
+};
+function sound(samples){
+  if(!enabled||audio.state!=='running')return;
+  const now=audio.currentTime;
+  if(audioTime<now||audioTime>now+.2) audioTime=now+.04;
+  const buffer=audio.createBuffer(2,chunk,sampleRate);
+  for(let i=0;i<2;i++){
+    const channel=buffer.getChannelData(i);
+    for(let j=0;j<chunk;j++)channel[j]=samples[2*j+i]/510;
+  }
+  const source=audio.createBufferSource();
+  source.buffer=buffer;
+  source.connect(filter);
+  source.start(audioTime);
+  audioTime+=chunk/sampleRate;
+}
+
+async function start(){
+  const rom=decode('CARTRIDGE_DATA');
+  const m=await Binjgb({wasmBinary:decode('BINJGB_WASM')});
+  const screen=canvas.getContext('2d',{alpha:false});
+  const view=screen.createImageData(160,144);
+  const memory=(p,n)=>new Uint8Array(m.HEAP8.buffer,p,n);
+  let e,pad,pixels,samples,previous,elapsed;
+  function saveRam(input){
+    const fd=m._ext_ram_file_data_new(e);
+    try{
+      const buffer=memory(m._get_file_data_ptr(fd),m._get_file_data_size(fd));
+      if(buffer.length!==8192)throw Error('Unexpected save memory.');
+      if(input){
+        buffer.set(input);
+        m._emulator_read_ext_ram(e,fd);
+      }else{
+        m._emulator_write_ext_ram(e,fd);
+        return buffer.slice();
+      }
+    }finally{m._file_data_delete(fd)}
+  }
+  function joypad(clear=false){
+    const pressed=new Set(held.values());
+    if(!clear)gamepad(pressed);
+    for(const [key,s] of states){
+      const down=pressed.has(key)||s.min>0;
+      if(s.min>0)--s.min;
+      if(down===s.down)continue;
+      s.down=down;
+      s.button.classList.toggle('on',down);
+      m['_set_joyp_'+key](e,Number(down));
+    }
+  }
+  function release(){
+    held.clear();
+    neutralNeeded=true;
+    for(const s of states.values())s.min=0;
+    if(e)joypad(true);
+    previous=undefined;
+    elapsed=0;
+    audioState();
+  }
+  function boot(saved){
+    release();
+    if(e){m._joypad_delete(pad);m._emulator_delete(e)}
+    // This Binjgb build owns the ROM allocation and clears it on delete.
+    const ptr=m._malloc(rom.length);
+    if(!ptr)throw Error('Cartridge memory unavailable.');
+    memory(ptr,rom.length).set(rom);
+    e=m._emulator_new_simple(ptr,rom.length,sampleRate,chunk,0);
+    if(!e)throw Error('The cartridge could not start.');
+    pad=m._joypad_new();
+    m._emulator_set_default_joypad_callback(e,pad);
+    if(saved)saveRam(saved);
+    pixels=memory(m._get_frame_buffer_ptr(e),m._get_frame_buffer_size(e));
+    samples=memory(m._get_audio_buffer_ptr(e),m._get_audio_buffer_capacity(e));
+    if(pixels.length!==view.data.length)throw Error('Unexpected LCD size.');
+    $('notice').textContent='';
+  }
+  $('pause').onclick=()=>{
+    paused=!paused;
+    $('pause').setAttribute('aria-pressed',String(paused));
+    $('pause').title=paused?'Resume · Escape':'Pause · Escape';
+    $('paused').hidden=!paused;
+    release();
+  };
+  $('paused').onclick=()=>$('pause').click();
+  $('files').onclick=()=>{dialog.showModal();release()};
+  $('close').onclick=()=>dialog.close();
+  dialog.onclose=()=>{cancelImport();release()};
+  $('replace').onclick=()=>{
+    if(!incoming)return;
+    try{
+      boot(incoming);
+      const returning=trial&&incoming===original;
+      if(!trial)original=archive;
+      archive=incoming;
+      trial=!returning;
+      if(returning)original=null;
+      journalLabel();
+      dialog.close();
+      if(paused)$('pause').click();
+    }catch(error){failure(error)}
+  };
+  addEventListener('blur',()=>{blurred=true;release()});
+  addEventListener('focus',()=>{blurred=false;release()});
+  document.addEventListener('visibilitychange',release);
+  const frameTime=70224*1000/4194304;
+  function frame(now){
+    if(!idle()){
+      elapsed+=previous===undefined?frameTime:Math.min(67,now-previous);
+      previous=now;
+      while(elapsed>=frameTime){
+        joypad();
+        const target=m._emulator_get_ticks_f64(e)+70224;
+        let event;
+        do{
+          event=m._emulator_run_until_f64(e,target);
+          if(event&1){view.data.set(pixels);screen.putImageData(view,0,0)}
+          if(event&2)sound(samples);
+        }while(!(event&4));
+        if(m._emulator_was_ext_ram_updated(e))keep(saveRam());
+        elapsed-=frameTime;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  boot(archive);
+  requestAnimationFrame(frame);
+}
+function failure(error){$('notice').textContent='Could not start this cartridge. '+error.message}
+start().catch(failure);
+</script>
+</body>
+</html>

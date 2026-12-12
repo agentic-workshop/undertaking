@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-12T09:38:34.720800398Z
+updated_at: 2026-12-12T12:39:27.037360287Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -2151,4 +2151,765 @@ features:
   status_updated_at: 2026-12-12T09:38:34.720799056Z
   status_source: feature complete
   status_reviewer: Codex
+  program: project-ono-sendai
+- id: ONO-057
+  title: Carry the House from the first lease to the Sleeper
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  - ONO-058
+  - ONO-059
+  - ONO-060
+  - ONO-061
+  - ONO-062
+  - ONO-063
+  - ONO-064
+  - ONO-065
+  - ONO-066
+  - ONO-067
+  - ONO-068
+  - ONO-069
+  - ONO-070
+  - ONO-071
+  - ONO-072
+  - ONO-073
+  - ONO-074
+  - ONO-075
+  - ONO-076
+  - ONO-077
+  - ONO-078
+  - ONO-079
+  - ONO-080
+  - ONO-081
+  - ONO-082
+  blocks: []
+  owner_surface: mine-cartridge
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/
+  - acceptance/undertaking-campaign/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: manual
+  parallel_safe: false
+  risk_level: high
+  prime_only: false
+  packet_path: FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md
+  feature_packet_path: FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md
+  satisfies_gates:
+  - UNDERTAKING-CAMPAIGN
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: integration
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-058
+  title: Meet officers in hand drawn animated portraits
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-portraits
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/art/portraits.mjs
+  - acceptance/undertaking-campaign/portraits/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md
+  feature_packet_path: FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: portraits
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-059
+  title: Run the campaign cartridge in the offline player
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-player
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/house/pack.mjs
+  - mine/campaign/player.html
+  - mine/campaign/player_test.py
+  - mine/campaign/player/
+  - acceptance/undertaking-campaign/player/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md
+  feature_packet_path: FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: player
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-060
+  title: Audit campaign compatibility with the supplied Codex cartridge
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-hardware
+  read_scope:
+  - mine/
+  write_scope:
+  - references/undertaking/codex-cartridge.md
+  - acceptance/undertaking-campaign/hardware/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md
+  feature_packet_path: FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: hardware
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-061
+  title: Playtest the House from the pad and catalogue regressions
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-playtests
+  read_scope:
+  - mine/
+  write_scope:
+  - acceptance/undertaking-campaign/playtests/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md
+  feature_packet_path: FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: playtests
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-062
+  title: Exercise the campaign cameras in motion
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-camera
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/camera_test.py
+  - acceptance/undertaking-campaign/camera/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md
+  feature_packet_path: FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: camera
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-063
+  title: Discover the territory beyond the leases
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-country
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/country.c
+  - mine/campaign/country.h
+  - mine/campaign/country_test.c
+  - acceptance/undertaking-campaign/country/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md
+  feature_packet_path: FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: country
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-064
+  title: Reduce detailed camera latency during a shift
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-motion
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/src/zoom_render.c
+  - mine/src/render.c
+  - mine/campaign/mine/elevation.inc
+  - mine/src/hal.c
+  - acceptance/undertaking-campaign/motion/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md
+  feature_packet_path: FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: motion
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-065
+  title: Score the frontier and the awakening on the Chromatic
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-score
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/score.c
+  - mine/campaign/score.h
+  - mine/campaign/audio_test.py
+  - acceptance/undertaking-campaign/score/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md
+  feature_packet_path: FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: score
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-066
+  title: Measure agency and solvency across economic strategies
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-balance
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/balance_test.c
+  - mine/campaign/balance_report.py
+  - acceptance/undertaking-campaign/balance/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md
+  feature_packet_path: FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: balance
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-067
+  title: Keep three mature mines in the cartridge journal
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-journal
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/journal.c
+  - mine/campaign/journal_test.c
+  - acceptance/undertaking-campaign/journal/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md
+  feature_packet_path: FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: journal
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-068
+  title: Play a working mine down to bedrock
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-deep
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/deep_test.py
+  - acceptance/undertaking-campaign/deep/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md
+  feature_packet_path: FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: deep
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-069
+  title: Show the playtests in an offline screenshot album
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-album
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/player/album.mjs
+  - mine/campaign/player/album.html
+  - acceptance/undertaking-campaign/album/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md
+  feature_packet_path: FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: album
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-070
+  title: Let the Sleeper collect on the decisions of the House
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-endings
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/conclusion.c
+  - mine/campaign/conclusion_test.inc
+  - acceptance/undertaking-campaign/endings/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md
+  feature_packet_path: FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: endings
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-071
+  title: Keep mine objects at full scale in the detailed view
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-sprites
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/mine/actors.mjs
+  - mine/campaign/sprite_test.py
+  - mine/campaign/actors.c
+  - acceptance/undertaking-campaign/sprites/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md
+  feature_packet_path: FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: sprites
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-072
+  title: Give the three mine districts different light
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-weather
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/mine/weather.mjs
+  - mine/campaign/weather_test.py
+  - acceptance/undertaking-campaign/weather/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-072-give-the-three-mine-districts-different-light.md
+  feature_packet_path: FEATURES/ONO-072-give-the-three-mine-districts-different-light.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: weather
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-073
+  title: Operate an automated ward from the House
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-industry
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/industrial_test.py
+  - acceptance/undertaking-campaign/industry/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md
+  feature_packet_path: FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: industry
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-074
+  title: Play the working shaft on a second CGB core
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-secondcore
+  read_scope:
+  - mine/
+  write_scope:
+  - acceptance/undertaking-campaign/hardware/
+  - acceptance/undertaking-campaign/secondcore/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md
+  feature_packet_path: FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: secondcore
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-075
+  title: Teach the return to the House at the broken lift
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-opening
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/house/screen.c
+  - mine/src/ui.c
+  - acceptance/undertaking-campaign/opening/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md
+  feature_packet_path: FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: opening
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-076
+  title: Enforce a repeat theft and contest the writ
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-risk
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/risk_test.py
+  - mine/campaign/council.c
+  - mine/campaign/finance.c
+  - acceptance/undertaking-campaign/risk/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md
+  feature_packet_path: FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: risk
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-077
+  title: Watch the deep shift run at full scale
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-motion
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/reel.py
+  - acceptance/undertaking-campaign/motion/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md
+  feature_packet_path: FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: motion
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-078
+  title: Balance away shifts against shifts at the pit
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-settlement
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/settlement_test.c
+  - acceptance/undertaking-campaign/settlement/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md
+  feature_packet_path: FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: settlement
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-079
+  title: Keep the shaft visible while loaded freight moves
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-continuity
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/src/hal.c
+  - mine/src/zoom_render.c
+  - mine/campaign/continuity_test.py
+  - acceptance/undertaking-campaign/continuity/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md
+  feature_packet_path: FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: continuity
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-080
+  title: Preserve the previous journal on a missed write
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-recovery
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/journal.c
+  - acceptance/undertaking-campaign/recovery/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md
+  feature_packet_path: FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: recovery
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-081
+  title: Mark long journeys and changes of scale in the world
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-crossing
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/transfer.c
+  - mine/campaign/crossing.inc
+  - mine/src/hal.c
+  - mine/campaign/display.c
+  - mine/campaign/navigation.c
+  - acceptance/undertaking-campaign/crossing/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md
+  feature_packet_path: FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: crossing
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-082
+  title: Switch mine scale with the two face buttons
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-056
+  blocks: []
+  owner_surface: campaign-shortcut
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/src/game.c
+  - mine/src/ui.c
+  - mine/src/zoom_controls.c
+  - mine/campaign/chord_test.py
+  - mine/campaign/player.html
+  - mine/campaign/player_test.py
+  - acceptance/undertaking-campaign/shortcut/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md
+  feature_packet_path: FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: shortcut
+  pillar: undertaking-campaign
   program: project-ono-sendai

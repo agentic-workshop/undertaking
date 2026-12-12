@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#140f1e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Undertaking · Playtest album</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root {
+  color-scheme:dark;
+  --cream:#ffe4ad; --paper:#f2dcca; --gold:#eeb473; --mint:#7ef4c9; --dim:#cab1ac; --line:#865f55;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Liberation Mono",monospace;
+  --lcd:480px;
+  background:#100b19; color:var(--paper); font:16px/1.45 var(--serif);
+}
+body { margin:0; min-height:100vh; position:relative; isolation:isolate }
+body::before,body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none }
+body::before { background:url("data:image/png;base64,ALBUM_SKY") center bottom / cover; image-rendering:pixelated }
+body::after {
+  background:radial-gradient(ellipse at 55% 32%, #24132977, #140d2099 66%, #0a081495),
+    linear-gradient(#110b1b50,#180f2045 25%,#180e20a8 80%,#0d0a17e8);
+}
+button,a,select { color:inherit; font:inherit; cursor:pointer; border:0; text-decoration:none }
+button,select { padding:0; background:none }
+button,a { display:inline-flex; align-items:center; justify-content:center; gap:9px }
+button:hover,a:hover,select:hover { color:var(--mint) }
+:focus-visible { outline:2px solid var(--mint); outline-offset:3px }
+button,select,a { touch-action:manipulation }
+svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+h1,h2,p,figure { margin:0; font-weight:400 }
+img { display:block; image-rendering:pixelated }
+main { width:min(94vw,max(992px,calc(var(--lcd) + 545px))); margin:auto; padding:0 0 20px }
+header,nav,.actions,.label,.foot,.tools,.choices,.stripline,.control { display:flex; align-items:center }
+header,nav,.stripline,.tools,.foot,.control { justify-content:space-between }
+header { gap:18px; padding:22px 0 19px }
+h1 { display:flex; align-items:center; font-size:36px; color:var(--cream); line-height:1; letter-spacing:-.03em; text-shadow:0 2px 16px #d45f5244 }
+.crest { width:42px; height:40px; fill:var(--gold); stroke:none; margin-right:11px }
+small,.fine,footer,.label,.foot,.lock,select,#reveal,#cancel {
+  font:12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.09em;
+}
+h1 small { display:inline-block; color:var(--gold); margin-left:18px; padding:4px 0 3px 20px; border-left:1px solid var(--line); letter-spacing:.2em }
+.lock,.box {
+  border:1px solid var(--line); background:linear-gradient(#291c2f,#180f20);
+  color:var(--cream); padding:0 14px; min-height:40px; border-radius:3px;
+  box-shadow:inset 0 1px 0 #ffffff08,0 2px 5px #0a06148c;
+}
+.lock:hover,.box:hover { border-color:var(--mint); background:#1b2125 }
+.lock svg { width:16px }
+nav { min-height:52px; gap:14px; border-block:1px solid #976c58aa }
+#chapters { display:flex; flex-wrap:wrap; gap:8px 26px }
+#chapters button { font-size:17px; min-height:50px; position:relative; color:var(--paper) }
+#chapters button[aria-pressed=true],#chapters button:hover { color:var(--mint) }
+#chapters button[aria-pressed=true]::after {
+  content:""; height:2px; background:var(--mint); position:absolute; inset:auto 0 -1px;
+  box-shadow:0 0 12px #55d6b9bb
+}
+.control { position:relative; gap:14px; color:var(--gold) }
+.control svg { width:13px; position:absolute; right:4px; pointer-events:none }
+select { appearance:none; padding:12px 24px 12px 3px; color:var(--cream); letter-spacing:.07em; min-height:44px }
+select.route { color:var(--mint) }
+#guide { display:none }
+@media(min-width:811px){
+  #guide { display:block; position:absolute; left:4px; pointer-events:none }
+  .control:has(.route) #guide { display:none }
+  select:not(.route) { color:transparent; width:170px }
+  .control:has(select:hover) #guide { color:var(--mint) }
+}
+option { color:var(--cream); background:#190e20 }
+article { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:clamp(36px,5vw,80px); padding:32px 0 26px }
+figure { width:calc(var(--lcd) + 28px); max-width:100%; margin:auto }
+#open {
+  display:block; position:relative; width:100%; padding:13px; background:#110a19; cursor:zoom-in;
+  border:1px solid #ad7960; box-shadow:inset 0 0 0 4px #2b1a2b,inset 0 0 0 5px #684347,
+    0 16px 50px #0905107d,0 3px 7px #07030bbb;
+}
+#open::before,#open::after {
+  content:""; position:absolute; top:-2px; bottom:-2px; width:19px;
+  background:linear-gradient(var(--gold),var(--gold)) left top / 100% 3px,
+    linear-gradient(var(--gold),var(--gold)) left top / 3px 100%,
+    linear-gradient(var(--gold),var(--gold)) left bottom / 100% 3px;
+  background-repeat:no-repeat; clip-path:polygon(0 0,100% 0,100% 19px,0 19px,0 calc(100% - 19px),100% calc(100% - 19px),100% 100%,0 100%);
+}
+#open::before { left:-2px } #open::after { right:-2px; transform:scaleX(-1) }
+#open:hover { border-color:var(--mint) }
+#screen { width:100%; height:auto }
+.story { max-width:440px; padding:8px 0 10px; text-shadow:0 1px 4px #160a19 }
+.label { color:var(--mint); gap:13px; letter-spacing:.16em }
+.label::before { content:""; width:6px; height:6px; background:var(--mint); box-shadow:0 0 9px #64dfb888; transform:rotate(45deg) }
+h2 { color:var(--cream); font-size:clamp(38px,4.3vw,65px); line-height:1; letter-spacing:-.04em; margin:16px 0 15px; text-wrap:balance }
+#caption { font-size:clamp(18px,1.58vw,22px); line-height:1.42; color:var(--paper); max-width:38ch; text-wrap:pretty }
+.foot { justify-content:start; flex-wrap:wrap; gap:5px 13px; font-size:11px; margin:19px 0; color:#f5c38e }
+.foot span+span { border-left:1px solid #bd836e; padding-left:13px }
+.choices { margin:16px 0; gap:5px; flex-wrap:wrap }
+.choices button { border:1px solid #a17364; color:var(--cream); min-height:40px; padding:4px 14px; font:14px var(--mono); background:#150c1da8; border-radius:3px }
+.choices button[aria-pressed=true] { border-color:var(--mint); color:var(--mint); background:#162c2b }
+.choices button:hover { border-color:var(--mint) }
+.actions { gap:9px; padding:17px 0 0; border-top:1px solid #cb8c7099 }
+.actions .box { width:46px; min-height:44px; padding:0 }
+.download { margin-left:auto; color:var(--cream); min-height:44px; font-size:17px }
+.download svg { color:var(--gold) }
+.stripline { color:var(--gold); margin:0 0 10px; gap:14px; font:12px var(--mono); text-transform:uppercase; letter-spacing:.1em }
+.stripline::before { content:""; height:1px; background:#bd846e99; flex:1; order:1 }
+#position { order:2; color:var(--cream) }
+#strip { display:flex; gap:9px; overflow:auto; padding:4px 4px 10px; margin:0 -4px; scrollbar-color:#bc8665 #180e1b; scrollbar-width:thin; overscroll-behavior-x:contain }
+#strip button { flex:none; padding:4px; border:1px solid #875951; background:#150e1d; position:relative }
+#strip img { width:96px; height:auto; opacity:.72 }
+#strip button[aria-current],#strip button:hover { border-color:var(--mint); box-shadow:inset 0 0 0 1px var(--mint) }
+#strip button[aria-current] img,#strip button:hover img { opacity:1 }
+.footnote { display:flex; flex-wrap:wrap; justify-content:space-between; gap:7px; margin:16px 0; color:var(--dim); font-size:11px; letter-spacing:.07em }
+dialog { color:var(--paper); background:#170f20; border:1px solid var(--gold); padding:24px; width:min(435px,92vw); box-shadow:0 15px 90px #0b0718 }
+dialog::backdrop { background:#0c0816e8 }
+dialog h2 { font-size:36px; margin:0 0 12px }
+dialog p { font-size:18px; margin-bottom:24px }
+dialog .actions { justify-content:flex-end }
+#reveal { color:var(--mint) }
+body:has(dialog[open]) { overflow:hidden }
+#viewer { max-width:none; max-height:none; width:100%; height:100%; padding:0; border:0; background:#0c0815 }
+#viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+.tools { background:#1c1324; padding:10px 18px; min-height:62px; gap:8px; border-bottom:1px solid var(--line) }
+.tools:last-child { border:0; border-top:1px solid var(--line) }
+.tools .box { width:44px; height:44px; padding:0; flex-shrink:0 }
+.tools span { display:flex; align-items:center; gap:7px }
+#viewTitle { font-size:23px; color:var(--cream); margin:0; letter-spacing:0; line-height:1.1 }
+#viewCounter { color:var(--gold) }
+#cycle { color:var(--mint) }
+#zoom { font:14px var(--mono); min-width:45px; padding:0 10px; height:44px }
+#pan { overflow:auto; display:flex; overscroll-behavior:contain }
+#large { margin:auto; flex:none; width:var(--lcd); height:auto; align-self:flex-start }
+@media(max-width:960px){
+  #chapters { gap:17px }
+  #chapters button { font-size:16px }
+  article { column-gap:28px; padding:26px 0 }
+  .story { max-width:100% }
+  .download { font-size:16px }
+  .choices button { padding:3px 10px }
+  .foot { gap:6px 8px }
+  .foot span+span { padding-left:8px }
+}
+@media(max-width:810px){
+  h1 { font-size:30px }
+  header { padding:15px 0 12px }
+  h1 small { font-size:10px; letter-spacing:.13em; padding-left:11px; margin-left:10px }
+  #chapters { display:none }
+  .control { flex:1 }
+  .control select { width:100% }
+  nav { min-height:44px }
+  .lock { font-size:10px; padding:0 10px }
+}
+@media(max-width:715px){
+  main { width:min(94vw,540px) }
+  article { display:block; padding:20px 0 }
+  .story { padding:17px 0 0 }
+  .label { font-size:11px }
+  h2 { font-size:34px; margin:9px 0 7px }
+  #caption { font-size:18px; line-height:1.32; max-width:none }
+  .foot { margin:13px 0; font-size:11px }
+  .choices { margin:12px 0 }
+  .actions { padding-top:12px }
+  #strip img { width:78px }
+  .keys { display:none }
+  #viewTitle { font-size:20px }
+  .tools { padding:8px; gap:5px }
+  .tools span { gap:4px }
+  #viewCounter { font-size:10px }
+  .tools:has(#cycle:not([hidden])) #viewCounter { display:none }
+}
+@media(max-width:530px){
+  h1 { display:grid; grid-template-columns:auto auto; row-gap:4px; font-size:26px }
+  .crest { grid-row:span 2; width:31px; height:31px; margin-right:8px }
+  h1 small { padding:0; margin:0; font-size:10px; border:0; letter-spacing:.15em }
+  .lock { font-size:10px; letter-spacing:.04em; gap:6px; padding:0 7px }
+  header { gap:6px }
+}
+@media(min-width:716px) and (max-height:820px){
+  header { padding:12px 0 }
+  article { padding:19px 0 }
+  #strip img { width:80px }
+  .footnote { margin:7px 0 0 }
+  main { padding-bottom:8px }
+}
+@media(max-width:370px){
+  main { width:calc(100vw - 24px) }
+  figure { width:320px; max-width:none; position:relative; left:50%; transform:translateX(-50%) }
+  #open { padding:0; border:0 }
+  #open::before,#open::after { display:none }
+}
+@media(max-width:319px){
+  figure { width:160px }
+}
+@media(max-width:365px){
+  h1 { font-size:23px }
+  .crest { display:none }
+  h1 small { grid-column:1 }
+  .choices button { padding-inline:8px }
+  .foot { font-size:10px; letter-spacing:.04em }
+}
+</style>
+
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+  <path id="left" d="M20 12H4m7 7-7-7 7-7"/>
+  <path id="right" d="M4 12h16m-7 7 7-7-7-7"/>
+  <path id="save" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+  <path id="full" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+</defs></svg>
+<main>
+  <header>
+    <h1><svg class="crest" aria-hidden="true" viewBox="0 0 38 35">
+      <path d="M18 0h2v5h-2zm-9 3h2v2H9zm18 0h2v2h-2zM5 7h2v2H5zm26 0h2v2h-2zM0 16h6v2H0zm32 0h6v2h-6zM5 25h2v2H5zm26 0h2v2h-2zM18 29h2v6h-2z"/>
+      <path fill-rule="evenodd" d="M14 6h10v2h4v4h2v10h-2v4h-4v2H14v-2h-4v-4H8V12h2V8h4zm0 2v2h-2v3h-2v8h2v3h2v2h10v-2h2v-3h2v-8h-2v-3h-2V8z"/>
+      <path d="M10 16h3v-2h3v-2h6v2h3v2h3v2h-3v2h-3v2h-6v-2h-3v-2h-3zm4 0v2h3v2h4v-2h3v-2h-3v-2h-4v2z" fill-rule="evenodd"/>
+      <path d="M18 14h2v6h-2z" fill="#72ffd5"/>
+    </svg>Undertaking <small>Playtest album</small></h1>
+    <button id="lock" class="lock" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path id="clasp" d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Show endings</span></button>
+  </header>
+  <nav aria-label="Collections">
+    <div id="chapters"></div>
+    <label class="control"><select aria-label="Choose collection or playthrough"></select><small id="guide" aria-hidden="true">Browse by seed</small><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg></label>
+  </nav>
+  <article>
+    <figure>
+      <button id="open" aria-label="Enlarge screenshot">
+        <img id="screen" alt="" width="160" height="144">
+      </button>
+    </figure>
+    <div class="story">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="label" id="marker"></div>
+        <h2 id="title"></h2>
+        <p id="caption"></p>
+      </div>
+      <div class="choices" role="group" aria-label="Frame variants"></div>
+      <div class="foot" id="facts"></div>
+      <div class="actions">
+        <button class="box prev" aria-label="Previous screenshot" title="Previous (←)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#left"/></svg></button>
+        <button class="box next" aria-label="Next screenshot" title="Next (→)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        <button id="enlarge" class="box" aria-label="Open zoom viewer" title="Enlarge (F)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#full"/></svg></button>
+        <a class="download" download title="Download the original 160 × 144 PNG"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#save"/></svg>Save PNG</a>
+      </div>
+    </div>
+  </article>
+  <section aria-label="Screenshots">
+    <div class="stripline"><span id="section"></span><span id="position"></span></div>
+    <div id="strip"></div>
+  </section>
+  <footer class="footnote"><span>160 × 144 · Original Game Boy Color captures</span><span class="keys">← → Browse &nbsp; · &nbsp; V Change view &nbsp; · &nbsp; F Enlarge &nbsp; · &nbsp; Esc Close</span></footer>
+</main>
+<dialog id="spoilers" aria-labelledby="notice" aria-describedby="reason">
+  <h2 id="notice">Reveal the endings?</h2>
+  <p id="reason">The final chapters show what wakes under Mount Orra and how each House fares. Reveal them for this session?</p>
+  <div class="actions"><button id="cancel" class="box" autofocus>Keep hidden</button><button id="reveal" class="box">Reveal endings</button></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewTitle">
+  <div class="tools">
+    <h2 id="viewTitle" aria-live="polite"></h2>
+    <span>
+      <a class="download box" download aria-label="Save PNG"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#save"/></svg></a>
+      <button id="close" class="box" aria-label="Close zoom viewer" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </span>
+  </div>
+  <div id="pan" tabindex="0" aria-label="Scrollable screenshot"><img id="large" alt="" width="160" height="144"></div>
+  <div class="tools">
+    <span>
+      <button class="box prev" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#left"/></svg></button>
+      <button class="box next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+    </span>
+    <span>
+      <small id="viewCounter"></small>
+      <button id="cycle" class="box" title="Change view (V)" aria-label="Change view" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 8a8 8 0 0 0-14 1M19 3v5h-5M5 16a8 8 0 0 0 14-1M5 21v-5h5"/></svg>
+      </button>
+    </span>
+    <span>
+      <button id="minus" aria-label="Zoom out" class="box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="zoom" aria-label="Fit to window" title="Fit"></button>
+      <button id="plus" aria-label="Zoom in" class="box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </span>
+  </div>
+</dialog>
+<script id="data" type="application/json">ALBUM_DATA</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const { sections, afterwords, images } = JSON.parse($('#data').textContent);
+const strip = $('#strip'), select = $('select'), viewer = $('#viewer'), spoilers = $('#spoilers');
+const choices = $('.choices'), pan = $('#pan');
+const icons = [], groups = sections.filter(s => !s.name.startsWith('Seed '));
+const pad = n => String(n).padStart(2,'0');
+const imageURL = shot => 'data:image/png;base64,' + images[shot.image];
+const mod = (n,size) => (n + size) % size;
+let chapter = 0, page = 0, variant = 0, plates = [], scale = 1, unlocked = false;
+let finale;
+
+// The DOM, filmstrip, downloads and keyboard navigation all use this filtered list.
+function chapters() {
+  const campaigns = sections.filter(s => !groups.includes(s));
+  const ends = [...campaigns,...groups].flatMap(s => s.plates.filter(p => p.secret)).concat(afterwords);
+  $('#lock').hidden = !ends.length;
+  if (unlocked) {
+    finale = { name:'Endings', plates:ends };
+    sections.push(finale);
+    groups.push(finale);
+  }
+  select.replaceChildren();
+  $('#chapters').replaceChildren();
+  icons.length = 0;
+  sections.forEach((section, n) => {
+    const isGroup = groups.includes(section);
+    const option = new Option(section.name, n);
+    option.className = isGroup ? 'topic' : 'seed';
+    select.add(option);
+    if (!isGroup) return;
+    const button = document.createElement('button');
+    button.textContent = section.name;
+    button.onclick = () => show(n);
+    $('#chapters').append(button);
+    icons.push({button, n});
+  });
+}
+
+function show(n) {
+  chapter = n;
+  plates = sections[n].plates.filter(p => unlocked || !p.secret);
+  $('#section').textContent = sections[n].name;
+  for (const item of icons) item.button.setAttribute('aria-pressed', item.n === n);
+  select.value = n;
+  select.classList.toggle('route', !groups.includes(sections[n]));
+  strip.replaceChildren();
+  plates.forEach((plate, number) => {
+    const button = document.createElement('button');
+    const thumb = new Image();
+    thumb.alt = '';
+    thumb.src = imageURL(plate.shots[0]);
+    button.title = plate.title;
+    button.setAttribute('aria-label', pad(number+1) + ' · ' + plate.title);
+    button.append(thumb);
+    button.onclick = () => go(number);
+    strip.append(button);
+  });
+  go(0);
+}
+
+function go(number) {
+  page = mod(number, plates.length);
+  const plate = plates[page];
+  const selected = strip.children[page];
+  const position = pad(page + 1) + ' / ' + pad(plates.length);
+  $('#position').textContent = $('#viewCounter').textContent = position;
+  $('#marker').textContent = 'Plate ' + pad(page + 1) + ' · ' + sections[chapter].name;
+  $('#title').textContent = plate.title;
+  $('#caption').textContent = plate.caption;
+  strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  selected.setAttribute('aria-current', 'true');
+  strip.scrollLeft += selected.getBoundingClientRect().left - strip.getBoundingClientRect().left
+    - (strip.clientWidth - selected.offsetWidth) / 2;
+  choices.replaceChildren();
+  $('#cycle').hidden = choices.hidden = plate.shots.length === 1;
+  if (!choices.hidden) plate.shots.forEach((shot,n) => {
+    const button = document.createElement('button');
+    button.textContent = shot.label;
+    button.onclick = () => choose(n);
+    choices.append(button);
+  });
+  choose(0);
+}
+
+function choose(n) {
+  variant = n;
+  const plate = plates[page];
+  const shot = plate.shots[n];
+  const label = [plate.title, shot.label].filter(Boolean).join(' · ');
+  const url = imageURL(shot);
+  [...choices.children].forEach((el,i) => el.setAttribute('aria-pressed',i === n));
+  $('#viewTitle').textContent = label;
+  for (const img of [$('#screen'), $('#large')]) {
+    img.src = url;
+    img.alt = label + ' game screenshot';
+  }
+  const details = [plate.seed && 'Seed ' + plate.seed, plate.detail || (shot.shift > 0 && 'Shift ' + shot.shift),
+    shot.frame && 'Frame ' + shot.frame];
+  $('#facts').replaceChildren(...details.filter(Boolean).map(text => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span;
+  }));
+  for (const link of document.querySelectorAll('.download')) {
+    link.href = url;
+    link.download = ['Undertaking', plate.seed, shot.name, shot.label && shot.label.split(' ')[0]]
+      .filter(Boolean).join('-') + '.png';
+  }
+}
+
+function zoom(value) {
+  scale = Math.max(1, Math.min(16, Math.floor(value || Math.min(pan.clientWidth / 160,pan.clientHeight / 144))));
+  $('#zoom').textContent = scale + '×';
+  $('#large').style.width = 160 * scale + 'px';
+  pan.scrollLeft = (160 * scale - pan.clientWidth) / 2;
+  pan.scrollTop = (144 * scale - pan.clientHeight) / 2;
+}
+function openViewer() {
+  viewer.showModal();
+  zoom();
+}
+function resize() {
+  const width = innerWidth <= 715 ? $('main').clientWidth : Math.min(innerWidth * .94, 1345);
+  const max = innerWidth <= 715 ? width : width - (innerWidth <= 960 ? 322 : 408);
+  const fit = Math.min((max-28) / 160, Math.max(2, (innerHeight - 290) / 144));
+  document.documentElement.style.setProperty('--lcd', Math.max(1, Math.floor(fit)) * 160 + 'px');
+  if (viewer.open) zoom();
+}
+select.onchange = () => show(Number(select.value));
+for (const button of document.querySelectorAll('.prev')) button.onclick = () => go(page - 1);
+for (const button of document.querySelectorAll('.next')) button.onclick = () => go(page + 1);
+$('#open').onclick = $('#enlarge').onclick = openViewer;
+$('#close').onclick = () => viewer.close();
+$('#plus').onclick = () => zoom(scale + 1);
+$('#minus').onclick = () => zoom(scale - 1);
+$('#zoom').onclick = () => zoom();
+$('#cycle').onclick = () => choose(mod(variant + 1, plates[page].shots.length));
+
+function toggleEndings() {
+  unlocked = !unlocked;
+  if (!unlocked) {
+    sections.pop();
+    groups.pop();
+  }
+  $('#lock span').textContent = unlocked ? 'Hide endings' : 'Show endings';
+  $('#lock').setAttribute('aria-pressed', unlocked);
+  $('#clasp').setAttribute('d',unlocked ? 'M8 10V7a4 4 0 0 1 8 0M12 14v3' : 'M8 10V7a4 4 0 0 1 8 0v3M12 14v3');
+  chapters();
+  show(unlocked ? sections.length - 1 : 0);
+}
+$('#lock').onclick = () => unlocked ? toggleEndings() : spoilers.showModal();
+$('#cancel').onclick = () => spoilers.close();
+$('#reveal').onclick = () => { spoilers.close(); toggleEndings(); };
+
+addEventListener('keydown', event => {
+  if (spoilers.open || event.altKey || event.ctrlKey || event.metaKey || event.target === select) return;
+  const focusStrip = strip.contains(document.activeElement);
+  switch (event.key.toLowerCase()) {
+    case 'arrowleft': go(page - 1); break;
+    case 'arrowright': go(page + 1); break;
+    case 'v': if (!$('#cycle').hidden) $('#cycle').click(); break;
+    case 'arrowup': case 'arrowdown': {
+      const count = plates[page].shots.length;
+      if (count === 1 || viewer.open) return;
+      choose(mod(variant + (event.key === 'ArrowUp' ? -1 : 1),count));
+      if (choices.contains(document.activeElement)) choices.children[variant].focus();
+      break;
+    }
+    case 'home': go(0); break;
+    case 'end': go(plates.length - 1); break;
+    case 'f': if (viewer.open) viewer.close(); else openViewer(); break;
+    case '+': case '=': if (!viewer.open) return; zoom(scale + 1); break;
+    case '-': if (!viewer.open) return; zoom(scale - 1); break;
+    default: return;
+  }
+  if (focusStrip && !viewer.open) strip.children[page].focus({preventScroll:true});
+  event.preventDefault();
+});
+addEventListener('resize',resize);
+resize();
+chapters();
+show(0);
+</script>
+</body>
+</html>

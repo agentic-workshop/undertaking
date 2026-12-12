@@ -1,4 +1,8 @@
 #include "house.h"
+#ifdef MINE_CAMPAIGN
+#include "campaign.h"
+#include "score.h"
+#endif
 #include "face.h"
 #include "hal.h"
 #include "game.h"
@@ -13,49 +17,7 @@ typedef char HouseScratchFits[sizeof(HouseVideo) <= 0x200u ? 1 : -1];
 enum { ETCH = 1, GOLD, PAPER };
 enum { INK_FIRST = 96, ART_TOWN = 1, ART_RIDER, ART_BANK, ART_CLUB, ART_MASTER, ART_WELL, ART_BOOK };
 
-/* A row of twenty 2bpp tiles. Lay out text using the exact widths of the
- * Codex capitals and new lowercase letters. No text bitmap lives in the ROM. */
-static uint8_t measure(const char *s)
-{
-    uint8_t x = 0;
-    while (*s) x += advance[(uint8_t)*s++ - 32u];
-    return x ? x - 1u : 0u;
-}
-
-static void ink(uint8_t x, uint8_t y, uint8_t color)
-{
-    uint8_t *p = v.line + (uint16_t)(x & 0xf8u) * 2u + y * 2u;
-    uint8_t bit = 128u >> (x & 7u);
-    if (color & 1u) *p |= bit;
-    if (color & 2u) p[1] |= bit;
-}
-
-static void print(uint8_t x, const char *s, uint8_t color)
-{
-    while (*s) {
-        uint8_t index = (uint8_t)*s++ - 32u;
-        uint8_t width = advance[index], shift = x & 7u;
-        const uint8_t *glyph = face[index][shift];
-        uint8_t *p = v.line + (uint16_t)(x & 0xf8u) * 2u;
-        if ((uint16_t)x + width > 161u) { v.invalid = 1; return; }
-        uint8_t keep = 255u >> shift;
-        for (uint8_t r = 0; r < 8u; ++r) {
-            uint8_t bits = *glyph++;
-            if (bits) {
-                uint8_t left = bits & keep;
-                if (color & 1u) p[0] |= left;
-                if (color & 2u) p[1] |= left;
-                uint8_t right = bits ^ left;
-                if (right) {
-                    if (color & 1u) p[16] |= right;
-                    if (color & 2u) p[17] |= right;
-                }
-            }
-            p += 2;
-        }
-        x += width;
-    }
-}
+#include "letterpress.h"
 
 /* The lower page is double buffered over the spare portrait slots. The
  * dividing rule and button legend stay put. The long ledger uses both
@@ -230,14 +192,29 @@ static void ledger(void)
 static void bargain(void)
 {
     heading(10,contracts[house.offer]);
-    pair(11,"Advance",money(house_principal(house.offer)));
-    if (house.offer == TITHES) {
-        pair(12,"Your price","3 whole loads");
-        pair(13,"First claim","All proceeds");
-    } else {
-        pair(12,"Total due",money(house_due(house.offer)));
-        if (house.offer == GROWTH_NOTE) pair(13,"1/4 of sales","May audit");
-        else pair(13,"Per sale",house.offer == CLUB_NOTE ? "One half" : "One quarter");
+#ifdef MINE_CAMPAIGN
+    if (house.offer == GROWTH_NOTE) {
+        /* Keep both amounts on one line so the audit terms precede signing. */
+        print(47,money(house_principal(house.offer)),GOLD);
+        print(115,"Due",PAPER);
+        pair(11,"Advance",money(house_due(house.offer)));
+        pair(12,"1/4 per sale","May audit on sale 2");
+        pair(13,"No new drill at audit","+$40 due");
+    } else
+#endif
+    {
+        pair(11,"Advance",money(house_principal(house.offer)));
+        if (house.offer == TITHES) {
+            pair(12,"Your price","3 whole loads");
+            pair(13,"First claim","All proceeds");
+        } else {
+            pair(12,"Total due",money(house_due(house.offer)));
+#ifndef MINE_CAMPAIGN
+            if (house.offer == GROWTH_NOTE) pair(13,"1/4 of sales","May audit");
+            else
+#endif
+            pair(13,"Per sale",house.offer == CLUB_NOTE ? "One half" : "One quarter");
+        }
     }
     choices(house.offer == TITHES ? "Give my word" : "Sign the note","Reconsider",0);
 }
@@ -292,7 +269,11 @@ static void dialogue(void)
         heading(10,"THE DRUM IS YOURS");
         pair(11,"Supplier paid","$52");
         pair(12,"Known till",money(house.book.till));
+#ifdef MINE_CAMPAIGN
+        pair(13,"A to fix lift","Then B opens House");
+#else
         pair(13,"A at lift","Repair");
+#endif
         choices("Return to the mine","Stay in town",0);
         break;
     case H_BOOK: ledger(); break;
@@ -535,10 +516,28 @@ void house_play(void) MINE_BANKED
     uint8_t previous = hal_pad(), timer = 0;
     v.invalid = v.art = v.ready = 0;
     memset(v.line,0,sizeof v.line);
+#ifdef MINE_CAMPAIGN
+    if (house.page == H_CAMPAIGN) {
+        campaign_bank(BOOK_BANK,0);
+        v.ready = v.art = v.invalid = 0;
+        interleaf();
+        campaign_play();
+        campaign_bank(FIELD_BANK,0);
+        v.ready = v.art = 0;
+        memset(v.line,0,sizeof v.line);
+        if (!house.page) {
+            house_resume_view();
+            return;
+        }
+    }
+#endif
     draw();
     while (house.page) {
         hal_vsync();
         animation();
+#ifdef MINE_CAMPAIGN
+        score_opening();
+#endif
         uint8_t pad = hal_pad(), pressed = pad & (uint8_t)~previous;
         uint8_t page = house.page, site = house.site, row = house.cursor;
         previous = pad;

@@ -6,6 +6,11 @@
 #include "ui.h"
 #include "render.h"
 #include "zoom_controls.h"
+#ifdef MINE_CAMPAIGN
+#include "title.h"
+#include "score.h"
+#include "controls.h"
+#endif
 #ifdef MINE_HOUSE
 #include "house.h"
 #endif
@@ -141,6 +146,12 @@ void game_frame(void) {
         pad = recorded;
     }
     uint8_t previous_pad = mine_pad_sample;
+#ifdef MINE_CAMPAIGN
+    if ((pad & LENS_KEYS) && ui.mode < MINE_MODE_CODEX) {
+        pad = lens_buttons(pad, previous_pad);
+        if ((pad & LENS_KEYS) == LENS_KEYS) detail_pending_pad &= (uint8_t)~LENS_KEYS;
+    }
+#endif
     pressed = pad & (uint8_t)~previous_pad;
     direction = pad & 0x0fu;
     if (direction != (previous_pad & 0x0fu)) {
@@ -162,6 +173,9 @@ void game_frame(void) {
         ui_input(pressed);
 #ifdef MINE_HOUSE
         if (house.page) {
+#ifdef MINE_CAMPAIGN
+        visit_house:
+#endif
             house_play();
             simulation_timer = 0;
             detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
@@ -184,7 +198,11 @@ void game_frame(void) {
         simulation_timer = 0;
         detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
         detail_allow_late_pad = detail_pending_pad = 0u;
-    } else if (!was_paused && !ui_paused() && ++simulation_timer == MINE_FRAMES_PER_TICK) {
+    } else if (!was_paused && !ui_paused() &&
+#ifdef MINE_CAMPAIGN
+               !mine_zoom_switching &&
+#endif
+               ++simulation_timer == MINE_FRAMES_PER_TICK) {
         /* A new reticle or camera gets a full rendered observation before the
          * next tick invalidates it. Continued input cannot starve the clock. */
         if (detail_tick_holds < 3u && (protect_ticks || detail_direction_wait)) {
@@ -204,6 +222,10 @@ void game_frame(void) {
         detail_tick_holds = 0u;
         mine_frame_settled = 0;
         sim_tick();
+#ifdef MINE_CAMPAIGN
+        score_field();
+        if (house.page) goto visit_house;
+#endif
         if (defer_view) {
             detail_allow_late_pad = 1u;
             if (!game_detail_late_pad()) {
@@ -223,6 +245,10 @@ void game_frame(void) {
         mine_frame_settled = 0;
         render_set_ambient_time(simulation_timer);
         render_animate();
+#ifdef MINE_CAMPAIGN
+    } else if (ui.mode == MINE_MODE_TITLE) {
+        title_render(0u);
+#endif
     } else if (!ui_paused()) {
         if (!mine_frame_settled) game_observe_view();
         render_ambient(simulation_timer);

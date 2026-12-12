@@ -1,0 +1,197 @@
+#include "country.h"
+
+/* A job is an appointment at a lease. Office is portable, authority is
+ * personal. A move removes the previous appointment in the same order. */
+static uint8_t appoint(uint8_t id,uint8_t officer)
+{
+    if (id>CITY_COUNCIL || (id<TITLES && !R.site[id].owned)) return BAD_SITE;
+    if (officer) {
+        if (officer>STAFF || !R.officer[officer-1u].hired || R.officer[officer-1u].dead==DEAD)
+            return NO_OFFICER;
+        if (R.regent==officer) R.regent=0;
+        for (uint8_t n=0;n<TITLES;++n)
+            if (R.site[n].officer==officer) R.site[n].officer=0;
+    }
+    if (id==CITY_COUNCIL) R.regent=officer;
+    else R.site[id].officer=officer;
+    for (uint8_t i=0;i<TITLES;++i) {
+        if ((i>=DISTRICT ? CITY : i)==R.where) R.site[i].known.officer=R.site[i].officer;
+    }
+    house.foreman=R.site[0].officer==1;
+    campaign_record(EV_OFFICER,id,officer);
+    return OKAY;
+}
+
+static void load(uint8_t id)
+{
+    if (id==R.active) return;
+    campaign_archive();
+    campaign_fetch(id);
+}
+
+static uint8_t visit(uint8_t target)
+{
+    if (target>=HEXES) return BAD_SITE;
+    uint8_t to=campaign_at(target);
+    uint8_t shifts=campaign_turns(R.home,target);
+    R.travelling=1;
+    while (shifts-- && !R.ending) campaign_next();
+    R.travelling=0;
+    R.where=to;
+    R.focus=R.home=target;
+    if (to==CITY) {
+        for (uint8_t i=DISTRICT;i<TITLES;++i) campaign_report(i,1);
+    } else if (to<DISTRICT && R.site[to].owned) {
+        if (to<PITS) load(to);
+        campaign_report(to,1);
+    }
+    return OKAY;
+}
+
+static uint8_t purchase(uint8_t id)
+{
+    Holding *h=&R.site[id];
+    uint8_t amount=campaign_price(id);
+    if (h->owned) return ALREADY;
+    if (!campaign_enough(amount)) return SHORT_CASH;
+    campaign_pay(amount);
+    h->owned=1;
+    h->rank=1;
+    h->timer=8u+campaign_random(5);
+    if (id<PITS) campaign_new_pit(id);
+    if (id>=DISTRICT) R.votes[id-DISTRICT]=1;
+    ++R.chartered;
+    if (R.agitation<246u) R.agitation+=5;
+    R.act_cost=amount;
+    campaign_record(EV_LEASE,id,amount);
+    campaign_report(id,1);
+    return OKAY;
+}
+
+static uint8_t upkeep(uint8_t id)
+{
+    Holding *h=&R.site[id];
+    if (!h->fault) return ALREADY;
+    if (h->fault==DRY) return NO_DRILL;
+    uint8_t bill=campaign_bill(id);
+    if (id<PITS && h->fault==STRIKE) bill=mine_sim.debt;
+    if (!campaign_enough(bill)) return SHORT_CASH;
+    campaign_pay(bill);
+    if (id<PITS) {
+        if (h->fault==STRIKE) {
+            mine_sim.cash+=bill;
+            /* A zero-value settlement posts no sale or creditor deduction. */
+            sim_record_sale(0,1);
+        } else {
+            if (!mine_sim.lift.hp) mine_sim.lift.hp=mine_sim.lift.max_hp;
+            for (uint8_t i=0;i<mine_sim.machine_count;++i) {
+                SimMachine *m=&mine_sim.machines[i];
+                if (m->kind==B_BOILER || m->kind==B_CRANE) m->hp=m->max_hp;
+            }
+        }
+    }
+    h->spent+=bill;
+    h->fault=h->since=0;
+    h->timer=9u+campaign_random(6);
+    campaign_record(EV_FIX,id,bill);
+    R.act_cost=bill;
+    return OKAY;
+}
+
+/* Commission the protected eastern gallery. Use the same placement
+ * checks as the mine. Restore the entire pit if any order fails. */
+static uint8_t gallery(uint8_t id)
+{
+    uint8_t x=SHAFT_X+1u,y=world_recovery_y(),d=WORLD_BACKUP_DRILL_X;
+    if (!campaign_enough(23)) return SHORT_CASH;
+    if (mine_sim.debt || !world_ore_remaining(d,y)) return NO_DRILL;
+    if (world_building(d,y)==B_DRILL || world_building(d,y)==B_HEAVY_DRILL) return ALREADY;
+    campaign_archive();
+    uint16_t old=mine_sim.cash;
+    mine_sim.cash+=23;
+    if ((!world_is_gallery_pad(x,y) && sim_build(x,y,B_TUNNEL)!=P_OK) ||
+        (!world_is_gallery_pad(d,y) && sim_build(d,y,B_TUNNEL)!=P_OK) ||
+        (!world_is_lit(x,y) && sim_build(x,y,B_LAMP)!=P_OK) ||
+        (!world_rail_kind(x,y) && sim_build(x,y,B_RAIL)!=P_OK) ||
+        sim_build(d,y,B_DRILL)!=P_OK) {
+        campaign_fetch(id);
+        return NO_DRILL;
+    }
+    campaign_pay(23);
+    R.act_cost=23;
+    if (mine_sim.cash>old) mine_sim.cash=old;
+    campaign_credit(id);
+    campaign_record(EV_SUPPLY,id,23);
+    return OKAY;
+}
+
+uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
+{
+    if (code==ACT_TRAVEL) return visit(arg);
+    if (code==ACT_SURVEY) return country_search(arg);
+    if (code==ACT_ASSIGN) return appoint(arg>>3,arg&7u);
+    if (code==ACT_HIRE) {
+        if (arg>=STAFF) return NO_OFFICER;
+        Officer *p=&R.officer[arg];
+        if (p->hired || p->dead) return ALREADY;
+        if (!campaign_enough(p->cost)) return SHORT_CASH;
+        campaign_pay(p->cost);
+        p->hired=1;
+        R.act_cost=p->cost;
+        return OKAY;
+    }
+    if (code==ACT_WORK) {
+        /* A public works shift is always available, including in arrears. */
+        R.act_value=R.where==CITY ? 9u : 6u;
+        campaign_gain(R.act_value);
+        return campaign_next();
+    }
+    if (code==ACT_RETIRE) {
+        if (R.where!=HOME_PIT) return BAD_SITE;
+        if (!house.balance || house.loan==TITHES) return CLOSED;
+        if (!campaign_enough(house.balance)) return SHORT_CASH;
+        campaign_pay(house.balance);
+        R.act_cost=house.balance;
+        house.paid+=house.balance;
+        house.balance=0;
+        campaign_report(HOME_PIT,1);
+        return OKAY;
+    }
+    if (arg>=TITLES || (arg<DISTRICT ? R.where!=arg : R.where!=CITY)) return BAD_SITE;
+    if (code==ACT_BUY) return purchase(arg);
+    Holding *h=&R.site[arg];
+    if (!h->owned) return NEED_TITLES;
+    if (arg<PITS) load(arg);
+    uint8_t result=OKAY;
+    if (code==ACT_REPAIR) result=upkeep(arg);
+    else if (code==ACT_UPGRADE) {
+        uint8_t cost=campaign_cost(arg);
+        if (h->rank>=3u) return FULL;
+        if (!campaign_enough(cost)) return SHORT_CASH;
+        ++h->rank;
+        campaign_pay(cost);
+        R.act_cost=cost;
+    } else if (code==ACT_GUARD) {
+        if (h->patrol) return ALREADY;
+        if (!campaign_enough(12)) return SHORT_CASH;
+        h->patrol=2;
+        campaign_pay(12);
+        R.act_cost=12;
+    } else if (arg>=PITS) return BAD_SITE;
+    else if (code==ACT_LOCAL_BUILD) result=gallery(arg);
+    else if (code==ACT_WITHDRAW) {
+        uint16_t amount=sim_investment_cash();
+        if (!amount) return NO_TRANSFER;
+        mine_sim.cash-=amount;
+        campaign_gain(amount);
+        R.act_value=amount>255u ? 255u : (uint8_t)amount;
+    } else if (code==ACT_DEPOSIT) {
+        if (!campaign_enough(24)) return SHORT_CASH;
+        if (mine_sim.cash>65511u) return FULL;
+        campaign_pay(24);
+        mine_sim.cash+=24;
+        R.act_cost=24;
+    } else return BAD_SITE;
+    campaign_report(arg,1);
+    return result;
+}

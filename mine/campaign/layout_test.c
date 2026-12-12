@@ -1,0 +1,207 @@
+/* A host proof for the small face. Exercise the same line constructors
+ * as the SM83 and their actual pixel advances with long names and prices. */
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "album.h"
+#include "face.h"
+
+static unsigned rows, cards, errors, widest;
+void ui_init(void) {}
+void page_beep(uint8_t n) {(void)n;}
+void page_motion(void) {}
+void page_point(void) {}
+void page_render(uint8_t n) {(void)n;}
+void hal_vsync(void) {}
+uint8_t hal_pad(void) {return 0;}
+
+static void card(uint8_t page,uint8_t ref)
+{
+    U.invalid=0;
+    U.page=page;
+    U.ref=ref;
+    page_build();
+    ++cards;
+    if (U.invalid) {
+        fprintf(stderr,"card %u.%u overflow %u\n",page,ref,U.invalid);
+        ++errors;
+    }
+    assert(U.choices<=12u);
+    assert(U.choices || page==PG_WORLD || page==PG_TOWN);
+    if (U.art) assert(U.start==5 || U.start==10 || U.start==14);
+    unsigned occupied=0;
+    for (unsigned n=0;n<U.choices;++n) {
+        if (n) assert(U.row[n]>U.row[n-1]);
+        assert(U.row[n]<17 && U.row[n]>=U.start);
+        assert(!(occupied&(1u<<U.row[n])));
+        occupied|=1u<<U.row[n];
+        assert(U.line[U.row[n]][0]);
+        assert(U.style[U.row[n]]==4);
+    }
+    for (unsigned y=U.start;y<18;++y) {
+        if (!U.line[y][0]) continue;
+        unsigned len=0;
+        for (const char *s=U.line[y];*s;++s) {
+            assert(*s>=32 && *s<=124);
+            len+=advance[*s-32];
+        }
+        --len;
+        unsigned margin=U.style[y]==4 ? 14 : y==17 ? 0 : 5;
+        if (len+margin>widest) widest=len+margin;
+        if (len+margin>159u) {
+            fprintf(stderr,"page %02u.%u line %u at %u px  %s\n",page,ref,y,len+margin,U.line[y]);
+            ++errors;
+        }
+        ++rows;
+    }
+}
+
+static void walk(uint16_t seed,uint8_t state)
+{
+    sim_init(seed);
+    house_reset();
+    campaign_ready();
+    campaign_open();
+    R.where=CITY;
+    if (state) {
+        R.cash=65535;
+        R.turn=65535;
+        R.agitation=255;
+        R.research=state-1u;
+        R.crisis=1;
+        R.clock=33;
+        R.pact=state==3;
+        R.patron=(R.sleeper+1u)%SPIRITS;
+        R.victory=state==3;
+        R.regent=6;
+        R.debt=250;
+        R.creditor=1;
+        R.letters=99;
+        R.leverage=99;
+        R.heat=18;
+        R.hearing=state==1 ? 9 : 0;
+        R.fine=state<=2 ? 143 : 0;
+        U.has_bill=1;
+        U.open_cash=0;
+        R.insight=9;
+        R.strength=9;
+        R.receipts=R.expenses=R.borrowed=R.extracted=R.crafted=65535;
+        mine_sim.cash=65535;
+        for (uint8_t n=0;n<GOODS;++n) R.inventory[n]=99;
+        for (uint8_t i=0;i<TITLES;++i) {
+            Holding *h=&R.site[i];
+            h->owned=1;
+            h->rank=2;
+            h->officer=i%STAFF+1u;
+            h->known.officer=h->officer;
+            h->known.till=h->known.stock=h->known.note=h->known.tick=65535;
+            h->known.fault=h->fault=state==2 ? CLEAR : state==3 ? STRIKE : BELT;
+            h->known.cargo=h->known.gross=99;
+            h->known.cost=65535;
+            if (i>=DISTRICT) {
+                R.votes[i-DISTRICT]=state;
+                R.maturity[i-DISTRICT]=4;
+                R.claim[i-DISTRICT]=41;
+            }
+        }
+        for (uint8_t i=0;i<STAFF;++i) {
+            R.officer[i].hired=1;
+            if (state==1 && i>1) R.officer[i].dead=1;
+        }
+        for (uint8_t i=0;i<LOG_SIZE;++i) campaign_record(EV_KILLED,i,i+1u);
+    }
+    for (uint8_t p=1;p<PG_TOTAL;++p) {
+        uint8_t size=1;
+        R.where=CITY;
+        switch (p) {
+        case PG_CALL: continue;
+        case PG_RIDE: case PG_WORLD: size=HEXES; break;
+        case PG_UPKEEP: case PG_REPORT: case PG_TOWN: size=TITLES; break;
+        case PG_POST: size=TITLES+1; break;
+        case PG_MINE: case PG_WORKS: size=PITS; break;
+        case PG_LAND: size=DISTRICT; break;
+        case PG_MILL: case PG_WARD: case PG_NOTEBOOK: size=WARDS; break;
+        case PG_OFFICER: case PG_WATCH: size=STAFF; break;
+        case PG_GOOD: size=GOODS; break;
+        case PG_BAD: size=RISK+1; break;
+        case PG_END: case PG_SCORE:
+            for (R.ending=1;R.ending<=DEVOURED;++R.ending) card(p,0);
+            R.ending=0;
+            continue;
+        case PG_CLASH:
+            R.patron=(R.sleeper+1u)%SPIRITS;
+            for(R.route=1;R.route<4;++R.route) for(R.round=0;R.round<3;++R.round) card(p,0);
+            R.route=0;
+            continue;
+        case PG_CONFIRM: {
+            static const uint8_t actions[]={ACT_BUY,ACT_GUARD,ACT_UPGRADE,ACT_LOCAL_BUILD,
+              ACT_ASSIGN,ACT_CREDIT,ACT_LEND,ACT_TRADE,ACT_STAND,ACT_PACT,ACT_QUASH};
+            for(uint8_t i=0;i<sizeof actions;++i) {
+                U.code=actions[i];
+                U.arg=U.code==ACT_ASSIGN ? CITY_COUNCIL*8u+2u : U.code==ACT_CREDIT ? 1u+state%3u : 0;
+                card(p,0);
+            }
+            continue;
+        }
+        case PG_NEWS:
+            R.act_good=0;
+            size=ACT_QUASH+1; break;
+        }
+        for (uint8_t n=0;n<size;++n) {
+            if (p==PG_TOWN) U.city=n;
+            if (p==PG_WORLD || p==PG_RIDE) R.focus=n;
+            if (p==PG_MINE || p==PG_LAND || p==PG_WORKS) R.where=n;
+            card(p,n);
+        }
+    }
+}
+
+#include "conclusion_test.inc"
+
+int main(void)
+{
+    conclusion_test();
+    for(unsigned i=0;i<12;++i) for(uint8_t state=0;state<=3;++state) walk((uint16_t)(0x51a7+40503u*i),state);
+    for (uint16_t seed=0;seed<48;++seed) {
+        for (uint8_t f=0;f<4;++f) {
+            campaign_start(seed);
+            R.turn=65533;
+            R.cash=65535;
+            R.where=NONE;
+            R.leverage=99;
+            R.heat=255;
+            R.debt=f?250:0;
+            R.clock=33;
+            R.crisis=f&1;
+            R.sleeper=seed%3;
+            R.insight=8;
+            for(uint8_t i=0;i<STAFF;++i) { R.officer[i].hired=f!=0; R.officer[i].name=7; }
+            R.act_value=26;
+            for(uint8_t i=0;i<GOODS;++i) R.inventory[i]=f==3?99:97;
+            for (uint8_t h=0;h<HEXES;++h) {
+                if (campaign_at(h)!=NONE) continue;
+                R.home=R.focus=h;
+                memset(R.found,0,sizeof R.found);
+                memset(R.bargain,0,sizeof R.bargain);
+                card(PG_WILD,0);
+                card(PG_WORLD,0);
+                card(PG_RIDE,h);
+                campaign_record(EV_FOUND,h,26);
+                for(uint8_t state=0;state<4;++state) {
+                    memset(R.found,state<2?0:255,sizeof R.found);
+                    memset(R.bargain,state==3?255:0,sizeof R.bargain);
+                    R.found[h>>3]|=1u<<(h&7u);
+                    if(state==1) R.bargain[h>>3]|=1u<<(h&7u);
+                    R.act_cost=(state&1)?10:0;
+                    card(PG_WILD,0);
+                    card(PG_NEWS,0);
+                    card(PG_WORLD,0);
+                    card(PG_RIDE,h);
+                }
+            }
+        }
+    }
+    if (errors) return 1;
+    printf("PASS %u page layouts, %u nonempty lines, maximum right edge %u/160 pixels\n",cards,rows,widest);
+    return 0;
+}

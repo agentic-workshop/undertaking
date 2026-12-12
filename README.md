@@ -1,5 +1,7 @@
 # UNDERTAKING
 
+**Chromatic campaign test** · [Download the full game checkpoint](acceptance/undertaking-campaign/cartridge/undertaking.gbc?raw=1) · [Controls, checksums and hardware notes](acceptance/undertaking-campaign/README.md)
+
 A Game Boy Color mining simulator for the ModRetro Chromatic. Run a Victorian steam mine from the surface camp down. Sink the shaft, lay track and keep drills powered while creatures advance from below. Ore earns its keep when a cart, lift and crane deliver it to the surface truck.
 
 [Download the playable ROM](mine/build/ono-sendai-mine.gbc?raw=1) · [Controls and build instructions](mine/README.md) · [Latest cartridge QA](acceptance/undertaking-zoom-fix/README.md)

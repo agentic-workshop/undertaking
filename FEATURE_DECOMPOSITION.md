@@ -2,6 +2,39 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## The House campaign
+
+`undertaking-campaign@r1` extends ONO-056. JC requested a parallel campaign build on 2026-12-12. The independent packets use separate files or disposable test copies. ONO-057 reviews those results, integrates the accepted changes and qualifies one ROM and a header-only no-save variant. The original cartridge, the first-journey playtest and the hosted observer keep their own build identities. [Campaign gate](gates/UNDERTAKING-CAMPAIGN.md) · [How to play](mine/campaign/README.md)
+
+| Packet | Work |
+| --- | --- |
+| [ONO-058](FEATURES/ONO-058-meet-officers-in-hand-drawn-animated-portraits.md) | Draw six animated faces and map the roster to them. |
+| [ONO-059](FEATURES/ONO-059-run-the-campaign-cartridge-in-the-offline-player.md) | Embed the same cartridge in an offline player with a journal round trip. |
+| [ONO-060](FEATURES/ONO-060-audit-campaign-compatibility-with-the-supplied-codex-cartridge.md) | Check the supplied Codex cartridge assumptions, boot and memory banks. |
+| [ONO-061](FEATURES/ONO-061-playtest-the-house-from-the-pad-and-catalogue-regressions.md) | Find and replay defects through normal pad input. |
+| [ONO-062](FEATURES/ONO-062-exercise-the-campaign-cameras-in-motion.md) | Compare 1× and 3× motion and state at matched ticks. |
+| [ONO-063](FEATURES/ONO-063-discover-the-territory-beyond-the-leases.md) | Author and play nine linked inquiries across 27 wild locations. |
+| [ONO-064](FEATURES/ONO-064-reduce-detailed-camera-latency-during-a-shift.md) | Profile the heaviest detailed pans and measure safe improvements. |
+| [ONO-065](FEATURES/ONO-065-score-the-frontier-and-the-awakening-on-the-chromatic.md) | Compose and measure a native score, effects and mute control. |
+| [ONO-066](FEATURES/ONO-066-measure-agency-and-solvency-across-economic-strategies.md) | Compare career choices and solvency over seeds. |
+| [ONO-067](FEATURES/ONO-067-keep-three-mature-mines-in-the-cartridge-journal.md) | Keep three mature mines in the cartridge journal. |
+| [ONO-068](FEATURES/ONO-068-play-a-working-mine-down-to-bedrock.md) | Play a working mine down to bedrock. |
+| [ONO-069](FEATURES/ONO-069-show-the-playtests-in-an-offline-screenshot-album.md) | Show the playtests in an offline screenshot album. |
+| [ONO-070](FEATURES/ONO-070-let-the-sleeper-collect-on-the-decisions-of-the-house.md) | Let the Sleeper collect on the decisions of the House. |
+| [ONO-071](FEATURES/ONO-071-keep-mine-objects-at-full-scale-in-the-detailed-view.md) | Keep mine objects at full scale in the detailed view. |
+| [ONO-072](FEATURES/ONO-072-give-the-three-mine-districts-different-light.md) | Give the three mine districts different light. |
+| [ONO-073](FEATURES/ONO-073-operate-an-automated-ward-from-the-house.md) | Operate an automated ward from the House. |
+| [ONO-074](FEATURES/ONO-074-play-the-working-shaft-on-a-second-cgb-core.md) | Play the working shaft on a second CGB core. |
+| [ONO-075](FEATURES/ONO-075-teach-the-return-to-the-house-at-the-broken-lift.md) | Teach the return to the House at the broken lift. |
+| [ONO-076](FEATURES/ONO-076-enforce-a-repeat-theft-and-contest-the-writ.md) | Enforce a repeat theft and contest the writ. |
+| [ONO-077](FEATURES/ONO-077-watch-the-deep-shift-run-at-full-scale.md) | Watch the deep shift run at full scale. |
+| [ONO-078](FEATURES/ONO-078-balance-away-shifts-against-shifts-at-the-pit.md) | Balance away shifts against shifts at the pit. |
+| [ONO-079](FEATURES/ONO-079-keep-the-shaft-visible-while-loaded-freight-moves.md) | Keep the shaft visible while loaded freight moves. |
+| [ONO-080](FEATURES/ONO-080-preserve-the-previous-journal-on-a-missed-write.md) | Preserve the previous journal on a missed write. |
+| [ONO-081](FEATURES/ONO-081-mark-long-journeys-and-changes-of-scale-in-the-world.md) | Mark long journeys and changes of scale in the world. |
+| [ONO-082](FEATURES/ONO-082-switch-mine-scale-with-the-two-face-buttons.md) | Switch mine scale with the two face buttons. |
+| [ONO-057](FEATURES/ONO-057-carry-the-house-from-the-first-lease-to-the-sleeper.md) | Integrate the three operating pits, regional chart, growing city, credit, staged mail, politics, endgame, save format and both native mine lenses. |
+
 ## The first journey to town
 
 [ONO-056](FEATURES/ONO-056-play-the-first-journey-to-town-and-negotiate-a-repair.md) builds on the [mine and zoom work](#undertaking-zoom-build) through ONO-052. Its separate `house` target joins the working lift to a seeded city view, conversations, delayed reports and four financing terms. The creditor collects from the existing truck sales. A later boiler fault tests a first appointment. The [guide](mine/house/README.md) and [receipt](acceptance/undertaking-house/ONO-056.json) cover this playtest. The regular cartridge, hosted player and physical device gate retain their existing release identities.
