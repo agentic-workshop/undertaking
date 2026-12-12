@@ -2,7 +2,7 @@
 
 A playable opening for the existing 160 × 144 Game Boy Color mine. Your savings bought a lease. Can the pit keep running while you go to Saint Orra?
 
-[Offline playtest ZIP](../../acceptance/undertaking-house/Undertaking-first-journey.zip) · [Cartridge](../../acceptance/undertaking-house/undertaking-house.gbc) · [Playtest record](../../acceptance/undertaking-house/ONO-056.json) · [Design direction](../../PRD.md#the-house-and-the-mountain)
+[Offline playtest ZIP](../../acceptance/undertaking-house-zoom/Undertaking-first-journey.zip) · [Cartridge](../../acceptance/undertaking-house-zoom/undertaking-house.gbc) · [3× zoom test record](../../acceptance/undertaking-house-zoom/ONO-057.json) · [Original playtest record](../../acceptance/undertaking-house/ONO-056.json) · [Design direction](../../PRD.md#the-house-and-the-mountain)
 
 ![The market road](../../acceptance/undertaking-house/saint-orra.png)
 ![The stationmaster](../../acceptance/undertaking-house/kessel.png)
@@ -57,6 +57,18 @@ make -C mine house-player
 * `house` builds `mine/build/house/undertaking-house.gbc` in its own directory. It never replaces `mine/build/ono-sendai-mine.gbc`.
 * `house-test` exercises the host economy and drives five native replays. The tests inspect the ROM header, switchable calls, sampled stack, sprites, transactions and all 15 House pages. The fresh evidence goes under `mine/build/house/playtest/`. To reproduce the comparison table, run `mine/build/house/story-test | sed -n 's/^BALANCE //p'`.
 * `house-player` embeds the exact ROM and the existing [Binjgb WebAssembly emulator](../../SignalLostResearchStation/build/web/js/README.md) into `mine/build/house/Undertaking.html`. Open that file in a modern browser. No server is required. With Playwright, Chromium and Pillow available, run `cd mine && python3 house/player_test.py` after the other checks to compare the browser with the native replay offline.
+
+Run the 3× timing replay against the linked build directory so it can inspect the ROM, matching symbols and link objects. The SHA-256 values below identify the archived sprite fix. The output directory must be new.
+
+```sh
+python3 mine/house/zoom_timing.py \
+  --rom mine/build/house/undertaking-house.gbc \
+  --expected-sha256 ba6aaaa68c4cc9badd069a4fd9504df781f0006ee7ee36d2dad8a7cc859b94d0 \
+  --expected-noi-sha256 f7a763775e7a4732ebd0f64eeb096abbf304ca2052778f19983641806a39cf76 \
+  --out mine/build/house/zoom-timing
+```
+
+The replay checks a west-shaft pan, the first fungus spawn, and input response and simulation cadence under paid freight load. [Timing evidence](../../acceptance/undertaking-house-zoom/house-zoom-timing.json.gz)
 
 The native artwork is in [art/](art/). Edit strokes, individual pixels, colour ramps and animation frames there. The exporter generates tile data during the build. It also checks for overlapping animation patches, text and interleaf tiles. Each portrait has 160 × 80 pixels above its dialogue. Saint Orra has 160 × 112 above the street controls.
 

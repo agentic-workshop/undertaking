@@ -853,7 +853,7 @@ static void object_pressure(void)
     assert(add_compact(&request, 159, 24, ART_S_TURRET_FIRE_R, ART_O_MINT) == 1);
     assert(add_compact(&request, -7, -7, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
     assert(!add_compact(&request, 0, 121, ART_S_TURRET_FIRE_R, ART_O_MINT));
-    zoom_sprites_detail();
+    /* Check clipping and cue reservations before full-pose replacement. */
     zoom_sprites_present();
     assert(!oam[0].y);
     present(&request, &no_panel);
@@ -984,6 +984,37 @@ static void full_stamp_falls_back_under_scanline_pressure(void)
     hide();
 }
 
+static void arriving_threat_preserves_freight_detail(void)
+{
+    const ZoomMapRequest request = {17, 123, 6, 0, 0, 0, 0};
+    rebuild(&request);
+    for (unsigned threat = 0; threat < 2; ++threat) {
+        zoom_sprites_begin(&request, &no_panel);
+        assert(add_at(&request, 8, 16, ART_S_CURSOR, ART_O_ICE) == 4);
+        zoom_sprites_cursor_done();
+        if (threat) {
+            assert(add_compact(&request, 128, 49, ART_S_ENEMY_R0, ART_O_CORAL) == 1);
+        }
+        assert(add_compact(&request, 32, 33, ART_S_LIFT_L, ART_O_BRASS) == 1);
+        assert(add_compact(&request, 64, 57, ART_S_CART_LOAD_HIGH, ART_O_BRASS) == 1);
+        assert(add_compact(&request, 96, 81, ART_S_WORKER_R0, ART_O_BRASS) == 1);
+        assert(add_compact(&request, 120, 105, ART_S_WORKER_R0, ART_O_BRASS) == 1);
+        unsigned uploads = bank1_uploads;
+        zoom_sprites_detail();
+        if (threat) assert(bank1_uploads == uploads);
+        zoom_sprites_present();
+        present(&request, &no_panel);
+
+        assert(assert_oam(&no_panel) == 4 + threat +
+                                           assert_full_at(32, 33, ART_S_LIFT_L, ART_O_BRASS) +
+                                           assert_full_at(64, 57, ART_S_CART_LOAD_HIGH, ART_O_BRASS) +
+                                           assert_full_at(96, 81, ART_S_WORKER_R0, ART_O_BRASS) +
+                                           assert_full_at(120, 105, ART_S_WORKER_R0, ART_O_BRASS));
+        if (threat) assert_compact(4, 128, 49, ART_S_ENEMY_R0, ART_O_CORAL);
+    }
+    hide();
+}
+
 static void surface_pan_keeps_coherent_view(void)
 {
     ZoomMapRequest request = {21, 5, 12, 8, 0, 0, 0};
@@ -1042,6 +1073,7 @@ int main(void)
     object_pressure();
     reuse_detail_frame();
     full_stamp_falls_back_under_scanline_pressure();
+    arriving_threat_preserves_freight_detail();
     surface_pan_keeps_coherent_view();
     printf("zoom renderer fixture passed (%u latches, %u overlap cells, %u bank-1 uploads)\n",
            latched, queued_peak, bank1_uploads);

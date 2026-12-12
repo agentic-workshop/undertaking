@@ -1,0 +1,116 @@
+{
+  "feature_id": "ONO-057",
+  "date": "2026-12-12",
+  "reviewer": "Codex",
+  "verdict": "pass",
+  "build": "undertaking-house-zoom@r1",
+  "baseline_commit": "09af8cf4991a13bd599995f93bd287f0f2c178a2",
+  "stash_source": "860de69662d3a3af7d34cbe6de63b672b0dcf81f",
+  "cartridge": {
+    "file": "undertaking-house.gbc",
+    "bytes": 262144,
+    "sha256": "ba6aaaa68c4cc9badd069a4fd9504df781f0006ee7ee36d2dad8a7cc859b94d0"
+  },
+  "symbols": {
+    "file": "undertaking-house.noi",
+    "bytes": 16970,
+    "sha256": "f7a763775e7a4732ebd0f64eeb096abbf304ca2052778f19983641806a39cf76"
+  },
+  "offline_package": {
+    "file": "Undertaking-first-journey.zip",
+    "bytes": 457076,
+    "sha256": "352ac910fe20a168d36968ceae99647f1155e30a979062691bb9aa758de1da61"
+  },
+  "offline_player": {
+    "file": "Undertaking.html",
+    "bytes": 505916,
+    "sha256": "9114e7347ddf51f28a7e31b579ba830afd62792c6105c9969c9f1517fb764d04"
+  },
+  "renderer_fixture": "make -C mine zoom-render-check",
+  "native_routes": [
+    "opening",
+    "growth",
+    "club",
+    "well",
+    "zoom"
+  ],
+  "simulator": "PyBoy 2.7.0",
+  "native_zoom": {
+    "scope": "Cold west pan, first fungus on seed 51A7, and paid freight at 1× and 3×.",
+    "phase_sweeps": 120,
+    "max_input_response_lcd_frames": 6,
+    "max_loaded_pan_lcd_frames": 8,
+    "loaded_3x_p95_lcd_frames": 18,
+    "simultaneous_workload_3x_p95_lcd_frames": 19,
+    "west_pan_lcd_frames": 7,
+    "west_pan_blank_frames": 0,
+    "max_sprite_count": 38,
+    "max_sprites_per_scanline": 9,
+    "equipment_pixels_before": {
+      "CAGE_EMPTY": 192,
+      "CART_G1": 202,
+      "WORKER_0": 107,
+      "PLANT_DRILL_EXHAUSTED_OBJ": 171
+    },
+    "equipment_pixels_after": {
+      "CAGE_EMPTY": 192,
+      "CART_G1": 202,
+      "WORKER_0": 107,
+      "PLANT_DRILL_EXHAUSTED_OBJ": 171
+    },
+    "baseline": "The original Saint Orra ROM failed the same equipment detail check."
+  },
+  "offline_test": "The new HTML passed the Chromium controls and pixel checks using the archived ONO-056 references. The pixel comparison against regenerated local PyBoy 2.7 captures differed on the title.",
+  "player_01": {
+    "operationId": "85506c74e20ae3ace84aa4562ac2e8d4ae9a1fa63a5779fb27dc432b9948be0d",
+    "requestId": "undertaking-house-zoom-player-01-write-ba6aaa-20261212",
+    "confirmation": "vendor-reported-success",
+    "player": 1,
+    "rom_sha256": "ba6aaaa68c4cc9badd069a4fd9504df781f0006ee7ee36d2dad8a7cc859b94d0",
+    "rom_bytes": 262144,
+    "elapsed_ms": 37600,
+    "manual_boot_and_play_verified": false
+  },
+  "evidence": [
+    {
+      "file": "first-threat-negative-control.json.gz",
+      "bytes": 2388,
+      "sha256": "dc06ab1f7331c559a915b235d9d8e142fcbc822aa97708ca65ab1a923163e307"
+    },
+    {
+      "file": "first-threat-tick-449.png",
+      "bytes": 5012,
+      "sha256": "e53907cfbd2bd38614fb0a6fb0c66ccfa88dc853eac9e5163acd8dbb243cd618"
+    },
+    {
+      "file": "first-threat-tick-450.png",
+      "bytes": 5128,
+      "sha256": "e2c67a2dc4869b57674ccb66a83fd3cfa650bdf342032a9e7259d1d5f332eb9a"
+    },
+    {
+      "file": "house-zoom-timing.json.gz",
+      "bytes": 56774,
+      "sha256": "db344f127419d531af1f8a3510a66186d331344929ce995820e18bcf3c19f6d3"
+    },
+    {
+      "file": "native-replay.json",
+      "bytes": 29880,
+      "sha256": "6f8c87e28150dc4a6fc3fd0641ce3b7989a6f22a302862c7a9fc0599928240ba"
+    },
+    {
+      "file": "offline.json",
+      "bytes": 4057,
+      "sha256": "1de659eff40264e4176082ebec7d2c7b5ecba4db16f3644fd38d602eaec297dc"
+    },
+    {
+      "file": "player-01-flash.json",
+      "bytes": 393,
+      "sha256": "520a5e80759723cd712c2aad4966816c9d0611df382e9e8b89f103a86705f030"
+    },
+    {
+      "file": "standard-mine-zoom-stress.json.gz",
+      "bytes": 34123,
+      "sha256": "f4ade5cef9ceb8986e39e8fcece2dfc6b5af64e64f92e436fc00db7949a881c8"
+    }
+  ]
+}

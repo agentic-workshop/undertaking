@@ -29,7 +29,7 @@ enum {
     OBJ_PALETTE_BANK = 8u,
     OBJ_NO_ROLE = 0xffu,
     OBJ_STAMP_LIMIT = 9u,
-    OBJ_DETAIL_CUES = 4u
+    OBJ_DETAIL_ATTEMPTS = 4u
 };
 
 #define OBJ_LAYOUT_ADDRESS 0xd9d8u
@@ -854,7 +854,7 @@ void zoom_sprites_begin(const ZoomMapRequest *request, const PanelBounds *panel)
     hal_hold_sprites();
 }
 
-static uint8_t object_pattern(uint16_t key)
+static uint8_t object_pattern(uint16_t key, uint8_t allow_upload)
 {
     uint8_t low = (uint8_t)key, high = (uint8_t)(key >> 8u);
     uint8_t start = (low ^ (high * 17u)) & (OBJ_SLOTS - 1u);
@@ -868,10 +868,16 @@ static uint8_t object_pattern(uint16_t key)
             return i;
         }
         if (!(old_high & 0xc0u)) {
-            zoom_upload_obj_pattern(key, i);
-            entry->low = low;
-            entry->marked_high = high | object_mark;
-            return i;
+            if (allow_upload) {
+                zoom_upload_obj_pattern(key, i);
+                entry->low = low;
+                entry->marked_high = high | object_mark;
+                return i;
+            }
+            /* A released slot can precede a resident collision. Only an
+             * unused slot proves no match was placed farther along. */
+            if (entry->low == (uint8_t)BG_PATTERN_MASK && old_high == BG_PATTERN_MASK >> 8u)
+                return OBJ_NO_ROLE;
         }
         ++entry;
         if (++i == OBJ_SLOTS) {
@@ -883,7 +889,7 @@ static uint8_t object_pattern(uint16_t key)
 }
 
 static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t attr,
-                         const ZoomObjRole *stamp)
+                         const ZoomObjRole *stamp, uint8_t allow_upload)
 {
     ZoomObjectPiece pieces[OBJ_STAMP_LIMIT];
     ZoomObjectStamp staged = { x, y, pieces, 0u };
@@ -902,7 +908,7 @@ static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_
             (uint16_t)(piece_y + ZOOM_TILE_PIXELS - 1u) >= ZOOM_FIELD_HEIGHT) continue;
         uint16_t packed = candidate->packed;
         uint8_t metadata = packed >> 8u;
-        uint8_t slot = object_pattern(packed & BG_PATTERN_MASK);
+        uint8_t slot = object_pattern(packed & BG_PATTERN_MASK, allow_upload);
         if (slot == OBJ_NO_ROLE) return 0u;
         /* OBJ stamp metadata uses the same palette and flip packing as BG. */
         piece->x = offset_x;
@@ -933,7 +939,7 @@ static uint8_t add_role(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t
         role == OBJ_NO_ROLE) return 0u;
     const ZoomObjRole *stamp = &zoom_obj_stamps[role];
     if (stamp->compact != OBJ_NO_ROLE && art != ART_S_CURSOR) stamp = &zoom_obj_stamps[stamp->compact];
-    return add_stamp(x, y, art, role, attr, stamp);
+    return add_stamp(x, y, art, role, attr, stamp, 1u);
 }
 
 uint8_t zoom_sprite_add(int16_t x, int16_t y, uint8_t art, uint8_t attr) MINE_BANKED
@@ -1019,19 +1025,17 @@ void zoom_sprites_detail(void) MINE_BANKED
     ZoomObject *sprites = mine_zoom_cache.object_stage;
     uint8_t *tags = object_tags ? object_tags : mine_zoom_oam_roles;
     uint8_t compacts = budget->count;
-    uint8_t i;
-    /* Keep full detail for sparse scenes. Compact art preserves every cue
-     * when a busy view needs its sprite budget for more objects. */
-    if (compacts - object_cursor > OBJ_DETAIL_CUES) {
-        object_atmosphere = compacts;
-        return;
-    }
-    /* All compact cues already have space. Each full stamp may use only the
-     * remaining capacity and the scanlines of the compact cue it replaces. */
-    for (i = object_cursor; i < compacts && budget->count < ZOOM_OAM_CAPACITY; ++i) {
+    uint8_t i, attempts = OBJ_DETAIL_ATTEMPTS;
+    uint8_t sparse = compacts - object_cursor <= OBJ_DETAIL_ATTEMPTS;
+    /* Reserve every cue first. In a crowded view, keep threats visible in
+     * compact form and retain full equipment poses with resident patterns.
+     * Avoid paying for new full-pose uploads on top of crowded redraw work. */
+    for (i = object_cursor; i < compacts && attempts && budget->count < ZOOM_OAM_CAPACITY; ++i) {
         uint8_t role = object_roles[i];
         const ZoomObjRole *stamp = &zoom_obj_stamps[role];
         if (stamp->compact == OBJ_NO_ROLE) continue;
+        if (!sparse && role >= ZOOM_OBJ_FUNGUS_0 && role <= ZOOM_OBJ_THREAT_HIT_COMPACT) continue;
+        --attempts;
         ZoomObject *small = &sprites[i];
         const ZoomObjPiece *base = &zoom_obj_pieces[zoom_obj_stamps[stamp->compact].first];
         uint8_t attr = small->attr ^ ((base->packed >> 9u) & (BG_FLIP_X | BG_FLIP_Y));
@@ -1040,7 +1044,7 @@ void zoom_sprites_detail(void) MINE_BANKED
         uint8_t art = tags[i];
         uint8_t first = budget->count;
         change_object_lines(small, (uint8_t)-1);
-        if (add_stamp(x, y, art, role, attr, stamp)) {
+        if (add_stamp(x, y, art, role, attr, stamp, sparse)) {
             *small = sprites[first];
             --budget->count;
             sprites[first] = sprites[budget->count];

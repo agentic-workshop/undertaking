@@ -68,6 +68,8 @@ After the ONO-048 write, the operator reported sluggish refresh and visible smal
 
 [ONO-053](FEATURES/ONO-053-qualify-the-corrected-3x-view-in-motion-and-on-chromatic.md) integrates the three repair lanes and checks the exact replacement ROM on Player 01. The [corrected ROM and qualification results](acceptance/undertaking-zoom-fix/README.md) identify the build for the handheld retest. ONO-012 covers the original first playable.
 
+[ONO-057](FEATURES/ONO-057-preserve-3x-equipment-detail-when-threats-enter-saint-orra-builds.md) carries the crowded-sprite repair into the Saint Orra cartridge. The [named build](dispatch/build-scopes.json) binds the renderer regression and exact-ROM timing checks.
+
 ## Mine development revision
 
 The emulator-qualified presentation revision, `mine-panels@r1`, delivers [ONO-020](FEATURES/ONO-020-open-centred-brass-framed-menus-in-compact-pixel-type.md). The engraved window opens over the field, the HUD and menus share one font, and the runtime models the reveal. [Opening sequence](acceptance/mine-panels/animation/opening-contact-sheet.png) · [Qualification](acceptance/mine-panels/ONO-020.json)
