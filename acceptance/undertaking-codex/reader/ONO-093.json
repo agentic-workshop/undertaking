@@ -1,0 +1,32 @@
+{
+  "feature": "ONO-093",
+  "reviewer": "Codex / integration",
+  "status": "pass",
+  "edition": "49da9ceb",
+  "build": "undertaking-codex@49da9ceb",
+  "base_build": "undertaking-campaign@d000a433",
+  "implementation_commit": "5cbb9a83f85abc8cd816f159ba1d3533cb4f0048",
+  "snapshot_commit": "b6418024ce95307103a75c91291be45a549b2865",
+  "rom_sha256": "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a",
+  "symbols_sha256": "0fb714816337a02bf4de768debc59048074d5575243749854c269d6130203e0c",
+  "volatile_sha256": "deb5a7cd4424524fe8dc8ead81134ea479f007ba117ae794865c9a1a24a06ba1",
+  "evidence": [
+    "mine/campaign/codex/reader/reader.c",
+    "mine/campaign/codex/reader/unpack.h",
+    "acceptance/undertaking-codex/reader/budget.py",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/budget.json",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/stock.txt",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/cores/reader.json",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/cores/prior.json",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/codex/book/coverage.json",
+    "acceptance/undertaking-codex/release/49da9ceb/checks/codex/book/boundaries/result.json"
+  ],
+  "observations": [
+    "The 1 MiB MBC5 link uses 687,244 bytes. The reader uses 57 bytes in working bank 2. SameBoy observed a low stack pointer of $DE93, 595 bytes above the reserved floor on this route.",
+    "Complete public page changes took 10 to 33 LCD frames. During 46 inspected redraws the previous screen, a seal or the destination covered the transfer. PyBoy returned to the paused pit in 29 frames at 1x and 42 at 3x.",
+    "The stock cartridge and the prior House journey built independently and retained their own reader. Stock qualification covered 97.71% of lines and 90.24% of branches."
+  ],
+  "limitations": [
+    "The linked fixed bank has 61 bytes free and fixed WRAM has 39. Sampled stack depth applies to the exercised routes."
+  ]
+}

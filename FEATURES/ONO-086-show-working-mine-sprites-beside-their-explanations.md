@@ -1,6 +1,6 @@
 # ONO-086 Show working mine sprites beside their explanations
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Compare native crops with the relevant field art using decoded RGB555 pixels. Ex
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/specimens/ONO-086.json

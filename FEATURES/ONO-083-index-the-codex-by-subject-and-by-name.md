@@ -1,6 +1,6 @@
 # ONO-083 Index the Codex by subject and by name
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Generate a coverage table from the catalogue and enumerate paths to every public
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/catalogue/ONO-083.json

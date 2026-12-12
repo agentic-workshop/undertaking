@@ -1,6 +1,6 @@
 # ONO-095 Read every article from the Game Boy pad
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -47,4 +47,4 @@ Exercise both mine cameras and the title on two CGB cores, and reproduce a sampl
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/replay/ONO-095.json

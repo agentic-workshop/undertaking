@@ -1,6 +1,6 @@
 # ONO-087 Reuse House portraits and chapter illustrations
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Capture a sequence that alternates a portrait, an industrial banner, a neutral s
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/engraving/ONO-087.json

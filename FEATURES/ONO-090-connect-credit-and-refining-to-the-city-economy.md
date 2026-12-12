@@ -1,6 +1,6 @@
 # ONO-090 Connect credit and refining to the city economy
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Compare entries with the linked economics model and the final order screens acro
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/industry/ONO-090.json

@@ -1,6 +1,6 @@
 # ONO-091 Reveal the mountain without spoiling the deed
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Compare title frames across at least three deeds with different Sleepers. Inspec
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/veil/ONO-091.json

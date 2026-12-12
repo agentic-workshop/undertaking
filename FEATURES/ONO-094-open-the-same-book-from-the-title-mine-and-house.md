@@ -1,6 +1,6 @@
 # ONO-094 Open the same book from the title mine and House
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -52,4 +52,4 @@ Enter at a cold title and an occupied save, at both mine scales with a paid orde
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/entrances/ONO-094.json

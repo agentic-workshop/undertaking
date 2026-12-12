@@ -1,6 +1,6 @@
 # ONO-088 Explain the gauges and troubleshoot a working pit
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Trace every old heading to its replacement. Reproduce a cash hold, an operating 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/mine/ONO-088.json

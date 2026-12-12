@@ -1,6 +1,6 @@
 # ONO-084 Navigate articles and return to the selected line
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Run a table-driven host controller model against the fixture and real catalogue.
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/navigation/ONO-084.json

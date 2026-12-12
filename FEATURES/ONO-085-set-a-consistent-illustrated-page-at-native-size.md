@@ -1,6 +1,6 @@
 # ONO-085 Set a consistent illustrated page at native size
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Deliver native frames of each template, a measured tile and text grid and a cont
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/pages/ONO-085.json

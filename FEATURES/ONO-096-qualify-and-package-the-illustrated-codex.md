@@ -1,6 +1,6 @@
 # ONO-096 Qualify and package the illustrated Codex
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Run the gate from a fresh copy and verify the downloadable checksums. Check an e
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/integration/ONO-096.json

@@ -1,6 +1,6 @@
 # ONO-093 Draw the linked book on the cartridge
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -46,4 +46,4 @@ On the linked ROM, measure each template change, long held scroll and a cycle be
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/reader/ONO-093.json

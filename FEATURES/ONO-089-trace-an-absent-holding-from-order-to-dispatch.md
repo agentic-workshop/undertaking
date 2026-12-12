@@ -1,6 +1,6 @@
 # ONO-089 Trace an absent holding from order to dispatch
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Check the text on two map seeds and replay a delayed report before and after arr
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/house/ONO-089.json

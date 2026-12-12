@@ -1,6 +1,6 @@
 # ONO-092 Compile and check the linked reference book
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-codex
@@ -45,4 +45,4 @@ Build twice from empty output directories and compare data and manifest hashes. 
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-codex/compiler/ONO-092.json
