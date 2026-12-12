@@ -1,4 +1,8 @@
-# Undertaking · Chromatic playtest 0e8d9167
+# Undertaking · Chromatic playtests
+
+**[Get the revised cartridge d000a433](editions/d000a433/README.md)** for the first-shift accident, mandatory advance, paged ledgers, recipe map and working sockets. The original test below retains its own ROM and checks.
+
+## First checkpoint 0e8d9167
 
 **[Download undertaking.gbc](cartridge/undertaking.gbc?raw=1)** · [SHA-256 checksums](cartridge/SHA256SUMS) · [No-save-RAM variant](cartridge/undertaking-volatile.gbc?raw=1) · [Controls](../../mine/campaign/README.md)
 

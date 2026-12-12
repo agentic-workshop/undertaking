@@ -19,6 +19,9 @@ from campaign.deep_test import Deep, DISPATCH
 
 EXTRA = ("samples peak clipped lcd_off direct_oam blocked_oam active_scroll "
          "dma active_dma active_lcdc").split()
+# The tutorial now runs to tick 32 even if we leave at once. Allow both
+# cores to complete their orders before comparing a full, settled frame.
+SYNC_TICK = 112
 SCENES = ("eight", "east", "twelve", "twelve-detail", "synchronized")
 
 
@@ -132,23 +135,31 @@ class Route(Deep):
         self.goto(13, 9)
         self.shot("east")
         self.zoom()
+        # The cores settle a shutter a frame apart. Start the last two
+        # galleries on the same bell so the boiler and drills installed
+        # there have worked the same number of ticks at comparison.
+        self.tick(80)
+        assert self.state(playtest.intro.CLOCK) == 80
         self.drift(12, 9, 3, [8, 4], 4, [(8, "TURRET"), (6, "BOILER"), (3, "HEAVY DRILL")])
         self.drift(12, 11, 15, [12, 15], 14, [(11, "TURRET"), (15, "HEAVY DRILL")])
         self.goto(10, 10)
+        # Sample both gauges after the same fuel and payroll events.
+        self.tick(106)
         self.shot("twelve")
         self.zoom()
         self.shot("twelve-detail")
-        self.tick(80)
+        self.tick(SYNC_TICK)
         self.shot("synchronized")
         # Keep the cartridge running for two more scanouts of the same
         # tick to check whether the first comparison saw a pending redraw.
         self.advance(2)
-        assert self.state(playtest.intro.CLOCK) == 80
+        assert self.state(playtest.intro.CLOCK) == SYNC_TICK
         self.p.screen.image.save(self.out / "held.png")
-        assert len(self.orders) == 75
+        assert len(self.orders) == 75, len(self.orders)
+        (self.out / "orders.json").write_text(json.dumps(self.orders)+"\n")
         assert [w["target"] for w in self.windows] == [3, 1, 3] and self.window is None
         assert len(self.mine_views["twelve-detail"]["machines"]) == 18
-        assert self.mine_views["synchronized"]["mine"]["tick"] == 80
+        assert self.mine_views["synchronized"]["mine"]["tick"] == SYNC_TICK
         report = dict(frames=self.p.frame_count, max_oam=self.objects,
                       max_sprites_per_line=self.scanline, switches=self.windows)
         if self.native:
@@ -184,7 +195,7 @@ def compare(py, same, name):
     assert a["mine"]["cash"] == b["mine"]["cash"]
     assert len(a["machines"]) == len(b["machines"])
     if name == "synchronized":
-        assert a == b
+        assert a == b, {k:(a[k], b[k]) for k in a if a[k]!=b[k]}
     return dict(camera=a["view"]["scale"], origin=[a["view"]["x"], a["view"]["y"]],
                 reticle=a["view"]["reticle"], machines=len(a["machines"]),
                 simulation_equal=a == b, pyboy_tick=a["mine"]["tick"], sameboy_tick=b["mine"]["tick"],
@@ -216,7 +227,7 @@ def qualify(lib, boot, folder):
     for name in ("switch-1", "switch-2", "switch-3", "held"):
         result["captures"][name] = pixel_delta(py, same, name)
     state = json.dumps(py.mine_views["synchronized"], sort_keys=True)
-    result["matched_tick_80_sha256"] = sha256(state.encode()).hexdigest()
+    result[f"matched_tick_{SYNC_TICK}_sha256"] = sha256(state.encode()).hexdigest()
     return result
 
 
