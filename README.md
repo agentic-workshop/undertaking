@@ -14,6 +14,8 @@ Choose whether to extend a railway to the salt flats or buy two streets around t
 
 **[Play seven saved shifts](acceptance/undertaking-survey/release/ce9aaf07/Undertaking-Saved-Shifts-ce9aaf07.zip?raw=1)** or [read the two short routes](acceptance/undertaking-survey/README.md#try-both-surveys). Open **The missing link** to compare a $35 express with a $20 line through Dove Relay. In **Council by gaslight**, follow the brass pins to the far end of Harrow Avenue. The other visits cover a family freight offer, stalled rents, a working mine, the Exchange and the election. Each visit keeps your regular House separate.
 
+**[Open the survey book](acceptance/undertaking-survey/economy/README.md)** to compare rail quotes and Glassworks purchases across all 65,536 deeds. Try EC1C and FD10 to see how the price of reaching a distant lot can reverse.
+
 ## Play the campaign
 
 Unzip the kit and open **Undertaking.html**. The desktop player embeds the same 1 MiB Game Boy Color cartridge. Use arrows, **Z** for A, **X** for B, **Shift** for Select and **Enter** for Start. Back up your existing cartridge and save before writing. The [temporary edition](acceptance/undertaking-survey/release/ce9aaf07/undertaking-volatile.gbc?raw=1) loses its bookmark at power-off. Physical testing and battery retention remain open.

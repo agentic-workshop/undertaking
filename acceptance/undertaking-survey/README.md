@@ -4,6 +4,8 @@
 
 This trial gives the House two questions it can answer before spending a penny. How cheaply can we reach an isolated station? Which deed takes us closer to the property we want?
 
+**[Open the survey book](economy/README.md)** to compare rail quotes and Glassworks purchases across all 65,536 deeds. Try EC1C and FD10 to see how the price of reaching a distant lot can reverse.
+
 ## Try both surveys
 
 Unzip the smaller kit, open **Saved-shifts.html**, choose a visit and press A. The following directions start at the game's title. On a keyboard use **Z** for A, **X** for B, **Shift** for Select and the arrow keys for the pad. The visits leave your regular House alone.
