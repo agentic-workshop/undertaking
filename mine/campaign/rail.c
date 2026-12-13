@@ -206,6 +206,7 @@ uint8_t rail_trace(uint8_t a,uint8_t b,uint8_t *x,uint8_t *y) MINE_BANKED
 
 /* The terminal charge covers earthworks at both stations. Only the
  * intervening cells need clearing, drainage, bridges or a rock cut. */
+enum { TERMINALS=10, TRACK=3 };
 static uint8_t tender(uint8_t a,uint8_t b,RailQuote *quote)
 {
     uint8_t x[RAIL_PATH],y[RAIL_PATH];
@@ -217,7 +218,7 @@ static uint8_t tender(uint8_t a,uint8_t b,RailQuote *quote)
         if (ground==WOOD || ground==FEN) works+=2;
         if (ground==CRAG || ground==RIVER || ground==RIFT) works+=4;
     }
-    uint8_t cost=10u+3u*span+works;
+    uint8_t cost=TERMINALS+TRACK*span+works;
     if (quote) {
         quote->distance=span;
         quote->works=works;
@@ -230,6 +231,99 @@ static uint8_t tender(uint8_t a,uint8_t b,RailQuote *quote)
 uint8_t rail_price(uint8_t a,uint8_t b) MINE_BANKED
 {
     return tender(a,b,0);
+}
+
+/* A breadth-first walk marks each stop once. For an itinerary, keep
+ * predecessors and stop at the first arrival (station number breaks
+ * ties). For a whole component, keep distances from its endpoint. */
+static uint8_t walk(uint8_t start,uint8_t goal,uint8_t toggle,uint8_t *queue,uint8_t *mark)
+{
+    uint8_t tail=1;
+    mark[start]=0;
+    queue[0]=start;
+    for (uint8_t head=0;head<tail;++head) {
+        uint8_t a=queue[head];
+        for (uint8_t b=0;b<STATIONS;++b) {
+            if (mark[b]!=NONE) continue;
+            uint8_t edge=pair_of(a,b);
+            if (direct(edge)==(edge==toggle)) continue;
+            mark[b]=goal==NONE ? mark[a]+1u : a;
+            queue[tail++]=b;
+            if (b==goal) return tail;
+        }
+    }
+    return tail;
+}
+
+uint8_t rail_route(uint8_t pair,uint8_t toggle,uint8_t *path) MINE_BANKED
+{
+    if (pair>=RAIL_PAIRS || (toggle!=NONE && toggle>=RAIL_PAIRS) || !path) return 0;
+    uint8_t end=terminus(pair),start=pair-first[end];
+    if (direct(pair)!=(pair==toggle)) {
+        path[0]=start;
+        path[1]=end;
+        return 2;
+    }
+    uint8_t queue[STATIONS],prev[STATIONS];
+    memset(prev,NONE,sizeof prev);
+    walk(start,end,toggle,queue,prev);
+    if (prev[end]==NONE) return 0;
+
+    /* Reuse the spent queue to reverse the chain. */
+    uint8_t n=0;
+    while (end!=start) {
+        queue[n++]=end;
+        end=prev[end];
+    }
+    path[0]=start;
+    for (uint8_t i=1;i<=n;++i) path[i]=queue[n-i];
+    return n+1u;
+}
+
+uint8_t rail_bridge(uint8_t pair) MINE_BANKED
+{
+    if (pair>=RAIL_PAIRS) return NONE;
+    uint8_t end=terminus(pair),start=pair-first[end];
+    uint8_t queue[STATIONS],legs[STATIONS];
+    memset(legs,NONE,sizeof legs);
+    uint8_t left=walk(start,NONE,NONE,queue,legs);
+    if (legs[end]!=NONE) return NONE;
+
+    /* Disjoint components fit side by side in one queue and one table.
+     * The new crossing adds the same one leg to every candidate. */
+    uint8_t total=left+walk(end,NONE,NONE,queue+left,legs);
+    if (total==2) return pair;
+
+    /* Cache axial coordinates for larger auctions. If any of the three
+     * cube deltas exceeds the affordable span, even bare track costs
+     * too much. Tiny components cost less to survey directly. */
+    int8_t q[STATIONS],r[STATIONS];
+    uint8_t cache=total>5;
+    if (cache) for (uint8_t i=0;i<total;++i) {
+        uint8_t hex=reach_hex(queue[i]);
+        r[i]=reach_y(hex);
+        q[i]=(int8_t)reach_x(hex)-(r[i]>>1);
+    }
+    uint8_t best=NONE,price=NONE,length=NONE;
+    int8_t limit=RAIL_PATH;
+    for (uint8_t i=0;i<left;++i) {
+        uint8_t a=queue[i];
+        for (uint8_t j=left;j<total;++j) {
+            if (cache) {
+                int8_t dq=q[i]-q[j],dr=r[i]-r[j],ds=dq+dr;
+                if (dq>limit || dq<-limit || dr>limit || dr<-limit || ds>limit || ds<-limit) continue;
+            }
+            uint8_t b=queue[j],cost=tender(a,b,0);
+            if (!cost || cost>price) continue;
+            uint8_t distance=legs[a]+legs[b],edge=pair_of(a,b);
+            if (cost==price && (distance>length || (distance==length && edge>=best))) continue;
+            best=edge;
+            price=cost;
+            limit=(cost-TERMINALS)/TRACK;
+            length=distance;
+        }
+    }
+    return best;
 }
 
 /* Suspended concessions keep their instructions. A new junction can

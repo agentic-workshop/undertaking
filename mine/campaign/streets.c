@@ -493,6 +493,51 @@ uint8_t street_order(uint8_t code,uint8_t cell) MINE_BANKED
     return OKAY;
 }
 
+static uint8_t parcel(const StreetTile *t)
+{
+    return t->id==NONE && t->kind!=ST_CANAL && t->kind!=ST_MARSH;
+}
+
+/* Work backwards from the goal. Every purchase must lie in its ward,
+ * but the first can touch any House side, just as in sides(). A breadth
+ * first search stops at the nearest such edge. Mark even the obstacles
+ * so each cell is surveyed at most once. No shift, quote or deed here. */
+void street_approach(uint8_t goal,StreetRoute *route) MINE_BANKED
+{
+    StreetTile t;
+    route->count=0;
+    route->from=NONE;
+    if (R.where!=CITY || goal>=STREET_CELLS) return;
+    tile(goal,&t);
+    uint8_t w=t.ward;
+    if (t.held || !parcel(&t) || !in_business(w)) return;
+    uint8_t queue[ST_ROUTE_MAX],parent[ST_ROUTE_MAX],seen[18]={0};
+    uint8_t tail=1;
+    queue[0]=goal;
+    parent[0]=NONE;
+    sign(seen,goal);
+    for (uint8_t head=0;head<tail;++head) {
+        uint8_t cell=queue[head],x=cell%13u;
+        for (uint8_t d=0;d<4u;++d) {
+            uint8_t next=cell+steps[d];
+            if (next>=STREET_CELLS || (d==1u && x==12u) || (d==3u && !x) ||
+                ink(seen,next)) continue;
+            sign(seen,next);
+            tile(next,&t);
+            if (t.held) {
+                route->from=next;
+                for (uint8_t i=head;i!=NONE;i=parent[i])
+                    route->lots[route->count++]=queue[i];
+                return;
+            }
+            if (t.ward!=w || !parcel(&t)) continue;
+            if (tail==ST_ROUTE_MAX) return;
+            queue[tail]=next;
+            parent[tail++]=head;
+        }
+    }
+}
+
 /* Check each concession and district count against the signed deeds.
  * Flood the active deeds from their four leases without a 143-element
  * queue. The common case has no outlying deeds. */
@@ -515,8 +560,7 @@ uint8_t street_sane(void) MINE_BANKED
             if (!(bits&1u)) continue;
             StreetTile t;
             tile(cell,&t);
-            if (t.id!=NONE || t.kind==ST_CANAL || t.kind==ST_MARSH ||
-                !R.site[DISTRICT+t.ward].owned) return 0;
+            if (!parcel(&t) || !R.site[DISTRICT+t.ward].owned) return 0;
             ++counts[t.ward];
             if (t.active) funded|=1u<<t.ward;
             ++remaining;
@@ -558,7 +602,7 @@ uint8_t street_next(uint8_t w) MINE_BANKED
                 (d==0u && cell%13u==12u) || (d==2u && !(cell%13u))) continue;
             StreetTile t;
             tile(next,&t);
-            if (t.ward!=w || t.id!=NONE || t.kind==ST_MARSH || t.kind==ST_CANAL) continue;
+            if (t.ward!=w || !parcel(&t)) continue;
             if (!t.contested) return next;
             fallback=next;
         }

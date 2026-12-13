@@ -24,7 +24,8 @@ enum { WIDTH=7, HEIGHT=5, TILE=8, PITCH=24, PICTURE=14,
 #define ORIGIN (MARKS[WIDTH*HEIGHT])
 #define POSE (MARKS[WIDTH*HEIGHT+1u])
 #define ROW(y) ((uint8_t *)(void *)&U.line+(uint16_t)(y)*40u)
-typedef char FitsSurvey[2*STREET_CELLS+WIDTH*HEIGHT+2<=10*sizeof(U.printed[0]) ? 1 : -1];
+#define ROUTE (*(StreetRoute *)(void *)(MARKS+WIDTH*HEIGHT+2))
+typedef char FitsSurvey[2*STREET_CELLS+WIDTH*HEIGHT+2+sizeof(StreetRoute)<=10*sizeof(U.printed[0]) ? 1 : -1];
 typedef char FitsView[STREET_COLS==13 && STREET_ROWS==11 && sizeof(U.line[0])==40 ? 1 : -1];
 
 /* A visual lot uses six bits. The two remaining bits carry its dynasty.
@@ -68,6 +69,29 @@ static uint8_t held_sides(uint8_t c)
     if (c>=STREET_CELLS-STREET_COLS || !(EDGES[c+STREET_COLS]&OWN)) rim|=ST_S;
     if (!(c%STREET_COLS) || !(EDGES[c-1u]&OWN)) rim|=ST_W;
     return rim;
+}
+
+/* Survey signs are temporary. The usual plan stays underneath and the
+ * route is recalculated on every return from a deed or controller menu. */
+static uint8_t towards(uint8_t here,uint8_t next)
+{
+    if (next+1u==here) return ST_W;
+    if (here+1u==next) return ST_E;
+    return here<next ? ST_S : ST_N;
+}
+
+static void plot(void)
+{
+    uint8_t last=ROUTE.from;
+    for (uint8_t i=0;i<ROUTE.count;++i) {
+        uint8_t c=ROUTE.lots[i],symbol=PLAN_GOAL;
+        if (i+1u<ROUTE.count)
+            symbol=PLAN_ROUTE0+(towards(c,last)|towards(c,ROUTE.lots[i+1u]));
+        uint8_t *cell=ROW(1u+c/STREET_COLS)+1u+c%STREET_COLS;
+        cell[0]=plan_ink[symbol][0];
+        cell[20]=plan_ink[symbol][1];
+        last=c;
+    }
 }
 
 static void plan(void)
@@ -190,6 +214,13 @@ static void detail(uint8_t origin)
             }
         }
     }
+    for (uint8_t i=0;i<ROUTE.count;++i) {
+        c=ROUTE.lots[i];
+        uint8_t x=c%STREET_COLS-origin%STREET_COLS;
+        uint8_t y=c/STREET_COLS-origin/STREET_COLS;
+        if (x<WIDTH && y<HEIGHT)
+            MARKS[y*WIDTH+x]=i+1u==ROUTE.count ? PLATE_FINIAL0 : PLATE_TACK0;
+    }
 }
 
 static uint8_t start(uint8_t pos,uint8_t half)
@@ -206,7 +237,11 @@ static void decorate(uint8_t beat)
             uint8_t plate=MARKS[i];
             if (!plate) { hal_hide_sprite(4u+i); continue; }
             uint8_t sx=x*PITCH,sy=y*PITCH,phase=(beat+i)&1u;
-            if (plate==PLATE_HAZE0) {
+            if (plate==PLATE_TACK0 || plate==PLATE_FINIAL0) {
+                sx+=4u;
+                sy+=3u;
+                if (phase) plate+=PLATE_TACK1-PLATE_TACK0;
+            } else if (plate==PLATE_HAZE0) {
                 sx+=6u;
                 if (y) sy-=6u;
                 plate+=phase;
@@ -263,10 +298,16 @@ void cityscape_draw(uint8_t partial) MINE_BANKED
     if (!partial) {
         cityscape_load(U.overlay);
         memset(FRONTS,NONE,STREET_CELLS);
+        ROUTE.count=0;
+        if (U.depth && U.back[U.depth-1u].page==PG_APPROACH)
+            street_approach(U.back[U.depth-1u].ref,&ROUTE);
     }
     ORIGIN=origin;
     POSE=NONE;
-    if (U.overlay) plan(); else detail(origin);
+    if (U.overlay) {
+        plan();
+        plot();
+    } else detail(origin);
     if (partial) {
         /* Publish the pointer and the first visible row together. The
          * rendered rows are complete before touching either map plane. */

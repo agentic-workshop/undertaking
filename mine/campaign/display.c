@@ -104,7 +104,7 @@ static void print_line(uint8_t y,uint8_t map)
 
 void page_point(void) MINE_BANKED
 {
-    if (U.page==PG_WORLD) atlas_point();
+    if (U.page==PG_WORLD || U.page==PG_TRACE) atlas_point();
     else if (U.page==PG_TOWN) cityscape_point();
     else if (U.choices) hal_sprite(0,11u,16u+8u*U.row[U.cursor],1u,0u);
     else hal_hide_sprite(0);
@@ -150,8 +150,8 @@ void page_render(uint8_t partial) MINE_BANKED
      * animation. No loading card for a new price or another shift. */
     uint8_t reader=U.page==PG_CODEX;
     uint8_t changing=reader || U.last_page==PG_CODEX;
-    uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN;
-    uint8_t leaving=U.last_page==PG_WORLD || U.last_page==PG_TOWN;
+    uint8_t map=U.page==PG_WORLD || U.page==PG_TRACE || U.page==PG_TOWN;
+    uint8_t leaving=U.last_page==PG_WORLD || U.last_page==PG_TRACE || U.last_page==PG_TOWN;
     if (U.in_transit || changing || U.first==3u) partial=0;
     else if (same && U.page==U.last_page) partial=1;
     if (!partial) {
@@ -196,7 +196,7 @@ void page_render(uint8_t partial) MINE_BANKED
     }
     /* The map banks own the 14 rows above the labels. Keep the text
      * cache below them. A pan changes only the viewport and its legend. */
-    if (U.page==PG_WORLD) atlas_draw(partial);
+    if (U.page==PG_WORLD || U.page==PG_TRACE) atlas_draw(partial);
     else if (U.page==PG_TOWN) cityscape_draw(partial);
     page_point();
     for (uint8_t y=U.start;y<18;++y) {
@@ -243,7 +243,7 @@ void page_motion(void) MINE_BANKED
     }
     if (U.mark && U.tint<40u) {
         if (!(++U.tint&3u)) page_point();
-    } else if (!(f&(U.page==PG_WORLD ? 3u : 15u))) page_point();
+    } else if (!(f&((U.page==PG_WORLD || U.page==PG_TRACE) ? 3u : 15u))) page_point();
     ++U.frame;
     page_music();
 }

@@ -47,6 +47,8 @@ SUITES = {
     "streets": (REACH / "town/neighbourhoods.py", "streets/neighbourhoods.json"),
     "panorama": (REACH / "town/panorama.py", "panorama/panorama.json"),
     "tutorial": (ROOT / "tutorial_test.py", "tutorial/tutorial.json"),
+    "route": (ROOT / "route_test.py", "route/route.json"),
+    "approach": (ROOT / "approach_test.py", "approach/approach.json"),
     "tenders": (ROOT / "tenders_test.py", "tenders/tenders.json"),
     "counter": (EXCHANGE / "counter/orders.py", "counter/counter.json"),
     "recovery": (EXCHANGE / "city/recovery.py", "recovery/recovery.json"),

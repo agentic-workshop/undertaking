@@ -430,7 +430,7 @@ class Run(intro.Play):
         """Press A+B on a map. Positive gaps press A first, negative press B."""
         self.check()
         page, start = self.page, self.p.frame_count
-        assert self.reach and page in ("WORLD","TOWN") and abs(gap) <= 2
+        assert self.reach and page in ("WORLD","TOWN","TRACE") and abs(gap) <= 2
         before = self.u("overlay")
         for elapsed in range(abs(gap) + 5):
             for key, when in (("a",max(-gap,0)), ("b",max(gap,0))):

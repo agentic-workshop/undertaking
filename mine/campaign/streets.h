@@ -37,6 +37,14 @@ typedef struct {
 void street_quote(uint8_t cell,StreetQuote *q) MINE_BANKED;
 uint8_t street_rent(uint8_t ward) MINE_BANKED;
 uint8_t street_next(uint8_t ward) MINE_BANKED;
+/* A ward fits in six rows on one side of the river (at most eight
+ * columns including the bridges). The held edge is not a purchase.
+ * Lots run from the next deed through the target. Zero means no route. */
+enum { ST_ROUTE_MAX=6*8 };
+typedef struct {
+    uint8_t from, count, lots[ST_ROUTE_MAX];
+} StreetRoute;
+void street_approach(uint8_t goal,StreetRoute *route) MINE_BANKED;
 uint8_t street_order(uint8_t code,uint8_t arg) MINE_BANKED;
 uint8_t street_sane(void) MINE_BANKED;
 void street_shift(void) MINE_BANKED;
@@ -49,5 +57,6 @@ uint8_t street_progress(uint8_t id) MINE_BANKED;
 uint8_t street_privilege(uint8_t id) MINE_BANKED;
 uint8_t street_office(uint8_t cell) MINE_BANKED;
 void page_blocks(void) MINE_BANKED;
+void page_approach(void) MINE_BANKED;
 
 #endif

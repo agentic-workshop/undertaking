@@ -30,6 +30,13 @@ uint8_t rail_trip(uint8_t start_hex,uint8_t end_hex,uint8_t road) MINE_BANKED;
  * RAIL_PATH bytes. Always runs from lower to higher station number. */
 uint8_t rail_trace(uint8_t a,uint8_t b,uint8_t *x,uint8_t *y) MINE_BANKED;
 uint8_t rail_price(uint8_t a,uint8_t b) MINE_BANKED;
+/* Cheapest single new line joining the endpoints' components, or NONE.
+ * Ties favour fewer journey legs, then the lower line number. */
+uint8_t rail_bridge(uint8_t pair) MINE_BANKED;
+/* Write up to STATIONS stops, from rail_from to rail_to, and return the
+ * stop count (0 on failure). NONE keeps the paid map. Any valid toggle
+ * previews one addition or removal, even away from the endpoints. */
+uint8_t rail_route(uint8_t pair,uint8_t toggle,uint8_t *path) MINE_BANKED;
 void rail_ledger(Railway *sheet) MINE_BANKED;
 uint8_t rail_quote(uint8_t pair,RailQuote *quote) MINE_BANKED;
 uint8_t rail_order(uint8_t code,uint8_t pair) MINE_BANKED;

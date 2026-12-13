@@ -874,6 +874,19 @@ const privilege=[
  '121.121.'];
 sprite('PRIVILEGE',5,...privilege);
 
+// Amber map tacks. The destination has a cut glass head. They borrow a
+// roof's ornament slot, preserving the number of objects on each row.
+for(let i=0;i<2;i++){
+  sprite('TACK'+i,5,
+    '..1111..',i?'.123321.':'.132221.',
+    '.123221.','.122211.',
+    '..1111..','...31...','...21...','...1....');
+  sprite('FINIAL'+i,5,
+    '...11...','..1331..',i?'.132231.':'.132321.',
+    '13311331','.122231.','..1331..',
+    '...21...','...1....');
+}
+
 // The citywide view replaces all the large patterns. Coloured cartouche
 // signs stay readable when the House has enclosed several wards at once.
 const symbols=[];
@@ -897,6 +910,20 @@ sign('MART',0,
   '........','...23...','..3222..','.211112.',
   '.323232.','.211112.','.22222..','........');
 sign('PRIVILEGE',0,...privilege);
+// Brass survey chain. Draw the short tangent to each neighbouring
+// title. A diamond of light closes the final link.
+for(let mask=0;mask<16;mask++)sign('ROUTE'+mask,0,a=>{
+  const {box:b}=a;
+  if(mask&N)b(3,0,4,3,2);
+  if(mask&E)b(4,3,7,4,2);
+  if(mask&S)b(3,4,4,7,2);
+  if(mask&W)b(0,3,3,4,2);
+  b(2,2,5,5,1);b(3,2,4,5,2);b(2,3,5,4,2);
+  b(3,3,4,4,3);
+});
+sign('GOAL',0,
+  '...22...', '..2332..', '.231132.', '23133132',
+  '23133132', '.231132.', '..2332..', '...22...');
 sign('CANAL',5,
   '1.2112.1','1.2222.1','1.2321.1','1.1221.1',
   '1.2212.1','1.2222.1','1.1322.1','1.2212.1');

@@ -94,7 +94,16 @@ static uint8_t trace(uint8_t a,uint8_t b,uint8_t preview,uint8_t best)
             }
         }
     }
-    if (!preview && (score>best || !C.length)) {
+    if (preview && U.page==PG_TRACE) {
+        /* The terrain survey always starts at the lower station number.
+         * Send a light from the named departure, even on a reverse leg. */
+        for (uint8_t i=0;i<n;++i) {
+            uint8_t j=a<b ? i : n-1u-i;
+            C.train[i]=17u*y[j]+x[j];
+        }
+        C.length=n;
+        C.step=C.phase=C.reverse=0;
+    } else if (!preview && (score>best || !C.length)) {
         for (uint8_t i=0;i<n;++i) C.train[i]=17u*y[i]+x[i];
         C.length=n;
         return score;
@@ -160,7 +169,7 @@ static void rule(void)
     r[at-1u]=AT_TOOLS+3u;
     if (C.anchor!=NONE) {
         r[at+19u]=6;
-        if (C.target!=NONE && rail_linked(C.anchor,C.target)) {
+        if (U.page!=PG_TRACE && C.target!=NONE && rail_linked(C.anchor,C.target)) {
             r[at-1u]=AT_TOOLS+4u;
             r[at+19u]=5;
         }
@@ -436,7 +445,7 @@ void atlas_draw(uint8_t partial) MINE_BANKED
          * a shift or visits another page. Keep the exact survey and
          * train position instead of tracing up to 190 lines again.
          * Every return from an order book starts a fresh survey. */
-        uint8_t same=U.first==3u && U.last_page==PG_WORLD;
+        uint8_t same=U.first==3u && (U.last_page==PG_WORLD || U.last_page==PG_TRACE);
         if (!same || C.lens!=U.overlay) atlas_load(U.overlay);
         C.lens=U.overlay;
         C.front=C.frame=C.flags=0;
@@ -498,14 +507,18 @@ static void pointer(uint8_t pos,uint8_t index,uint8_t id,uint8_t pal)
 
 static void express(void)
 {
-    if (!C.length) return;
-    if (C.target!=NONE) { hal_hide_sprite(6); return; }
+    if (C.length<2u) return;
+    uint8_t surveyor=U.page==PG_TRACE;
+    if (C.target!=NONE && !surveyor) { hal_hide_sprite(6); return; }
     if (C.frame!=(U.frame>>2)) {
         C.frame=U.frame>>2;
-        if (++C.phase==16u) {
+        C.phase+=surveyor ? 4u : 1u;
+        if (C.phase>=16u) {
             C.phase=0;
             C.step+=C.reverse ? -1 : 1;
-            if (!C.step || C.step+1u==C.length) C.reverse^=1u;
+            if (surveyor) {
+                if (C.step+1u==C.length) C.step=0;
+            } else if (!C.step || C.step+1u==C.length) C.reverse^=1u;
         }
     }
     uint8_t a=C.train[C.step],b=C.train[C.reverse ? C.step-1u : C.step+1u];
@@ -516,7 +529,7 @@ static void express(void)
     cx+=((int16_t)dx*C.phase)>>4;
     cy+=((int16_t)dy*C.phase)>>4;
     if (cx>=160u || cy<12u || cy>108u) { hal_hide_sprite(6); return; }
-    uint8_t tile=U.overlay ? BEAD+1u : ENGINE+((U.frame>>3)&1u);
+    uint8_t tile=U.overlay || surveyor ? BEAD+1u : ENGINE+((U.frame>>3)&1u);
     hal_sprite(6,cx+4u,cy+12u,tile,(dx<0 ? FLIP_X : 0u)|3u);
 }
 

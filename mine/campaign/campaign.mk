@@ -9,7 +9,7 @@ C_MODEL := vault journal survey letters shifts estates trade council sleeper cou
 C_FOLIOS := illustrations folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16 folio17
 C_BOOK_BANKS := 5 9 12 13 14 17
 C_BOOK := reader trail codex_pages specimens engraving $(addprefix codex_bank,$(C_BOOK_BANKS))
-C_REACH_PAGES := blocks lines range tutorial tutor_pages exchange waybill
+C_REACH_PAGES := blocks lines range tutorial tutor_pages exchange waybill itinerary approach
 C_APP := $(C_REACH_PAGES) atlas atlas_plates cityscape cityplates $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h campaign/reach.h campaign/streets.h campaign/rail.h campaign/tenders.h campaign/tutorial.h campaign/album.h
@@ -103,7 +103,9 @@ C_BANK_49 := range
 C_BANK_50 := tenders
 C_BANK_51 := waybill
 C_BANK_52 := folio17
-C_NUMBERS := 50 51 52 28 29 30 31 32 33 34 35 46 47 48 49 59 60 61 62 55 56 57 63 4 43 44 45 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+C_BANK_53 := itinerary
+C_BANK_54 := approach
+C_NUMBERS := 53 54 50 51 52 28 29 30 31 32 33 34 35 46 47 48 49 59 60 61 62 55 56 57 63 4 43 44 45 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 $(foreach n,$(C_NUMBERS),$(eval $(addprefix $(COUT)/,$(addsuffix .o,$(C_BANK_$(n)))): BANK_FLAGS := -Wf-bo$(n)))
 # The reader materialises only the selected page in the existing Album.
 # Its six text banks fit in the gaps next to the campaign illustrations.
@@ -157,7 +159,7 @@ $(COUT)/display.o: $(COUT)/face.h campaign/atlas.h campaign/cityscape.h
 $(COUT)/exchange.o: campaign/type.h campaign/primer.h
 $(COUT)/navigation.o: campaign/controls.h
 $(COUT)/tutorial.o $(COUT)/tutor_pages.o: $(COUT)/face.h
-$(addprefix $(COUT)/,$(addsuffix .o,blocks lines range reach frontier waybill tutorial tutor_pages)): campaign/type.h
+$(addprefix $(COUT)/,$(addsuffix .o,blocks lines range reach frontier waybill itinerary approach tutorial tutor_pages)): campaign/type.h
 $(COUT)/tutorial.o: campaign/tutor_ink.h
 ifneq ($(words $(wildcard $(COUT)/cityplates.c $(COUT)/cityplates.h)),2)
 .PHONY: $(COUT)/cityplates.stamp

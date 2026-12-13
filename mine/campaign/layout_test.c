@@ -32,7 +32,7 @@ static void measure_page(uint8_t page,uint8_t ref,uint8_t leaf)
         ++errors;
     }
     assert(U.choices<=12u);
-    assert(U.choices || page==PG_WORLD || page==PG_TOWN || page==PG_RECIPES ||
+    assert(U.choices || page==PG_WORLD || page==PG_TRACE || page==PG_TOWN || page==PG_RECIPES ||
            (page==PG_GOOD && U.mark) || page==PG_FREIGHT);
     assert(U.leaves && U.leaves<=9 && U.leaf==leaf && leaf<U.leaves);
     if (U.leaves>1) {
@@ -147,7 +147,7 @@ static void walk(uint16_t seed,uint8_t state)
         case PG_RIDE: case PG_WORLD: size=ATLAS_SIZE; break;
         case PG_UPKEEP: case PG_REPORT: size=TITLES; break;
         case PG_TOWN: size=TOWN_SIZE; break;
-        case PG_BLOCK: size=TOWN_SIZE; break;
+        case PG_BLOCK: case PG_APPROACH: size=TOWN_SIZE; break;
         case PG_PRECINCT: size=WARDS; break;
         case PG_WAYBILL: size=(STATIONS-PLACES)*WARDS; break;
         case PG_FREIGHT: {
@@ -164,6 +164,16 @@ static void walk(uint16_t seed,uint8_t state)
             for (uint8_t office=4;office<=8;++office) card(p,office);
             continue;
         case PG_LINK: size=RAIL_PAIRS; break;
+        case PG_TRACE:
+            U.depth=1;
+            U.back[0].page=PG_LINK;
+            for (uint8_t n=0;n<RAIL_PAIRS;++n) {
+                U.back[0].ref=n;
+                card(p,rail_linked(rail_from(n),rail_to(n)) ? NONE : n);
+            }
+            U.depth=0;
+            U.anchor=NONE;
+            continue;
         case PG_LINES: size=STATIONS; break;
         case PG_RANGE: {
             uint8_t home=R.home;

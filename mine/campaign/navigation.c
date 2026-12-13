@@ -116,7 +116,7 @@ static uint8_t page_count(void)
     switch (U.page) {
     case PG_LINES: case PG_ROLL: return 4;
     case PG_HELP: case PG_BOOK: case PG_SHIFT: return 3;
-    case PG_GUIDE: case PG_REPORT: case PG_TITLES:
+    case PG_LINK: case PG_GUIDE: case PG_REPORT: case PG_TITLES:
     case PG_TENDERS: case PG_WAYBILL: case PG_LOANS: case PG_MILL: case PG_OFFICERS: case PG_BAG: return 2;
     case PG_LETTERS: return R.notices>3 ? 2 : 1;
     default: return 1;
@@ -137,7 +137,12 @@ void page_build(void) MINE_BANKED
     case PG_MINE: case PG_WORKS: case PG_UPKEEP: case PG_NOTE:
         page_land(); break;
     case PG_TENDERS: case PG_WAYBILL: case PG_FREIGHT: page_waybill(); break;
-    case PG_LINK: case PG_LINES: page_lines(); break;
+    case PG_APPROACH: page_approach(); break;
+    case PG_TRACE: page_itinerary(); break;
+    case PG_LINK: case PG_LINES:
+        if (U.page==PG_LINK && U.leaf) page_itinerary();
+        else page_lines();
+        break;
     case PG_BLOCK: case PG_PRECINCT: case PG_ADDRESSES: case PG_PRIVILEGE: page_blocks(); break;
     case PG_TUTOR: page_tutorial(); break;
     case PG_RANGE: case PG_ROLL: case PG_SERVICE: page_range(); break;
@@ -172,6 +177,7 @@ void page_build(void) MINE_BANKED
     if (U.cursor>=U.choices) U.cursor=0;
     if (U.leaves>1) {
         strcpy(U.line[17],"L/R  1/2    A Pick    B Back");
+        if (U.page==PG_LINK) strcpy(U.line[17],U.leaf ? "L/R  2/2  Petition    B Back" : "L/R  1/2  Routes    B Back");
         U.line[17][5]='1'+U.leaf;
         U.line[17][7]='0'+U.leaves;
         U.style[17]=2;
@@ -290,6 +296,14 @@ static void select_item(uint8_t op,uint8_t ref)
             push(PG_TOWN,0);
             U.city=ref;
         }
+        break;
+    case OP_TRACE:
+        /* Visiting an itinerary is modal. No order, save or book may
+         * overwrite the old focus before it is handed back. */
+        U.arg=R.focus;
+        push(PG_TRACE,ref);
+        U.overlay=1;
+        U.tint=40;
         break;
     case OP_STATION:
         if (ref<STATIONS) {
@@ -454,11 +468,27 @@ void page_key(uint8_t key) MINE_BANKED
         U.mark=0;
         U.first=1;
     }
-    if ((U.page==PG_WORLD || U.page==PG_TOWN) &&
+    if ((U.page==PG_WORLD || U.page==PG_TRACE || U.page==PG_TOWN) &&
         (key&(UI_A|UI_B))==(UI_A|UI_B)) {
         U.overlay^=1u;
         U.first=3;
         page_beep(1);
+        return;
+    }
+    if (U.page==PG_TRACE) {
+        if (key&UI_B) {
+            R.focus=U.arg;
+            U.anchor=NONE;
+            U.overlay=0;
+            back();
+            U.first=1;
+            page_beep(2);
+        } else if (U.draft>1u && (key&(UI_A|UI_DOWN|UI_RIGHT|UI_UP|UI_LEFT))) {
+            if (key&(UI_UP|UI_LEFT)) U.mark=U.mark ? U.mark-1u : U.draft-1u;
+            else U.mark=U.mark+1u<U.draft ? U.mark+1u : 0;
+            U.first=3;
+            page_beep(0);
+        }
         return;
     }
     if (key&0xf0u) {
@@ -538,7 +568,7 @@ void campaign_play(void) MINE_BANKED
         page_motion();
         uint8_t pad=hal_pad();
 #ifdef MINE_BANKED_ROM
-        if ((U.page==PG_WORLD || U.page==PG_TOWN) && (pad&LENS_KEYS))
+        if ((U.page==PG_WORLD || U.page==PG_TRACE || U.page==PG_TOWN) && (pad&LENS_KEYS))
             pad=lens_buttons(pad,previous);
 #endif
         uint8_t pressed=pad&(uint8_t)~previous;

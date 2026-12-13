@@ -91,7 +91,12 @@ static void town(void)
             if (t.contested) add(15," bid");
         }
     }
-    status_line(16);
+    if (U.depth && U.back[U.depth-1u].page==PG_APPROACH &&
+        !street_held(U.back[U.depth-1u].ref)) {
+        gold(16,U.overlay ? "Survey to   " : "Amber pins to   ");
+        address(16,U.back[U.depth-1u].ref);
+        add(16,"    House "); money(16,R.cash);
+    } else status_line(16);
     footer(U.overlay ? "A Enter   B Back   A+B Streets" : "A Enter   B Back   A+B Plan");
 }
 
@@ -376,10 +381,10 @@ static void block(void)
         if (next!=NONE) locator(12,next,"Find next block");
     } else if (!q.sides) {
         gold(8,"No shared boundary.");
-        row(9,"Extend from a House block");
-        row(10,"along a side, never a corner.");
+        row(9,"Join sides, never corners.");
         uint8_t next=street_next(w);
-        if (next!=NONE) locator(11,next,"Find open front");
+        if (next!=NONE) locator(10,next,"Find open front");
+        option(11,PG_APPROACH,cell,"Plan approach");
         locator(12,street_address(w),"Find the workshop");
     } else {
         sale_terms(8,&q);
