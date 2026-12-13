@@ -1,0 +1,37 @@
+{
+  "feature": "ONO-136",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "ce9aaf07",
+  "build": "undertaking-survey@ce9aaf07",
+  "scope": [
+    "ONO-130",
+    "ONO-131",
+    "ONO-132",
+    "ONO-133",
+    "ONO-134",
+    "ONO-135",
+    "ONO-136",
+    "ONO-137"
+  ],
+  "base_build": "undertaking-bell@f942cd2e",
+  "implementation_commit": "fb4f9d6226fb3cb9cec59e9b113690b7e16caedb",
+  "evidence_commit": "fb4f9d6226fb3cb9cec59e9b113690b7e16caedb",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "html_sha256": "95946c258069ccbc8d7e375caa20b18912e45897027491408fcba3164189a829",
+  "evidence": [
+    "acceptance/undertaking-survey/README.md",
+    "acceptance/undertaking-survey/release/ce9aaf07/undertaking.gbc",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/qualification.json",
+    "acceptance/undertaking-survey/film/README.md",
+    "acceptance/undertaking-survey/film/ce9aaf07/the-surveyors.mp4",
+    "acceptance/undertaking-survey/film/ce9aaf07/the-surveyors.json",
+    "acceptance/undertaking-survey/film/ce9aaf07/colour-check.json"
+  ],
+  "observations": [
+    "Silent edited emulator film covers 24 shots over 59.5 seconds. All 59 original and paced captures match. Decoded all 1,428 frames and checked the centres of the LCD pixels."
+  ],
+  "limits": [
+    "Host, emulator and local browser evidence. Timing and battery retention on physical hardware remain open. The hosted Site was unchanged."
+  ]
+}

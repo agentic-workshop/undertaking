@@ -1,0 +1,37 @@
+{
+  "feature": "ONO-134",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "ce9aaf07",
+  "build": "undertaking-survey@ce9aaf07",
+  "scope": [
+    "ONO-130",
+    "ONO-131",
+    "ONO-132",
+    "ONO-133",
+    "ONO-134",
+    "ONO-135",
+    "ONO-136",
+    "ONO-137"
+  ],
+  "base_build": "undertaking-bell@f942cd2e",
+  "implementation_commit": "6282d85f692f393cb8424041d24c2f5f0945b003",
+  "evidence_commit": "fb4f9d6226fb3cb9cec59e9b113690b7e16caedb",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "html_sha256": "95946c258069ccbc8d7e375caa20b18912e45897027491408fcba3164189a829",
+  "evidence": [
+    "acceptance/undertaking-survey/README.md",
+    "acceptance/undertaking-survey/release/ce9aaf07/undertaking.gbc",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/qualification.json",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/approach/approach.json",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/approach/route/ribbon-C3.png",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/approach/reload/restored-goal.png",
+    "acceptance/undertaking-survey/worker/browser.json"
+  ],
+  "observations": [
+    "The map tacks appear on C3 to C1 and leave the normal plan intact on return. Three separate signatures spend $31 over three shifts. Rent rises to $5, support to three. The far deed survives reload."
+  ],
+  "limits": [
+    "Host, emulator and local browser evidence. Timing and battery retention on physical hardware remain open. The hosted Site was unchanged."
+  ]
+}

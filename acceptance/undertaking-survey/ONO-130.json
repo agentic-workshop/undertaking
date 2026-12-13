@@ -1,0 +1,35 @@
+{
+  "feature": "ONO-130",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "ce9aaf07",
+  "build": "undertaking-survey@ce9aaf07",
+  "scope": [
+    "ONO-130",
+    "ONO-131",
+    "ONO-132",
+    "ONO-133",
+    "ONO-134",
+    "ONO-135",
+    "ONO-136",
+    "ONO-137"
+  ],
+  "base_build": "undertaking-bell@f942cd2e",
+  "implementation_commit": "6282d85f692f393cb8424041d24c2f5f0945b003",
+  "evidence_commit": "fb4f9d6226fb3cb9cec59e9b113690b7e16caedb",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "html_sha256": "95946c258069ccbc8d7e375caa20b18912e45897027491408fcba3164189a829",
+  "evidence": [
+    "acceptance/undertaking-survey/README.md",
+    "acceptance/undertaking-survey/release/ce9aaf07/undertaking.gbc",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/qualification.json",
+    "acceptance/undertaking-survey/release/ce9aaf07/checks/exhaustive.txt",
+    "acceptance/undertaking-survey/stress/ce9aaf07/stress.json"
+  ],
+  "observations": [
+    "Host oracle across 37 maps and 7,030 searches. All 1,342,730 itineraries match including ties and 19 legs."
+  ],
+  "limits": [
+    "Host, emulator and local browser evidence. Timing and battery retention on physical hardware remain open. The hosted Site was unchanged."
+  ]
+}
