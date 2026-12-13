@@ -33,6 +33,7 @@ Depends on: ONO-096
 - mine/src/
 - references/undertaking/
 - acceptance/undertaking-reach/
+- mine/Makefile
 
 ## Acceptance Criteria
 

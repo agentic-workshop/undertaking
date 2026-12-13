@@ -12,7 +12,8 @@ enum Page {
     PG_GOOD, PG_FINANCE, PG_BANK, PG_CLUB, PG_LOANS, PG_NOTEBOOK, PG_PATRON,
     PG_CHAPEL, PG_MOUNT, PG_OATH, PG_CLASH, PG_END, PG_SCORE, PG_RESTART,
     PG_CONFIRM, PG_BAD, PG_NEWS, PG_DEMAND, PG_PATHS, PG_WOKE, PG_ORIGIN, PG_RESTORE,
-    PG_PRIMER, PG_SOCKET, PG_CODEX, PG_TOTAL
+    PG_PRIMER, PG_SOCKET, PG_CODEX, PG_BLOCK, PG_PRECINCT, PG_ADDRESSES,
+    PG_LINK, PG_LINES, PG_TUTOR, PG_RANGE, PG_ROLL, PG_SERVICE, PG_PRIVILEGE, PG_TOTAL
 };
 
 enum Illus {
@@ -20,7 +21,7 @@ enum Illus {
     I_PIT, I_DESK, I_LAB, I_MILL, I_CHAPEL, I_RAIL, I_CROWN, I_PEAK,
     I_PAPER, I_CAVE, I_EXCHANGE, I_DOCK, I_SHORE, I_EXPRESS,
     I_BELL, I_STAG, I_MOTH, I_SEALED, I_USURPED, I_ASCENDED, I_DEVOURED,
-    I_FACE0, I_FACE1, I_FACE2, I_FACE3, I_FACE4, I_FACE5, I_PIPES, I_SOCKET
+    I_FACE0, I_FACE1, I_FACE2, I_FACE3, I_FACE4, I_FACE5, I_PIPES, I_SOCKET, I_ROAD
 };
 
 /* Operations below PG_TOTAL navigate. The middle range is reserved for
@@ -28,8 +29,13 @@ enum Illus {
 enum MenuOp {
     OP_BACK=70, OP_ATLAS, OP_HERE, OP_DESK, OP_ENTER, OP_SOUND, OP_HOME, OP_READ,
     OP_SAVE, OP_LOAD, OP_LEAVE, OP_NEW, OP_ACCEPT, OP_STREET, OP_ADVANCE,
-    OP_TOWN, OP_CODEX, OP_ACTION=128, OP_REVIEW=192
+    OP_TOWN, OP_CODEX, OP_PLAN, OP_LOCATE, OP_TUTOR, OP_STATION, OP_ACTION=128, OP_REVIEW=192
 };
+
+/* The controller distinguishes pages, common commands and orders by
+ * number. An extra page must never turn Back into a forward link. */
+typedef char MenuNumbersFit[(int)PG_TOTAL<=(int)OP_BACK && OP_STATION<OP_ACTION &&
+    OP_ACTION+ACT_SERVICE<OP_REVIEW && OP_REVIEW+ACT_SERVICE<=255 ? 1 : -1];
 
 typedef struct {
     uint8_t page, ref, cursor;
@@ -49,6 +55,7 @@ typedef struct {
     char printed[18][40];
     uint16_t draft, open_cash;
     uint8_t leaf, leaves;
+    uint8_t anchor, overlay;
 } Album;
 
 #ifdef MINE_BANKED_ROM

@@ -23,17 +23,18 @@ def audit(mine):
     directory = load(BUILD/"compiler.json")
     assert directory["manifest_sha256"] == sha256((BUILD/"codex.json").read_bytes()).hexdigest()
     scratch = trail["sizeof_trail"]+2
-    # The model parser stops at the opaque 44-byte House copy, whose
-    # packed size is also checked by campaign/journal_test.c.
-    areas = [("_realm",SIZE["Realm"]+44,"_reading"), ("_reading",scratch,"_album"),
-             ("_album",SIZE["Album"],"_house_video"),("_house",44,None)]
+    # Reach packs the House copy inside sizeof(Realm) and moves the
+    # reader above the live House and guide switch, below the stack.
+    areas = [("_realm",SIZE["Realm"],"_album"), ("_album",SIZE["Album"],"_house_video"),
+             ("_house",SIZE["House"],"_guide_open"), ("_guide_open",1,"_reading"),
+             ("_reading",scratch,None)]
     wram = {}
     for key,size,end in areas:
         address = SYMBOLS[key]
         limit = SYMBOLS[end] if end else int(limits["stack_floor"],16)
         assert address+size <= limit, key
         wram[key] = dict(start=hex(address),bytes=size,free_before_next=limit-address-size)
-    assert scratch <= 64 and SYMBOLS["_reading"] == 0xd3c0
+    assert scratch <= 64 and SYMBOLS["_reading"] == 0xdc40
     assert SYMBOLS["_house_video"] == 0xda40
     assert trail["catalogue"]["leaves"] == directory["leaves"]
     assert trail["catalogue"]["reached"] == directory["records"]

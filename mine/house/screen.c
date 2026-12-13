@@ -3,6 +3,7 @@
 #include "campaign.h"
 #include "score.h"
 #include "controls.h"
+#include "tutorial.h"
 #endif
 #include "face.h"
 #include "hal.h"
@@ -607,13 +608,18 @@ void house_play(void) MINE_BANKED
         v.ready = v.art = v.invalid = 0;
         interleaf();
         campaign_play();
+        guide_open = house.page == H_DEED ? R.tutor[0] : 0;
         campaign_bank(FIELD_BANK,0);
         v.ready = v.art = 0;
         memset(v.line,0,sizeof v.line);
-        if (!house.page) {
-            house_resume_view();
-            return;
-        }
+    }
+    if (guide_open) {
+        if (house.page == H_TUTOR) interleaf();
+        if (tutorial_opening()) previous = hal_pad();
+    }
+    if (!house.page) {
+        house_resume_view();
+        return;
     }
 #endif
     draw();
@@ -627,11 +633,14 @@ void house_play(void) MINE_BANKED
         uint8_t page = house.page, site = house.site, row = house.cursor;
         previous = pad;
         if (pressed) house_act(pressed);
-        if (!house.page) break;
         if (page == H_TOWN && house.page == H_TOWN && ++timer == MINE_FRAMES_PER_TICK) {
             timer=0;
             house_tick();
         }
+#ifdef MINE_CAMPAIGN
+        if (guide_open && page != house.page && tutorial_opening()) previous = hal_pad();
+#endif
+        if (!house.page) break;
         if (page != house.page) draw();
         else if (site != house.site) {
             point();

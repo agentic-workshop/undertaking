@@ -49,12 +49,16 @@ h1 small { display:inline-block; color:var(--gold); margin-left:18px; padding:4p
 }
 .lock:hover,.box:hover { border-color:var(--mint); background:#1b2125 }
 .lock svg { width:16px }
+#find { margin-left:auto; min-width:40px }
 nav { min-height:52px; gap:14px; border-block:1px solid #976c58aa }
-#chapters { display:flex; flex:1; max-width:825px; justify-content:space-between; flex-wrap:wrap; gap:8px 15px }
-#chapters button { font-size:17px; min-height:50px; position:relative; color:var(--paper) }
+#chapters {
+  display:flex; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; gap:21px; scroll-padding-inline:26px;
+  mask-image:linear-gradient(to right,var(--start,#000),#000 28px,#000 calc(100% - 28px),var(--end,#000));
+}
+#chapters button { flex:none; font-size:17px; min-height:50px; position:relative; color:var(--paper); outline-offset:-2px }
 #chapters button[aria-pressed=true],#chapters button:hover { color:var(--mint) }
 #chapters button[aria-pressed=true]::after {
-  content:""; height:2px; background:var(--mint); position:absolute; inset:auto 0 -1px;
+  content:""; height:2px; background:var(--mint); position:absolute; inset:auto 0 0;
   box-shadow:0 0 12px #55d6b9bb
 }
 .control { position:relative; gap:14px; color:var(--gold) }
@@ -91,6 +95,8 @@ figure { width:calc(var(--lcd) + 28px); max-width:100%; margin:auto }
 .label::before { content:""; width:6px; height:6px; background:var(--mint); box-shadow:0 0 9px #64dfb888; transform:rotate(45deg) }
 h2 { color:var(--cream); font-size:clamp(38px,4.3vw,65px); line-height:1; letter-spacing:-.04em; margin:16px 0 15px; text-wrap:balance }
 #caption { font-size:clamp(18px,1.58vw,22px); line-height:1.42; color:var(--paper); max-width:38ch; text-wrap:pretty }
+#prompt { margin-top:15px; border-left:2px solid var(--mint); padding-left:12px; color:var(--cream); font-size:18px }
+#prompt small { display:block; color:var(--mint); margin-bottom:3px }
 .foot { justify-content:start; flex-wrap:wrap; gap:5px 13px; font-size:11px; margin:19px 0; color:#f5c38e }
 .foot span+span { border-left:1px solid #bd836e; padding-left:13px }
 .choices { margin:16px 0; gap:5px; flex-wrap:wrap }
@@ -117,6 +123,22 @@ dialog p { font-size:18px; margin-bottom:24px }
 dialog .actions { justify-content:flex-end }
 #reveal { color:var(--mint) }
 body:has(dialog[open]) { overflow:hidden }
+#finder { width:min(530px,94vw); height:min(650px,88dvh); padding:18px; gap:12px }
+#finder[open] { display:grid; grid-template-rows:auto auto auto minmax(0,1fr) }
+#finder header { padding:0 }
+#finder h2 { margin:0; font-size:31px }
+#finder .box { flex-shrink:0; width:42px; height:42px; padding:0 }
+#query { min-width:0; padding:10px 13px; color:var(--cream); font:18px var(--serif); background:#0f0916; border:1px solid var(--line) }
+#query::placeholder { color:var(--dim) }
+#matches { color:var(--gold) }
+#results { overflow:auto; overscroll-behavior:contain; scrollbar-color:var(--line) #0f0916; scrollbar-width:thin }
+#results button {
+  justify-content:flex-start; width:100%; gap:14px; padding:10px 5px; text-align:left;
+  font-size:19px; line-height:1.16; border-top:1px solid #865f5570; outline-offset:-2px
+}
+#results button:hover,#results button:focus-visible { color:var(--mint); background:#1a2427 }
+#results img { width:60px; height:54px }
+#results small { display:block; color:var(--dim); font-size:11px; margin-top:5px }
 #viewer { max-width:none; max-height:none; width:100%; height:100%; padding:0; border:0; background:#0c0815 }
 #viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
 .tools { background:#1c1324; padding:10px 18px; min-height:62px; gap:8px; border-bottom:1px solid var(--line) }
@@ -153,6 +175,7 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media(max-width:715px){
   main { width:min(94vw,540px) }
+  #find span { display:none }
   article { display:block; padding:20px 0 }
   .story { padding:17px 0 0 }
   .label { font-size:11px }
@@ -175,6 +198,9 @@ body:has(dialog[open]) { overflow:hidden }
   h1 small { padding:0; margin:0; font-size:10px; border:0; letter-spacing:.15em }
   .lock { font-size:10px; letter-spacing:.04em; gap:6px; padding:0 7px }
   header { gap:6px }
+  #finder { padding:12px }
+  #results button { gap:11px; font-size:18px }
+  #results img { width:50px; height:45px }
 }
 @media(min-width:716px) and (max-height:820px){
   header { padding:12px 0 }
@@ -198,6 +224,8 @@ body:has(dialog[open]) { overflow:hidden }
   h1 small { grid-column:1 }
   .choices button { padding-inline:8px }
   .foot { font-size:10px; letter-spacing:.04em }
+  .lock { padding:0 5px }
+  #find { min-width:34px }
 }
 </style>
 
@@ -216,15 +244,16 @@ body:has(dialog[open]) { overflow:hidden }
       <path d="M10 16h3v-2h3v-2h6v2h3v2h3v2h-3v2h-3v2h-6v-2h-3v-2h-3zm4 0v2h3v2h4v-2h3v-2h-3v-2h-4v2z" fill-rule="evenodd"/>
       <path d="M18 14h2v6h-2z" fill="#72ffd5"/>
     </svg>Undertaking <small>Playtest album</small></h1>
+    <button id="find" class="lock" aria-label="Find a plate" title="Find a plate (/)" aria-keyshortcuts="/" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15 22 22"/></svg><span>Find a plate</span></button>
     <button id="lock" class="lock" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path id="clasp" d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Show endings</span></button>
   </header>
   <nav aria-label="Collections">
     <div id="chapters"></div>
-    <label class="control"><select aria-label="Choose collection or playthrough"></select><small id="guide" aria-hidden="true">Browse by seed</small><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg></label>
+    <label class="control"><select aria-label="Choose collection or playthrough"></select><small id="guide" aria-hidden="true">All collections</small><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg></label>
   </nav>
   <article>
     <figure>
-      <button id="open" aria-label="Enlarge screenshot">
+      <button id="open" aria-label="Enlarge screenshot" aria-describedby="title caption" aria-keyshortcuts="F">
         <img id="screen" alt="" width="160" height="144">
       </button>
     </figure>
@@ -233,9 +262,10 @@ body:has(dialog[open]) { overflow:hidden }
         <div class="label" id="marker"></div>
         <h2 id="title"></h2>
         <p id="caption"></p>
+        <p id="prompt" hidden><small>Next</small><span></span></p>
       </div>
       <div class="choices" role="group" aria-label="Frame variants"></div>
-      <div class="foot" id="facts"></div>
+      <div class="foot" id="facts" aria-live="polite" aria-atomic="true"></div>
       <div class="actions">
         <button class="box prev" aria-label="Previous screenshot" title="Previous (←)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#left"/></svg></button>
         <button class="box next" aria-label="Next screenshot" title="Next (→)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
@@ -250,6 +280,15 @@ body:has(dialog[open]) { overflow:hidden }
   </section>
   <footer class="footnote"><span>160 × 144 · Original Game Boy Color captures</span><span class="keys">← → Browse &nbsp; · &nbsp; V Change view &nbsp; · &nbsp; F Enlarge &nbsp; · &nbsp; Esc Close</span></footer>
 </main>
+<dialog id="finder" aria-labelledby="find-heading">
+  <header>
+    <h2 id="find-heading">Find a plate</h2>
+    <button class="box" id="dismiss" aria-label="Close search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </header>
+  <input id="query" type="search" aria-label="Search titles, notes and seeds" aria-controls="results" placeholder="Try baths, rail or 51A7" autocomplete="off" autofocus>
+  <small id="matches" role="status"></small>
+  <div id="results"></div>
+</dialog>
 <dialog id="spoilers" aria-labelledby="notice" aria-describedby="reason">
   <h2 id="notice">Reveal the endings?</h2>
   <p id="reason">The final chapters show what wakes under Mount Orra and how each House fares. Reveal them for this session?</p>
@@ -288,6 +327,7 @@ body:has(dialog[open]) { overflow:hidden }
 const $ = selector => document.querySelector(selector);
 const { sections, afterwords, images } = JSON.parse($('#data').textContent);
 const strip = $('#strip'), select = $('select'), viewer = $('#viewer'), spoilers = $('#spoilers');
+const finder = $('#finder'), query = $('#query'), results = $('#results');
 const choices = $('.choices'), pan = $('#pan');
 const icons = [], groups = sections.filter(s => !s.name.startsWith('Seed '));
 const pad = n => String(n).padStart(2,'0');
@@ -323,13 +363,32 @@ function chapters() {
   });
 }
 
-function show(n) {
+function centre(row, selected) {
+  row.scrollLeft += selected.getBoundingClientRect().left - row.getBoundingClientRect().left
+    - (row.clientWidth - selected.offsetWidth) / 2;
+}
+
+function chapterEdges() {
+  const row = $('#chapters');
+  row.style.setProperty('--start', row.scrollLeft > 1 ? 'transparent' : '#000');
+  row.style.setProperty('--end', row.scrollLeft + row.clientWidth + 1 < row.scrollWidth ? 'transparent' : '#000');
+}
+$('#chapters').onscroll = chapterEdges;
+
+function centreChapter() {
+  const active = $('#chapters [aria-pressed=true]');
+  if (active) centre($('#chapters'), active);
+  chapterEdges();
+}
+
+function show(n, first = 0) {
   chapter = n;
   plates = sections[n].plates.filter(p => unlocked || !p.secret);
   $('#section').textContent = sections[n].name;
   for (const item of icons) item.button.setAttribute('aria-pressed', item.n === n);
   select.value = n;
   select.classList.toggle('route', !groups.includes(sections[n]));
+  centreChapter();
   strip.replaceChildren();
   plates.forEach((plate, number) => {
     const button = document.createElement('button');
@@ -337,12 +396,13 @@ function show(n) {
     thumb.alt = '';
     thumb.src = imageURL(plate.shots[0]);
     button.title = plate.title;
+    button.tabIndex = -1;
     button.setAttribute('aria-label', pad(number+1) + ' · ' + plate.title);
     button.append(thumb);
     button.onclick = () => go(number);
     strip.append(button);
   });
-  go(0);
+  go(first);
 }
 
 function go(number) {
@@ -354,10 +414,16 @@ function go(number) {
   $('#marker').textContent = 'Plate ' + pad(page + 1) + ' · ' + sections[chapter].name;
   $('#title').textContent = plate.title;
   $('#caption').textContent = plate.caption;
-  strip.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  $('#prompt').hidden = !plate.prompt;
+  $('#prompt span').textContent = plate.prompt || '';
+  const previous = strip.querySelector('[aria-current]');
+  if (previous) {
+    previous.tabIndex = -1;
+    previous.removeAttribute('aria-current');
+  }
+  selected.tabIndex = 0;
   selected.setAttribute('aria-current', 'true');
-  strip.scrollLeft += selected.getBoundingClientRect().left - strip.getBoundingClientRect().left
-    - (strip.clientWidth - selected.offsetWidth) / 2;
+  centre(strip, selected);
   choices.replaceChildren();
   $('#cycle').hidden = choices.hidden = plate.shots.length === 1;
   if (!choices.hidden) plate.shots.forEach((shot,n) => {
@@ -373,6 +439,7 @@ function choose(n) {
   variant = n;
   const plate = plates[page];
   const shot = plate.shots[n];
+  const seed = shot.seed || plate.seed;
   const label = [plate.title, shot.label].filter(Boolean).join(' · ');
   const url = imageURL(shot);
   [...choices.children].forEach((el,i) => el.setAttribute('aria-pressed',i === n));
@@ -381,7 +448,7 @@ function choose(n) {
     img.src = url;
     img.alt = label + ' game screenshot';
   }
-  const details = [plate.seed && 'Seed ' + plate.seed, plate.detail || (shot.shift > 0 && 'Shift ' + shot.shift),
+  const details = [seed && 'Seed ' + seed, plate.detail || (shot.shift > 0 && 'Shift ' + shot.shift),
     shot.frame && 'Frame ' + shot.frame];
   $('#facts').replaceChildren(...details.filter(Boolean).map(text => {
     const span = document.createElement('span');
@@ -390,10 +457,90 @@ function choose(n) {
   }));
   for (const link of document.querySelectorAll('.download')) {
     link.href = url;
-    link.download = ['Undertaking', plate.seed, shot.name, shot.label && shot.label.split(' ')[0]]
+    link.download = ['Undertaking', seed, shot.name, !shot.seed && shot.label && shot.label.split(' ')[0]]
       .filter(Boolean).join('-') + '.png';
   }
 }
+
+// Search the same public plates as the strip. A photograph can appear in
+// several collections, so prefer its home collection over a highlights reel.
+function search() {
+  const clean = text => text.toLowerCase().replace(/[’']/g,'').trim();
+  const terms = clean(query.value).split(/\s+/).filter(Boolean);
+  const hits = new Map();
+  sections.forEach((section, n) => {
+    const visible = section.plates.filter(p => unlocked || !p.secret);
+    if (!terms.length) {
+      if (visible.length) hits.set(n, { n, index:0, plate:visible[0], view:0, title:section.name,
+        hint:visible.length + (visible.length === 1 ? ' plate' : ' plates') });
+      return;
+    }
+    visible.forEach((plate, index) => {
+      const heading = clean(plate.title);
+      const text = clean([plate.title, plate.caption, plate.prompt, plate.detail, section.name,
+        plate.seed && 'Seed ' + plate.seed].join(' '));
+      const view = plate.shots.findIndex(shot => {
+        const line = text + ' ' + clean(shot.seed ? 'Seed ' + shot.seed : shot.label || '');
+        return terms.every(term => line.includes(term));
+      });
+      if (view < 0) return;
+      const key = [plate.seed, plate.title, plate.shots[0].image].join('|');
+      const curated = section === finale || ['Highlights','Survey to empire'].includes(section.name);
+      if (hits.has(key) && curated) return;
+      const seed = section.name.startsWith('Seed ') ? '' : plate.seed;
+      const hint = [section.name, plate.shots[view].label, seed].filter(Boolean).join(' · ');
+      hits.set(key, {n, index, plate, view, title:plate.title, hint,
+        rank:terms.filter(term => heading.includes(term)).length});
+    });
+  });
+  const label = terms.length ? 'plate' : 'collection';
+  $('#matches').textContent = hits.size ? hits.size + ' ' + label + (hits.size === 1 ? '' : 's')
+    : 'No matches. Try a shorter phrase.';
+  results.replaceChildren();
+  const rows = [...hits.values()];
+  if (terms.length) rows.sort((a,b) => b.rank - a.rank);
+  for (const {n,index,plate,view,title,hint} of rows) {
+    const button = document.createElement('button');
+    const thumb = new Image();
+    thumb.alt = '';
+    thumb.src = imageURL(plate.shots[view]);
+    const name = document.createElement('span');
+    const info = document.createElement('small');
+    info.textContent = hint;
+    name.append(title, info);
+    button.append(thumb, name);
+    button.onclick = () => {
+      finder.close();
+      show(n, index);
+      if (view) choose(view);
+      $('#open').focus();
+    };
+    results.append(button);
+  }
+  results.scrollTop = 0;
+}
+$('#find').onclick = () => {
+  query.value = '';
+  search();
+  finder.showModal();
+};
+$('#dismiss').onclick = () => finder.close();
+finder.onclose = () => {
+  if (finder.open) return;
+  query.value = '';
+  results.replaceChildren();
+};
+query.oninput = search;
+finder.onkeydown = event => {
+  const field = event.target === query;
+  if (event.target === $('#dismiss') || event.isComposing) return;
+  if (event.key === 'Escape') finder.close();
+  else if (field && event.key === 'Enter') results.firstElementChild?.click();
+  else if (event.key === 'ArrowDown') (field ? results.firstElementChild : event.target.nextElementSibling || query)?.focus();
+  else if (event.key === 'ArrowUp') (field ? results.lastElementChild : event.target.previousElementSibling || query)?.focus();
+  else return;
+  event.preventDefault();
+};
 
 function zoom(value) {
   scale = Math.max(1, Math.min(16, Math.floor(value || Math.min(pan.clientWidth / 160,pan.clientHeight / 144))));
@@ -411,6 +558,8 @@ function resize() {
   const max = innerWidth <= 715 ? width : width - (innerWidth <= 960 ? 322 : 408);
   const fit = Math.min((max-28) / 160, Math.max(2, (innerHeight - 290) / 144));
   document.documentElement.style.setProperty('--lcd', Math.max(1, Math.floor(fit)) * 160 + 'px');
+  centreChapter();
+  if (strip.children[page]) centre(strip, strip.children[page]);
   if (viewer.open) zoom();
 }
 select.onchange = () => show(Number(select.value));
@@ -428,6 +577,8 @@ function toggleEndings() {
   if (!unlocked) {
     sections.pop();
     groups.pop();
+    results.replaceChildren();
+    query.value = '';
   }
   $('#lock span').textContent = unlocked ? 'Hide endings' : 'Show endings';
   $('#lock').setAttribute('aria-pressed', unlocked);
@@ -440,9 +591,11 @@ $('#cancel').onclick = () => spoilers.close();
 $('#reveal').onclick = () => { spoilers.close(); toggleEndings(); };
 
 addEventListener('keydown', event => {
-  if (spoilers.open || event.altKey || event.ctrlKey || event.metaKey || event.target === select) return;
+  if (finder.open || spoilers.open || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target === select && event.key !== '/') return;
   const focusStrip = strip.contains(document.activeElement);
   switch (event.key.toLowerCase()) {
+    case '/': if (viewer.open) return; $('#find').click(); break;
     case 'arrowleft': go(page - 1); break;
     case 'arrowright': go(page + 1); break;
     case 'v': if (!$('#cycle').hidden) $('#cycle').click(); break;

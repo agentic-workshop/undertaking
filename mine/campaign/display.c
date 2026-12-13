@@ -1,6 +1,8 @@
 #include <string.h>
 #include <gb/gb.h>
 #include "album.h"
+#include "atlas.h"
+#include "cityscape.h"
 #include "codex/reader/reader.h"
 #include "codex/specimens/plates.h"
 #include "codex/engraving/engraving.h"
@@ -100,36 +102,11 @@ static void print_line(uint8_t y,uint8_t map)
     hal_zoom_bg_pattern(bank,tile,20,v.line);
 }
 
-static uint8_t hx(uint8_t pos)
-{
-    return 15u+20u*(pos%7u)+10u*((pos/7u)&1u);
-}
-static uint8_t hy(uint8_t pos)
-{
-    return 15u+20u*(pos/7u);
-}
-static uint8_t street_y(uint8_t cell)
-{
-    return cell<3 ? 21 : cell<6 ? 58 : 90;
-}
-static void mark(uint8_t n,uint8_t x,uint8_t y,uint8_t f)
-{
-    hal_sprite(n,x+11u,y+18u,f ? 12u : 11u,f ? 2u : 1u);
-}
-
 void page_point(void) MINE_BANKED
 {
-    if (U.page==PG_WORLD || U.page==PG_TOWN) {
-        uint8_t city=U.page==PG_TOWN;
-        uint8_t x=city ? 27u+52u*(U.city%3u) : hx(R.focus);
-        uint8_t y=city ? street_y(U.city) : hy(R.focus);
-        uint8_t r=(city ? 15u : 9u)+((U.frame>>5)&1u);
-        hal_sprite(0,x+8u-r,y+16u-r,0,0);
-        hal_sprite(1,x+r,y+16u-r,0,0x20);
-        hal_sprite(2,x+8u-r,y+8u+r,0,0x40);
-        hal_sprite(3,x+r,y+8u+r,0,0x60);
-        if (!city) hal_sprite(4,hx(R.home)+4u,hy(R.home)+1u+((U.frame>>4)&1u),10u,0u);
-    } else if (U.choices) hal_sprite(0,11u,16u+8u*U.row[U.cursor],1u,0u);
+    if (U.page==PG_WORLD) atlas_point();
+    else if (U.page==PG_TOWN) cityscape_point();
+    else if (U.choices) hal_sprite(0,11u,16u+8u*U.row[U.cursor],1u,0u);
     else hal_hide_sprite(0);
     if (U.art==I_PIPES)
         works_mark(0,U.ref,(R.research<1u ? 32u : 0u)|(R.research<2u ? 64u : 0u),U.frame);
@@ -139,29 +116,16 @@ void page_point(void) MINE_BANKED
     }
 }
 
-static void flags(void)
-{
-    if (U.page==PG_WORLD) {
-        for (uint8_t i=0;i<DISTRICT;++i) {
-            if (R.site[i].owned) mark(5u+i,hx(R.posts[i]),hy(R.posts[i]),R.site[i].known.fault);
-        }
-    }
-    if (U.page==PG_TOWN) {
-        for (uint8_t i=0;i<9;++i) {
-            uint8_t id=campaign_street(i)+DISTRICT;
-            if (id<TITLES && R.site[id].owned)
-                mark(5u+i,32u+52u*(i%3u),street_y(i)+4u,R.site[id].known.fault);
-        }
-    }
-}
-
 void passage_start(uint8_t type) MINE_BANKED
 {
     const char *label=U.line[5];
     if (type==TO_FILE) label="Signing";
     else if (type==FROM_FILE) label="Reopening";
     uint8_t width=measure(label);
-    if (width>80u) { label="Night mail"; width=measure(label); }
+    if (width>80u) {
+        label=type==BY_ROAD ? "By coach" : "Night mail";
+        width=measure(label);
+    }
     uint8_t left=(80u-width)>>1;
     memset(v.line,0,160u);
     print(left,label,PAPER);
@@ -173,7 +137,7 @@ void passage_start(uint8_t type) MINE_BANKED
     }
     hal_hold_sprites();
     hal_extra_obj(46u,10u,v.line);
-    passage_picture(type==BY_RAIL);
+    passage_picture(type);
     U.in_transit=1;
     hal_view(0,144,0);
     hal_vsync();
@@ -186,19 +150,21 @@ void page_render(uint8_t partial) MINE_BANKED
      * animation. No loading card for a new price or another shift. */
     uint8_t reader=U.page==PG_CODEX;
     uint8_t changing=reader || U.last_page==PG_CODEX;
-    if (U.in_transit || changing) partial=0;
+    uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN;
+    uint8_t leaving=U.last_page==PG_WORLD || U.last_page==PG_TOWN;
+    if (U.in_transit || changing || U.first==3u) partial=0;
     else if (same && U.page==U.last_page) partial=1;
     if (!partial) {
         /* Hold the previous OAM through the upload. Map flags and the
          * new cursor must never peek through the curtain. */
         hal_hold_sprites();
-        for (uint8_t i=0;i<(changing || U.in_transit || U.last_art==I_PIPES || U.last_art==I_SOCKET ? 40u : 14u);++i) hal_hide_sprite(i);
+        for (uint8_t i=0;i<(map || leaving || changing || U.in_transit || U.last_art==I_PIPES || U.last_art==I_SOCKET ? 40u : 14u);++i) hal_hide_sprite(i);
         if (!U.in_transit) {
             hal_view(0,144,0);
             hal_vsync();
             hal_hold_sprites();
         }
-        if (!U.initialized) {
+        if (!U.initialized || leaving) {
             hal_obj_palette(0,enamel);
             hal_obj_palette(1,signal);
             hal_obj_palette(2,danger);
@@ -208,6 +174,7 @@ void page_render(uint8_t partial) MINE_BANKED
         v.count=v.invalid=U.mask=U.frame=0;
         switch (U.art) {
         case I_NONE: hal_bg_palettes(1u,house_brass); break;
+        case I_MAP: case I_CITY: break;
         case I_BANK: load_director(); break;
         case I_CLUB: load_broker(); break;
         case I_MASTER: load_master(); break;
@@ -218,7 +185,6 @@ void page_render(uint8_t partial) MINE_BANKED
         case I_SOCKET: works_load(1u+U.ref); break;
         default: paint_scene(U.art); break;
         }
-        flags();
         if (reader) {
             if (reading.plate) {
                 codex_load(reading.plate);
@@ -228,6 +194,10 @@ void page_render(uint8_t partial) MINE_BANKED
             }
         }
     }
+    /* The map banks own the 14 rows above the labels. Keep the text
+     * cache below them. A pan changes only the viewport and its legend. */
+    if (U.page==PG_WORLD) atlas_draw(partial);
+    else if (U.page==PG_TOWN) cityscape_draw(partial);
     page_point();
     for (uint8_t y=U.start;y<18;++y) {
         /* Pattern addresses are constant for every row below the banner
@@ -273,7 +243,7 @@ void page_motion(void) MINE_BANKED
     }
     if (U.mark && U.tint<40u) {
         if (!(++U.tint&3u)) page_point();
-    } else if (!(f&15u)) page_point();
+    } else if (!(f&(U.page==PG_WORLD ? 3u : 15u))) page_point();
     ++U.frame;
     page_music();
 }

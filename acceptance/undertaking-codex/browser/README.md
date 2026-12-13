@@ -16,7 +16,7 @@ python3 -B "$checks/gallery_test.py" --manifest "$build/codex.json" \
   --public "$book/public" --gallery "$book/Field-Codex.html" --out "$book/gallery"
 ```
 
-Open `Field-Codex.html` offline. Use Subjects to browse, or press **/** and try **Empty truck** or **No dividend**. Left and Right turn leaves. Up and Down choose links, Enter follows a link, B retraces a step and C returns to Contents. Press Z to toggle native size. Save PNG downloads the original 160 × 144 file. The number in the top bar counts the whole book. The numbered tabs beside each title count only that entry.
+Open `Field-Codex.html` offline. Use Subjects to browse, or press **/** and try **Empty truck**, **No dividend**, **Resume tips**, **Buy a block** or **Plot a line**. Left and Right turn leaves. Up and Down choose links, Enter follows a link, B retraces a step and C returns to Contents. Press Z to toggle native size. Save PNG downloads the original 160 × 144 file. The number in the top bar counts the whole book. The numbered tabs beside each title count only that entry.
 
 The packer reads each canonical public leaf once. It checks the capture index, recorded SHA-256 and PNG dimensions. When available, it also checks the linked coverage and replay reports. It omits alternate disclosure text, journal captures, animation repeats and extra stress frames. The test visits every leaf, verifies the PNG bytes and each labelled destination, checks every alphabetical lookup and exercises keyboard, touch, download and history. It writes `gallery.json` and desktop and phone screenshots.
 
@@ -34,9 +34,13 @@ The test verifies the embedded ROM byte for byte, then drives keyboard, touch, a
 
 Both checks supply the standalone HTML to a fresh, offline Chromium origin in memory. They require no server or network. This does not test a physical gamepad, a handheld or the host’s local-file policy.
 
-## Carry a save through the two players
+## Carry a save into the Reach
 
-Use the packed previous player from the d000a433 kit. To reconstruct that exact HTML without recompiling its ROM, run the following in a clone with the previous playtest in its history.
+Run `make -C mine campaign-qualify` to generate the native lending tapes and invoke the [campaign player test](../../../mine/campaign/player_test.py) with `--all-endings`. It imports a real version 4 Codex journal, resumes the House and signs a new shift. It compares all 8 KiB with the native cartridge's version 5 result. Keep the original file if you intend to reopen the House on the previous cartridge.
+
+## Historical version 4 exchange
+
+The following test covers the two version 4 players. Run it from the illustrated Codex release checkout. Use the packed previous player from the d000a433 kit. To reconstruct that exact HTML without recompiling its ROM, run the following in a clone with the previous playtest in its history.
 
 ```sh
 old=$(mktemp -d)

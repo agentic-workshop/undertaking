@@ -8,8 +8,7 @@
 #include "codex/reader/reader.h"
 #include "codex/specimens/plates.h"
 
-__at (0xd3c0) Reading reading;
-typedef char BeforeReading[sizeof(Realm)<=0x3c0 ? 1 : -1];
+__at (0xdc40) Reading reading;
 typedef char ReadingFits[sizeof(Reading)<=0x40 ? 1 : -1];
 
 /* A long engraving upload can outlast a quick Back. The reader owns this

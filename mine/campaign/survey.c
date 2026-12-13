@@ -1,8 +1,10 @@
 #include "campaign.h"
+#include "reach.h"
+#include "rail.h"
 #include <string.h>
 
 /* Odd rows are half a hex to the right. A place has an address on the
- * survey. The other 27 pieces can be explored once each. */
+ * inner survey. Each of its 27 other hexes still has a witness. */
 static const uint8_t itinerary[CHARTS][PLACES]={
     {23, 8,12,25,15,17,30, 3},
     {11, 2,26,15,19,17,29,31},
@@ -153,17 +155,19 @@ static uint8_t mag(int8_t a)
 
 uint8_t campaign_distance(uint8_t a,uint8_t b) MINE_BANKED
 {
-    uint8_t y=a/CHART_COLS,v=b/CHART_COLS;
+    if (a>=ATLAS_SIZE || b>=ATLAS_SIZE) return NONE;
+    uint8_t y=reach_y(a),v=reach_y(b);
     int8_t r=(int8_t)y-(int8_t)v;
-    int8_t q=(int8_t)(a%CHART_COLS)-(int8_t)(y/2u)-(int8_t)(b%CHART_COLS)+(int8_t)(v/2u);
+    int8_t q=(int8_t)reach_x(a)-(int8_t)(y/2u)-(int8_t)reach_x(b)+(int8_t)(v/2u);
     return (mag(q)+mag(r)+mag(q+r))>>1;
 }
 
 uint8_t campaign_turns(uint8_t a, uint8_t b) MINE_BANKED
 {
     uint8_t d=campaign_distance(a,b);
+    if (d==NONE) return NONE;
     if (R.site[DEPOT_YARD].owned && R.site[DEPOT_YARD].fault==CLEAR && d>2u) d-=2;
-    return (d+1u)>>1;
+    return rail_trip(a,b,(d+1u)>>1);
 }
 
 uint8_t campaign_delay(uint8_t id) MINE_BANKED
@@ -171,7 +175,7 @@ uint8_t campaign_delay(uint8_t id) MINE_BANKED
     uint8_t place=id>=DISTRICT ? CITY : id;
     uint8_t dist=campaign_distance(R.posts[place],R.home);
     if (!dist && !R.travelling) return 0;
-    uint8_t days=1u+((dist+1u)>>1);
+    uint8_t days=1u+rail_trip(R.posts[place],R.home,(dist+1u)>>1);
     if (R.site[RELAY].owned && R.site[RELAY].fault==CLEAR)
         days=R.site[RELAY].rank>1u ? 1u : days-1u;
     return days ? days : 1;

@@ -25,6 +25,8 @@ from qualify_rom import check_bank_references, read_symbols, zoom_wram_layout, F
 
 ROM = BUILD / "undertaking.gbc"
 CAMPAIGN = 16
+STACK_FLOOR = 0xdc80
+JOURNAL_VERSION = 5
 SYMBOLS = read_symbols(ROM.with_suffix(".noi"))
 digest = intro.digest
 
@@ -32,7 +34,9 @@ digest = intro.digest
 def declarations():
     """Label observed bytes using the same packed SDCC layout."""
     enums, tables = {}, {}
-    size = {"uint8_t": 1, "char": 1, "uint16_t": 2}
+    # The packed House from house/house.h forms the last 44 bytes of the
+    # original journal. The Reach state follows it, with no intervening pad.
+    size = {"uint8_t": 1, "char": 1, "uint16_t": 2, "House": 44}
     for filename in ("campaign.h", "album.h", "primer.h", "socket.h"):
         src = (ROOT / filename).read_text()
         src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
@@ -55,9 +59,6 @@ def declarations():
                 if not decl.strip():
                     continue
                 kind, names = decl.split(None, 1)
-                if kind not in size:
-                    assert kind == "House" and record == "Realm"
-                    break  # opaque tail
                 unit = size[kind]
                 for field in names.strip().split(","):
                     name, *dims = re.findall(r"\w+", field)
@@ -71,12 +72,71 @@ def declarations():
 
 
 E, TABLE, SIZE = declarations()
-PAGES = {n: key[3:] for key, n in E.items() if key.startswith("PG_")}
+# PG_TOTAL is the exclusive upper bound. OP_BACK can use that same
+# value and must not be followed as if it opened a page called TOTAL.
+PAGES = {n: key[3:] for key, n in E.items() if key.startswith("PG_") and n < E["PG_TOTAL"]}
+assert E["OP_BACK"] not in PAGES
+
+
+def chart():
+    """Keep the historical 7 × 5 witnesses at their original journal IDs."""
+    cols, rows = E["ATLAS_COLS"], E["ATLAS_ROWS"]
+    w, h = E["CHART_COLS"], E["CHART_ROWS"]
+    x0, y0 = (cols-w)//2, (rows-h)//2
+    inset = [(x+x0,y+y0) for y in range(h) for x in range(w)]
+    outer = [(x,y) for y in range(rows) for x in range(cols) if (x,y) not in inset]
+    assert len(inset) == E["HEXES"] and len(inset) + len(outer) == E["ATLAS_SIZE"]
+    return tuple(inset+outer)
+
+
+ATLAS = chart()
+
+
+def distance(start, end):
+    """Reference axial distance on the odd-row survey."""
+    x,y = ATLAS[start]
+    u,v = ATLAS[end]
+    q,r = x - y//2 - u + v//2, y - v
+    return max(abs(q), abs(r), abs(q+r))
+
+
+def journal_records(ram):
+    """Identify written payloads and headers independently of SRAM power-on fill."""
+    stamps = []
+    for number in (0,1):
+        slot = ram[number*4096:(number+1)*4096]
+        header = slot[4080:4093]
+        if len(slot)!=4096 or header[:3]!=b"UT"+bytes([JOURNAL_VERSION]):
+            continue
+        size = int.from_bytes(header[10:12],"little")
+        stamps.append(dict(number=number, turn=int.from_bytes(header[7:9],"little"), size=size,
+                           sha256=hashlib.sha256(slot[:size]+header).hexdigest()))
+    return stamps
+
+
+def addresses(seed, street):
+    """Predict every office from the deed, independent of the display."""
+    assert sorted(street) == list(range(9)) and street[4] == 4
+    cells = [None] * 9
+    cells[4] = 6 + 5 * E["TOWN_COLS"]
+    for i, ward in enumerate(w for w in street if w < 4):
+        x = 2 + 7*(i&1) + ((seed>>i)&1)
+        y = 2 + 5*(i//2) + ((seed>>(4+i//2))&1)
+        cells[ward] = x + y * E["TOWN_COLS"]
+    offices = [(4+4*((seed>>6)&1),1), (11,4+((seed>>7)&1)),
+               (4+4*((seed>>8)&1),9), (1,4+((seed>>9)&1))]
+    for (x,y), office in zip(offices, (w for w in street if w > 4)):
+        cells[office] = x + y * E["TOWN_COLS"]
+    assert len(set(cells)) == 9 and all(0 <= i < E["TOWN_SIZE"] for i in cells)
+    return cells
 
 
 def inspect():
     data, s = ROM.read_bytes(), SYMBOLS
-    assert len(data) == 32768 << data[0x148] == 64 * 16384 <= 4 * 1024**2
+    banks, trailing = divmod(len(data), 16384)
+    assert not trailing and len(data) == 32768 << data[0x148] <= 4 * 1024**2
+    assert "_reach_node" in s and "_reach_cell" in s
+    assert all(int(k[8:]) < banks for k in s if k.startswith("l__CODE_"))
     assert data[0x143] == 0xc0 and data[0x147] == 0x1b and data[0x149] == 2
     assert data[0x14d] == (-sum(data[0x134:0x14d]) - 25) % 256
     assert int.from_bytes(data[0x14e:0x150], "big") == (sum(data)-sum(data[0x14e:0x150])) % 65536
@@ -89,7 +149,7 @@ def inspect():
     changes = [i for i, (a,b) in enumerate(zip(data, alt)) if a != b]
     assert set(changes) <= {0x147, 0x149, 0x14d, 0x14e, 0x14f}
     used = [max(s["s__"+key]+s["l__"+key] for key in FIXED_SECTIONS)]
-    for bank in range(1, 64):
+    for bank in range(1, banks):
         key = f"__CODE_{bank}"
         length = s.get("l"+key, 0)
         if length:
@@ -99,7 +159,10 @@ def inspect():
     assert s["_mine_zoom_cache_ceiling"] <= s["_house_video"] == 0xda40
     assert s["_house"] == 0xdc10
     assert s["_realm"] == 0xd000 and s["_dormant"] == 0xd400 and s["_album"] == 0xd400
-    assert SIZE["Realm"] + 44 <= 960 and SIZE["Album"] <= 0x640
+    assert s["_reading"] == 0xdc40 and s["_reading"] + 64 <= STACK_FLOOR
+    assert TABLE["Realm"]["copy"] == (868,44) and TABLE["Realm"]["rail"][0] == 912
+    assert s["_realm"] + SIZE["Realm"] <= s["_album"]
+    assert s["_album"] + SIZE["Album"] <= s["_house_video"]
     objects = [MINE / name for name in re.findall(r"^(build/campaign/\S+\.o)\s+",
                                                   ROM.with_suffix(".map").read_text(), re.M)]
     assert len(objects) >= 60
@@ -115,8 +178,8 @@ def inspect():
                 rom_bytes=len(data), header="CGB only, MBC5 + RAM + battery", sram_bytes=8192,
                 volatile_sha256=digest(alternate), header_change_offsets=changes,
                 bank_bytes=used, used_bytes=sum(used), fixed_wram_free=free,
-                camera_cache_bytes=zoom["size"], stack_floor="0xdc40",
-                objects_checked=len(objects), album_bytes=SIZE["Album"],
+                camera_cache_bytes=zoom["size"], stack_floor=hex(STACK_FLOOR),
+                objects_checked=len(objects), album_bytes=SIZE["Album"], realm_bytes=SIZE["Realm"],
                 cross_bank_call_sites=sum(len(c["assembly_lines"]) for obj in calls.values() for c in obj.values()))
 
 
@@ -132,6 +195,10 @@ class Run(intro.Play):
         self.m = self.p.memory
         symbols = rom.with_suffix(".noi")
         self.s = read_symbols(symbols) if rom != ROM and symbols.exists() else SYMBOLS
+        # The v4 transfer tests also play the old cartridge with its own
+        # symbol table, wrapping maps and nine-cell office index.
+        self.reach = "_reach_cell" in self.s
+        self.stack_floor = STACK_FLOOR if self.reach else 0xdc40
         self.h = self.s["_house"]
         self.v = self.s["_house_video"]
         self.ui = self.s["_ui"]
@@ -189,7 +256,7 @@ class Run(intro.Play):
         for _ in range(frames):
             self.p.tick(1, True, False)
             self.min_sp = min(self.min_sp, self.p.register_file.SP)
-            assert self.min_sp >= 0xdc40
+            assert self.min_sp >= self.stack_floor
             if self.m[0xff70]&7<=2 and self.house(intro.PAGE):
                 assert self.m[0xff40] & 128
                 assert not self.m[self.v+intro.INVALID], (self.page, self.m[self.v+intro.INVALID])
@@ -205,7 +272,8 @@ class Run(intro.Play):
         assert self.m[0xff4a] == 0 and self.m[0xff4b] == 7
         assert self.m[self.v+intro.PATCHES] <= 24
         assert self.u("choices") <= 12 and self.u("cursor") < max(1, self.u("choices"))
-        assert self.r("active") < 3 and self.r("home") < 35
+        assert self.r("active") < E["PITS"]
+        assert self.r("home") < (E["ATLAS_SIZE"] if self.reach else E["HEXES"])
         assert self.r("where") in (*range(8), 255)
         self.pages.add(self.page)
         self.oam()
@@ -214,8 +282,9 @@ class Run(intro.Play):
         oam = self.m[0xfe00:0xfea0]
         counts = [0]*144
         total = 0
-        for y,x in zip(oam[::4], oam[1::4]):
-            if 8<y<160 and 0<x<168:
+        # The LCD accepts an object on Y alone, even when X clips it.
+        for y in oam[::4]:
+            if 8<y<160:
                 total += 1
                 for line in range(max(0, y-16), min(144,y-8)):
                     counts[line] += 1
@@ -334,14 +403,65 @@ class Run(intro.Play):
         self.desk()
         self.pick("OP_HERE")
 
+    def station(self, n):
+        """Project an independent station address from the deed."""
+        if n < E["PLACES"]:
+            return self.r("posts", n)
+        assert self.reach and n < E["STATIONS"]
+        seed = self.r("seed")
+        zone = (5*(n-E["PLACES"]) + ((seed ^ (seed >> 8)) & 255)) % 12
+        draw = ((seed + 29 + 53*zone)*40503) & 65535
+        draw ^= draw >> 7
+        dx, dy = (draw & 255) % 3 + 1, draw >> 8
+        if 4 <= zone < 8:
+            x = dx + (zone & 1)*12
+            y = (4 if zone < 6 else 7) + (dy & 1)
+        else:
+            x = dx + (zone % 4)*4
+            y = (1 if zone < 4 else 9) + dy % 3
+        return ATLAS.index((x,y))
+
+    def overlay(self, gap=0):
+        """Press A+B on a map. Positive gaps press A first, negative press B."""
+        self.check()
+        page, start = self.page, self.p.frame_count
+        assert self.reach and page in ("WORLD","TOWN") and abs(gap) <= 2
+        before = self.u("overlay")
+        for elapsed in range(abs(gap) + 5):
+            for key, when in (("a",max(-gap,0)), ("b",max(gap,0))):
+                if elapsed == when:
+                    self.buttons.append((self.p.frame_count,key))
+                    self.p.button(key, delay=4)
+            self.advance(1)
+        self.wait(self.settled, 480)
+        self.advance(3)
+        self.check(page)
+        assert self.u("overlay") == 1-before, (page,gap,self.dump())
+        self.timings.setdefault("overlay", []).append(self.p.frame_count-start)
+
     def point(self, want, town=False):
         get = lambda: self.u("city") if town else self.r("focus")
-        w,h = (3,3) if town else (7,5)
-        x,y = get()%w, get()//w
-        for n,d,positive,negative in [(w,want%w-x,"right","left"),(h,want//w-y,"down","up")]:
-            step = d % n
-            for _ in range(min(step,n-step)):
-                self.key(positive if step<=n//2 else negative)
+        page = "TOWN" if town else "WORLD"
+        self.check(page)
+        if self.reach:
+            w,h = (E["TOWN_COLS"],E["TOWN_ROWS"]) if town else (E["ATLAS_COLS"],E["ATLAS_ROWS"])
+        else:
+            w,h = (3,3) if town else (E["CHART_COLS"],E["CHART_ROWS"])
+        def pos(cell):
+            assert 0 <= cell < w*h, (cell,page)
+            return ATLAS[cell] if self.reach and not town else (cell%w, cell//w)
+        here = list(pos(get()))
+        end = pos(want)
+        for i,(n,positive,negative) in enumerate(((w,"right","left"), (h,"down","up"))):
+            step = end[i] - here[i]
+            if not self.reach:
+                step %= n
+                if step > n//2:
+                    step -= n
+            for _ in range(abs(step)):
+                self.key(positive if step>0 else negative, page)
+                here[i] = (here[i] + (1 if step>0 else -1)) % n
+                assert pos(get()) == tuple(here), (want,here,self.dump())
         assert get()==want, (want,self.dump())
 
     def travel(self, place, label=None, hex_id=None):
@@ -351,34 +471,49 @@ class Run(intro.Play):
         assert self.r("focus")==self.r("home")
         self.point(goal)
         if label:
+            if self.reach:
+                # Snapshot midway through the 32-poll pulse. Exactly at the
+                # changeover two LCD cores can latch different cursor radii.
+                # Wait on the open map, retaining every input and video frame.
+                self.wait(lambda: 8 <= self.u("frame") % 32 <= 24, 32)
+                self.check("WORLD")
+                assert self.r("focus") == goal
             self.capture(label)
         self.key("a","RIDE")
         before = self.r("turn")
+        d = distance(self.r("home"), goal)
         self.act("TRAVEL",goal)
         assert self.r("where")==place and self.r("home")==goal
-        assert 1<=self.r("turn")-before<=4
+        assert 1 <= self.r("turn")-before <= (d+1)//2
+
+    def address(self, n):
+        street = [self.r("street",i) for i in range(9)]
+        if self.reach:
+            return addresses(self.r("seed"),street)[n]
+        assert sorted(street)==list(range(9)) and street[4]==4
+        return street.index(n)
 
     def district(self, n):
         assert self.r("where")==5
         if self.page!="TOWN":
             self.here()
-        cells = [self.r("street",i) for i in range(9)]
-        assert sorted(cells)==list(range(9)) and cells[4]==4
-        cell = cells.index(n)
-        self.point(cell, True)
+        self.point(self.address(n), True)
         self.key("a","WARD" if n<4 else ["MARKET","COUNCIL","LAB","BANK","CLUB"][n-4])
         assert self.u("ref")==n
 
     def stop(self):
         save = io.BytesIO()
         result = dict(frames=self.p.frame_count, min_sp=hex(self.min_sp),
-                      sampled_stack_margin=self.min_sp-0xdc40, sampled_sprites=self.objects,
+                      sampled_stack_margin=self.min_sp-self.stack_floor, sampled_sprites=self.objects,
                       sampled_sprites_per_line=self.scanline, pages=sorted(self.pages),
                       pad=self.buttons, hold_frames=4, actions=self.events, captures=self.captures,
                       timings={k:dict(count=len(v),median=statistics.median(v),worst=max(v))
                                for k,v in self.timings.items()})
         self.p.stop(save=True, ram_file=save)
-        return result, save.getvalue()
+        battery = save.getvalue()
+        if self.reach:
+            result["journal_records"] = journal_records(battery)
+        return result, battery
 
     def pick_seed(self, seed):
         self.check("ORIGIN")

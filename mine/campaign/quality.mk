@@ -14,10 +14,32 @@ $(COUT)/settlement-test: campaign/settlement_test.c $(C_HOST) $(C_HEADERS) $(C_T
 	@mkdir -p $(@D)
 	$(HOST_CC) $(C_TEST_FLAGS) campaign/settlement_test.c $(C_HOST) -o "$@"
 
-campaign-host: $(COUT)/test $(COUT)/layout $(COUT)/journal-test $(COUT)/balance $(COUT)/settlement-test
+$(COUT)/streets-test: campaign/streets_test.c campaign/blocks.c $(C_HOST) $(C_HEADERS) $(COUT)/face.h $(C_TRACK) campaign/quality.mk campaign/type.h
+	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) campaign/streets_test.c campaign/blocks.c $(C_HOST) -o "$@"
+
+$(COUT)/rail-test: campaign/rail_test.c campaign/lines.c $(C_HOST) $(C_HEADERS) $(COUT)/face.h $(C_TRACK) campaign/quality.mk campaign/type.h
+	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) campaign/rail_test.c campaign/lines.c $(C_HOST) -o "$@"
+
+ATLAS_TEST := ../acceptance/undertaking-reach/atlas/atlas_test.c
+$(COUT)/atlas-test: $(ATLAS_TEST) campaign/atlas.c campaign/atlas_plates.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk $(COUT)/atlas_ink.inc campaign/atlas.h campaign/cityscape.h
+	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) $(ATLAS_TEST) campaign/atlas.c campaign/atlas_plates.c $(C_HOST) -o "$@"
+
+$(COUT)/privileges-test: campaign/privileges_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/type.h campaign/socket.h
+	@mkdir -p $(@D)
+	$(HOST_CC) $(C_TEST_FLAGS) campaign/privileges_test.c $(C_HOST) -o "$@"
+
+$(COUT)/reach-test: campaign/reach_test.c campaign/range.c $(C_HOST) $(C_HEADERS) $(COUT)/face.h $(C_TRACK) campaign/quality.mk campaign/type.h
+	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) campaign/reach_test.c campaign/range.c $(C_HOST) -o "$@"
+
+campaign-host: $(COUT)/atlas-test $(COUT)/privileges-test $(COUT)/rail-test $(COUT)/reach-test $(COUT)/streets-test $(COUT)/test $(COUT)/layout $(COUT)/journal-test $(COUT)/balance $(COUT)/settlement-test
 	$(COUT)/test
 	$(COUT)/layout
 	$(COUT)/journal-test
+	$(COUT)/streets-test
+	$(COUT)/privileges-test
+	$(COUT)/atlas-test
+	$(COUT)/rail-test --all
+	$(COUT)/reach-test
 	$(COUT)/settlement-test
 	$(COUT)/balance > $(COUT)/balance.json
 	$(COUT)/balance --opening > $(COUT)/opening.json

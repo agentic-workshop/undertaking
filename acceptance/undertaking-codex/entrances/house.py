@@ -17,7 +17,7 @@ from playtest import BUILD, E, ROM, TABLE, digest, intro
 from camera_test import HOUSE_BYTES
 
 sys.path.insert(0, str(ROOT / "acceptance/undertaking-codex/replay"))
-from crawl import Reader
+from crawl import Reader, realm_record
 
 
 def sound_core(*args, **kwargs):
@@ -37,7 +37,7 @@ class House(game.Run):
         for _ in range(frames):
             self.p.tick(1, True, True)
             self.min_sp = min(self.min_sp, self.p.register_file.SP)
-            assert self.min_sp >= 0xdc40 and self.m[0xff40] & 128
+            assert self.min_sp >= self.stack_floor and self.m[0xff40] & 128
             if self.silent:
                 assert not self.m[0xff26] & 128 and not self.p.sound.ndarray.any(), self.p.frame_count
                 self.silent_frames += 1
@@ -66,10 +66,10 @@ def journal(t):
 
 
 def accounts(t):
-    # The reading trail starts at D3C0. The bytes below it include all
+    # Cover all holdings, new routes, town blocks and Quill flags,
     # pending letters, RNG, claims, officers, research and the House copy.
     m, s = t.m, t.s
-    return dict(realm=sha(m[2, 0xd000:0xd3c0]),
+    return dict(realm=sha(realm_record(t)),
                 house=[sha(m[b, t.h:t.h+HOUSE_BYTES]) for b in (1, 2)],
                 engine=sha(m[t.sim:t.ui]),
                 world=sha(m[s["_world_terrain_cells"]:s["_world_surface_buildings"]+20]),
@@ -82,6 +82,7 @@ def card(t):
     n = t.u("depth")
     return dict(page=t.page, ref=t.u("ref"), leaf=t.u("leaf"), cursor=t.u("cursor"),
                 city=t.u("city"), focus=t.r("focus"), choices=t.options(),
+                anchor=t.u("anchor"), overlay=t.u("overlay"),
                 back=list(t.m[2, start:start + n*3]) if n else [],
                 text=t.lines(), review=(t.u("code"), t.u("arg")) if t.page == "CONFIRM" else None)
 
@@ -266,6 +267,7 @@ def compare(t, tag, article, next_pages, back):
             proof = dict(label=tag, route=t.out.name, frame=t.p.frame_count,
                          snapshot=sha(before), page=t.page,
                          leaf=t.u("leaf"), ref=t.u("ref"), cursor=t.u("cursor"), depth=t.u("depth"),
+                         city=t.u("city"), anchor=t.u("anchor"), overlay=t.u("overlay"),
                          state=original, conditions=values, reader=reader, back=back, next=next_pages,
                          return_frames=[a,b], first_lcd=sha(restored.tobytes()),
                          silent_frames=read.silent_frames, audible_on_return=read.audible_frames-audible,
@@ -295,10 +297,25 @@ def early(t, proof):
     proof.append(compare(t, "map", "travel_time", ["RIDE"], "DESK"))
     t.key("a", "RIDE")
     proof.append(compare(t, "train", None, ["TOWN"], "WORLD"))
+    # Reading about a proposed line must preserve both its uncommitted
+    # origin station and its other endpoint under the alternate lens.
+    t.pick("OP_PLAN", E["CITY"], "WORLD")
+    t.point(t.r("home"))
+    t.overlay()
+    assert t.u("anchor") == E["CITY"] and t.u("overlay")
+    proof.append(compare(t, "rail-plan", "rail_petition", ["LINK"], "WORLD"))
+    t.back("WORLD")
+    assert t.u("anchor") == E["NONE"] and t.u("overlay")
+    t.overlay()
+    t.point(destination)
+    t.key("a", "RIDE")
     t.act("TRAVEL", destination)
-    t.point([t.r("street", i) for i in range(9)].index(2), True)
-    assert t.u("city") != 4
+    t.point(t.address(2), True)
+    assert t.u("city") == t.address(2) != t.address(4)
     proof.append(compare(t, "town", "wards", ["WARD"], "WORLD"))
+    t.overlay()
+    proof.append(compare(t, "city-plan", "blocks", ["WARD"], "WORLD"))
+    t.overlay()
     t.district(7)
     focus(t, E["OP_REVIEW"] + E["ACT_CREDIT"], 1)
     proof.append(compare(t, "offer", "bank", ["CONFIRM", "NEWS"], "TOWN"))
@@ -317,7 +334,7 @@ def early(t, proof):
     assert t.r("muted") and not t.m[0xff26] & 128
     t.silent = True
     t.save()
-    assert journal(t)[4080:4083] == b"UT\x04"
+    assert journal(t)[4080:4083] == b"UT" + bytes([game.JOURNAL_VERSION])
     t.desk()
     t.nav("TITLES")
     t.nav("REPORT", 0)
@@ -355,7 +372,7 @@ def qualify(folder):
     t = House(folder / "first")
     try:
         early(t, proof)
-        assert journal(t)[4080:4083] == b"UT\x04"
+        assert journal(t)[4080:4083] == b"UT" + bytes([game.JOURNAL_VERSION])
         signed = journal(t)
     finally:
         tapes["first"], ram = t.stop()
@@ -367,7 +384,7 @@ def qualify(folder):
         assert journal(t) == signed and t.r("muted") and t.r("letters")
         t.desk()
         t.nav("SHIFT")
-        proof.append(compare(t, "v4", None, ["SHIFT"], "DESK"))
+        proof.append(compare(t, f"v{game.JOURNAL_VERSION}", None, ["SHIFT"], "DESK"))
     finally:
         tapes["restored"], _ = t.stop()
     t = House(folder / "temporary", ROM.with_name("undertaking-volatile.gbc"))

@@ -24,7 +24,6 @@ from compare import Native
 ROM = playtest.ROM
 CATALOGUE = ROM.with_name("codex.json")
 HOLD = 4
-TRAIL = 0xD3C0
 APU = ("apu_writes", "power_down", "triggers", "empty_obj_switches")
 COUNTERS = (
     "vram_writes palette_writes direct_oam dma blocked_vram blocked_palette "
@@ -64,6 +63,7 @@ class Route:
         self.s = playtest.read_symbols(rom.with_suffix(".noi"))
         self.ui = self.s["_ui"]
         self.album = self.s["_album"]
+        self.stack_floor = playtest.STACK_FLOOR if "_reach_cell" in self.s else 0xDC40
         self.ids = {r["key"]: r["id"] for r in records}
         self.out.mkdir(parents=True, exist_ok=True)
         self.buttons, self.photos, self.peaks = [], {}, []
@@ -86,7 +86,7 @@ class Route:
         if self.p.screen.image.getcolors(1):
             self.blank.append(self.p.frame_count)
         self.low = min(self.low, self.p.register_file.SP)
-        assert self.low >= 0xDC40
+        assert self.low >= self.stack_floor
         # Sample the entire OAM, including off-edge objects that occupy a slot.
         if self.m[0xFF40] & 2:
             height = 16 if self.m[0xFF40] & 4 else 8
@@ -115,7 +115,8 @@ class Route:
             or self.m[self.album + 6] != 1
         ):
             return None
-        return tuple(self.m[TRAIL : TRAIL + 4])
+        address = self.s["_reading"]
+        return tuple(self.m[address : address + 4])
 
     def press(self, button, target, predicate=None):
         start = self.p.frame_count
@@ -148,7 +149,7 @@ class Route:
             expected = self.records[page]["pages"][leaf]
             assert self.m[self.album + 1 : self.album + 4] == [page, cursor, len(expected["targets"])]
             assert not self.m[self.album + 8], ("invalid", target)
-            assert self.m[TRAIL + 5] == 0, ("held", target)
+            assert self.m[self.s["_reading"] + 5] == 0, ("held", target)
             assert first is not None, ("no visible feedback", target)
             rows = [r["row"] for r in expected["runs"] if r["role"] in ("item", "link")]
             if rows:
@@ -392,6 +393,21 @@ class Route:
         self.jump("travel_time")
         self.shot("train", "TRAIN")
 
+        # Cross the original byte-sized leaf range on both cores. Follow
+        # and retrace a link on the last leaf of a late Reach article.
+        self.press("select", (0, 0, 0, self.state[3] + 1))
+        self.jump("reach")
+        self.jump("freight_orders")
+        page, _, _, depth = self.state
+        last = len(self.records[page]["pages"]) - 1
+        self.press("left", (page, last, 0, depth))
+        self.shot("freight-orders")
+        previous = self.jump("rail_lift")
+        assert previous[1] == last
+        self.shot("lift-line")
+        self.press("b", previous)
+        self.shot("orders-retraced")
+
     def by_name(self):
         # Find the literal symptom, read the dated example and retrace
         # across an article, a long alphabetic index and two directories.
@@ -467,7 +483,7 @@ class Route:
             whole = result["all_frames"] = self.p.stats()
             if self.records:
                 assert whole["active_lcdc"] == whole["empty_obj_switches"], whole
-                assert whole["lowest_sp"] >= 0xDC40 and not whole["active_dma"], whole
+                assert whole["lowest_sp"] >= self.stack_floor and not whole["active_dma"], whole
             for k in ("blocked_vram", "blocked_palette", "blocked_oam", "ram_writes", "clipped"):
                 assert not result["all_frames"][k], result["all_frames"]
         return result

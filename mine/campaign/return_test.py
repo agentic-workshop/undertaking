@@ -107,7 +107,7 @@ def steward(t):
     t.capture("standing-order")
     t.back("WARD")
     t.back("TOWN")
-    assert t.u("city") == order["city"] and t.r("street", order["city"]) == ward
+    assert t.u("city") == order["city"] == t.address(ward)
     t.capture("same-ward")
     return dict(order=order, site=site, officer=officer)
 

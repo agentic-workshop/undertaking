@@ -7,7 +7,7 @@ between boots. No running machine receives a memory write.
 from hashlib import sha256
 from pathlib import Path
 
-from playtest import BUILD, E, ROM, Run, SIZE, digest
+from playtest import BUILD, E, JOURNAL_VERSION, ROM, Run, SIZE, digest
 
 
 VOLATILE = BUILD / "undertaking-volatile.gbc"
@@ -17,8 +17,8 @@ def records(t):
     def bank_hash(bank, address, length):
         return sha256(bytes(t.m[bank, address+i] for i in range(length))).hexdigest()
 
-    # These are the packed v4 records including House (opaque to playtest.py).
-    return {"realm": bank_hash(2, t.s["_realm"], SIZE["Realm"] + 44),
+    # Includes the packed House copy and all the new Reach account fields.
+    return {"realm": bank_hash(2, t.s["_realm"], SIZE["Realm"]),
             "claims": [bank_hash(3+i, t.s["_dormant"], 1721) for i in range(3)]}
 
 
@@ -57,7 +57,7 @@ def battery(folder):
     finally:
         trace, data = t.stop()
     assert len(data) == 8192
-    assert all(data[i:i+3] == b"UT\x04" for i in (4080, 8176))
+    assert all(data[i:i+3] == b"UT" + bytes([JOURNAL_VERSION]) for i in (4080, 8176))
     report = dict(write=trace, records=[first, second],
                   bytes=[int.from_bytes(data[i:i+2], "little") for i in (4090, 8186)])
     for name, expected, shift in [("latest", second, later), ("recovered", first, turn)]:

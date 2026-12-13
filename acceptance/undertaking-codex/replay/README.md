@@ -4,14 +4,16 @@
 
 ## Repeat the walk
 
-Start with a campaign build and its `codex.json`, `face.h` and symbols. Use the Python environment for the campaign tests. The [disclosure test](../veil/disclosure.py) can produce a legal version 4 journal with `awakened(output_folder)`. The optional older journal must also contain a public awakening. Omitting the journals runs the public, timing and title checks.
+Start with a campaign build and its `codex.json`, `face.h` and symbols. Use the Python environment for the campaign tests. The [disclosure test](../veil/disclosure.py) produces a version 5 journal in `deed-1/live/awake.sav`. For the version 4 control, [previous.py](../veil/previous.py) plays the preserved d000a433 cartridge to the same public awakening. Omitting the journals runs the public, timing and title checks.
 
 ```sh
+"$PYTHON" -B acceptance/undertaking-codex/veil/disclosure.py /tmp/book-new
+"$PYTHON" -B acceptance/undertaking-codex/veil/previous.py /tmp/book-old
 "$PYTHON" -B acceptance/undertaking-codex/replay/crawl.py /tmp/book-proof \
-    --crisis /path/to/new/awake.sav --legacy /path/to/old/awake.sav
+    --crisis /tmp/book-new/deed-1/live/awake.sav --legacy /tmp/book-old/awake.sav
 ```
 
-- **smoke** uses all eight buttons. The reader opens at Contents, turns the Freight pages, follows Ore route to Stalled loads, Lift and Steam, backs up, tries Select and B, then uses Start to return to the title. This short tape is suitable for browser comparison.
+- **smoke** uses all eight buttons. The reader opens at Contents, turns the Freight pages, follows Ore route to Stalled loads, Lift and Steam, backs up and tries Select and B. It opens The Reach and follows the link on the last page of Freight orders to Lift a line. Start returns to the title. This short tape is suitable for browser comparison.
 - **boundaries** compares every frame of at least 46 redraws with the old screen, the eight-tile House seal and the destination. It requires them in that order and checks 13 sequences of short, held, repeated and overlapping buttons on a single visit.
 - **public** follows both the subject and name directories. It checks Empty truck, Lift and No dividend by name. The stress route includes a held A, A+B, held paging, repeated Select, wrap in both directions and 24 links between Cart and Drill. It checks the surviving 16 bookmarks. On Ore route it presses B five frames after A and holds through the transfer to require a single return. One distinct B tap can also be remembered during a redraw. A negative control changes a copy of the loaded cart image and requires the reference checker to reject it.
 - **known** and **legacy** load the supplied journal on a fresh boot. Start opens the House journal. The reader checks every conditional body against the revealed variant. The checks include the pre-entry campaign values, economic counters, the return to the selected journal row and the original cartridge save bytes.

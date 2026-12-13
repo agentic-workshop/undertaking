@@ -102,7 +102,16 @@ def package(build, dest):
     release = campaign["rom_sha256"][:8]
     folder = dest/("Chromatic-"+release)
     folder.mkdir(parents=True,exist_ok=True)
-    files["START-HERE.txt"]=readme(release)
+    reach = "capital" in campaign["suites"]
+    if reach:
+        assert {"frontier","saturation","rail","streets","panorama","tutorial","maps"} <= campaign["suites"].keys()
+        offline = json.loads((play/"offline.json").read_text())
+        assert offline["rom_sha256"] == campaign["rom_sha256"] and offline["html_sha256"] == digest(html)
+        assert offline["reach_replays"]["identical_frame"] and not offline["page_errors"] and not offline["external_requests"]
+        guide = ROOT / "acceptance/undertaking-reach/START-HERE.txt"
+        files["START-HERE.txt"] = guide.read_bytes().replace(b"@release@", release.encode("ascii"))
+    else:
+        files["START-HERE.txt"]=readme(release)
     files["SHA256SUMS"]="".join(f"{digest(v)}  {k}\n" for k,v in sorted(files.items())).encode("ascii")
     target=dest/("Undertaking-Chromatic-"+release+".zip")
     for name, data in files.items():
@@ -116,7 +125,7 @@ def package(build, dest):
     else:
         with ZipFile(target,"x") as z:
             for name,data in sorted(files.items()):
-                info=ZipInfo(name, (2026,12,12,0,0,0))
+                info=ZipInfo(name, (2026,12,13 if reach else 12,0,0,0))
                 info.create_system=3
                 info.external_attr=0o100644<<16
                 z.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=9)

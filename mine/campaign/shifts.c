@@ -1,4 +1,7 @@
 #include "campaign.h"
+#include "rail.h"
+#include "streets.h"
+#include "reach.h"
 
 /* Each shift contracts a crew for one run along every equipped route.
  * Stock comes out of the exact cells used by the field simulation. Cargo
@@ -141,6 +144,7 @@ static void gang(uint8_t id)
     uint8_t capacity=3u+h->rank;
     uint8_t (*terrain)[WORLD_W]=id==R.active ? world_terrain_cells : PIT(id).terrain;
     uint8_t duty=(R.site[DEPOT_YARD].owned && !R.site[DEPOT_YARD].fault) ? 2 : 4;
+    if (rail_city(id)) --duty;
     if (s->debt) {
         /* Operating arrears belong to the original service accounts.
          * Reopen under personal command to clear them from freight. */
@@ -247,8 +251,11 @@ uint8_t campaign_next(void) MINE_BANKED
     if (!R.ready || R.ending) return CLOSED;
     ++R.turn;
     campaign_industry();
+    rail_shift();
+    reach_shift();
     campaign_politics();
     campaign_market();
+    street_shift();
     for (uint8_t i=DISTRICT;i<TITLES;++i) campaign_report(i,0);
     campaign_reckoning();
     return OKAY;

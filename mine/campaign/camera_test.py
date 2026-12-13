@@ -568,7 +568,7 @@ class Camera(Run):
                 path.write_text(headers+"\n"+"".join(",".join(map(str,row))+"\n" for row in rows))
                 logs[path.name] = intro.digest(path)
         report = dict(frames=self.frame, inputs=len(pad), holds=len(self.holds), positions=len(self.moves),
-                      sampled_sp_floor=hex(self.min_sp), sampled_stack_margin=self.min_sp-0xdc40,
+                      sampled_sp_floor=hex(self.min_sp), sampled_stack_margin=self.min_sp-self.stack_floor,
                       wram_banks=dict(self.banks), peak=dict(self.high), observations=dict(self.frame_totals),
                       ordinary_min_field_colors=self.low_colors, switches=self.switches,
                       captures=self.captures, logs=logs)

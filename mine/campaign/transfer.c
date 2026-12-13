@@ -11,11 +11,18 @@ static const uint8_t ivory[4]={8,8,8,8};
 static const uint8_t moth[8]={87,88,89,90,91,92,93,94};
 static const uint8_t paper[4]={95,95,95,95};
 
-void passage_picture(uint8_t rail) MINE_BANKED
+void passage_picture(uint8_t type) MINE_BANKED
 {
-    const uint8_t *inks=rail ? passage_train_inks : passage_book_inks;
+    const uint8_t *tiles=passage_book, *inks=passage_book_inks;
+    if (type==BY_RAIL) {
+        tiles=passage_train;
+        inks=passage_train_inks;
+    } else if (type==BY_ROAD) {
+        tiles=passage_coach;
+        inks=passage_coach_inks;
+    }
     for (uint8_t i=0;i<5u;++i) hal_obj_palette(i+3u,passage_palettes+i*4u);
-    hal_extra_obj(16u,30u,rail ? passage_train : passage_book);
+    hal_extra_obj(16u,30u,tiles);
     for (uint8_t i=0;i<30u;++i)
         hal_sprite(i,48u+(i%10u)*8u,68u+(i/10u)*8u,16u+i,inks[i]);
     for (uint8_t i=0;i<10u;++i)

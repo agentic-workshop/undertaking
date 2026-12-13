@@ -1,6 +1,8 @@
 #include "type.h"
 
 #include "country.h"
+#include "reach.h"
+#include "rail.h"
 
 static void charter(uint8_t y,uint8_t p)
 {
@@ -15,36 +17,75 @@ static void charter(uint8_t y,uint8_t p)
     else country_label(y,U.page==PG_RIDE ? U.ref : R.focus);
 }
 
+static void plot(uint8_t n)
+{
+    headline(14,"From   ");
+    reach_name(14,U.anchor);
+    if (n<STATIONS && n!=U.anchor) {
+        uint8_t lift=rail_linked(U.anchor,n);
+        row(15,"To   "); reach_name(15,n);
+        uint8_t cost=rail_price(U.anchor,n);
+        gold(16,lift ? "Lift   +" : "Build   ");
+        money(16,lift ? cost/3u : cost);
+        add(16,"   House "); money(16,R.cash);
+        footer("A Review   B Cancel");
+    } else {
+        row(15,"Select a second station.");
+        gold(16,U.overlay ? "A+B   Inspect terrain" : "A+B   See every station");
+        footer("D-pad   Plot    B Cancel");
+    }
+}
+
 static void atlas(void)
 {
-    uint8_t p=campaign_at(R.focus);
-    art(I_MAP,14,place(p));
-    charter(15,p);
-    if (R.home==R.focus) gold(16,"Here");
+    uint8_t h=R.focus,n=reach_node(h);
+    art(I_MAP,14,"");
+    if (U.anchor<STATIONS) { plot(n); return; }
+    reach_name(14,n);
+    if (h<HEXES) charter(15,n); else reach_sign(15,h);
+    if (R.home==h) gold(16,"Here");
     else {
-        uint8_t t=campaign_turns(R.home,R.focus);
-        gold(16,"Trip   "); num(16,t); add(16,t==1u ? " shift" : " shifts");
+        uint8_t t=campaign_turns(R.home,h);
+        uint8_t train=rail_service(reach_node(R.home),n);
+        gold(16,train && train==t ? (train==1 ? "Direct  " : train==2 ? "Change  " : "Night  ") : "Road  ");
+        num(16,t); add(16,t==1u ? " shift" : " shifts");
     }
     add(16,"    "); money(16,R.cash);
     if (R.crisis) { add(16,"   T"); num(16,R.clock); }
-    footer("A Visit    B Back    Sel House");
+    footer(n<STATIONS ? "A Visit / rail   B Back   Sel House" : "A Visit    B Back    Sel House");
 }
 
 static void ride(void)
 {
-    uint8_t p=campaign_at(U.ref),time=campaign_turns(R.home,U.ref);
-    art(I_EXPRESS,5,place(p));
+    uint8_t h=U.ref,n=reach_node(h),time=campaign_turns(R.home,h);
+    uint8_t train=rail_service(reach_node(R.home),n);
+    art(train && train==time ? I_EXPRESS : I_ROAD,5,"");
+    reach_name(5,n);
     status_line(6);
-    charter(8,p);
-    uint8_t distance=campaign_distance(R.home,U.ref);
-    caption(9,"Distance   ",distance); add(9,distance==1u ? " hex" : " hexes");
-    caption(10,"Travel   ",time); add(10,time>1u ? " shifts" : " shift");
-    caption(11,"Arrival   Shift ",R.turn+time);
-    if (R.crisis && R.clock<=time) gold(12,"You will not survive.");
-    else hint(12,"Every holding keeps working.");
-    order(14,ACT_TRAVEL,U.ref,"Set out");
-    option(15,OP_BACK,0,"Stay here");
-    footer("A Confirm     B Cancel");
+    if (h<HEXES) charter(7,n); else reach_sign(7,h);
+    uint8_t distance=campaign_distance(R.home,h);
+    if (!distance) {
+        gold(8,"Your present location");
+        hint(9,"Choose a calling or plot");
+        hint(10,"a line to another station.");
+        option(12,OP_HERE,0,"Enter");
+    } else {
+        caption(8,"Distance   ",distance); add(8,distance==1u ? " hex   " : " hexes   ");
+        add(8,train && train==time ? "Train" : "Road");
+        caption(9,"Trip   ",time); add(9,time>1u ? " shifts" : " shift");
+        add(9,"    Arrive "); num(9,R.turn+time);
+        if (R.crisis && R.clock<=time) gold(10,"You will not survive.");
+        else if (train && train==time) hint(10,train==1 ? "A through train." : train==2 ? "Change trains once." : "Take the night sleeper.");
+        else hint(10,"Every holding keeps working.");
+        order(12,ACT_TRAVEL,h,"Set out");
+    }
+    if (n<STATIONS) {
+        option(13,OP_PLAN,n,"Plot a line from here");
+        option(14,PG_LINES,n,"Trains & fares");
+        if (n>=PLACES) option(15,PG_SERVICE,n,"The local charter");
+    }
+    option(16,OP_BACK,0,"Return");
+    footer("A Choose   B Cancel");
 }
 
 static void mine(void)

@@ -4,7 +4,7 @@ export const plates=['pit','desk','lab','mill','chapel','rail','crown','peak',
                      'paper','cave','exchange','dock','shore','express'];
 
 export function plate(which){
-  const motif=plates[which];
+  const motif=which===plates.length ? 'road' : plates[which];
   const a=page(5,[
     '2e1938 833556 d35b5c ffb673', // sunset
     '100d20 321d38 5c3453 9b566d', // velvet
@@ -416,6 +416,118 @@ export function plate(which){
       for(let x=57;x<103;x+=4)d(A,x,31);
     }
     skyFlecks();
+    break;
+  }
+  // Post road to Saint Orra. The lamps of the toll house and the
+  // coach are the same green. The driver's seat is conspicuously empty.
+  case 'road': {
+    sunset(99);
+    // A long sawtooth escarpment behind the chimneys.
+    f(6,0,5,30,9,49,6,62,11,74,13,86,16,98,18,124,11,139,17,159,12,159,35,0,35);
+    for(let x=0;x<160;x++){
+      const y=14+Math.round(3*Math.sin(x*.18)+6*Math.sin(x*.028-.7));
+      b(5,x,y+rng(3),x,31);
+      if(rng(3)===1) b(6,x,y+5,x,y+6+rng(5));
+    }
+    for(let x=108;x<154;x+=3){
+      const y=12+rng(9);
+      b(V,x,y,x+4,25);l(V,x-1,y,x+1,y-3,x+4,y);
+      for(let j=y+1;j<22;j+=3)d(rng(3)?6:7,x+1+rng(3),j);
+    }
+    for(const [x,y] of [[118,7],[128,5],[134,10],[142,6]]){
+      b(V,x,y+3,x+3,19);b(5,x-1,y+3,x+4,y+4);
+      f(V,x-1,y+3,x+1,y-3,x+3,y+3);d(7,x+1,y+6);
+      d(6,x+1,y+7);d(6,x+1,y+8);
+    }
+    b(P,0,22,159,32);
+    for(let i=0;i<94;i++){
+      const x=rng(160),y=22+rng(10);b(i%3?L:C,x,y,x+rng(6),y);
+    }
+    for(let x=0;x<160;x+=13){
+      b(K,x,23,x+4,31);b(B,x+1,23,x+1,29);
+      b(V,x-1,20,x+5,22);b(L,x,20,x+4,20);
+      l(K,x+3,24,x+9,26,x+13,24);
+    }
+    b(V,0,31,159,39);b(L,0,29,159,31);b(K,0,36,159,39);
+    for(let i=0;i<120;i++){
+      const x=rng(160),y=29+rng(10);b([P,C,K,B,L][rng(5)],x,y,x+rng(8),y);
+    }
+    // Clumps of wild fennel, stone piers and a gas lamp on the verge.
+    for(const [x,r] of [[-4,4],[4,3],[12,5],[24,3],[139,2],[145,4],[156,5]]){
+      f(K,x-2*r,32,x,27-6*r,x+2*r,32);
+      for(let y=23-4*r;y<=31;y+=2) {
+        const w=Math.max(1,Math.floor((y-22+5*r)*.40));
+        l(K,x-w-1,y+2,x,y-4,x+w,y);d(V,x+w-1,y-2);
+      }
+    }
+    function post(x){
+      b(K,x-2,17,x+1,33);b(K,x-3,28,x+2,35);b(V,x-1,15,x-1,31);
+      b(K,x-4,16,x+3,18);f(K,x-2,16,x-4,8,x+3,8,x+1,16);
+      f(K,x-5,8,x,3,x+4,8);l(K,x,2,x,6);
+      b(Z,x-2,9,x+1,14);b(N,x-1,10,x,14);b(Q,x-1,10,x-1,12);
+      d(Q,x,11);d(N,x+2,17);d(N,x-4,17);
+    }
+    post(35);
+    lock(6,32,8,39,15);
+    // Across the wet causeway, the level pink band picks out all four legs.
+    b(6,87,20,119,28);b(7,87,21,118,22);b(5,87,27,119,28);
+    for(let j=0;j<22;j++){
+      const x=87+rng(30),y=23+rng(7);
+      b(j%3 ? 5 : 7,x,y,x+rng(5),y);
+    }
+    b(L,85,29,123,29);b(P,86,31,121,31);
+    b(V,85,19,91,31);b(C,87,22,87,31);b(V,84,19,91,20);
+    f(6,100,13,109,10,113,8,115,6,117,9,116,12,123,12,123,15,129,17,132,18,132,20,122,19,118,22,105,21);
+    b(7,101,12,108,14);b(7,107,10,110,13);b(7,111,8,114,13);
+    b(7,112,12,120,17);b(6,114,11,117,13);b(6,119,16,121,17);
+    b(7,105,14,114,18);b(5,104,19,111,19);
+    lock(1,104,8,119,15);
+    lock(1,88,16,119,23);
+    // Thin snags and half-buried markers at both ends of the road.
+    l(V,15,28,12,18,17,10,17,2);l(V,16,15,20,12,23,6,26,5);
+    l(K,17,7,13,4,13,2);l(K,134,27,140,19,141,12,138,8,138,4);
+    l(K,140,16,143,12,143,9,147,6);
+    for(const x of [12,136,152]){
+      b(K,x-2,27,x+1,35);b(C,x,28,x,32);d(B,x,28);
+    }
+    // The mail coach, its high luggage rack and pair of steel wheels.
+    o(K,77,33,39,1);
+    b(K,51,11,76,25);b(V,52,13,74,23);b(K,49,11,78,12);
+    b(C,51,10,75,10);b(B,54,10,71,10);b(K,54,7,71,9);
+    b(P,56,7,60,8);b(C,63,6,70,8);d(B,70,6);b(K,67,6,67,8);
+    b(K,53,6,53,11);b(K,72,6,72,11);
+    for(let x=53;x<=71;x+=6){
+      b(K,x,13,x+5,20);b(C,x+1,14,x+4,19);
+      b(B,x+1,14,x+3,17);b(G,x+1,14,x+2,16);
+      if(x===59){d(K,x+3,16);b(V,x+2,17,x+3,19);}
+    }
+    b(C,54,12,73,12);b(B,57,12,64,12);b(B,73,12,73,22);
+    b(K,49,24,83,26);b(B,52,22,73,22);d(G,63,23);b(K,77,19,85,21);
+    b(K,78,16,78,23);l(K,77,21,81,25,84,25);b(G,77,14,78,15);
+    l(K,81,22,92,24,104,22);l(K,84,18,96,19,112,15);
+    for(const [x,r] of [[55,6],[75,5]]){
+      o(K,x,28,r+1);o(B,x,28,r);o(V,x,28,r-1);
+      l(C,x-r,28,x+r,28);l(C,x,28-r,x,28+r);
+      for(let n of [-1,1])l(K,x-3,28+n*3,x+3,28-n*3);
+      o(K,x,28,2);o(G,x,28,1);d(B,x+1,28);
+    }
+    // A high-stepping post horse. The near traces and the off legs
+    // have separate highlights, so the gait still reads at 1x.
+    l(V,96,23,100,28,96,31,97,32);l(V,107,23,110,27,109,32,111,32);
+    f(K,92,22,95,18,103,19,107,17,109,12,112,10,115,12,
+      118,16,116,18,112,16,111,22,107,25,97,25,94,23);
+    l(K,113,12,113,8,115,11);l(K,109,13,108,11,109,10);
+    l(K,97,23,94,27,90,31,92,32);l(K,106,23,113,26,116,30,115,31);
+    l(K,96,19,93,18,89,22,86,22);l(V,94,20,91,23,87,24);
+    l(B,95,19,98,19,100,20);l(C,105,19,110,12,112,11,114,12);
+    l(V,108,19,107,22,104,23,100,23);l(B,103,19,104,24);d(W,114,13);d(B,116,16);
+    l(G,94,21,104,22);l(V,108,24,113,26);d(C,91,31);
+    for(let i=0;i<60;i++){
+      const x=rng(160),y=36+rng(4);
+      l(K,x,y,x-1-rng(3),y-rng(x<38||x>135?10:3));d(P,x,y);
+    }
+    cel(1,()=>{d(Q,35,11);d(N,33,13);d(Z,36,12);d(7,125,16);d(W,77,14)});
+    cel(2,()=>{d(7,132,15);d(6,116,20);b(L,81,32,83,32);d(B,94,30)});
     break;
   }
   default: throw Error(String(motif));

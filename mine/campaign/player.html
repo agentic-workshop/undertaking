@@ -292,12 +292,14 @@ dialog #close {width:42px}
     <button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   </header>
   <h3>First lease</h3>
-  <p>Press <strong>Z</strong> or tap <strong>A</strong> to begin. Choose a seed and sign the deed. The lift breaks at <strong>mine tick 32</strong> whether you stay or ride to Saint Orra. If you ride ahead, wait in the street for the courier.</p>
+  <p>Press <strong>Z</strong> or tap <strong>A</strong> to begin. On a fresh deed, press <strong>B</strong> (X) to turn on Quill’s tutorial, then <strong>A</strong> to sign. With a saved House, choose <strong>New deed with tutorial</strong>.</p>
+  <p>The lift breaks at <strong>mine tick 32</strong> whether you stay or ride to Saint Orra. If you ride ahead, wait in the street for the courier. A or B closes a lesson. Start turns lessons off. Later, open the House Journal and turn right to <strong>Tutorial</strong> to resume or reread them.</p>
   <p>You must <strong>sign a loan</strong> in town. Try <strong>Up</strong> from Pit Station for the Exchange Bank. Ride home, select the broken lift, choose <strong>Repair</strong> and confirm.</p>
   <h3>Cartridge journal</h3>
   <p id="save-status"></p>
   <p>After the opening repair, press <strong>B</strong> in the mine. In the House books, press <strong>Start</strong> and choose <strong>Save to cartridge</strong>.</p>
   <p id="storage"></p>
+  <p>Moving from the illustrated Codex edition? Export its 8 KiB <strong>.sav</strong> first. Import it here, resume the House and save in-game to keep your new streets and railway. Retain the old file for the earlier cartridge.</p>
   <div class="file-actions">
     <button id="export" disabled>Export .sav</button>
     <button id="import">Import .sav</button>
@@ -309,6 +311,11 @@ dialog #close {width:42px}
     <button id="cancel">Cancel</button>
     <button id="replace">Load &amp; restart</button>
   </div>
+  <h3>Saint Orra &amp; the Reach</h3>
+  <p>After the repair, press <strong>B</strong> on the bare mine and choose <strong>Visit Saint Orra</strong>. Start at the Exchange at F7. Its Street directory finds any workshop or public office. Lease a ward, open <strong>Neighbourhood</strong> and claim an adjoining block. Hold two healthy blocks beside one public office and fund a service on either to earn its privilege.</p>
+  <p>Press <strong>A + B</strong> together (Z + X) to fold either map. On the Regional map press <strong>A</strong> on a station, choose <strong>Plot a line</strong>, then select a second station. Check the price before signing. Press <strong>B</strong> twice to cancel from the quote.</p>
+  <p>The House desk lists the <strong>Railway ledger</strong>. Open <strong>Balance sheet</strong> for the Charter register. Look for an enterprise, ride out, file its survey and buy the charter. Link it to Saint Orra to put trains to work.</p>
+  <p>In <strong>Run the works</strong>, press <strong>Left</strong> for <strong>Next train loads</strong>. Compare orders with stock. Suspend a sale in the Charter register to keep a Coil or Tonic for your own workshop.</p>
   <h3>Read Codex</h3>
   <p>Choose <strong>Read Codex</strong> on the title screen or in the House Journal. In the mine, press <strong>Start</strong> and choose <strong>Info / Codex</strong>.</p>
   <p>Use <strong>Up / Down</strong> to choose a row and <strong>Left / Right</strong> to turn pages. <strong>A</strong> follows a link. <strong>B</strong> retraces one step. <strong>Select</strong> goes to Contents and <strong>B</strong> takes you back to your place. <strong>Start</strong> exits the Codex.</p>
@@ -320,7 +327,7 @@ dialog #close {width:42px}
     <dt>Arrows · WASD</dt><dd>Move</dd>
     <dt>Z · J</dt><dd>A / choose</dd>
     <dt>X · K</dt><dd>B / back</dd>
-    <dt>Z + X</dt><dd>Change mine zoom</dd>
+    <dt>Z + X</dt><dd>Mine zoom or map view</dd>
     <dt>Shift</dt><dd>Select</dd>
     <dt>Enter</dt><dd>Start</dd>
     <dt>Escape</dt><dd>Pause or resume the player</dd>
@@ -380,10 +387,10 @@ function journal(bytes){
   const word=(a,i)=>a[i]|(a[i+1]<<8);
   function slot(start){
     const h=bytes.subarray(start+4080,start+4096),size=word(h,10);
-    if(h[0]!==0x55||h[1]!==0x54||h[2]!==version||(h[3]^h[4])!==255||
+    if(h[0]!==0x55||h[1]!==0x54||(h[2]!==version&&h[2]!==4)||(h[3]^h[4])!==255||
        h[9]!==0x7c||!h[12]||h[12]>=8||!size||size>4080) return null;
     const crc=checksum(bytes.subarray(start,start+size),0xffff);
-    if(checksum(h.subarray(7,13),crc^h[3])!==word(h,5))return null;
+    if(checksum(h.subarray(7,13),crc^h[3]^(h[2]===4?0:version))!==word(h,5))return null;
     // journal.c writes the Realm seed as its first little-endian word.
     return {sequence:h[3],turn:word(h,7),seed:word(bytes,start),start};
   }
@@ -496,7 +503,7 @@ $('upload').onchange=async e=>{
     const save=journal(candidate);
     if(!dialog.open || file!==$('upload').files[0])return;
     if(!save){
-      $('transfer').textContent='Choose an 8 KiB Undertaking save from this version. Your current game is unchanged.';
+      $('transfer').textContent='Choose an 8 KiB Undertaking save from version 4 or 5. Your current game is unchanged.';
       return;
     }
     offer(candidate);

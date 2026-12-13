@@ -4,6 +4,7 @@
 #include "ui.h"
 #ifdef MINE_CAMPAIGN
 #include "campaign.h"
+#include "tutorial.h"
 #endif
 
 #ifdef MINE_BANKED_ROM
@@ -74,6 +75,9 @@ void house_reset(void) MINE_BANKED
     copy_ledger(&house.book);
     go(H_DEED);
 #ifdef MINE_CAMPAIGN
+#ifdef MINE_BANKED_ROM
+    guide_open = 0;
+#endif
     campaign_reset();
 #endif
 }
@@ -152,6 +156,9 @@ void house_repaired(void) MINE_BANKED
         house.condition = WORKING;
 #ifdef MINE_CAMPAIGN
         campaign_ready();
+#ifdef MINE_BANKED_ROM
+        if (guide_open) go(H_TUTOR);
+#endif
 #endif
     }
 }

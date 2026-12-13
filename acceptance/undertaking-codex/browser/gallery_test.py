@@ -147,6 +147,11 @@ def moves(tab, out, expected):
     assert download.value.suggested_filename == "ore_route-1.png"
     assert sha(download.value.path().read_bytes()) == expected["ore_route-1.png"]["png"]
     snap("freight.png")
+    for term, topic in (("Resume tips", "guided"), ("Buy a block", "blocks"),
+                        ("Plot a line", "rail_petition"), ("Charter register", "charters"),
+                        ("Freight orders", "freight_orders")):
+        find(term, topic + "-1.png")
+    snap("freight-orders.png")
     find("No dividend", "dividends-1.png")
     tab.locator("#az").click()
     check("ranges-1.png")

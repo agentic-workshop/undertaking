@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Lend on a stale but signed report, then honour two generations of v4 saves."""
+"""Lend on a stale signed report and honour claims across the v4 to v5 migration."""
 import hashlib
 import json
 from pathlib import Path
 
-from playtest import BUILD, E, MINE, ROM, Run, digest, intro
+from playtest import BUILD, E, JOURNAL_VERSION, MINE, ROM, Run, digest, intro
 
 
 CHECKPOINT = MINE.parent / "acceptance/undertaking-campaign/cartridge/undertaking.gbc"
+CODEX = MINE.parent / "acceptance/undertaking-codex/release/49da9ceb/undertaking.gbc"
 REVIEW = E["OP_REVIEW"] + E["ACT_LEND"]
 
 
@@ -188,7 +189,11 @@ def run(folder, rom, action, arg, battery=None):
         assert len(ram) == 8192
         # First save uses slot one. The restored game signs into slot two.
         at = 8176 if battery is not None else 4080
-        assert ram[at:at + 3] == b"UT\x04"
+        version = JOURNAL_VERSION if rom == ROM else 4
+        assert ram[at:at + 3] == b"UT" + bytes([version])
+        if battery is not None:
+            assert ram[:4096] == battery[:4096], "Writing v5 displaced the original record"
+        result["journal_version"] = version
         assert int.from_bytes(ram[at + 7:at + 9], "little") == result["saved"]["turn"]
         path = folder / "journal.sav"
         path.write_bytes(ram)
@@ -200,9 +205,12 @@ def qualify(folder: Path):
     """No prepared fixtures. Each branch starts at boot with its own unmodified SRAM."""
     assert digest(CHECKPOINT) == "0e8d91670c61e73651c4a0a1208bf910c46a9a03ec48a88bb8f4fcb754c7504f"
     assert CHECKPOINT.with_suffix(".noi").is_file()
-    result = dict(rom_sha256=digest(ROM), seed="51A7", journal_version=4)
+    assert digest(CODEX) == "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a"
+    assert CODEX.with_suffix(".noi").is_file()
+    result = dict(rom_sha256=digest(ROM), seed="51A7", journal_version=JOURNAL_VERSION)
     result["current"], current = run(folder / "current", ROM, signing, False)
     result["checkpoint"], original = run(folder / "checkpoint", CHECKPOINT, signing, True)
+    result["codex"], previous = run(folder / "codex", CODEX, signing, False)
     # The later accident uses the first full boiler charge before fitting.
     # On these pad inputs the new pit burns a second $2 charge before B.
     old, new = result["checkpoint"]["opening"], result["current"]["opening"]
@@ -215,12 +223,18 @@ def qualify(folder: Path):
     for key in ("hidden", "saved"):
         expected = original_balances(result["current"][key])
         assert result["checkpoint"][key] == dict(expected, loan_terms=0)
+        assert result["codex"][key] == result["current"][key]
     result["cold"], _ = run(folder / "cold", ROM, renew, result["current"]["saved"], current)
     result["migrated"], renewed = run(folder / "migrated", ROM, renew, result["checkpoint"]["saved"], original)
+    result["upgraded"], signed = run(folder / "upgraded", ROM, renew, result["codex"]["saved"], previous)
     for key in ("paid", "saved"):
         assert original_balances(result["cold"][key]) == result["migrated"][key]
+        assert result["cold"][key] == result["upgraded"][key]
     result["settlement"], _ = run(folder / "settlement", ROM, collect, result["migrated"]["saved"], renewed)
-    for source, target in (("current", "cold"), ("checkpoint", "migrated"), ("migrated", "settlement")):
+    result["rollover"], _ = run(folder / "rollover", ROM, collect, result["upgraded"]["saved"], signed)
+    assert original_balances(result["rollover"]["collected"]) == result["settlement"]["collected"]
+    for source, target in (("current", "cold"), ("checkpoint", "migrated"), ("migrated", "settlement"),
+                           ("codex", "upgraded"), ("upgraded", "rollover")):
         assert result[source]["battery_sha256"] == result[target]["loaded_sha256"]
     return result
 

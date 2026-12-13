@@ -241,25 +241,25 @@ export default [
        'the ledger and pauses time.'], see:['drum','command']}
    ]},
   {key:'regional_map', title:'Regional map', aliases:['Seed','Deed','Map legend'],
-   icon:'REGION', source:'campaign/survey.c', pages:[
+   icon:'REGION', source:'campaign/reach.c', pages:[
      {art:'ATLAS', lines:[
-       'The gold pin marks your stop.',
-       'The D-pad moves four corners',
-       'around a hex. A previews a',
-       'ride or enters your own stop.',
+       'The Reach is 17 hexes wide',
+       'and 13 rows from the ice to',
+       'the salt marsh. Move with',
+       'the D-pad. Read the label.',
        '',
-       'A diamond marks a lease.',
-       'A red ! means trouble in',
-       'the last report.'], see:['travel_time','statements']},
+       'A+B shows the whole chart.',
+       'Press again for a close look.',
+       'A opens a stop or a ticket.'], see:['rail_petition','travel_time']},
      {art:'ATLAS', lines:[
-       'Find three pits, Iron Depot,',
-       'Dove Relay and Saint Orra.',
-       'Ash Chapel and Mount Orra',
-       'complete the eight landmarks.',
+       'Three pits, Depot, Relay,',
+       'Orra, Chapel and mountain',
+       'lie at the heart of the map.',
+       'The other 27 central hexes',
+       'hold leads in nine cases.',
        '',
-       'The other 27 hexes each hold',
-       'a lead. Read the name under',
-       'the map before setting out.'], see:['survey','city_map']},
+       'Twelve outer stations await',
+       'a railway and a charter.'], see:['survey','outlying']},
      {art:'PAPER', lines:[
        'On the deed, Left and Right',
        'pick a digit. Up and Down',
@@ -274,7 +274,7 @@ export default [
    icon:'REGION', source:'campaign/country.c', pages:[
      {art:'SHORE', lines:[
        'Nine cases, three stops each.',
-       'Begin at any wild hex. Read',
+       'Try a central lead. Read',
        'both offers before you act.',
        'Each costs a shift. You get',
        'one choice at each stop.',
@@ -296,16 +296,16 @@ export default [
      {art:'EXPRESS', plate:'TRAIN', lines:[
        'A on a distant hex shows the',
        'arrival shift. B cancels.',
-       'Set out puts you on the train.'], see:['depot','relay']},
+       'Choose Set out to depart.'], see:['depot','relay']},
      {art:'EXPRESS', lines:[
        'The fare is time. Allow one',
        'shift per two hexes. Round up.',
        'Three hexes take two shifts',
-       'by ordinary train. Holdings',
+       'by road. Your holdings',
        'keep working while you ride.',
        '',
        'At your stop, collect the',
-       'mail and a fresh statement.'], see:['regional_map','statements']},
+       'mail and a fresh statement.'], see:['rail_trips','statements']},
      {art:'DESK', lines:[
        'After the drum repair, 64',
        'ticks in command pass one',
@@ -321,7 +321,7 @@ export default [
      {art:'DOCK', lines:[
        'Lease Iron Depot. Keep it',
        'open to save one shift on',
-       'rides over two hexes.',
+       'roads over two hexes.',
        '',
        'Each gang also pays $2 per',
        'load instead of $4. A truck',
@@ -331,10 +331,10 @@ export default [
   {key:'relay', title:'Dove Relay', aliases:['Late post','Mail delay','Telegraph'],
    icon:'RAIL', source:'campaign/survey.c', pages:[
      {art:'RAIL', lines:[
-       'Post takes one shift plus',
+       'By road allow a shift plus',
        'one per two hexes, rounded',
        'up. At four hexes a letter',
-       'takes three shifts to arrive.',
+       'takes three shifts by road.',
        '',
        'Lease Dove Relay. While open,',
        'it cuts one shift. At grade 2',
@@ -350,24 +350,33 @@ export default [
        'incidents.'], see:['authority','escalation']}
    ]},
   {key:'city_map', title:'Saint Orra map', aliases:['City map','Town map','Street plan'],
-   icon:'CITY', source:'campaign/survey.c', pages:[
+   icon:'CITY', source:'campaign/streets.c', pages:[
      {art:'DISTRICT', lines:[
-       'After the first repair, ride',
-       'to Saint Orra. The Exchange',
-       'stands at the centre of nine',
-       'addresses on every deed.',
+       'After the repair, B opens',
+       'the House. Visit Saint Orra',
+       'takes you to the Exchange.',
+       'On every plan it is at F7.',
        '',
-       'Move the corners. Read the',
-       'name. A opens the door.',
-       'No shift passes in the walk.'], see:['exchange','regional_map']},
+       'Use the D-pad to walk. A',
+       'opens a door or inspects a',
+       'block. Walking costs no time.'], see:['exchange','regional_map']},
      {art:'MILL', lines:[
-       'Four workshops ring the',
-       'Exchange with the College,',
-       'Bank, Council and Cinder Club.',
-       'Their doors can change places',
-       'on a new deed.',
+       'The Street directory in the',
+       'Exchange will mark any door.',
+       'Find your workshop there.',
+       'Neighbourhood points to the',
+       'next block you can take.',
        '',
-       'A diamond marks your ward.',
-       'A red ! calls for service.'], see:['wards','posting']}
+       'A+B shows all 143 squares.',
+       'A+B again shows the street.'], see:['wards','blocks']},
+     {art:'DISTRICT', lines:[
+       'A bright line surrounds your',
+       'blocks. A stalled ward keeps',
+       'its ground but loses rents.',
+       'Restore service or win back',
+       'the missing support.',
+       '',
+       'A gold star at an office is',
+       'a privilege worth keeping.'], see:['privileges','support']}
    ]}
 ];

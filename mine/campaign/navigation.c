@@ -2,6 +2,11 @@
 #include "socket.h"
 #include "primer.h"
 #include "transfer.h"
+#include "rail.h"
+#include "reach.h"
+#include "streets.h"
+#include "tutorial.h"
+#include "controls.h"
 #include "hal.h"
 #include "game.h"
 #ifdef MINE_BANKED_ROM
@@ -24,6 +29,10 @@ static void jump(uint8_t page,uint8_t ref)
     U.mark=U.has_bill=0;
     U.page=page;
     U.ref=ref;
+    if (page==PG_WORLD || page==PG_TOWN) {
+        U.anchor=NONE;
+        U.overlay=0;
+    }
     U.cursor=U.leaf=0;
     U.leaves=1;
 }
@@ -43,6 +52,10 @@ static void push(uint8_t page,uint8_t ref)
     Bookmark *b=U.back+U.depth++;
     b->page=U.page;
     b->ref=U.ref;
+    /* Maps have no item reference. Use that byte for the lens and the
+     * unsent railway petition. Numbers 1..20 identify stations. */
+    if (U.page==PG_WORLD || U.page==PG_TOWN)
+        b->ref=(U.overlay<<7)|(U.anchor<STATIONS ? U.anchor+1u : 0u);
     /* Store the cell itself for maps. Lines have at most 12 choices,
      * so the upper nibble is available for the leaf of a ledger. */
     b->cursor=U.page==PG_WORLD ? R.focus : U.page==PG_TOWN ? U.city :
@@ -59,7 +72,7 @@ static void root(uint8_t page,uint8_t ref)
 static void here(void)
 {
     uint8_t p=R.where;
-    if (p==NONE) root(PG_WILD,0);
+    if (p==NONE) root(R.home<HEXES ? PG_WILD : PG_RANGE,R.home);
     else if (p==CITY) root(PG_TOWN,0);
     else if (p==CHAPEL) root(PG_CHAPEL,0);
     else if (p==PEAK) root(PG_MOUNT,0);
@@ -72,10 +85,17 @@ static void back(void)
     if (U.depth) {
         const Bookmark *b=&U.back[--U.depth];
         jump(b->page,b->ref);
-        if (U.page==PG_WORLD) R.focus=b->cursor;
-        else if (U.page==PG_TOWN) U.city=b->cursor;
+        if (U.page==PG_WORLD || U.page==PG_TOWN) {
+            U.ref=0;
+            U.overlay=b->ref>>7;
+            if (U.page==PG_WORLD) {
+                if (b->ref&31u) U.anchor=(b->ref&31u)-1u;
+                R.focus=b->cursor;
+            } else U.city=b->cursor;
+        }
         else { U.cursor=b->cursor&15u; U.leaf=b->cursor>>4; }
     } else if (U.page==PG_RESUME) {
+        U.intro=0;
         push(PG_ORIGIN,0);
     } else if (U.page==PG_END || U.page==PG_CLASH) {
         return;
@@ -94,8 +114,9 @@ static void back(void)
 static uint8_t page_count(void)
 {
     switch (U.page) {
-    case PG_HELP: case PG_BOOK: return 3;
-    case PG_GUIDE: case PG_SHIFT: case PG_REPORT: case PG_TITLES:
+    case PG_LINES: case PG_ROLL: return 4;
+    case PG_HELP: case PG_BOOK: case PG_SHIFT: return 3;
+    case PG_GUIDE: case PG_REPORT: case PG_TITLES:
     case PG_LOANS: case PG_MILL: case PG_OFFICERS: case PG_BAG: return 2;
     case PG_LETTERS: return R.notices>3 ? 2 : 1;
     default: return 1;
@@ -115,6 +136,10 @@ void page_build(void) MINE_BANKED
     case PG_WORLD: case PG_RIDE: case PG_WILD: case PG_LAND:
     case PG_MINE: case PG_WORKS: case PG_UPKEEP: case PG_NOTE:
         page_land(); break;
+    case PG_LINK: case PG_LINES: page_lines(); break;
+    case PG_BLOCK: case PG_PRECINCT: case PG_ADDRESSES: case PG_PRIVILEGE: page_blocks(); break;
+    case PG_TUTOR: page_tutorial(); break;
+    case PG_RANGE: case PG_ROLL: case PG_SERVICE: page_range(); break;
     case PG_TOWN: case PG_WARD: case PG_MILL: case PG_COUNCIL: case PG_VOTES:
     case PG_LAB: case PG_RECIPES: case PG_MARKET: case PG_GOOD:
         page_borough(); break;
@@ -122,7 +147,10 @@ void page_build(void) MINE_BANKED
     case PG_NOTEBOOK: case PG_PATRON: case PG_BAD: case PG_DEMAND:
         page_finance(); break;
     case PG_CONFIRM:
-        if (U.code==ACT_FIT) page_socket(); else page_finance();
+        if (U.code==ACT_FIT) page_socket();
+        else if (U.code==ACT_BLOCK || U.code==ACT_IMPROVE) page_blocks();
+        else if (U.code==ACT_CHARTER || U.code==ACT_SERVICE) page_range();
+        else page_finance();
         break;
     case PG_SOCKET: page_socket(); break;
     case PG_PRIMER: page_primer(); break;
@@ -131,8 +159,11 @@ void page_build(void) MINE_BANKED
         page_conclusion(); break;
     case PG_REPORT: case PG_TITLES: case PG_WATCH: case PG_CALL:
     case PG_OFFICERS: case PG_OFFICER: case PG_POST: case PG_LETTERS:
-    case PG_NEWS:
         page_directory(); break;
+    case PG_NEWS:
+        if (U.ref==ACT_EXPLORE) reach_receipt();
+        else page_directory();
+        break;
     default: page_desk(); break;
     }
     if (U.cursor>=U.choices) U.cursor=0;
@@ -153,7 +184,10 @@ static void fail(uint8_t why)
 
 static void apply(uint8_t code,uint8_t arg)
 {
-    if (code==ACT_TRAVEL) passage_start(BY_RAIL);
+    if (code==ACT_TRAVEL) {
+        uint8_t train=rail_service(reach_node(R.home),reach_node(arg));
+        passage_start(train && train==campaign_turns(R.home,arg) ? BY_RAIL : BY_ROAD);
+    }
     U.open_cash=R.cash;
     U.has_bill=code==ACT_WAIT || code==ACT_WORK;
     uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] : 0;
@@ -165,7 +199,15 @@ static void apply(uint8_t code,uint8_t arg)
     if (R.ending) { root(PG_END,0); page_beep(5); return; }
     page_beep(3);
     switch (code) {
-    case ACT_TRAVEL: here(); break;
+    case ACT_TRAVEL:
+        if (R.where==CITY) U.city=street_address(4);
+        here(); break;
+    case ACT_CONNECT: case ACT_LIFT_LINE:
+        back();
+        U.anchor=NONE;
+        break;
+    case ACT_EXPLORE: push(PG_NEWS,code); break;
+    case ACT_CHARTER: push(PG_SERVICE,arg); break;
     case ACT_MAKE:
         U.mark=R.inventory[GLASS+arg]-before;
         U.tint=0;
@@ -195,6 +237,7 @@ static void select_item(uint8_t op,uint8_t ref)
 {
     if (op<PG_TOTAL) {
         if (op==PG_LETTERS) R.unread=R.letters=0;
+        if (op==PG_ORIGIN) U.intro=R.tutor[0];
         push(op,ref);
         if (op==PG_WORLD) R.focus=R.home;
     } else if (op>=OP_REVIEW) {
@@ -208,6 +251,26 @@ static void select_item(uint8_t op,uint8_t ref)
 #endif
     case OP_ACCEPT: back(); apply(U.code,U.arg); break;
     case OP_BACK: back(); break;
+    case OP_TUTOR: tutorial_option(ref); break;
+    case OP_LOCATE:
+        if (R.where==CITY && ref<TOWN_SIZE) {
+            push(PG_TOWN,0);
+            U.city=ref;
+        }
+        break;
+    case OP_STATION:
+        if (ref<STATIONS) {
+            push(PG_WORLD,0);
+            R.focus=reach_hex(ref);
+        }
+        break;
+    case OP_PLAN:
+        if (ref>=STATIONS) break;
+        if (U.page==PG_RIDE && U.depth && U.back[U.depth-1u].page==PG_WORLD) back();
+        else push(PG_WORLD,0);
+        U.anchor=ref;
+        R.focus=reach_hex(ref);
+        break;
     case OP_ENTER: campaign_detail(R.where); break;
     case OP_DESK: root(PG_DESK,0); break;
     case OP_HERE: here(); break;
@@ -235,17 +298,20 @@ static void select_item(uint8_t op,uint8_t ref)
         U.result=campaign_restore();
         if (U.result) fail(U.result);
         else {
+            U.city=street_address(4);
             U.wake=R.crisis;
             if (R.ending) root(PG_END,0);
             else if (R.route) root(PG_CLASH,0);
             else here();
         }
         break;
-    case OP_LEAVE: push(PG_ORIGIN,0); break;
+    case OP_LEAVE: push(PG_ORIGIN,0); U.intro=ref; break;
     case OP_NEW: {
         uint16_t seed=ref==2 ? U.draft : ref ? R.seed : (uint16_t)(R.seed*25173u+13849u);
+        uint8_t guided=ref==1 ? R.tutor[0] : U.page==PG_ORIGIN && U.intro;
         sim_init(seed);
         ui_init();
+        R.tutor[0]=guided;
         break;
     }
     }
@@ -254,7 +320,7 @@ static void select_item(uint8_t op,uint8_t ref)
 /* A seed assigns an address once. Art, signs and controls share it. */
 uint8_t campaign_street(uint8_t cell) MINE_BANKED
 {
-    return R.street[cell];
+    return street_at(cell);
 }
 
 /* Each bend on the foundry drawing has an explicit neighbour. The
@@ -277,21 +343,35 @@ static void select_map(void)
         if (U.ref>=RAW && R.where==CITY) push(PG_MILL,U.ref-GLASS);
         else push(PG_PRIMER,PR_CINDER+U.ref);
     } else if (U.page==PG_WORLD) {
-        if (R.focus!=R.home) push(PG_RIDE,R.focus);
+        uint8_t node=reach_node(R.focus);
+        if (U.anchor<STATIONS) {
+            uint8_t pair=rail_pair(U.anchor,node);
+            if (pair!=NONE) push(PG_LINK,pair);
+            else page_beep(4);
+        } else if (R.focus!=R.home || node!=NONE) push(PG_RIDE,R.focus);
         else here();
     } else {
         static const uint8_t offices[5]={PG_MARKET,PG_COUNCIL,PG_LAB,PG_BANK,PG_CLUB};
         uint8_t id=campaign_street(U.city);
-        push(id<WARDS ? PG_WARD : offices[id-WARDS],id);
+        if (id==NONE) push(PG_BLOCK,U.city);
+        else push(id<WARDS ? PG_WARD : offices[id-WARDS],id);
     }
 }
 
-static uint8_t steer(uint8_t pos,uint8_t w,uint8_t cells,uint8_t key)
+/* A cartographer stops at the edge of the paper. There is no wrap from
+ * the westernmost estate to its neighbour on the far eastern shore. */
+static uint8_t steer(uint8_t pos,uint8_t city,uint8_t key)
 {
-    if (key&UI_UP) return pos>=w ? pos-w : pos+cells-w;
-    if (key&UI_DOWN) return pos+w<cells ? pos+w : pos+w-cells;
-    if (key&UI_LEFT) return pos%w ? pos-1u : pos+w-1u;
-    return (pos+1u)%w ? pos+1u : pos+1u-w;
+    uint8_t x=city ? pos%TOWN_COLS : reach_x(pos);
+    uint8_t y=city ? pos/TOWN_COLS : reach_y(pos);
+    if (key&UI_UP) {
+        if (y) --y;
+    } else if (key&UI_DOWN) {
+        if (y+1u<(city ? TOWN_ROWS : ATLAS_ROWS)) ++y;
+    } else if (key&UI_LEFT) {
+        if (x) --x;
+    } else if ((key&UI_RIGHT) && x+1u<(city ? TOWN_COLS : ATLAS_COLS)) ++x;
+    return city ? y*TOWN_COLS+x : reach_cell(x,y);
 }
 
 static void draw_lots(void)
@@ -311,6 +391,7 @@ static void survey_key(uint8_t key)
     if (key&UI_A) select_item(OP_NEW,2);
     else if (key&UI_B) {
         if (U.depth) back();
+        else U.intro^=1u;
     } else if (key&UI_START) draw_lots();
     else if (key&UI_SELECT) { U.draft=MINE_DEFAULT_SEED; U.ref=0; }
     else if (key&UI_LEFT) U.ref=(U.ref+3u)&3u;
@@ -328,9 +409,21 @@ void page_key(uint8_t key) MINE_BANKED
     uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN || U.page==PG_RECIPES;
     U.ready=0;
     if (U.page==PG_ORIGIN) { survey_key(key); return; }
+    if ((U.page==PG_WORLD || U.page==PG_TOWN) &&
+        (key&(UI_A|UI_B))==(UI_A|UI_B)) {
+        U.overlay^=1u;
+        U.first=3;
+        page_beep(1);
+        return;
+    }
     if (key&0xf0u) {
         if ((key&UI_B) || !(key&UI_A) || !U.choices || U.opcode[U.cursor]!=OP_SOUND)
             page_beep(key&UI_B ? 2u : 1u);
+        if ((key&UI_B) && U.page==PG_WORLD && U.anchor<STATIONS) {
+            U.anchor=NONE;
+            U.first=3;
+            return;
+        }
         if (key&UI_B) back();
         else if (key&UI_A) {
             if (map) select_map();
@@ -347,9 +440,9 @@ void page_key(uint8_t key) MINE_BANKED
         }
         U.first=1;
     } else if (map) {
-        if (U.page==PG_WORLD) R.focus=steer(R.focus,CHART_COLS,HEXES,key);
+        if (U.page==PG_WORLD) R.focus=steer(R.focus,0,key);
         else if (U.page==PG_RECIPES) U.ref=flow_key(key);
-        else U.city=steer(U.city,3,9,key);
+        else U.city=steer(U.city,1,key);
         U.first=2;
         page_beep(0);
     } else if (U.leaves>1 && (key&(UI_LEFT|UI_RIGHT))) {
@@ -369,7 +462,8 @@ void campaign_play(void) MINE_BANKED
 {
     uint8_t previous=hal_pad(),repeat=14;
     memset(&U,0,sizeof U);
-    U.city=4;
+    U.city=street_address(4);
+    U.anchor=NONE;
     U.wake=R.crisis;
     draw_lots();
     if (!R.ready) root(campaign_slot() ? PG_RESUME : PG_ORIGIN,0);
@@ -384,6 +478,12 @@ void campaign_play(void) MINE_BANKED
     U.first=1;
     while (house.page==H_CAMPAIGN) {
         if (U.first) {
+#ifdef MINE_BANKED_ROM
+            if (R.tutor[0] && U.first==1u && tutorial_house()) {
+                previous=hal_pad();
+                repeat=16;
+            }
+#endif
             page_build();
             page_render(U.first==2);
             U.first=0;
@@ -391,7 +491,12 @@ void campaign_play(void) MINE_BANKED
         U.ready=1;
         hal_vsync();
         page_motion();
-        uint8_t pad=hal_pad(),pressed=pad&(uint8_t)~previous;
+        uint8_t pad=hal_pad();
+#ifdef MINE_BANKED_ROM
+        if ((U.page==PG_WORLD || U.page==PG_TOWN) && (pad&LENS_KEYS))
+            pad=lens_buttons(pad,previous);
+#endif
+        uint8_t pressed=pad&(uint8_t)~previous;
         if ((pad&15u)!=(previous&15u)) repeat=16;
         else if ((pad&15u) && !--repeat) { pressed|=pad&15u; repeat=6; }
         previous=pad;

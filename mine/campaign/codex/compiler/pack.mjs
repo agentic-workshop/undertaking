@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {articles,link,root} from './link.mjs';
 import {icons,specimens} from '../specimens/plates.mjs';
-import {portraits,banners} from '../catalogue/shelf.mjs';
+import {portraits,banners,lanes} from '../catalogue/shelf.mjs';
 import {footer} from '../pages/layout.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -142,7 +142,7 @@ export function emit(records,dest) {
     ...['campaign/codex/specimens','campaign/codex/engraving','campaign/art',
         'campaign/mine','house/art'].flatMap(dir => readdirSync(join(root,dir))
         .filter(f=>/\.(?:mjs|h)$/.test(f)).map(f=>dir+'/'+f)),
-    ...['mine','house','industry','mountain'].map(k=>'campaign/codex/entries/'+k+'/index.mjs'),
+    ...lanes.map(k=>'campaign/codex/entries/'+k+'/index.mjs'),
     ...new Set(records.map(r=>r.source).filter(Boolean))
   ];
   const manifest={

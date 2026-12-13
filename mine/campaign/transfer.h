@@ -4,10 +4,10 @@
 #include "banking.h"
 
 /* Present an acknowledgement during work that outlasts a frame. */
-enum Passage { BY_RAIL=1, TO_FILE, FROM_FILE };
+enum Passage { BY_RAIL=1, TO_FILE, FROM_FILE, BY_ROAD };
 #ifdef MINE_BANKED_ROM
 void passage_start(uint8_t type) MINE_BANKED;
-void passage_picture(uint8_t rail) MINE_BANKED;
+void passage_picture(uint8_t type) MINE_BANKED;
 void passage_end(void) MINE_BANKED;
 void passage_lens(void) MINE_BANKED;
 #else

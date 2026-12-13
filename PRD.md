@@ -22,6 +22,8 @@ Keep the technology tree, basic rules and routes to essential services learnable
 
 **Requested by JC on 13 December 2026.** The street you choose and the shape of your railway should change the fortunes of the House. Saint Orra must be a city in its own right. Give every deed a street plan, districts with rival interests and room for the visible growth of a commercial empire. The player should be able to point at the edge of their influence, identify the next useful block and weigh its purchase against investment elsewhere. Keep core institutions available in every town.
 
+**Playtest rule for ONO-109.** Give the House a reason to choose which two sides of an institution to occupy. Fund a local service on one of those blocks. Healthy frontages earn a civic privilege. The Exchange pays more for finished goods, Council reduces the cost of canvassing, the College subsidises workshop fittings, the Bank reduces election surety and the Club cools Heat. Losing the frontage or moving the service suspends the benefit. The three votes, two mines and Seal remain necessary for office.
+
 Extend the chart beyond the first workings. Let players explore the new sites, quote a line between two stations, build branches and change how passengers, mail and goods travel. A small House can still walk the old roads. The owner of a railway can turn a remote opportunity into a continuing source of value. Keep the work and its effects visible at handheld size.
 
 A guided deed should teach one idea at the point of use, tell the player why it matters and leave a clear next move. Reading should cost neither time nor money. A returning owner can play unguided. For implementation and tests see [the Reach packets](FEATURE_DECOMPOSITION.md#saint-orra-and-the-reach).

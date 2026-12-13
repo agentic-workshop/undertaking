@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "mine/campaign"))
 sys.path.insert(0, str(HERE.parent / "replay"))
-from playtest import BUILD, ROM, ROUTES, Run, digest
+from playtest import BUILD, JOURNAL_VERSION, ROM, ROUTES, Run, digest
 
 # All three journeys have already been tested through the campaign finale.
 # Stop shortly after the public election notice, before the last trial.
@@ -32,7 +32,7 @@ def election(t, journey=JOURNEYS[0], inspect=None):
 
 
 def awakened(folder, journey=JOURNEYS[0], inspect=None, rom=ROM):
-    """A legal version 4 journal for a second, independent cartridge run."""
+    """A signed journal from the selected build for a second, independent cartridge run."""
     t = Run(Path(folder), rom=rom)
     try:
         election(t, journey, inspect)
@@ -40,7 +40,8 @@ def awakened(folder, journey=JOURNEYS[0], inspect=None, rom=ROM):
         t.save()
     finally:
         report, ram = t.stop()
-    assert len(ram) == 8192 and any(ram[n:n+3] == b"UT\x04" for n in (4080, 8176))
+    header = b"UT" + bytes([JOURNAL_VERSION if t.reach else 4])
+    assert len(ram) == 8192 and any(ram[n:n+3] == header for n in (4080, 8176))
     (t.out / "journey.json").write_text(json.dumps(report, indent=2) + "\n")
     (t.out / "awake.sav").write_bytes(ram)
     return ram, turn
@@ -48,7 +49,7 @@ def awakened(folder, journey=JOURNEYS[0], inspect=None, rom=ROM):
 
 def mine_pause(folder, ram, turn, known):
     """Cold load a signed post-election shift, ride to pit 1 and pause."""
-    from crawl import Reader, TRAIL
+    from crawl import Reader, realm_record
     t = Run(folder, ram=ram)
     try:
         t.resume(turn)
@@ -62,7 +63,7 @@ def mine_pause(folder, ram, turn, known):
         r.title = False
         caller = t.p.screen.image.convert("RGB").tobytes()
         before = r.snapshot()
-        realm = bytes(t.m[2, 0xD000:TRAIL])
+        realm = bytes(realm_record(t))
         r.press("a", opening=True)
         for target, expected in known.items():
             key, page = target.split(".")
@@ -80,7 +81,7 @@ def mine_pause(folder, ram, turn, known):
         t.advance(6)
         t.capture("returned")
         assert t.p.screen.image.convert("RGB").tobytes() == caller
-        assert r.snapshot() == before and realm == bytes(t.m[2, 0xD000:TRAIL])
+        assert r.snapshot() == before and realm == bytes(realm_record(t))
     finally:
         report, after = t.stop()
     assert after == ram
@@ -90,7 +91,7 @@ def mine_pause(folder, ram, turn, known):
 
 
 def qualify(folder):
-    from crawl import Reader, TRAIL
+    from crawl import Reader
     folder = Path(folder)
     manifest = BUILD / "codex.json"
     audit = json.loads(check_output(["node", HERE / "guard.mjs", manifest]))

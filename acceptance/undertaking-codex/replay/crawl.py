@@ -15,11 +15,16 @@ from pyboy import PyBoy
 
 PACKET = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKET.parents[1] / "mine/campaign"))
-from playtest import BUILD, E, ROM, Run, digest, intro
+from playtest import BUILD, E, JOURNAL_VERSION, ROM, Run, digest, intro
 from pages_test import WIDTH, FONT, BRASS
 
-TRAIL, ALBUM = 0xD3C0, 0xD400
 MANIFEST = BUILD / "codex.json"
+
+
+def realm_record(t):
+    # Include the entire first KiB when Reading lives above the House.
+    # Earlier ROMs borrowed its final 64 bytes for the navigation trail.
+    return t.m[2, t.s["_realm"]:min(t.s["_album"], t.s["_reading"])]
 
 
 def write(path, data):
@@ -102,6 +107,7 @@ class Reader:
 
     def __init__(self, run, manifest=MANIFEST, known=False, atlas=None):
         self.t, self.known, self.atlas = run, known, atlas
+        self.trail, self.album = run.s["_reading"], run.s["_album"]
         data = manifest if isinstance(manifest, dict) else json.loads(Path(manifest).read_text())
         self.records = data["records"]
         self.ids = {r["key"]: r["id"] for r in self.records}
@@ -134,11 +140,11 @@ class Reader:
 
     def ready(self):
         m = self.t.m
-        return m[0xff70] & 7 == 2 and m[ALBUM] == E["PG_CODEX"] and m[ALBUM+6] == 1
+        return m[0xff70] & 7 == 2 and m[self.album] == E["PG_CODEX"] and m[self.album+6] == 1
 
     def observed(self):
         if self.ready():
-            return tuple(self.t.m[TRAIL:TRAIL+4])
+            return tuple(self.t.m[self.trail:self.trail+4])
         return None
 
     def snapshot(self):
@@ -223,13 +229,13 @@ class Reader:
             if self.observed() == expected:
                 if settled is None:
                     settled = elapsed
-                if elapsed >= max(settled+3, hold+3) and not t.m[TRAIL+5]:
+                if elapsed >= max(settled+3, hold+3) and not t.m[self.trail+5]:
                     break
             else:
                 settled = None
         else:
             raise AssertionError(("reader timeout", frame, button, at, expected, self.observed(),
-                                  t.m[0xff70], t.m[ALBUM:ALBUM+9], t.m[t.ui:t.ui+10]))
+                                  t.m[0xff70], t.m[self.album:self.album+9], t.m[t.ui:t.ui+10]))
         try:
             self.verify()
         except AssertionError:
@@ -258,7 +264,7 @@ class Reader:
             self.guide = (t.u("leaf"), t.u("cursor"))
             assert self.guide[1] == pos
         if not self.title:
-            self.realm = bytes(t.m[2, 0xD000:TRAIL])
+            self.realm = bytes(realm_record(t))
         self.before = self.snapshot()
         self.caller = t.p.screen.image.convert("RGB").tobytes()
         self.at = (0, 0, 0)
@@ -286,7 +292,7 @@ class Reader:
         else:
             t.check("GUIDE")
             assert self.guide == (t.u("leaf"), t.u("cursor"))
-            assert self.realm == bytes(t.m[2, 0xD000:TRAIL])
+            assert self.realm == bytes(realm_record(t))
         assert self.before == self.snapshot(), (self.before, self.snapshot())
         self.moves.append(dict(frame=n, button=button, origin=self.at, dest=None,
                                depth=0, ready=count, elapsed=t.p.frame_count-n))
@@ -424,7 +430,7 @@ class Reader:
                 turned += 1
             if seen:
                 assert seen == (*self.at, len(self.history)), (self.at, seen)
-                if elapsed > hold+3 and not t.m[TRAIL+5]:
+                if elapsed > hold+3 and not t.m[self.trail+5]:
                     break
         else:
             raise AssertionError("held paging did not settle")
@@ -617,7 +623,7 @@ class Boundaries(Reader):
             if now and seen[-1][1] != now:
                 seen.append((elapsed+1, now))
         assert [pos for _, pos in seen] == expected, (name, expected, seen)
-        assert not self.t.m[TRAIL+5], ("button not released", name)
+        assert not self.t.m[self.trail+5], ("button not released", name)
         self.capture(name)
         self.moves.append(dict(frame=frame, button=first, case=name, contacts=packets, states=seen,
                                origin=seen[0][1][:3], dest=self.at, depth=len(self.history), elapsed=80))
@@ -685,6 +691,13 @@ def smoke(reader):
     r.capture("home")
     r.press("b")
     r.capture("retraced")
+    # Make the browser replay cross the old one-byte leaf boundary too.
+    r.seek("freight_orders")
+    r.press("left")
+    assert r.at[1] == len(r.record["pages"]) - 1
+    r.capture("freight-orders")
+    r.choose("rail_lift")
+    r.capture("lift-line")
     r.exit()
     r.t.capture("return")
 
@@ -823,7 +836,8 @@ def qualify(folder: Path, crisis=None, rom=ROM, manifest=MANIFEST, legacy=None, 
             ram = ram[0]
         if not isinstance(ram, bytes):
             ram = Path(ram).read_bytes()
-        assert len(ram) == 8192 and any(ram[j:j+3] == b"UT\x04" for j in (4080, 8176))
+        header = b"UT" + bytes([JOURNAL_VERSION if key == "known" else 4])
+        assert len(ram) == 8192 and any(ram[j:j+3] == header for j in (4080, 8176))
         data[key] = route(folder / key, "known", rom, manifest, atlas, ram)
     write(folder / "coverage.json", data)
     return data

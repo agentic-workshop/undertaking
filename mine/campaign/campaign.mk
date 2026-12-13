@@ -5,14 +5,14 @@ CROM := $(COUT)/undertaking.gbc
 CFLAGS_GAME := -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT)
 CART_BANKS := 64
 C_CORE := $(addprefix src/,fsm.c world.c world_ore.c world_sites.c placement.c sim.c sim_freight.c sim_combat.c sim_research.c)
-C_MODEL := vault journal survey letters shifts estates trade council sleeper country socket
-C_FOLIOS := illustrations folio0 folio1 folio2 folio3 folio4 folio5 folio6 folio7 folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16 \
-    facade0 facade1 facade2 facade3 facade4 facade5 facade6 facade7 facade8
+C_MODEL := vault journal survey letters shifts estates trade council sleeper country socket reach frontier streets rail
+C_FOLIOS := illustrations folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16
 C_BOOK_BANKS := 5 9 12 13 14 17
 C_BOOK := reader trail codex_pages specimens engraving $(addprefix codex_bank,$(C_BOOK_BANKS))
-C_APP := $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
+C_REACH_PAGES := blocks lines range tutorial tutor_pages
+C_APP := $(C_REACH_PAGES) atlas atlas_plates cityscape cityplates $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
-C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h
+C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h campaign/reach.h campaign/streets.h campaign/rail.h campaign/tutorial.h campaign/album.h
 C_BASE := $(patsubst build/obj/%,$(COUT)/obj/%,$(OBJECTS))
 C_OBJECTS := $(filter-out $(COUT)/obj/title.o $(COUT)/obj/title_art.o $(COUT)/obj/book.o,$(C_BASE)) $(COUT)/obj/elevation.o $(COUT)/obj/weather.o $(addprefix $(COUT)/,$(addsuffix .o,story screen $(C_FIRST) $(C_APP) $(C_FOLIOS)))
 C_TRACK := Makefile campaign/campaign.mk
@@ -74,29 +74,12 @@ C_BANK_24 := borough
 C_BANK_25 := finance
 C_BANK_26 := conclusion
 C_BANK_27 := directory
-C_BANK_28 := folio0
-C_BANK_29 := folio1
-C_BANK_30 := folio2
-C_BANK_31 := folio3
-C_BANK_32 := folio4
-C_BANK_33 := folio5
-C_BANK_34 := folio6
-C_BANK_35 := folio7
 C_BANK_36 := folio8
 C_BANK_37 := folio9
 C_BANK_38 := folio10
 C_BANK_43 := folio11
 C_BANK_44 := folio12
 C_BANK_45 := folio13
-C_BANK_46 := facade0
-C_BANK_47 := facade1
-C_BANK_48 := facade2
-C_BANK_49 := facade3
-C_BANK_50 := facade4
-C_BANK_51 := facade5
-C_BANK_52 := facade6
-C_BANK_53 := facade7
-C_BANK_54 := facade8
 C_BANK_55 := folio14
 C_BANK_56 := folio15
 C_BANK_57 := folio16
@@ -105,7 +88,19 @@ C_BANK_61 := works
 C_BANK_62 := socket
 C_BANK_60 := actors specimens
 C_BANK_63 := country
-C_NUMBERS := 59 60 61 62 55 56 57 63 4 43 44 45 46 47 48 49 50 51 52 53 54 28 29 30 31 32 33 34 35 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+C_BANK_28 := streets
+C_BANK_29 := blocks
+C_BANK_30 := cityscape
+C_BANK_31 := cityplates
+C_BANK_32 := rail
+C_BANK_33 := lines
+C_BANK_34 := atlas
+C_BANK_35 := atlas_plates
+C_BANK_46 := tutorial
+C_BANK_47 := tutor_pages
+C_BANK_48 := reach frontier
+C_BANK_49 := range
+C_NUMBERS := 28 29 30 31 32 33 34 35 46 47 48 49 59 60 61 62 55 56 57 63 4 43 44 45 36 37 38  8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 $(foreach n,$(C_NUMBERS),$(eval $(addprefix $(COUT)/,$(addsuffix .o,$(C_BANK_$(n)))): BANK_FLAGS := -Wf-bo$(n)))
 # The reader materialises only the selected page in the existing Album.
 # Its six text banks fit in the gaps next to the campaign illustrations.
@@ -155,7 +150,26 @@ $(COUT)/primer.o $(COUT)/socket.o: campaign/album.h campaign/type.h
 $(COUT)/primer.o $(COUT)/desk.o $(COUT)/directory.o $(COUT)/finance.o $(COUT)/borough.o $(COUT)/navigation.o $(COUT)/land.o $(COUT)/layout: campaign/primer.h
 $(COUT)/socket.o $(COUT)/trade.o $(COUT)/borough.o $(COUT)/navigation.o: campaign/socket.h
 $(COUT)/test $(COUT)/journal-test $(COUT)/layout $(COUT)/settlement-test $(COUT)/balance: campaign/socket.h campaign/type.h campaign/album.h
-$(COUT)/display.o: $(COUT)/face.h
+$(COUT)/display.o: $(COUT)/face.h campaign/atlas.h campaign/cityscape.h
+$(COUT)/navigation.o: campaign/controls.h
+$(COUT)/tutorial.o $(COUT)/tutor_pages.o: $(COUT)/face.h
+$(addprefix $(COUT)/,$(addsuffix .o,blocks lines range reach frontier tutorial tutor_pages)): campaign/type.h
+$(COUT)/tutorial.o: campaign/tutor_ink.h
+ifneq ($(words $(wildcard $(COUT)/cityplates.c $(COUT)/cityplates.h)),2)
+.PHONY: $(COUT)/cityplates.stamp
+endif
+$(COUT)/cityplates.stamp: campaign/scenery/city.mjs campaign/crossing.inc house/art/ink.mjs campaign/mine/press.mjs
+	@mkdir -p $(@D)
+	$(NODE) $< $(COUT)
+	@touch $@
+$(COUT)/cityplates.c $(COUT)/cityplates.h: $(COUT)/cityplates.stamp
+	@test -f "$@"
+$(COUT)/cityscape.o $(COUT)/cityplates.o: $(COUT)/cityplates.h campaign/cityscape.h
+$(COUT)/atlas_ink.inc: campaign/scenery/atlas.mjs house/art/ink.mjs
+	@mkdir -p $(@D)
+	$(NODE) $< $@
+$(COUT)/atlas.o: campaign/cityscape.h
+$(COUT)/atlas.o $(COUT)/atlas_plates.o: campaign/atlas.h $(COUT)/atlas_ink.inc
 $(COUT)/country.o $(COUT)/estates.o $(COUT)/directory.o $(COUT)/land.o: campaign/country.h
 $(COUT)/country.o $(COUT)/test: campaign/album.h campaign/type.h
 $(COUT)/test $(COUT)/layout: campaign/country.h
@@ -188,7 +202,7 @@ $(COUT)/test: campaign/campaign_test.c campaign/country_test.c campaign/socket_t
 	@mkdir -p $(@D)
 	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign \
 		campaign/campaign_test.c campaign/country_test.c campaign/socket_test.c $(C_HOST) -o "$@"
-C_PAGES := $(addprefix campaign/,$(addsuffix .c,navigation desk land borough finance conclusion directory primer))
+C_PAGES := $(addprefix campaign/,$(addsuffix .c,navigation desk land borough finance conclusion directory primer $(C_REACH_PAGES)))
 $(COUT)/layout: campaign/layout_test.c campaign/conclusion_test.inc campaign/primer_test.inc $(C_HOST) $(C_PAGES) $(C_HEADERS) $(C_TRACK) campaign/album.h campaign/type.h $(COUT)/face.h
 	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT) \
 		campaign/layout_test.c $(C_HOST) $(C_PAGES) -o "$@"

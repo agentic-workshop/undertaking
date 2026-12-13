@@ -237,7 +237,7 @@ export default [
       'Sell one pays $2 below the ask,',
       'or $3 below at 6 Heat or more.',
       'Neither takes a shift.'
-    ], 'heat', 'commission'),
+    ], 'heat', 'privileges'),
     leaf('DOCK', [
       'Prices move with the deed,',
       'local trade, stock and shocks.',
@@ -648,7 +648,17 @@ export default [
       'comes by post. A steward can',
       'add workshop output with a',
       'standing order.'
-    ], 'dividends', 'standing_order')),
+    ], 'dividends', 'standing_order'),
+    leaf('DISTRICT', [
+      'Choose Neighbourhood. Find',
+      'a block beside the workshop.',
+      'Follow the price, the change',
+      'in rent and the name of the',
+      'service that will fit there.',
+      '',
+      'The right address can win',
+      'you a civic privilege.'
+    ], 'blocks', 'privileges')),
 
   entry('support', 'Ward support', ['Canvass', 'Influence'],
     'CITY', trade,
@@ -671,7 +681,7 @@ export default [
       'A closed ward can owe you a',
       'favour but its vote must wait',
       'for service to return.'
-    ], 'leverage', 'vote')),
+    ], 'leverage', 'privileges')),
 
   entry('vote', 'Ward votes', ['No vote', 'Raid', 'Lost support'],
     'CITY', council,
@@ -702,14 +712,14 @@ export default [
       'A bond paid to stand for office.',
       'Council counts open pits by',
       'the last signed reports, even',
-      'without a shipment. Pay $18',
-      'from the House for each pit',
-      'short of two open. A repair',
-      'far away only helps once its',
-      'news reaches the books.'
+      'without a shipment. Each pit',
+      'short of two open costs $18.',
+      'A Bank privilege cuts it to',
+      '$12. Repairs count when the',
+      'news reaches your books.'
     ], 'statements', 'election'),
     leaf('NONE', [
-      'Example. You hold three pits.',
+      'Example without a privilege',
       '',
       'Last reports       Bond due',
       'All stopped                 $36',
@@ -721,7 +731,7 @@ export default [
       'enough. The third may be idle.',
       'The bond cannot replace the',
       'second lease itself.'
-    ], 'election', 'house_cash')),
+    ], 'election', 'privileges')),
 
   entry('election', 'Election', ['Lord Provost', 'Council', 'Stand for office'],
     'TITLES', 'campaign/sleeper.c',
@@ -743,5 +753,103 @@ export default [
       'If your Seal is gone, check',
       'the Exchange or take a Coil',
       'and Tonic to Seal Court.'
-    ], 'seal', 'support'))
+    ], 'seal', 'support')),
+
+  entry('blocks','Neighbourhoods',['Frontage','Two fronts','Buy a block','Rival bid'],
+    'CITY','campaign/streets.c',
+    leaf('DISTRICT',[
+      'Start with a workshop lease.',
+      'Buy where your colour meets',
+      'a block along a whole side.',
+      'You need that local lease,',
+      'open and with some support.',
+      '',
+      'Two sides save $3. A rival',
+      'bid adds $4 on a lone side.'
+    ],'wards','services'),
+    leaf('DESK',[
+      'Pay from the House. It takes',
+      'a shift. Each pair of blocks',
+      'earns $1, rounded up. Stop',
+      'at $2 per point of support.',
+      '',
+      'Blocks two and five each win',
+      '1 support. At two, also add',
+      '1 to the ward vote defence.'
+    ],'support','privileges'),
+    leaf('SHORE',[
+      'Marsh at the edge of town?',
+      'Take two leases or craft',
+      'once to open one bank.',
+      'Five leases or six crafts',
+      'open the other.',
+      '',
+      'Streets keep their old names.',
+      'All your deeds still stand.'
+    ],'city_map','batch')),
+  entry('services','Street services',['Sponsor service','Public baths','Night tram','Gas lamps',
+      'Letterpress','Bell watch','Arcade'],
+    'CITY','campaign/blocks.c',
+    leaf('DISTRICT',[
+      'On your block pick Sponsor',
+      'service. Pay $6 plus one',
+      'good. A ward funds one site.',
+      'Moving it costs the same.',
+      '',
+      'If support falls to zero or',
+      'the works close, rents and',
+      'services stop. Deeds remain.'
+    ],'blocks','privileges'),
+    leaf('RAIL',[
+      'A tram takes a Coil. Earn $1',
+      'a shift, or $3 if a train',
+      'links the first pit to Orra.',
+      '',
+      'Gas lamps use Cinder for $1.',
+      'At three blocks, earn $2.',
+      'An arcade takes Glass. Same',
+      'terms, but count support.'
+    ],'rail_petition','support'),
+    leaf('MILL',[
+      'Public baths take Salt. Add',
+      '$1 rent and 1 vote defence.',
+      'Bell watch takes Tonic.',
+      'Add 2 vote defence.',
+      '',
+      'A letterpress takes Glass.',
+      'Earn $4 per standing batch.',
+      'Twin mould pays once.'
+    ],'standing_order','vote')),
+  entry('privileges','Civic privileges',['Sides held','Gold star','Privilege active'],
+    'CITY','campaign/streets.c',
+    leaf('DISTRICT',[
+      'Exchange > Street directory',
+      'Choose Civic privileges and',
+      'then an office. A shows you',
+      'a neighbouring lot.',
+      '',
+      'Hold two sides. Fund a local',
+      'service on one. A gold star',
+      'marks your privilege.'
+    ],'services','city_map'),
+    leaf('DESK',[
+      'The Exchange pays $1 more',
+      'when you sell a finished good.',
+      'Council cuts $4 from the',
+      'price of every canvass.',
+      'College saves $3 per fitting.',
+      '',
+      'Moving the service can cost',
+      'you one favour to win another.'
+    ],'exchange','sockets'),
+    leaf('CROWN',[
+      'The Bank cuts surety to $12',
+      'per pit short of two open.',
+      'You still need two leases.',
+      '',
+      'The Club cools Heat by one',
+      'on shifts 4, 11, 18 and on',
+      'every seventh shift after.',
+      'Ordinary cooling still runs.'
+    ],'surety','heat'))
 ];

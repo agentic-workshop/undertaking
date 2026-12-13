@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify the rail and journal engravings on the running cartridge."""
+"""Qualify the coach, railway and journal engravings on the running cartridge."""
 import hashlib
 import json
 import re
@@ -10,9 +10,9 @@ from pathlib import Path
 from PIL import Image
 
 if __package__:
-    from .playtest import BUILD, E, ROM, ROOT, Run, digest, intro
+    from .playtest import BUILD, E, ROM, ROOT, Run, digest, distance as hex_distance, intro
 else:
-    from playtest import BUILD, E, ROM, ROOT, Run, digest, intro
+    from playtest import BUILD, E, ROM, ROOT, Run, digest, distance as hex_distance, intro
 
 
 def pixels(image):
@@ -93,9 +93,9 @@ class Passage(Run):
             if shown == self.expected and self.label not in self.captures:
                 self.capture(self.label)
 
-    def card(self, label, caption, confirm, target):
+    def card(self, label, caption, confirm, target, plate="book"):
         source = self.page
-        plate = "train" if source == "RIDE" else "book"
+        assert (source == "RIDE") == (plate in ("coach", "train"))
         self.expected, oam = reference(plate, caption)
         self.label = label
         self.capture(label + "-before")
@@ -123,6 +123,11 @@ class Passage(Run):
         for i, obj in enumerate(objects):
             if first <= i + 1 <= last:
                 assert obj == oam and counts[i] == 40 and peaks[i] == 10, (label, start + i)
+            elif target == "TOWN" and i + 1 > last:
+                # Four sights and up to one animated detail on each of the
+                # 7 × 5 visible blocks. Even the first frame at the platform
+                # must have the complete new OAM, with no travelling sprites left behind.
+                assert obj == objects[-1] and 4 <= counts[i] <= 39, (label, start + i)
             else:
                 assert counts[i] <= 14, (label, start + i)
         return dict(label=label, caption=caption, plate=plate, source=source, target=target,
@@ -137,7 +142,7 @@ class Passage(Run):
                      sold=self.state(intro.SOLD), due=self.house(intro.DUE))
         return state
 
-    def ride(self, label, place, name, target, cancel_first=False):
+    def ride(self, label, place, name, target, cancel_first=False, express=False):
         before = self.ledger()
         goal = self.r("posts", place)
         self.desk()
@@ -152,18 +157,18 @@ class Passage(Run):
             assert all(n <= 14 for _, _, n, _ in frames) and self.ledger() == before
             self.key("a", "RIDE")
         # Axial distance on this deed, without the freight yard discount.
-        y, x = divmod(before["home"], 7)
-        v, u = divmod(goal, 7)
-        q, r = x - y // 2 - u + v // 2, y - v
-        distance = max(abs(q), abs(r), abs(q + r))
-        shifts = (distance + 1) // 2
+        distance = hex_distance(before["home"], goal)
+        shifts = 1 if express else (distance + 1) // 2
+        service = "Train" if express else "Road"
+        hint = "A through train." if express else "Every holding keeps working."
         arrival = before["turn"] + shifts
         lines = self.lines()
         assert lines[5] == name and E["DEPOT_YARD"] not in before["owned"]
-        assert lines[9:12] == [f"Distance   {distance} hex" + ("es" if distance > 1 else ""),
-                               f"Travel   {shifts} shift" + ("s" if shifts > 1 else ""),
-                               f"Arrival   Shift {arrival}"]
-        result = self.card(label, name, lambda: self.act("TRAVEL", goal), target)
+        assert lines[8:11] == [f"Distance   {distance} hex" + ("es" if distance > 1 else "") + f"   {service}",
+                               f"Trip   {shifts} shift" + ("s" if shifts > 1 else "") + f"    Arrive {arrival}",
+                               hint], (distance, shifts, arrival, lines)
+        result = self.card(label, name, lambda: self.act("TRAVEL", goal), target,
+                           "train" if express else "coach")
         after = self.ledger()
         assert after["where"] == place and after["home"] == goal and after["turn"] == arrival
         if target == "MINE":
@@ -187,7 +192,8 @@ def qualify(folder: Path):
         cards.append(t.ride("city", E["CITY"], "Saint Orra", "TOWN"))
         cards.append(t.ride("second", E["RED_PIT"], "Red Abbey", "MINE"))
         cards.append(t.ride("far", E["DEEP_PIT"], "Orphan Hill", "LAND"))
-        cards.append(t.ride("home", E["HOME_PIT"], "Nine Bells", "MINE"))
+        road = t.ride("home", E["HOME_PIT"], "Nine Bells", "MINE")
+        cards.append(road)
         saved = t.ledger()
         assert {c["shifts"] for c in cards} == {1, 2}
         assert saved["owned"] == [0, 1] and saved["expenses"] == 53
@@ -197,6 +203,24 @@ def qualify(folder: Path):
         t.back("GUIDE")
         t.back("MINE")
         assert t.ledger() == saved
+
+        # Lay track between the last two stops, then make the return trip
+        # by train. It must halve the travel time and leave the save intact.
+        t.desk()
+        t.nav("WORLD")
+        t.key("a", "RIDE")
+        t.pick("OP_PLAN", E["HOME_PIT"], "WORLD")
+        t.point(t.station(E["DEEP_PIT"]))
+        t.key("a", "LINK")
+        pair = t.u("ref")
+        assert t.lines()[9] == "Train   none to 1 shift"
+        assert not t.r("rail", pair >> 3) & (1 << (pair & 7))
+        t.act("CONNECT", pair)
+        assert t.r("rail", pair >> 3) & (1 << (pair & 7))
+        assert t.r("turn") == saved["turn"] + 1
+        trip = t.ride("express", E["DEEP_PIT"], "Orphan Hill", "LAND", express=True)
+        assert trip["distance"] == road["distance"] and trip["shifts"] * 2 == road["shifts"]
+        cards.append(trip)
     finally:
         outbound, ram = t.stop()
 
@@ -206,6 +230,7 @@ def qualify(folder: Path):
         r.key("a", "RESUME")
         cards.append(r.card("reopening", "Reopening", lambda: r.pick("OP_LOAD"), "MINE"))
         assert r.r("ready") and r.ledger() == saved, (saved, r.ledger())
+        assert not r.r("rail", pair >> 3) & (1 << (pair & 7))
         assert r.captures["reopening-after"]["sha256"] == t.captures["home-after"]["sha256"]
     finally:
         restored, _ = r.stop()

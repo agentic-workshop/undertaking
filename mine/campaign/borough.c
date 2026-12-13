@@ -1,29 +1,7 @@
 #include "type.h"
 #include "primer.h"
 #include "socket.h"
-
-static void town(void)
-{
-    static const char *const signs[]={
-        "Trade, commissions & prices", "Election & city influence", "Study coils & seals",
-        "Money, patrons & notes", "Credit, influence & theft"
-    };
-    uint8_t w=campaign_street(U.city);
-    art(I_CITY,14,ward_name(w));
-    if (w<WARDS) {
-        uint8_t id=w+DISTRICT;
-        row(15,wares[GLASS+w]);
-        if (R.site[id].owned) {
-            add(15,"   "); add(15,faults[R.site[id].fault]);
-            add(15,"   Support "); num(15,R.votes[w]);
-        } else {
-            add(15,"   "); add(15,families[R.dynasty[w]]);
-            add(15,"   "); money(15,campaign_price(id));
-        }
-    } else row(15,signs[w-WARDS]);
-    status_line(16);
-    footer("A Enter   B Region   Sel House");
-}
+#include "streets.h"
 
 static void ward(void)
 {
@@ -38,19 +16,22 @@ static void ward(void)
     option(9,PG_MILL,w,"Refine   "); add(9,wares[good]); add(9,"   Held "); num(9,R.inventory[good]);
     if (h->owned) {
         if (R.votes[w]<5) {
-            order(10,ACT_CANVASS,w,"Canvass   +1    "); money(10,10u+R.votes[w]*2u);
+            order(10,ACT_CANVASS,w,"Canvass   +1    "); money(10,campaign_canvass_price(w));
+            if (street_privilege(ST_COUNCIL)) add(10,"   Save $4");
             order(11,ACT_MERCY,w,"Call in a debt   +"); num(11,R.votes[w]==4 ? 1 : 2);
             add(11,"   Leverage "); num(11,R.leverage);
         } else hint(10,"Full support");
         option(12,PG_NOTEBOOK,w,"Lend to "); add(12,families[R.dynasty[w]]);
         option(13,PG_UPKEEP,id,"Service & patrols");
         option(14,PG_POST,id,"Appoint a steward");
-        option(15,PG_COUNCIL,0,"Go to Council");
+        option(15,PG_PRECINCT,w,"Neighbourhood    ");
+        num(15,R.city_data[w]); add(15,R.city_data[w]==1u ? " lot" : " lots");
     } else {
         review(10,ACT_BUY,id,"Take the lease    "); money(10,campaign_price(id));
         hint(11,"Buy to win their support.");
         option(12,PG_NOTEBOOK,w,"Lend to "); add(12,families[R.dynasty[w]]);
         option(14,PG_FINANCE,0,"Seek financing");
+        option(15,PG_PRECINCT,w,"See the neighbourhood");
     }
     option(16,OP_TOWN,0,"Town map");
 }
@@ -131,7 +112,12 @@ static void votes(void)
         gold(y+1u,"   ");
         if (R.maturity[i]) {
             add(y+1u,"Advance due in   "); num(y+1u,R.maturity[i]);
-        } else add(y+1u,person(R.site[DISTRICT+i].officer));
+        } else {
+            add(y+1u,person(R.site[DISTRICT+i].officer));
+            if (R.city_data[i]) {
+                add(y+1u,"    Guard +"); num(y+1u,street_guard(i));
+            }
+        }
     }
     option(14,PG_PRIMER,PR_LEVERAGE,"Leverage   "); num(14,R.leverage); add(14,"     Heat   "); num(14,R.heat);
     option(15,PG_LETTERS,0,"Read dispatches");
@@ -206,7 +192,7 @@ static void market(void)
     }
     option(14,PG_DEMAND,0,"Commission    "); add(14,wares[GLASS+R.deal]);
     option(15,PG_SHIFT,0,"Run the works");
-    option(16,OP_TOWN,0,"Town map");
+    option(16,PG_ADDRESSES,0,"Street directory");
 }
 
 static void goods(void)
@@ -224,6 +210,7 @@ static void goods(void)
     caption(8,"For sale   ",R.supply[i]); add(8,"    Held   "); num(8,R.inventory[i]);
     order(10,ACT_BUY_GOOD,i,"Buy one    "); money(10,R.price[i]);
     order(11,ACT_SELL_GOOD,i,"Sell one    "); money(11,campaign_offer(i));
+    if (i>=GLASS && street_privilege(ST_EXCHANGE)) add(11,"   Bonus $1");
     if (i>=RAW) { option(12,PG_MILL,i-GLASS,"Refine in "); add(12,wards[i-GLASS]); }
     order(13,ACT_WORK,0,"Work the quay   +$9");
     option(14,PG_RECIPES,i,"Recipe map");
@@ -235,7 +222,7 @@ static void goods(void)
 void page_borough(void) MINE_BANKED
 {
     switch (U.page) {
-    case PG_TOWN: town(); break;
+    case PG_TOWN: page_blocks(); break;
     case PG_WARD: ward(); break;
     case PG_MILL: mill(); break;
     case PG_COUNCIL: council(); break;

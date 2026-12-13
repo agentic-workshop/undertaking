@@ -5,6 +5,8 @@
 #include <string.h>
 #include "album.h"
 #include "socket.h"
+#include "reach.h"
+#include "rail.h"
 #include "primer.h"
 #include "face.h"
 
@@ -135,13 +137,51 @@ static void walk(uint16_t seed,uint8_t state)
         }
         for (uint8_t i=0;i<LOG_SIZE;++i) campaign_record(EV_KILLED,i,i+1u);
     }
+    U.anchor=NONE;
     for (uint8_t p=1;p<PG_TOTAL;++p) {
         uint8_t size=1;
         R.where=CITY;
         switch (p) {
         case PG_CALL: case PG_CODEX: continue; /* Indexed layouts have a separate glyph audit. */
-        case PG_RIDE: case PG_WORLD: size=HEXES; break;
-        case PG_UPKEEP: case PG_REPORT: case PG_TOWN: size=TITLES; break;
+        case PG_RIDE: case PG_WORLD: size=ATLAS_SIZE; break;
+        case PG_UPKEEP: case PG_REPORT: size=TITLES; break;
+        case PG_TOWN: size=TOWN_SIZE; break;
+        case PG_BLOCK: size=TOWN_SIZE; break;
+        case PG_PRECINCT: size=WARDS; break;
+        case PG_PRIVILEGE:
+            card(p,0);
+            for (uint8_t office=4;office<=8;++office) card(p,office);
+            continue;
+        case PG_LINK: size=RAIL_PAIRS; break;
+        case PG_LINES: size=STATIONS; break;
+        case PG_RANGE: {
+            uint8_t home=R.home;
+            R.where=NONE;
+            for (uint8_t h=HEXES;h<ATLAS_SIZE;h++) {
+                R.home=h;
+                card(p,0);
+                R.outer[(h-HEXES)>>3]|=1u<<((h-HEXES)&7u);
+                card(p,0);
+            }
+            memset(R.outer,0,sizeof R.outer);
+            R.home=home;
+            continue;
+        }
+        case PG_SERVICE: {
+            uint8_t home=R.home;
+            R.where=NONE;
+            for (uint8_t n=PLACES;n<STATIONS;n++) {
+                R.home=reach_hex(n);
+                card(p,n);
+                U.code=ACT_CHARTER;
+                U.arg=n;
+                card(PG_CONFIRM,n);
+                U.code=ACT_SERVICE;
+                card(PG_CONFIRM,n);
+            }
+            R.home=home;
+            continue;
+        }
         case PG_POST: size=TITLES+1; break;
         case PG_MINE: case PG_WORKS: size=PITS; break;
         case PG_LAND: size=DISTRICT; break;
@@ -218,6 +258,7 @@ int main(void)
                 R.home=R.focus=h;
                 memset(R.found,0,sizeof R.found);
                 memset(R.bargain,0,sizeof R.bargain);
+                U.anchor=NONE;
                 card(PG_WILD,0);
                 card(PG_WORLD,0);
                 card(PG_RIDE,h);

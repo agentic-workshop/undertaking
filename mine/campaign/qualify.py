@@ -15,9 +15,12 @@ from pathlib import Path
 from playtest import BUILD, MINE, ROM, ROOT, digest, inspect
 
 PROOFS = MINE.parent / "acceptance" / "undertaking-campaign"
+REACH = MINE.parent / "acceptance" / "undertaking-reach"
 # Name, source module, report path relative to the playtest root.
 SUITES = {
     "deep": (ROOT / "deep_test.py", "deep/pad.json"),
+    "capital": (REACH / "campaign/capital.py", "capital/capital.json"),
+    "saturation": (REACH / "rail/saturation.py", "saturation/saturation.json"),
     "campaign": (ROOT / "playtest.py", "campaign.json"),
     "sprites": (ROOT / "sprite_test.py", "sprites/qualification.json"),
     "camera": (ROOT / "camera_test.py", "camera/qualification.json"),
@@ -37,6 +40,12 @@ SUITES = {
     "foundry": (PROOFS / "foundry/graphics.py", "foundry/graphics.json"),
     "workshop": (ROOT / "workshop_test.py", "workshop/workshop.json"),
     "pages": (ROOT / "pages_test.py", "pages/pages.json"),
+    "maps": (REACH / "replays/maps.py", "maps/maps.json"),
+    "rail": (REACH / "rail/commission.py", "rail/commission.json"),
+    "frontier": (REACH / "frontier/enterprise.py", "frontier/enterprise.json"),
+    "streets": (REACH / "town/neighbourhoods.py", "streets/neighbourhoods.json"),
+    "panorama": (REACH / "town/panorama.py", "panorama/panorama.json"),
+    "tutorial": (ROOT / "tutorial_test.py", "tutorial/tutorial.json"),
     "mishap": (ROOT / "mishap_test.py", "mishap/mishap.json"),
     "opening": (PROOFS / "opening/prompts.py", "opening/prompts.json"),
     "continuity": (ROOT / "continuity_test.py", "continuity/continuity.json"),

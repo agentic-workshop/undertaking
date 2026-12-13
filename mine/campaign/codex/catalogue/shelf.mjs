@@ -5,7 +5,7 @@ const section = (lane,key,title,art,icon,entries) =>
 
 export const shelves = [
   section('mine','first','First shift','PAPER','JOURNAL',
-    'first_shift controls drum return_house command'),
+    'first_shift controls drum return_house command guided'),
   section('mine','gauges','Gauges','PIT','STEAM',
     'till ore_mined crew threats steam fuel depth truck_load alerts'),
   section('mine','mine','Mine works','PIT','DRILL',
@@ -27,9 +27,11 @@ export const shelves = [
   section('industry','works','Workshops','MILL','RESEARCH',
     'recipe_map no_glass batch standing_order sockets refinery factory college'),
   section('industry','council','Saint Orra','DISTRICT','CITY',
-    'wards support vote surety election'),
+    'wards support vote surety election blocks services privileges'),
   section('mountain','summit','The mountain','PEAK','MOUNTAIN',
-    'underground tremors chapel pacts awakening clock ascent resolve')
+    'underground tremors chapel pacts awakening clock ascent resolve'),
+  section('reach','reach','The Reach','ATLAS','REGION',
+    'rail_petition rail_costs rail_trips rail_fares rail_lift outlying charters freight_orders')
 ];
 
 export const ranges = ['ABC','DEF','GHI','JKL','MNO','PQR','STU','VWXYZ'];

@@ -14,7 +14,7 @@ Realm realm;
 Claim claims[PITS];
 #endif
 #ifdef MINE_BANKED_ROM
-typedef char RealmFits[sizeof(Realm)<=960 ? 1 : -1];
+typedef char RealmFits[sizeof(Realm)<=1024 ? 1 : -1];
 typedef char ClaimFits[sizeof(Claim)<=1728 ? 1 : -1];
 #else
 typedef char RealmFits[sizeof(Realm)<=1024 ? 1 : -1];
@@ -120,6 +120,9 @@ void campaign_reset(void) MINE_BANKED
 void campaign_ready(void) MINE_BANKED
 {
     uint8_t old=campaign_bank(BOOK_BANK,0);
+    /* The Station Quarter animation is over. Do not let a decorative
+     * idle frame change the first signed record on different LCD cores. */
+    house.street_frame=0;
     R.ready=1;
     R.looking=1;
     R.where=R.active=0;

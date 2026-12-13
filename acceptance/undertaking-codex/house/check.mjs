@@ -7,13 +7,14 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import entries from '../../../mine/campaign/codex/entries/house/index.mjs';
 import mine from '../../../mine/campaign/codex/entries/mine/index.mjs';
+import reach from '../../../mine/campaign/codex/entries/reach/index.mjs';
 import industry from '../../../mine/campaign/codex/entries/industry/index.mjs';
 import {homes, portraits} from '../../../mine/campaign/codex/catalogue/shelf.mjs';
 import {specimens, icons} from '../../../mine/campaign/codex/specimens/plates.mjs';
 import {measure, layout} from '../../../mine/campaign/codex/pages/layout.mjs';
 
 const house = new Map(entries.map(e => [e.key,e]));
-const destinations = new Map([...entries,...mine,...industry].map(e => [e.key,e.title]));
+const destinations = new Map([...entries,...mine,...industry,...reach].map(e => [e.key,e.title]));
 assert.deepEqual(entries.map(e=>e.key), [...homes.keys()].filter(k=>homes.get(k).lane==='house'));
 assert(house.get('dividends').aliases.includes('No dividend'));
 for (const [id, next] of [['dividends','Dated statements'], ['statements','Dove Relay']])

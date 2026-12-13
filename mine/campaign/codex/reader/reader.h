@@ -2,13 +2,13 @@
 #define UNDERTAKING_FIELD_READER_H
 #include "codex/navigation/trail.h"
 
-/* In WRAM bank 2 only. The signed Realm ends below this address. The
- * Album begins at $D400. The reader never touches dormant mine banks. */
+/* Bank 2 only. The reader starts after the mirrored House. The stack
+ * stays above $DC80. Opening a book never touches a dormant mine. */
 typedef struct {
     CodexTrail trail;
     uint8_t plate, list;
 } Reading;
-extern __at (0xd3c0) Reading reading;
+extern __at (0xdc40) Reading reading;
 enum { DIRECTORY_MARKS=1, DIRECTORY_ASIDE=2, CAPTION_ROW=6 };
 void house_marks(void) MINE_BANKED;
 void codex_curtain(void) MINE_BANKED;

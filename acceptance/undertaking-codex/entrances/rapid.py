@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mine import Pit, PAUSED, FIELD, BUILD, ROM, digest, intro
 import deep_test
 from playtest import Run
-from crawl import Reader, TRAIL, BRASS
+from crawl import Reader, BRASS
 
 
 class Rapid(Pit):
@@ -111,7 +111,7 @@ class Rapid(Pit):
                     opening = n
                 if overlap and n == 64:
                     assert lcd == contents and observed == (0, 0, 0, 0), (label, n, observed)
-                    assert not self.m[TRAIL + 5], (label, 'release latch remained set')
+                    assert not self.m[self.s["_reading"] + 5], (label, 'release latch remained set')
                 if opening and lcd != contents:
                     # On leaving the book the bottom strip is either entirely
                     # hidden by the dark shutter or the exact paused HUD. The

@@ -1,4 +1,5 @@
 #include "campaign.h"
+#include "streets.h"
 
 static void collect(void)
 {
@@ -44,7 +45,7 @@ static void intrigue(void)
     if (!R.votes[ward]) return;
     Holding *h=&R.site[DISTRICT+ward];
     uint8_t severity=2u+campaign_random(4)+(R.heat>=4u);
-    uint8_t guard=campaign_grade(DISTRICT+ward);
+    uint8_t guard=campaign_grade(DISTRICT+ward)+street_guard(ward);
     if (R.where==CITY && !R.travelling) guard+=3;
     else if (R.regent && !R.officer[R.regent-1u].dead) guard+=campaign_ability(R.regent-1u,CITY_COUNCIL);
     if (h->patrol) ++guard;
@@ -88,7 +89,10 @@ void campaign_politics(void) MINE_BANKED
         }
     }
     intrigue();
-    if (R.heat && !(R.turn%7u)) --R.heat;
+    if (R.heat) {
+        uint8_t day=R.turn%7u;
+        if (!day || (day==4u && street_privilege(ST_CLUB))) --R.heat;
+    }
     uint8_t stage=R.chartered>=5u || R.crafted>=6u ? 2 : R.chartered>=2u || R.crafted ? 1 : 0;
     if (stage>R.city_stage) {
         R.city_stage=stage;

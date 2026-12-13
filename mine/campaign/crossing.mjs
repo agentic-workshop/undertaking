@@ -143,6 +143,105 @@ function train(){
   return p;
 }
 
+function coach(){
+  const p=plate('4353465565','4757636666','3444436666');
+  const {dot:d,line:l,box:b,mark:s}=p;
+
+  // A four-wheeler on the night road. Gilt luggage rail, two strapped
+  // portmanteaux and a foxfire crest over the bowed roof.
+  s(5,1,'   11111    ',' 12212121   ',' 12112121  1',' 11111111111');
+  s(21,1,'  11111',' 2221221',' 1211121',' 1111111');
+  l(1,4,4,7,3,7,5,27,5,27,3,30,4,30,5);
+  l(2,5,6,8,5,25,5,29,6);
+  for(const x of [6,12,23,28])d(x,5,3);
+  s(15,0,'    2   ',' 1 131 1',' 2212122','  12321 ','  21112 ');
+  // A passenger behind gold-fringed drapery. The curved lower panels
+  // sit on two leaf springs and a folding step.
+  b(1,6,7,29,13);
+  b(1,9,12,29,16);
+  l(2,6,7,29,7);
+  s(7,8,'221222121','21.331.12','2.13321.2','2.12221.2',
+         '211111112','122222221',' 11121111','  1222111');
+  s(16,6,'12222221','21.22.12','21333212','21331212','21311112','21321112',
+         '21222212','21111112','21211212','21122112','12222221');
+  s(24,8,'221221','211331','211331','211221','211111','222222','111211','12221');
+  d(15,9,0);d(15,11,0);d(24,9,0);d(24,11,0);
+  d(22,13,3);d(18,8,2);d(16,8,1);d(20,14,3);
+  l(1,3,13,6,16,16,17,29,17,40,15);
+  l(2,3,14,6,17,10,17);
+  l(2,16,18,25,18,30,16,38,16,41,14);
+  l(1,18,18,18,20,24,20,24,18);
+  l(2,18,20,24,20);d(19,20,3);
+  // A pair of warm carriage lamps, with separate finials.
+  for(const x of [3,29])s(x,6,' 2 ','212','131','232','232','121',' 2 ');
+  l(1,1,12,3,13,6,13);d(1,11,2);
+
+  // The rear wheel is larger. Keep the spokes only half-lit so that
+  // the tyre reads as a single ellipse against the broken road.
+  s(6,13,'...22222...','..31.1.12..','.21..1..12.','21.1.1.1.12','2...121...2',
+         '21112321112','2...121...2','21.1.1.1.12','.21..1..12.','..21.1.12..','...22222...');
+  s(28,15,'..12221..','.31.1.12.','21.1.1.12','2..121..2','211232112',
+          '2..121..2','21.1.1.12','.21.1.12.','..12221..');
+
+  // High-collared driver in a stovepipe hat. A hanging coat hem, brass
+  // buttons and one boot on the projecting footboard.
+  s(31,0,'   11111 ','   12111 ','   12111 ','  2222222','    1213 ','    12222',
+         '   12132 ','  311211 ',' 21211   ','121212   ','12111    ','111122221',
+         '112211112','2221..112',' 11     1');
+  s(35,13,'21..11','1111122','22111');
+  d(37,5,1);d(36,5,3);d(33,2,2);d(32,6,2);
+  l(1,38,12,39,14,41,14);l(2,38,11,39,13);
+  l(2,36,8,38,9,42,7);l(1,36,9,38,10,43,8);
+  d(40,8,3);d(42,7,3);d(43,7,2);d(36,9,3);
+  d(42,8,2);d(39,8,2);d(37,10,1);d(34,1,2);
+  // Reins slope towards the bit. A low polished shaft follows the trace.
+  l(1,44,8,52,10,64,9,74,8);
+  l(2,44,7,52,9,64,8,73,8);
+  l(1,36,16,44,16,61,14);l(2,41,15,62,13);
+
+  // The horse is gathering for the next stride. Tail and mane blow
+  // back into the traces. Four separate joints and pale fetlocks.
+  s(43,9,'       122111','    122322211',' 122211111121','21 1221121 11',' 1122  11','21  121','  11');
+  d(47,13,3);
+  l(1,57,14,55,18,59,21,60,21);l(2,56,18,59,20);d(61,21,2);
+  l(1,65,14,69,17,68,18,65,20);l(2,66,14,70,17,68,19);
+  d(65,21,2);d(66,21,3);
+  l(2,54,14,53,16,52,17,51,20,47,22);
+  l(1,55,14,54,17,52,18,52,20,48,22);
+  d(50,21,3);d(46,22,2);
+  l(1,67,13,70,16,74,16,77,20);
+  l(2,68,13,71,15,74,15,78,20);d(76,18,3);d(79,20,2);
+  s(51,9,' 1222211    122211','122332222222222221','122222221222222221',
+         '122122211122212221','122112211122212211','111122222211112111',' 121 111111112211',' 11   1111111 11');
+  // Silver-edged harness and leather breeching.
+  l(1,53,12,56,13,63,13,67,12);l(2,43,15,59,13);
+  d(51,14,3);d(61,13,3);d(66,11,3);d(54,16,2);
+  d(53,17,2);d(68,14,2);d(70,15,2);d(73,16,2);
+  d(51,18,1);d(52,18,2);d(55,17,2);d(71,16,1);
+  // A polished collar cuts diagonally across the shoulder. Pick out the
+  // ears, white blaze, noseband and the green spark in the eye.
+  s(60,1,'         2  2','       112 21','    1221222211','  1222112221221','1211112222111321',
+         '  122112221211122','12..12222212111221',' 11222222121.112121','   12222121    1211',
+         '   12221221    111','   1121221','    12121','     111');
+  l(1,63,8,69,12);l(2,64,8,70,11);d(66,9,3);d(69,12,3);
+  d(68,4,3);d(73,5,3);d(74,5,1);d(77,9,2);
+  l(1,70,6,73,9,76,9);l(2,71,6,74,8);d(76,8,3);d(78,9,0);
+  d(62,5,2);d(64,6,2);d(63,7,1);d(66,6,3);
+  l(1,59,8,61,8,64,7,70,7);
+  d(64,8,2);d(65,8,3);d(72,6,2);
+  l(1,69,8,72,8,75,9);d(74,8,2);d(75,9,3);
+  d(72,15,3);d(68,20,2);d(53,18,1);d(63,13,2);
+  d(55,14,2);d(54,13,2);d(51,15,2);d(48,14,2);
+  // Glints and dust, leaving dark air around the hooves.
+  for(const [x,y] of [[0,19],[3,17],[4,21],[18,22],[25,21],[39,20],[42,22],
+                       [48,19],[54,22],[62,22],[73,21],[79,12],[2,3],[48,4],[56,2],[63,4]])d(x,y,2);
+  for(const [x,y] of [[1,20],[2,22],[14,23],[21,22],[26,23],[37,22],[40,18],
+                       [43,20],[49,23],[60,23],[68,22],[76,22]])l(1,x,y,x+2,y);
+  s(51,2,' 1 ','232',' 1 ');
+  l(2,0,16,2,16);d(5,19,2);d(16,18,3);d(36,19,3);
+  return p;
+}
+
 function book(){
   const p=plate('6334444555','6334743555','6374443655');
   const {dot:d,line:l,box:b,mark:s}=p;
@@ -222,7 +321,7 @@ function pack({pixels}){
   return bytes;
 }
 
-const plates={train:train(),book:book()};
+const plates={train:train(),book:book(),coach:coach()};
 function emit(name,data,step,type='uint8_t'){
   let result='static const '+type+' passage_'+name+'['+data.length+'] = {\n';
   for(let i=0;i<data.length;i+=step)
@@ -230,15 +329,15 @@ function emit(name,data,step,type='uint8_t'){
   return result+'};\n';
 }
 if(process.argv.includes('--proof')){
-  const rows=Object.values(plates);
+  const rows=Object.values(plates), height=36*rows.length;
   const rgb=[];
-  for(let y=0;y<72;y++)for(let x=0;x<96;x++){
-    const p=rows[y<36 ? 0 : 1],u=x-8,v=y%36-6;
+  for(let y=0;y<height;y++)for(let x=0;x<96;x++){
+    const p=rows[Math.floor(y/36)],u=x-8,v=y%36-6;
     const cell=(v>>3)*10+(u>>3);
     const code=(u<0||u>=80||v<0||v>=24)?0:(p.inks[cell]-3)*4+p.pixels[v*80+u];
     rgb.push(...colors[code].map(n=>n<<3));
   }
-  process.stdout.write('P6\n96 72\n255\n');
+  process.stdout.write('P6\n96 '+height+'\n255\n');
   process.stdout.write(Buffer.from(rgb));
 }else{
   let source='/* Drawn in campaign/crossing.mjs. OBJ palettes 3 through 7, RGB555. */\n';

@@ -1,4 +1,4 @@
-// ONO-069. Pack saved emulator frames, with no running emulator or network.
+// ONO-069, ONO-117. Pack saved emulator frames without a running emulator or network.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -245,14 +245,15 @@ if (chord) {
 const journeys = [];
 const passages = replay('passages', 'passages.json');
 if (passages) {
-  const { dir, data: { cards, seed, outbound, restored } } = passages;
+  const { dir, data: { cards, seed, outbound, restored, saved } } = passages;
   const notes = {
-    lease:['The train to Red Abbey', 'The first journey takes one shift. A new lease waits at the far end of the line.'],
+    lease:['On the way to Red Abbey', 'The first journey takes one shift. A new lease waits at the far end of the road.'],
     city:['Into Saint Orra', 'The House has spent $53 on the second lease. Both pits keep working while the owner travels to the Exchange.'],
-    second:['Back to Red Abbey', 'The same train takes the owner back. This time the House owns the pit and can put a steward in charge.'],
+    second:['Back to Red Abbey', 'The owner takes the same route back. This time the House owns the pit and can put a steward in charge.'],
     far:['Orphan Hill', 'It takes two shifts to reach the salt claim. The pits send in money on the way, but the House still falls short of the price.'],
-    home:['Home to Nine Bells', 'Two shifts later, the owner is back at the first pit. The House has $81 and the mine has another $28 in its till.'],
-    signing:['Signing the journal', 'A seal and quill appear as the cartridge records the two leases. The House signs at shift nine.'],
+    home:['Home to Nine Bells', 'Two shifts later, the owner is back at the first pit. The House has $' + saved.cash + ' and the mine has another $' + saved.pit_cash + ' in its till.'],
+    signing:['Signing the journal', 'A seal and quill appear as the cartridge records the two leases. The House signs at shift ' + saved.turn + '.'],
+    express:['The Orphan Hill express', 'A direct line now joins Nine Bells and Orphan Hill. The coach took two shifts to come home. The train takes one to go back.'],
     reopening:['A return ticket', 'The journey starts again from a cold boot. Compare the restored accounts with the arrival at Nine Bells. Both purses are intact.'],
   };
   for (const card of cards) {
@@ -260,8 +261,10 @@ if (passages) {
     if (!notes[name]) continue;
     const reopening = name === 'reopening';
     const { captures } = reopening ? restored : outbound;
-    // Lead with the brief train or book image so it is visible in the filmstrip.
-    const views = [[card.plate === 'train' ? 'Train' : 'Journal', name],
+    // Lead with the brief loading engraving so it is visible in the filmstrip.
+    const engraving = { train:'Train', coach:'Coach', book:'Journal' }[card.plate];
+    if (!engraving) throw Error('Unknown passage for ' + name);
+    const views = [[engraving, name],
       ['Before', name + '-before'], ['After', name + '-after']];
     const shots = views.map(([label, key]) =>
       capture(join(dir, reopening ? 'return' : 'outbound'), key, label, captures[key]));
@@ -486,10 +489,235 @@ if (!country.length) {
 }
 if (country.length) sections.push({ name: 'Wild country', plates: country });
 
+// Each plate below comes from a named controller replay. Several photographs
+// can come from different boots of the same deed, so retain the seed and frame
+// of each LCD instead of inferring either from its position in the album.
+const edition = existsSync(join(root, 'undertaking.gbc'))
+  ? sha(readFileSync(join(root, 'undertaking.gbc'))) : manifest.rom_sha256;
+const reviewed = {};
+function survey(name, file, locate = (run, folder) => run.boots.find(b => b.name === folder)) {
+  const listed = manifest.suites?.[name];
+  const path = listed ? join(tests, listed.report) : join(tests, name, file);
+  if (!listed && !existsSync(path)) return;
+  const raw = readFileSync(path);
+  const data = JSON.parse(raw);
+  // Some partial runs kept these reports outside the qualification set.
+  if (['saturation', 'panorama', 'capital'].includes(name) && !listed && data.rom_sha256 !== edition) return;
+  if (!data.rom_sha256 || data.passed === false || (edition && data.rom_sha256 !== edition)
+      || (listed && (sha(raw) !== listed.sha256 || data.rom_sha256 !== manifest.rom_sha256)))
+    throw Error('Check the playtest report at ' + path);
+  reviewed[name] = { report:relative(root, path), sha256:sha(raw), rom_sha256:data.rom_sha256 };
+  const plates = [];
+  function scene(title, caption, views, secret = false) {
+    let seed;
+    const shots = Object.entries(views).map(([label, address]) => {
+      const [folder, key] = address.includes('/') ? address.split('/') : ['', address];
+      const meta = locate(data, folder)?.captures?.[key];
+      if (!meta?.sha256 || !meta.frame || !meta.seed || (seed && seed !== meta.seed)
+          || (!secret && ['WOKE', 'CLASH', 'END', 'SCORE'].includes(meta.page)))
+        throw Error('Unverified album frame ' + name + '/' + address);
+      seed = meta.seed;
+      return capture(join(dirname(path), folder), key, label, meta);
+    });
+    const entry = plate([title, caption], seed, shots, secret);
+    plates.push(entry);
+    return entry;
+  }
+  return {data, plates, scene};
+}
+
+const atlas = survey('maps', 'maps.json', (data, folder) => folder === 'walks' ? data.replay : data.zoom);
+if (atlas) {
+  const add = atlas.scene;
+  add('Twenty stations', 'The House starts with a single pit. Press A+B to pull back from Saint Orra and find the other stations. The Reach stretches across 221 hexes.',
+    { Reach:'zoom/world-overview', Valley:'zoom/world-detail' });
+  add('The four corners', 'Follow the survey clockwise from A1. The high crags and gorse moors pay different rates for a report. Check the survey fee and the length of the trip before leaving town.',
+    { Northwest:'walks/world-detail-A1', Northeast:'walks/world-detail-A17', Southeast:'walks/world-detail-M17', Southwest:'walks/world-detail-M1' });
+  add('A line in pencil', 'A proposed connection can cross half the paper before a single coin leaves the till. Check the terrain charge, then back out to the same two stops.',
+    { Close:'walks/plan-0', Chart:'walks/plan-1', Quote:'walks/quote-1', Cancel:'walks/cancel-1' });
+  add('One town, two scales', 'Saint Orra has 143 addresses on this street plan. Press A+B in town to see the wards, then again to find the Exchange under the same cursor.',
+    { Streets:'zoom/town-detail', Plan:'zoom/town-overview' });
+}
+
+const city = survey('streets', 'neighbourhoods.json');
+if (city) {
+  const add = city.scene;
+  add('The Exchange at F7', 'A directory inside the Exchange names every workshop and public office. On deed 51A7 the Glassworks stand at C4, across the water from Engine Hall.',
+    { Street:'lease/arrival-street', Plan:'lease/arrival-plan', Directory:'lease/directory' });
+  add('One door, five blocks', 'Watch the outline of House property spread from the Glassworks. The clerk keeps the cursor at C4 while each neighbouring deed changes hands.',
+    { Lease:'lease/one-door-plan', First:'lease/block-1-plan', Third:'lease/block-3-plan', Fifth:'lease/block-5-plan' });
+  add('A shared boundary', 'Reaching a corner of Ash Terrace buys no frontage. Grow along a shared side. Where the House surrounds a lot on two sides the price falls by $3.',
+    { Corner:'lease/corner', Canal:'lease/water', Offer:'lease/deed-offer', Discount:'lease/two-fronts-3' });
+  add('An expiring bid', 'The Eberl family has put a premium on Harrow Avenue. By the fifth deed their bid has expired and the House can approach the lot from two sides.',
+    { Rival:'lease/rival', Later:'lease/two-fronts-5', Deeds:'lease/block-5-street' });
+  add('Gaslight on Harrow Avenue', 'One Cinder and a payment from the House put lamps along the avenue. The ward pays more rent as the street fills in.',
+    { Terms:'lease/lighting-contract', Lamps:'lease/lamps', District:'lease/block-3-street' });
+  add('The baths at Ash Terrace', 'Only one service can hold the ward concession. Move it from the gas lamps to the public baths and a little rent buys protection for the ward vote.',
+    { Street:'lease/public-baths-street', Plan:'lease/public-baths-plan', Transfer:'lease/transfer-contract', Rent:'lease/neighbourhood' });
+  add('The shuttered works', 'The Glassworks fall silent. Rents and the public baths go with them. Returning the workshop to service restores the old concession.',
+    { Closed:'expansion/suspended-street', Report:'expansion/halted', Repaired:'expansion/repaired', Reopened:'expansion/reopened-street' });
+  add('Swan Marsh in bloom', 'The same address starts in reeds and ends in roses. Across the canal, Veil Marsh needs a larger investment before the first terrace can open.',
+    { Marsh:'lease/marsh', Gardens:'expansion/gardens', Across:'expansion/other-bank', Terrace:'expansion/new-suburb' });
+  add('Both banks of the Orra', 'Keep the Exchange at the centre and compare the edge of town. As leases and craft work accumulate, the marsh gives way to whole new streets.',
+    { Arrival:'lease/arrival-plan', 'One bank':'expansion/one-bank-plan', Both:'expansion/both-banks-plan', Street:'expansion/both-banks-street' });
+  if (city.data.boots.some(b => b.name === 'privilege')) {
+    add('Five civic offices', 'The Exchange, Council, College, Bank and Cinder Club all court the House. Follow the Council’s petition from a single open frontage to a signed lighting contract.',
+      { Index:'privilege/index', First:'privilege/one-side', Second:'privilege/two-sides', Petition:'privilege/petition' });
+    add('Civic privileges', 'Hold two sides of the Council in open wards. Gas lamps on one of those lots cut the cost of canvassing by $4. Find the Council’s star at B5 on the plan.',
+      { Street:'privilege/earned-street', Plan:'privilege/earned-plan', Benefits:'privilege/benefits', Discount:'privilege/discount' });
+    add('Moving the concession', 'Follow the service as it leaves the office frontage. The House keeps its deeds, but the special terms can disappear with the concession.',
+      { Before:'privilege/earned-plan', Transfer:'privilege/transfer', After:'privilege/withdrawn-plan', Terms:'privilege/full-price' });
+  }
+}
+
+const panorama = survey('panorama', 'panorama.json', data => data.replay);
+if (panorama) {
+  panorama.scene('Over Veil Bridge', 'Follow the mint outline east from the Glassworks at C4. It crosses the canal at C6, where the House has taken a bridge in the next ward. The star marks its privilege at the Council.',
+    { Arrival:'plan', Council:'privilege', Bridge:'bridge', Plan:'bridge-plan' });
+}
+
+const railway = survey('rail', 'commission.json');
+if (railway) {
+  const add = railway.scene;
+  add('The first branch', 'The House wants a line from Vein Abbey to Coal Hospice. The surveyor charges for stations, distance and earthworks. Signing costs a shift wherever the owner happens to be.',
+    { Survey:'first/branch-survey', Detail:'first/branch-detail', Petition:'first/branch-quote', Built:'first/branch-signed' });
+  add('The city connection', 'A private branch carries the owner before it earns a penny in city fares. The link from Dove Relay to Saint Orra puts three destinations on the timetable.',
+    { Branch:'first/spur-signed', Books:'first/timetable', Link:'first/open-city-quote', Signed:'first/open-city-signed' });
+  add('Four ways to Coal Hospice', 'Between Saint Orra and Coal Hospice, the road takes four shifts. The night sleeper takes three. A change at Vein Abbey cuts the return trip to two. The express takes one.',
+    { Road:'first/road', Sleeper:'first/sleeper', Change:'second/change', Direct:'second/express' });
+  add('The night delivery', 'The Hospice sends Cinder to Saint Orra. Compare the five-shift order on the sleeper line with the three-shift service after the direct track opens.',
+    { Arrival:'second/arrival', Charter:'second/coal-hospice', Sleeper:'second/night-delivery', Express:'second/express-delivery' });
+  add('Closing the loop', 'The first two circuits in the city network each earn another dollar per shift. Inspect the rise in fares as the House adds the Abbey shortcut and the express.',
+    { Abbey:'second/loop-survey', Fares:'second/loop-quote', Express:'second/direct-survey', Petition:'second/direct-quote' });
+  add('The last connection', 'Lift the express and freight can still go through the Abbey. Lift that second branch and the order pauses. Reconnecting the Hospice revives it without another charter.',
+    { Detour:'third/remove-express-quote', Cut:'third/cut-quote', Idle:'third/idle-order', Reopen:'third/restore-quote' });
+  add('Six lines by nightfall', 'The southern spur reaches the Oratory. Four destinations and two loops now bring $4 to the House each shift. The ledger quotes a refund for any direct track.',
+    { Network:'third/whole-system', South:'third/south-signed', Fares:'third/final-ledger', Rates:'third/rates-2' });
+}
+
+const allLines = survey('saturation', 'saturation.json');
+if (allLines) {
+  const add = allLines.scene;
+  add('Every station to every other', 'In a separate playthrough the House builds all 190 possible lines. Compare the first fan of nineteen connections with the chart after the last petition.',
+    { First:'build/connections-19', Branches:'build/connections-37', Crossings:'build/connections-85', All:'lift/panorama' });
+  add('Seven hexes of iron', 'The fullest timetable earns $9 a shift. Pick out the line between Lacuna and the Oratory. Lifting it would refund $24 and send passengers through Nine Bells.',
+    { Survey:'lift/review-chart', Detail:'lift/review-detail', Estimate:'lift/review-quote', Ledger:'build/complete' });
+  add('The final sleeper', 'One petition at a time, the House lifts the entire railway. After a fresh start from the saved journal, the stations are still there and every journey is by road.',
+    { Lines:'lift/connections-105', Remnant:'lift/connections-6', Empty:'verify/panorama', Accounts:'lift/empty' });
+}
+
+const enterprises = survey('frontier', 'enterprise.json',
+  (data, folder) => folder === 'outward' ? data.outward : data.return_to_orra);
+if (enterprises) {
+  const add = enterprises.scene;
+  add('Fir Cross', 'The timber camp pays $4 in rent without taking goods from the warehouse. A charter alone brings in nothing. Give it a route to Saint Orra and the first payment goes on the timetable.',
+    { Map:'outward/fir-cross-map', Arrival:'outward/fir-cross-arrival', Waiting:'outward/fir-cross-no-line', Running:'outward/fir-cross-running' });
+  add('White Stair', 'A field survey in the pine woods earns the House $12 and a sample of Salt. Take the freight charter and a direct train brings in another measure every three shifts.',
+    { Map:'outward/white-stair-map', Survey:'outward/white-stair-grant', Charter:'outward/white-stair-deed', Freight:'outward/white-stair-running' });
+  add('Linden Baths', 'The resort pays $10 above the Exchange price for Tonic. Read the standing order before signing. Each delivery takes a phial from the warehouse until the House suspends the order.',
+    { Map:'outward/linden-baths-map', Resort:'outward/linden-baths-arrival', Terms:'outward/linden-baths-authority', Running:'outward/linden-baths-running' });
+  add('Lacuna', 'The observatory pays $13 above the Exchange price for a Coil. Each sale brings a survey note back to the College. Something in the mountain stirs with every delivery.',
+    { Map:'outward/lacuna-map', Arrival:'outward/lacuna-arrival', Terms:'outward/lacuna-authority', Running:'outward/lacuna-running' });
+  add('The charter register', 'Twelve stations trade with the city. Compare the four kinds of charter in the same ledger after the House opens one of each.',
+    { Freight:'return/register-1', Baths:'return/register-2', Timber:'return/register-3', Stars:'return/register-4' });
+  const returning = enterprises.data.return_to_orra.captures;
+  if (returning['next-loads']) {
+    add('Next train loads', 'Open Run the works. Press Left once or Right twice for next shift’s deliveries and sales. Compare Need with Held. If stock runs short, the sale waits.',
+      { Timetable:'return/next-loads', Lacuna:'return/no-stock', Orders:'return/register-4' });
+  }
+  const ticket = returning['express-ticket'] ? { Ticket:'return/express-ticket' } : {};
+  add('The return express', 'With the last Coil gone, Lacuna must wait for fresh stock. Ride back to the Exchange in one shift and take the notes to Orra College.',
+    { Idle:'return/no-stock', Express:'return/return-express', ...ticket, College:'return/survey-notes' });
+}
+
+const guide = survey('tutorial', 'tutorial.json', (data, folder) => data[folder].replay);
+const orientation = [];
+if (guide) {
+  orientation.push(
+    guide.scene('Mr Quill’s tutorial', 'Press B on the new deed to switch tips on before signing. Later, press Start and turn right to find Tutorial. A mark beside a lesson means Quill has already shown it to you.',
+      { On:'pit/guided-deed', Off:'unguided/deed', Index:'restored/notes-index', Railway:'restored/rail-notes' }),
+    guide.scene('One debt, two beginnings', 'Leave for the city or stay to inspect the drill. In one telling the news comes by horse. In the other Inez is beside you when the drum bursts. The House still owes a man a hand.',
+      { Choice:'pit/deed-choice', Stay:'pit/at-the-pit', Ride:'rider/the-rider' })
+  );
+  // First appearances only. Reopening a lesson changes the controls in its footer.
+  const byId = new Map();
+  for (const folder of ['pit', 'rider', 'restored', 'mountain']) {
+    for (const note of guide.data[folder].notes) {
+      if (note.review || byId.has(note.id)) continue;
+      byId.set(note.id, {note, folder});
+    }
+  }
+  if (byId.size !== guide.data.contextual_lessons) throw Error('Incomplete set of field notes');
+  for (let id = 1; id <= byId.size; ++id) {
+    const {note, folder} = byId.get(id);
+    const secret = ['CHAPEL', 'MOUNT', 'CLASH'].includes(note.lesson);
+    const key = folder + '/note-' + note.lesson.toLowerCase();
+    const entry = guide.scene(note.title, (note.body || note.prompt).join(' '), { '':key }, secret);
+    entry.detail = 'Note ' + pad(id) + ' of ' + byId.size;
+    entry.lesson = id;
+    if (note.body) entry.prompt = note.prompt.join(' ');
+  }
+}
+
+// One continuous industrial playthrough across a battery save. Keep the
+// Council vote public, then gate everything from the awakening onwards.
+const capital = survey('capital', 'capital.json');
+if (capital) {
+  const add = capital.scene;
+  const { fares, delivered, used, saved } = capital.data.totals;
+  add('Two pits and no Salt', 'Follow one House through a single deed. The bank inspection passes and the House buys Red Abbey. Between them the pits yield Ichor and Cinder. The workshops still need a source of Salt.',
+    { Bank:'opening/inspection', Lease:'opening/claim', Abbey:'opening/second-pit', Mail:'opening/by-post' });
+  add('Lady Vale’s advance', 'Lady Vale advances $48 against a promise of $56. A line from Saint Orra to White Stair will cost $47. Seven hexes separate the two stations, four shifts by road.',
+    { Credit:'opening/rail-credit', Road:'opening/before-rail', Survey:'opening/surveyor', Quote:'opening/petition' });
+  add('The White Stair express', 'The train covers the distance in one shift. A field survey brings back a first measure of Salt. The House spends another $20 on a charter to send more every three shifts.',
+    { Railway:'opening/white-stair-line', Train:'opening/after-rail', Charter:'opening/white-stair-charter' });
+  add('A lamp on Ash Avenue', 'Eberl has bid up the block west of the Council. Pay the premium and light the avenue. Swan Quay to the south will give the House a second frontage for $11.',
+    { Avenue:'opening/avenue-offer', Lamps:'opening/one-side-lit', Quay:'opening/quay-deed' });
+  add('The Council’s star', 'The Council recognises the House at shift 22. Sign the journal and open it again. The same boundary remains around the lamps, the quay and Miss Finch’s Glassworks.',
+    { Street:'opening/city-control', Plan:'opening/privilege-star', Save:'opening/signed-books', Return:'election/restored' });
+  add('A Seal for the election', 'A cheaper canvass wins the Glassworks vote. Two studies at the College let the House bind a Coil to a phial of Tonic. Every ingredient came through a pit or the White Stair line.',
+    { Vote:'election/canvass-discount', Glass:'election/recipes', Binding:'election/binding', Seal:'election/first-seal' });
+  add('A surety avoided', 'Both pits have fallen idle. The owner rides back to restore each in person. The Council will take a pair of current reports in place of a cash bond.',
+    { Abbey:'election/reopened-pit-1', Bells:'election/reopened-pit-0', Return:'election/city-expanded' });
+  add('A seat at the Council', 'The House holds three ward votes, two working mines and a Seal. The privilege won on Swan Quay has saved $' + saved + ' in canvassing costs. The chair is still vacant.',
+    { Ward:'election/borough', Support:'election/votes', Council:'election/council' });
+  add('The snow is alive', 'At shift 42 every lamp goes out. On the summit the new Lord Provost chooses to seal the mountain. The first demand is for Glass.',
+    { Lamps:'election/awakening', Road:'election/ascent', Summit:'election/summit', Glass:'election/trial-1' }, true);
+  add('Inez answers from below', 'The Moth Queen takes the Coil and the Seal. One line earned $' + fares + ' in fares and carried ' + delivered + ' measures of Salt. The House used ' + used + ' in the workshops. One name stays on the payroll.',
+    { Coil:'election/trial-2', Seal:'election/trial-3', Warden:'election/ending', Books:'election/score' }, true);
+}
+
 const pick = (group, name) => group.find(p => p.shots[0].name === name && !p.secret);
+const from = (source, name) => pick(source?.plates || [], name);
+// Reuse the campaign film, with each view retaining its own deed and frame.
+function compareDeeds(key, title, caption) {
+  const entries = routes.map(route => from(route, key)).filter(Boolean);
+  if (entries.length < 2) return;
+  return plate([title, caption], '', entries.map(({seed, shots}) => ({...shots[0], seed, label:seed})));
+}
+const surveyTrail = [
+  from(atlas, 'world-overview'),
+  compareDeeds('region', 'Claims in the valley', 'Choose a seed beneath this caption. Follow the river past the first claim for sale. One deed offers Cinder at Red Abbey. Another offers Salt at Black Mill. Even the journey changes.'),
+  compareDeeds('town', 'The banks at F7', 'The Exchange keeps its address. Switch seeds to watch the canal bend around different streets and the workshops take new positions on its banks.'),
+  ...orientation, ...(atlas?.plates.slice(1) || []),
+  from(railway, 'branch-survey'), from(enterprises, 'fir-cross-map'), from(enterprises, 'next-loads'),
+  from(city, 'one-door-plan'), from(city, 'public-baths-street'), from(railway, 'whole-system'),
+  from(city, 'earned-street'), from(panorama, 'plan'), from(city, 'arrival-plan'), from(allLines, 'connections-19'),
+].filter(Boolean);
+sections.unshift(...[
+  { name:'Survey to empire', plates:surveyTrail },
+  { name:'Saint Orra', plates:[...(city?.plates || []), ...(panorama?.plates || [])] },
+  { name:'Railways', plates:[...(railway?.plates || []), ...(allLines?.plates || [])] },
+  { name:'Enterprises', plates:enterprises?.plates },
+  { name:'The Salt Line', plates:capital?.plates },
+  { name:'Field notes', plates:guide?.plates.filter(p => p.lesson) },
+].filter(s => s.plates?.length));
 const start = name => pick(routes[0].plates, name);
 const highlights = [
-  start('title'), start('inez'), start('saint-orra'), start('creditor'), pick(lenses,'headframe'),
+  start('title'), start('inez'), ...orientation, start('saint-orra'), start('creditor'), pick(lenses,'headframe'),
+  from(atlas,'world-overview'), from(city,'one-door-plan'), from(railway,'whole-system'),
+  from(city,'earned-street'), from(enterprises,'lacuna-map'), from(guide,'note-lines'),
+  from(capital, 'white-stair-line'),
   pick(switches,'sky-before'), pick(lenses,'aurora-noon-3x'), pick(lenses,'loaded-cart-3x') || pick(lenses,'loaded-cart'), pick(descent,'deep'), pick(descent,'counterfire'), pick(descent,'gem-crane'), start('house'),
   start('region'), pick(journeys,'lease'), pick(industry, 'first-batch-before'), pick(industry, 'recall-night-post'), country[0], officers[1], officers[3], start('town'), start('college'),
   start('binding'), start('council'),
@@ -539,7 +767,7 @@ const report = {
   sections: sections.map(({name, plates}) => ({
     name, plates: plates.length, hidden: plates.filter(p => p.secret).length,
   })),
-  sources,
+  reviewed, sources,
 };
 writeFileSync(target, html);
 writeFileSync(join(tests, 'album.json'), JSON.stringify(report, null, 2) + '\n');

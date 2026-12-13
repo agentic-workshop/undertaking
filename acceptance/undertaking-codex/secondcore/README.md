@@ -19,7 +19,7 @@ The optional `--prior` run uses [the preserved campaign](../../undertaking-campa
 
 ## What the route checks
 
-* From Read Codex, follow Freight into the ore route, a stalled load and the cage. Retrace the link, visit the loaded cart and watch the drill move. Return to Contents with Select, open Inez's engraving and the train illustration, then press Start. Require the selected title screen and its sound routing to return.
+* From Read Codex, follow Freight into the ore route, a stalled load and the cage. Retrace the link, visit the loaded cart and watch the drill move. Return to Contents with Select, open Inez's engraving and the train illustration, then open The Reach. Follow the link from the last page of Freight orders to Lift a line. Retrace the link and press Start. Require the selected title screen and its sound routing to return.
 * Reopen at Contents. Look up “No dividend” in the alphabetic index, follow a statement to the relay, then retrace every selected row and leaf with B. B at the root returns to the title.
 * Sign deed 51A7, stay in the field, pause and open the reader. Return with B, change to 3× with A+B while still paused, then repeat. Require matching paused pixels, channel routing and a digest of the 10-byte mine UI, 383-byte simulation and first 14 bytes of zoom telemetry on either side of each visit. Cache generation can advance during restoration.
 

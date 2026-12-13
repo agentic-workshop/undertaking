@@ -31,7 +31,7 @@ static void load(uint8_t id)
 
 static uint8_t visit(uint8_t target)
 {
-    if (target>=HEXES) return BAD_SITE;
+    if (target>=ATLAS_SIZE) return BAD_SITE;
     uint8_t to=campaign_at(target);
     uint8_t shifts=campaign_turns(R.home,target);
     R.travelling=1;

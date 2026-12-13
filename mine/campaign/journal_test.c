@@ -3,6 +3,7 @@
  * exercise the real codec and both physical 4 KiB slots. */
 #include "album.h"
 #include "journal.c"
+#include "streets.h"
 #include <assert.h>
 #include <stdio.h>
 Album album;
@@ -219,7 +220,7 @@ static void checksum(void)
 {
     volatile uint8_t *h=META(1);
     uint16_t sum=crc(PAGE(1),word(h+10),0xffffu);
-    sum=crc(PAGE(1)+LIMIT+7,6,sum^h[3]);
+    sum=crc(PAGE(1)+LIMIT+7,6,sum^h[3]^(h[2]==PRIOR ? 0u : VERSION));
     h[5]=(uint8_t)sum;
     h[6]=(uint8_t)(sum>>8);
     assert(valid(1));
@@ -229,6 +230,9 @@ static void malformed(const uint8_t *whole,uint16_t prior)
 {
     size_t start=sizeof(Realm);
     const size_t fields[]={
+        offsetof(Realm,rail)+23u,offsetof(Realm,rail_data)+10u,
+        offsetof(Realm,outer)+23u,offsetof(Realm,contracts)+1u,offsetof(Realm,freight),
+        offsetof(Realm,city_data),offsetof(Realm,tutor),offsetof(Realm,focus),
         offsetof(Realm,active),offsetof(Realm,street)+4u,offsetof(Realm,index),
         offsetof(Realm,log)+offsetof(Chronicle,kind),
         start+offsetof(SimState,machine_count),start+sizeof(SimState)+WORLD_W,
@@ -331,15 +335,166 @@ static void interruption(void)
     malformed(whole,prior);
 }
 
+/* Bridge a fully excavated v4 game. The older header protects the
+ * shorter prefix and its original terrain stream. Its second slot is
+ * reused only on an explicit save. */
+static void migrate(void)
+{
+    unsigned checked=0;
+    for (unsigned i=0;i<16;++i) {
+        uint8_t old[SLOT_SIZE];
+        erase();
+        large((uint16_t)(0x51a7u+i*40503u),3u+i%4u);
+        assert(campaign_save()==OKAY);
+        Realm before=R;
+        Claim pits[PITS];
+        memcpy(pits,K,sizeof pits);
+        uint8_t *p=PAGE(1);
+        volatile uint8_t *h=META(1);
+        uint16_t length=word(h+10);
+        memmove(p+LEGACY_BYTES,p+sizeof R,length-sizeof R);
+        length-=sizeof R-LEGACY_BYTES;
+        memset(p+length,0xb5,LIMIT-length);
+        h[2]=PRIOR; h[10]=length; h[11]=length>>8;
+        checksum();
+        memcpy(old,p,SLOT_SIZE);
+        h[2]=VERSION;
+        assert(!valid(1));
+        h[2]=PRIOR;
+        memset(&R,0xc3,sizeof R);
+        memset(K,0xc3,sizeof K);
+        campaign_files();
+        assert(campaign_slot()==1 && campaign_restore()==OKAY);
+        assert(!memcmp(&before,&R,sizeof R) && !memcmp(K,pits,sizeof K));
+        assert(!memcmp(old,p,SLOT_SIZE));
+        R.tutor[0]=1;
+        order(ACT_CONNECT,rail_pair(HOME_PIT,CITY));
+        order(ACT_TRAVEL,reach_hex(8));
+        order(ACT_EXPLORE,R.home);
+        order(ACT_CHARTER,8);
+        assert(campaign_save()==OKAY && campaign_slot()==2 && META(2)[2]==VERSION);
+        assert(!memcmp(old,p,SLOT_SIZE));
+        Realm now=R;
+        campaign_start(4u);
+        assert(campaign_restore()==OKAY && !memcmp(&now,&R,sizeof R));
+        assert(rail_linked(CITY,HOME_PIT) && reach_charter(8) && reach_running(8));
+        campaign_damage_slot(2);
+        assert(campaign_restore()==OKAY && !memcmp(&before,&R,sizeof R));
+        assert(!memcmp(K,pits,sizeof K));
+        ++checked;
+    }
+    printf("PASS %u mixed v4/v5 three-pit imports, charter saves and rollback\n",checked);
+}
+
+/* Capacity is independent of play style. Put every extension on one
+ * late three-mine deed. This is a storage fixture, not a balance claim.
+ * We supply capital, suppress the clock and fill the municipal deeds
+ * directly. Quotes, branch orders and service appointments are real. */
+static void metropolis(void)
+{
+    erase();
+    large(0x51a7u,3);
+    assert(campaign_save()==OKAY && campaign_slot()==1);
+    Realm prior=R;
+    uint16_t first=word(META(1)+10);
+    R.cash=30000;
+    R.agitation=R.crisis=0;
+    for (uint8_t i=0;i<RAIL_PAIRS;++i) {
+        R.agitation=0;
+        assert(rail_order(ACT_CONNECT,i)==OKAY);
+    }
+    Railway all;
+    rail_ledger(&all);
+    assert(all.stops==19 && all.lines==190 && all.loops==171 && all.fares==9);
+    R.where=NONE;
+    for (uint8_t h=HEXES;h<ATLAS_SIZE;++h) {
+        R.agitation=0;
+        R.home=R.focus=h;
+        assert(reach_order(ACT_EXPLORE,h)==OKAY);
+        uint8_t n=reach_node(h);
+        if (n==NONE) continue;
+        assert(reach_order(ACT_CHARTER,n)==OKAY);
+        if (!reach_running(n)) assert(reach_order(ACT_SERVICE,n)==OKAY);
+    }
+    R.where=CITY;
+    R.home=R.posts[CITY];
+    R.city_stage=2;
+    R.cash=1000;
+    memset(R.inventory,99,sizeof R.inventory);
+    for (uint8_t w=0;w<WARDS;++w) {
+        R.votes[w]=3;
+        R.site[DISTRICT+w].fault=CLEAR;
+    }
+    unsigned leases=0;
+    for (uint8_t cell=0;cell<TOWN_SIZE;++cell) {
+        StreetQuote q;
+        street_quote(cell,&q);
+        if (!q.cost) continue;
+        R.blocks[cell>>3]|=1u<<(cell&7u);
+        ++R.city_data[q.tile.ward];
+        ++leases;
+    }
+    assert(leases>=120 && street_sane());
+    for (uint8_t cell=0;cell<TOWN_SIZE;++cell) {
+        StreetQuote q;
+        street_quote(cell,&q);
+        if (q.cost && !R.city_data[4u+q.tile.ward] && q.earns!=NONE)
+            assert(street_order(ACT_IMPROVE,cell)==OKAY);
+    }
+    for (uint8_t w=0;w<WARDS;++w) {
+        if (R.city_data[4u+w]) continue;
+        for (uint8_t cell=0;cell<TOWN_SIZE;++cell) {
+            StreetQuote q;
+            street_quote(cell,&q);
+            if (q.cost && q.tile.ward==w) {
+                assert(street_order(ACT_IMPROVE,cell)==OKAY);
+                break;
+            }
+        }
+        assert(R.city_data[4u+w]);
+    }
+    memset(R.tutor,255,sizeof R.tutor);
+    R.tutor[0]=1;
+    assert(sane() && campaign_save()==OKAY && campaign_slot()==2);
+    Realm after=R;
+    Claim pits[PITS];
+    memcpy(pits,K,sizeof pits);
+    uint16_t last=word(META(2)+10);
+    assert(last<=LIMIT);
+    campaign_start(5);
+    assert(campaign_restore()==OKAY);
+    assert(!memcmp(&after,&R,sizeof R) && !memcmp(pits,K,sizeof pits));
+    for (uint8_t n=PLACES;n<STATIONS;++n)
+        assert(reach_charter(n) && reach_running(n) && reach_frequency(n)==3u);
+    for (uint8_t h=HEXES;h<ATLAS_SIZE;++h) assert(reach_seen(h));
+    for (uint8_t pair=0;pair<RAIL_PAIRS;++pair)
+        assert(rail_linked(rail_from(pair),rail_to(pair)));
+    /* A forged, internally inconsistent district count must be skipped
+     * even if its CRC is correct and its payload otherwise decodes. */
+    PAGE(2)[offsetof(Realm,city_data)]--;
+    volatile uint8_t *head=META(2);
+    uint16_t sum=crc(PAGE(2),last,0xffffu);
+    sum=crc(PAGE(2)+LIMIT+7,6,sum^head[3]^VERSION);
+    head[5]=(uint8_t)sum;
+    head[6]=(uint8_t)(sum>>8);
+    assert(valid(2) && select_slot()==1);
+    assert(campaign_restore()==OKAY && !memcmp(&prior,&R,sizeof R));
+    printf("PASS 72 machines, %u deeds, 4 services, 186 surveys, 12 orders, "
+           "190 lines and 40 tips. Payload %u to %u of %u, rollback intact.\n",
+           leases,first,last,LIMIT);
+}
+
 int main(void)
 {
-    assert(sizeof(Realm)==912 && sizeof(Claim)==1721 && sizeof(House)==44);
-    assert(sizeof storage==8192 && VERSION==4);
-    printf("Journal v%u, bound %zu/%u, temporary checkpoint %zu/6144 bytes\n",
+    assert(LEGACY_BYTES==912 && sizeof(Realm)==1008 && sizeof(Claim)==1721 && sizeof(House)==44);
+    assert(sizeof storage==8192 && VERSION==5);
+    printf("Journal v%u, bound %zu/%u, temporary checkpoint %zu/6176 bytes\n",
            VERSION,sizeof(Realm)+PITS*MAX_CLAIM,LIMIT,sizeof R+sizeof K);
     geology();
     mature();
     rollover();
     interruption();
+    migrate();
+    metropolis();
     return 0;
 }

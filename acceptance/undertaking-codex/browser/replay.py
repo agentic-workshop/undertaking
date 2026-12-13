@@ -52,7 +52,7 @@ def replay_title(tab, device, source, run, folder):
     # latches too, as in the campaign qualification. No emulator state reads.
     assert run["hold_frames"] == 4 and {b for _, b in run["pad"]} == set(KEYS)
     assert not run.get("holds"), "Expected the four-frame smoke route"
-    assert "contents" in run["captures"] and len(run["captures"]) >= 4
+    assert {"contents", "ore-route", "freight-orders", "lift-line"} <= run["captures"].keys()
     events = {}
     for time, button in run["pad"]:
         for at, down in ((time, True), (time + 4, False)):
@@ -95,7 +95,9 @@ def guide(tab, folder):
         assert dialog.is_visible()
         text = dialog.inner_text().lower()
         for phrase in ("mine tick 32", "sign a loan", "read codex", "info / codex", "house journal",
-                       "contents", "recipe map", "machine sockets", "standard gamepad"):
+                       "contents", "recipe map", "machine sockets", "standard gamepad",
+                       "quill", "tutorial", "street directory", "neighbourhood", "plot a line",
+                       "railway ledger", "charter register"):
             assert phrase in text, phrase
         assert dialog.evaluate("e=>e.scrollWidth===e.clientWidth")
         dialog.evaluate("e=>e.scrollTop=e.scrollHeight")

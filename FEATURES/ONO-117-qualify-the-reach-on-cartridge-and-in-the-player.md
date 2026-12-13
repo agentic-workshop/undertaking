@@ -34,6 +34,9 @@ Depends on: ONO-096
 - acceptance/undertaking-campaign/
 - acceptance/undertaking-codex/
 - acceptance/undertaking-reach/
+- mine/Makefile
+- mine/README.md
+- README.md
 
 ## Acceptance Criteria
 

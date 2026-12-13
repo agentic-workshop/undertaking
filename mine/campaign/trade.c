@@ -1,4 +1,5 @@
 #include "socket.h"
+#include "streets.h"
 
 /* Each ward owns a different transformation. Craft by hand for a fee,
  * or put an appointed officer in charge of a standing instruction. */
@@ -20,7 +21,7 @@ uint8_t campaign_need(uint8_t ware) MINE_BANKED
 
 uint8_t campaign_offer(uint8_t id) MINE_BANKED
 {
-    return R.price[id]-2u-(R.heat>=6u);
+    return R.price[id]-2u-(R.heat>=6u)+(id>=GLASS && street_privilege(ST_EXCHANGE));
 }
 
 /* A double mould makes a single piece if there is just one shelf left.
@@ -161,13 +162,19 @@ static uint8_t exchange(uint8_t code,uint8_t ware)
     return OKAY;
 }
 
+uint8_t campaign_canvass_price(uint8_t ward) MINE_BANKED
+{
+    if (ward>=WARDS) return 0;
+    return (street_privilege(ST_COUNCIL) ? 6u : 10u)+R.votes[ward]*2u;
+}
+
 static uint8_t canvass(uint8_t ward)
 {
     Holding *h=&R.site[DISTRICT+ward];
     if (!h->owned) return NEED_TITLES;
     if (h->fault) return CLOSED;
     if (R.votes[ward]>=5) return FULL;
-    uint8_t cost=10u+R.votes[ward]*2u;
+    uint8_t cost=campaign_canvass_price(ward);
     if (!campaign_enough(cost)) return SHORT_CASH;
     campaign_pay(cost);
     ++R.votes[ward];

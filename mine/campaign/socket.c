@@ -1,5 +1,6 @@
 #include "socket.h"
 #include "type.h"
+#include "streets.h"
 
 /* Every plate names one manufactured component. The picture, quote and
  * final order all use the same index, so a quote cannot fit its neighbour. */
@@ -27,6 +28,11 @@ static const Plate plates[FITTINGS]={
         "The Mint pays for the crest.","A steward sends it by post."}
 };
 
+static uint8_t fee(const Plate *p)
+{
+    return p->cost-(street_privilege(ST_COLLEGE) ? 3u : 0u);
+}
+
 static uint8_t quote(uint8_t index)
 {
     if (index>=FITTINGS || R.where!=CITY || R.travelling) return BAD_SITE;
@@ -37,7 +43,7 @@ static uint8_t quote(uint8_t index)
     if (h->fault) return CLOSED;
     if (R.research<p->rank) return NEED_TECH;
     if (!R.inventory[p->part]) return NEED_GOODS;
-    if (!campaign_enough(p->cost)) return SHORT_CASH;
+    if (!campaign_enough(fee(p))) return SHORT_CASH;
     return OKAY;
 }
 
@@ -48,18 +54,19 @@ uint8_t socket_fit(uint8_t index) MINE_BANKED
     const Plate *p=plates+index;
     Holding *h=&R.site[DISTRICT+(index>>1)];
     --R.inventory[p->part];
-    campaign_pay(p->cost);
-    h->spent=h->spent>65535u-p->cost ? 65535u : h->spent+p->cost;
+    uint8_t amount=fee(p);
+    campaign_pay(amount);
+    h->spent=campaign_total(h->spent,amount);
     h->known.stock=h->spent;
     R.press|=1u<<index;
-    R.act_cost=p->cost;
+    R.act_cost=amount;
     R.act_good=p->part;
     return OKAY;
 }
 
 static void price(uint8_t y,const Plate *p)
 {
-    money(y,p->cost);
+    money(y,fee(p));
     add(y," + 1 ");
     add(y,wares[p->part]);
 }
@@ -72,7 +79,14 @@ static void review_plate(uint8_t index)
     art(ward==1 ? I_LAB : ward==3 ? I_CROWN : I_MILL,5,p->name);
     status_line(6);
     row(7,wards[ward]); add(7,index&1u ? "    Right socket" : "    Left socket");
-    gold(8,why==ALREADY ? "Paid    " : "Fit for    "); price(8,p);
+    /* An installed part may predate a change of College patronage.
+     * Its original invoice is in the ward total, never reprice it. */
+    if (why==ALREADY) {
+        gold(8,"List    "); money(8,p->cost); add(8," + 1 "); add(8,wares[p->part]);
+    } else {
+        gold(8,street_privilege(ST_COLLEGE) ? "College    " : "Fit for    ");
+        price(8,p);
+    }
     caption(9,"Held   ",R.inventory[p->part]);
     if (p->rank) {
         add(9,"    Needs rank "); num(9,p->rank);
@@ -93,7 +107,7 @@ static void review_plate(uint8_t index)
     case NEED_TECH: gold(13,"Study at Orra College first."); break;
     case CLOSED: gold(13,"Restore service first."); break;
     case NEED_GOODS: gold(13,"Missing 1 "); add(13,wares[p->part]); break;
-    case SHORT_CASH: gold(13,"Short by    "); money(13,p->cost-R.cash); break;
+    case SHORT_CASH: gold(13,"Short by    "); money(13,fee(p)-R.cash); break;
     default: gold(13,"Visit Saint Orra first."); break;
     }
     /* A blocked plate opens the missing requirement. The quote is

@@ -51,7 +51,7 @@ static void refusal(void)
         option(13,PG_LOANS,0,"See ledger"); break;
     }
     option(15,OP_BACK,0,"Return");
-    footer("B Return");
+    footer(U.choices>1u ? "A Choose    B Return" : "B Return");
 }
 
 static void confirm(void)
@@ -125,7 +125,7 @@ static void confirm(void)
     case ACT_STAND:
         gold(8,"The office of Lord Provost");
         row(9,"Two pits, 3 votes, 1 Seal.");
-        row(10,"2 working pits or $18");
+        row(10,"2 working pits or "); money(10,campaign_surety_rate());
         row(11,"per pit short, by last post.");
         row(12,"Bond due   "); money(12,campaign_surety());
         gold(13,R.crisis ? "Time is running out." : "This wakes the Sleeper.");

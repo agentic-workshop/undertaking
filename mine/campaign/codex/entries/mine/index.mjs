@@ -16,7 +16,7 @@ export default [
      {art:'MASTER', lines:[
        'B on the map finds Pit Station.',
        'A opens the station doors.',
-       'A again takes you home.'], see:['return_house','controls']}
+       'A again takes you home.'], see:['return_house','guided']}
    ]},
   {key:'controls', title:'Field controls', aliases:['Zoom','A+B','1x and 3x','Controls & time'],
    icon:'WORKER', source:'src/ui.c', pages:[
@@ -103,6 +103,27 @@ export default [
        'drill adds 2 to that limit.'], see:['dividends','recovery']}
    ]},
 
+  {key:'guided',title:'Quill and the tutorial',aliases:['Tutorial','New deed with tutorial','Resume tips'],
+   icon:'JOURNAL',source:'campaign/tutorial.c',pages:[
+     {art:'PAPER',lines:[
+       'On a fresh deed press B to',
+       'turn Tutorial on. A signs.',
+       'With a saved House, choose',
+       'New deed with tutorial.',
+       '',
+       'Quill waits as you read.',
+       'A or B closes the note.',
+       'Start turns the tips off.'],see:['first_shift','controls']},
+     {art:'DESK',lines:[
+       'In House books press Start.',
+       'Turn right to Tutorial.',
+       'Resume tips or browse the',
+       'seven chapters at leisure.',
+       '',
+       'A + marks a note already',
+       'shown. Saving keeps those',
+       'marks and your preference.'],see:['journal','city_map']}
+   ]},
   // Gauges, in the order they appear at the foot of the pit.
   {key:'till', title:'Till', aliases:['Pit cash'],
    icon:'TILL', source:'src/hud.c', pages:[

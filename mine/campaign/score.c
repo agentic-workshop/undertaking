@@ -306,7 +306,8 @@ static uint8_t book_part(void)
         return song ? song : POST;
     if (R.debt && R.deadline<=2u) return DEBT;
     if (U.page==PG_NOTE || (U.page>=PG_FINANCE && U.page<=PG_PATRON)) return DEBT;
-    if (U.page==PG_TOWN || (U.page>=PG_WARD && U.page<=PG_GOOD)) return STREET;
+    if (U.page==PG_TOWN || U.page==PG_PRIVILEGE || (U.page>=PG_WARD && U.page<=PG_GOOD) ||
+        (U.page>=PG_BLOCK && U.page<=PG_ADDRESSES)) return STREET;
     if (U.page==PG_MINE || U.page==PG_WORKS || U.page==PG_UPKEEP)
         return R.where<PITS && R.site[R.where].fault ? ALARM : PIT;
     if (U.page==PG_DESK || (U.page>=PG_REPORT && U.page<=PG_LETTERS) ||

@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "acceptance/undertaking-codex/replay"))
 from chord_test import Chords, ACTIVE, PAUSED, FIELD, CONTEXT, CONFIRM_SITE, CONFIRM_REPAIR
 from playtest import BUILD, ROM, digest, intro
 from camera_test import HOUSE_BYTES
-from crawl import Reader, TRAIL
+from crawl import Reader, realm_record
 
 
 class Pit(Chords):
@@ -21,7 +21,7 @@ class Pit(Chords):
         # Include all cells, freight, deadlines, the House and every lease.
         world = m[s["_world_terrain_cells"]:s["_world_surface_buildings"]+20]
         contract = m[1,self.h:self.h+HOUSE_BYTES]
-        realm = m[2,0xd000:TRAIL]
+        realm = realm_record(self)
         other = sum((m[i,0xd400:0xdc10] for i in (3,4,5)), [])
         live = m[self.sim:self.ui] + world + contract + realm + other
         return sha256(bytes(live)).hexdigest()

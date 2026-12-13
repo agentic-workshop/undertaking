@@ -1,5 +1,6 @@
 #include "type.h"
 #include "primer.h"
+#include "reach.h"
 
 static const char *const next_goal[]={
     "Fund a second mine", "Lease a second mine", "Buy three city wards",
@@ -9,16 +10,20 @@ static const char *const next_goal[]={
 
 static void desk(void)
 {
-    art(I_DESK,5,"THE HOUSE");
-    status_line(6);
-    option(7,OP_HERE,0,"Here   "); add(7,place(R.where));
-    option(8,PG_WORLD,0,"Regional map");
-    option(9,PG_TITLES,0,"Holdings   "); num(9,campaign_count(N_SITES)); add(9," of 9");
-    option(10,PG_OFFICERS,0,"Officers & regent");
-    option(11,PG_BAG,0,"Warehouse & recipes");
-    option(12,PG_BOOK,0,"Balance sheet");
-    option(13,PG_LETTERS,0,"Dispatches");
-    if (R.letters) { add(13,"   "); num(13,R.letters); add(13," new"); }
+    art(I_DESK,5,0);
+    status_line(5);
+    U.style[5]=3;
+    option(6,OP_HERE,0,"Here   ");
+    if (R.home>=HEXES) reach_name(6,reach_node(R.home));
+    else add(6,place(R.where));
+    option(7,PG_WORLD,0,"Regional map");
+    option(8,PG_TITLES,0,"Holdings   "); num(8,campaign_count(N_SITES)); add(8," of 9");
+    option(9,PG_OFFICERS,0,"Officers & regent");
+    option(10,PG_BAG,0,"Warehouse & recipes");
+    option(11,PG_BOOK,0,"Balance sheet");
+    option(12,PG_LETTERS,0,"Dispatches");
+    if (R.letters) { add(12,"   "); num(12,R.letters); add(12," new"); }
+    option(13,PG_LINES,NONE,"Railway ledger");
     option(14,PG_SHIFT,0,"Run the works");
     option(15,PG_GOAL,0,next_goal[campaign_goal()]);
     option(16,PG_GUIDE,0,"Save & field guide");
@@ -27,12 +32,14 @@ static void desk(void)
 
 static void run(void)
 {
+    if (U.leaf==2u) { page_range(); return; }
     art(I_PIT,5,U.leaf ? "SHIFT   REPORTS" : "SHIFT   ORDERS");
     status_line(6);
     if (U.leaf) {
         caption(8,"Leases   ",campaign_count(N_SITES)); add(8,"   Distress   "); num(8,campaign_count(N_REPORTS));
         caption(9,"Stock   ",campaign_count(N_STOCK)); add(9," lines    Mail   "); num(9,R.letters);
         hint(11,"Dividends travel by post.");
+        hint(12,"Right   Next train loads");
         option(13,PG_LETTERS,0,"Read dispatches");
         option(14,PG_TITLES,0,"Inspect the books");
         option(15,PG_BOOK,0,"General ledger");
@@ -51,7 +58,7 @@ static void run(void)
     order(12,ACT_WAIT,3,"Run three shifts");
     order(13,ACT_WORK,0,R.where==CITY ? "Work the quay   +$9" : "Work a gang   +$6");
     option(15,PG_GOAL,0,"What's next?");
-    hint(16,"Right   Reports & dividends");
+    hint(16,"Left   Trains    Right   Post");
 }
 
 static void goal(void)
@@ -90,7 +97,7 @@ static void goal(void)
         row(8,"three votes and one Seal.");
         row(9,"Bond by last signed report");
         row(10,"2+ pits working    No bond");
-        row(11,"One    $18      None    $36");
+        row(11,campaign_surety_rate()==12u ? "One    $12      None    $24" : "One    $18      None    $36");
         option(13,OP_TOWN,0,"Visit Saint Orra");
     } else {
         row(7,"Three demands in the dark.");
@@ -123,6 +130,7 @@ static void books(void)
         option(13,PG_LOANS,0,"Debts & advances");
         option(14,PG_TITLES,0,"Pit & ward reports");
         option(15,PG_PRIMER,PR_HOUSE,"How cash moves");
+        option(16,PG_ROLL,0,"Charter register");
     } else if (U.leaf==1) {
         gold(3,"Favours owed to you");
         caption(4,"Leverage   ",R.leverage); add(4,"     Heat   "); num(4,R.heat);
@@ -134,6 +142,7 @@ static void books(void)
         option(13,PG_PRIMER,PR_HEAT,"Heat & hearings");
         option(14,PG_LOANS,0,"Debts & advances");
         option(15,OP_TOWN,0,R.where==CITY ? "Town map" : "Travel to Saint Orra");
+        if (R.where==CITY) option(16,PG_ADDRESSES,0,"Street directory");
     } else {
         gold(3,"Production to date");
         caption(4,"Ore sold    ",R.extracted);
@@ -161,6 +170,7 @@ static void help(void)
         gold(8,"On a map");
         row(9,"D-pad    Move between sites");
         row(10,"A    Inspect the location");
+        row(11,"A+B    Fold town or region");
         gold(12,"In House books");
         row(13,"Select   House   Start   Guide");
         option(15,PG_PRIMER,PR_INDEX,"Terms and goods");
@@ -209,12 +219,13 @@ static void journal(void)
         option(13,PG_RECIPES,GLASS,"Recipe map");
         option(14,PG_PATHS,0,"The three paths");
         option(15,OP_CODEX,0,"Read Codex");
-        hint(16,"Right   Sound, restore & new");
+        hint(16,"Right   Tutorial & options");
     } else {
         option(9,OP_SOUND,0,R.muted ? "Sound   Off" : "Sound   On");
-        if (campaign_slot()) option(11,PG_RESTORE,0,"Return to saved shift");
-        else hint(11,"No signed journal yet.");
-        option(13,PG_RESTART,0,"Begin another deed");
+        if (campaign_slot()) option(10,PG_RESTORE,0,"Return to saved shift");
+        else hint(10,"No signed journal yet.");
+        option(11,PG_RESTART,0,"Begin another deed");
+        option(13,PG_TUTOR,0,R.tutor[0] ? "Tutorial   On" : "Tutorial   Off");
         hint(15,"A new deed leaves your last");
         hint(16,"save intact until you sign.");
     }
@@ -242,12 +253,12 @@ void page_desk(void) MINE_BANKED
     switch (U.page) {
     case PG_INTRO:
         art(I_RIDER,10,"INEZ SHAW");
-        row(11,"Keep the pit's till separate.");
-        row(12,"Draw a dividend at Mine works.");
-        row(13,"Hire me for $8, then post me.");
-        option(14,OP_HERE,0,"Open the pit books");
-        option(15,PG_GOAL,0,"Plan the next lease");
-        option(16,PG_GUIDE,0,"Save & field guide");
+        row(11,"Draw surplus at Mine works.");
+        row(12,"Hire me for $8, then post me.");
+        option(13,OP_HERE,0,"Open the pit books");
+        option(14,PG_GOAL,0,"Plan the next lease");
+        option(15,PG_GUIDE,0,"Save & field guide");
+        option(16,OP_TOWN,0,"Visit Saint Orra");
         footer("B Mine    Select House");
         break;
     case PG_ORIGIN: {
@@ -262,10 +273,11 @@ void page_desk(void) MINE_BANKED
             add(11,digit);
             add(11,i==U.ref ? "<  " : "    ");
         }
-        hint(13,"D-pad edits. Start rerolls.");
-        hint(14,"Select for seed 51A7.");
+        hint(12,"D-pad edits. Start rerolls.");
+        hint(13,"Select for seed 51A7.");
+        gold(15,U.intro ? "Tutorial   On" : "Tutorial   Off");
         option(16,OP_NEW,2,"Sign the deed");
-        footer(U.depth ? "A Accept    B Cancel" : "A Accept");
+        footer(U.depth ? "A Accept    B Cancel" : "A Sign    B Toggle tutorial");
         break;
     }
     case PG_RESUME:
@@ -276,6 +288,7 @@ void page_desk(void) MINE_BANKED
         row(11,"journal idle until you save.");
         option(14,OP_LOAD,0,"Resume the House");
         option(15,OP_LEAVE,0,"Begin a new deed");
+        option(16,OP_LEAVE,1,"New deed with tutorial");
         footer("A Choose     B New deed");
         break;
     case PG_DESK: desk(); break;

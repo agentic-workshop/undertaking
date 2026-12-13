@@ -324,7 +324,7 @@ class Pages(Run):
     def coverage(self):
         """A different folio number alone does not make a new page."""
         for label, data in self.spreads.items():
-            count = {"help": 3, "book": 3, "first-mail": 1}.get(label, 2)
+            count = {"help": 3, "book": 3, "shift": 3, "first-mail": 1}.get(label, 2)
             assert len(data) == count, (label, len(data), count)
             assert len({tuple(leaf["lines"][:17]) for leaf in data}) == count, label
         assert self.refs("officers", "PG_OFFICER") == list(range(E["STAFF"]))

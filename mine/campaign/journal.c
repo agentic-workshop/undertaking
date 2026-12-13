@@ -5,8 +5,12 @@
 #include <stddef.h>
 #include <string.h>
 #include "campaign.h"
+#include "rail.h"
+#include "streets.h"
+#include "reach.h"
 
-enum { SLOT_SIZE=4096, LIMIT=SLOT_SIZE-16, VERSION=4, WRITE_FAULT=LIMIT+2 };
+enum { SLOT_SIZE=4096, LIMIT=SLOT_SIZE-16, VERSION=5, PRIOR=4, WRITE_FAULT=LIMIT+2 };
+#define LEGACY_BYTES offsetof(Realm,rail)
 #ifdef MINE_BANKED_ROM
 #include <gb/gb.h>
 #define PAGE(n) ((uint8_t *)((n)==1u ? 0xa000u : 0xb000u))
@@ -41,12 +45,12 @@ static uint16_t word(volatile const uint8_t *p)
 static uint8_t valid(uint8_t bank)
 {
     volatile const uint8_t *h=META(bank);
-    if (h[0]!=0x55 || h[1]!=0x54 || h[2]!=VERSION || h[3]!=(uint8_t)~h[4] ||
+    if (h[0]!=0x55 || h[1]!=0x54 || (h[2]!=VERSION && h[2]!=PRIOR) || h[3]!=(uint8_t)~h[4] ||
         h[9]!=0x7c || h[12]==0 || h[12]>=8u) return 0;
     uint16_t size=word(h+10);
     if (!size || size>LIMIT) return 0;
     uint16_t sum=crc(PAGE(bank),size,0xffffu);
-    sum=crc(PAGE(bank)+LIMIT+7,6,sum^h[3]);
+    sum=crc(PAGE(bank)+LIMIT+7,6,sum^h[3]^(h[2]==PRIOR ? 0u : VERSION));
     return word(h+5)==sum;
 }
 
@@ -145,7 +149,7 @@ static uint16_t pack(uint8_t *data,uint16_t at,const Claim *pit)
 
 static uint16_t unpack(const uint8_t *data,uint16_t at,uint16_t end,Claim *pit)
 {
-    if (at>end || end>LIMIT || end-at<FIXED_BYTES) return LIMIT+1u;
+    if (at>end || end>LIMIT || (uint16_t)(end-at)<FIXED_BYTES) return LIMIT+1u;
     uint16_t stop=at+MAX_CLAIM;
     memcpy(&pit->sim,data+at,sizeof(SimState));
     at+=sizeof(SimState);
@@ -208,10 +212,10 @@ static uint8_t write_slot(uint8_t bank)
     header[9]=0x7c;
     header[10]=n; header[11]=n>>8;
     header[12]=mask;
-    if (header[3]!=seq || word(header+7)!=R.turn || word(header+10)!=n ||
+    if (header[2]!=VERSION || header[3]!=seq || word(header+7)!=R.turn || word(header+10)!=n ||
         header[12]!=mask || !readable(bank)) return CANNOT_SAVE;
     uint16_t sum=crc(data,n,0xffffu);
-    sum=crc(data+LIMIT+7,6,sum^seq);
+    sum=crc(data+LIMIT+7,6,sum^seq^VERSION);
     header[5]=sum; header[6]=sum>>8;
     header[0]=0x55;
     return valid(bank) ? OKAY : CANNOT_SAVE;
@@ -241,9 +245,16 @@ static uint8_t sane(void);
 static uint8_t read_slot(uint8_t bank,uint8_t trial)
 {
     const uint8_t *data=PAGE(bank);
-    uint16_t end=word(META(bank)+10),n=sizeof(R);
+    uint8_t old=META(bank)[2]==PRIOR;
+    uint16_t end=word(META(bank)+10),n=old ? LEGACY_BYTES : sizeof(R);
     if (n>end || end>LIMIT) return 0;
     memcpy(&R,data,n);
+    /* The original inner chart retains all v4 addresses. No site or
+     * road has to be relocated. Empty fields do not consume RNG draws. */
+    if (old) {
+        if (R.home>=HEXES) return 0;
+        memset((uint8_t *)&R+LEGACY_BYTES,0,sizeof(R)-LEGACY_BYTES);
+    }
     if (word(META(bank)+7)!=R.turn || !sane()) return 0;
     uint8_t mask=0;
     for (uint8_t i=0;i<PITS;++i) {
@@ -282,15 +293,18 @@ static uint8_t readable(uint8_t bank)
 
 #ifdef MINE_BANKED_ROM
 /* A mapper without save RAM still plays the entire game. A single
- * power-on bookmark uses the last two internal banks, 3072 bytes in
- * each. The transfer buffer is borrowed while the field is closed. */
+ * power-on bookmark uses the last two internal banks. Each span stops
+ * immediately below the mirrored House at $DC10. */
+enum { SPAN=0x0c10 };
+typedef char CheckpointFits[sizeof(Realm)+PITS*sizeof(Claim)<=2u*SPAN ? 1 : -1];
+typedef char LegacyPrefix[LEGACY_BYTES==912u ? 1 : -1];
 static void page_copy(uint8_t read,uint8_t *p,uint16_t off,uint16_t n)
 {
     uint8_t *buffer=campaign_buffer();
     while (n) {
-        uint8_t second=off>=3072u;
-        uint16_t pos=second ? off-3072u : off;
-        uint16_t size=3072u-pos;
+        uint8_t second=off>=SPAN;
+        uint16_t pos=second ? off-SPAN : off;
+        uint16_t size=SPAN-pos;
         if (size>n) size=n;
         if (size>256u) size=256u;
         uint8_t *storage=(uint8_t *)(0xd000u+pos);
@@ -310,7 +324,7 @@ static void checkpoint(uint8_t read)
     for (uint8_t i=0;i<PITS;++i) {
         if (!R.site[i].owned) continue;
         campaign_bank(PIT_BANK+i,0);
-        page_copy(read,(uint8_t *)&PIT(i),960u+i*1728u,sizeof(Claim));
+        page_copy(read,(uint8_t *)&PIT(i),sizeof(Realm)+i*sizeof(Claim),sizeof(Claim));
         campaign_bank(BOOK_BANK,0);
     }
 }
@@ -361,7 +375,7 @@ static uint8_t sane(void)
 {
     if (!R.ready || R.active>=PITS || (R.where>=PLACES && R.where!=NONE) ||
         R.looking || R.travelling || R.route || R.ending || R.sleeper>=SPIRITS ||
-        R.map>=CHARTS || R.street[4]!=4u || R.home>=HEXES || !R.site[R.active].owned ||
+        R.map>=CHARTS || R.street[4]!=4u || R.home>=ATLAS_SIZE || R.focus>=ATLAS_SIZE || !R.site[R.active].owned ||
         R.regent>STAFF || R.index>=LOG_SIZE || R.notices>LOG_SIZE || R.deal>=WARDS ||
         R.city_stage>2 || R.copy.loan>TITHES || R.creditor>3 || !R.site[HOME_PIT].owned ||
         R.hearing>4 || R.strikes>3 || (R.hearing && R.strikes<2) || R.leverage>99) return 0;
@@ -393,7 +407,7 @@ static uint8_t sane(void)
             !sane_event(h->last,i,h->charge) ||
             !sane_event(h->letter.incident,i,h->letter.charge)) return 0;
     }
-    return 1;
+    return R.tutor[0]<=1u && reach_sane() && rail_sane() && street_sane();
 }
 
 uint8_t campaign_restore(void) MINE_BANKED

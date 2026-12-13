@@ -12,6 +12,11 @@ enum Place { HOME_PIT, RED_PIT, DEEP_PIT, DEPOT_YARD, RELAY, CITY, CHAPEL, PEAK,
 enum { PITS=3, WARDS=4, TITLES=9, RAW=3, GOODS=7, STAFF=6, SPIRITS=3,
        CHARTS=16, CHART_COLS=7, CHART_ROWS=5, HEXES=35, LOG_SIZE=6, NONE=255,
        DISTRICT=5, CITY_COUNCIL=9, FIELD_TICKS=64, SHIFT_RESERVE=28 };
+/* The first survey keeps its 35 addresses in the middle of the new map.
+ * This lets a deed, witness or dispatch written before the railway age
+ * continue to point at exactly the same place. */
+enum { ATLAS_COLS=17, ATLAS_ROWS=13, ATLAS_SIZE=221, STATIONS=20,
+       TOWN_COLS=13, TOWN_ROWS=11, TOWN_SIZE=143 };
 enum Goods { CINDER, SALT, ICHOR, GLASS, TONIC, COIL, SEAL };
 enum Totals { N_PITS, N_WARDS, N_VOTES, N_SITES, N_HIRES, N_REPORTS, N_STOCK, N_TRADES, N_KNOWN_VOTES };
 enum Goal { G_FIRST, G_SECOND, G_WARDS, G_COUNCIL, G_TECH, G_SEAL, G_ELECT, G_SUMMIT, G_RITUAL, G_DONE };
@@ -38,7 +43,8 @@ enum Actions {
     ACT_RETIRE, ACT_BUY_GOOD, ACT_SELL_GOOD, ACT_STUDY, ACT_MAKE,
     ACT_AUTOMATE, ACT_CANVASS, ACT_LEND, ACT_CREDIT, ACT_SETTLE, ACT_SUMMIT,
     ACT_PACT, ACT_WARD, ACT_STAND, ACT_RITE, ACT_ADVANCE, ACT_FLEE, ACT_MERCY,
-    ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH, ACT_FIT
+    ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH, ACT_FIT,
+    ACT_BLOCK, ACT_IMPROVE, ACT_CONNECT, ACT_LIFT_LINE, ACT_EXPLORE, ACT_CHARTER, ACT_SERVICE
 };
 
 typedef struct {
@@ -84,6 +90,11 @@ typedef struct {
     Officer officer[STAFF];
     Chronicle log[LOG_SIZE];
     House copy;
+    /* The version 4 record ends here. New fields use zero for an untouched
+     * undertaking. The seed alone specifies geography and institutions. */
+    uint8_t rail[24], rail_data[12];
+    uint8_t blocks[18], city_data[8];
+    uint8_t tutor[6], outer[24], contracts[2], freight[2];
 } Realm;
 
 typedef struct {
@@ -120,6 +131,7 @@ void campaign_play(void) MINE_BANKED;
 void campaign_tick(void) MINE_BANKED;
 uint8_t campaign_sale(uint8_t amount) MINE_BANKED;
 void campaign_accounts(uint8_t post) MINE_BANKED;
+uint8_t campaign_surety_rate(void) MINE_BANKED;
 uint8_t campaign_surety(void) MINE_BANKED;
 void campaign_ready(void) MINE_BANKED;
 void campaign_archive(void) MINE_BANKED;
@@ -170,6 +182,7 @@ uint8_t campaign_goal(void) MINE_BANKED;
 uint8_t campaign_toll(uint8_t route, uint8_t round) MINE_BANKED;
 uint8_t campaign_lending_quote(uint8_t ward) MINE_BANKED;
 uint8_t campaign_east_drill(void) MINE_BANKED;
+uint8_t campaign_canvass_price(uint8_t ward) MINE_BANKED;
 uint8_t campaign_offer(uint8_t id) MINE_BANKED;
 uint8_t campaign_need(uint8_t ware) MINE_BANKED;
 

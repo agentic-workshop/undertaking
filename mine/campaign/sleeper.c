@@ -1,4 +1,7 @@
 #include "campaign.h"
+#include "streets.h"
+#include "reach.h"
+#include "rail.h"
 
 /* The three powers share the same vocabulary of goods, victories and
  * obligations. A different debtor lies beneath the mountain on each run. */
@@ -43,12 +46,17 @@ uint8_t campaign_danger(void) MINE_BANKED
 
 /* The Council accepts the last signed statements. An idle pit requires
  * cash surety, so credible operators can beat richer absentee owners. */
+uint8_t campaign_surety_rate(void) MINE_BANKED
+{
+    return street_privilege(ST_BANK) ? 12u : 18u;
+}
+
 uint8_t campaign_surety(void) MINE_BANKED
 {
     uint8_t working=0;
     for (uint8_t i=0;i<PITS;++i)
         if (R.site[i].owned && !R.site[i].known.fault) ++working;
-    return working>=2u ? 0 : (2u-working)*18u;
+    return working>=2u ? 0 : (2u-working)*campaign_surety_rate();
 }
 
 static uint8_t coronation(void)
@@ -145,6 +153,9 @@ uint8_t campaign_act(uint8_t code,uint8_t arg) MINE_BANKED
         while (arg-- && !R.ending) campaign_next();
         return OKAY;
     }
+    case ACT_CONNECT: case ACT_LIFT_LINE: return rail_order(code,arg);
+    case ACT_BLOCK: case ACT_IMPROVE: return street_order(code,arg);
+    case ACT_EXPLORE: case ACT_CHARTER: case ACT_SERVICE: return reach_order(code,arg);
     case ACT_BUY_GOOD: case ACT_SELL_GOOD: case ACT_STUDY:
     case ACT_MAKE: case ACT_AUTOMATE: case ACT_CANVASS:
     case ACT_LEND: case ACT_MERCY: case ACT_FIT:

@@ -81,22 +81,22 @@ static const Article articles[]={
       "there. The Glassworks makes",
       "Glass. Even a guest can use",
       "the bench for $4 a batch.",
-      "Lease the ward with House",
-      "cash to collect rent, post a",
-      "steward and build support.",
+      "A lease gives one workshop",
+      "and room to grow. Choose",
+      "Neighbourhood to find a lot.",
       "Each ward has one vote."},
-     {PR_ORDER,PR_VOTE,PR_LEVERAGE}},
+     {PR_BLOCKS,PR_VOTE,PR_ORDER}},
 
     {"Support and votes","3 support secures one vote.",
      {"Take a lease for 1 support.",
       "Canvass for one more. Pay",
       "$10 plus $2 per support from",
       "the House and spend a shift.",
-      "Call in a debt to move faster.",
-      "The limit is 5. A raid costs",
-      "the vote until you restore",
-      "service. Watch your wards."},
-     {PR_LEVERAGE,PR_WARD,PR_BOND}},
+      "Council privilege saves $4.",
+      "A raid suspends the vote.",
+      "Call in a debt for support",
+      "or buy blocks two and five."},
+     {PR_LEVERAGE,PR_PRIVILEGES,PR_BOND}},
 
     {"Heat and writs","Heat makes trade dearer.",
      {"Club credit adds 2 Heat.",
@@ -115,10 +115,10 @@ static const Article articles[]={
       "You keep the Seal. Council",
       "checks the last pit reports.",
       "Two open pits waive the bond.",
-      "One open costs $18. None",
-      "costs $36. The House pays",
-      "once when you stand."},
-     {PR_REPORT,PR_VOTE,PR_SEAL}},
+      "Each missing report of an",
+      "open pit costs $18 or $12",
+      "with the Bank privilege."},
+     {PR_REPORT,PR_PRIVILEGES,PR_SEAL}},
 
     {"House and pit cash","Two purses. Check the label.",
      {"House funds trade, leases,",
@@ -216,8 +216,63 @@ static const Article articles[]={
       "Dove Relay cuts mail time by",
       "one shift. Raise it to grade",
       "two for mail in one shift.",
-      "Use House cash for upgrades."},
-     {PR_REPORT,PR_CARGO,PR_HOUSE}}
+      "A train may be faster still."},
+     {PR_REPORT,PR_CARGO,PR_TRACK}},
+
+    {"Neighbourhoods","Start at a leased workshop.",
+     {"Buy a block touching yours.",
+      "Two sides save $3. Look for",
+      "a service before you buy.",
+      "Each ward funds one at a time.",
+      "Each pair pays $1, rounded",
+      "up. Rent stops growing at $2",
+      "per support. No support or",
+      "a closure? No street rents."},
+     {PR_WARD,PR_VOTE,PR_PRIVILEGES}},
+
+    {"Civic privileges","Exchange > Street directory",
+     {"Choose an office. Hold two",
+      "sides. Sponsor a service on",
+      "one. A gold star appears.",
+      "Council cuts canvass by $4.",
+      "College cuts fittings by $3.",
+      "Bank cuts surety. Club cools",
+      "Heat. The Exchange pays $1",
+      "more for a finished good."},
+     {PR_BLOCKS,PR_BOND,PR_MARKET}},
+
+    {"Lay a railway","Select > Regional map",
+     {"A on a station. Pick Plot a",
+      "line. A on a second station",
+      "shows you the price and who",
+      "stands to gain. B cancels.",
+      "A+B shows all twenty stops.",
+      "A crossing needs a station",
+      "to change trains. A direct",
+      "ride costs a single shift."},
+     {PR_RAIL,PR_CHARTERS,PR_REPORT}},
+
+    {"Charters","Balance sheet > Register",
+     {"Pick a station and visit it.",
+      "File a report. Take a charter",
+      "for the fee shown. Connect",
+      "to Orra by rail. A branch",
+      "works too. Give sales orders",
+      "separately. Suspend them",
+      "from the Charter register.",
+      "Keep your rights either way."},
+     {PR_TRACK,PR_SHIPMENTS,PR_HOUSE}},
+
+    {"Station freight","A direct train calls every",
+     {"three shifts. One change",
+      "takes four. More take five.",
+      "Freight stops send samples.",
+      "Timber remits $4 per call.",
+      "A spa buys Tonic at $10 over",
+      "market. An observatory pays",
+      "$13 over for a Coil, with one",
+      "study note and one tremor."},
+     {PR_CHARTERS,PR_STUDY,PR_COIL}}
 };
 
 typedef char AllArticles[sizeof articles/sizeof *articles==PR_TOTAL-PR_HELD ? 1 : -1];
@@ -237,8 +292,8 @@ static void contents(uint8_t ref)
 {
     static const uint8_t topics[][8]={
         {PR_HOUSE,PR_CREDIT,PR_OPENING,PR_PIT,PR_ADVANCE,PR_COMMISSION,PR_MARKET},
-        {PR_WARD,PR_VOTE,PR_LEVERAGE,PR_BOND,PR_HEAT,PR_ORDER,PR_STUDY},
-        {PR_REPORT,PR_STEWARD,PR_CARGO,PR_RAIL,PR_PIT,PR_ORDER,PR_HOUSE}
+        {PR_WARD,PR_VOTE,PR_LEVERAGE,PR_BOND,PR_HEAT,PR_BLOCKS,PR_PRIVILEGES},
+        {PR_REPORT,PR_STEWARD,PR_CARGO,PR_RAIL,PR_TRACK,PR_CHARTERS,PR_SHIPMENTS}
     };
     headline(0,chapters[ref]);
     if (ref==PR_INDEX) {

@@ -35,6 +35,13 @@ Depends on: ONO-096
 - mine/campaign/borough.c
 - mine/campaign/council.c
 - acceptance/undertaking-reach/
+- mine/campaign/finance.c
+- mine/campaign/sleeper.c
+- mine/campaign/trade.c
+- mine/campaign/socket.c
+- mine/campaign/privileges_test.c
+- mine/campaign/campaign.h
+- mine/campaign/score.c
 
 ## Acceptance Criteria
 

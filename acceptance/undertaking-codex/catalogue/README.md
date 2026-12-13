@@ -61,8 +61,9 @@ Every subject in the [brief](../../../references/undertaking/codex/README.md#edi
 | Money | Two debts, Missed payment |
 | The House | No dividend, Absent Regent, Dispatches |
 | Travel | Late post, Freight charges, Survey leads |
-| Saint Orra | No vote, Canvass, Stand for office |
+| Saint Orra | No vote, Canvass, Stand for office, Frontage, Civic privileges |
 | The mountain | Tremors, Oath, Shifts left |
+| The Reach | Plot a line, Passenger fares, Charter register, Observatory |
 | Pit accounts | Funds, Pit arrears |
 | Goods | Glass, Salt, Cinder |
 | Workshops | No Glass, Inactive workshop |

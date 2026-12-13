@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-12T23:53:59.781270382Z
+updated_at: 2026-12-13T00:12:01.020242176Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -3749,6 +3749,7 @@ features:
   - mine/src/
   - references/undertaking/
   - acceptance/undertaking-reach/
+  - mine/Makefile
   delegation_class: worker
   parallel_safe: false
   risk_level: medium
@@ -3782,6 +3783,13 @@ features:
   - mine/campaign/borough.c
   - mine/campaign/council.c
   - acceptance/undertaking-reach/
+  - mine/campaign/finance.c
+  - mine/campaign/sleeper.c
+  - mine/campaign/trade.c
+  - mine/campaign/socket.c
+  - mine/campaign/privileges_test.c
+  - mine/campaign/campaign.h
+  - mine/campaign/score.c
   delegation_class: worker
   parallel_safe: true
   risk_level: medium
@@ -4028,6 +4036,9 @@ features:
   - acceptance/undertaking-campaign/
   - acceptance/undertaking-codex/
   - acceptance/undertaking-reach/
+  - mine/Makefile
+  - mine/README.md
+  - README.md
   delegation_class: worker
   parallel_safe: false
   risk_level: medium
