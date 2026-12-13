@@ -2,6 +2,16 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Surveyors balance trial
+
+The native game remains fixed at ce9aaf07. Compare two investments under the cartridge rules and look for a dominant strategy across deeds.
+
+| Packet | Work |
+| --- | --- |
+| ONO-138 | Compare an express with the cheaper junction on every deed |
+| ONO-139 | Test the cost of reaching a distant address in every town |
+| ONO-140 | Open the two survey trials to comparison across all deeds |
+
 ## The Surveyors
 
 Survey the next line or lease before making a commitment. ONO-130 through ONO-135 share the existing version 5 journal. ONO-135 assembles and checks the cohort. ONO-136 and ONO-137 document the ordinary and largest network trials on that cartridge.
