@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-13T05:25:09.121622282Z
+updated_at: 2026-12-13T05:36:05.708728667Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -4646,5 +4646,59 @@ features:
   status_source: null
   status_reviewer: null
   lane: release
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-136
+  title: Ride the line and walk Harrow Avenue
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-survey-film
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - acceptance/undertaking-survey/film/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md
+  feature_packet_path: FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: survey_film
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-137
+  title: Test the largest unsent petition
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-survey-stress
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - acceptance/undertaking-survey/stress/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-137-test-the-largest-unsent-petition.md
+  feature_packet_path: FEATURES/ONO-137-test-the-largest-unsent-petition.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: survey_stress
   pillar: undertaking-campaign
   program: project-ono-sendai

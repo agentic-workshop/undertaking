@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:25:09.122176763Z",
+  "generated_at": "2026-12-13T05:39:48.194696406Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -422,6 +422,58 @@
       ],
       "packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md",
       "feature_packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md"
+    },
+    {
+      "id": "ONO-136",
+      "title": "Ride the line and walk Harrow Avenue",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "survey_film",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-survey-film",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-survey/film/"
+      ],
+      "packet_path": "FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md",
+      "feature_packet_path": "FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md"
+    },
+    {
+      "id": "ONO-137",
+      "title": "Test the largest unsent petition",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "survey_stress",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-survey-stress",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-survey/stress/"
+      ],
+      "packet_path": "FEATURES/ONO-137-test-the-largest-unsent-petition.md",
+      "feature_packet_path": "FEATURES/ONO-137-test-the-largest-unsent-petition.md"
     }
   ],
   "ready_dispatch_features": [
@@ -633,6 +685,58 @@
       ],
       "packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md",
       "feature_packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md"
+    },
+    {
+      "id": "ONO-136",
+      "title": "Ride the line and walk Harrow Avenue",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "survey_film",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-survey-film",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-survey/film/"
+      ],
+      "packet_path": "FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md",
+      "feature_packet_path": "FEATURES/ONO-136-ride-the-line-and-walk-harrow-avenue.md"
+    },
+    {
+      "id": "ONO-137",
+      "title": "Test the largest unsent petition",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "survey_stress",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-survey-stress",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "acceptance/undertaking-survey/stress/"
+      ],
+      "packet_path": "FEATURES/ONO-137-test-the-largest-unsent-petition.md",
+      "feature_packet_path": "FEATURES/ONO-137-test-the-largest-unsent-petition.md"
     }
   ],
   "blocked_features": [
@@ -770,7 +874,9 @@
       "ONO-131",
       "ONO-132",
       "ONO-133",
-      "ONO-134"
+      "ONO-134",
+      "ONO-136",
+      "ONO-137"
     ],
     [
       "ONO-135"

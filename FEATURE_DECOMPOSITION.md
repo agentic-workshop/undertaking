@@ -4,7 +4,7 @@
 
 ## The Surveyors
 
-Survey the next line or lease before making a commitment. ONO-130 through ONO-135 share the existing version 5 journal. ONO-135 assembles and checks the cohort after the other tracks meet.
+Survey the next line or lease before making a commitment. ONO-130 through ONO-135 share the existing version 5 journal. ONO-135 assembles and checks the cohort. ONO-136 and ONO-137 document the ordinary and largest network trials on that cartridge.
 
 | Packet | Work |
 | --- | --- |
@@ -14,6 +14,8 @@ Survey the next line or lease before making a commitment. ONO-130 through ONO-13
 | ONO-133 | Play a branch connection and compare a diversion |
 | ONO-134 | Survey and extend a neighbourhood at street level |
 | ONO-135 | Qualify the Surveyors and earlier journals |
+| ONO-136 | Ride the line and walk Harrow Avenue |
+| ONO-137 | Test the largest unsent petition |
 
 ## The Sixth Bell
 

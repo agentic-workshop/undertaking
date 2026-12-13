@@ -54,21 +54,22 @@ def sources():
             if name and not name.endswith(".md")}
 
 
-def archive(args):
+def archive(args, rom_hash=ROM, extras=()):
+    tag = rom_hash[:8]
     if not __debug__:
         raise RuntimeError("Enable assertions for release checks")
     dest, build, independent = args.out, args.build.resolve(), args.compare.resolve()
-    if not dest.name == TAG or dest.exists():
-        raise ValueError(f"Use an unused output directory named {TAG}")
+    if not dest.name == tag or dest.exists():
+        raise ValueError(f"Use an unused output directory named {tag}")
     assert build != independent
-    assert digest(build / "undertaking.gbc") == ROM
+    assert digest(build / "undertaking.gbc") == rom_hash
     products = {name: digest(build / name) for name in PRODUCTS}
     assert products == {name: digest(independent / name) for name in PRODUCTS}
     play = build / "playtest"
     codex = build / "codex-proof"
     run, guide = read(play / "qualification.json"), read(codex / "qualification.json")
-    assert run["rom_sha256"] == guide["build"]["undertaking.gbc"] == ROM
-    assert len(run["suites"]) == 36 and len(guide["checks"]) == 19
+    assert run["rom_sha256"] == guide["build"]["undertaking.gbc"] == rom_hash
+    assert len(run["suites"]) == 36 + len(extras) and len(guide["checks"]) == 19
     for entry in (*run["suites"].values(), *guide["checks"].values()):
         assert digest(ROOT / entry["source"]) == entry["source_sha256"], entry["source"]
 
@@ -80,7 +81,7 @@ def archive(args):
     packer = HERE.parent / "undertaking-codex/package.py"
     kit = json.loads(subprocess.check_output([sys.executable, "-B", packer,
         "--build", build, "--out", args.kit], cwd=ROOT))
-    assert kit["release"] == TAG
+    assert kit["release"] == tag
     write(checks / "kit.json", kit)
     copyfile(args.kit / kit["archive"], dest / kit["archive"])
 
@@ -98,7 +99,8 @@ def archive(args):
     for f in ("qualification.json", "album-qa.json", "offline.json"):
         copyfile(play / f, checks / f)
     copyfile(codex / "qualification.json", checks / "guide.json")
-    copytree(play / "tenders", checks / "tenders")
+    for trial in ("tenders", *extras):
+        copytree(play / trial, checks / trial)
     copytree(args.continuity, checks / "continuity")
     offsets = locate((dest / "undertaking.gbc").read_bytes(), (build / "folio17.c").read_text())
     frames = read(checks / "tenders/tenders.json")["setup"]["night_mail"]
@@ -124,13 +126,13 @@ def archive(args):
     visits = dest / "visits"
     for folder in ("journals", "checks"):
         copytree(args.visits / folder, visits / folder)
-    bundle = "Undertaking-Saved-Shifts-" + TAG + ".zip"
+    bundle = "Undertaking-Saved-Shifts-" + tag + ".zip"
     subprocess.run([sys.executable, "-B", PRIOR / "visits/package.py", "--freight",
                     "--release", dest.resolve(), "--visits", visits / "journals",
                     "--proof", visits / "checks/browser.json", "--player", args.visits / "Saved-shifts.html",
                     "--out", dest / bundle], check=True)
     copyfile(dest / bundle, args.kit / bundle)
-    copyfile(args.visits / "Saved-shifts.html", args.kit / ("Saved-shifts-" + TAG + ".html"))
+    copyfile(args.visits / "Saved-shifts.html", args.kit / ("Saved-shifts-" + tag + ".html"))
     (dest / "SHA256SUMS").write_text(sums(dest))
     print("Ready", dest, kit["sha256"])
 

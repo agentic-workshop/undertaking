@@ -111,6 +111,8 @@ def package(build, dest):
         edition = "undertaking-exchange" if "counter" in campaign["suites"] else "undertaking-reach"
         if "tenders" in campaign["suites"]:
             edition = "undertaking-bell"
+        if {"approach", "route"} <= campaign["suites"].keys():
+            edition = "undertaking-survey"
         guide = ROOT / "acceptance" / edition / "START-HERE.txt"
         files["START-HERE.txt"] = guide.read_bytes().replace(b"@release@", release.encode("ascii"))
     else:
