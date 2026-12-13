@@ -1,0 +1,209 @@
+{
+  "all_products_match": true,
+  "base_revision": "f70fa077efb3a06794d846ba279b871b59012aa1",
+  "baseline_source_roots": [
+    "mine",
+    "references",
+    "SignalLostResearchStation/build/web/js"
+  ],
+  "command": [
+    "make",
+    "-C",
+    "mine",
+    "-j4",
+    "campaign-player"
+  ],
+  "comparison": "SHA-256 and byte count against the completed qualification build",
+  "excluded_from_archive": [
+    "mine/build"
+  ],
+  "finished_at": "2026-12-13T13:01:16.316004+00:00",
+  "products": {
+    "Undertaking.html": {
+      "candidate": {
+        "bytes": 1600620,
+        "sha256": "d42a758d6ea049640ac9bc0a94e70588708964f7ee0fc91c64c0373f325d3f15"
+      },
+      "clean": {
+        "bytes": 1600620,
+        "sha256": "d42a758d6ea049640ac9bc0a94e70588708964f7ee0fc91c64c0373f325d3f15"
+      },
+      "match": true
+    },
+    "atlas.json": {
+      "candidate": {
+        "bytes": 98100,
+        "sha256": "f5f179e3a11ea5e4a709b08d5d354eb2ffc0a64d5f16358c225373f7381e503b"
+      },
+      "clean": {
+        "bytes": 98100,
+        "sha256": "f5f179e3a11ea5e4a709b08d5d354eb2ffc0a64d5f16358c225373f7381e503b"
+      },
+      "match": true
+    },
+    "codex.json": {
+      "candidate": {
+        "bytes": 1051893,
+        "sha256": "2801499249d59875b86675913d30e87d988db3c898561a445c203112b2cec180"
+      },
+      "clean": {
+        "bytes": 1051893,
+        "sha256": "2801499249d59875b86675913d30e87d988db3c898561a445c203112b2cec180"
+      },
+      "match": true
+    },
+    "ink.json": {
+      "candidate": {
+        "bytes": 2430,
+        "sha256": "f077f43ff1131b35ff0ffe45fc6a50ef1ac6adebe2ecebdbb2fce95a8d4f88bc"
+      },
+      "clean": {
+        "bytes": 2430,
+        "sha256": "f077f43ff1131b35ff0ffe45fc6a50ef1ac6adebe2ecebdbb2fce95a8d4f88bc"
+      },
+      "match": true
+    },
+    "undertaking-volatile.gbc": {
+      "candidate": {
+        "bytes": 1048576,
+        "sha256": "c91cc5b8a7fb2ad357ad72344a4c1fb209fb90b61b3de979c17c8d8a64c49660"
+      },
+      "clean": {
+        "bytes": 1048576,
+        "sha256": "c91cc5b8a7fb2ad357ad72344a4c1fb209fb90b61b3de979c17c8d8a64c49660"
+      },
+      "match": true
+    },
+    "undertaking.gbc": {
+      "candidate": {
+        "bytes": 1048576,
+        "sha256": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74"
+      },
+      "clean": {
+        "bytes": 1048576,
+        "sha256": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74"
+      },
+      "match": true
+    },
+    "undertaking.noi": {
+      "candidate": {
+        "bytes": 31744,
+        "sha256": "1e5781a828e57d074a42523161ec4cb0e2e14549a5954dc61cada7c1f965a65d"
+      },
+      "clean": {
+        "bytes": 31744,
+        "sha256": "1e5781a828e57d074a42523161ec4cb0e2e14549a5954dc61cada7c1f965a65d"
+      },
+      "match": true
+    }
+  },
+  "source_manifest": {
+    "file_count": 445,
+    "name": "source-manifest.json",
+    "sha256": "0d10c6c4a58014720e451398b080b96e6d628fedf9ccfcb859e0abebddd26578"
+  },
+  "started_at": "2026-12-13T13:00:45.314057+00:00",
+  "toolchain": {
+    "gbdk_binary_hashes": {
+      "lcc": {
+        "bytes": 85952,
+        "sha256": "c610f19ea2c602127c1c23b45f57d15048d7600c40e194bc1b209a2145d57d01"
+      },
+      "makebin": {
+        "bytes": 68184,
+        "sha256": "a254fad06dc062b85b7694b548a2a0ce7c634f5e16cd8c41a60e06ca3597b2c8"
+      },
+      "sdasgb": {
+        "bytes": 122760,
+        "sha256": "55dbae106c4473ed811d97740bedc42d66e62fd17b9d48f5e4299c01a31366eb"
+      },
+      "sdcc": {
+        "bytes": 2820040,
+        "sha256": "ce64cb8eaed3d1aea57ca6590a776309414907405076b4d5ac18b427e38435f7"
+      },
+      "sdldgb": {
+        "bytes": 173240,
+        "sha256": "128a43f5781427194a99415c64fbd18cf9986568dc279e679445b2defa418d9c"
+      }
+    },
+    "make": "GNU Make 3.81",
+    "node": {
+      "acorn": "8.16.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.8",
+      "ares": "1.34.9",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.5.0",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.5",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.69.0",
+      "node": "22.24.0",
+      "openssl": "3.5.10",
+      "simdjson": "5.3.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "6.29.2",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "12.4.254.21-node.57",
+      "zlib": "1.4-02826db",
+      "zstd": "1.6.0"
+    },
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "python": "Python 3.13.3",
+    "sdcc": "SDCC : z80/sm83/mos6502/mos65c02 TD- 4.5.1 #15267 (Mac OS X ppc)"
+  },
+  "working_tree_overlays": {
+    "mine/campaign/campaign.mk": {
+      "bytes": 11677,
+      "sha256": "fe0b9a20b2e5f7b5f918d97e9b6731ee0fdbdfbdda8dc320d1462c17423a627d"
+    },
+    "mine/campaign/desk.c": {
+      "bytes": 13594,
+      "sha256": "1a367944563794ca20c5bde9e4a9f9b0f852bdc1f22405ed1b8e0224737c0f84"
+    },
+    "mine/campaign/directory.c": {
+      "bytes": 11294,
+      "sha256": "5730deab4c5ec36cff320dc8a14f3266b3767c4030b7f66aa947be3c8a828627"
+    },
+    "mine/campaign/land.c": {
+      "bytes": 8653,
+      "sha256": "093c2fc3e97f84a5b820d21ab3e14a2dc8749b2f9d5234d89f07e22c42e16f8b"
+    },
+    "mine/campaign/layout_test.c": {
+      "bytes": 20368,
+      "sha256": "b4a60f73953572bd0ffe43c18757ae39ae633ff4b98ff6ebb287a0b26b8c1af3"
+    },
+    "mine/campaign/navigation.c": {
+      "bytes": 20259,
+      "sha256": "6d4c59fb72b237a07d192352770eed2ff25f77e3b5b713a1fc62987eb65648ec"
+    },
+    "mine/campaign/pit_stock.h": {
+      "bytes": 916,
+      "sha256": "c67744ea29b6f967030c0370d889953082a5e3e9b6c77b6af6baaf0329188f6f"
+    },
+    "mine/campaign/player_test.py": {
+      "bytes": 32353,
+      "sha256": "18e6fe250f5f030cfe1bc0b05c6c5df5c8c4d2f74a500193547d789ac67ac2a6"
+    },
+    "mine/campaign/primer.c": {
+      "bytes": 13939,
+      "sha256": "6a1ac56ef19e779111ad38aa7974cb5c536617cf4d0344be825063602a7e734a"
+    },
+    "mine/campaign/qualify.py": {
+      "bytes": 7065,
+      "sha256": "c29e6dca6f9aafb30179df54496dfec0a1be5b8788f9bab46fd3694746db2480"
+    },
+    "mine/campaign/quality.mk": {
+      "bytes": 5063,
+      "sha256": "54fda002310f996da1582b2777df4a2cb5c34f34a51ff0a23f930f3e4e773a34"
+    }
+  }
+}

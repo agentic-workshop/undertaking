@@ -2,6 +2,37 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Reading the pit books
+
+`undertaking-pit-books@r4` addresses the drop in the apparent Ichor count after running shifts. Keep the [Surveyors rules](PRD.md#reading-the-pit-books) and check both reads on the same deed. [Playtest 6de07564](acceptance/undertaking-pit-books/release/README.md) · [Ichor walkthrough](acceptance/undertaking-pit-books/film/Ichor.mp4)
+
+| Packet | Work |
+| --- | --- |
+| [ONO-149](FEATURES/ONO-149-tell-drilled-reserves-from-goods-in-the-warehouse.md) | Show reserves, delivered goods and the pit till separately. |
+| [ONO-150](FEATURES/ONO-150-follow-ore-and-cargo-through-one-and-three-shifts.md) | Replay the decline in reserves and the arrival of trade goods. |
+| [ONO-151](FEATURES/ONO-151-qualify-the-clarified-pit-books-on-the-cartridge.md) | Check the native image, browser player and returning journals. |
+| [ONO-154](FEATURES/ONO-154-keep-the-pit-readout-in-its-two-page-banks.md) | Remove unused copies of the readout from other ROM banks. |
+| [ONO-155](FEATURES/ONO-155-show-the-whole-shift-order-on-the-pit-receipt.md) | Compare local sales with the change in stored goods over the entire order. |
+| [ONO-157](FEATURES/ONO-157-watch-the-fate-of-the-ichor-at-nine-bells.md) | Show the real cartridge screens for extraction, storage and a working Tonic order. |
+
+## Two mines and the price of Saint Orra
+
+`undertaking-economy@r4` follows the owner's report that two working mines can finance a city takeover. The reference is the [Surveyors cartridge](acceptance/undertaking-survey/README.md) (`ce9aaf07`). Record the opening and the time spent running each mine before proposing changes to extraction or delegated orders. Keep experimental rules on the host during this study. [Findings](acceptance/undertaking-balance/README.md) · [Interactive accounts](acceptance/undertaking-balance/book/Accounts.html)
+
+| Packet | Question |
+| --- | --- |
+| [ONO-141](FEATURES/ONO-141-follow-two-mines-from-a-fresh-deed-to-the-council.md) | What does a House actually pay from its first accident through the election? |
+| [ONO-142](FEATURES/ONO-142-measure-mine-lifetimes-and-officer-interventions.md) | When does a working mine stop shipping, and what can its officer prevent? |
+| [ONO-143](FEATURES/ONO-143-compare-mining-income-with-rival-investments.md) | How do a second pit, industry, town property and rail compare with waiting? |
+| [ONO-144](FEATURES/ONO-144-price-the-path-from-two-leases-to-political-office.md) | What can money buy in Saint Orra and what still stands in the way of office? |
+| [ONO-145](FEATURES/ONO-145-trial-longer-seams-and-bounded-officer-orders.md) | Which change gives a steward more time between decisions while keeping the owner in charge? |
+| [ONO-146](FEATURES/ONO-146-audit-working-capital-and-trade-after-the-accident.md) | Which loans, wages and trades change the cost of expansion? |
+| [ONO-147](FEATURES/ONO-147-reconcile-the-local-and-archived-surveyors-builds.md) | Do the local and archived builds play the same route? |
+| [ONO-148](FEATURES/ONO-148-open-the-two-mine-accounts-for-inspection.md) | Can a player inspect and repeat the result? |
+| [ONO-152](FEATURES/ONO-152-measure-the-cost-of-delaying-the-reckoning.md) | What does it cost to keep buying streets after the Sleeper wakes? |
+| [ONO-153](FEATURES/ONO-153-price-a-large-sale-against-actual-demand.md) | How should a large delivery affect the next bid? |
+| [ONO-156](FEATURES/ONO-156-trace-the-cost-of-a-standing-order-at-physic-row.md) | How much Ichor does an automated Tonic workshop use and how much attention does it save? |
+
 ## Surveyors balance trial
 
 The native game remains fixed at ce9aaf07. Compare two investments under the cartridge rules and look for a dominant strategy across deeds.

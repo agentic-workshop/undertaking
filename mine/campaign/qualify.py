@@ -12,6 +12,9 @@ from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
+# A spawned worker inherits the parent’s replay helpers on sys.path.
+# Resolve this campaign's playtest.py before tools/replay/playtest.py.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playtest import BUILD, MINE, ROM, ROOT, digest, inspect
 
 PROOFS = MINE.parent / "acceptance" / "undertaking-campaign"

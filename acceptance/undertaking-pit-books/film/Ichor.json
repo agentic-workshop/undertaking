@@ -1,0 +1,350 @@
+{
+  "rom": "acceptance/undertaking-pit-books/release/6de07564/undertaking.gbc",
+  "rom_sha256": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74",
+  "pyboy": "2.9.0",
+  "pillow": "13.0.0",
+  "evidence": {
+    "acceptance/undertaking-pit-books/release/visit/scenes.json": "64d5bb359396495c6e8367526a4d1dad3104ee282b3c59b56698b7b973d135d0",
+    "acceptance/undertaking-pit-books/release/visit/native.json": "9304b2480b22ab4b02a80f0b51c7e1499ed44c4634c4540bda88cb08cff90d62",
+    "acceptance/undertaking-pit-books/orders/tonic/evidence.json": "173c03cce73103b2f69fd13bb5d8d0931aeccd604a4ac5c80061c5ed10cd78c1",
+    "acceptance/undertaking-pit-books/orders/tonic/prepare/pad.tsv": "bf83f76310d3e9b00d67d27d6219ca9e9f175c217680fbac3a090a331e2b0256"
+  },
+  "fonts": {
+    "Georgia.ttf": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "Georgia Italic.ttf": "7758840cacb7382db65aa038e9fd1194d077ba9b55fe748f9cfb196d2773ac4e",
+    "Arial Bold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0"
+  },
+  "lcd": {
+    "origin": [
+      60,
+      120
+    ],
+    "size": [
+      160,
+      144
+    ],
+    "scale": 6,
+    "fps": 24,
+    "source_sample": "paced_start_refresh + floor(60 * shot_frame_index / 24)"
+  },
+  "replays": {
+    "nine-bells": {
+      "journal": "acceptance/undertaking-pit-books/shifts/nine-bells-shift-0.sav",
+      "journal_sha256": "77e89287f28f62b9f2c3bf5d52871bbbb009b5fd09a767c76995b509f30ffa3d",
+      "saved_sha256": "1d307c3eb49927fc6268369f6a679fc0c931ae4116a06d47132d2c4b686d796f",
+      "original_refreshes": 662,
+      "paced_refreshes": 1686,
+      "pad_presses": 21,
+      "hold_refreshes": 4,
+      "waits_after_refresh": {
+        "309": 256,
+        "330": 256,
+        "425": 256,
+        "662": 256
+      },
+      "verified_pngs_per_pass": 6
+    },
+    "physic-row-idle": {
+      "journal": "acceptance/undertaking-pit-books/orders/tonic/shift-23.sav",
+      "journal_sha256": "6c52bbd053d35da6e2081ca26824a8cad0c1121d3ac18ce9cab4386ef8674d4d",
+      "saved_sha256": "6c52bbd053d35da6e2081ca26824a8cad0c1121d3ac18ce9cab4386ef8674d4d",
+      "original_refreshes": 659,
+      "paced_refreshes": 1427,
+      "pad_presses": 25,
+      "hold_refreshes": 4,
+      "waits_after_refresh": {
+        "335": 256,
+        "355": 256,
+        "455": 256
+      },
+      "verified_pngs_per_pass": 7
+    },
+    "physic-row-at-work": {
+      "journal": "acceptance/undertaking-pit-books/orders/tonic/shift-23-staffed.sav",
+      "journal_sha256": "7f54470f11e2a8a422257a5e4aa8cf533d71d3e589871187404776dc085dec57",
+      "saved_sha256": "7f54470f11e2a8a422257a5e4aa8cf533d71d3e589871187404776dc085dec57",
+      "original_refreshes": 665,
+      "paced_refreshes": 2073,
+      "pad_presses": 25,
+      "hold_refreshes": 4,
+      "waits_after_refresh": {
+        "335": 256,
+        "357": 256,
+        "459": 256,
+        "551": 256,
+        "665": 384
+      },
+      "verified_pngs_per_pass": 7
+    },
+    "prepare-tonic": {
+      "journal": "acceptance/undertaking-balance/pad/visits/shift-22.sav",
+      "journal_sha256": "62f0921bf993cb28eb656bbee74f4dbc3bcdc2220b73399c8fe4dec656fb9fe7",
+      "saved_sha256": "6c52bbd053d35da6e2081ca26824a8cad0c1121d3ac18ce9cab4386ef8674d4d",
+      "original_refreshes": 1651,
+      "paced_refreshes": 2163,
+      "pad_presses": 84,
+      "hold_refreshes": 4,
+      "waits_after_refresh": {
+        "1245": 256,
+        "1267": 256
+      },
+      "verified_pngs_per_pass": 5
+    }
+  },
+  "edit": [
+    {
+      "visit": "nine-bells",
+      "anchor": "restored",
+      "seconds": 3.75,
+      "title": "Why is Ichor falling?",
+      "context": "Nine Bells · Shift 0",
+      "caption": [
+        "Ore at drills is still in the seam.",
+        "Ichor held is stock in the warehouse."
+      ],
+      "lead": 0,
+      "start_frame": 0,
+      "frame_count": 90,
+      "original_start_refresh": 309,
+      "original_anchor_refresh": 309,
+      "paced_start_refresh": 309,
+      "source_rgb24_sequence_sha256": "b4340e9d693cc9e45c443dd31e6fd4adccaf2820be01b5e90e6f1df90a80d694"
+    },
+    {
+      "visit": "nine-bells",
+      "anchor": "after-one",
+      "seconds": 3.5,
+      "title": "One shift at Nine Bells",
+      "context": "Shift 1 · Sold 3 ore · Ichor +1",
+      "caption": [
+        "The pit sells 3 ore.",
+        "The warehouse gains 1 Ichor."
+      ],
+      "lead": 13,
+      "start_frame": 90,
+      "frame_count": 84,
+      "original_start_refresh": 317,
+      "original_anchor_refresh": 330,
+      "paced_start_refresh": 573,
+      "source_rgb24_sequence_sha256": "ea3cec1a1fccfb4de83bfd48e029b1c45a0369fc9f9b796ae90502187837a5b7"
+    },
+    {
+      "visit": "nine-bells",
+      "anchor": "after-three",
+      "seconds": 4,
+      "title": "Three more shifts",
+      "context": "Shift 4 · Sold 9 ore · Ichor +3",
+      "caption": [
+        "Ore at drills|46 → 43 → 34",
+        "Ichor held|0 → 1 → 4"
+      ],
+      "lead": 15,
+      "start_frame": 174,
+      "frame_count": 96,
+      "original_start_refresh": 410,
+      "original_anchor_refresh": 425,
+      "paced_start_refresh": 922,
+      "source_rgb24_sequence_sha256": "072d1f61c7259483571524ea36358bfa66096db62daec954e98bccc759b96f98"
+    },
+    {
+      "visit": "nine-bells",
+      "anchor": "last-shift-statement",
+      "seconds": 3.25,
+      "title": "Read the date",
+      "context": "Nine Bells · Pit statement",
+      "caption": [
+        "The shift 4 statement covers one shift.",
+        "3 ore sold and 1 Ichor brought in."
+      ],
+      "lead": 0,
+      "start_frame": 270,
+      "frame_count": 78,
+      "original_start_refresh": 662,
+      "original_anchor_refresh": 662,
+      "paced_start_refresh": 1430,
+      "source_rgb24_sequence_sha256": "4c5a3d1e0311f2e73f967ffbe00b18814d82f0a9605a264858d1e938db51091d"
+    },
+    {
+      "visit": "physic-row-idle",
+      "anchor": "restored",
+      "seconds": 3.5,
+      "title": "The seam is dry",
+      "context": "Physic Row idle · Shift 23",
+      "caption": [
+        "Both visits start with 5 Salt, 5 Ichor",
+        "and the same Tonic order at Physic Row."
+      ],
+      "lead": 0,
+      "start_frame": 348,
+      "frame_count": 84,
+      "original_start_refresh": 335,
+      "original_anchor_refresh": 335,
+      "paced_start_refresh": 335,
+      "source_rgb24_sequence_sha256": "48ca2223e5af5d631a996fc60cb50b5149db321941fccce27cf5c205bc028004"
+    },
+    {
+      "visit": "physic-row-idle",
+      "anchor": "after-one",
+      "seconds": 3,
+      "title": "Run one shift",
+      "context": "Physic Row idle · Shift 24",
+      "caption": [
+        "Zero ore sold.",
+        "The warehouse still holds 5 Ichor."
+      ],
+      "lead": 12,
+      "start_frame": 432,
+      "frame_count": 72,
+      "original_start_refresh": 343,
+      "original_anchor_refresh": 355,
+      "paced_start_refresh": 599,
+      "source_rgb24_sequence_sha256": "9825661050ea6297a97b942322cab24a0a9ceb26f97e1cc619bc64cb0f58fba2"
+    },
+    {
+      "visit": "physic-row-idle",
+      "anchor": "after-three",
+      "seconds": 3.5,
+      "title": "Run three more",
+      "context": "Physic Row idle · Shift 27",
+      "caption": [
+        "Ichor held|5 → 5 → 5",
+        "Both receipts show Ichor +0."
+      ],
+      "lead": 19,
+      "start_frame": 504,
+      "frame_count": 84,
+      "original_start_refresh": 436,
+      "original_anchor_refresh": 455,
+      "paced_start_refresh": 948,
+      "source_rgb24_sequence_sha256": "b39e5e7d1010e297a48e2d66bf05bcfb144b38dce33e33b903220e059e84bb72"
+    },
+    {
+      "visit": "prepare-tonic",
+      "anchor": "recipe",
+      "seconds": 3.5,
+      "title": "The Tonic recipe",
+      "context": "Physic Row · Shift 22",
+      "caption": [
+        "1 Salt + 1 Ichor makes 1 Tonic.",
+        ""
+      ],
+      "lead": 0,
+      "start_frame": 588,
+      "frame_count": 84,
+      "original_start_refresh": 1245,
+      "original_anchor_refresh": 1245,
+      "paced_start_refresh": 1245,
+      "source_rgb24_sequence_sha256": "b8c4ff6658ae1b8a65ee65b213456188135a42486d8b9aa398cf51e1c7f763d5"
+    },
+    {
+      "visit": "prepare-tonic",
+      "anchor": "standing-order",
+      "seconds": 2.75,
+      "title": "A standing order",
+      "context": "Physic Row · Shift 22",
+      "caption": [
+        "Miss Finch can run it each shift.",
+        ""
+      ],
+      "lead": 8,
+      "start_frame": 672,
+      "frame_count": 66,
+      "original_start_refresh": 1259,
+      "original_anchor_refresh": 1267,
+      "paced_start_refresh": 1515,
+      "source_rgb24_sequence_sha256": "a62c240407fd37ed2947cd0093e0c4a6a1ddf09c7309552c3103471bb7d40a82"
+    },
+    {
+      "visit": "physic-row-at-work",
+      "anchor": "restored",
+      "seconds": 2.75,
+      "title": "Reopen shift 23",
+      "context": "Physic Row at work",
+      "caption": [
+        "Same dry pit. Same 5 Ichor.",
+        "Finch is on duty at Physic Row."
+      ],
+      "lead": 0,
+      "start_frame": 738,
+      "frame_count": 66,
+      "original_start_refresh": 335,
+      "original_anchor_refresh": 335,
+      "paced_start_refresh": 335,
+      "source_rgb24_sequence_sha256": "a793c093b5adec4a51eb8be9b13a07749e83cb583b51556ac90f8602404396be"
+    },
+    {
+      "visit": "physic-row-at-work",
+      "anchor": "after-one",
+      "seconds": 3.5,
+      "title": "Run one shift again",
+      "context": "Miss Finch on duty · Shift 24",
+      "caption": [
+        "Zero ore sold.",
+        "The workshop uses 1 Ichor."
+      ],
+      "lead": 14,
+      "start_frame": 804,
+      "frame_count": 84,
+      "original_start_refresh": 343,
+      "original_anchor_refresh": 357,
+      "paced_start_refresh": 599,
+      "source_rgb24_sequence_sha256": "db4062095cd395127b826cf0ec221e73ec6c89eb212484a37bdfe75119123a40"
+    },
+    {
+      "visit": "physic-row-at-work",
+      "anchor": "after-three",
+      "seconds": 4,
+      "title": "Run three more again",
+      "context": "Miss Finch on duty · Shift 27",
+      "caption": [
+        "Ichor held|5 → 4 → 1",
+        "Finch makes one Tonic each shift."
+      ],
+      "lead": 21,
+      "start_frame": 888,
+      "frame_count": 96,
+      "original_start_refresh": 438,
+      "original_anchor_refresh": 459,
+      "paced_start_refresh": 950,
+      "source_rgb24_sequence_sha256": "b8487b232c59c9a2dd56c0148439a82f2b8b2f02eca46f8861d378a484e9394a"
+    },
+    {
+      "visit": "physic-row-at-work",
+      "anchor": "warehouse-products",
+      "seconds": 3.5,
+      "title": "Check the warehouse",
+      "context": "Shift 27 · Products",
+      "caption": [
+        "1 Tonic has arrived.",
+        "3 more are due."
+      ],
+      "lead": 13,
+      "start_frame": 984,
+      "frame_count": 84,
+      "original_start_refresh": 538,
+      "original_anchor_refresh": 551,
+      "paced_start_refresh": 1306,
+      "source_rgb24_sequence_sha256": "456de8a23ed61e53f3e2d44d3b9aa714e577301291d05de111fa778e41b81523"
+    },
+    {
+      "visit": "physic-row-at-work",
+      "anchor": "physic-row-report",
+      "seconds": 4.5,
+      "title": "Follow the dispatch",
+      "context": "Now 27 · Report from 24",
+      "caption": [
+        "2 Tonics are in the post. 1 waits to be sent.",
+        "Finch used the missing Ichor to make Tonic."
+      ],
+      "lead": 0,
+      "start_frame": 1068,
+      "frame_count": 108,
+      "original_start_refresh": 665,
+      "original_anchor_refresh": 665,
+      "paced_start_refresh": 1689,
+      "source_rgb24_sequence_sha256": "ca49340a6b22b0a2ab7b6c3a823109649fddbe948e7f9b330d80ce33f333bb46"
+    }
+  ],
+  "movie_sha256": "b373453d730513a25fc2d0588a6a4a8686e406a0485fb71d0e542b040f87abcc",
+  "movie_bytes": 2499992
+}

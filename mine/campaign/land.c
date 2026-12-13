@@ -1,4 +1,4 @@
-#include "type.h"
+#include "pit_stock.h"
 
 #include "country.h"
 #include "reach.h"
@@ -94,15 +94,15 @@ static void mine(void)
     const Holding *h=&R.site[id];
     art(I_PIT,5,site(id));
     status_line(6);
-    row(7,"Pit   "); money(7,mine_sim.cash); add(7,"    "); add(7,wares[h->product]);
-    add(7,"   "); num(7,h->known.stock);
+    pit_stock(7,h);
     gold(8,faults[h->fault]); add(8,"    "); add(8,person(h->officer));
-    option(9,PG_WORKS,id,"Mine works");
+    option(9,PG_WORKS,id,"Mine works    Pit till "); money(9,mine_sim.cash);
     order(10,ACT_WAIT,1,"Run one shift");
     option(11,OP_ENTER,0,"Take command");
     option(12,PG_UPKEEP,id,"Service & patrols");
     option(13,PG_POST,id,"Appoint a steward");
     option(14,PG_REPORT,id,"Pit statement");
+    if (U.has_bill && id==R.active) pit_receipt(14,h,1);
     option(15,PG_WORLD,0,"Regional map");
     option(16,OP_DESK,0,"House desk");
     footer("B Mine    Sel House    Start Save");

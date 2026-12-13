@@ -1,0 +1,2253 @@
+{
+  "rom_sha256": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74",
+  "symbols_sha256": "1e5781a828e57d074a42523161ec4cb0e2e14549a5954dc61cada7c1f965a65d",
+  "pyboy": "2.9.0",
+  "visits": {
+    "nine-bells": {
+      "frames": 662,
+      "min_sp": "0xdf6c",
+      "sampled_stack_margin": 748,
+      "sampled_sprites": 1,
+      "sampled_sprites_per_line": 1,
+      "pages": [
+        "DESK",
+        "FILE",
+        "GUIDE",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "SHIFT"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          309,
+          "down"
+        ],
+        [
+          317,
+          "a"
+        ],
+        [
+          330,
+          "select"
+        ],
+        [
+          354,
+          "up"
+        ],
+        [
+          362,
+          "up"
+        ],
+        [
+          370,
+          "up"
+        ],
+        [
+          378,
+          "a"
+        ],
+        [
+          402,
+          "down"
+        ],
+        [
+          410,
+          "a"
+        ],
+        [
+          425,
+          "start"
+        ],
+        [
+          447,
+          "a"
+        ],
+        [
+          515,
+          "b"
+        ],
+        [
+          538,
+          "b"
+        ],
+        [
+          561,
+          "select"
+        ],
+        [
+          585,
+          "a"
+        ],
+        [
+          610,
+          "up"
+        ],
+        [
+          618,
+          "up"
+        ],
+        [
+          626,
+          "up"
+        ],
+        [
+          634,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          330,
+          "WAIT",
+          1,
+          1,
+          36
+        ],
+        [
+          425,
+          "WAIT",
+          3,
+          4,
+          60
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 253,
+          "sha256": "eb6399554c7d056382ab6d6b24ccc8a53f068daab423fa5bd687feba7deefe6d",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 309,
+          "sha256": "6a9d2bc33994e98af12b7c2111ab1474c508e968a8dce58912500bda9dd194eb",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 44,
+          "sold": 0,
+          "due": 88
+        },
+        "after-one": {
+          "frame": 330,
+          "sha256": "43b6167f576740cf7bd8a8ee0cc129b7609fe3cdbb19b489388f8f16c935493b",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "after-three": {
+          "frame": 425,
+          "sha256": "49e726a3c6ed3b05a6b5c4211e7097a479aea899982550fe394a0620098c9099",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "signed": {
+          "frame": 515,
+          "sha256": "fa593a10f670675f5bd08f97240c287cbfafe1cff3bc45db37a1309d0bc96fa2",
+          "page": "FILE",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "last-shift-statement": {
+          "frame": 662,
+          "sha256": "76d4a0d837c6978b3eb27d5c26e4b3aed92f073e4fab731a6d4d1b1b932df44e",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 11,
+          "median": 24,
+          "worst": 68
+        },
+        "cursor": {
+          "count": 8,
+          "median": 8.0,
+          "worst": 8
+        },
+        "action": {
+          "count": 2,
+          "median": 14.0,
+          "worst": 15
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 0,
+          "size": 1683,
+          "sha256": "6154c35c7b1e9e0523ba9eee4903540a1926e1e4d823baa0cf8718cee81a58c3"
+        },
+        {
+          "number": 1,
+          "turn": 4,
+          "size": 1683,
+          "sha256": "3f8f423045b1db9445f8af42df3388d258929f854af2e99ef2c39b560a838c02"
+        }
+      ],
+      "signed_sha256": "1d307c3eb49927fc6268369f6a679fc0c931ae4116a06d47132d2c4b686d796f",
+      "receipt_lines": {
+        "after_one": "Pit statement  Sold 3  Ichor +1",
+        "after_three": "3 shifts  Sold 9 ore  Ichor +3",
+        "dated_statement": [
+          "Open    Report   4",
+          "Sold   3    Gross   $15",
+          "Warehouse now    4 Ichor",
+          "Brought   1 Ichor"
+        ]
+      },
+      "source_sha256": "77e89287f28f62b9f2c3bf5d52871bbbb009b5fd09a767c76995b509f30ffa3d"
+    },
+    "red-abbey": {
+      "frames": 1068,
+      "min_sp": "0xdf65",
+      "sampled_stack_margin": 741,
+      "sampled_sprites": 15,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "DESK",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "RIDE",
+        "TITLES",
+        "TOWN",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          262,
+          "a"
+        ],
+        [
+          331,
+          "up"
+        ],
+        [
+          339,
+          "up"
+        ],
+        [
+          347,
+          "up"
+        ],
+        [
+          355,
+          "a"
+        ],
+        [
+          382,
+          "down"
+        ],
+        [
+          390,
+          "a"
+        ],
+        [
+          413,
+          "a"
+        ],
+        [
+          438,
+          "select"
+        ],
+        [
+          462,
+          "down"
+        ],
+        [
+          470,
+          "a"
+        ],
+        [
+          496,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          517,
+          "down"
+        ],
+        [
+          528,
+          "a"
+        ],
+        [
+          555,
+          "a"
+        ],
+        [
+          1040,
+          "start"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "ticket": {
+          "frame": 262,
+          "sha256": "46f7bd19c6ae2617a2b40eb54ab12b70e63a78b0f3c9c0f13ac57565532dfc0e",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 331,
+          "sha256": "bd53181eeabd4f7b255454d009826fde13d975da3855f7a9aeed4c0fcf98ff1c",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 11,
+          "cash": 277,
+          "where": 1,
+          "tick": 349,
+          "sold": 48,
+          "due": 5
+        },
+        "red-statement": {
+          "frame": 382,
+          "sha256": "c13ce0adb1126ae3ffd3d40ab9a3c36cc2c7e541843b930215c62bc7ec697546",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 11,
+          "cash": 277,
+          "where": 1,
+          "tick": 349,
+          "sold": 48,
+          "due": 5
+        },
+        "home-statement": {
+          "frame": 438,
+          "sha256": "ace3505136c1f559e8a7bfcf1ebee19cada002096a675a2b0b902f41530893ac",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 11,
+          "cash": 277,
+          "where": 1,
+          "tick": 349,
+          "sold": 48,
+          "due": 5
+        },
+        "town": {
+          "frame": 1068,
+          "sha256": "179cdc118ff04947f54b3a9d1f6788171c2421c4cfc58f9e78fe4922b813ad5c",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 12,
+          "cash": 277,
+          "where": 5,
+          "tick": 349,
+          "sold": 54,
+          "due": 2
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 8,
+          "median": 26.5,
+          "worst": 69
+        },
+        "cursor": {
+          "count": 9,
+          "median": 8,
+          "worst": 28
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 11,
+          "size": 2363,
+          "sha256": "91386f7e3d892d17e3d9b71b2a01f598eefc81205fd822b84a501e3c1fdca072"
+        }
+      ],
+      "source_sha256": "f6877d2c282eaffdde4b33214db1aff7e9cb057f933deea3220e5e8e1c92e752"
+    },
+    "council": {
+      "frames": 1558,
+      "min_sp": "0xdf65",
+      "sampled_stack_margin": 741,
+      "sampled_sprites": 20,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "CONFIRM",
+        "COUNCIL",
+        "DESK",
+        "GOOD",
+        "LAB",
+        "MARKET",
+        "NEWS",
+        "RESUME",
+        "TOWN",
+        "UPKEEP",
+        "WARD",
+        "WOKE"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          263,
+          "a"
+        ],
+        [
+          333,
+          "right"
+        ],
+        [
+          345,
+          "right"
+        ],
+        [
+          356,
+          "right"
+        ],
+        [
+          367,
+          "right"
+        ],
+        [
+          375,
+          "right"
+        ],
+        [
+          383,
+          "a"
+        ],
+        [
+          868,
+          "start"
+        ],
+        [
+          898,
+          "a"
+        ],
+        [
+          917,
+          "b"
+        ],
+        [
+          939,
+          "a"
+        ],
+        [
+          958,
+          "b"
+        ],
+        [
+          979,
+          "down"
+        ],
+        [
+          987,
+          "a"
+        ],
+        [
+          1011,
+          "up"
+        ],
+        [
+          1019,
+          "up"
+        ],
+        [
+          1027,
+          "up"
+        ],
+        [
+          1035,
+          "up"
+        ],
+        [
+          1043,
+          "a"
+        ],
+        [
+          1065,
+          "a"
+        ],
+        [
+          1074,
+          "select"
+        ],
+        [
+          1098,
+          "a"
+        ],
+        [
+          1121,
+          "left"
+        ],
+        [
+          1129,
+          "left"
+        ],
+        [
+          1137,
+          "left"
+        ],
+        [
+          1148,
+          "left"
+        ],
+        [
+          1159,
+          "left"
+        ],
+        [
+          1171,
+          "left"
+        ],
+        [
+          1183,
+          "left"
+        ],
+        [
+          1194,
+          "up"
+        ],
+        [
+          1206,
+          "up"
+        ],
+        [
+          1217,
+          "up"
+        ],
+        [
+          1228,
+          "up"
+        ],
+        [
+          1236,
+          "a"
+        ],
+        [
+          1264,
+          "select"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1312,
+          "left"
+        ],
+        [
+          1324,
+          "down"
+        ],
+        [
+          1332,
+          "a"
+        ],
+        [
+          1362,
+          "down"
+        ],
+        [
+          1370,
+          "a"
+        ],
+        [
+          1390,
+          "a"
+        ],
+        [
+          1401,
+          "b"
+        ],
+        [
+          1421,
+          "select"
+        ],
+        [
+          1446,
+          "a"
+        ],
+        [
+          1468,
+          "right"
+        ],
+        [
+          1480,
+          "up"
+        ],
+        [
+          1488,
+          "a"
+        ],
+        [
+          1516,
+          "a"
+        ],
+        [
+          1537,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          917,
+          "STUDY",
+          0,
+          23,
+          747
+        ],
+        [
+          958,
+          "STUDY",
+          0,
+          24,
+          729
+        ],
+        [
+          1074,
+          "BUY_GOOD",
+          6,
+          24,
+          676
+        ],
+        [
+          1401,
+          "REPAIR",
+          5,
+          24,
+          669
+        ],
+        [
+          1558,
+          "STAND",
+          0,
+          24,
+          651
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 333,
+          "sha256": "1d2d1ac456a005a165de29719d5d312e9acf85b721d88c688d5146c95a576f06",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 722,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "seal-receipt": {
+          "frame": 1074,
+          "sha256": "c794f8e2830e5958b62d3a5ea69a7cdd5ca1cd81f821a2b08921258fb5d0a337",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 676,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "one-vote-blocked": {
+          "frame": 1264,
+          "sha256": "370620088ab16f0c62fb652bc81c8d38a8adea8e41732a3917accb9e02064d0a",
+          "page": "COUNCIL",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 676,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "vote-restored": {
+          "frame": 1516,
+          "sha256": "49a79462f136e9e625c11c1d07796a7b53735595d2d78b3d1e55c2b508fab3a2",
+          "page": "COUNCIL",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 669,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "elected": {
+          "frame": 1558,
+          "sha256": "78057c4a53f2f2097d7da890abdb2b562a7a509df2a23cb680e56d0e59c80316",
+          "page": "WOKE",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 651,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 21,
+          "median": 23,
+          "worst": 70
+        },
+        "cursor": {
+          "count": 27,
+          "median": 11,
+          "worst": 30
+        },
+        "action": {
+          "count": 2,
+          "median": 10.0,
+          "worst": 11
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 11,
+          "size": 2363,
+          "sha256": "91386f7e3d892d17e3d9b71b2a01f598eefc81205fd822b84a501e3c1fdca072"
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2361,
+          "sha256": "4865f128e96a64f400ba85fbe65fa71acb6e11d19ef3f5f14be5bff8edf4c480"
+        }
+      ],
+      "source_sha256": "62f0921bf993cb28eb656bbee74f4dbc3bcdc2220b73399c8fe4dec656fb9fe7"
+    },
+    "physic-row-idle": {
+      "frames": 659,
+      "min_sp": "0xdf67",
+      "sampled_stack_margin": 743,
+      "sampled_sprites": 1,
+      "sampled_sprites_per_line": 1,
+      "pages": [
+        "BAG",
+        "DESK",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "SHIFT",
+        "TITLES"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          263,
+          "a"
+        ],
+        [
+          335,
+          "down"
+        ],
+        [
+          343,
+          "a"
+        ],
+        [
+          355,
+          "select"
+        ],
+        [
+          380,
+          "up"
+        ],
+        [
+          388,
+          "up"
+        ],
+        [
+          396,
+          "up"
+        ],
+        [
+          404,
+          "a"
+        ],
+        [
+          428,
+          "down"
+        ],
+        [
+          436,
+          "a"
+        ],
+        [
+          455,
+          "select"
+        ],
+        [
+          480,
+          "down"
+        ],
+        [
+          488,
+          "down"
+        ],
+        [
+          496,
+          "down"
+        ],
+        [
+          504,
+          "down"
+        ],
+        [
+          512,
+          "a"
+        ],
+        [
+          534,
+          "right"
+        ],
+        [
+          547,
+          "select"
+        ],
+        [
+          571,
+          "down"
+        ],
+        [
+          579,
+          "down"
+        ],
+        [
+          587,
+          "a"
+        ],
+        [
+          614,
+          "right"
+        ],
+        [
+          629,
+          "down"
+        ],
+        [
+          637,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          355,
+          "WAIT",
+          1,
+          24,
+          559
+        ],
+        [
+          455,
+          "WAIT",
+          3,
+          27,
+          571
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "159c2d92d41839526801507847553c23a8ad872d28f0525db5b89c147d489383",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 335,
+          "sha256": "1b0974775b56ed2caa06b1e55ef1cd72f4e5866d72daa7bbac456322a061d1a1",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 23,
+          "cash": 541,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "after-one": {
+          "frame": 355,
+          "sha256": "193dbc3b891969cc29b9cc4dbc8b60b8b3179b815a6f546eef64b5bfd9df5bd7",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 559,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "after-three": {
+          "frame": 455,
+          "sha256": "78fcdf956791efc0f5e3bd1b04d196c99b5cfc91b8ae912f6afe47796baad4a8",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 571,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "warehouse-raw": {
+          "frame": 534,
+          "sha256": "3dbed107aebc80b066516b9a2aa4fe76d634dec2feb414d8b457ead8ee434a4c",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 571,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "warehouse-products": {
+          "frame": 547,
+          "sha256": "4f9bcfbe20bb9c48381f68524634a38e4501a4ff668483daf3899a9c0747b47b",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 571,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "physic-row-report": {
+          "frame": 659,
+          "sha256": "86564e834e6318439f28c10bfb3256b93b15da1b9ca0cbc53166eb720200c40c",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 571,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 9,
+          "median": 25,
+          "worst": 72
+        },
+        "cursor": {
+          "count": 14,
+          "median": 8.0,
+          "worst": 15
+        },
+        "action": {
+          "count": 2,
+          "median": 15.5,
+          "worst": 19
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 23,
+          "size": 2361,
+          "sha256": "4af8abfd252fd524c94d07a4b34433bd186328aa6c2b6229c0c014bf22a9a89f"
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2361,
+          "sha256": "4865f128e96a64f400ba85fbe65fa71acb6e11d19ef3f5f14be5bff8edf4c480"
+        }
+      ],
+      "order_observations": {
+        "before": {
+          "accounts": {
+            "turn": 23,
+            "cash": 541,
+            "crafted": 0,
+            "extracted": 160,
+            "rng": 12041,
+            "salt": 5,
+            "ichor": 5,
+            "tonic": 0,
+            "tonic_in_letter": 0,
+            "tonic_pending": 0,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 0,
+            "workshop_order": 1
+          },
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Nine Bells",
+            "Shift 23  House $541",
+            "Ore at drills 0  Ichor held 5",
+            "Seam dry    Inez Shaw",
+            "Mine works    Pit till $28",
+            "Run one shift",
+            "Take command",
+            "Service & patrols",
+            "Appoint a steward",
+            "Pit statement",
+            "Regional map",
+            "House desk",
+            "B Mine    Sel House    Start Save"
+          ]
+        },
+        "after-one": {
+          "accounts": {
+            "turn": 24,
+            "cash": 559,
+            "crafted": 0,
+            "extracted": 160,
+            "rng": 23956,
+            "salt": 5,
+            "ichor": 5,
+            "tonic": 0,
+            "tonic_in_letter": 0,
+            "tonic_pending": 0,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 0,
+            "workshop_order": 1
+          },
+          "receipt": "Pit statement  Sold 0  Ichor +0",
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Nine Bells",
+            "Shift 24  House $559",
+            "Ore at drills 0  Ichor held 5",
+            "Seam dry    Inez Shaw",
+            "Mine works    Pit till $28",
+            "Run one shift",
+            "Take command",
+            "Service & patrols",
+            "Appoint a steward",
+            "Pit statement  Sold 0  Ichor +0",
+            "Regional map",
+            "House desk",
+            "B Mine    Sel House    Start Save"
+          ]
+        },
+        "after-three": {
+          "accounts": {
+            "turn": 27,
+            "cash": 571,
+            "crafted": 0,
+            "extracted": 160,
+            "rng": 24851,
+            "salt": 5,
+            "ichor": 5,
+            "tonic": 0,
+            "tonic_in_letter": 0,
+            "tonic_pending": 0,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 0,
+            "workshop_order": 1
+          },
+          "receipt": "3 shifts  Sold 0 ore  Ichor +0",
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "SHIFT   ORDERS",
+            "Shift 27  House $571",
+            "Ore at drills 0  Ichor held 5",
+            "3 shifts  Sold 0 ore  Ichor +0",
+            "A paid job takes one shift.",
+            "House cash change    +$12",
+            "Run one shift",
+            "Run three shifts",
+            "Work a gang   +$6",
+            "",
+            "What's next?",
+            "Left   Trains    Right   Post",
+            "L/R  1/3    A Pick    B Back"
+          ]
+        }
+      },
+      "source_sha256": "6c52bbd053d35da6e2081ca26824a8cad0c1121d3ac18ce9cab4386ef8674d4d"
+    },
+    "physic-row-at-work": {
+      "frames": 665,
+      "min_sp": "0xdf6b",
+      "sampled_stack_margin": 747,
+      "sampled_sprites": 1,
+      "sampled_sprites_per_line": 1,
+      "pages": [
+        "BAG",
+        "DESK",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "SHIFT",
+        "TITLES"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          263,
+          "a"
+        ],
+        [
+          335,
+          "down"
+        ],
+        [
+          343,
+          "a"
+        ],
+        [
+          357,
+          "select"
+        ],
+        [
+          382,
+          "up"
+        ],
+        [
+          390,
+          "up"
+        ],
+        [
+          398,
+          "up"
+        ],
+        [
+          406,
+          "a"
+        ],
+        [
+          430,
+          "down"
+        ],
+        [
+          438,
+          "a"
+        ],
+        [
+          459,
+          "select"
+        ],
+        [
+          484,
+          "down"
+        ],
+        [
+          492,
+          "down"
+        ],
+        [
+          500,
+          "down"
+        ],
+        [
+          508,
+          "down"
+        ],
+        [
+          516,
+          "a"
+        ],
+        [
+          538,
+          "right"
+        ],
+        [
+          551,
+          "select"
+        ],
+        [
+          575,
+          "down"
+        ],
+        [
+          583,
+          "down"
+        ],
+        [
+          591,
+          "a"
+        ],
+        [
+          618,
+          "right"
+        ],
+        [
+          633,
+          "down"
+        ],
+        [
+          641,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          357,
+          "WAIT",
+          1,
+          24,
+          558
+        ],
+        [
+          459,
+          "WAIT",
+          3,
+          27,
+          567
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "159c2d92d41839526801507847553c23a8ad872d28f0525db5b89c147d489383",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 335,
+          "sha256": "1b0974775b56ed2caa06b1e55ef1cd72f4e5866d72daa7bbac456322a061d1a1",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 23,
+          "cash": 541,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "after-one": {
+          "frame": 357,
+          "sha256": "bd6c51ad8e21e3b879891cb8aa3e9675766ffdd73b3303f08f7b48ffe905959e",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 558,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "after-three": {
+          "frame": 459,
+          "sha256": "a224e8f3d3ac49c335f6305f8a6bdbea7646972c1a92d401848fc92b640b59bf",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 567,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "warehouse-raw": {
+          "frame": 538,
+          "sha256": "38151cd095b3f3ba1964d228bb043d4f4cbf89dc37c54ba1d4b2e65ef3a5ec63",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 567,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "warehouse-products": {
+          "frame": 551,
+          "sha256": "10c39043939721bfe8d0cc583f13007cb457a56c7793561ddc2a8646dc2a7d31",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 567,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        },
+        "physic-row-report": {
+          "frame": 665,
+          "sha256": "b9602aaceb3e7702277bfb1bfaa230f4148f6af22bb841d3b7799a61ee722b9a",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 567,
+          "where": 0,
+          "tick": 362,
+          "sold": 75,
+          "due": 0
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 9,
+          "median": 25,
+          "worst": 72
+        },
+        "cursor": {
+          "count": 14,
+          "median": 8.0,
+          "worst": 15
+        },
+        "action": {
+          "count": 2,
+          "median": 17.5,
+          "worst": 21
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 23,
+          "size": 2361,
+          "sha256": "4af8abfd252fd524c94d07a4b34433bd186328aa6c2b6229c0c014bf22a9a89f"
+        },
+        {
+          "number": 1,
+          "turn": 23,
+          "size": 2361,
+          "sha256": "1f9bf73057c0c95ea7bee45348507f28ea4d4d9af2c3b05d55cf0821f59e7011"
+        }
+      ],
+      "order_observations": {
+        "before": {
+          "accounts": {
+            "turn": 23,
+            "cash": 541,
+            "crafted": 0,
+            "extracted": 160,
+            "rng": 12041,
+            "salt": 5,
+            "ichor": 5,
+            "tonic": 0,
+            "tonic_in_letter": 0,
+            "tonic_pending": 0,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 2,
+            "workshop_order": 1
+          },
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Nine Bells",
+            "Shift 23  House $541",
+            "Ore at drills 0  Ichor held 5",
+            "Seam dry    Inez Shaw",
+            "Mine works    Pit till $28",
+            "Run one shift",
+            "Take command",
+            "Service & patrols",
+            "Appoint a steward",
+            "Pit statement",
+            "Regional map",
+            "House desk",
+            "B Mine    Sel House    Start Save"
+          ]
+        },
+        "after-one": {
+          "accounts": {
+            "turn": 24,
+            "cash": 558,
+            "crafted": 1,
+            "extracted": 160,
+            "rng": 23956,
+            "salt": 4,
+            "ichor": 4,
+            "tonic": 0,
+            "tonic_in_letter": 1,
+            "tonic_pending": 0,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 2,
+            "workshop_order": 1
+          },
+          "receipt": "Pit statement  Sold 0  Ichor -1",
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Nine Bells",
+            "Shift 24  House $558",
+            "Ore at drills 0  Ichor held 4",
+            "Seam dry    Inez Shaw",
+            "Mine works    Pit till $28",
+            "Run one shift",
+            "Take command",
+            "Service & patrols",
+            "Appoint a steward",
+            "Pit statement  Sold 0  Ichor -1",
+            "Regional map",
+            "House desk",
+            "B Mine    Sel House    Start Save"
+          ]
+        },
+        "after-three": {
+          "accounts": {
+            "turn": 27,
+            "cash": 567,
+            "crafted": 4,
+            "extracted": 160,
+            "rng": 24851,
+            "salt": 1,
+            "ichor": 1,
+            "tonic": 1,
+            "tonic_in_letter": 2,
+            "tonic_pending": 1,
+            "ore_at_drills": 0,
+            "ore_sold_last_shift": 0,
+            "mine_fault": 4,
+            "workshop_fault": 0,
+            "workshop_officer": 2,
+            "workshop_order": 1
+          },
+          "receipt": "3 shifts  Sold 0 ore  Ichor -3",
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "SHIFT   ORDERS",
+            "Shift 27  House $567",
+            "Ore at drills 0  Ichor held 1",
+            "3 shifts  Sold 0 ore  Ichor -3",
+            "A paid job takes one shift.",
+            "House cash change    +$9",
+            "Run one shift",
+            "Run three shifts",
+            "Work a gang   +$6",
+            "",
+            "What's next?",
+            "Left   Trains    Right   Post",
+            "L/R  1/3    A Pick    B Back"
+          ]
+        }
+      },
+      "source_sha256": "7f54470f11e2a8a422257a5e4aa8cf533d71d3e589871187404776dc085dec57"
+    },
+    "mount-orra": {
+      "frames": 1032,
+      "min_sp": "0xdf67",
+      "sampled_stack_margin": 743,
+      "sampled_sprites": 18,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "CLASH",
+        "DESK",
+        "END",
+        "MOUNT",
+        "RESUME",
+        "RIDE",
+        "TOWN",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          263,
+          "a"
+        ],
+        [
+          333,
+          "select"
+        ],
+        [
+          359,
+          "down"
+        ],
+        [
+          367,
+          "a"
+        ],
+        [
+          394,
+          "up"
+        ],
+        [
+          407,
+          "up"
+        ],
+        [
+          421,
+          "a"
+        ],
+        [
+          447,
+          "a"
+        ],
+        [
+          932,
+          "start"
+        ],
+        [
+          958,
+          "a"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          995,
+          "a"
+        ],
+        [
+          1011,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          979,
+          "RITE",
+          1,
+          25,
+          601
+        ],
+        [
+          995,
+          "ADVANCE",
+          0,
+          26,
+          618
+        ],
+        [
+          1011,
+          "ADVANCE",
+          0,
+          27,
+          618
+        ],
+        [
+          1032,
+          "ADVANCE",
+          0,
+          27,
+          618
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9431bce91e6fc87d1ef53eb061c3ee76e9e06846d9d3ed073294d7ba14eda1bd",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 333,
+          "sha256": "3ca7a4bf79d4dd7fbd270fa2042e3b1faac5d9541ceb8df294fa6741bacd792f",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 601,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "ascent": {
+          "frame": 421,
+          "sha256": "006db044eab81c98bef761b3674fc0ee0155e6e5fffee7d3309d421cd1e2123d",
+          "page": "WORLD",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 601,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "summit": {
+          "frame": 958,
+          "sha256": "cf84a2fbcbef95116d04c14162f55b6392b795a03d6447d1922dbf10eaf530c4",
+          "page": "MOUNT",
+          "seed": "51A7",
+          "turn": 25,
+          "cash": 601,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "trial-1": {
+          "frame": 979,
+          "sha256": "7328b1854c354a8b081222ad749d86b023bf43faef69da206564c62841491b4a",
+          "page": "CLASH",
+          "seed": "51A7",
+          "turn": 25,
+          "cash": 601,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "trial-2": {
+          "frame": 995,
+          "sha256": "467904ed41dc85ce10a0e724c38cd9c413aedc370eade2b92694684ea65d64c6",
+          "page": "CLASH",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 618,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "trial-3": {
+          "frame": 1011,
+          "sha256": "9247826c5d6297fec7f9bf0c8c3ec007ff9471446a18a69fbd01a86b591dd4bf",
+          "page": "CLASH",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 618,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "warden": {
+          "frame": 1032,
+          "sha256": "0e017b69c5b2a2639962c99dfda4c2fda2f992c48f99443275ded25d7d99f412",
+          "page": "END",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 618,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 7,
+          "median": 26,
+          "worst": 70
+        },
+        "cursor": {
+          "count": 4,
+          "median": 13.5,
+          "worst": 26
+        },
+        "action": {
+          "count": 2,
+          "median": 16.0,
+          "worst": 16
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 24,
+          "size": 2361,
+          "sha256": "4b44b34d212c3fbdaf921fe3d85746a1cf8291b596b6ea0b41606eba03daa594"
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2361,
+          "sha256": "4865f128e96a64f400ba85fbe65fa71acb6e11d19ef3f5f14be5bff8edf4c480"
+        }
+      ],
+      "source_sha256": "7dab96016ab701241326f5a0b1e80fe6133ff99d76ab0f941653cc16c7678ee0"
+    },
+    "full-register": {
+      "frames": 1450,
+      "min_sp": "0xdf67",
+      "sampled_stack_margin": 743,
+      "sampled_sprites": 39,
+      "sampled_sprites_per_line": 9,
+      "pages": [
+        "CONFIRM",
+        "COUNCIL",
+        "DESK",
+        "RESUME",
+        "TOWN",
+        "UPKEEP",
+        "VOTES",
+        "WARD",
+        "WOKE"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          277,
+          "a"
+        ],
+        [
+          375,
+          "a"
+        ],
+        [
+          375,
+          "b"
+        ],
+        [
+          404,
+          "a"
+        ],
+        [
+          404,
+          "b"
+        ],
+        [
+          422,
+          "left"
+        ],
+        [
+          434,
+          "left"
+        ],
+        [
+          445,
+          "up"
+        ],
+        [
+          457,
+          "up"
+        ],
+        [
+          468,
+          "up"
+        ],
+        [
+          479,
+          "up"
+        ],
+        [
+          488,
+          "a"
+        ],
+        [
+          516,
+          "down"
+        ],
+        [
+          524,
+          "a"
+        ],
+        [
+          553,
+          "select"
+        ],
+        [
+          579,
+          "a"
+        ],
+        [
+          602,
+          "left"
+        ],
+        [
+          614,
+          "down"
+        ],
+        [
+          623,
+          "a"
+        ],
+        [
+          653,
+          "down"
+        ],
+        [
+          661,
+          "a"
+        ],
+        [
+          681,
+          "a"
+        ],
+        [
+          692,
+          "b"
+        ],
+        [
+          712,
+          "a"
+        ],
+        [
+          726,
+          "select"
+        ],
+        [
+          750,
+          "a"
+        ],
+        [
+          773,
+          "down"
+        ],
+        [
+          785,
+          "down"
+        ],
+        [
+          796,
+          "down"
+        ],
+        [
+          808,
+          "down"
+        ],
+        [
+          819,
+          "down"
+        ],
+        [
+          830,
+          "down"
+        ],
+        [
+          842,
+          "a"
+        ],
+        [
+          872,
+          "down"
+        ],
+        [
+          880,
+          "a"
+        ],
+        [
+          894,
+          "select"
+        ],
+        [
+          918,
+          "a"
+        ],
+        [
+          941,
+          "right"
+        ],
+        [
+          953,
+          "right"
+        ],
+        [
+          965,
+          "right"
+        ],
+        [
+          976,
+          "right"
+        ],
+        [
+          987,
+          "right"
+        ],
+        [
+          998,
+          "right"
+        ],
+        [
+          1010,
+          "right"
+        ],
+        [
+          1019,
+          "up"
+        ],
+        [
+          1030,
+          "up"
+        ],
+        [
+          1041,
+          "up"
+        ],
+        [
+          1052,
+          "up"
+        ],
+        [
+          1064,
+          "up"
+        ],
+        [
+          1075,
+          "up"
+        ],
+        [
+          1087,
+          "a"
+        ],
+        [
+          1117,
+          "down"
+        ],
+        [
+          1125,
+          "a"
+        ],
+        [
+          1145,
+          "a"
+        ],
+        [
+          1156,
+          "b"
+        ],
+        [
+          1176,
+          "a"
+        ],
+        [
+          1190,
+          "select"
+        ],
+        [
+          1214,
+          "a"
+        ],
+        [
+          1237,
+          "left"
+        ],
+        [
+          1246,
+          "left"
+        ],
+        [
+          1257,
+          "left"
+        ],
+        [
+          1268,
+          "left"
+        ],
+        [
+          1279,
+          "left"
+        ],
+        [
+          1290,
+          "left"
+        ],
+        [
+          1302,
+          "up"
+        ],
+        [
+          1311,
+          "a"
+        ],
+        [
+          1339,
+          "down"
+        ],
+        [
+          1347,
+          "a"
+        ],
+        [
+          1376,
+          "b"
+        ],
+        [
+          1399,
+          "up"
+        ],
+        [
+          1407,
+          "a"
+        ],
+        [
+          1429,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          692,
+          "REPAIR",
+          5,
+          145,
+          1409
+        ],
+        [
+          726,
+          "CANVASS",
+          0,
+          146,
+          1418
+        ],
+        [
+          894,
+          "CANVASS",
+          1,
+          147,
+          1429
+        ],
+        [
+          1156,
+          "REPAIR",
+          7,
+          147,
+          1418
+        ],
+        [
+          1190,
+          "CANVASS",
+          2,
+          148,
+          1438
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 277,
+          "sha256": "bc74de6b6d649f3005e94b4ec320bf13ea23e69cb33059d4c5d2f89687148f02",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 375,
+          "sha256": "13419dbec7fdb7a515982081993fa381f8ecc23d654dfc4db6392658d5cfdd02",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 145,
+          "cash": 1420,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "full-plan": {
+          "frame": 404,
+          "sha256": "dbc5b15688db12a841c1fc1df2ead0c4f16173b586a0631de866da16966a0e8c",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 145,
+          "cash": 1420,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "votes-before": {
+          "frame": 553,
+          "sha256": "70d84ba42129035b07821e9f4bc1e0a156a5dda253de11865a2e1d1102d99772",
+          "page": "VOTES",
+          "seed": "51A7",
+          "turn": 145,
+          "cash": 1420,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "votes-restored": {
+          "frame": 1376,
+          "sha256": "9234258c824b17d9cc2d2dfce335681f668e4d7b6fea0d519901d03e6493522d",
+          "page": "VOTES",
+          "seed": "51A7",
+          "turn": 148,
+          "cash": 1438,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "surety": {
+          "frame": 1429,
+          "sha256": "fba7886a87c16ca83a8da711d504d92bb15596def79cacbd4df3ccbe32f760aa",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 148,
+          "cash": 1438,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "elected": {
+          "frame": 1450,
+          "sha256": "0c074f32aeec5ed5a74fe3f65e1a1ffffe3b1d503afd435e571186be526cba27",
+          "page": "WOKE",
+          "seed": "51A7",
+          "turn": 148,
+          "cash": 1402,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 24,
+          "median": 24.0,
+          "worst": 98
+        },
+        "overlay": {
+          "count": 2,
+          "median": 23.5,
+          "worst": 29
+        },
+        "cursor": {
+          "count": 40,
+          "median": 11.0,
+          "worst": 12
+        },
+        "action": {
+          "count": 5,
+          "median": 14,
+          "worst": 14
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 11,
+          "size": 2363,
+          "sha256": "91386f7e3d892d17e3d9b71b2a01f598eefc81205fd822b84a501e3c1fdca072"
+        },
+        {
+          "number": 1,
+          "turn": 145,
+          "size": 2361,
+          "sha256": "f4e0acbcb7552fdeb60b0ab4f18fed25d21dd543d539bb434559bd5264122864"
+        }
+      ],
+      "source_sha256": "eed5df4c17fb8f898454d842ad8732c8fb8f7ac357b3e77f37c8735f196c65e5"
+    }
+  }
+}

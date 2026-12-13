@@ -6,9 +6,14 @@ $(COUT)/balance: campaign/balance_test.c campaign/lending_test.inc campaign/open
 	@mkdir -p $(@D)
 	$(HOST_CC) $(C_TEST_FLAGS) campaign/balance_test.c $(C_HOST) -o "$@"
 
+# The cartridge layout packs pointers in the host-only case tables.
+# Apple ld cannot encode these unaligned pointers as chained fixups.
+ifeq ($(shell uname -s),Darwin)
+JOURNAL_LDFLAGS := -Wl,-no_fixup_chains
+endif
 $(COUT)/journal-test: campaign/journal_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/country.h campaign/album.h
 	@mkdir -p $(@D)
-	$(HOST_CC) $(C_TEST_FLAGS) -fpack-struct=1 campaign/journal_test.c $(filter-out campaign/journal.c,$(C_HOST)) -o "$@"
+	$(HOST_CC) $(C_TEST_FLAGS) -fpack-struct=1 campaign/journal_test.c $(filter-out campaign/journal.c,$(C_HOST)) $(JOURNAL_LDFLAGS) -o "$@"
 
 $(COUT)/settlement-test: campaign/settlement_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/country.h campaign/album.h
 	@mkdir -p $(@D)
@@ -81,5 +86,5 @@ campaign-host: codex-host
 
 .PHONY: codex-qualify
 codex-qualify: campaign-qualify
-	"$(REPLAY_PYTHON)" -B ../acceptance/undertaking-codex/qualify.py \
+	GBDK_HOME="$(GBDK_HOME)" "$(REPLAY_PYTHON)" -B ../acceptance/undertaking-codex/qualify.py \
 	  --node "$(NODE)" --browser-python "$(BROWSER_PYTHON)" --jobs $(CAMPAIGN_JOBS)

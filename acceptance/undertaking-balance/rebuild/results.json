@@ -1,0 +1,146 @@
+{
+  "feature": "ONO-147",
+  "edition": "ce9aaf07",
+  "source_revision": "f70fa077efb3a06794d846ba279b871b59012aa1",
+  "release_commit": "fb4f9d6226fb3cb9cec59e9b113690b7e16caedb",
+  "input_manifest": "../../undertaking-survey/release/ce9aaf07/checks/rebuild.json",
+  "input_manifest_sha256": "81309ad69480b72fe57bb3fa801667be83caae7450ac7c34bf72ba56de0d9640",
+  "matching_source_inputs": 276,
+  "tools": {
+    "gbdk_version": "4.5.0",
+    "sdcc_version": "4.5.1 #15267",
+    "gbdk_archive_sha256": {
+      "gbdk-macos-arm64.tar.gz": "289ee60e46c5a2785a21e35533f84a5131ed4a063b21b0dbdedc9a10af15bf78",
+      "gbdk-macos.tar.gz": "1aa549d12032d8f6509d11923bb28b1a453098f42597feb378e9a42541f8fd89",
+      "gbdk-linux64.tar.gz": "d7857a5f6d135ee4c249043ca26aad9f2ec8ab5d4106d97720d404114f42605c"
+    },
+    "make_native": "3.81",
+    "make_comparison": "4.4.1",
+    "player_node_native": "25.9.0",
+    "player_zlib_native": "1.2.12",
+    "player_node_reproduction": "22.24.0",
+    "player_zlib_reproduction": "1.4-02826db",
+    "player_node_tarball_sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
+  },
+  "products": {
+    "Undertaking.html": {
+      "released_sha256": "95946c258069ccbc8d7e375caa20b18912e45897027491408fcba3164189a829",
+      "native_macos_sha256": "c7244f99b56637ffe1b84de3c80a9d3c3051405a08e1f5a0b8aa3f709b8f31b9",
+      "reproduced_sha256": "95946c258069ccbc8d7e375caa20b18912e45897027491408fcba3164189a829"
+    },
+    "atlas.json": {
+      "released_sha256": "f5f179e3a11ea5e4a709b08d5d354eb2ffc0a64d5f16358c225373f7381e503b",
+      "native_macos_sha256": "f5f179e3a11ea5e4a709b08d5d354eb2ffc0a64d5f16358c225373f7381e503b",
+      "reproduced_sha256": "f5f179e3a11ea5e4a709b08d5d354eb2ffc0a64d5f16358c225373f7381e503b"
+    },
+    "codex.json": {
+      "released_sha256": "cf3b895bbea7e79bf609d16b43cf8c9b8ec9807fae0cd82b714165bcfa8c0768",
+      "native_macos_sha256": "cf3b895bbea7e79bf609d16b43cf8c9b8ec9807fae0cd82b714165bcfa8c0768",
+      "reproduced_sha256": "cf3b895bbea7e79bf609d16b43cf8c9b8ec9807fae0cd82b714165bcfa8c0768"
+    },
+    "ink.json": {
+      "released_sha256": "f077f43ff1131b35ff0ffe45fc6a50ef1ac6adebe2ecebdbb2fce95a8d4f88bc",
+      "native_macos_sha256": "f077f43ff1131b35ff0ffe45fc6a50ef1ac6adebe2ecebdbb2fce95a8d4f88bc",
+      "reproduced_sha256": "f077f43ff1131b35ff0ffe45fc6a50ef1ac6adebe2ecebdbb2fce95a8d4f88bc"
+    },
+    "undertaking-volatile.gbc": {
+      "released_sha256": "9aec5ddf26bef652a06666f23d44a5718b27b21b85a7b9c06aa2dcacbadf0f69",
+      "native_macos_sha256": "49c7307e9b6f9c91c2ebf232d89a500fbdab40e94c71fd248a4ed968a4ba4d9d",
+      "reproduced_sha256": "9aec5ddf26bef652a06666f23d44a5718b27b21b85a7b9c06aa2dcacbadf0f69"
+    },
+    "undertaking.gbc": {
+      "released_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+      "native_macos_sha256": "b9ea36a22d6f2c8149e30e98a78252e779677896dc871c5c3ddfc8dc215d2045",
+      "reproduced_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68"
+    },
+    "undertaking.noi": {
+      "released_sha256": "da65523bcd73671ad5874bad55fba108fb59657d3074d273285a4c5dd3f03fbf",
+      "native_macos_sha256": "9899f0c7460c1adf55779e710a19b2519f746e51007ae4abc31a438d94cd970c",
+      "reproduced_sha256": "da65523bcd73671ad5874bad55fba108fb59657d3074d273285a4c5dd3f03fbf"
+    }
+  },
+  "cartridge_headers": {
+    "reference": {
+      "bytes": 1048576,
+      "cgb_flag": 192,
+      "cartridge_type": 27,
+      "rom_size_flag": 5,
+      "ram_size_flag": 2,
+      "header_checksum": 53,
+      "global_checksum": 28739
+    },
+    "native_macos": {
+      "bytes": 1048576,
+      "cgb_flag": 192,
+      "cartridge_type": 27,
+      "rom_size_flag": 5,
+      "ram_size_flag": 2,
+      "header_checksum": 53,
+      "global_checksum": 20123
+    }
+  },
+  "code_bytes": {
+    "reference": {
+      "15": 9768,
+      "27": 8360,
+      "30": 4790,
+      "34": 6721
+    },
+    "native_macos": {
+      "15": 9789,
+      "27": 8377,
+      "30": 4811,
+      "34": 6768
+    }
+  },
+  "rom_byte_differences": {
+    "native_macos": 13293,
+    "four_linux_objects": 83,
+    "nine_linux_objects": 4,
+    "ten_linux_objects": 0
+  },
+  "recompiled_with_linux_sdk": [
+    "mine/campaign/journal.c",
+    "mine/campaign/directory.c",
+    "mine/campaign/cityscape.c",
+    "mine/campaign/atlas.c",
+    "mine/src/sim.c",
+    "mine/src/render.c",
+    "mine/campaign/streets.c",
+    "mine/campaign/rail.c",
+    "mine/campaign/frontier.c",
+    "mine/campaign/primer.c"
+  ],
+  "replay": {
+    "published_ledger": "../pad/ledger.json",
+    "reference_ledger_sha256": "7aa3ed76870f14191f6a8710832c74a615496abc1eb2149bdad5dfaa8b6de042",
+    "native_macos_ledger_sha256": "828cccf42473e0cd79f425343f16f8db360ef43c54e5e939dfaedb9f7226577c",
+    "tape_sha256": "0f138d3acdf083d0cc6de4a000bb6daf22700520f2a2e8389c12e0e721c9a3a3",
+    "pyboy": "2.9.0",
+    "gestures": 434,
+    "chords": 10,
+    "frames": 32746,
+    "checkpoints": 89,
+    "lcd_differences": [],
+    "checkpoint_records_identical": true,
+    "signed_saves_sha256": {
+      "journal-11": "f6877d2c282eaffdde4b33214db1aff7e9cb057f933deea3220e5e8e1c92e752",
+      "journal-22": "62f0921bf993cb28eb656bbee74f4dbc3bcdc2220b73399c8fe4dec656fb9fe7",
+      "journal-24": "7dab96016ab701241326f5a0b1e80fe6133ff99d76ab0f941653cc16c7678ee0"
+    }
+  },
+  "macos_qualification": {
+    "packed_journal": {
+      "passed": true,
+      "format_version": 5,
+      "starter_surveys": 65536,
+      "torn_write_prefixes": 3545,
+      "mixed_version_imports": 16
+    },
+    "spawned_campaign_import": {
+      "passed": true,
+      "inherited_first_path": "mine/tools/replay",
+      "loaded_module": "mine/campaign/playtest.py"
+    }
+  }
+}

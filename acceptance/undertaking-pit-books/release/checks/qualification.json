@@ -1,0 +1,317 @@
+{
+  "rom_sha256": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74",
+  "symbols_sha256": "1e5781a828e57d074a42523161ec4cb0e2e14549a5954dc61cada7c1f965a65d",
+  "rom_bytes": 1048576,
+  "header": "CGB only, MBC5 + RAM + battery",
+  "sram_bytes": 8192,
+  "volatile_sha256": "c91cc5b8a7fb2ad357ad72344a4c1fb209fb90b61b3de979c17c8d8a64c49660",
+  "header_change_offsets": [
+    327,
+    329,
+    333
+  ],
+  "bank_bytes": [
+    16364,
+    15837,
+    15717,
+    5533,
+    10107,
+    11692,
+    13086,
+    15287,
+    16113,
+    13986,
+    11620,
+    7903,
+    15484,
+    15377,
+    15425,
+    9789,
+    7094,
+    14023,
+    5604,
+    3254,
+    9815,
+    7181,
+    10398,
+    7199,
+    11431,
+    8291,
+    11501,
+    8442,
+    6420,
+    10681,
+    4811,
+    9034,
+    4055,
+    4396,
+    6768,
+    10259,
+    10260,
+    9930,
+    10117,
+    16186,
+    13850,
+    8091,
+    7508,
+    12100,
+    6705,
+    6808,
+    9454,
+    8587,
+    4657,
+    9279,
+    1488,
+    6335,
+    2330,
+    3565,
+    3283,
+    8085,
+    7998,
+    8187,
+    15107,
+    12721,
+    12632,
+    15329,
+    4770,
+    13673
+  ],
+  "used_bytes": 619012,
+  "fixed_wram_free": 39,
+  "camera_cache_bytes": 2517,
+  "stack_floor": "0xdc80",
+  "objects_checked": 105,
+  "album_bytes": 1600,
+  "realm_bytes": 1008,
+  "cross_bank_call_sites": 771,
+  "suites": {
+    "deep": {
+      "report": "deep/pad.json",
+      "sha256": "433219a221fe335a94ffa5d75484fdcb68587139e9f17b6b4b7ca0ffe0cefd8a",
+      "source": "mine/campaign/deep_test.py",
+      "source_sha256": "8049814d787bc6f68ad422a6d7435677122f856190fdda7894564de00214882a"
+    },
+    "capital": {
+      "report": "capital/capital.json",
+      "sha256": "c13e5b535b032d8c96decadd356f7093fea4fbeac5a9e73c8fcb9b8d9fa9a690",
+      "source": "acceptance/undertaking-reach/campaign/capital.py",
+      "source_sha256": "e4f4f7dd680f450546e45de105708cf2c535bd1189f66bca4f692944a150bd89"
+    },
+    "saturation": {
+      "report": "saturation/saturation.json",
+      "sha256": "66ba711413a8cadb2878e2726d4f11a1f77db8eed7e8ff76cfcb66260844ff80",
+      "source": "acceptance/undertaking-reach/rail/saturation.py",
+      "source_sha256": "c98f17bcb581e8dc00e4b3ed90cbf17ce2ef6fc7c8a05ae302fc230c7c68e371"
+    },
+    "campaign": {
+      "report": "campaign.json",
+      "sha256": "2f9834c3f841c667f46652d5a624ac6c7a5cf600e56ce3b4e410abfe86f79cb7",
+      "source": "mine/campaign/playtest.py",
+      "source_sha256": "3608ce4caf1a0c314ad0d35bb9db745a062f002464e7f3cabdea08ef88faa88f"
+    },
+    "sprites": {
+      "report": "sprites/qualification.json",
+      "sha256": "b3b21c081f06d9abfe36878f5aedcc5cf686c462869c548668172295b4aec78e",
+      "source": "mine/campaign/sprite_test.py",
+      "source_sha256": "81201093e2ae56f0e2e1fcd56358da79b551729ad8b359808de1ecc0deb95c8c"
+    },
+    "camera": {
+      "report": "camera/qualification.json",
+      "sha256": "25c73db39a3ae78915daaeb32d94e051f1c9cbf3e90e2a11993e26c8d603e912",
+      "source": "mine/campaign/camera_test.py",
+      "source_sha256": "623c9940a9d88f1a4a384fa890b45d2d5669f5f4c81a4d45c6b39dfb9a28585d"
+    },
+    "chord": {
+      "report": "chord/qualification.json",
+      "sha256": "6741d9b574b428e5d009d477bbf627e00b8a0cbb2cffffda2212f1abc9e498e8",
+      "source": "mine/campaign/chord_test.py",
+      "source_sha256": "5a9693c2d05bd1129de645852b4e90ba4db4fedb42f3a231983567ba39804a3e"
+    },
+    "passages": {
+      "report": "passages/passages.json",
+      "sha256": "b93b8e6264c932a61759a85ee51e77f0174ec2073e7408a5a744716271ceb575",
+      "source": "mine/campaign/passage_test.py",
+      "source_sha256": "077ae41decd0dd5bedfd24d83fb9e7e4cc331c79af04b0580479f4a31349b8e9"
+    },
+    "epilogues": {
+      "report": "epilogues/epilogues.json",
+      "sha256": "f1ffd52064246faa9c547dee799a8252dd5d6e1afc12cda5800bb999fcd915ec",
+      "source": "mine/campaign/epilogue_test.py",
+      "source_sha256": "40ad3b2b049e1fc80da4302db467b8875d7e3ac7aa7c65d3e71966008c5b1081"
+    },
+    "weather": {
+      "report": "weather/weather.json",
+      "sha256": "c4b75bba2aff8dbba3ec58f32bffac621616bbc80adfb808776364e279b9dc48",
+      "source": "mine/campaign/weather_test.py",
+      "source_sha256": "0e618a1522f8863b74144b134c547caf257be29e0e42b9b66cfba207cb790e09"
+    },
+    "industrial": {
+      "report": "industrial/industrial.json",
+      "sha256": "07b8fc10b04146fb9ce0e78e737ef22fc8ee3e650b994ab2c98014e2763cde33",
+      "source": "mine/campaign/industrial_test.py",
+      "source_sha256": "429efd23e3c6de45f39ca51dc1d09122c7c1edbca1741666a152cd4be72de78f"
+    },
+    "playtests": {
+      "report": "regression/regression.json",
+      "sha256": "f1f923372c4df4a925b9a16bf89a518667b64d7c6606ebb9c5fcf84ab3658952",
+      "source": "acceptance/undertaking-campaign/playtests/regression.py",
+      "source_sha256": "547b4a59132d376992bbdd73f65319439133c3d32114d76655aa8d7979baa3af"
+    },
+    "country": {
+      "report": "country-replay/country.json",
+      "sha256": "b3c061eb00c33ca537fdd0602a3fcce369b5ae217135c8c25cb9d6186f864aee",
+      "source": "acceptance/undertaking-campaign/country/country_replay.py",
+      "source_sha256": "780b31077cae9b4a9d73d0fbd91e769be8c2101297a845099700caa2a42d9201"
+    },
+    "journal": {
+      "report": "journal/journal.json",
+      "sha256": "14ec637ad011dde0fb0597c7c2a6ee46716f3826f30b00e12bd5384ac862178c",
+      "source": "acceptance/undertaking-campaign/journal/journal_replay.py",
+      "source_sha256": "9cac69bb2735b47d64a9b5b1375d07946d72c7b195932778a0b83335601acd18"
+    },
+    "portraits": {
+      "report": "portraits/portraits.json",
+      "sha256": "87a306ea8422a34b48f1d5a4f10ea242a480ba8c8472c67062dcec8a1db3d370",
+      "source": "mine/campaign/portrait_test.py",
+      "source_sha256": "4eac4b54366ed2ad0cfb97ae2503e4d1f67e9459a11774ae52865f20fb499978"
+    },
+    "risk": {
+      "report": "risk/risk.json",
+      "sha256": "27dd6964d439f11ddc6eeaed3e42355282516602b94028278a906e3c7a13a898",
+      "source": "mine/campaign/risk_test.py",
+      "source_sha256": "802f3664c1382e447ba3680c4c94a207c2068e35ac3ae5991324e6b0baf0cb3d"
+    },
+    "lending": {
+      "report": "lending/lending.json",
+      "sha256": "a6938ec77c215891e98a56a8b28412489f3ab74e8bc46a8f6819c66a66d7fe99",
+      "source": "mine/campaign/lending_test.py",
+      "source_sha256": "631997aee7d94258b650f4eb496ed21d47da9e169e3790e4b83dfcf8e9c7001c"
+    },
+    "returns": {
+      "report": "returns/returns.json",
+      "sha256": "a79c934a0fa205d1fdc3121eeccc28059a0042d1f550a464eb6cd3cd7d660a7b",
+      "source": "mine/campaign/return_test.py",
+      "source_sha256": "c651906bc14444a9bbd5df225547380642ac67728df94dba24b0d5e33c0654ab"
+    },
+    "score": {
+      "report": "score/score.json",
+      "sha256": "dc70aa457030ed5cc063e1d0b98eb2630f10a90900c83892396350a40eb70572",
+      "source": "mine/campaign/audio_test.py",
+      "source_sha256": "5578cd2197fac70cb96249c9a99cb06bfa7595ddd28d8b3cdb02f1f8d4aa9235"
+    },
+    "foundry": {
+      "report": "foundry/graphics.json",
+      "sha256": "1aeb25118b9c4d5e4e2227920bd08f6e2ef442009f41981319673deb3761f994",
+      "source": "acceptance/undertaking-campaign/foundry/graphics.py",
+      "source_sha256": "406e51c51df1be077cbbd93304ca36565fb882c93e06cd9e7709da48615bb469"
+    },
+    "workshop": {
+      "report": "workshop/workshop.json",
+      "sha256": "3721c2212e6a66d332585d6f4cdc5091e62072986f750a2349e603b92736301a",
+      "source": "mine/campaign/workshop_test.py",
+      "source_sha256": "5a242f40ffbe21303dbaac9ad45935bb3baa55166703bdaa6fc88c5f9f604532"
+    },
+    "pages": {
+      "report": "pages/pages.json",
+      "sha256": "8437c81955bbdfcc7e9fd83ad76d52ef9a953669b8561d7d388d5113cff9ffe2",
+      "source": "mine/campaign/pages_test.py",
+      "source_sha256": "0bb46dac04b6d473e04fd65cc397d6c78a254525605a8ffdfb5230cc35a435db"
+    },
+    "maps": {
+      "report": "maps/maps.json",
+      "sha256": "1562568d9099ece3760efaa84e31221bff3eb9bb55ce354ce7cd41d64383936f",
+      "source": "acceptance/undertaking-reach/replays/maps.py",
+      "source_sha256": "4968f9ad83133c5d8b83189070af52975ba3d95ffc037d5cbddbabd8e847c085"
+    },
+    "rail": {
+      "report": "rail/commission.json",
+      "sha256": "18358ce09d5a4a1492aafa78217a95ddf5c70d2005dd5e0939dbeac4031362f6",
+      "source": "acceptance/undertaking-reach/rail/commission.py",
+      "source_sha256": "d4001f63c260d71582f48bb1a7ef9d344d79e8c5fd1bf139b77f81c9e5fcb52f"
+    },
+    "frontier": {
+      "report": "frontier/enterprise.json",
+      "sha256": "0ae4b832fefcccd9082d8509be2e2a5181b01537ab8d3636be307e50922d1ad2",
+      "source": "acceptance/undertaking-reach/frontier/enterprise.py",
+      "source_sha256": "1c30dceb67ecef5db556aaa4e84f1191c81810af8009b3f16a3113737d0d59d1"
+    },
+    "streets": {
+      "report": "streets/neighbourhoods.json",
+      "sha256": "0fa5ab766e19c55c9441a6ccf92855d375ffe518d4544abcf512bbc6c137577c",
+      "source": "acceptance/undertaking-reach/town/neighbourhoods.py",
+      "source_sha256": "4e4ce010506524ceded70e00d2a9a5761dc27462295498d34222e7cc98d89ed1"
+    },
+    "panorama": {
+      "report": "panorama/panorama.json",
+      "sha256": "1e2d4fdfcb4820599ed5d4d7c2fa0377fce1240157f8f79299cacb42dc27ac6b",
+      "source": "acceptance/undertaking-reach/town/panorama.py",
+      "source_sha256": "1e36fd941c629cd2b3396e7fdaf8f3c7b2aa5095e30bc195aad2b4bf63f7c02e"
+    },
+    "tutorial": {
+      "report": "tutorial/tutorial.json",
+      "sha256": "1d1cdaf63a8f694f908899655616af9d5eb10344fe32efa14c83c1816e44e9a9",
+      "source": "mine/campaign/tutorial_test.py",
+      "source_sha256": "f3c25e469808b40df697bc67942020218d145df8f0655f27360d8a4a66538ff7"
+    },
+    "route": {
+      "report": "route/route.json",
+      "sha256": "d5141afa8e5bc83c64254b603475a5f2f4c5e5942c63fa5c83d987addab936b3",
+      "source": "mine/campaign/route_test.py",
+      "source_sha256": "84c00729413089fd502482be8450656f58dd8219b5fba820d204997a863986c1"
+    },
+    "approach": {
+      "report": "approach/approach.json",
+      "sha256": "852d3cf2b8bd0233b5036d2bafdae679a6df45e2474e7aba1e37db29a718e6f2",
+      "source": "mine/campaign/approach_test.py",
+      "source_sha256": "58cb85f20fcdcc6df09ced60443a81f2f51ba14418714b71c3531da7bfd95e0e"
+    },
+    "tenders": {
+      "report": "tenders/tenders.json",
+      "sha256": "d41ca5b6d562e960cace221081b6e1c834951e662e4f334f082f89774a56e4dc",
+      "source": "mine/campaign/tenders_test.py",
+      "source_sha256": "32cf4ed06bf03e1449590d1ae7f6a1110c2df2e0335c72044c4b55343c2d15df"
+    },
+    "counter": {
+      "report": "counter/counter.json",
+      "sha256": "a28a00817c256ff610946d177cc26005a539c58cacd38d1a5af47f09e9d86a61",
+      "source": "acceptance/undertaking-exchange/counter/orders.py",
+      "source_sha256": "1e20f0af0c1abbb8ffcec0013bdd3acff06c6cf7627fa9bdd234b813a3f828e5"
+    },
+    "recovery": {
+      "report": "recovery/recovery.json",
+      "sha256": "6efe8a2748abc19cad7e6fb3c8de9d8361075459c53b32c4dd79b7bc1f032d73",
+      "source": "acceptance/undertaking-exchange/city/recovery.py",
+      "source_sha256": "c47d30123fbf73090c563c462f5b0eeeeaad40d6937414fc58862a1da29f38b2"
+    },
+    "restart": {
+      "report": "restart/restart.json",
+      "sha256": "1d6a91400d6981d386abbbabc561efae8fd877980cc4db12384744ffacb4206f",
+      "source": "acceptance/undertaking-exchange/restart/check.py",
+      "source_sha256": "3e545029c95677d24be7c5b31e3755bfdb3c2ecdf3c3315138a036482f19b83b"
+    },
+    "mishap": {
+      "report": "mishap/mishap.json",
+      "sha256": "791eecb8dbb3b152c9e0832f4c0f228bed505905189ca48ffef2dd63c34e9ab2",
+      "source": "mine/campaign/mishap_test.py",
+      "source_sha256": "58a5d1661f6d51450569589c4726f643d8c0eef1446de45b557a35c0d8d0e368"
+    },
+    "opening": {
+      "report": "opening/prompts.json",
+      "sha256": "3eb3e99aa2e91d08fe41b57204b2e6e76b556fa0fcc7e9e82a281320dbaad5b3",
+      "source": "acceptance/undertaking-campaign/opening/prompts.py",
+      "source_sha256": "0e4efb4e280da7ec3254ab8aa589679f3772472dc36e4a7d255dfb9ffeb5870b"
+    },
+    "continuity": {
+      "report": "continuity/continuity.json",
+      "sha256": "4258c434bb93894d02a31e26079b0aced6c030147886b5999dfbe6fd5a3e196c",
+      "source": "mine/campaign/continuity_test.py",
+      "source_sha256": "87fdf16baa4958db41bf7c09955cc50b8da194709f0bcecb54d2d15c397bb62a"
+    },
+    "playback": {
+      "report": "deep/reproduction.json",
+      "sha256": "477ac15568dd638763b3995b0efb66fcf44e8a3293efdd4322dc7d82c78c596e",
+      "source": "mine/campaign/playback.py",
+      "source_sha256": "d88798f0bddf3c8bb9d244491d2754a826baa8440f1b27d62dded86b1e980f0e"
+    }
+  }
+}

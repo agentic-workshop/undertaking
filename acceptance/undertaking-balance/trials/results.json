@@ -1,0 +1,772 @@
+{
+  "native_basis": "R8 f70fa07",
+  "horizon_shifts": 48,
+  "sample_size": 256,
+  "reference_deeds": [
+    "51A7",
+    "EC1C",
+    "FD10",
+    "0045",
+    "66D5",
+    "0000",
+    "FFFF"
+  ],
+  "trial_count": 5260,
+  "full_csv_sha256": "f49bee8c7062d80e2da03bf37a520767a331b03f8a7772cfef7528958bfa5511",
+  "paired_differences_for_sample": {
+    "longer minus baseline": {
+      "sold_at_8": {
+        "min": -8,
+        "median": -8.0,
+        "max": -8,
+        "greater": 0,
+        "less": 256
+      },
+      "sold_at_24": {
+        "min": -6,
+        "median": 2.0,
+        "max": 2,
+        "greater": 231,
+        "less": 17
+      },
+      "sold": {
+        "min": -6,
+        "median": 22.0,
+        "max": 24,
+        "greater": 231,
+        "less": 17
+      },
+      "net": {
+        "min": -40,
+        "median": -1.0,
+        "max": 13,
+        "greater": 107,
+        "less": 130
+      },
+      "last_ship": {
+        "min": 4,
+        "median": 18.0,
+        "max": 19,
+        "greater": 256,
+        "less": 0
+      },
+      "house_final": {
+        "min": -41,
+        "median": 0.0,
+        "max": 13,
+        "greater": 116,
+        "less": 125
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 14.0,
+        "max": 28,
+        "greater": 131,
+        "less": 0
+      }
+    },
+    "officer minus baseline": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 15,
+        "median": 29.0,
+        "max": 29,
+        "greater": 256,
+        "less": 0
+      },
+      "sold": {
+        "min": 15,
+        "median": 36.0,
+        "max": 47,
+        "greater": 256,
+        "less": 0
+      },
+      "net": {
+        "min": 20,
+        "median": 75.0,
+        "max": 111,
+        "greater": 256,
+        "less": 0
+      },
+      "last_ship": {
+        "min": 4,
+        "median": 11.0,
+        "max": 15,
+        "greater": 256,
+        "less": 0
+      },
+      "house_final": {
+        "min": 20,
+        "median": 74.0,
+        "max": 111,
+        "greater": 256,
+        "less": 0
+      },
+      "owner_orders": {
+        "min": 1,
+        "median": 1.0,
+        "max": 1,
+        "greater": 256,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 28,
+        "greater": 82,
+        "less": 0
+      }
+    },
+    "combined minus longer": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": 0,
+        "median": 4.0,
+        "max": 32,
+        "greater": 137,
+        "less": 0
+      },
+      "net": {
+        "min": -23,
+        "median": 0.0,
+        "max": 64,
+        "greater": 119,
+        "less": 19
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 0.0,
+        "max": 13,
+        "greater": 121,
+        "less": 0
+      },
+      "house_final": {
+        "min": -23,
+        "median": 0.0,
+        "max": 56,
+        "greater": 119,
+        "less": 19
+      },
+      "owner_orders": {
+        "min": 1,
+        "median": 1.0,
+        "max": 1,
+        "greater": 256,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 13,
+        "greater": 50,
+        "less": 0
+      }
+    },
+    "combined minus officer": {
+      "sold_at_8": {
+        "min": -8,
+        "median": -8.0,
+        "max": -8,
+        "greater": 0,
+        "less": 256
+      },
+      "sold_at_24": {
+        "min": -27,
+        "median": -27.0,
+        "max": -21,
+        "greater": 0,
+        "less": 256
+      },
+      "sold": {
+        "min": -32,
+        "median": -15.0,
+        "max": 24,
+        "greater": 103,
+        "less": 151
+      },
+      "net": {
+        "min": -133,
+        "median": -71.5,
+        "max": 6,
+        "greater": 3,
+        "less": 253
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 6.0,
+        "max": 23,
+        "greater": 167,
+        "less": 0
+      },
+      "house_final": {
+        "min": -133,
+        "median": -73.0,
+        "max": -5,
+        "greater": 0,
+        "less": 256
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 22,
+        "greater": 99,
+        "less": 0
+      }
+    },
+    "owner minus officer": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": -29,
+        "median": -8.0,
+        "max": -6,
+        "greater": 0,
+        "less": 256
+      },
+      "sold": {
+        "min": -47,
+        "median": -2.0,
+        "max": 13,
+        "greater": 6,
+        "less": 131
+      },
+      "net": {
+        "min": -101,
+        "median": -16.0,
+        "max": 23,
+        "greater": 7,
+        "less": 249
+      },
+      "last_ship": {
+        "min": -14,
+        "median": 2.0,
+        "max": 10,
+        "greater": 151,
+        "less": 47
+      },
+      "house_final": {
+        "min": -94,
+        "median": -14.0,
+        "max": 23,
+        "greater": 5,
+        "less": 251
+      },
+      "owner_orders": {
+        "min": 1,
+        "median": 2.0,
+        "max": 2,
+        "greater": 256,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": -27,
+        "median": 0.0,
+        "max": 23,
+        "greater": 27,
+        "less": 29
+      }
+    },
+    "owner_longer minus combined": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": -32,
+        "median": -2.0,
+        "max": 2,
+        "greater": 1,
+        "less": 136
+      },
+      "net": {
+        "min": -63,
+        "median": 0.0,
+        "max": 23,
+        "greater": 16,
+        "less": 124
+      },
+      "last_ship": {
+        "min": -13,
+        "median": 0.0,
+        "max": 7,
+        "greater": 5,
+        "less": 24
+      },
+      "house_final": {
+        "min": -56,
+        "median": 0.0,
+        "max": 23,
+        "greater": 16,
+        "less": 124
+      },
+      "owner_orders": {
+        "min": -1,
+        "median": 1.0,
+        "max": 2,
+        "greater": 139,
+        "less": 117
+      },
+      "blocked_shifts": {
+        "min": -13,
+        "median": 0.0,
+        "max": 5,
+        "greater": 1,
+        "less": 12
+      }
+    },
+    "combined_no_guard minus combined": {
+      "sold_at_8": {
+        "min": -4,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 109
+      },
+      "sold_at_24": {
+        "min": -36,
+        "median": -18.0,
+        "max": 0,
+        "greater": 0,
+        "less": 157
+      },
+      "sold": {
+        "min": -90,
+        "median": -32.0,
+        "max": 18,
+        "greater": 5,
+        "less": 157
+      },
+      "net": {
+        "min": -150,
+        "median": -40.0,
+        "max": 20,
+        "greater": 2,
+        "less": 250
+      },
+      "last_ship": {
+        "min": -42,
+        "median": -16.0,
+        "max": 9,
+        "greater": 5,
+        "less": 157
+      },
+      "house_final": {
+        "min": -138,
+        "median": -40.0,
+        "max": 13,
+        "greater": 2,
+        "less": 250
+      },
+      "owner_orders": {
+        "min": -1,
+        "median": -1.0,
+        "max": -1,
+        "greater": 0,
+        "less": 256
+      },
+      "blocked_shifts": {
+        "min": -9,
+        "median": 16.0,
+        "max": 42,
+        "greater": 157,
+        "less": 5
+      }
+    },
+    "combined_early minus combined": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": 0,
+        "median": 4.0,
+        "max": 10,
+        "greater": 154,
+        "less": 0
+      },
+      "net": {
+        "min": -23,
+        "median": 12.0,
+        "max": 50,
+        "greater": 140,
+        "less": 25
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "house_final": {
+        "min": -23,
+        "median": 12.0,
+        "max": 50,
+        "greater": 140,
+        "less": 25
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      }
+    },
+    "combined_service minus combined_early": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": 0,
+        "median": 18.0,
+        "max": 58,
+        "greater": 161,
+        "less": 0
+      },
+      "net": {
+        "min": -9,
+        "median": 20.0,
+        "max": 103,
+        "greater": 155,
+        "less": 6
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 13.0,
+        "max": 28,
+        "greater": 161,
+        "less": 0
+      },
+      "house_final": {
+        "min": -15,
+        "median": 10.0,
+        "max": 85,
+        "greater": 142,
+        "less": 19
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 3.0,
+        "max": 3,
+        "greater": 161,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": -23,
+        "median": -8.0,
+        "max": 0,
+        "greater": 0,
+        "less": 161
+      }
+    },
+    "combined_floor24 minus combined": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "net": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "house_final": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      }
+    },
+    "repair_note minus combined": {
+      "sold_at_8": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold_at_24": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "sold": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "net": {
+        "min": 0,
+        "median": 0.0,
+        "max": 33,
+        "greater": 120,
+        "less": 0
+      },
+      "last_ship": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "house_final": {
+        "min": -16,
+        "median": -16.0,
+        "max": 13,
+        "greater": 42,
+        "less": 214
+      },
+      "owner_orders": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      }
+    },
+    "field_longer minus field_west": {
+      "sold_at_8": {
+        "min": -12,
+        "median": -12.0,
+        "max": -12,
+        "greater": 0,
+        "less": 256
+      },
+      "sold_at_24": {
+        "min": 24,
+        "median": 24.0,
+        "max": 24,
+        "greater": 256,
+        "less": 0
+      },
+      "sold": {
+        "min": 24,
+        "median": 24.0,
+        "max": 24,
+        "greater": 256,
+        "less": 0
+      },
+      "net": {
+        "min": -11,
+        "median": 0.0,
+        "max": 11,
+        "greater": 92,
+        "less": 107
+      },
+      "last_ship": {
+        "min": 8,
+        "median": 9.0,
+        "max": 9,
+        "greater": 256,
+        "less": 0
+      },
+      "house_final": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      },
+      "owner_orders": {
+        "min": 3,
+        "median": 4.0,
+        "max": 6,
+        "greater": 256,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "greater": 0,
+        "less": 0
+      }
+    },
+    "field_owner_longer minus field_owner": {
+      "sold_at_8": {
+        "min": -18,
+        "median": -18.0,
+        "max": -18,
+        "greater": 0,
+        "less": 256
+      },
+      "sold_at_24": {
+        "min": 6,
+        "median": 19.0,
+        "max": 30,
+        "greater": 256,
+        "less": 0
+      },
+      "sold": {
+        "min": 40,
+        "median": 44.0,
+        "max": 47,
+        "greater": 256,
+        "less": 0
+      },
+      "net": {
+        "min": -134,
+        "median": -38.5,
+        "max": 37,
+        "greater": 29,
+        "less": 224
+      },
+      "last_ship": {
+        "min": 14,
+        "median": 17.0,
+        "max": 24,
+        "greater": 256,
+        "less": 0
+      },
+      "house_final": {
+        "min": -10,
+        "median": 3.0,
+        "max": 32,
+        "greater": 156,
+        "less": 100
+      },
+      "owner_orders": {
+        "min": 8,
+        "median": 15.0,
+        "max": 26,
+        "greater": 256,
+        "less": 0
+      },
+      "blocked_shifts": {
+        "min": 0,
+        "median": 2.0,
+        "max": 7,
+        "greater": 236,
+        "less": 0
+      }
+    }
+  }
+}

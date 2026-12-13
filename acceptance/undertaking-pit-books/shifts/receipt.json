@@ -1,0 +1,8221 @@
+{
+  "verdict": "pass",
+  "pyboy": "2.9.0",
+  "seed": "51A7",
+  "r8": {
+    "rom": "undertaking.gbc",
+    "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+    "symbols_sha256": "da65523bcd73671ad5874bad55fba108fb59657d3074d273285a4c5dd3f03fbf",
+    "journal_sha256": "77e89287f28f62b9f2c3bf5d52871bbbb009b5fd09a767c76995b509f30ffa3d",
+    "opening": {
+      "frames": 1392,
+      "min_sp": "0xdf47",
+      "sampled_stack_margin": 711,
+      "sampled_sprites": 10,
+      "sampled_sprites_per_line": 4,
+      "pages": [
+        "FILE",
+        "GUIDE",
+        "INTRO",
+        "MINE",
+        "ORIGIN"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          233,
+          "select"
+        ],
+        [
+          241,
+          "a"
+        ],
+        [
+          270,
+          "a"
+        ],
+        [
+          936,
+          "a"
+        ],
+        [
+          957,
+          "up"
+        ],
+        [
+          978,
+          "a"
+        ],
+        [
+          999,
+          "down"
+        ],
+        [
+          1020,
+          "a"
+        ],
+        [
+          1041,
+          "a"
+        ],
+        [
+          1062,
+          "a"
+        ],
+        [
+          1130,
+          "a"
+        ],
+        [
+          1155,
+          "a"
+        ],
+        [
+          1173,
+          "a"
+        ],
+        [
+          1205,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "start"
+        ],
+        [
+          1279,
+          "a"
+        ],
+        [
+          1347,
+          "b"
+        ],
+        [
+          1370,
+          "b"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "journal": {
+          "frame": 1347,
+          "sha256": "87e8972493599b7782d68d8d8d6968d67868bc77120c27b97f9774c9c599710e",
+          "page": "FILE",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 44,
+          "sold": 0,
+          "due": 88
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 8,
+          "median": 26.0,
+          "worst": 68
+        },
+        "cursor": {
+          "count": 1,
+          "median": 8,
+          "worst": 8
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 0,
+          "size": 1683,
+          "sha256": "6154c35c7b1e9e0523ba9eee4903540a1926e1e4d823baa0cf8718cee81a58c3"
+        }
+      ]
+    },
+    "route": {
+      "frames": 3382,
+      "min_sp": "0xdf6c",
+      "sampled_stack_margin": 748,
+      "sampled_sprites": 15,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "BAG",
+        "CONFIRM",
+        "DESK",
+        "LAND",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "RIDE",
+        "SHIFT",
+        "TITLES",
+        "TOWN",
+        "UPKEEP",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          308,
+          "down"
+        ],
+        [
+          316,
+          "a"
+        ],
+        [
+          325,
+          "down"
+        ],
+        [
+          333,
+          "down"
+        ],
+        [
+          341,
+          "down"
+        ],
+        [
+          349,
+          "down"
+        ],
+        [
+          357,
+          "a"
+        ],
+        [
+          384,
+          "right"
+        ],
+        [
+          399,
+          "a"
+        ],
+        [
+          423,
+          "select"
+        ],
+        [
+          447,
+          "down"
+        ],
+        [
+          455,
+          "down"
+        ],
+        [
+          463,
+          "down"
+        ],
+        [
+          471,
+          "down"
+        ],
+        [
+          479,
+          "a"
+        ],
+        [
+          501,
+          "select"
+        ],
+        [
+          525,
+          "up"
+        ],
+        [
+          533,
+          "up"
+        ],
+        [
+          541,
+          "up"
+        ],
+        [
+          549,
+          "a"
+        ],
+        [
+          572,
+          "down"
+        ],
+        [
+          580,
+          "a"
+        ],
+        [
+          591,
+          "select"
+        ],
+        [
+          615,
+          "a"
+        ],
+        [
+          638,
+          "up"
+        ],
+        [
+          646,
+          "up"
+        ],
+        [
+          654,
+          "up"
+        ],
+        [
+          662,
+          "a"
+        ],
+        [
+          689,
+          "select"
+        ],
+        [
+          714,
+          "down"
+        ],
+        [
+          722,
+          "down"
+        ],
+        [
+          730,
+          "down"
+        ],
+        [
+          738,
+          "down"
+        ],
+        [
+          746,
+          "a"
+        ],
+        [
+          768,
+          "select"
+        ],
+        [
+          792,
+          "down"
+        ],
+        [
+          800,
+          "a"
+        ],
+        [
+          826,
+          "right"
+        ],
+        [
+          838,
+          "up"
+        ],
+        [
+          848,
+          "a"
+        ],
+        [
+          874,
+          "a"
+        ],
+        [
+          901,
+          "select"
+        ],
+        [
+          926,
+          "down"
+        ],
+        [
+          934,
+          "down"
+        ],
+        [
+          942,
+          "a"
+        ],
+        [
+          969,
+          "a"
+        ],
+        [
+          993,
+          "select"
+        ],
+        [
+          1018,
+          "down"
+        ],
+        [
+          1026,
+          "down"
+        ],
+        [
+          1034,
+          "down"
+        ],
+        [
+          1042,
+          "down"
+        ],
+        [
+          1050,
+          "a"
+        ],
+        [
+          1071,
+          "select"
+        ],
+        [
+          1095,
+          "down"
+        ],
+        [
+          1103,
+          "down"
+        ],
+        [
+          1111,
+          "a"
+        ],
+        [
+          1138,
+          "a"
+        ],
+        [
+          1162,
+          "select"
+        ],
+        [
+          1187,
+          "up"
+        ],
+        [
+          1195,
+          "up"
+        ],
+        [
+          1203,
+          "up"
+        ],
+        [
+          1211,
+          "a"
+        ],
+        [
+          1234,
+          "a"
+        ],
+        [
+          1243,
+          "b"
+        ],
+        [
+          1266,
+          "b"
+        ],
+        [
+          1293,
+          "select"
+        ],
+        [
+          1318,
+          "down"
+        ],
+        [
+          1326,
+          "down"
+        ],
+        [
+          1334,
+          "down"
+        ],
+        [
+          1342,
+          "down"
+        ],
+        [
+          1350,
+          "a"
+        ],
+        [
+          1371,
+          "select"
+        ],
+        [
+          1395,
+          "down"
+        ],
+        [
+          1403,
+          "down"
+        ],
+        [
+          1411,
+          "a"
+        ],
+        [
+          1438,
+          "a"
+        ],
+        [
+          1462,
+          "select"
+        ],
+        [
+          1487,
+          "up"
+        ],
+        [
+          1495,
+          "up"
+        ],
+        [
+          1503,
+          "up"
+        ],
+        [
+          1511,
+          "a"
+        ],
+        [
+          1534,
+          "a"
+        ],
+        [
+          1543,
+          "b"
+        ],
+        [
+          1566,
+          "b"
+        ],
+        [
+          1593,
+          "select"
+        ],
+        [
+          1618,
+          "up"
+        ],
+        [
+          1626,
+          "up"
+        ],
+        [
+          1634,
+          "up"
+        ],
+        [
+          1642,
+          "a"
+        ],
+        [
+          1665,
+          "a"
+        ],
+        [
+          1674,
+          "b"
+        ],
+        [
+          1697,
+          "b"
+        ],
+        [
+          1724,
+          "select"
+        ],
+        [
+          1749,
+          "up"
+        ],
+        [
+          1757,
+          "up"
+        ],
+        [
+          1765,
+          "up"
+        ],
+        [
+          1773,
+          "a"
+        ],
+        [
+          1796,
+          "a"
+        ],
+        [
+          1805,
+          "b"
+        ],
+        [
+          1828,
+          "b"
+        ],
+        [
+          1855,
+          "select"
+        ],
+        [
+          1880,
+          "down"
+        ],
+        [
+          1888,
+          "a"
+        ],
+        [
+          1915,
+          "left"
+        ],
+        [
+          1927,
+          "down"
+        ],
+        [
+          1936,
+          "a"
+        ],
+        [
+          1961,
+          "a"
+        ],
+        [
+          1987,
+          "select"
+        ],
+        [
+          2011,
+          "up"
+        ],
+        [
+          2019,
+          "up"
+        ],
+        [
+          2027,
+          "up"
+        ],
+        [
+          2035,
+          "a"
+        ],
+        [
+          2058,
+          "down"
+        ],
+        [
+          2066,
+          "a"
+        ],
+        [
+          2076,
+          "b"
+        ],
+        [
+          2100,
+          "b"
+        ],
+        [
+          2123,
+          "down"
+        ],
+        [
+          2131,
+          "down"
+        ],
+        [
+          2139,
+          "down"
+        ],
+        [
+          2147,
+          "a"
+        ],
+        [
+          2169,
+          "a"
+        ],
+        [
+          2180,
+          "b"
+        ],
+        [
+          2201,
+          "select"
+        ],
+        [
+          2225,
+          "up"
+        ],
+        [
+          2233,
+          "up"
+        ],
+        [
+          2241,
+          "up"
+        ],
+        [
+          2249,
+          "a"
+        ],
+        [
+          2272,
+          "down"
+        ],
+        [
+          2280,
+          "a"
+        ],
+        [
+          2291,
+          "b"
+        ],
+        [
+          2315,
+          "b"
+        ],
+        [
+          2338,
+          "select"
+        ],
+        [
+          2362,
+          "up"
+        ],
+        [
+          2370,
+          "up"
+        ],
+        [
+          2378,
+          "up"
+        ],
+        [
+          2386,
+          "a"
+        ],
+        [
+          2409,
+          "down"
+        ],
+        [
+          2417,
+          "a"
+        ],
+        [
+          2428,
+          "b"
+        ],
+        [
+          2452,
+          "b"
+        ],
+        [
+          2476,
+          "select"
+        ],
+        [
+          2501,
+          "up"
+        ],
+        [
+          2509,
+          "up"
+        ],
+        [
+          2517,
+          "up"
+        ],
+        [
+          2525,
+          "a"
+        ],
+        [
+          2548,
+          "down"
+        ],
+        [
+          2556,
+          "a"
+        ],
+        [
+          2567,
+          "b"
+        ],
+        [
+          2591,
+          "b"
+        ],
+        [
+          2614,
+          "up"
+        ],
+        [
+          2622,
+          "up"
+        ],
+        [
+          2630,
+          "a"
+        ],
+        [
+          2639,
+          "down"
+        ],
+        [
+          2647,
+          "down"
+        ],
+        [
+          2655,
+          "down"
+        ],
+        [
+          2663,
+          "down"
+        ],
+        [
+          2671,
+          "a"
+        ],
+        [
+          2697,
+          "b"
+        ],
+        [
+          2721,
+          "down"
+        ],
+        [
+          2729,
+          "down"
+        ],
+        [
+          2737,
+          "down"
+        ],
+        [
+          2745,
+          "down"
+        ],
+        [
+          2753,
+          "a"
+        ],
+        [
+          2762,
+          "select"
+        ],
+        [
+          2786,
+          "up"
+        ],
+        [
+          2794,
+          "up"
+        ],
+        [
+          2802,
+          "up"
+        ],
+        [
+          2810,
+          "a"
+        ],
+        [
+          2833,
+          "down"
+        ],
+        [
+          2841,
+          "a"
+        ],
+        [
+          2851,
+          "b"
+        ],
+        [
+          2875,
+          "b"
+        ],
+        [
+          2898,
+          "down"
+        ],
+        [
+          2906,
+          "down"
+        ],
+        [
+          2914,
+          "down"
+        ],
+        [
+          2922,
+          "down"
+        ],
+        [
+          2930,
+          "a"
+        ],
+        [
+          2957,
+          "select"
+        ],
+        [
+          2983,
+          "down"
+        ],
+        [
+          2991,
+          "down"
+        ],
+        [
+          2999,
+          "down"
+        ],
+        [
+          3007,
+          "down"
+        ],
+        [
+          3015,
+          "a"
+        ],
+        [
+          3037,
+          "select"
+        ],
+        [
+          3062,
+          "down"
+        ],
+        [
+          3070,
+          "a"
+        ],
+        [
+          3096,
+          "left"
+        ],
+        [
+          3108,
+          "up"
+        ],
+        [
+          3118,
+          "up"
+        ],
+        [
+          3130,
+          "a"
+        ],
+        [
+          3156,
+          "a"
+        ],
+        [
+          3181,
+          "a"
+        ],
+        [
+          3199,
+          "a"
+        ],
+        [
+          3227,
+          "down"
+        ],
+        [
+          3235,
+          "a"
+        ],
+        [
+          3246,
+          "down"
+        ],
+        [
+          3254,
+          "down"
+        ],
+        [
+          3262,
+          "down"
+        ],
+        [
+          3270,
+          "down"
+        ],
+        [
+          3278,
+          "a"
+        ],
+        [
+          3303,
+          "select"
+        ],
+        [
+          3328,
+          "down"
+        ],
+        [
+          3336,
+          "down"
+        ],
+        [
+          3344,
+          "down"
+        ],
+        [
+          3352,
+          "down"
+        ],
+        [
+          3360,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          325,
+          "WAIT",
+          1,
+          1,
+          36
+        ],
+        [
+          591,
+          "WAIT",
+          3,
+          4,
+          60
+        ],
+        [
+          901,
+          "TRAVEL",
+          17,
+          5,
+          60
+        ],
+        [
+          1243,
+          "WAIT",
+          1,
+          6,
+          68
+        ],
+        [
+          1543,
+          "WAIT",
+          1,
+          7,
+          68
+        ],
+        [
+          1674,
+          "WAIT",
+          1,
+          8,
+          76
+        ],
+        [
+          1805,
+          "WAIT",
+          1,
+          9,
+          76
+        ],
+        [
+          1987,
+          "TRAVEL",
+          23,
+          10,
+          76
+        ],
+        [
+          2076,
+          "WAIT",
+          3,
+          13,
+          76
+        ],
+        [
+          2180,
+          "REPAIR",
+          0,
+          13,
+          67
+        ],
+        [
+          2291,
+          "WAIT",
+          3,
+          16,
+          91
+        ],
+        [
+          2428,
+          "WAIT",
+          3,
+          19,
+          115
+        ],
+        [
+          2567,
+          "WAIT",
+          3,
+          22,
+          139
+        ],
+        [
+          2639,
+          "WAIT",
+          1,
+          23,
+          139
+        ],
+        [
+          2762,
+          "WAIT",
+          1,
+          24,
+          139
+        ],
+        [
+          2851,
+          "WAIT",
+          3,
+          27,
+          139
+        ],
+        [
+          3181,
+          "TRAVEL",
+          8,
+          28,
+          139
+        ],
+        [
+          3227,
+          "BUY",
+          1,
+          28,
+          86
+        ],
+        [
+          3246,
+          "WAIT",
+          1,
+          29,
+          97
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 253,
+          "sha256": "eb6399554c7d056382ab6d6b24ccc8a53f068daab423fa5bd687feba7deefe6d",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 308,
+          "sha256": "d3ecc6a1fb275a697d92c0b5549f14569d1be4c78fe300d4ac3a5e042accbc2b",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 44,
+          "sold": 0,
+          "due": 88
+        },
+        "one-mine": {
+          "frame": 325,
+          "sha256": "c8f33c9087b7ff76321a72cc520a2e111e3fe37b2d0c61e112dcaf8247597e46",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "one-statement": {
+          "frame": 384,
+          "sha256": "a6f37dccd88de44911683bbdbff38295c6f71a589e43045a049f71de9a48562b",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "same-pit-visit-order": {
+          "frame": 399,
+          "sha256": "d1d353d9647eb6b638caf208ac056dc8106979ad1aa7530146b488f80dbb6f76",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "same-pit-visit": {
+          "frame": 423,
+          "sha256": "680ba49c368adeb2d4b7d2be861a19e775d16f84440b4049c27f4bdab91f0ae8",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "one-warehouse": {
+          "frame": 501,
+          "sha256": "0aba022760640989d6e3aa9ae427a4b59307befde15e6f6a470358c4813dc67f",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "three-orders": {
+          "frame": 591,
+          "sha256": "4d2507ea854813527417326b1ccf500793295c509f92b15d537b42ed2b49e5a0",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-mine": {
+          "frame": 638,
+          "sha256": "0dba749ba96e5820b7749eb2877fd57e705c44f901eb4884876f29a3ffc98f5e",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-statement": {
+          "frame": 689,
+          "sha256": "5b44bc494eb7c7b83d0a2ad3d6c81e6fb01797b72b0f979c6a9d84b04b745493",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-warehouse": {
+          "frame": 768,
+          "sha256": "c7412716b7e72e19c1fefd7997791c11af2734740e13cc4cd7a00f9553e14e3f",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "mail-unsent-to-warehouse": {
+          "frame": 993,
+          "sha256": "4f6423f8de17425a34dca68fbdfa02befa66c609b47550b31e4fa8e41fbc62b3",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 5,
+          "cash": 60,
+          "where": 5,
+          "tick": 44,
+          "sold": 15,
+          "due": 113
+        },
+        "mail-pending-warehouse": {
+          "frame": 1071,
+          "sha256": "a42dfd825b9afd515c4c5796d8279782fc1f055f89cc299d354a2cb3421cc3f8",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 5,
+          "cash": 60,
+          "where": 5,
+          "tick": 44,
+          "sold": 15,
+          "due": 113
+        },
+        "mail-delivered-statement": {
+          "frame": 1293,
+          "sha256": "15fd848010d08c0426df656f91768cb6a06c5307e80adcbce319726d1ab0457a",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 6,
+          "cash": 68,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "mail-delivered-warehouse": {
+          "frame": 1371,
+          "sha256": "cb72d1bcc0bf064a14a7edd261d75e4e15d4003e590909211311a45178f9a1bf",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 6,
+          "cash": 68,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "returned-to-pit": {
+          "frame": 1987,
+          "sha256": "c316850e0dc1d41e016da09a4bbb2cba2a59abd0854b3a93ee11a5931cde0cdf",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 10,
+          "cash": 76,
+          "where": 0,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "last-sample-statement": {
+          "frame": 2697,
+          "sha256": "97855bda811237ea23bd3c2d8ad7447af19a907aeb022b183b07d4302d37f4d7",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 23,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-mine": {
+          "frame": 2762,
+          "sha256": "f564fd8524f2ca698a82ad53747bb8d3f60e3a9dcb4f411211a2313d0868bfc8",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-three-statement": {
+          "frame": 2957,
+          "sha256": "2b83a915a862394a6cbba9c044fa6671ffee2318c0af47c1eea0f938625bb114",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-warehouse": {
+          "frame": 3037,
+          "sha256": "980252c5ca18031f1375cec7b2dda29ffd3255142e678a8fa1d30cfc8dbac9c6",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "red-abbey-one-mine": {
+          "frame": 3246,
+          "sha256": "89c8e9f68b04000f7a5dfb95416e62b2d10c3c2feb0ceee9da9d8cc6fbe90868",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        },
+        "red-abbey-one-statement": {
+          "frame": 3303,
+          "sha256": "ec20302a8707d05d483017fbe756566365d86268bde9e4d0ccbb1fce105e2e15",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        },
+        "red-abbey-warehouse": {
+          "frame": 3382,
+          "sha256": "111e2951b8c4df640a82e8008a4c7d6c68982ecf97e29d86dd8f16f64218acf2",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 86,
+          "median": 24.0,
+          "worst": 55
+        },
+        "cursor": {
+          "count": 107,
+          "median": 8,
+          "worst": 15
+        },
+        "action": {
+          "count": 15,
+          "median": 10,
+          "worst": 11
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 0,
+          "size": 1683,
+          "sha256": "6154c35c7b1e9e0523ba9eee4903540a1926e1e4d823baa0cf8718cee81a58c3"
+        }
+      ]
+    },
+    "checkpoints": {
+      "restored": {
+        "frame": 308,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 0  House $0",
+          "Pit   $56    Ichor   46",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 0,
+          "where": 0,
+          "cash": 0,
+          "receipts": 0,
+          "expenses": 0,
+          "extracted": 0,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 0,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 56,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 46
+            }
+          ],
+          "live_reserve": 46,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 0,
+          "spent": 2,
+          "known": {
+            "tick": 0,
+            "till": 56,
+            "stock": 46,
+            "note": 0,
+            "gross": 0,
+            "cost": 2,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 88,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-mine": {
+        "frame": 325,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 1  House $36",
+          "Pit   $28    Ichor   43",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-statement": {
+        "frame": 384,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   1",
+          "Now   1     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    43",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "same-pit-visit-order": {
+        "frame": 399,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   1",
+          "Now   1     Next mail   0",
+          "",
+          "Orders and authority",
+          "On file    Vacant",
+          "",
+          "",
+          "",
+          "",
+          "Visit in person",
+          "Appoint a steward",
+          "Run the works",
+          "Dispatches",
+          "",
+          "All holdings",
+          "",
+          "L/R  2/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "same-pit-visit": {
+        "frame": 423,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 1  House $36",
+          "Pit   $28    Ichor   43",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-warehouse": {
+        "frame": 501,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 1  House $36",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 1",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-order-before": {
+        "frame": 572,
+        "page": "SHIFT",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SHIFT   ORDERS",
+          "Shift 1  House $36",
+          "",
+          "All holdings work each shift.",
+          "A paid job takes one shift.",
+          "",
+          "Run one shift",
+          "Run three shifts",
+          "Work a gang   +$6",
+          "",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-orders": {
+        "frame": 591,
+        "page": "SHIFT",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SHIFT   ORDERS",
+          "Shift 4  House $60",
+          "",
+          "All holdings work each shift.",
+          "A paid job takes one shift.",
+          "House cash change    +$24",
+          "Run one shift",
+          "Run three shifts",
+          "Work a gang   +$6",
+          "",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-mine": {
+        "frame": 638,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 4  House $60",
+          "Pit   $28    Ichor   34",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-statement": {
+        "frame": 689,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   4",
+          "Now   4     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    34",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-warehouse": {
+        "frame": 768,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 4  House $60",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 4",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "mail-unsent-to-warehouse": {
+        "frame": 993,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   4",
+          "Now   5     Next mail   1",
+          "",
+          "Pit till    $28",
+          "Ore under drills    34",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 5,
+          "where": 5,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 15,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 31
+            }
+          ],
+          "live_reserve": 31,
+          "fault": 0,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 75,
+          "spent": 37,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-pending-warehouse": {
+        "frame": 1071,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 5  House $60",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 4",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Visit Exchange",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 5,
+          "where": 5,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 15,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 31
+            }
+          ],
+          "live_reserve": 31,
+          "fault": 0,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 75,
+          "spent": 37,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-delivered-statement": {
+        "frame": 1293,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   5",
+          "Now   6     Next mail   2",
+          "",
+          "Pit till    $28",
+          "Ore under drills    31",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 6,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 0,
+          "due": 2,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-delivered-warehouse": {
+        "frame": 1371,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 6  House $68",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 5",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Visit Exchange",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 6,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 0,
+          "due": 2,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-countdown": {
+        "frame": 1593,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   5",
+          "Now   7     Next mail   1",
+          "",
+          "Pit till    $28",
+          "Ore under drills    31",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 7,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-second-delivery": {
+        "frame": 1724,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   6",
+          "Now   8     Next mail   2",
+          "",
+          "Pit till    $28",
+          "Ore under drills    28",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 8,
+          "where": 5,
+          "cash": 76,
+          "receipts": 76,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 6,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 2,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 8,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 8,
+            "charge": 9,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "returned-to-pit": {
+        "frame": 1987,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 10  House $76",
+          "Pit   $28    Ichor   28",
+          "Breach    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 10,
+          "where": 0,
+          "cash": 76,
+          "receipts": 76,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 6,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "last-ore": {
+        "frame": 2614,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 22  House $139",
+          "Pit   $28    Ichor   1",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 22,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 45,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 15,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 1
+            }
+          ],
+          "live_reserve": 1,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 225,
+          "spent": 116,
+          "known": {
+            "tick": 22,
+            "till": 28,
+            "stock": 1,
+            "note": 45,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 83,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "last-sample-statement": {
+        "frame": 2697,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   23",
+          "Now   23     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    0",
+          "Sold   1    Gross   $5",
+          "Costs   $5    Net   $0",
+          "",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 23,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 23,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 5,
+            "cost": 5,
+            "fault": 0,
+            "units": 1,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-mine": {
+        "frame": 2762,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 24  House $139",
+          "Pit   $28    Ichor   0",
+          "Seam dry    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 24,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 24,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 5,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-three-statement": {
+        "frame": 2957,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Seam dry    Report   27",
+          "Now   27     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    0",
+          "Sold   0    Gross   $0",
+          "Costs   $0    Net   $0",
+          "",
+          "",
+          "Severity   3",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 27,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 27,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-warehouse": {
+        "frame": 3037,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 27  House $139",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 16",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 27,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 27,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-lease": {
+        "frame": 3227,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Red Abbey",
+          "Shift 28  House $86",
+          "Pit   $28    Cinder   67",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 28,
+          "where": 1,
+          "cash": 86,
+          "receipts": 148,
+          "expenses": 62,
+          "extracted": 46,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 67
+            }
+          ],
+          "live_reserve": 67,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 0,
+          "spent": 0,
+          "known": {
+            "tick": 28,
+            "till": 28,
+            "stock": 67,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-one-mine": {
+        "frame": 3246,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Red Abbey",
+          "Shift 29  House $97",
+          "Pit   $28    Cinder   64",
+          "Open    Vacant",
+          "Mine works",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-one-statement": {
+        "frame": 3303,
+        "page": "REPORT",
+        "lines": [
+          "Red Abbey",
+          "Open    Report   29",
+          "Now   29     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    64",
+          "Sold   3    Gross   $15",
+          "Costs   $4    Net   $11",
+          "",
+          "Brought   1 Cinder",
+          "",
+          "Right   Steward & orders",
+          "",
+          "",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-warehouse": {
+        "frame": 3382,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 29  House $97",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 1",
+          "Salt    Held 0",
+          "Ichor    Held 16",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      }
+    }
+  },
+  "candidate": {
+    "rom": "undertaking.gbc",
+    "rom_sha256": "e07b4d25e4d2247368dc00a010d94ad76798aa63ed9012ae598ee1943e78f090",
+    "symbols_sha256": "9e62543d175a7a42bd2f03245b9990af9c5a12f5fd1c1e2059c8c5dc867a2a47",
+    "journal_sha256": "77e89287f28f62b9f2c3bf5d52871bbbb009b5fd09a767c76995b509f30ffa3d",
+    "opening": {
+      "frames": 1395,
+      "min_sp": "0xdf47",
+      "sampled_stack_margin": 711,
+      "sampled_sprites": 10,
+      "sampled_sprites_per_line": 4,
+      "pages": [
+        "FILE",
+        "GUIDE",
+        "INTRO",
+        "MINE",
+        "ORIGIN"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          233,
+          "select"
+        ],
+        [
+          241,
+          "a"
+        ],
+        [
+          270,
+          "a"
+        ],
+        [
+          936,
+          "a"
+        ],
+        [
+          957,
+          "up"
+        ],
+        [
+          978,
+          "a"
+        ],
+        [
+          999,
+          "down"
+        ],
+        [
+          1020,
+          "a"
+        ],
+        [
+          1041,
+          "a"
+        ],
+        [
+          1062,
+          "a"
+        ],
+        [
+          1130,
+          "a"
+        ],
+        [
+          1155,
+          "a"
+        ],
+        [
+          1173,
+          "a"
+        ],
+        [
+          1205,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1259,
+          "start"
+        ],
+        [
+          1281,
+          "a"
+        ],
+        [
+          1349,
+          "b"
+        ],
+        [
+          1372,
+          "b"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "journal": {
+          "frame": 1349,
+          "sha256": "87e8972493599b7782d68d8d8d6968d67868bc77120c27b97f9774c9c599710e",
+          "page": "FILE",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 44,
+          "sold": 0,
+          "due": 88
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 8,
+          "median": 27.0,
+          "worst": 68
+        },
+        "cursor": {
+          "count": 1,
+          "median": 8,
+          "worst": 8
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 0,
+          "size": 1683,
+          "sha256": "6154c35c7b1e9e0523ba9eee4903540a1926e1e4d823baa0cf8718cee81a58c3"
+        }
+      ]
+    },
+    "route": {
+      "frames": 3442,
+      "min_sp": "0xdf6c",
+      "sampled_stack_margin": 748,
+      "sampled_sprites": 15,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "BAG",
+        "CONFIRM",
+        "DESK",
+        "LAND",
+        "MINE",
+        "REPORT",
+        "RESUME",
+        "RIDE",
+        "SHIFT",
+        "TITLES",
+        "TOWN",
+        "UPKEEP",
+        "WORLD"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          309,
+          "down"
+        ],
+        [
+          317,
+          "a"
+        ],
+        [
+          328,
+          "down"
+        ],
+        [
+          336,
+          "down"
+        ],
+        [
+          344,
+          "down"
+        ],
+        [
+          352,
+          "down"
+        ],
+        [
+          360,
+          "a"
+        ],
+        [
+          388,
+          "right"
+        ],
+        [
+          404,
+          "a"
+        ],
+        [
+          430,
+          "select"
+        ],
+        [
+          454,
+          "down"
+        ],
+        [
+          462,
+          "down"
+        ],
+        [
+          470,
+          "down"
+        ],
+        [
+          478,
+          "down"
+        ],
+        [
+          486,
+          "a"
+        ],
+        [
+          508,
+          "select"
+        ],
+        [
+          532,
+          "up"
+        ],
+        [
+          540,
+          "up"
+        ],
+        [
+          548,
+          "up"
+        ],
+        [
+          556,
+          "a"
+        ],
+        [
+          580,
+          "down"
+        ],
+        [
+          588,
+          "a"
+        ],
+        [
+          601,
+          "select"
+        ],
+        [
+          626,
+          "a"
+        ],
+        [
+          651,
+          "up"
+        ],
+        [
+          659,
+          "up"
+        ],
+        [
+          667,
+          "up"
+        ],
+        [
+          675,
+          "a"
+        ],
+        [
+          703,
+          "select"
+        ],
+        [
+          728,
+          "down"
+        ],
+        [
+          736,
+          "down"
+        ],
+        [
+          744,
+          "down"
+        ],
+        [
+          752,
+          "down"
+        ],
+        [
+          760,
+          "a"
+        ],
+        [
+          782,
+          "select"
+        ],
+        [
+          806,
+          "down"
+        ],
+        [
+          814,
+          "a"
+        ],
+        [
+          840,
+          "right"
+        ],
+        [
+          852,
+          "up"
+        ],
+        [
+          862,
+          "a"
+        ],
+        [
+          888,
+          "a"
+        ],
+        [
+          915,
+          "select"
+        ],
+        [
+          940,
+          "down"
+        ],
+        [
+          948,
+          "down"
+        ],
+        [
+          956,
+          "a"
+        ],
+        [
+          983,
+          "a"
+        ],
+        [
+          1008,
+          "select"
+        ],
+        [
+          1033,
+          "down"
+        ],
+        [
+          1041,
+          "down"
+        ],
+        [
+          1049,
+          "down"
+        ],
+        [
+          1057,
+          "down"
+        ],
+        [
+          1065,
+          "a"
+        ],
+        [
+          1086,
+          "select"
+        ],
+        [
+          1110,
+          "down"
+        ],
+        [
+          1118,
+          "down"
+        ],
+        [
+          1126,
+          "a"
+        ],
+        [
+          1153,
+          "a"
+        ],
+        [
+          1178,
+          "select"
+        ],
+        [
+          1203,
+          "up"
+        ],
+        [
+          1211,
+          "up"
+        ],
+        [
+          1219,
+          "up"
+        ],
+        [
+          1227,
+          "a"
+        ],
+        [
+          1250,
+          "a"
+        ],
+        [
+          1259,
+          "b"
+        ],
+        [
+          1282,
+          "b"
+        ],
+        [
+          1310,
+          "select"
+        ],
+        [
+          1335,
+          "down"
+        ],
+        [
+          1343,
+          "down"
+        ],
+        [
+          1351,
+          "down"
+        ],
+        [
+          1359,
+          "down"
+        ],
+        [
+          1367,
+          "a"
+        ],
+        [
+          1388,
+          "select"
+        ],
+        [
+          1412,
+          "down"
+        ],
+        [
+          1420,
+          "down"
+        ],
+        [
+          1428,
+          "a"
+        ],
+        [
+          1455,
+          "a"
+        ],
+        [
+          1480,
+          "select"
+        ],
+        [
+          1505,
+          "up"
+        ],
+        [
+          1513,
+          "up"
+        ],
+        [
+          1521,
+          "up"
+        ],
+        [
+          1529,
+          "a"
+        ],
+        [
+          1552,
+          "a"
+        ],
+        [
+          1561,
+          "b"
+        ],
+        [
+          1584,
+          "b"
+        ],
+        [
+          1612,
+          "select"
+        ],
+        [
+          1637,
+          "up"
+        ],
+        [
+          1645,
+          "up"
+        ],
+        [
+          1653,
+          "up"
+        ],
+        [
+          1661,
+          "a"
+        ],
+        [
+          1684,
+          "a"
+        ],
+        [
+          1693,
+          "b"
+        ],
+        [
+          1716,
+          "b"
+        ],
+        [
+          1744,
+          "select"
+        ],
+        [
+          1769,
+          "up"
+        ],
+        [
+          1777,
+          "up"
+        ],
+        [
+          1785,
+          "up"
+        ],
+        [
+          1793,
+          "a"
+        ],
+        [
+          1816,
+          "a"
+        ],
+        [
+          1825,
+          "b"
+        ],
+        [
+          1848,
+          "b"
+        ],
+        [
+          1876,
+          "select"
+        ],
+        [
+          1901,
+          "down"
+        ],
+        [
+          1909,
+          "a"
+        ],
+        [
+          1936,
+          "left"
+        ],
+        [
+          1948,
+          "down"
+        ],
+        [
+          1957,
+          "a"
+        ],
+        [
+          1982,
+          "a"
+        ],
+        [
+          2010,
+          "select"
+        ],
+        [
+          2034,
+          "up"
+        ],
+        [
+          2042,
+          "up"
+        ],
+        [
+          2050,
+          "up"
+        ],
+        [
+          2058,
+          "a"
+        ],
+        [
+          2082,
+          "down"
+        ],
+        [
+          2090,
+          "a"
+        ],
+        [
+          2100,
+          "b"
+        ],
+        [
+          2125,
+          "b"
+        ],
+        [
+          2150,
+          "down"
+        ],
+        [
+          2158,
+          "down"
+        ],
+        [
+          2166,
+          "down"
+        ],
+        [
+          2174,
+          "a"
+        ],
+        [
+          2196,
+          "a"
+        ],
+        [
+          2207,
+          "b"
+        ],
+        [
+          2229,
+          "select"
+        ],
+        [
+          2253,
+          "up"
+        ],
+        [
+          2261,
+          "up"
+        ],
+        [
+          2269,
+          "up"
+        ],
+        [
+          2277,
+          "a"
+        ],
+        [
+          2301,
+          "down"
+        ],
+        [
+          2309,
+          "a"
+        ],
+        [
+          2322,
+          "b"
+        ],
+        [
+          2347,
+          "b"
+        ],
+        [
+          2372,
+          "select"
+        ],
+        [
+          2396,
+          "up"
+        ],
+        [
+          2404,
+          "up"
+        ],
+        [
+          2412,
+          "up"
+        ],
+        [
+          2420,
+          "a"
+        ],
+        [
+          2445,
+          "down"
+        ],
+        [
+          2453,
+          "a"
+        ],
+        [
+          2466,
+          "b"
+        ],
+        [
+          2490,
+          "b"
+        ],
+        [
+          2515,
+          "select"
+        ],
+        [
+          2540,
+          "up"
+        ],
+        [
+          2548,
+          "up"
+        ],
+        [
+          2556,
+          "up"
+        ],
+        [
+          2564,
+          "a"
+        ],
+        [
+          2590,
+          "down"
+        ],
+        [
+          2598,
+          "a"
+        ],
+        [
+          2611,
+          "b"
+        ],
+        [
+          2635,
+          "b"
+        ],
+        [
+          2660,
+          "up"
+        ],
+        [
+          2668,
+          "up"
+        ],
+        [
+          2676,
+          "a"
+        ],
+        [
+          2686,
+          "down"
+        ],
+        [
+          2694,
+          "down"
+        ],
+        [
+          2702,
+          "down"
+        ],
+        [
+          2710,
+          "down"
+        ],
+        [
+          2718,
+          "a"
+        ],
+        [
+          2745,
+          "b"
+        ],
+        [
+          2771,
+          "down"
+        ],
+        [
+          2779,
+          "down"
+        ],
+        [
+          2787,
+          "down"
+        ],
+        [
+          2795,
+          "down"
+        ],
+        [
+          2803,
+          "a"
+        ],
+        [
+          2812,
+          "select"
+        ],
+        [
+          2836,
+          "up"
+        ],
+        [
+          2844,
+          "up"
+        ],
+        [
+          2852,
+          "up"
+        ],
+        [
+          2860,
+          "a"
+        ],
+        [
+          2885,
+          "down"
+        ],
+        [
+          2893,
+          "a"
+        ],
+        [
+          2904,
+          "b"
+        ],
+        [
+          2928,
+          "b"
+        ],
+        [
+          2954,
+          "down"
+        ],
+        [
+          2962,
+          "down"
+        ],
+        [
+          2970,
+          "down"
+        ],
+        [
+          2978,
+          "down"
+        ],
+        [
+          2986,
+          "a"
+        ],
+        [
+          3014,
+          "select"
+        ],
+        [
+          3040,
+          "down"
+        ],
+        [
+          3048,
+          "down"
+        ],
+        [
+          3056,
+          "down"
+        ],
+        [
+          3064,
+          "down"
+        ],
+        [
+          3072,
+          "a"
+        ],
+        [
+          3094,
+          "select"
+        ],
+        [
+          3119,
+          "down"
+        ],
+        [
+          3127,
+          "a"
+        ],
+        [
+          3153,
+          "left"
+        ],
+        [
+          3165,
+          "up"
+        ],
+        [
+          3175,
+          "up"
+        ],
+        [
+          3187,
+          "a"
+        ],
+        [
+          3213,
+          "a"
+        ],
+        [
+          3238,
+          "a"
+        ],
+        [
+          3256,
+          "a"
+        ],
+        [
+          3285,
+          "down"
+        ],
+        [
+          3293,
+          "a"
+        ],
+        [
+          3304,
+          "down"
+        ],
+        [
+          3312,
+          "down"
+        ],
+        [
+          3320,
+          "down"
+        ],
+        [
+          3328,
+          "down"
+        ],
+        [
+          3336,
+          "a"
+        ],
+        [
+          3363,
+          "select"
+        ],
+        [
+          3388,
+          "down"
+        ],
+        [
+          3396,
+          "down"
+        ],
+        [
+          3404,
+          "down"
+        ],
+        [
+          3412,
+          "down"
+        ],
+        [
+          3420,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [
+        [
+          328,
+          "WAIT",
+          1,
+          1,
+          36
+        ],
+        [
+          601,
+          "WAIT",
+          3,
+          4,
+          60
+        ],
+        [
+          915,
+          "TRAVEL",
+          17,
+          5,
+          60
+        ],
+        [
+          1259,
+          "WAIT",
+          1,
+          6,
+          68
+        ],
+        [
+          1561,
+          "WAIT",
+          1,
+          7,
+          68
+        ],
+        [
+          1693,
+          "WAIT",
+          1,
+          8,
+          76
+        ],
+        [
+          1825,
+          "WAIT",
+          1,
+          9,
+          76
+        ],
+        [
+          2010,
+          "TRAVEL",
+          23,
+          10,
+          76
+        ],
+        [
+          2100,
+          "WAIT",
+          3,
+          13,
+          76
+        ],
+        [
+          2207,
+          "REPAIR",
+          0,
+          13,
+          67
+        ],
+        [
+          2322,
+          "WAIT",
+          3,
+          16,
+          91
+        ],
+        [
+          2466,
+          "WAIT",
+          3,
+          19,
+          115
+        ],
+        [
+          2611,
+          "WAIT",
+          3,
+          22,
+          139
+        ],
+        [
+          2686,
+          "WAIT",
+          1,
+          23,
+          139
+        ],
+        [
+          2812,
+          "WAIT",
+          1,
+          24,
+          139
+        ],
+        [
+          2904,
+          "WAIT",
+          3,
+          27,
+          139
+        ],
+        [
+          3238,
+          "TRAVEL",
+          8,
+          28,
+          139
+        ],
+        [
+          3285,
+          "BUY",
+          1,
+          28,
+          86
+        ],
+        [
+          3304,
+          "WAIT",
+          1,
+          29,
+          97
+        ]
+      ],
+      "captures": {
+        "ticket": {
+          "frame": 253,
+          "sha256": "eb6399554c7d056382ab6d6b24ccc8a53f068daab423fa5bd687feba7deefe6d",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 309,
+          "sha256": "6a9d2bc33994e98af12b7c2111ab1474c508e968a8dce58912500bda9dd194eb",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 44,
+          "sold": 0,
+          "due": 88
+        },
+        "one-mine": {
+          "frame": 328,
+          "sha256": "c945bd90105f6b9f40e3701c394a0d77a0e57d00c53dbad927db4a671fe0cb09",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "one-statement": {
+          "frame": 388,
+          "sha256": "48fad185cd42f666458bd35a83c18954337a965120859227d710827fc7edf857",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "same-pit-visit-order": {
+          "frame": 404,
+          "sha256": "d1d353d9647eb6b638caf208ac056dc8106979ad1aa7530146b488f80dbb6f76",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "same-pit-visit": {
+          "frame": 430,
+          "sha256": "3262afd8b561b6aaab23302777d7ded47aff865a697d2aaa4234e07db4e0601b",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "one-warehouse": {
+          "frame": 508,
+          "sha256": "0aba022760640989d6e3aa9ae427a4b59307befde15e6f6a470358c4813dc67f",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 1,
+          "cash": 36,
+          "where": 0,
+          "tick": 44,
+          "sold": 3,
+          "due": 85
+        },
+        "three-orders": {
+          "frame": 601,
+          "sha256": "d79bcacf205431c08caea28ab9690fd7e299d4f0bb2f4a35a3bc448acf9f4c88",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-mine": {
+          "frame": 651,
+          "sha256": "b85798e64a4473c854d57f8d50a21ae25eb88766c3603e462852e7eda15f2380",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-statement": {
+          "frame": 703,
+          "sha256": "76d4a0d837c6978b3eb27d5c26e4b3aed92f073e4fab731a6d4d1b1b932df44e",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "three-warehouse": {
+          "frame": 782,
+          "sha256": "c7412716b7e72e19c1fefd7997791c11af2734740e13cc4cd7a00f9553e14e3f",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 4,
+          "cash": 60,
+          "where": 0,
+          "tick": 44,
+          "sold": 12,
+          "due": 116
+        },
+        "mail-unsent-to-warehouse": {
+          "frame": 1008,
+          "sha256": "2c5b327ea80308a2aad184a38a70e52cea6826f306fddc1391fd1972786a3c0e",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 5,
+          "cash": 60,
+          "where": 5,
+          "tick": 44,
+          "sold": 15,
+          "due": 113
+        },
+        "mail-pending-warehouse": {
+          "frame": 1086,
+          "sha256": "a42dfd825b9afd515c4c5796d8279782fc1f055f89cc299d354a2cb3421cc3f8",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 5,
+          "cash": 60,
+          "where": 5,
+          "tick": 44,
+          "sold": 15,
+          "due": 113
+        },
+        "mail-delivered-statement": {
+          "frame": 1310,
+          "sha256": "904a48000e2b9b8139aac692999b840e8f1b454f05196812c1d5c24ba3dcaa0c",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 6,
+          "cash": 68,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "mail-delivered-warehouse": {
+          "frame": 1388,
+          "sha256": "cb72d1bcc0bf064a14a7edd261d75e4e15d4003e590909211311a45178f9a1bf",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 6,
+          "cash": 68,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "returned-to-pit": {
+          "frame": 2010,
+          "sha256": "7766872b32c2b1dc5cd9df7458b4add19bfde51ded11024f4f932db5c415579d",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 10,
+          "cash": 76,
+          "where": 0,
+          "tick": 44,
+          "sold": 18,
+          "due": 110
+        },
+        "last-sample-statement": {
+          "frame": 2745,
+          "sha256": "ff3f9e49df1d83d906f28e8c52b8226464e9ae345b6e7b474eef6dd33aef7a99",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 23,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-mine": {
+          "frame": 2812,
+          "sha256": "e1c4ec8d93d42e745b5f6169dd9ab4da50a5ed99f19b70d494089af7c81f2eba",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 24,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-three-statement": {
+          "frame": 3014,
+          "sha256": "c825565a1d21e4ec25ee8a8f39a61111c91b82c7c62b2d610e02a08759281e7e",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "dry-warehouse": {
+          "frame": 3094,
+          "sha256": "980252c5ca18031f1375cec7b2dda29ffd3255142e678a8fa1d30cfc8dbac9c6",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 139,
+          "where": 0,
+          "tick": 44,
+          "sold": 46,
+          "due": 82
+        },
+        "red-abbey-one-mine": {
+          "frame": 3304,
+          "sha256": "c4ef04a8e4f753d82fc8bc4aeb49f64fc08fefb2372058d645239daf3d642847",
+          "page": "MINE",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        },
+        "red-abbey-one-statement": {
+          "frame": 3363,
+          "sha256": "64bb4f96585b3015a2dc2c174351472a9b34ee361374106e6033c9042f4e60b8",
+          "page": "REPORT",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        },
+        "red-abbey-warehouse": {
+          "frame": 3442,
+          "sha256": "111e2951b8c4df640a82e8008a4c7d6c68982ecf97e29d86dd8f16f64218acf2",
+          "page": "BAG",
+          "seed": "51A7",
+          "turn": 29,
+          "cash": 97,
+          "where": 1,
+          "tick": 0,
+          "sold": 3,
+          "due": 82
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 86,
+          "median": 25.0,
+          "worst": 56
+        },
+        "cursor": {
+          "count": 107,
+          "median": 8,
+          "worst": 16
+        },
+        "action": {
+          "count": 15,
+          "median": 11,
+          "worst": 13
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 0,
+          "size": 1683,
+          "sha256": "6154c35c7b1e9e0523ba9eee4903540a1926e1e4d823baa0cf8718cee81a58c3"
+        }
+      ]
+    },
+    "checkpoints": {
+      "restored": {
+        "frame": 309,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 0  House $0",
+          "Ore at drills 46  Ichor held 0",
+          "Open    Vacant",
+          "Mine works    Pit till $56",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 0,
+          "where": 0,
+          "cash": 0,
+          "receipts": 0,
+          "expenses": 0,
+          "extracted": 0,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 0,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 56,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 46
+            }
+          ],
+          "live_reserve": 46,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 0,
+          "spent": 2,
+          "known": {
+            "tick": 0,
+            "till": 56,
+            "stock": 46,
+            "note": 0,
+            "gross": 0,
+            "cost": 2,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 88,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-mine": {
+        "frame": 328,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 1  House $36",
+          "Ore at drills 43  Ichor held 1",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-statement": {
+        "frame": 388,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   1",
+          "Now   1     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    43",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    1 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "same-pit-visit-order": {
+        "frame": 404,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   1",
+          "Now   1     Next mail   0",
+          "",
+          "Orders and authority",
+          "On file    Vacant",
+          "",
+          "",
+          "",
+          "",
+          "Visit in person",
+          "Appoint a steward",
+          "Run the works",
+          "Dispatches",
+          "",
+          "All holdings",
+          "",
+          "L/R  2/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "same-pit-visit": {
+        "frame": 430,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 1  House $36",
+          "Ore at drills 43  Ichor held 1",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "one-warehouse": {
+        "frame": 508,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 1  House $36",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 1",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-order-before": {
+        "frame": 580,
+        "page": "SHIFT",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SHIFT   ORDERS",
+          "Shift 1  House $36",
+          "Ore at drills 43  Ichor held 1",
+          "Samples arrive with reports.",
+          "A paid job takes one shift.",
+          "",
+          "Run one shift",
+          "Run three shifts",
+          "Work a gang   +$6",
+          "",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 1,
+          "where": 0,
+          "cash": 36,
+          "receipts": 36,
+          "expenses": 0,
+          "extracted": 3,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 1,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 43
+            }
+          ],
+          "live_reserve": 43,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 9,
+          "known": {
+            "tick": 1,
+            "till": 28,
+            "stock": 43,
+            "note": 3,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 85,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-orders": {
+        "frame": 601,
+        "page": "SHIFT",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SHIFT   ORDERS",
+          "Shift 4  House $60",
+          "Ore at drills 34  Ichor held 4",
+          "Samples arrive with reports.",
+          "A paid job takes one shift.",
+          "House cash change    +$24",
+          "Run one shift",
+          "Run three shifts",
+          "Work a gang   +$6",
+          "",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-mine": {
+        "frame": 651,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 4  House $60",
+          "Ore at drills 34  Ichor held 4",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-statement": {
+        "frame": 703,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   4",
+          "Now   4     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    34",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    4 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "three-warehouse": {
+        "frame": 782,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 4  House $60",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 4",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 4,
+          "where": 0,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 12,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 34
+            }
+          ],
+          "live_reserve": 34,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 60,
+          "spent": 30,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "mail-unsent-to-warehouse": {
+        "frame": 1008,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   4",
+          "Now   5     Next mail   1",
+          "",
+          "Pit till    $28",
+          "Ore under drills    34",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    4 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 5,
+          "where": 5,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 15,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 31
+            }
+          ],
+          "live_reserve": 31,
+          "fault": 0,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 75,
+          "spent": 37,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-pending-warehouse": {
+        "frame": 1086,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 5  House $60",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 4",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Visit Exchange",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 5,
+          "where": 5,
+          "cash": 60,
+          "receipts": 60,
+          "expenses": 0,
+          "extracted": 15,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 4,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 31
+            }
+          ],
+          "live_reserve": 31,
+          "fault": 0,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 75,
+          "spent": 37,
+          "known": {
+            "tick": 4,
+            "till": 28,
+            "stock": 34,
+            "note": 12,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 116,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-delivered-statement": {
+        "frame": 1310,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   5",
+          "Now   6     Next mail   2",
+          "",
+          "Pit till    $28",
+          "Ore under drills    31",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    5 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 6,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 0,
+          "due": 2,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-delivered-warehouse": {
+        "frame": 1388,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 6  House $68",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 5",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Visit Exchange",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 6,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 0,
+          "due": 2,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-countdown": {
+        "frame": 1612,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   5",
+          "Now   7     Next mail   1",
+          "",
+          "Pit till    $28",
+          "Ore under drills    31",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    5 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 7,
+          "where": 5,
+          "cash": 68,
+          "receipts": 68,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 5,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 1,
+          "bag": 8,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 5,
+            "till": 28,
+            "stock": 31,
+            "note": 15,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 113,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          }
+        }
+      },
+      "mail-second-delivery": {
+        "frame": 1744,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   6",
+          "Now   8     Next mail   2",
+          "",
+          "Pit till    $28",
+          "Ore under drills    28",
+          "Sold   3    Gross   $15",
+          "Costs   $7    Net   $8",
+          "Warehouse now    6 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 8,
+          "where": 5,
+          "cash": 76,
+          "receipts": 76,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 6,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 2,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 6,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 1,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 8,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 8,
+            "charge": 9,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "returned-to-pit": {
+        "frame": 2010,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 10  House $76",
+          "Ore at drills 28  Ichor held 6",
+          "Breach    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 10,
+          "where": 0,
+          "cash": 76,
+          "receipts": 76,
+          "expenses": 0,
+          "extracted": 18,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 6,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 28
+            }
+          ],
+          "live_reserve": 28,
+          "fault": 2,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 90,
+          "spent": 44,
+          "known": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "last-ore": {
+        "frame": 2660,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 22  House $139",
+          "Ore at drills 1  Ichor held 15",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 22,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 45,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 15,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 1
+            }
+          ],
+          "live_reserve": 1,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 225,
+          "spent": 116,
+          "known": {
+            "tick": 22,
+            "till": 28,
+            "stock": 1,
+            "note": 45,
+            "gross": 15,
+            "cost": 7,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 83,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "last-sample-statement": {
+        "frame": 2745,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Open    Report   23",
+          "Now   23     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    0",
+          "Sold   1    Gross   $5",
+          "Costs   $5    Net   $0",
+          "Warehouse now    16 Ichor",
+          "Brought   1 Ichor",
+          "",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 23,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 23,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 5,
+            "cost": 5,
+            "fault": 0,
+            "units": 1,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-mine": {
+        "frame": 2812,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Nine Bells",
+          "Shift 24  House $139",
+          "Ore at drills 0  Ichor held 16",
+          "Seam dry    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 24,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 24,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 5,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-three-statement": {
+        "frame": 3014,
+        "page": "REPORT",
+        "lines": [
+          "Nine Bells",
+          "Seam dry    Report   27",
+          "Now   27     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    0",
+          "Sold   0    Gross   $0",
+          "Costs   $0    Net   $0",
+          "Warehouse now    16 Ichor",
+          "",
+          "Severity   3",
+          "Right   Steward & orders",
+          "",
+          "Opening agreement",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 27,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 27,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "dry-warehouse": {
+        "frame": 3094,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 27  House $139",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 0",
+          "Salt    Held 0",
+          "Ichor    Held 16",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 27,
+          "where": 0,
+          "cash": 139,
+          "receipts": 148,
+          "expenses": 9,
+          "extracted": 46,
+          "pit": 0,
+          "product": "Ichor",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 0
+            }
+          ],
+          "live_reserve": 0,
+          "fault": 4,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 230,
+          "spent": 121,
+          "known": {
+            "tick": 27,
+            "till": 28,
+            "stock": 0,
+            "note": 46,
+            "gross": 0,
+            "cost": 0,
+            "fault": 4,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 82,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 10,
+            "till": 28,
+            "stock": 28,
+            "note": 18,
+            "gross": 0,
+            "cost": 0,
+            "fault": 2,
+            "units": 0,
+            "officer": 0,
+            "strength": 3,
+            "incident": 0,
+            "charge": 0,
+            "audit": 1,
+            "balance": 110,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-lease": {
+        "frame": 3285,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Red Abbey",
+          "Shift 28  House $86",
+          "Ore at drills 67  Cinder held 0",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 28,
+          "where": 1,
+          "cash": 86,
+          "receipts": 148,
+          "expenses": 62,
+          "extracted": 46,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 0,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 67
+            }
+          ],
+          "live_reserve": 67,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 0,
+          "spent": 0,
+          "known": {
+            "tick": 28,
+            "till": 28,
+            "stock": 67,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-one-mine": {
+        "frame": 3304,
+        "page": "MINE",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Red Abbey",
+          "Shift 29  House $97",
+          "Ore at drills 64  Cinder held 1",
+          "Open    Vacant",
+          "Mine works    Pit till $28",
+          "Run one shift",
+          "Take command",
+          "Service & patrols",
+          "Appoint a steward",
+          "Pit statement",
+          "Regional map",
+          "House desk",
+          "B Mine    Sel House    Start Save"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-one-statement": {
+        "frame": 3363,
+        "page": "REPORT",
+        "lines": [
+          "Red Abbey",
+          "Open    Report   29",
+          "Now   29     Next mail   0",
+          "",
+          "Pit till    $28",
+          "Ore under drills    64",
+          "Sold   3    Gross   $15",
+          "Costs   $4    Net   $11",
+          "Warehouse now    1 Cinder",
+          "Brought   1 Cinder",
+          "",
+          "Right   Steward & orders",
+          "",
+          "",
+          "How reports travel",
+          "All holdings",
+          "",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      },
+      "red-abbey-warehouse": {
+        "frame": 3442,
+        "page": "BAG",
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "WAREHOUSE   RAW",
+          "Shift 29  House $97",
+          "Pick a good to see its uses.",
+          "",
+          "Cinder    Held 1",
+          "Salt    Held 0",
+          "Ichor    Held 16",
+          "",
+          "",
+          "Recipe map",
+          "Mountain provisions",
+          "Travel to market",
+          "L/R  1/2    A Pick    B Back"
+        ],
+        "accounts": {
+          "turn": 29,
+          "where": 1,
+          "cash": 97,
+          "receipts": 159,
+          "expenses": 62,
+          "extracted": 49,
+          "pit": 1,
+          "product": "Cinder",
+          "inventory": {
+            "Cinder": 1,
+            "Salt": 0,
+            "Ichor": 16,
+            "Glass": 0,
+            "Tonic": 0,
+            "Coil": 0,
+            "Seal": 0
+          },
+          "active_till": 28,
+          "drills": [
+            {
+              "x": 7,
+              "y": 8,
+              "kind": 1,
+              "hp": 12,
+              "tier": 1,
+              "connected": 1,
+              "ore": 64
+            }
+          ],
+          "live_reserve": 64,
+          "fault": 0,
+          "due": 0,
+          "bag": 0,
+          "remitted": 0,
+          "cargo": 0,
+          "earned": 15,
+          "spent": 4,
+          "known": {
+            "tick": 29,
+            "till": 28,
+            "stock": 64,
+            "note": 0,
+            "gross": 15,
+            "cost": 4,
+            "fault": 0,
+            "units": 3,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 1,
+            "sway": 0
+          },
+          "letter": {
+            "tick": 0,
+            "till": 0,
+            "stock": 0,
+            "note": 0,
+            "gross": 0,
+            "cost": 0,
+            "fault": 0,
+            "units": 0,
+            "officer": 0,
+            "strength": 0,
+            "incident": 0,
+            "charge": 0,
+            "audit": 0,
+            "balance": 0,
+            "cargo": 0,
+            "sway": 0
+          }
+        }
+      }
+    }
+  }
+}

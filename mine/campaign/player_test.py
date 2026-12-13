@@ -371,10 +371,22 @@ def chord_controls(page):
     page.set_viewport_size({"width":390,"height":844})
     standard_pad(page)
     cdp = page.context.new_cdp_session(page)
-    touches = []
-    for i, label in enumerate("AB"):
-        box = page.get_by_role("button",name=label,exact=True).bounding_box()
-        touches.append(dict(id=i+1,x=box["x"]+box["width"]/2,y=box["y"]+box["height"]/2))
+
+    def contacts():
+        # A resize can move the controls between two separate box reads.
+        # Sample the same painted layout for both fingers. The game's
+        # synthetic frame clock stays still while the browser lays out.
+        return page.evaluate("""async () => {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            return ['A','B'].map((key, i) => {
+                const button = document.querySelector(`button[data-key="${key}"]`);
+                const box = button.getBoundingClientRect();
+                const x = box.x + box.width / 2, y = box.y + box.height / 2;
+                if (!button.contains(document.elementFromPoint(x, y)))
+                    throw Error(`Touch centre misses ${key} at ${x},${y}`);
+                return {id:i+1, x, y};
+            });
+        }""")
 
     def chord(device, down):
         if device == "keyboard":
@@ -384,7 +396,7 @@ def chord_controls(page):
         elif device == "touch":
             # Dispatch both touch contacts before the next emulated frame.
             cdp.send("Input.dispatchTouchEvent", {"type":"touchStart" if down else "touchEnd",
-                                                  "touchPoints":touches if down else []})
+                                                  "touchPoints":contacts() if down else []})
         else:
             page.evaluate("p => pad.buttons[0].pressed = pad.buttons[1].pressed = p", down)
 

@@ -1,4 +1,4 @@
-#include "type.h"
+#include "pit_stock.h"
 #include "primer.h"
 #include "reach.h"
 
@@ -46,7 +46,13 @@ static void run(void)
         option(16,PG_PRIMER,PR_REPORT,"How reports travel");
         return;
     }
-    row(8,"All holdings work each shift.");
+    if (R.where<PITS && R.site[R.where].owned) {
+        pit_stock(7,&R.site[R.where]);
+        if (U.has_bill && R.where==R.active) {
+            gold(8,U.has_bill==3u ? "3 shifts" : "1 shift");
+            pit_receipt(8,&R.site[R.where],0);
+        } else hint(8,"Samples arrive with reports.");
+    } else row(8,"All holdings work each shift.");
     if (R.crisis) { gold(9,"Orra falls in "); num(9,R.clock); add(9," shifts"); }
     else hint(9,"A paid job takes one shift.");
     if (U.has_bill) {

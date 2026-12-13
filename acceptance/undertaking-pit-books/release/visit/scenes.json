@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "nine-bells",
+    "title": "Nine Bells",
+    "turn": 0,
+    "cash": 0,
+    "save": "acceptance/undertaking-pit-books/shifts/nine-bells-shift-0.sav",
+    "save_sha256": "77e89287f28f62b9f2c3bf5d52871bbbb009b5fd09a767c76995b509f30ffa3d",
+    "art": "restored",
+    "crop": [[16, 56], [40, 32]],
+    "lines": [
+      "The lift is back in service.",
+      "Read sales and held goods.",
+      "Run one shift, then three."
+    ],
+    "task": "Read both order receipts.",
+    "actionLabel": "Check the dated statement",
+    "goal": "Compare ore sold during each order, Ichor held in the warehouse and the figures on the last signed shift statement.",
+    "steps": [
+      "At Nine Bells choose Run one shift. Read the receipt beside Pit statement and compare Ore at drills with Ichor held.",
+      "Press Select to open the House desk. Choose Run the works, then Run three shifts. Sold totals ore sold over that order.",
+      "Read the signed change beside Ichor. It shows the net change in warehouse stock after automatic workshop use, overflow sales and mail deliveries.",
+      "Return to Nine Bells and open the Pit statement. Its date and sales describe the last shift. Warehouse now shows the current stock.",
+      "Press Start and choose Save to cartridge. Export a copy from this book if you want to keep it."
+    ],
+    "result": "The first receipt reads Sold 3 and Ichor +1. The three-shift receipt reads Sold 9 ore and Ichor +3. Ore at drills falls from 46 to 43 to 34. Ichor held rises from 0 to 1 to 4. The dated shift 4 statement shows Sold 3 and Brought 1 Ichor for that last shift. House cash rises from $0 to $36 to $60."
+  },
+  {
+    "slug": "red-abbey",
+    "title": "Two pit accounts",
+    "turn": 11,
+    "cash": 277,
+    "save": "acceptance/undertaking-balance/pad/visits/shift-11.sav",
+    "save_sha256": "f6877d2c282eaffdde4b33214db1aff7e9cb057f933deea3220e5e8e1c92e752",
+    "art": "red-statement",
+    "crop": [[0, 56], [24, 32]],
+    "lines": [
+      "Two pits have worked.",
+      "Read both signed statements.",
+      "Ride to Saint Orra."
+    ],
+    "task": "Check both pit statements.",
+    "actionLabel": "Then ride to town",
+    "goal": "Compare the two pit reports, then decide what you can afford in Saint Orra using House cash.",
+    "steps": [
+      "Choose Pit statement at Red Abbey. Read the report date, pit till, ore and warehouse stock.",
+      "Choose All holdings and open Nine Bells from the list. Compare its date and read the Ichor stock.",
+      "Open the House desk with Select. Choose Regional map and select Saint Orra. Confirm the journey. Press Start if a tutorial card is in the way."
+    ],
+    "result": "Red Abbey reports shift 11, reserve 38 and 7 Cinder held. Nine Bells holds 14 Ichor in the warehouse. The $277 in the House is separate from the mine tills. The journey to Saint Orra takes one shift."
+  },
+  {
+    "slug": "council",
+    "title": "The Council bid",
+    "turn": 22,
+    "cash": 722,
+    "save": "acceptance/undertaking-balance/pad/visits/shift-22.sav",
+    "save_sha256": "62f0921bf993cb28eb656bbee74f4dbc3bcdc2220b73399c8fe4dec656fb9fe7",
+    "art": "restored",
+    "crop": [[32, 56], [48, 32]],
+    "lines": [
+      "A Seal stands between",
+      "the House and office.",
+      "Optional late campaign."
+    ],
+    "task": "Buy a Seal at the Exchange.",
+    "actionLabel": "Guard the third vote",
+    "goal": "Use House funds to meet the Council's requirements. This visit covers late campaign events.",
+    "steps": [
+      "From the Exchange move Right five times to Orra College and enter. Follow the tutorial, or press Start to close it.",
+      "Choose Study Coils, then Study Seals. Close the dispatch after each study. The two studies take two shifts.",
+      "Choose Visit Exchange. Open Seal and choose Buy one once it is on the shelf.",
+      "Go to the Council and check its vote count. If the raid has closed the Glassworks, visit that ward and choose Repair before canvassing, then Restore service.",
+      "Return to the Council and stand for Lord Provost once three wards count."
+    ],
+    "result": "On the demonstrated route the Seal costs $53 at shift 24. A raid leaves the House with two votes. Restoring Glassworks service costs $7 and brings the vote back. The Council elects the House after the $18 surety."
+  },
+  {
+    "slug": "physic-row-idle",
+    "title": "Physic Row idle",
+    "turn": 23,
+    "cash": 541,
+    "save": "acceptance/undertaking-pit-books/orders/tonic/shift-23.sav",
+    "save_sha256": "6c52bbd053d35da6e2081ca26824a8cad0c1121d3ac18ce9cab4386ef8674d4d",
+    "art": "restored",
+    "crop": [[16, 56], [40, 32]],
+    "lines": [
+      "The Nine Bells seam is dry.",
+      "The Tonic order sits idle.",
+      "Compare with Finch on duty."
+    ],
+    "task": "Check Ichor after the run.",
+    "actionLabel": "Run one, then three",
+    "goal": "See how warehouse Ichor behaves when the seam is dry and Physic Row has no steward. Repeat these steps in Physic Row at work.",
+    "steps": [
+      "At dry Nine Bells choose Run one shift. Read Sold and Ichor on the receipt beside Pit statement.",
+      "Press Select for the House desk. Choose Run the works, then Run three shifts. Compare the receipt and Ichor held with the first order.",
+      "Open Warehouse & recipes from the House desk. Read Salt and Ichor on the first page and press Right to check Tonic.",
+      "Reload the file and choose Physic Row at work to repeat the same orders with Finch in charge."
+    ],
+    "result": "Both receipts show Sold 0 and Ichor +0. The warehouse holds five Salt and five Ichor at shift 27. The idle order made no Tonic. House cash reaches $559 at shift 24 and $571 at shift 27."
+  },
+  {
+    "slug": "physic-row-at-work",
+    "title": "Physic Row at work",
+    "turn": 23,
+    "cash": 541,
+    "save": "acceptance/undertaking-pit-books/orders/tonic/shift-23-staffed.sav",
+    "save_sha256": "7f54470f11e2a8a422257a5e4aa8cf533d71d3e589871187404776dc085dec57",
+    "art": "restored",
+    "crop": [[16, 56], [40, 32]],
+    "lines": [
+      "Finch is on duty.",
+      "The Tonic order uses Ichor.",
+      "Count what arrives by mail."
+    ],
+    "task": "Follow the Tonic order.",
+    "actionLabel": "Run one, then three",
+    "goal": "Follow the Ichor that Finch uses to make Tonic at Physic Row while you run shifts at dry Nine Bells.",
+    "steps": [
+      "At dry Nine Bells choose Run one shift. Read Sold and Ichor on the receipt beside Pit statement.",
+      "Press Select for the House desk. Choose Run the works, then Run three shifts. Read the warehouse delta beside Ichor.",
+      "Open Warehouse & recipes from the House desk. Read Salt and Ichor on the first page and press Right to check Tonic.",
+      "Return to the House desk and open Holdings, then Physic Row. Read the dated workshop report for production and mail."
+    ],
+    "result": "The mine sells no ore. The one-shift receipt shows Ichor −1 and the three-shift receipt shows Ichor −3. The warehouse holds one Salt and one Ichor at shift 27. Finch made four Tonics from the four Salt and four Ichor used. One Tonic is in the warehouse, two are in a letter and one waits to be sent. House cash reaches $558 at shift 24 and $567 at shift 27."
+  },
+  {
+    "slug": "mount-orra",
+    "title": "Mount Orra",
+    "turn": 24,
+    "cash": 601,
+    "save": "acceptance/undertaking-balance/pad/visits/shift-24.sav",
+    "save_sha256": "7dab96016ab701241326f5a0b1e80fe6133ff99d76ab0f941653cc16c7678ee0",
+    "art": "ascent",
+    "crop": [[24, 56], [32, 32]],
+    "lines": [
+      "A last journey from town.",
+      "Check the goods you carry.",
+      "Optional ending visit."
+    ],
+    "task": "Ride to Mount Orra.",
+    "actionLabel": "Read the three paths",
+    "goal": "Spend the goods you brought to Mount Orra. Choosing this visit reveals late story events.",
+    "steps": [
+      "Open the House desk with Select. Choose Regional map and travel to Mount Orra.",
+      "Close the summit tutorial if it opens. Inspect the three paths and the goods they require.",
+      "For the sealing route, choose Seal the mountain. Offer Glass, Coil and Seal on the three trials."
+    ],
+    "result": "The House begins with one Glass, one Coil and one Seal. Giving them in order earns The Warden at shift 27 on deed 51A7."
+  },
+  {
+    "slug": "full-register",
+    "title": "The full register",
+    "turn": 145,
+    "cash": 1420,
+    "save": "acceptance/undertaking-balance/pad/land/full/pre-election.sav",
+    "save_sha256": "eed5df4c17fb8f898454d842ad8732c8fb8f7ac357b3e77f37c8735f196c65e5",
+    "art": "full-plan",
+    "crop": [[24, 56], [24, 32]],
+    "lines": [
+      "126 addresses held.",
+      "The Council counts no votes.",
+      "Optional late campaign."
+    ],
+    "task": "Restore three ward votes.",
+    "actionLabel": "Open the plan with A+B",
+    "goal": "Inspect the 126 held addresses, then repair and canvass enough wards to qualify for office. This visit covers late campaign events.",
+    "steps": [
+      "Press A+B together (Z+X) in town to open the city plan. Inspect the House's holdings. Press A+B again for the street view.",
+      "Enter the Council at E2 and open Ward support. Note the raids at Glassworks and Engine Hall. The House already has a Seal.",
+      "Visit Glassworks at D3, Physic Row at D9 and Engine Hall at K3 in that order. At Glassworks and Engine Hall choose Repair before canvassing, then Restore service. Canvass once in each of the three wards.",
+      "Return to the Council and confirm the three votes. Choose Stand for Lord Provost and review the surety before signing."
+    ],
+    "result": "The House owns all 126 purchasable addresses at shift 145. Two repairs and three canvasses restore three Council votes. The $36 bond secures office at shift 148 with $1,402 and nine shifts on the crisis clock."
+  }
+]

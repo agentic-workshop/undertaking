@@ -254,6 +254,11 @@ static void walk(uint16_t seed,uint8_t state)
             if (p==PG_TOWN) U.city=n;
             if (p==PG_WORLD || p==PG_RIDE) R.focus=n;
             if (p==PG_MINE || p==PG_LAND || p==PG_WORKS) R.where=n;
+            if (p==PG_MINE) {
+                U.has_bill=state!=0;
+                U.arg=0;
+                U.code=(uint8_t)(mine_sim.sold-8u);
+            }
             card(p,n);
         }
     }
@@ -347,8 +352,167 @@ static void counter_cards(void)
 
 #include "conclusion_test.inc"
 
+/* A signed reserve and the House warehouse can change independently.
+ * Reading either page must leave an incoming envelope sealed. */
+static void pit_books(void)
+{
+    static const char *const names[]={"Cinder","Salt","Ichor"};
+    char expected[40];
+    for (uint8_t p=0;p<PITS;++p) {
+        sim_init(0x51a7);
+        house_reset();
+        campaign_ready();
+        campaign_open();
+        memset(&U,0,sizeof U);
+        Holding *h=&R.site[p];
+        R.where=R.active=p;
+        R.home=R.posts[p];
+        h->owned=1;
+        h->product=R.mineral[p];
+        mine_sim.cash=65535;
+        for (uint8_t test=0;test<3u;++test) {
+            h->known.stock=test==0 ? 46u : test==1 ? 0u : 65535u;
+            R.inventory[h->product]=test==0 ? 0u : 99u;
+            h->known.cargo=test==1 ? 1u : 0u;
+            Realm before=R;
+            snprintf(expected,sizeof expected,"Ore at drills %u  %s held %u",
+                     (unsigned)h->known.stock,names[h->product],(unsigned)R.inventory[h->product]);
+            card(PG_MINE,p);
+            assert(!strcmp(U.line[7],expected) && strstr(U.line[9],"Pit till $65535"));
+            assert(U.opcode[0]==PG_WORKS && U.param[0]==p);
+            assert(U.opcode[1]==OP_ACTION+ACT_WAIT && U.param[1]==1);
+            card(PG_SHIFT,0);
+            assert(!strcmp(U.line[7],expected));
+            assert(U.opcode[0]==OP_ACTION+ACT_WAIT && U.param[0]==1);
+            assert(U.opcode[1]==OP_ACTION+ACT_WAIT && U.param[1]==3);
+            assert(!memcmp(&R,&before,sizeof R));
+
+            R.where=CITY;
+            R.home=R.posts[CITY];
+            R.turn=12;
+            h->known.tick=10;
+            h->letter.stock=17;
+            h->letter.cargo=2;
+            h->due=1;
+            before=R;
+            card(PG_SHIFT,0);
+            assert(!U.line[7][0]);
+            card(PG_REPORT,p);
+            snprintf(expected,sizeof expected,"Ore under drills    %u",(unsigned)h->known.stock);
+            assert(!strcmp(U.line[5],expected));
+            snprintf(expected,sizeof expected,"Warehouse now    %u %s",
+                     (unsigned)R.inventory[h->product],names[h->product]);
+            assert(!strcmp(U.line[8],expected));
+            assert(!!U.line[9][0]==(test==1));
+            assert(!memcmp(&R,&before,sizeof R));
+            R.where=p;
+            R.home=R.posts[p];
+            h->due=0;
+        }
+    }
+    puts("PASS pit reserves, delivered goods, local shifts and dated reports for all three minerals");
+}
+
+/* Exercise complete orders through the controller. A pit statement can
+ * legitimately say Sold 0 when the crew worked earlier in the order. */
+static void receipt_start(uint8_t product)
+{
+    sim_init(0x51a7);
+    house_reset();
+    campaign_ready();
+    campaign_open();
+    memset(&U,0,sizeof U);
+    U.draft=0xba11;
+    R.mineral[0]=R.site[0].product=product;
+    R.cash=100;
+    R.site[0].timer=12;
+}
+
+static void receipt_order(uint8_t action,uint8_t arg)
+{
+    U.cursor=primer_find(OP_ACTION+action,arg);
+    page_key(UI_A);
+    page_build();
+    assert(U.draft==0xba11 && U.has_bill==(action==ACT_WORK ? 1u : arg));
+}
+
+static void receipt_cards(void)
+{
+    static const char *const goods[]={"Cinder","Salt","Ichor"};
+    char expected[40];
+    for (uint8_t g=0;g<RAW;++g) {
+        receipt_start(g);
+        mine_sim.sold=65534;
+        card(PG_MINE,0);
+        assert(!strcmp(U.line[14],"Pit statement"));
+        receipt_order(ACT_WAIT,1);
+        assert(mine_sim.sold==1 && R.inventory[g]==1);
+        snprintf(expected,sizeof expected,"Pit statement  Sold 3  %s +1",goods[g]);
+        assert(!strcmp(U.line[14],expected));
+        U.cursor=primer_find(PG_REPORT,0);
+        page_key(UI_A);
+        page_build();
+        assert(!U.has_bill && U.page==PG_REPORT && R.site[0].known.units==3);
+        page_key(UI_B);
+        page_build();
+        assert(U.page==PG_MINE && !strcmp(U.line[14],"Pit statement"));
+
+        card(PG_SHIFT,0);
+        assert(!strcmp(U.line[8],"Samples arrive with reports."));
+        receipt_order(ACT_WAIT,3);
+        snprintf(expected,sizeof expected,"3 shifts  Sold 9 ore  %s +3",goods[g]);
+        assert(!strcmp(U.line[8],expected) && R.site[0].known.units==3);
+        assert(R.inventory[g]==4 && R.turn==4);
+        Realm before=R;
+        for (uint8_t i=0;i<3;++i) { page_key(UI_RIGHT); page_build(); }
+        assert(!U.leaf && !strcmp(U.line[8],expected) && !memcmp(&before,&R,sizeof R));
+        R.inventory[g]=99;
+        receipt_order(ACT_WORK,0);
+        snprintf(expected,sizeof expected,"1 shift  Sold 3 ore  %s +0",goods[g]);
+        assert(!strcmp(U.line[8],expected) && R.inventory[g]==99 && R.turn==5);
+
+        /* Maximum crew output and absolute warehouse change, both signs. */
+        U.has_bill=3;
+        U.code=(uint8_t)(mine_sim.sold-24u);
+        U.arg=0;
+        card(PG_SHIFT,0);
+        snprintf(expected,sizeof expected,"3 shifts  Sold 24 ore  %s +99",goods[g]);
+        assert(!strcmp(U.line[8],expected));
+        R.inventory[g]=0;
+        U.arg=99;
+        card(PG_SHIFT,0);
+        snprintf(expected,sizeof expected,"3 shifts  Sold 24 ore  %s -99",goods[g]);
+        assert(!strcmp(U.line[8],expected));
+    }
+    receipt_start(ICHOR);
+    /* Sell the last two ore on the first of three shifts. */
+    for (uint8_t i=0;i<mine_sim.machine_count;++i) {
+        SimMachine *m=&mine_sim.machines[i];
+        if (m->kind==B_DRILL) world_terrain_cells[m->y+1u][m->x]=2;
+    }
+    card(PG_SHIFT,0);
+    receipt_order(ACT_WAIT,3);
+    assert(R.site[0].fault==DRY && !R.site[0].known.units);
+    assert(!strcmp(U.line[8],"3 shifts  Sold 2 ore  Ichor +1"));
+    /* While this pit is dry, an autonomous Physic Row consumes Ichor. */
+    R.site[DISTRICT+1].owned=R.site[DISTRICT+1].autonomous=1;
+    R.site[DISTRICT+1].officer=R.officer[0].hired=1;
+    R.site[DISTRICT+1].timer=10;
+    R.inventory[SALT]=1;
+    receipt_order(ACT_WAIT,1);
+    assert(!strcmp(U.line[8],"1 shift  Sold 0 ore  Ichor -1") && R.crafted==1);
+    R.where=CITY;
+    R.home=R.posts[CITY];
+    card(PG_SHIFT,0);
+    receipt_order(ACT_WAIT,3);
+    assert(!U.line[7][0] && !strcmp(U.line[8],"All holdings work each shift."));
+    puts("PASS whole orders, paid work, counter wrap, dry seam, full store, automatic Tonic and return pages");
+}
+
 int main(void)
 {
+    pit_books();
+    receipt_cards();
     conclusion_test();
     for(unsigned i=0;i<12;++i) for(uint8_t state=0;state<=3;++state) walk((uint16_t)(0x51a7+40503u*i),state);
     for (uint16_t seed=0;seed<48;++seed) {

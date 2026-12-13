@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-13T05:58:20.078229637Z
+updated_at: 2026-12-13T13:21:00.251591Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -4796,3 +4796,536 @@ features:
   lane: fieldbook
   pillar: undertaking-campaign
   program: project-ono-sendai
+- id: ONO-141
+  title: Follow two mines from a fresh deed to the Council
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: economy-pad
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/pad/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-141-follow-two-mines-from-a-fresh-deed-to-the-council.md
+  feature_packet_path: FEATURES/ONO-141-follow-two-mines-from-a-fresh-deed-to-the-council.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/pad/README.md
+  - acceptance/undertaking-balance/pad/ledger.json
+  - acceptance/undertaking-balance/pad/land/README.md
+  - acceptance/undertaking-balance/pad/land/full/proof.json
+  - acceptance/undertaking-balance/pad/land/no-chapel/proof.json
+  - acceptance/undertaking-balance/pad/land/full/ledger.csv
+  - acceptance/undertaking-balance/pad/land/no-chapel/ledger.csv
+  status_updated_at: 2026-12-13T13:21:00.251416Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_pad
+  pillar: undertaking-campaign
+- id: ONO-142
+  title: Measure mine lifetimes and officer interventions
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: economy-life
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/life/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-142-measure-mine-lifetimes-and-officer-interventions.md
+  feature_packet_path: FEATURES/ONO-142-measure-mine-lifetimes-and-officer-interventions.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/life/README.md
+  - acceptance/undertaking-balance/life/results.json
+  status_updated_at: 2026-12-13T11:47:11.339837Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_life
+  pillar: undertaking-campaign
+- id: ONO-143
+  title: Compare mining income with rival investments
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: economy-returns
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/returns/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-143-compare-mining-income-with-rival-investments.md
+  feature_packet_path: FEATURES/ONO-143-compare-mining-income-with-rival-investments.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/returns/README.md
+  - acceptance/undertaking-balance/returns/results.json
+  status_updated_at: 2026-12-13T12:03:27.757184Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_returns
+  pillar: undertaking-campaign
+- id: ONO-144
+  title: Price the path from two leases to political office
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-139
+  blocks: []
+  owner_surface: economy-power
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/power/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-144-price-the-path-from-two-leases-to-political-office.md
+  feature_packet_path: FEATURES/ONO-144-price-the-path-from-two-leases-to-political-office.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/power/README.md
+  - acceptance/undertaking-balance/power/summary.csv
+  - acceptance/undertaking-balance/power/gates.csv
+  status_updated_at: 2026-12-13T12:03:28.855041Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_power
+  pillar: undertaking-campaign
+- id: ONO-145
+  title: Trial longer seams and bounded officer orders
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-142
+  blocks: []
+  owner_surface: economy-trials
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  - acceptance/undertaking-balance/life/
+  write_scope:
+  - acceptance/undertaking-balance/trials/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-145-trial-longer-seams-and-bounded-officer-orders.md
+  feature_packet_path: FEATURES/ONO-145-trial-longer-seams-and-bounded-officer-orders.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/trials/README.md
+  - acceptance/undertaking-balance/trials/results.json
+  status_updated_at: 2026-12-13T12:03:30.216783Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_trials
+  pillar: undertaking-campaign
+- id: ONO-146
+  title: Audit working capital and trade after the accident
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: economy-capital
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/capital/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-146-audit-working-capital-and-trade-after-the-accident.md
+  feature_packet_path: FEATURES/ONO-146-audit-working-capital-and-trade-after-the-accident.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/capital/README.md
+  - acceptance/undertaking-balance/capital/results.json
+  status_updated_at: 2026-12-13T12:03:31.428467Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_capital
+  pillar: undertaking-campaign
+- id: ONO-147
+  title: Reconcile the local and archived Surveyors builds
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: economy-rebuild
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  - acceptance/undertaking-balance/
+  write_scope:
+  - acceptance/undertaking-balance/rebuild/
+  - mine/campaign/quality.mk
+  - mine/campaign/qualify.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-147-reconcile-the-local-and-archived-surveyors-builds.md
+  feature_packet_path: FEATURES/ONO-147-reconcile-the-local-and-archived-surveyors-builds.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/rebuild/README.md
+  - acceptance/undertaking-balance/rebuild/results.json
+  status_updated_at: 2026-12-13T12:23:25.183775Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_rebuild
+  pillar: undertaking-campaign
+- id: ONO-148
+  title: Open the two mine accounts for inspection
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-141
+  - ONO-142
+  - ONO-143
+  - ONO-144
+  - ONO-145
+  - ONO-146
+  - ONO-147
+  blocks: []
+  owner_surface: economy-book
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  - acceptance/undertaking-balance/
+  - acceptance/undertaking-pit-books/
+  write_scope:
+  - acceptance/undertaking-balance/book/
+  - acceptance/undertaking-balance/README.md
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-148-open-the-two-mine-accounts-for-inspection.md
+  feature_packet_path: FEATURES/ONO-148-open-the-two-mine-accounts-for-inspection.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/README.md
+  - acceptance/undertaking-balance/book/README.md
+  - acceptance/undertaking-balance/book/Accounts.html
+  - acceptance/undertaking-balance/book/browser.json
+  status_updated_at: 2026-12-13T13:18:34.772439Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_book
+  pillar: undertaking-campaign
+- id: ONO-149
+  title: Tell drilled reserves from goods in the warehouse
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: pit-display
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - mine/campaign/land.c
+  - mine/campaign/desk.c
+  - mine/campaign/directory.c
+  - mine/campaign/type.h
+  - mine/campaign/primer.c
+  - mine/campaign/layout_test.c
+  - acceptance/undertaking-pit-books/display/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-149-tell-drilled-reserves-from-goods-in-the-warehouse.md
+  feature_packet_path: FEATURES/ONO-149-tell-drilled-reserves-from-goods-in-the-warehouse.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/display/README.md
+  - acceptance/undertaking-pit-books/display/layout.txt
+  status_updated_at: 2026-12-13T12:03:44.135641Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_display
+  pillar: undertaking-campaign
+- id: ONO-150
+  title: Follow ore and cargo through one and three shifts
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-135
+  blocks: []
+  owner_surface: pit-shifts
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-pit-books/shifts/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-150-follow-ore-and-cargo-through-one-and-three-shifts.md
+  feature_packet_path: FEATURES/ONO-150-follow-ore-and-cargo-through-one-and-three-shifts.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/shifts/README.md
+  - acceptance/undertaking-pit-books/shifts/receipt.json
+  status_updated_at: 2026-12-13T12:03:45.171181Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_shifts
+  pillar: undertaking-campaign
+- id: ONO-151
+  title: Qualify the clarified pit books on the cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-149
+  - ONO-150
+  blocks: []
+  owner_surface: pit-qualification
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-pit-books/release/
+  - mine/campaign/player_test.py
+  - .gitattributes
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-151-qualify-the-clarified-pit-books-on-the-cartridge.md
+  feature_packet_path: FEATURES/ONO-151-qualify-the-clarified-pit-books-on-the-cartridge.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/release/README.md
+  - acceptance/undertaking-pit-books/release/6de07564/SHA256SUMS
+  - acceptance/undertaking-pit-books/release/checks/clean-rebuild.json
+  - acceptance/undertaking-pit-books/release/checks/qualification.json
+  - acceptance/undertaking-pit-books/release/checks/codex-qualification.json
+  - acceptance/undertaking-pit-books/release/checks/portable.json
+  - acceptance/undertaking-pit-books/release/visit/browser.json
+  status_updated_at: 2026-12-13T13:18:35.822643Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_qualification
+  pillar: undertaking-campaign
+- id: ONO-152
+  title: Measure the cost of delaying the reckoning
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-144
+  blocks: []
+  owner_surface: economy-chapel
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/chapel/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-152-measure-the-cost-of-delaying-the-reckoning.md
+  feature_packet_path: FEATURES/ONO-152-measure-the-cost-of-delaying-the-reckoning.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/chapel/README.md
+  - acceptance/undertaking-balance/chapel/results.json
+  status_updated_at: 2026-12-13T12:23:26.276496Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_chapel
+  pillar: undertaking-campaign
+- id: ONO-153
+  title: Price a large sale against actual demand
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-146
+  - ONO-143
+  blocks: []
+  owner_surface: economy-market
+  read_scope:
+  - mine/
+  - acceptance/undertaking-survey/
+  write_scope:
+  - acceptance/undertaking-balance/market/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-153-price-a-large-sale-against-actual-demand.md
+  feature_packet_path: FEATURES/ONO-153-price-a-large-sale-against-actual-demand.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/market/README.md
+  - acceptance/undertaking-balance/market/results.json
+  status_updated_at: 2026-12-13T12:23:27.409304Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: economy_market
+  pillar: undertaking-campaign
+- id: ONO-154
+  title: Keep the pit readout in its two page banks
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-149
+  blocks: []
+  owner_surface: pit-footprint
+  read_scope:
+  - mine/
+  write_scope:
+  - mine/campaign/type.h
+  - mine/campaign/pit_stock.h
+  - mine/campaign/land.c
+  - mine/campaign/desk.c
+  - mine/campaign/campaign.mk
+  - acceptance/undertaking-pit-books/footprint/
+  - acceptance/undertaking-pit-books/shifts/replay.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-154-keep-the-pit-readout-in-its-two-page-banks.md
+  feature_packet_path: FEATURES/ONO-154-keep-the-pit-readout-in-its-two-page-banks.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/footprint/README.md
+  - acceptance/undertaking-pit-books/footprint/link.json
+  status_updated_at: 2026-12-13T12:50:06.595396Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_footprint
+  pillar: undertaking-campaign
+- id: ONO-155
+  title: Show the whole shift order on the pit receipt
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-150
+  - ONO-154
+  blocks: []
+  owner_surface: pit-receipts
+  read_scope:
+  - mine/
+  - acceptance/undertaking-pit-books/
+  write_scope:
+  - mine/campaign/navigation.c
+  - mine/campaign/land.c
+  - mine/campaign/desk.c
+  - mine/campaign/pit_stock.h
+  - mine/campaign/primer.c
+  - mine/campaign/layout_test.c
+  - acceptance/undertaking-pit-books/orders/
+  - acceptance/undertaking-pit-books/shifts/replay.py
+  - acceptance/undertaking-pit-books/footprint/check.py
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-155-show-the-whole-shift-order-on-the-pit-receipt.md
+  feature_packet_path: FEATURES/ONO-155-show-the-whole-shift-order-on-the-pit-receipt.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/orders/README.md
+  - acceptance/undertaking-pit-books/orders/receipt.json
+  - acceptance/undertaking-pit-books/orders/layout.txt
+  - acceptance/undertaking-pit-books/orders/tonic/README.md
+  - acceptance/undertaking-pit-books/orders/tonic/evidence.json
+  status_updated_at: 2026-12-13T13:18:33.699820Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_receipts
+  pillar: undertaking-campaign
+- id: ONO-156
+  title: Trace the cost of a standing order at Physic Row
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-143
+  - ONO-146
+  blocks: []
+  owner_surface: physic-row-study
+  read_scope:
+  - mine/
+  - acceptance/undertaking-balance/
+  write_scope:
+  - acceptance/undertaking-balance/physic/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-156-trace-the-cost-of-a-standing-order-at-physic-row.md
+  feature_packet_path: FEATURES/ONO-156-trace-the-cost-of-a-standing-order-at-physic-row.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-balance/physic/README.md
+  - acceptance/undertaking-balance/physic/results.json
+  - acceptance/undertaking-balance/physic/stock-51A7.csv
+  status_updated_at: 2026-12-13T13:09:18.479920Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: physic_row
+  pillar: undertaking-campaign
+- id: ONO-157
+  title: Watch the fate of the Ichor at Nine Bells
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-150
+  blocks: []
+  owner_surface: pit-film
+  read_scope:
+  - acceptance/undertaking-pit-books/
+  - acceptance/undertaking-survey/film/
+  write_scope:
+  - acceptance/undertaking-pit-books/film/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-157-watch-the-fate-of-the-ichor-at-nine-bells.md
+  feature_packet_path: FEATURES/ONO-157-watch-the-fate-of-the-ichor-at-nine-bells.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-pit-books/film/README.md
+  - acceptance/undertaking-pit-books/film/Ichor.json
+  - acceptance/undertaking-pit-books/film/validation.json
+  - acceptance/undertaking-pit-books/film/Ichor.mp4
+  status_updated_at: 2026-12-13T13:19:32.570836Z
+  status_source: ship
+  status_reviewer: Codex, local campaign lead
+  lane: pit_film
+  pillar: undertaking-campaign

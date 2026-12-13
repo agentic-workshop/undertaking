@@ -143,6 +143,8 @@ static void report(void)
             row(7,"Costs   "); money(7,l->cost);
             add(7,l->gross>=l->cost ? "    Net   " : "    Loss   ");
             money(7,l->gross>=l->cost ? l->gross-l->cost : l->cost-l->gross);
+            caption(8,"Warehouse now    ",R.inventory[h->product]);
+            add(8," "); add(8,wares[h->product]);
         } else {
             row(4,"Income to date    "); money(4,l->till);
             row(5,"Costs to date    "); money(5,l->stock);

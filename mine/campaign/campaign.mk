@@ -146,6 +146,7 @@ $(COUT)/%.o: campaign/%.c $(C_HEADERS) $(C_TRACK)
 	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
 $(addprefix $(COUT)/,$(addsuffix .o,display navigation desk land borough finance conclusion directory $(C_FOLIOS))): campaign/album.h
 $(addprefix $(COUT)/,$(addsuffix .o,desk land borough finance conclusion directory)): campaign/type.h
+$(COUT)/desk.o $(COUT)/land.o $(COUT)/layout: campaign/pit_stock.h
 $(COUT)/display.o $(COUT)/screen.o: house/letterpress.h
 $(COUT)/works.c: campaign/art/works.mjs house/art/ink.mjs campaign/mine/press.mjs
 	@mkdir -p $(@D)

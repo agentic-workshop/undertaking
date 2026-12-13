@@ -197,8 +197,18 @@ static void apply(uint8_t code,uint8_t arg)
         uint8_t train=rail_service(reach_node(R.home),reach_node(arg));
         passage_start(train && train==campaign_turns(R.home,arg) ? BY_RAIL : BY_ROAD);
     }
-    U.open_cash=R.cash;
-    U.has_bill=code==ACT_WAIT || code==ACT_WORK;
+    U.has_bill=code==ACT_WAIT ? arg : code==ACT_WORK;
+    if (U.has_bill) {
+        U.open_cash=R.cash;
+        if (R.where<PITS && R.where==R.active && R.site[R.where].owned) {
+            /* The pit and shift pages have no confirmation in progress.
+             * Keep their opening meters in the two review bytes until
+             * jump() clears has_bill. At most 3 shifts x 8 ore can sell,
+             * so the low byte gives the exact delta even across wrap. */
+            U.code=(uint8_t)mine_sim.sold;
+            U.arg=R.inventory[R.site[R.where].product];
+        }
+    }
     uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] :
         (code==ACT_CANVASS || code==ACT_SPONSOR) && arg<WARDS ? R.votes[arg] : 0;
     uint8_t result=campaign_act(code,arg);

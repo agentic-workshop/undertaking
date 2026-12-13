@@ -42,6 +42,10 @@ Let the player inspect a destination on the atlas, price its line and see what a
 
 **Playtest choice by Codex, 13 December 2026.** Give the House a way to plan from its present holdings. For an unreachable destination show the least expensive single line joining its rail network to yours. Price the direct alternative alongside it. Trace each leg on the atlas, including any detour left if you sell a line. In the city, inspect an outlying block and find the first lease that would extend your boundary towards it. Follow streets within the ward. Surveying is free and takes no shifts. Only a separate order can spend money or change the estate. Preserve signed journals and the existing campaign.
 
+### Reading the pit books
+
+**Local playtest, 13 December 2026.** The mine summary paired a trade good's name with a shrinking count of unmined ore. Show ore left under connected, intact drills beside the quantity of that good the House actually holds. Let owners watch both counts when they run one or three shifts at a pit. Show how much ore the local crew sold and how the House stock of that good changed over the whole order. A distant statement still covers its own dated shift. Keep the till visible, separate dated figures from current warehouse stock, and explain when samples arrive. Reading the books must leave time, cash, deposits, mail and the journal untouched. See [the pit books trial](FEATURE_DECOMPOSITION.md#reading-the-pit-books).
+
 ## Campaign playtest
 
 **2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Who paid for Saint Orra? · Undertaking</title>
+<style>
+:root{
+  --paper:#100d1b;--ink:#fff7e6;--gold:#f8dc9a;--copper:#ff9a69;--sea:#86f1ca;--quiet:#d0c5d6;
+  --grid:#54475f;--dark:#201a2a;--serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --ui:clamp(16px,1.35vw,21px);--unit:min(1vw,15.36px);
+}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:var(--ui)/1.44 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+main{width:min(92.2%,1420px);margin:auto;padding-bottom:30px}
+header,.brand,.right,nav,.options,.wide,.numbers,.key,.photo,.plotHead,.ruler,.segments,.measures,.sources{display:flex;align-items:center}
+header,.photo,.plotHead,.wide,.sources{justify-content:space-between;gap:1em}
+header{padding:calc(var(--unit)*.75) 0;border-bottom:2px solid var(--copper)}
+.brand{font-style:italic;font-weight:400;font-size:clamp(32px,3.52vw,54px);line-height:1.1;gap:.38em;letter-spacing:-.022em}
+.brand svg{width:calc(var(--unit)*10.2);height:auto;max-height:69px;color:var(--gold);shape-rendering:crispEdges}
+.right{gap:calc(var(--unit)*2);letter-spacing:.23em;font-size:1.02em;white-space:nowrap}
+.right span{border-left:1px solid var(--gold);padding-left:1.48em}
+a{color:var(--gold);text-underline-offset:.18em}a:hover{color:var(--sea)}
+button,select,a.play{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{border:1px solid var(--gold);border-radius:1px;background:transparent}
+button:hover,select:hover{color:var(--sea);border-color:var(--sea)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+a.play{letter-spacing:0;text-decoration:none;background:var(--gold);color:var(--paper);font-size:1.14em;font-weight:700;line-height:1.2;padding:.36em .82em;border-radius:2px}
+a.play:hover{background:var(--sea)}a.play span{font-family:var(--sans);border:0;padding:0 0 0 .16em;font-size:.92em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(48px,5.6vw,86px);letter-spacing:-.042em;line-height:1.12;margin-top:.2em;text-wrap:balance}
+.deck{font:400 clamp(19px,2.02vw,31px)/1.3 var(--sans);margin:.07em 0 .4em;letter-spacing:.008em}
+nav{gap:calc(var(--unit)*1.76);border-bottom:1px solid var(--copper);margin-bottom:calc(var(--unit)*2.1)}
+nav button{font:400 clamp(19px,1.94vw,30px)/1.2 var(--serif);border:0;padding:.38em .63em .45em;position:relative}
+nav button[aria-pressed=true]{font-weight:700}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:5px;background:var(--copper)}
+.spread{display:grid;grid-template-columns:36.5% minmax(0,1fr);gap:2.9%;align-items:start}
+figure{padding-top:.33em;min-width:0}
+.lcd{display:block;background:#0d0819;width:100%;border:3px solid #e9be68;aspect-ratio:160/144;object-fit:contain;image-rendering:pixelated}
+.photo{gap:.8em;padding:.55em .35em 0;text-align:center;font-size:1.22em}
+.photo button,.ruler button{width:1.75em;height:1.48em;padding:0;display:inline-grid;place-content:center;flex:none;border-color:var(--gold)}
+.photo svg{width:.52em;height:.61em}
+#view{min-width:0}h2{font-size:clamp(26px,2.78vw,43px);line-height:1.12;letter-spacing:-.025em}
+h3{font-size:1.35em;margin:1em 0 .3em}.plotHead{gap:.6em;flex-wrap:wrap;margin-bottom:.42em}
+.segments{border:1px solid var(--gold);padding:2px;border-radius:2px;gap:1px}
+.segments button{border:0;font:400 .92em/1.18 var(--sans);padding:.4em 1.03em;white-space:nowrap}
+.segments button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.key{gap:1.45em;padding-left:.5em;font-size:1.22em;flex-wrap:wrap}
+.key span{display:flex;align-items:center;gap:.42em}.key b{font-size:1.1em}
+.key span:before{content:"";display:inline-block;width:1.48em;height:.18em;background:var(--colour);border-radius:2px}
+.key b{color:var(--colour)}.green{color:var(--sea)}.orange{color:var(--copper)}
+.chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;font-family:var(--serif);font-size:20px}
+.ruler{padding:.3em 0 1.15em;gap:.8em;white-space:nowrap;font:400 .98em/1.2 var(--sans)}
+.ruler svg{width:.7em;height:.7em}.ruler button{width:2em}
+input[type=range]{flex:1;min-width:2em;cursor:pointer;margin:0;background:transparent;height:2em;appearance:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-runnable-track{background:#a699b2;border-radius:2px;height:4px}
+input[type=range]::-webkit-slider-thumb{height:18px;width:18px;border-radius:100%;background:var(--ink);margin-top:-7px;appearance:none;-webkit-appearance:none}
+input[type=range]::-moz-range-track{background:#a699b2;border-radius:2px;height:4px}
+input[type=range]::-moz-range-thumb{background:var(--ink);border:0;height:18px;width:18px;border-radius:100%}
+.numbers{border-top:1px solid var(--copper);padding-top:1.2em;text-align:center;justify-content:space-between}
+.numbers div{flex:auto;display:grid;gap:.1em;padding:0 .38em;font-size:1.2em}
+.numbers div+div{border-left:1px solid var(--copper)}
+.numbers strong{font-size:clamp(32px,3.65vw,56px);letter-spacing:-.025em;line-height:1.05}
+.foot{display:flex;align-items:start;gap:1.2em;flex-wrap:wrap;border-top:1px solid var(--copper);margin-top:calc(var(--unit)*2.35);padding-top:.8em;font-size:1.04em}
+.foot details+details{border-left:1px solid var(--gold);padding-left:1.25em}
+summary{cursor:pointer;line-height:1.3;list-style:none;display:inline-flex;align-items:center;gap:.8em}
+summary::-webkit-details-marker{display:none}summary:before{content:"";border-style:solid;border-width:.3em 0 .3em .5em;border-color:transparent transparent transparent currentColor}
+summary:hover,details[open] summary{color:var(--gold)}details[open] summary:before{transform:rotate(90deg)}
+.foot:has(details[open]){display:block}.foot:has(details[open]) details{border:0;padding:0 0 1em}
+.foot p,.description,.fine,.context{color:var(--quiet);font:400 .94em/1.48 var(--sans);max-width:78ch;margin:.64em 0}
+.foot a{margin-right:1em}.description strong,.fine strong,.foot strong{color:var(--ink)}
+.foot img{width:240px;image-rendering:pixelated}
+.subtitle{font-size:1.32em;line-height:1.3;color:var(--gold);margin:.4em 0}
+.hidden,[hidden]{display:none!important}
+.options{gap:.62em;flex-wrap:wrap;margin:.85em 0}
+.options label,.fine{font-size:.86em;font-family:var(--sans)}
+select{padding:.3em 1.8em .3em .45em;background-color:var(--paper);font-size:.93em}
+.tableClip{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;font:400 .88em/1.34 var(--sans);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--grid);padding:.43em .42em}
+th{color:var(--gold);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:0}
+td:first-child{color:var(--ink)}td:not(:first-child){white-space:nowrap}
+td:nth-child(2){color:var(--sea)}td:last-child,th:last-child{padding-right:0}
+.marked{background:#232032}.marked td:first-child{padding-left:.36em}
+.band{display:flex;align-items:center;gap:.65em;margin:.72em 0}
+.band>span{min-width:6.5em}.band div{flex:1;background:var(--dark);height:.72em}.band i{background:var(--tint);display:block;height:100%}.band b{min-width:1.7em;text-align:right}
+.steps{display:flex;gap:.4em;flex-wrap:wrap;margin:1em 0}
+.steps button{font:500 .83em/1.2 var(--sans);padding:.5em .85em;border-color:var(--grid)}
+.steps button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.stockCompare{font:400 .93em/1.35 var(--sans);margin:.9em 0}
+.stockCompare .pair{display:grid;grid-template-columns:minmax(7em,1fr) minmax(100px,2fr) 2em;gap:.6em;align-items:center;margin:.56em 0}
+.stockCompare .units{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;height:.85em}
+.stockCompare b{text-align:right}.units i{background:var(--dark);border:1px solid var(--grid)}
+.units i.available{background:var(--sea);border-color:var(--sea)}
+.units i.used{background:repeating-linear-gradient(135deg,transparent,transparent 4px,var(--copper) 4px,var(--copper) 6px);border-color:var(--copper)}
+.timing{display:flex;gap:.45em;flex-wrap:wrap;margin:.55em 0 1em}
+.timing button{background:transparent;color:var(--ink);border:1px solid var(--grid);font:500 .88em/1.2 var(--sans);padding:.58em .84em}
+.timing button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.timing button:hover{border-color:var(--sea)}
+@media(max-width:1150px){
+  main{width:94%}.plotHead{flex-wrap:wrap}.chart{font-size:23px}
+  .segments button{padding:.44em .85em}.key{font-size:1.12em}
+  .numbers div{font-size:1.09em}.ruler{padding-bottom:.8em}
+}
+@media(max-width:960px){
+  .brand svg{width:85px}header{padding:14px 0}.right{letter-spacing:.1em}
+  h1{font-size:clamp(36px,6.35vw,62px);margin-top:.33em}.right span{padding-left:1em}
+  .spread{grid-template-columns:35% minmax(0,1fr);gap:3.5%}
+  .chart{font-size:26px}.photo{font-size:1.04em}.photo button,.ruler button{width:38px;height:35px}
+  .numbers{padding-top:.88em}.numbers strong{font-size:31px}
+  .key{gap:1em}.foot{margin-top:22px}.tableClip{font-size:15px}
+}
+@media(max-width:780px){
+  main{width:min(92%,610px)}header{padding:11px 0;gap:.48em}.brand{font-size:clamp(23px,5.1vw,32px);gap:.3em}.brand svg{width:60px}
+  .right{font-size:.86em;gap:1em}.right span{border:0;padding:0}.right .edition,.right .deed{display:none}
+  a.play{font-size:1.08em;padding:.6em .68em}h1{font-size:clamp(36px,7.2vw,49px);line-height:1.02}
+  .deck{margin:.56em 0;font-size:clamp(16px,3.1vw,21px)}
+  nav{justify-content:space-between;gap:.3rem;margin:1.05em 0 1.2em}
+  nav button{font-size:clamp(15px,3.65vw,20px);padding:.55em .1em}
+  nav button[aria-pressed=true]::after{height:3px}
+  .spread{grid-template-columns:1fr;gap:1em}.chart{font-size:28px}
+  #view{grid-row:1}.plotHead{margin:.1em 0 .72em}.key{font-size:1.08em;gap:.4em 1em;padding:0}
+  .numbers{padding-top:1em}.numbers strong{font-size:clamp(24px,5.82vw,32px)}.numbers div{font-size:1em;padding:0 .2em}
+  .ruler{font-size:14px}.ruler button,.photo button{height:40px;width:40px}
+  .segments button{font-size:15px;min-height:36px}
+  figure{width:min(100%,326px);justify-self:center}.lcd{border-width:2px}
+  .foot{gap:.8em;display:grid;grid-template-columns:1fr}.foot details+details{border-left:0;padding-left:0}
+  .photo{font-size:1.1em;gap:.2em}.tableClip{font-size:15px}
+  .tableClip th,.tableClip td{padding:.58em .23em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr)}.steps button{min-height:39px;padding:.5em .18em}.ruler input{height:40px}
+  select{min-height:40px}.chart text{font-size:29px}
+}
+@media(max-width:420px){
+  .brand svg{width:42px}.brand{font-size:23px}.right{font-size:12px}.plotHead h2{font-size:26px}
+  a.play{padding:.65em .52em}
+  .chart text{font-size:32px}.numbers div{font-size:.92em}.ruler{gap:.56em}h1{font-size:35px}
+  .key{font-size:16px}.key span{gap:.23em}.photo{font-size:16px}
+  .segments button{padding:.42em .58em}
+  .timing button{flex:1;padding:.6em .16em;font-size:13px;min-height:40px}
+}
+@media(max-width:365px){.brand svg{display:none}.brand{font-size:21px}h1{font-size:31px}nav button{font-size:14px}.numbers strong{font-size:22px}.key{font-size:15px}.segments button{font-size:14px;padding:.4em .52em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg viewBox="0 0 108 49" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="1.3" fill="none">
+  <path d="M8 46 37 7H55L69 46M14 46 39 7M37 46V8H55V46M36 43 55 28H37L55 13H37M55 43 37 28 55 13M29 12H61V15H29ZM32 26H57M37 34H55"/>
+  <path d="M38 8V5L42 2H51L54 5V8M46 2V9M41 3 46 9 51 3"/>
+  <path stroke="#db825b" d="M1 46H107M5 48H101M16 45V49M35 45V49M54 45V49M74 45V49M94 45V49"/>
+ </g>
+ <path fill="#dd815d" d="M61 31H87V29H92V32H95V38H60V32H61Z M63 39H67V44H63ZM74 39H78V44H74ZM88 39H92V44H88Z"/>
+ <path fill="#ffbf76" d="M61 32H95V34H61Z M66 35H69V37H66Z M77 35H80V37H77Z M87 35H90V37H87Z"/>
+</svg>Undertaking</div>
+<div class="right"><div class="deed">DEED 51A7</div><span class="edition">R8</span><a class="play" href="../../undertaking-pit-books/release/visit/Saved-shifts.html" target="_blank" rel="noopener">Play a saved shift <span aria-hidden="true">↗</span></a></div>
+</header>
+<h1>Who paid for Saint Orra?</h1>
+<p class="deck">Two mines bought a foothold. Ward rents paid for the rest.</p>
+<nav aria-label="Accounts"><button data-tab="city" aria-pressed="true">City ledger</button><button data-tab="mine" aria-pressed="false">Mine life</button><button data-tab="invest" aria-pressed="false">Investments</button><button data-tab="trials" aria-pressed="false">Trials</button></nav>
+<div class="spread">
+<figure>
+<img id="screen" class="lcd" alt="" width="160" height="144" style="height:auto">
+<figcaption class="photo"><button id="prev" aria-label="Previous capture"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M9 1 2 8 9 15" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><span id="caption"></span><button id="next" aria-label="Next capture"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M1 1 8 8 1 15" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></figcaption>
+</figure>
+<section id="view" aria-label="Selected account"></section>
+</div>
+<div class="foot">
+<details id="notes"><summary id="summary">Warden ending</summary><div id="story"></div></details>
+<details><summary>How this was measured</summary><div id="method"></div></details>
+</div>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const money=n=>'$'+format(n);
+const state={tab:'city',route:0,point:-1,mine:0,mMode:0,staff:1,when:2,shift:24,seed:'all',trial:'gallery',photo:0};
+let images=[],timer=0;
+function segments(group,items,active){
+ return '<div class="segments" role="group" aria-label="'+group+'">'+items.map(([id,label])=>
+   '<button data-value="'+id+'" aria-pressed="'+(id===active)+'">'+label+'</button>').join('')+'</div>';
+}
+function title(head,controls=''){
+ return '<div class="plotHead"><h2>'+head+'</h2>'+controls+'</div>';
+}
+function metrics(items){
+ return '<div class="numbers">'+items.map(([n,s])=>'<div><strong>'+n+'</strong>'+s+'</div>').join('')+'</div>';
+}
+function grid(head,values,highlight=-1){
+ return '<div class="tableClip"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+
+ '</tr></thead><tbody>'+values.map((line,i)=>'<tr'+(i===highlight?' class="marked"':'')+'>'+
+ line.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function note(heading,story,method){
+ $('summary').textContent=heading;
+ $('story').innerHTML=story;
+ $('method').innerHTML=method+'<p>The original route used R8, The Surveyors (ce9aaf07). The pit receipts, Physic Row comparison and playable visits use Pit Books (6de07564), with the same economic rules and clearer mine readouts. Visits keep the ordinary save separate.</p>';
+}
+function photo(i){
+ state.photo=(i+images.length)%images.length;
+ const item=images[state.photo], label=item.title+' · Shift '+item.shift;
+ $('screen').src=item.src;
+ $('screen').alt='Cartridge screen · '+label;
+ $('caption').textContent=label;
+}
+function gallery(list,initial=0){
+ images=list;
+ photo(initial);
+}
+function shot(key,title,shift){
+ return {title,shift,src:data.photos[key]};
+}
+function pressButtons(fn){
+ $('view').querySelectorAll('button[data-value]').forEach(button=>button.onclick=()=>{
+   const value=button.dataset.value;
+   fn(value);
+   $('view').querySelector('button[data-value="'+value+'"]')?.focus({preventScroll:true});
+ });
+}
+const icon=playing=>'<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="'+(playing?'M1 0h4v12H1zM7 0h4v12H7z':'M2 0 12 6 2 12Z')+'"/></svg>';
+function stop(){
+ clearInterval(timer);timer=0;
+ if($('go')){$('go').innerHTML=icon(false);$('go').setAttribute('aria-label','Play ledger');}
+}
+function city(){
+ const r=data.city[state.route], rows=r.points, last=rows.length-1, end=rows[last], final=end.shift;
+ if(state.point<0 || state.point>last) state.point=last;
+ $('view').innerHTML=title('Receipts since shift 11',segments('Compare visits',[[0,'Chapel visits'],[1,'No Chapel']],state.route))+
+ '<div class="key"><span style="--colour:var(--sea)">Ward rents<b id="ward"></b></span><span style="--colour:var(--copper)">Pits<b id="pits"></b></span></div>'+
+ '<svg class="chart" id="graph" role="img" viewBox="0 0 860 286"></svg>'+
+ '<div class="ruler"><button id="go" aria-label="Play ledger">'+icon(false)+'</button><input id="scrub" type="range" min="0" max="'+last+'" aria-label="Recorded shift"><output id="when" for="scrub"></output></div><div id="figures"></div>';
+ const graph=$('graph'), max=state.route?1600:3400;
+ const left=state.route?96:68;
+ const x=t=>left+(t-11)/(final-11)*(836-left), y=v=>233-v/max*214;
+ const xt=state.route?[11,30,50,70,80]:[11,40,80,120,151], yt=state.route?[0,500,1000,1500]:[0,1000,2000,3000];
+ let axes='';
+ for(const v of yt){
+  const label=v>=1000?'$'+(v/1000)+'k':money(v);
+  axes+='<path d="M'+left+' '+y(v)+' H836" stroke="var(--grid)"/><text x="'+(left-12)+'" y="'+(y(v)+7)+'" text-anchor="end" fill="var(--ink)">'+label+'</text>';
+ }
+ for(const t of xt){
+  axes+='<path d="M'+x(t)+' 15 V233" stroke="var(--grid)"/><text x="'+x(t)+'" y="265" text-anchor="'+(t===final?'end':t===11?'start':'middle')+'" fill="var(--ink)">'+t+'</text>';
+ }
+ // Each step is an observed balance. Multi-shift orders have a single settlement.
+ const line=key=>rows.map((p,i)=>(i?'H'+x(p.shift)+' V':'M'+x(p.shift)+' ')+y(p[key])).join(' ');
+ const paths=['ward','pits'].map((k,i)=>'<path d="'+line(k)+'" fill="none" stroke="var(--'+(i?'copper':'sea')+')" stroke-width="3.5" stroke-linejoin="round"/>').join('');
+ graph.innerHTML='<defs><clipPath id="past"><rect id="clip" width="850" height="270"/></clipPath></defs>'+
+ '<g>'+axes+'</g><path d="M'+left+' 15 V233 H836" fill="none" stroke="var(--quiet)" stroke-width="1.8"/>'+
+ '<g opacity=".23">'+paths+'</g><g clip-path="url(#past)">'+paths+'</g>'+
+ '<g id="guide"><path d="M0 12V233" stroke="var(--ink)" stroke-width="1.4"/><circle r="7" fill="var(--sea)" id="dot1"/><circle r="7" fill="var(--copper)" id="dot2"/></g>';
+ const map=r.gallery.findIndex(p=>p.key==='map-before-election');
+ gallery(r.gallery,map);
+ function settle(index){
+   state.point=index;
+   const p=rows[index],e=index===last;
+   $('ward').textContent=money(p.ward);$('pits').textContent=money(p.pits);
+   const when='Shift '+p.shift+' of '+final;
+   $('when').textContent=when;
+   $('scrub').value=index;
+   $('scrub').setAttribute('aria-valuetext',when);
+   graph.setAttribute('aria-label',when+'. Ward receipts '+money(p.ward)+', pit receipts '+money(p.pits)+'.');
+   $('guide').setAttribute('transform','translate('+x(p.shift)+' 0)');
+   $('dot1').setAttribute('cy',y(p.ward));$('dot2').setAttribute('cy',y(p.pits));
+   $('clip').setAttribute('width',x(p.shift)+1);
+   $('figures').innerHTML=metrics([[p.deeds+' / 126','Addresses'],[money(p.cash),e?'Closing cash':'House cash'],[p.clock||'Asleep',p.clock?'Shifts left':'Sleeper']]);
+   const i=r.gallery.reduce((n,f,j)=>f.shift<=p.shift?j:n,0);
+   photo(e?map:i);
+ }
+ $('scrub').oninput=e=>{stop();settle(+e.target.value)};
+ $('go').onclick=()=>{
+   if(timer){stop();return;}
+   if(state.point===last)settle(0);
+   $('go').innerHTML=icon(true);$('go').setAttribute('aria-label','Pause ledger');
+   timer=setInterval(()=>{settle(state.point+1);if(state.point===last)stop()},150);
+ };
+ graph.onclick=e=>{
+   stop();
+   const px=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse()).x;
+   settle(rows.reduce((best,p,i)=>Math.abs(x(p.shift)-px)<Math.abs(x(rows[best].shift)-px)?i:best,0));
+ };
+ pressButtons(value=>{stop();state.route=+value;state.point=-1;city()});
+ settle(state.point);
+ note('Warden ending',
+ '<p><strong>'+end.deeds+' addresses, '+money(end.cash)+' in cash.</strong> '+(state.route?
+ 'Without a Chapel visit the House held a slim majority and beat the clock by two shifts.':
+ 'The House kept every purchasable address. Three trips to Ash Chapel took six road shifts and fifteen Tonics extended the clock by 75. The other 17 addresses are waterways and civic buildings.')+
+ ' Cash rose on '+r.gains+' of '+r.blocks+' block purchases. The Warden ending took '+format(r.presses)+' pad presses from the saved game.</p>'+
+ '<img src="'+r.gallery.at(-1).src+'" alt="The final Warden ledger">'+
+ '<p>A separate quick campaign reached office on shift 24 and won on shift 27 with $618. Its $399 Ichor sale belongs to that route alone.</p>',
+ '<p>Both scripted controller journeys resumed the same shift 11 save on deed 51A7 with $277. The chart starts at zero new receipts. The last settled balance at each recorded shift is shown. The image arrows browse captures independently, each dated to its own shift.</p>'+
+ '<p>From that save the wards delivered '+money(end.ward)+' and the two pits supplied the remaining '+money(end.pits)+'. No wages, market sales or further loans entered this comparison. Workshop and block rents exclude money still in the post. The two routes use different purchasing decisions when time runs low.</p>');
+}
+function warehouse(controls){
+ const scenes=data.mines.tonic, which=state.when;
+ const f=scenes[state.staff][which];
+ gallery(scenes[state.staff],which);
+ const row=(label,s)=>'<div class="pair"><span>'+label+'</span><span class="units" aria-hidden="true">'+
+  [1,2,3,4,5].map(n=>'<i class="'+(n<=s.held?'available':'used')+'"></i>').join('')+
+  '</span><b>'+s.held+'</b></div>';
+ const choices=(group,selector,options,current)=>'<div role="group" aria-label="'+group+'" class="timing">'+
+  options.map((label,i)=>'<button data-'+selector+'="'+i+'" aria-pressed="'+(current===i)+'">'+label+'</button>').join('')+'</div>';
+ const story=!which?'Both Houses have five Salt and five Ichor. Nine Bells is dry. The Tonic order at Physic Row needs a steward.':
+  !state.staff?'The post is vacant. Both ingredients stay on the shelf. The mine sells no ore and the workshop makes no Tonic.':
+  which===1?'Miss Finch uses one Ichor and one Salt to make a Tonic. The mine sells no ore. The first Tonic is in the post.':
+  'Miss Finch used four Ichor and four Salt to make four Tonics. One has arrived, two are in the post and one awaits dispatch. Nine Bells sold no ore.';
+ $('view').innerHTML=title('Where did the Ichor go?',controls)+
+  '<p class="subtitle">Ichor held · Shift '+f.shift+'</p>'+
+  '<div class="stockCompare">'+row('Post vacant',scenes[0][which])+row('Miss Finch',scenes[1][which])+'</div>'+
+  choices('Orders','when',['Before work','One shift','Three more'],which)+
+  choices('Physic Row','staff',['Post vacant','With Miss Finch'],state.staff)+
+  '<p class="description">'+story+'</p>'+
+  metrics([[f.salt,'Salt held'],[f.made,'Tonic made'],[money(f.cash),'House cash']]);
+ for(const key of ['when','staff']){
+  $('view').querySelectorAll('button[data-'+key+']').forEach(b=>b.onclick=()=>{
+    state[key]=+b.dataset[key];mine();
+    $('view').querySelector('button[data-'+key+'][aria-pressed=true]').focus({preventScroll:true});
+  });
+ }
+ note('Follow the Tonic',
+  '<p>Each batch takes one Salt and one Ichor. A steward can run the order once per shift. Miss Finch spends $1 per batch in this workshop. The hatching shows the Ichor used. A minus sign on the receipt means the House has less in store after the order.</p>'+
+  '<p>Open <strong>Play a saved shift</strong> and choose either shift 23 visit. Run one shift at the pit. Then open the House desk, choose Run the works and run three. Compare the two receipts with the warehouse and the dated Physic Row statement.</p>',
+  '<p>Both signed visits grew out of the shift 22 Council bid on deed 51A7. The House bought five Salt and five Ichor and left the order unstaffed for the ride back. Reappointing Miss Finch at the mine cost no time or stock. Both journals start with $541, a dry pit and identical supplies. The emulator also checked the number of Tonics awaiting delivery.</p>');
+}
+function mine(){
+ const m=data.mines;
+ document.querySelector('.edition').textContent=state.mMode===1?'R8':'Pit Books';
+ const controls=segments('Mine accounts',[[0,'One pit'],[2,'Ichor use'],[1,'Across deeds']],state.mMode);
+ if(!state.mMode){
+  const f=m.frames[state.mine];
+  gallery(m.frames,state.mine);
+  const captions=[
+    'The old heading read “Ichor 46”. All 46 units were still underground. The warehouse was empty.',
+    'One shift sold three ore and brought one Ichor sample to the warehouse. The first remittance also included the pit’s opening surplus.',
+    'The receipt covers the whole order. Nine ore sold and three Ichor arrived. The dated statement lists the latest shift alone.',
+    'The House is in Saint Orra. The last statement is one shift old. Three more ore have been dug. A sample and $8 are travelling.',
+    'The mail arrived. The older report says 31 while 28 units remain at the face. The House can use five Ichor.',
+    'The last unit is out of the ground. The crew sent one final sample.',
+    'The next shift found the seam dry. The 16 stored samples are still available.',
+    'Three more shifts on the dry face left the reserve at zero and the warehouse intact.',
+    'Red Abbey produces Cinder. The House still has its 16 Ichor from Nine Bells.'
+  ];
+  const bar=(s,n,c)=>'<div class="band"><span>'+s+'</span><div><i style="width:'+n/Math.max(46,f.reserve)*100+'%;--tint:var(--'+c+')"></i></div><b>'+format(n)+'</b></div>';
+  $('view').innerHTML=title(f.mineral==='Ichor'?'Nine Bells':'Red Abbey',controls)+
+   '<p class="subtitle">Shift '+f.shift+' · Statement from shift '+f.signed+'</p>'+
+   bar('Ore at drills',f.reserve,'copper')+bar(f.mineral+' held',f.held,'sea')+
+   '<p class="description">'+captions[state.mine]+'</p><div class="steps" role="group" aria-label="Shift examples">'+
+   ['Start','One shift','Three more','In transit','Delivered','Last load','Dry','Three dry','Red Abbey'].map((name,i)=>'<button data-value="'+i+'" aria-pressed="'+(i===state.mine)+'">'+name+'</button>').join('')+
+   '</div>'+metrics([[f.live,'Live ore'],[f.held,'In store'],[money(f.cash),'House cash']]);
+  document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{state.mine=+b.dataset.value;mine();document.querySelector('.steps [aria-pressed=true]').focus({preventScroll:true})});
+ }else if(state.mMode===2){
+  warehouse(controls);
+ }else{
+  gallery([shot('both','Two working faces',3),shot('red-drill','Red Abbey',6),shot('red-transfer','Mine works',11)]);
+  $('view').innerHTML=title('How long a pit works',controls)+
+  '<p class="description">Median results over 48 shifts on 256 prepared deeds. The first five plans start with both shallow faces. The last takes a heavy drill down to level 24.</p>'+
+  grid(['Plan','Ore sold','Last sale','Net','Lost'],m.life.map(r=>[r[0],r[1],r[2],money(r[3]),r[4]]),3)+
+  '<p class="fine"><strong>Lost</strong> counts officer deaths in 256 runs. The unstaffed pits failed with ore still available. Shaw and a patrol order carried every shallow pit to exhaustion. The deeper route exposed Shaw to more incidents.</p>';
+ }
+ document.querySelectorAll('.segments button').forEach(b=>b.onclick=()=>{state.mMode=+b.dataset.value;mine();document.querySelector('.segments [aria-pressed=true]').focus({preventScroll:true})});
+ if(state.mMode===2)return;
+ note('Reading the reserve','<p>A sound, connected drill counts only ore beneath its own face. A damaged or disconnected drill can leave ore temporarily outside the total. Other seams, loaded carts and goods in transit are separate. A shipment usually leaves one or two trade samples for the House.</p>',
+ '<p>The single-pit sequence follows a fresh Growth Note on 51A7. The clearer screens were checked against the R8 cartridge at 27 checkpoints. Live ore is an observer reading. Only the last signed figure reaches a distant owner.</p><p>The comparison is a separate C model study with $180 supplied to the House before setup. Operating net deducts wages, fuel, founding collections and service during the trial. It excludes capital, initial deposits and setup. An unstaffed pit has no officer to lose.</p>');
+}
+function investments(){
+ const titles=Object.keys(data.investment);
+ const aggregate=state.seed==='all', period=state.shift;
+ const controls=segments('Checkpoint', [12,24,48].map(t=>[t,'Shift '+t]),period);
+ const seeds=Object.keys(data.investment[titles[0]]).filter(k=>k!=='all');
+ const values=titles.map(key=>{
+  const [cash,orders,note,ok]=data.investment[key][state.seed][period];
+  return [key,money(cash),format(orders),money(note),aggregate?(100*ok/65536).toFixed(1)+'%':ok?'Passed':'Blocked'];
+ });
+ $('view').innerHTML=title('Spendable House cash',controls)+
+  '<div class="options"><label for="seed">Deed</label><select id="seed"><option value="all">All 65,536</option>'+
+  seeds.map(s=>'<option>'+s+'</option>').join('')+'</select><span class="fine">'+(aggregate?'Medians across all deeds':'One native model run')+'</span></div>'+
+  grid(['Strategy','Cash','Orders','Note due','Town test'],values,4)+
+  '<p class="fine">The town test buys three specified workshop leases and four adjoining Glassworks plots, counting any already owned. A refusal ends the test. Plot purchases take time and may bring new receipts.</p>';
+ $('seed').value=state.seed;
+ $('seed').onchange=e=>{state.seed=e.target.value;investments();$('seed').focus({preventScroll:true})};
+ pressButtons(v=>{state.shift=+v;investments()});
+ gallery([shot('red-field','Red Abbey',6),shot('draw','Nine Bells',5),shot('first-ward','Five adjoining plots',17),shot('glass-owned','Glassworks',12)],period===12?1:period===48?3:0);
+ note('The price of attention','<p>The second pit typically repaid its capital around shift 15. By shift 24 every two-pit House could buy all three workshop titles. Loss of support stopped 2,600 from completing the four plots. By shift 48 a serviced Glassworks beat two quiet pits on 98.2% of deeds. It took 247 orders at the median, compared with 57 for the two-pit policy.</p>',
+ '<p>The native C model started each deed with the same Growth Note. Timing, refusals, travel and debt service follow the game. The cash column excludes mine tills and pending dividends. Orders include failed attempts. Note due is the remaining obligation at the first pit. The single-deed rows show the actual result for each selected policy. Images are illustrations from the separate controller run on 51A7.</p>');
+}
+function trials(){
+ const mode=state.trial, rows=data.trials[mode];
+ const info={
+   gallery:{
+    heading:'A longer working life',title:'An officer’s mandate',
+    intro:'One officer can spend $23 on a surveyed eastern gallery. A second test adds 50% more ore and slows extraction. These are 48-shift trials across 256 deeds.',
+    columns:['Plan','Ore by 8','Last sale','Net','Built','Lost'],dollars:[3],
+    caption:'Built counts approved galleries. Lost counts officer deaths. The combined policy faced more faults before the seams ran out. One owner visit after an alert helped keep the crew working.',
+    detail:'Each plan starts with Shaw and two patrols. The usual trigger is six ore left on the first face. The earlier trigger is twelve. Timings and net income are medians. A last sale on shift 48 can mean the pit was still working at the cutoff.',
+    photos:[shot('red-drill','A working face',6),shot('red-field','East and West',6)]},
+   market:{
+    heading:'What is a sample worth?',title:'A second source of income',
+    intro:'The quick run had 21 Ichor to sell on shift 22. The Exchange already held eight. A lower bid for later units reduces the proceeds. Separate 263-deed campaigns compare three ways of earning cash.',
+    columns:['Pricing','Sale','After','Raw','Maker','Wages'],dollars:[1,2,3,4,5],
+    caption:'Sale and After use the original order. The last three figures are median cash at shift 42. Applying the same steep discount to every good made a working factory less profitable than taking a job.',
+    detail:'Each band is a number of pieces sold before the bid drops. Smaller sales give the same total as a single large lot. Raw sells samples, Maker makes and sells Glass, and Wages adds twenty jobs to two pits. The first row is the actual R8 pricing rule.',
+    photos:[shot('sale','The signed Ichor sale',22),shot('terms','Repair credit',0)]},
+   chapel:{
+    heading:'Buying time at the Chapel',title:'What keeps the clock running',
+    intro:'On 1,024 fresh deeds, compare unrestricted Tonic offerings with a limit, an increasing cost and two lower rental rates. Each row uses the ordinary opening purse.',
+    columns:['Rule','Addresses','Warden','All and won'],dollars:[],
+    caption:'Addresses is the median held. The last two columns count successful endings and how many of them also bought every available address. Cutting rent in half left few viable endings on this route.',
+    detail:'The owner buys the cheapest available frontage. The two rent tests use repeat offerings. Each study stops after 210 shifts. Some deeds can buy the whole city before awakening. This route differs from the two recorded controllers, which favour nearby blocks.',
+    photos:data.city[0].gallery.filter(f=>['chapel-offer','chapel-clock-restored','map-before-election'].includes(f.key))}
+ }[mode];
+ $('view').innerHTML=title(info.heading)+
+ '<div class="options">'+segments('Trial type',[['gallery','Mines'],['market','Exchange'],['chapel','Chapel']],mode)+'</div>'+
+ '<p class="description"><strong>Host trials only.</strong> '+info.intro+'</p>'+
+ grid(info.columns,rows.map(row=>row.map((v,i)=>i===0?v:info.dollars.includes(i)?money(v):format(v))),mode==='market'?3:mode==='chapel'?1:0)+
+ '<p class="fine">'+info.caption+'</p>';
+ pressButtons(v=>{state.trial=v;trials()});
+ gallery(info.photos);
+ note(info.title,'<p>'+info.detail+'</p>',
+  '<p>These experiments change one part of the native C model in a temporary test build. They leave the playable cartridge and the saved visits on the original rules. The photos show the corresponding decisions on the original cartridge. Different samples and horizons make dollar values across trial types unsuitable for direct comparison.</p>');
+}
+function move(by){
+ if(state.tab==='mine' && state.mMode===0){
+  state.mine=(state.mine+by+images.length)%images.length;mine();
+ }else if(state.tab==='mine' && state.mMode===2){
+  state.when=(state.when+by+images.length)%images.length;mine();
+ }else{stop();photo(state.photo+by)}
+}
+function show(tab){
+ stop();
+ state.tab=tab;
+ document.querySelector('.edition').textContent='R8';
+ $('notes').open=false;
+ $('method').parentElement.open=false;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ ({city,mine,invest:investments,trials})[tab]();
+}
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+if(location.hash==='#ichor'){state.mMode=2;show('mine')}
+else if(location.hash==='#mine')show('mine');
+else show('city');
+</script>
+</body>
+</html>
