@@ -1,6 +1,6 @@
 # ONO-110 Engrave streets and contiguous House influence
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -43,4 +43,4 @@ Check the relevant host rules and real controller paths against the reviewed car
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-reach/ONO-110.json

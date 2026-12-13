@@ -1,0 +1,42 @@
+{
+  "feature": "ONO-114",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "69e50c3b",
+  "build": "undertaking-reach@69e50c3b",
+  "scope": [
+    "ONO-108",
+    "ONO-109",
+    "ONO-110",
+    "ONO-111",
+    "ONO-112",
+    "ONO-113",
+    "ONO-114",
+    "ONO-115",
+    "ONO-116",
+    "ONO-117"
+  ],
+  "base_build": "undertaking-codex@49da9ceb",
+  "implementation_commit": "1622fe94c94f42fe8873b8a2d9c5254b4cdd0638",
+  "evidence_commit": "6dcbda0171e5e808f65bef787de5682d6043ab99",
+  "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+  "html_sha256": "2249695fc085b2d91f5e0e5f1c38b2e241df33071ebbb8b01440ee8d35285331",
+  "evidence": [
+    "acceptance/undertaking-reach/README.md",
+    "acceptance/undertaking-reach/release/69e50c3b/undertaking.gbc",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/qualification.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/rebuild.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/campaign.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/epilogues/epilogues.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/model/opening.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/pages/pages.json",
+    "acceptance/undertaking-reach/release/69e50c3b/checks/offline.json"
+  ],
+  "observations": [
+    "Independent rebuilds matched all 32 controller reports. The campaign includes three win paths, a loss and 64 distinct epilogue cards. No unfunded reopening in 524,288 opening scenarios. The reader harness originally interpreted the Back command as a forward page and was corrected before the clean run."
+  ],
+  "limits": [
+    "Emulator and host evidence only. Physical timing and power-off retention require a Chromatic.",
+    "See the controller cautions for this playtest in acceptance/undertaking-reach/README.md."
+  ]
+}

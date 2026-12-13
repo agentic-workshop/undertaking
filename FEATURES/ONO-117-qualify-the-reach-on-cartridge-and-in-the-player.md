@@ -1,6 +1,6 @@
 # ONO-117 Qualify the Reach on cartridge and in the player
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -48,4 +48,4 @@ Check the relevant host rules and real controller paths against the reviewed car
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-reach/ONO-117.json

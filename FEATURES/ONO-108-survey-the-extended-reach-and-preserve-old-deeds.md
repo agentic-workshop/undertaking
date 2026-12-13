@@ -1,6 +1,6 @@
 # ONO-108 Survey the extended Reach and preserve old deeds
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -45,4 +45,4 @@ Check the relevant host rules and real controller paths against the reviewed car
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-reach/ONO-108.json
