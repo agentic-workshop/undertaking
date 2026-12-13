@@ -2,6 +2,19 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## The Surveyors
+
+Survey the next line or lease before making a commitment. ONO-130 through ONO-135 share the existing version 5 journal. ONO-135 assembles and checks the cohort after the other tracks meet.
+
+| Packet | Work |
+| --- | --- |
+| ONO-130 | Find the cheapest rail connection and shortest itinerary |
+| ONO-131 | Compare railway petitions and follow every leg |
+| ONO-132 | Trace a buildable approach to a distant block |
+| ONO-133 | Play a branch connection and compare a diversion |
+| ONO-134 | Survey and extend a neighbourhood at street level |
+| ONO-135 | Qualify the Surveyors and earlier journals |
+
 ## The Sixth Bell
 
 The next cartridge trial connects ward politics to track investment. ONO-124 through ONO-129 share the existing version 5 journal. ONO-129 assembles and checks the cohort after the other tracks meet.

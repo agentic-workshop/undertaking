@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:18:43.569148947Z",
+  "generated_at": "2026-12-13T05:25:09.122176763Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -239,6 +239,189 @@
       ],
       "packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md",
       "feature_packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md"
+    },
+    {
+      "id": "ONO-130",
+      "title": "Find the cheapest rail connection and shortest itinerary",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "routes",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-routes",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/rail.c",
+        "mine/campaign/rail.h",
+        "mine/campaign/rail_routes_test.c",
+        "acceptance/undertaking-survey/rails/"
+      ],
+      "packet_path": "FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md",
+      "feature_packet_path": "FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md"
+    },
+    {
+      "id": "ONO-131",
+      "title": "Compare railway petitions and follow every leg",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "itinerary",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-itinerary",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/itinerary.c",
+        "mine/campaign/lines.c",
+        "mine/campaign/navigation.c",
+        "mine/campaign/album.h",
+        "mine/campaign/display.c",
+        "mine/campaign/atlas.c",
+        "mine/campaign/layout_test.c",
+        "mine/campaign/campaign.mk",
+        "mine/campaign/quality.mk",
+        "acceptance/undertaking-survey/itinerary/"
+      ],
+      "packet_path": "FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md",
+      "feature_packet_path": "FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md"
+    },
+    {
+      "id": "ONO-132",
+      "title": "Trace a buildable approach to a distant block",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "approach",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-approach",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/blocks.c",
+        "mine/campaign/streets.c",
+        "mine/campaign/streets.h",
+        "mine/campaign/approach.c",
+        "mine/campaign/approach_test.c",
+        "acceptance/undertaking-survey/approach/"
+      ],
+      "packet_path": "FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md",
+      "feature_packet_path": "FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md"
+    },
+    {
+      "id": "ONO-133",
+      "title": "Play a branch connection and compare a diversion",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "routes_qa",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-routes-qa",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/route_test.py",
+        "acceptance/undertaking-survey/trains/"
+      ],
+      "packet_path": "FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md",
+      "feature_packet_path": "FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md"
+    },
+    {
+      "id": "ONO-134",
+      "title": "Survey and extend a neighbourhood at street level",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "blocks_qa",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-blocks-qa",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/approach_test.py",
+        "acceptance/undertaking-survey/blocks/"
+      ],
+      "packet_path": "FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md",
+      "feature_packet_path": "FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md"
+    },
+    {
+      "id": "ONO-135",
+      "title": "Qualify the Surveyors and earlier journals",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "release",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-release",
+      "delegation_class": "worker",
+      "parallel_safe": false,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "README.md",
+        "mine/README.md",
+        "mine/Makefile",
+        "mine/campaign/",
+        "mine/house/pack.mjs",
+        "site/",
+        "acceptance/undertaking-survey/",
+        "acceptance/undertaking-bell/",
+        ".gitattributes"
+      ],
+      "packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md",
+      "feature_packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md"
     }
   ],
   "ready_dispatch_features": [
@@ -267,6 +450,189 @@
       ],
       "packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md",
       "feature_packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md"
+    },
+    {
+      "id": "ONO-130",
+      "title": "Find the cheapest rail connection and shortest itinerary",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "routes",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-routes",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/rail.c",
+        "mine/campaign/rail.h",
+        "mine/campaign/rail_routes_test.c",
+        "acceptance/undertaking-survey/rails/"
+      ],
+      "packet_path": "FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md",
+      "feature_packet_path": "FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md"
+    },
+    {
+      "id": "ONO-131",
+      "title": "Compare railway petitions and follow every leg",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "itinerary",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-itinerary",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/itinerary.c",
+        "mine/campaign/lines.c",
+        "mine/campaign/navigation.c",
+        "mine/campaign/album.h",
+        "mine/campaign/display.c",
+        "mine/campaign/atlas.c",
+        "mine/campaign/layout_test.c",
+        "mine/campaign/campaign.mk",
+        "mine/campaign/quality.mk",
+        "acceptance/undertaking-survey/itinerary/"
+      ],
+      "packet_path": "FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md",
+      "feature_packet_path": "FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md"
+    },
+    {
+      "id": "ONO-132",
+      "title": "Trace a buildable approach to a distant block",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "approach",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-approach",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/blocks.c",
+        "mine/campaign/streets.c",
+        "mine/campaign/streets.h",
+        "mine/campaign/approach.c",
+        "mine/campaign/approach_test.c",
+        "acceptance/undertaking-survey/approach/"
+      ],
+      "packet_path": "FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md",
+      "feature_packet_path": "FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md"
+    },
+    {
+      "id": "ONO-133",
+      "title": "Play a branch connection and compare a diversion",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "routes_qa",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-routes-qa",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/route_test.py",
+        "acceptance/undertaking-survey/trains/"
+      ],
+      "packet_path": "FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md",
+      "feature_packet_path": "FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md"
+    },
+    {
+      "id": "ONO-134",
+      "title": "Survey and extend a neighbourhood at street level",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "blocks_qa",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-blocks-qa",
+      "delegation_class": "worker",
+      "parallel_safe": true,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "mine/campaign/approach_test.py",
+        "acceptance/undertaking-survey/blocks/"
+      ],
+      "packet_path": "FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md",
+      "feature_packet_path": "FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md"
+    },
+    {
+      "id": "ONO-135",
+      "title": "Qualify the Surveyors and earlier journals",
+      "status": "in_progress",
+      "priority": "P1",
+      "program": "project-ono-sendai",
+      "pillar": "undertaking-campaign",
+      "lane": "release",
+      "satisfies_gates": [],
+      "depends_on": [
+        "ONO-129"
+      ],
+      "incomplete_dependencies": [],
+      "missing_dependencies": [],
+      "owner_surface": "survey-release",
+      "delegation_class": "worker",
+      "parallel_safe": false,
+      "prime_only": false,
+      "gate_blocked": false,
+      "evidence_refs": [],
+      "write_scope": [
+        "README.md",
+        "mine/README.md",
+        "mine/Makefile",
+        "mine/campaign/",
+        "mine/house/pack.mjs",
+        "site/",
+        "acceptance/undertaking-survey/",
+        "acceptance/undertaking-bell/",
+        ".gitattributes"
+      ],
+      "packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md",
+      "feature_packet_path": "FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md"
     }
   ],
   "blocked_features": [
@@ -398,6 +764,16 @@
   "parallel_batches": [
     [
       "ONO-097"
+    ],
+    [
+      "ONO-130",
+      "ONO-131",
+      "ONO-132",
+      "ONO-133",
+      "ONO-134"
+    ],
+    [
+      "ONO-135"
     ]
   ],
   "warnings": []

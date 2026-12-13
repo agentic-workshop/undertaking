@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-13T05:18:43.460383859Z
+updated_at: 2026-12-13T05:25:09.121622282Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -4456,6 +4456,195 @@ features:
   status_updated_at: 2026-12-13T05:18:43.460382697Z
   status_source: feature complete
   status_reviewer: Codex / integration
+  lane: release
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-130
+  title: Find the cheapest rail connection and shortest itinerary
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-routes
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/rail.c
+  - mine/campaign/rail.h
+  - mine/campaign/rail_routes_test.c
+  - acceptance/undertaking-survey/rails/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md
+  feature_packet_path: FEATURES/ONO-130-find-the-cheapest-rail-connection-and-shortest-itinerary.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: routes
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-131
+  title: Compare railway petitions and follow every leg
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-itinerary
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/itinerary.c
+  - mine/campaign/lines.c
+  - mine/campaign/navigation.c
+  - mine/campaign/album.h
+  - mine/campaign/display.c
+  - mine/campaign/atlas.c
+  - mine/campaign/layout_test.c
+  - mine/campaign/campaign.mk
+  - mine/campaign/quality.mk
+  - acceptance/undertaking-survey/itinerary/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md
+  feature_packet_path: FEATURES/ONO-131-compare-railway-petitions-and-follow-every-leg.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: itinerary
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-132
+  title: Trace a buildable approach to a distant block
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-approach
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/blocks.c
+  - mine/campaign/streets.c
+  - mine/campaign/streets.h
+  - mine/campaign/approach.c
+  - mine/campaign/approach_test.c
+  - acceptance/undertaking-survey/approach/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md
+  feature_packet_path: FEATURES/ONO-132-trace-a-buildable-approach-to-a-distant-block.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: approach
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-133
+  title: Play a branch connection and compare a diversion
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-routes-qa
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/route_test.py
+  - acceptance/undertaking-survey/trains/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md
+  feature_packet_path: FEATURES/ONO-133-play-a-branch-connection-and-compare-a-diversion.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: routes_qa
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-134
+  title: Survey and extend a neighbourhood at street level
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-blocks-qa
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/approach_test.py
+  - acceptance/undertaking-survey/blocks/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md
+  feature_packet_path: FEATURES/ONO-134-survey-and-extend-a-neighbourhood-at-street-level.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: blocks_qa
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-135
+  title: Qualify the Surveyors and earlier journals
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-129
+  blocks: []
+  owner_surface: survey-release
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - README.md
+  - mine/README.md
+  - mine/Makefile
+  - mine/campaign/
+  - mine/house/pack.mjs
+  - site/
+  - acceptance/undertaking-survey/
+  - acceptance/undertaking-bell/
+  - .gitattributes
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md
+  feature_packet_path: FEATURES/ONO-135-qualify-the-surveyors-and-earlier-journals.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
   lane: release
   pillar: undertaking-campaign
   program: project-ono-sendai

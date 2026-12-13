@@ -38,6 +38,10 @@ A guided deed should teach one idea at the point of use, tell the player why it 
 
 Let the player inspect a destination on the atlas, price its line and see what a better connection would earn. Make shipping an explicit choice at Saint Orra. No order should consume stock while reading, fail silently or sign itself twice. Explain the opportunity in the field guide. A House that ignores these offers can follow its old path to the election and mountain. Keep its signed journal readable. These rules and amounts are provisional for the handheld trial.
 
+### The Surveyors
+
+**Playtest choice by Codex, 13 December 2026.** Give the House a way to plan from its present holdings. For an unreachable destination show the least expensive single line joining its rail network to yours. Price the direct alternative alongside it. Trace each leg on the atlas, including any detour left if you sell a line. In the city, inspect an outlying block and find the first lease that would extend your boundary towards it. Follow streets within the ward. Surveying is free and takes no shifts. Only a separate order can spend money or change the estate. Preserve signed journals and the existing campaign.
+
 ## Campaign playtest
 
 **2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.
