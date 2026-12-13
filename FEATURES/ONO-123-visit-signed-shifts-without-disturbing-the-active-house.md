@@ -1,6 +1,6 @@
 # ONO-123 Visit signed shifts without disturbing the active House
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -44,4 +44,4 @@ Compare the source save, live trial, exported save, regular storage and cartridg
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-exchange/ONO-123.json

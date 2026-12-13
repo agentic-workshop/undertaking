@@ -1,0 +1,34 @@
+{
+  "feature": "ONO-121",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "1d7fb4c5",
+  "build": "undertaking-exchange@1d7fb4c5",
+  "scope": [
+    "ONO-118",
+    "ONO-119",
+    "ONO-120",
+    "ONO-121",
+    "ONO-122",
+    "ONO-123"
+  ],
+  "base_build": "undertaking-reach@69e50c3b",
+  "implementation_commit": "07d9ff1f4a9e24295da206d1971719a268af0472",
+  "evidence_commit": "e4fdaad0f8b84301e50ca95758c026171e3190b0",
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "html_sha256": "f15870c19cf606c45c30bf4e49d6a115f58c4bfc59ae6db97358f7b1d5eab26c",
+  "evidence": [
+    "acceptance/undertaking-exchange/README.md",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/undertaking.gbc",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/qualification.json",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/restart/restart.json",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/restart/guided-same/again-note-deed.png",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/site/local-wards/worker.json"
+  ],
+  "observations": [
+    "Guided restarts with a retained or rerolled deed led to a new first lesson. Unguided and stopped tips stayed off. The title offered both choices and resumed the signed House. All five routes matched on the local worker."
+  ],
+  "limits": [
+    "Emulation and host evidence. Physical timing and power-off retention remain open."
+  ]
+}

@@ -1,6 +1,6 @@
 # ONO-119 Choose an Exchange quantity without unintended orders
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -49,4 +49,4 @@ Exercise model invariants or real button paths. Attach build-specific results un
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-exchange/ONO-119.json

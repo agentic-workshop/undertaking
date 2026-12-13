@@ -1,0 +1,44 @@
+{
+  "feature": "ONO-123",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "edition": "1d7fb4c5",
+  "build": "undertaking-exchange@1d7fb4c5",
+  "scope": [
+    "ONO-118",
+    "ONO-119",
+    "ONO-120",
+    "ONO-121",
+    "ONO-122",
+    "ONO-123"
+  ],
+  "base_build": "undertaking-reach@69e50c3b",
+  "implementation_commit": "e4fdaad0f8b84301e50ca95758c026171e3190b0",
+  "evidence_commit": "e4fdaad0f8b84301e50ca95758c026171e3190b0",
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "html_sha256": "f15870c19cf606c45c30bf4e49d6a115f58c4bfc59ae6db97358f7b1d5eab26c",
+  "evidence": [
+    "acceptance/undertaking-exchange/README.md",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/undertaking.gbc",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/qualification.json",
+    "acceptance/undertaking-exchange/release/1d7fb4c5/checks/kit.json",
+    "acceptance/undertaking-exchange/visits/README.md",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/checks/browser.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/checks/desktop-picker.png",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/checks/touch-route.png",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/Undertaking-Saved-Shifts-1d7fb4c5.zip",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/election.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/junction.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/lamps.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/pit.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/rents.json",
+    "acceptance/undertaking-exchange/visits/1d7fb4c5/journals/surplus.json"
+  ],
+  "observations": [
+    "All six controller-earned battery files were independently reproduced, cold-booted and exported. Desktop and emulated touch visits matched PyBoy previews and re-signed records. Three new next-shift saves matched the regular player. A second tab retained its original House and backup without storage events. Two damaged journals were refused."
+  ],
+  "limits": [
+    "Emulation and host evidence. Physical timing and power-off retention remain open."
+  ],
+  "visits_html_sha256": "5176a3fd8688bd320d3bca3d07de62f1e329fa2dbf2478235487d746fa754df7"
+}
