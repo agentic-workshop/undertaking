@@ -4,7 +4,7 @@ Choose the player before building. Both targets run an actual Game Boy Color ROM
 
 ## House campaign and Field Codex
 
-To run the [Reach campaign](../acceptance/undertaking-bell/release/f942cd2e/) on a local worker, start in the project root.
+To run the [Reach campaign](../acceptance/undertaking-survey/release/ce9aaf07/) on a local worker, start in the project root.
 
 ```sh
 cd site
@@ -17,11 +17,11 @@ Open the local URL Wrangler prints. Use the arrow keys to move, **Z** for A, **X
 
 Choose **Enter** at the title with **Z**. On a fresh deed press **X** to enable Quill’s tutorial, then **Z** to sign. With a saved House choose **New deed with tutorial**. The title screen and House Journal both offer **Read Codex**.
 
-After the first repair, press **X** in the mine and choose **Visit Saint Orra**. The Exchange’s **Street directory** helps you find a ward. To commission a railway, open the House desk with **Shift**, go to the regional map, select a station, choose **Plot a line** and select a second station. Check the price before signing.
+After the first repair, press **X** in the mine and choose **Visit Saint Orra**. The Exchange’s **Street directory** helps you find a ward. To commission a railway, open the House desk with **Shift**, go to the regional map, select a station, choose **Plot a line** and select a second station. Press **Right** on the petition to compare prices and follow a route. On an outlying city lot, choose **Plan approach** to see the next lease on the way to that address.
 
 **Moving an existing House.** Browser journals belong to one browser and origin. Reach has its own version 5 journal. To bring in a version 4 save, use **Export .sav** in the illustrated Codex edition first. Keep that backup. In Reach choose **Import .sav**, confirm **Load & restart** and resume the House. In the House books, press **Enter** for the Journal and choose **Save to cartridge**. Import alone leaves your saved House untouched.
 
-The [release pin](scripts/campaign_release.py) selects the committed cartridge. The build runs the offline [packer](../mine/house/pack.mjs) and checks both cartridge and finished HTML against [the reviewed kit](../acceptance/undertaking-bell/release/f942cd2e/checks/kit.json) before replacing the staged player. It needs no GBDK installation. A new pin requires matching release evidence.
+The [release pin](scripts/campaign_release.py) selects the committed cartridge. The build runs the offline [packer](../mine/house/pack.mjs) and checks both cartridge and finished HTML against [the reviewed kit](../acceptance/undertaking-survey/release/ce9aaf07/checks/kit.json) before replacing the staged player. It needs no GBDK installation. A new pin requires matching release evidence.
 
 This worker opens its own `/play.html` even when the shell normally tracks main. Wrangler may shorten that path to `/play`. The [local worker test](../acceptance/undertaking-campaign/site/browser.py) checks routing, Codex navigation and save transfers.
 

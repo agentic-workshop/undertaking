@@ -1,6 +1,6 @@
 # Saint Orra and the Reach
 
-[Get the current cartridge and player kit](../../acceptance/undertaking-bell/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
+[Get the current cartridge and player kit](../../acceptance/undertaking-survey/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
 
 Choose **Enter**. At **A new deed**, press **B** for **Tutorial On** and **A** to sign. With a saved House, choose **New deed with tutorial**. Mr Quill's forty lessons appear as you encounter the ideas. A or B closes a note. Start stops the tips. In the House Journal turn right and open **Tutorial** to resume or reread any of the notes.
 
@@ -22,6 +22,8 @@ In the House books, use **Up and Down** to select a line, **Left and Right** to 
 After the opening repair press **B** at the mine and choose **Visit Saint Orra**. The first ride for credit takes you only to the station quarter. The second opens the whole city. The Exchange at **F7** sits over the canal on every deed. Open its **Street directory** to put the cursor on any workshop or public office. A+B switches between the scrolling streets and the district plan.
 
 Take a workshop lease. Choose **Neighbourhood** there, or use the map to inspect an adjacent block in that ward. The quote includes the rival bid, cost and change in rent. A second shared side saves $3. Your second and fifth purchases each add one point of local support, up to five. An open workshop with three support gives one Council vote. A closed workshop or a ward without support stops paying its rents. Repair it or canvass there to resume.
+
+On an outlying lot with no shared side, choose **Plan approach**. The shortest chain stays in the ward, follows sides and avoids unbuildable ground. It may start across a ward boundary. **Mark next block** shows amber pins on the street. Press **A+B** for the plan. A diamond marks the goal and green traces your current frontage. On the survey, choose **Inspect** to see the first deed. Sign only if you want that purchase. Press B from the new title to see the remaining route at current prices.
 
 One block in each ward can run a service. The address determines the project. A night tram pays more once the home pit has a rail connection. A letterpress earns a fee for each standing batch. The bell watch defends your support. Move a service and the old address loses it. Each appointment costs $6 and one specified good.
 
@@ -56,6 +58,12 @@ The Reach stretches over **221 hexes**. Its 20 stations include the original thr
 
 Only stops connected to Saint Orra pay fares. Earn $1 each shift for every group of up to three such stops beyond the city. The first two independent circuits in that network add $1 apiece. Maximum fares are $9 per shift. A short cut may still be worth laying to free time, reduce freight charges or speed a standing delivery.
 
+### Compare lines before signing
+
+Press **Right** on a railway petition. The surveyors look for the cheapest single line joining the two networks. Ties go to fewer train changes. Where a service already exists, compare it to a direct train. On a line you own, see whether a detour would survive its removal.
+
+Choose **Trace on the atlas**. The light runs from the named departure to the next station. Use the D-pad to move between legs, **A+B** to switch scale and **B** to return. No shift passes. If you want the cheaper line, choose **Review link** and check the effects on fares and freight. Press **A** on the petition to sign or **B** to cancel.
+
 ## Run a siding
 
 Use **Balance sheet → Charter register** to find an enterprise, then visit it, file the survey and buy the charter. The right survives a lost connection. The train must be linked to Saint Orra for orders to run. Deliveries recur every three shifts on a direct line, every four with one change, and every five on longer routes.
@@ -82,7 +90,7 @@ Each family takes one shipment per six shifts. A new book opens on shifts 6, 12,
 | Invoice | The current asking price plus $12 direct, $8 with one change or $4 on a longer route. A charter at that stop adds $2. A working street service in the originating ward adds $4. |
 | Sponsor | The asking price less $6 and one support in the ward. You need an open workshop lease and room below five support. A rival can still oppose your gain during the shift. |
 
-Outside town the estimate follows the last delivered report. Check its date. In town compare the live prices before signing. The goods leave before standing orders load that shift. The mayor's commission remains a separate buyer. See [The Sixth Bell](../../acceptance/undertaking-bell/README.md#the-sixth-bell) to play the same offer both ways.
+Outside town the estimate follows the last delivered report. Check its date. In town compare the live prices before signing. The goods leave before standing orders load that shift. The mayor's commission remains a separate buyer. See [The Sixth Bell](../../acceptance/undertaking-survey/README.md#the-sixth-bell) to play the same offer both ways.
 
 ## Bring an old House forward
 

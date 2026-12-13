@@ -1,0 +1,634 @@
+{
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "junction": {
+    "new_lines": 1,
+    "loaded_sha256": "6a7bda1d2b297cc420a5353dec7c8f998c4f9925bcef7953805ee7fc836d33e1",
+    "replay": {
+      "frames": 698,
+      "min_sp": "0xdef6",
+      "sampled_stack_margin": 630,
+      "sampled_sprites": 15,
+      "sampled_sprites_per_line": 6,
+      "pages": [
+        "DESK",
+        "LINES",
+        "LINK",
+        "RESUME",
+        "TOWN",
+        "TRACE"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          308,
+          "select"
+        ],
+        [
+          333,
+          "up"
+        ],
+        [
+          341,
+          "up"
+        ],
+        [
+          349,
+          "up"
+        ],
+        [
+          357,
+          "up"
+        ],
+        [
+          365,
+          "a"
+        ],
+        [
+          391,
+          "right"
+        ],
+        [
+          427,
+          "right"
+        ],
+        [
+          451,
+          "a"
+        ],
+        [
+          482,
+          "right"
+        ],
+        [
+          511,
+          "a"
+        ],
+        [
+          564,
+          "right"
+        ],
+        [
+          580,
+          "right"
+        ],
+        [
+          597,
+          "b"
+        ],
+        [
+          633,
+          "down"
+        ],
+        [
+          641,
+          "a"
+        ],
+        [
+          669,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "ticket": {
+          "frame": 253,
+          "sha256": "1e3598fb212202d555368f7d614f7a5fcd5073077f604c82b3fa749c47d08b16",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 308,
+          "sha256": "830d752c8e63005f86a3bf22ae4391ec0be4e9a77d1b433109e4ed7fe94cb185",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 18,
+          "cash": 41,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 58
+        },
+        "comparison": {
+          "frame": 511,
+          "sha256": "39b4084f0dea31bcc462f90652879525b3e44184f2d5d36bfda1b2219eb2c872",
+          "page": "LINK",
+          "seed": "51A7",
+          "turn": 18,
+          "cash": 41,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 58,
+          "lines": [
+            "THE SURVEYORS",
+            "Shift 18  House $41",
+            "",
+            "From  G09   Saint Orra",
+            "To      I03   Coal Hospice",
+            "",
+            "Cheapest new link   $20",
+            "   G07   Dove Relay",
+            "   G09   Saint Orra",
+            "Direct  $35    Save  $15",
+            "",
+            "Changes   2   Sleeper   3 shifts",
+            "The sleeper caps travel at 3.",
+            "",
+            "Trace on the atlas",
+            "Review link   $20",
+            "Leave unsigned",
+            "L/R  2/2  Petition    B Back"
+          ],
+          "choices": [
+            [
+              101,
+              14
+            ],
+            [
+              63,
+              14
+            ],
+            [
+              80,
+              0
+            ]
+          ]
+        },
+        "hospice": {
+          "frame": 597,
+          "sha256": "6bfc409825444aec53a74c81db88c548e44cffcbcfb9f154f41024e6e18e0c09",
+          "page": "TRACE",
+          "seed": "51A7",
+          "turn": 18,
+          "cash": 41,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 58,
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "From  F03   Vein Abbey",
+            "To      I03   Coal Hospice",
+            "Leg 3/3    In service",
+            "D-pad Step   A+B Zoom   B Back"
+          ],
+          "choices": []
+        },
+        "petition": {
+          "frame": 669,
+          "sha256": "03ef87b242f44760913658d6a0da7ecbbe7f601a8a588cd7d1de33dffa389efa",
+          "page": "LINK",
+          "seed": "51A7",
+          "turn": 18,
+          "cash": 41,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 58,
+          "lines": [
+            "RAILWAY PETITION",
+            "Shift 18  House $41",
+            "",
+            "Between   Dove Relay   G07",
+            "and   Saint Orra   G09",
+            "Rail   2 hexes   $6",
+            "Stations  $10  Terrain  $4",
+            "New track   $20    1 shift",
+            "",
+            "Train   none to 1 shift",
+            "Orra stops   0 to 3",
+            "Fares per shift   $0 to $1",
+            "Restarts 1 freight order.",
+            "",
+            "Commission this line",
+            "Leave unsigned",
+            "",
+            "L/R  1/2  Routes    B Back"
+          ],
+          "choices": [
+            [
+              165,
+              14
+            ],
+            [
+              80,
+              0
+            ]
+          ]
+        },
+        "joined": {
+          "frame": 698,
+          "sha256": "32f04dbc8a43cf0c42efdd8f34dcdd97c1d28ab02d1708c9087b15db991f57f1",
+          "page": "LINK",
+          "seed": "51A7",
+          "turn": 19,
+          "cash": 22,
+          "where": 5,
+          "tick": 44,
+          "sold": 18,
+          "due": 58,
+          "lines": [
+            "THE SURVEYORS",
+            "Shift 19  House $22",
+            "",
+            "From  G09   Saint Orra",
+            "To      I03   Coal Hospice",
+            "",
+            "Existing route   $0",
+            "Via   G07   Dove Relay",
+            "Direct express   $35",
+            "One shift by express.",
+            "",
+            "Changes   2   Sleeper   3 shifts",
+            "The sleeper caps travel at 3.",
+            "",
+            "Trace on the atlas",
+            "",
+            "Leave unsigned",
+            "L/R  2/2  Petition    B Back"
+          ],
+          "choices": [
+            [
+              101,
+              255
+            ],
+            [
+              80,
+              0
+            ]
+          ]
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 7,
+          "median": 36,
+          "worst": 55
+        },
+        "cursor": {
+          "count": 10,
+          "median": 12.0,
+          "worst": 36
+        },
+        "action": {
+          "count": 2,
+          "median": 28.5,
+          "worst": 29
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 18,
+          "size": 1683,
+          "sha256": "ba72a0246aec38a537368383c27556a68dc8f64d7d9dcc31947ebe526ae01b1f"
+        }
+      ]
+    }
+  },
+  "lamps": {
+    "new_deeds": 3,
+    "loaded_sha256": "ace7340f756a375448b8f00029264f3f7c32f81075513cc30fac4ab93d245143",
+    "replay": {
+      "frames": 895,
+      "min_sp": "0xdedf",
+      "sampled_stack_margin": 607,
+      "sampled_sprites": 18,
+      "sampled_sprites_per_line": 7,
+      "pages": [
+        "APPROACH",
+        "BLOCK",
+        "CONFIRM",
+        "RESUME",
+        "TOWN"
+      ],
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          263,
+          "a"
+        ],
+        [
+          331,
+          "left"
+        ],
+        [
+          343,
+          "left"
+        ],
+        [
+          354,
+          "left"
+        ],
+        [
+          365,
+          "left"
+        ],
+        [
+          373,
+          "left"
+        ],
+        [
+          381,
+          "left"
+        ],
+        [
+          389,
+          "up"
+        ],
+        [
+          401,
+          "up"
+        ],
+        [
+          412,
+          "up"
+        ],
+        [
+          423,
+          "a"
+        ],
+        [
+          453,
+          "down"
+        ],
+        [
+          461,
+          "a"
+        ],
+        [
+          489,
+          "down"
+        ],
+        [
+          497,
+          "a"
+        ],
+        [
+          522,
+          "a"
+        ],
+        [
+          522,
+          "b"
+        ],
+        [
+          552,
+          "b"
+        ],
+        [
+          582,
+          "up"
+        ],
+        [
+          590,
+          "a"
+        ],
+        [
+          618,
+          "a"
+        ],
+        [
+          639,
+          "a"
+        ],
+        [
+          668,
+          "b"
+        ],
+        [
+          695,
+          "a"
+        ],
+        [
+          723,
+          "a"
+        ],
+        [
+          744,
+          "a"
+        ],
+        [
+          773,
+          "b"
+        ],
+        [
+          798,
+          "a"
+        ],
+        [
+          826,
+          "a"
+        ],
+        [
+          847,
+          "a"
+        ],
+        [
+          876,
+          "b"
+        ]
+      ],
+      "hold_frames": 4,
+      "actions": [],
+      "captures": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 331,
+          "sha256": "ada44f5e95effcc8242752c3cb5580d485f7bb415b25d1bac67e0c3c2c379743",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 61,
+          "where": 5,
+          "tick": 0,
+          "sold": 30,
+          "due": 52
+        },
+        "approach": {
+          "frame": 489,
+          "sha256": "1cc10fc2f3f4cbf5e456f4017148d217cb1059a3bcf8ffdea520ac821c7334f5",
+          "page": "APPROACH",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 61,
+          "where": 5,
+          "tick": 0,
+          "sold": 30,
+          "due": 52,
+          "lines": [
+            "APPROACH TO   C1",
+            "Glassworks",
+            "Shift 22  House $61",
+            "",
+            "Held edge   C4",
+            "3 blocks    3 shifts",
+            "C3 > C2 > C1",
+            "",
+            "",
+            "",
+            "First deed   C3",
+            "Ward rents   $2 to $4",
+            "Prices may change each shift.",
+            "",
+            "Inspect C3    $11",
+            "Mark next block   C3",
+            "Mark goal   C1",
+            "A Pick    B Back to lot"
+          ],
+          "choices": [
+            [
+              60,
+              28
+            ],
+            [
+              98,
+              28
+            ],
+            [
+              98,
+              26
+            ]
+          ]
+        },
+        "plan": {
+          "frame": 552,
+          "sha256": "84936aacbb5b27b7cb9bbde3fdf76404ca29fc67860bd069b30b027a21137d40",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 61,
+          "where": 5,
+          "tick": 0,
+          "sold": 30,
+          "due": 52,
+          "lines": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "C3   Harrow Avenue",
+            "Glassworks   Eberl",
+            "Survey to   C1    House $61",
+            "A Enter   B Back   A+B Streets"
+          ],
+          "choices": []
+        },
+        "owned": {
+          "frame": 895,
+          "sha256": "d03e8c990df50de306043d59598927ab79f4845be350319493d2d736ac78bd22",
+          "page": "APPROACH",
+          "seed": "51A7",
+          "turn": 25,
+          "cash": 51,
+          "where": 5,
+          "tick": 0,
+          "sold": 30,
+          "due": 52,
+          "lines": [
+            "APPROACH TO   C1",
+            "",
+            "Shift 25  House $51",
+            "",
+            "Goal held   C1",
+            "The House owns this block.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Mark goal   C1",
+            "A Pick    B Back to lot"
+          ],
+          "choices": [
+            [
+              98,
+              26
+            ]
+          ]
+        }
+      },
+      "timings": {
+        "navigate": {
+          "count": 18,
+          "median": 28.0,
+          "worst": 68
+        },
+        "cursor": {
+          "count": 12,
+          "median": 9.5,
+          "worst": 12
+        },
+        "overlay": {
+          "count": 1,
+          "median": 30,
+          "worst": 30
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 22,
+          "size": 2363,
+          "sha256": "6926f8c64c3802ed5bb35f6d6e2c7965c05d0dd6099060a181662ee888d4ab76"
+        }
+      ]
+    }
+  }
+}

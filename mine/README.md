@@ -1,6 +1,6 @@
 # UNDERTAKING
 
-**[Current Chromatic campaign · f942cd2e](../acceptance/undertaking-bell/README.md)** · [Download the reviewed ROM](../acceptance/undertaking-bell/release/f942cd2e/undertaking.gbc?raw=1) · [Campaign controls](campaign/README.md)
+**[Current Chromatic campaign · ce9aaf07](../acceptance/undertaking-survey/README.md)** · [Download the reviewed ROM](../acceptance/undertaking-survey/release/ce9aaf07/undertaking.gbc?raw=1) · [Campaign controls](campaign/README.md)
 
 ## Standalone mine and local preview
 

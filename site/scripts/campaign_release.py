@@ -1,5 +1,5 @@
 """Pinned House release shared by Sites staging and local worker checks."""
 from pathlib import Path
 
-ROM_SHA256 = "f942cd2e2f8b9bc1ce57214b8310af5ad5784f2843dc9be716b3b7777797801e"
-RELEASE = Path("acceptance/undertaking-bell/release") / ROM_SHA256[:8]
+ROM_SHA256 = "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68"
+RELEASE = Path("acceptance/undertaking-survey/release") / ROM_SHA256[:8]

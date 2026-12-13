@@ -70,6 +70,33 @@ def surveys(dest):
     print("PASS", captures, "survey captures, both shortcuts and all seven previous journals")
 
 
+def field_checks(dest):
+    worker = read(HERE / "worker/browser.json")
+    site = read(HERE / "site.json")
+    assert worker["rom_sha256"] == site["rom_sha256"] == ROM
+    assert worker["html_sha256"] == site["html_sha256"] == read(dest / "checks/kit.json")["files"]["Undertaking.html"]
+    assert not any(worker[k] for k in ("blocked", "errors", "external_requests"))
+    for branch, n in (("junction", 6), ("lamps", 5)):
+        assert worker[branch]["journal"] == digest(dest / "visits/journals" / (branch+".sav"))
+        assert len(worker[branch]["rgb555"]) == n
+    folder = HERE / "stress" / ROM[:8]
+    test = read(folder / "stress.json")
+    assert test["rom_sha256"] == ROM and test["symbols_sha256"] == digest(dest / "undertaking.noi")
+    assert pictures(folder, {"replay": test["run"]}) == 18
+    lot = test["auction"]
+    assert (lot["candidates"], lot["minimum"], lot["next_price"], lot["direct"]) == (100, 13, 16, 73)
+    assert sorted(test["route"]) == list(range(20))
+    assert sum(t["button"] == "a+b" for t in test["timings"]) == 76
+    film = HERE / "film" / ROM[:8]
+    proof = read(film / "colour-check.json")
+    manifest = film / "the-surveyors.json"
+    assert digest(manifest) == proof["manifest_sha256"]
+    assert proof["rom_sha256"] == read(manifest)["rom_sha256"] == ROM
+    assert proof["mp4_sha256"] == read(manifest)["mp4_sha256"] == digest(film / "the-surveyors.mp4")
+    assert proof["frames"] == 1428 and proof["max_frame_mae"] < 2
+    print("PASS local worker, 100 quotes, 76 changes of scale and walkthrough")
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, default=RELEASE)
@@ -90,6 +117,7 @@ def main():
         (args.out / "SHA256SUMS").write_text(sums(args.out))
     verify(args.out, args.sources, args.site, ROM, SUITES)
     surveys(args.out)
+    field_checks(args.out)
 
 
 if __name__ == "__main__":
