@@ -77,7 +77,8 @@ def check_replays(images, sections, afterwords):
 def check_reach(report, sections):
     """Match each new view back to a named, signed-off capture from this ROM."""
     chapters = {s["name"]: s["plates"] for s in sections}
-    topics = ["Survey to empire", "Saint Orra", "Railways", "Enterprises", "The Salt Line", "Field notes"]
+    topics = ["Survey to empire", "Saint Orra", "The Exchange", "Recovery & restart",
+              "Railways", "Enterprises", "The Salt Line", "Field notes"]
     plates = [p for title in topics for p in chapters.get(title, [])]
     shots = {(p["seed"], s["name"], s["frame"], s["shift"], s["image"])
              for p in plates for s in p["shots"] if "seed" not in s}
@@ -103,6 +104,17 @@ def check_reach(report, sections):
                     "restored", "canvass-discount", "first-seal", "votes", "awakening", "ending", "score"},
         "tutorial": {"guided-deed", "notes-index", "at-the-pit", "the-rider",
                      "note-deed", "note-lines", "note-town", "note-clash"},
+        # Both sides of a trade use receipt-0. A restart can also produce
+        # identical notes on several deeds. Verify the actual branch as well.
+        "counter": {"surplus/counter-0", "controls/maximum-sell", "surplus/quote-0",
+                    "surplus/receipt-0", "surplus/receipt-1", "surplus/receipt-2", "surplus-resume/ledger",
+                    "purchase/receipt-0", "purchase/refusal-0", "purchase/receipt-1", "purchase/refusal-1"},
+        "recovery": {"0BB0/terms", "0BB0/opposed", "0BB0/favour-spent",
+                     "8FFF/raid", "8FFF/closed", "8FFF/closed-remedy", "8FFF/repaired",
+                     "8FFF/no-support", "8FFF/stalled-lot", "8FFF/stalled-remedy", "8FFF/collecting"},
+        "restart": {"guided-same/pause-new-deed", "guided-same/confirm", "guided-same/again-note-deed",
+                    "stopped/new-deed", "guided-reroll/again-note-drill", "guided-reroll/note-rider",
+                    "guided-reroll/station-quarter", "guided-same/journal", "resume/ticket", "resume/restored"},
     }
     assert required.keys() & suites.keys() <= report["reviewed"].keys()
     verified, counts = set(), {}
@@ -136,8 +148,34 @@ def check_reach(report, sections):
             required[name].update({"express-ticket", "next-loads"} & runs["return"]["captures"].keys())
         elif name == "panorama":
             runs = {"": data["replay"]}
+        elif name == "counter":
+            tape = path.with_name("pad.json").read_bytes()
+            assert sha256(tape).hexdigest() == entry["pad_sha256"]
+            runs = json.loads(tape)
+            assert runs.keys() == data["tests"].keys()
+            for folder, run in runs.items():
+                assert run["journal_records"] == data["tests"][folder]["journal_records"]
+            lots, singles = (data["comparison"][k] for k in ("lots", "singles"))
+            assert lots["sold"] == singles["sold"] == [23, 16, 11]
+            assert lots["controls"] < singles["controls"]
+            assert all(str(run["controls"]) in chapters["The Exchange"][1]["caption"]
+                       for run in (lots, singles))
+            assert runs["surplus-resume"]["captures"]["ledger"]["cash"] == 439
+            assert runs["purchase"]["captures"]["refusal-1"]["cash"] == 4
+        elif name == "restart":
+            cases = data["cases"]
+            runs = {k: v["replay"] for k, v in cases.items()}
+            assert cases["guided-same"]["flags"] == cases["resume"]["flags"]
+            assert cases["guided-reroll"]["seed_after"] != cases["guided-reroll"]["seed_before"]
+            assert not cases["stopped"]["flags_after"][0]
         else:
             runs = {run["name"]: run for run in data["boots"]}
+        if name == "recovery":
+            votes = runs["0BB0"]["captures"]
+            assert [votes[k]["support"] for k in ("terms", "opposed", "favour-spent")] == [1, 1, 3]
+            raid = runs["8FFF"]["captures"]
+            assert raid["repaired"]["expenses"] - raid["closed"]["expenses"] == 7
+            assert raid["no-support"]["support"] == 0 and raid["collecting"]["support"] == 1
         if name == "streets" and "privilege" in runs:
             required[name].update({"earned-street", "earned-plan", "benefits", "withdrawn-plan"})
         if name == "capital":
@@ -154,7 +192,7 @@ def check_reach(report, sections):
                     continue
                 assert item["sha256"] == meta["sha256"]
                 verified.add((meta["seed"], key, meta["frame"], meta["turn"], item["image"]))
-                used.add(key)
+                used.add(f"{folder}/{key}" if name in {"counter", "recovery", "restart"} else key)
         assert required[name] <= used, (name, required[name] - used)
         counts[name] = len(used)
     assert shots == verified
@@ -310,6 +348,22 @@ def exercise(page, html, images, sections, afterwords):
         page.screenshot(path=OUT / "album-search.png")
     page.locator("#dismiss").click()
     assert not dialog.is_visible()
+    # Find a particular view directly by keyboard, including the mixed-seed
+    # chapter. A reader must be able to tell which comparison is on screen.
+    for chapter, title, words, label in (
+            ("The Exchange", "Three lots, fifty measures", "fifty measures ichor", "Ichor"),
+            ("Recovery & restart", "A vote for the Glassworks", "0BB0 rival", "Rival"),
+            ("Recovery & restart", "Starting over", "starting over tips off", "Tips off")):
+        if not any(p["title"] == title for p in groups.get(chapter, [])):
+            continue
+        press("/")
+        query.fill(words)
+        assert matches.count() == 1
+        press("Enter")
+        assert header.inner_text() == title
+        assert page.locator("#section").inner_text().lower() == chapter.lower()
+        assert page.locator('.choices [aria-pressed="true"]').inner_text() == label
+        assert screen.get_attribute("alt") == f"{title} · {label} game screenshot"
     if "Enterprises" in groups:
         press("/")
         query.fill("Linden Baths")

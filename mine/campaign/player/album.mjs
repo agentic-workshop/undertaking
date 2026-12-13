@@ -1,4 +1,4 @@
-// ONO-069, ONO-117. Pack saved emulator frames without a running emulator or network.
+// ONO-069, ONO-117, ONO-122. Pack saved emulator frames without a running emulator or network.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -495,7 +495,7 @@ if (country.length) sections.push({ name: 'Wild country', plates: country });
 const edition = existsSync(join(root, 'undertaking.gbc'))
   ? sha(readFileSync(join(root, 'undertaking.gbc'))) : manifest.rom_sha256;
 const reviewed = {};
-function survey(name, file, locate = (run, folder) => run.boots.find(b => b.name === folder)) {
+function survey(name, file, locate = (run, folder) => run.boots.find(b => b.name === folder), padFile) {
   const listed = manifest.suites?.[name];
   const path = listed ? join(tests, listed.report) : join(tests, name, file);
   if (!listed && !existsSync(path)) return;
@@ -507,12 +507,20 @@ function survey(name, file, locate = (run, folder) => run.boots.find(b => b.name
       || (listed && (sha(raw) !== listed.sha256 || data.rom_sha256 !== manifest.rom_sha256)))
     throw Error('Check the playtest report at ' + path);
   reviewed[name] = { report:relative(root, path), sha256:sha(raw), rom_sha256:data.rom_sha256 };
+  // The Exchange writes the pad traces and their native frame hashes
+  // alongside its shorter comparison of orders on the same saved shift.
+  let runs = data;
+  if (padFile) {
+    const tape = readFileSync(join(dirname(path), padFile));
+    reviewed[name].pad_sha256 = sha(tape);
+    runs = JSON.parse(tape);
+  }
   const plates = [];
   function scene(title, caption, views, secret = false) {
     let seed;
     const shots = Object.entries(views).map(([label, address]) => {
       const [folder, key] = address.includes('/') ? address.split('/') : ['', address];
-      const meta = locate(data, folder)?.captures?.[key];
+      const meta = locate(runs, folder)?.captures?.[key];
       if (!meta?.sha256 || !meta.frame || !meta.seed || (seed && seed !== meta.seed)
           || (!secret && ['WOKE', 'CLASH', 'END', 'SCORE'].includes(meta.page)))
         throw Error('Unverified album frame ' + name + '/' + address);
@@ -574,6 +582,41 @@ const panorama = survey('panorama', 'panorama.json', data => data.replay);
 if (panorama) {
   panorama.scene('Over Veil Bridge', 'Follow the mint outline east from the Glassworks at C4. It crosses the canal at C6, where the House has taken a bridge in the next ward. The star marks its privilege at the Council.',
     { Arrival:'plan', Council:'privilege', Bridge:'bridge', Plan:'bridge-plan' });
+}
+
+const counter = survey('counter', 'counter.json', (runs, folder) => runs[folder], 'pad.json');
+if (counter) {
+  const add = counter.scene;
+  const { lots, singles } = counter.data.comparison;
+  add('How much Cinder?', 'The House holds 28 Cinder. On Sell one, Left quotes all 28. Right starts at one. The clerk offers $138 for 23.',
+    { Counter:'surplus/counter-0', 'All 28':'controls/maximum-sell', 'Keep five':'surplus/quote-0' })
+    .prompt = 'Use Left or Right for ones and Up or Down for tens. A signs the lot. B cancels.';
+  add('Three lots, fifty measures', 'Three sales take ' + lots.controls + ' button presses. Selling the same goods one by one takes ' + singles.controls + '. Both leave $439 in the ledger at shift 64.',
+    { Cinder:'surplus/receipt-0', Salt:'surplus/receipt-1', Ichor:'surplus/receipt-2', Ledger:'surplus-resume/ledger' });
+  add('Two refused orders', 'Spend the original $116 another way. Buying eight Cinder empties the shelf. Eight Salt leave the House $4. A ninth costs $6.',
+    { Cinder:'purchase/receipt-0', 'Sold out':'purchase/refusal-0', Salt:'purchase/receipt-1', 'Short $2':'purchase/refusal-1' });
+}
+
+const recovery = survey('recovery', 'recovery.json');
+if (recovery) {
+  const add = recovery.scene;
+  add('A vote for the Glassworks', 'Morel undoes a $12 canvass in the same shift. Spending one point of leverage raises support from one to three and wins the ward vote.',
+    { Terms:'0BB0/terms', Rival:'0BB0/opposed', Favour:'0BB0/favour-spent' });
+  add('A raid at D4', 'A raid shuts the Glassworks. Choose Restore service and pay $7. The ward earns $1 a shift again.',
+    { Raid:'8FFF/raid', District:'8FFF/closed', Repair:'8FFF/closed-remedy', Rent:'8FFF/repaired' });
+  add('The stalled lot at D5', 'One shift later the workshop stays open but support falls to zero. Follow the lot at D5 back to the workshop. A $10 canvass restores the rent.',
+    { Map:'8FFF/no-support', Lot:'8FFF/stalled-lot', Canvass:'8FFF/stalled-remedy', Rent:'8FFF/collecting' });
+}
+
+const restart = survey('restart', 'restart.json', (data, folder) => data.cases[folder].replay);
+if (restart) {
+  const add = restart.scene;
+  add('Starting over', 'Choose New deed in the paused mine. At the warning, B backs out and A confirms. On a guided deed Quill introduces himself again. Otherwise Inez speaks first.',
+    { Pause:'guided-same/pause-new-deed', Warning:'guided-same/confirm', 'Tips on':'guided-same/again-note-deed', 'Tips off':'stopped/new-deed' });
+  add('A different pit', 'Change the seed and stay at the pit. Quill shows where to find the drill. Ride to Saint Orra and he explains why news from the pit takes time.',
+    { Drill:'guided-reroll/again-note-drill', Rider:'guided-reroll/note-rider', Station:'guided-reroll/station-quarter' });
+  add('Back at Nine Bells', 'Save after the repair and choose Resume the House. The pit still has $40 in its till. Quill remembers the seven notes already read.',
+    { Journal:'guided-same/journal', Resume:'resume/ticket', Pit:'resume/restored' });
 }
 
 const railway = survey('rail', 'commission.json');
@@ -707,6 +750,8 @@ const surveyTrail = [
 sections.unshift(...[
   { name:'Survey to empire', plates:surveyTrail },
   { name:'Saint Orra', plates:[...(city?.plates || []), ...(panorama?.plates || [])] },
+  { name:'The Exchange', plates:counter?.plates },
+  { name:'Recovery & restart', plates:[...(recovery?.plates || []), ...(restart?.plates || [])] },
   { name:'Railways', plates:[...(railway?.plates || []), ...(allLines?.plates || [])] },
   { name:'Enterprises', plates:enterprises?.plates },
   { name:'The Salt Line', plates:capital?.plates },
