@@ -1,6 +1,6 @@
 # Saint Orra and the Reach
 
-[Get the current cartridge and player kit](../../acceptance/undertaking-exchange/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
+[Get the current cartridge and player kit](../../acceptance/undertaking-bell/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
 
 Choose **Enter**. At **A new deed**, press **B** for **Tutorial On** and **A** to sign. With a saved House, choose **New deed with tutorial**. Mr Quill's forty lessons appear as you encounter the ideas. A or B closes a note. Start stops the tips. In the House Journal turn right and open **Tutorial** to resume or reread any of the notes.
 
@@ -71,11 +71,24 @@ Taking a spa or observatory charter leaves sales off until you sign a separate o
 
 On **51A7** plot a line from Saint Orra (**G09**) to White Stair (**K14**). The $47 express cuts the road trip from four shifts to one. Ride out and sign the $20 charter. Your first survey brings a Salt sample. The line supplies more as you play. [Follow the full campaign](../../acceptance/undertaking-reach/campaign/README.md) for an example that reaches an ending.
 
+## Ship on the Night Mail
+
+At Saint Orra, open **Exchange → Commission → House tenders by rail**. From anywhere, use **House desk → Railway ledger → House tenders**. The left page lists today's offers. Right shows where the families will want their goods after the sixth bell. A previews an offer. Press Right on the offer for the rules and the current alternative cost of canvassing. B returns to that family in the same book.
+
+Each family takes one shipment per six shifts. A new book opens on shifts 6, 12, 18 and so on. The families rotate through twelve outer stations. You need a railway connection to Saint Orra and one piece in the House warehouse. You can buy it, make it, or use the output of a standing order. Choose the destination to check its direct line price, then decide whether to sign the survey. Building a line and loading a shipment each take one shift. The menu clock stays still while you compare routes.
+
+| Order | What you receive |
+| --- | --- |
+| Invoice | The current asking price plus $12 direct, $8 with one change or $4 on a longer route. A charter at that stop adds $2. A working street service in the originating ward adds $4. |
+| Sponsor | The asking price less $6 and one support in the ward. You need an open workshop lease and room below five support. A rival can still oppose your gain during the shift. |
+
+Outside town the estimate follows the last delivered report. Check its date. In town compare the live prices before signing. The goods leave before standing orders load that shift. The mayor's commission remains a separate buyer. See [The Sixth Bell](../../acceptance/undertaking-bell/README.md#the-sixth-bell) to play the same offer both ways.
+
 ## Bring an old House forward
 
 The primary ROM uses two alternating records in 8 KiB of cartridge RAM. Keep a separate copy of the old save before changing the game. A version 4 journal from the illustrated Codex edition can be resumed directly. The original holdings keep their addresses inside the new chart. Existing Houses start with no rail, outlying charters or street extensions. Save again to write version 5 to the other slot.
 
-The offline player has its own storage for this edition. Use **Export .sav** in the old player and **Import .sav** in the new one. Resume, check the shift, then save in the Journal. Keep the old file if you plan to run the previous ROM. The alternate volatile cartridge keeps a temporary bookmark only while powered.
+Version 5 Exchange journals also resume here, including their tracks and concessions. Keep your original if you plan to go back. The earlier game cannot renew a signed family offer. The offline player keeps a browser journal. Use **Export .sav** in the old player and **Import .sav** in the new one. Resume, check the shift, then save in the Journal. Keep the old file if you plan to run the previous ROM. The alternate volatile cartridge keeps a temporary bookmark only while powered.
 
 ## Finding an answer
 

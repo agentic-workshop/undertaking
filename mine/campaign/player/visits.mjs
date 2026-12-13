@@ -7,7 +7,8 @@ import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
 
-const {values:{build,visits,output}}=parseArgs({options:{
+const {values:{build,visits,output,freight}}=parseArgs({options:{
+  freight:{type:'boolean',default:false},
   build:{type:'string',default:'build/campaign'},visits:{type:'string'},output:{type:'string'}
 }});
 assert(visits && output, 'Specify --visits DIR and --output FILE');
@@ -59,6 +60,14 @@ const scenes=[
 const tasks={lamps:'Canvass at C4 for $10.',junction:'Sign the $20 link.',
   rents:'Canvass at D5 for $10.',pit:'Sink the shaft for $9.',
   surplus:'Sell 23 sacks for $138.',election:'Stand for Lord Provost.'};
+if(freight){
+  scenes.unshift(['freight','The sixth bell',[
+    'Two panes. One night train.',
+    'Take $36 or back the ward',
+    'for $12 and one supporter.'
+  ]]);
+  tasks.freight='Sponsor the Glassworks.';
+}
 const entries=scenes.map(([slug,title,lines])=>{
   const load=ext=>readFileSync(join(visits,slug+'.'+ext));
   const meta=JSON.parse(load('json')), png=load('png'), sav=load('sav');

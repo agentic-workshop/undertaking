@@ -109,6 +109,8 @@ def package(build, dest):
         assert offline["rom_sha256"] == campaign["rom_sha256"] and offline["html_sha256"] == digest(html)
         assert offline["reach_replays"]["identical_frame"] and not offline["page_errors"] and not offline["external_requests"]
         edition = "undertaking-exchange" if "counter" in campaign["suites"] else "undertaking-reach"
+        if "tenders" in campaign["suites"]:
+            edition = "undertaking-bell"
         guide = ROOT / "acceptance" / edition / "START-HERE.txt"
         files["START-HERE.txt"] = guide.read_bytes().replace(b"@release@", release.encode("ascii"))
     else:

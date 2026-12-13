@@ -43,12 +43,16 @@ def stock(browser, primary, report, meta, source):
         shots = page.evaluate("r => replay(r,r.frames,true)", dict(run, captures=captures))
         assert save_bytes(page) == source
         changed = None
-        if meta["slug"] in ("lamps", "junction", "rents"):
+        if meta["slug"] in ("lamps", "junction", "rents", "freight"):
             key(page, "Enter", 52)
             key(page, "z", 200)
             changed = save_bytes(page)
-            assert changed[:4096] == source[:4096]
-            validate_slot(changed, 1, meta["turn"] + 1, 5)
+            if meta["slug"] == "freight":
+                assert changed[4096:] == source[4096:]
+                validate_slot(changed, 0, meta["turn"] + 1, 5)
+            else:
+                assert changed[:4096] == source[:4096]
+                validate_slot(changed, 1, meta["turn"] + 1, 5)
         return {v["frame"]: lcd(b64decode(shots[k])) for k, v in captures.items()}, changed
 
 
@@ -79,6 +83,7 @@ def press(page, button, touch):
 
 
 def browse(page, slug, touch, visits, out):
+    scenes = tuple(visits)
     def step(button):
         press(page, button, touch)
         # Observe both the down edge and the following neutral poll.
@@ -86,21 +91,21 @@ def browse(page, slug, touch, visits, out):
 
     def check(index):
         text = page.locator("canvas").get_attribute("aria-label")
-        meta = visits[SCENES[index % len(SCENES)]]
+        meta = visits[scenes[index % len(scenes)]]
         assert f"Shift {meta['turn']} House ${meta['cash']}" in text, text
         assert page.locator("[aria-live=polite]").first.text_content() == text
         return text
 
-    index = SCENES.index(slug)
+    index = scenes.index(slug)
     check(0)
     if index == 0:
         # Traverse the complete ring in both directions, including wraparound.
         for direction, delta in (("right", 1), ("left", -1)):
-            for i in range(1, len(SCENES) + 1):
+            for i in range(1, len(scenes) + 1):
                 step(direction)
                 check(delta * i)
     elif touch:
-        for i in range(1, len(SCENES) - index + 1):
+        for i in range(1, len(scenes) - index + 1):
             step("left")
             check(-i)
     else:
@@ -212,6 +217,7 @@ def rejected(ctx, html, source, touch, report):
 
 
 def check(args):
+    scenes = ("freight",) + SCENES if args.freight else SCENES
     html = args.player.read_bytes().decode()
     primary = (args.build / "Undertaking.html").read_bytes().decode()
     rom = (args.build / "undertaking.gbc").read_bytes()
@@ -225,7 +231,7 @@ def check(args):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium)
         report["chromium"] = browser.version
-        for slug in SCENES:
+        for slug in scenes:
             m = meta[slug] = json.loads((args.visits / f"{slug}.json").read_bytes())
             data = sources[slug] = (args.visits / f"{slug}.sav").read_bytes()
             png = (args.visits / f"{slug}.png").read_bytes()
@@ -249,7 +255,7 @@ def check(args):
                 assert save_bytes(witness) == sources["pit"]
                 for slug, m in meta.items():
                     page = open_visits(ctx, html, report)
-                    if slug == "lamps" and not touch:
+                    if slug == scenes[0] and not touch:
                         report["scales"] = sizes(page)
                         page.set_viewport_size({"width": w, "height": h})
                     browse(page, slug, touch, meta, args.out)
@@ -260,7 +266,7 @@ def check(args):
                     assert witness.evaluate("writes") == []
                     print("PASS", slug, w, h, flush=True)
 
-                rejected(ctx, html, sources["lamps"], touch, report)
+                rejected(ctx, html, sources[scenes[0]], touch, report)
                 witness.bring_to_front()
                 witness.locator("#files").click()
                 assert export(witness) == sources["pit"]
@@ -280,6 +286,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     for name in ("player", "visits", "out"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--freight", action="store_true", help="Check the seven-shift Sixth Bell edition")
     parser.add_argument("--build", type=Path, default=BUILD)
     parser.add_argument("--chromium", default=which("chromium"))
     check(parser.parse_args())
