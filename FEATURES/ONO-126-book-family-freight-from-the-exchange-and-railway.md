@@ -1,6 +1,6 @@
 # ONO-126 Book family freight from the Exchange and railway
 
-Status: in_progress
+Status: completed
 Priority: P1
 Program: project-ono-sendai
 Pillar: undertaking-campaign
@@ -51,4 +51,4 @@ Exercise model invariants or real button paths. Attach build-specific results un
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-bell/ONO-126.json
