@@ -77,7 +77,7 @@ def check_replays(images, sections, afterwords):
 def check_reach(report, sections):
     """Match each new view back to a named, signed-off capture from this ROM."""
     chapters = {s["name"]: s["plates"] for s in sections}
-    topics = ["Survey to empire", "Saint Orra", "The Sixth Bell", "The Exchange", "Recovery & restart",
+    topics = ["Survey to empire", "The Surveyors", "Saint Orra", "The Sixth Bell", "The Exchange", "Recovery & restart",
               "Railways", "Enterprises", "The Salt Line", "Field notes"]
     plates = [p for title in topics for p in chapters.get(title, [])]
     shots = {(p["seed"], s["name"], s["frame"], s["shift"], s["image"])
@@ -94,6 +94,14 @@ def check_reach(report, sections):
     manifest = OUT / "qualification.json"
     suites = json.loads(manifest.read_text())["suites"] if manifest.exists() else {}
     required = {
+        "route": {"bridge/express", "bridge/compare", "bridge/proposed-first", "bridge/proposed-zoom",
+                     "bridge/proposed-second", "bridge/proposed-third", "bridge/proposed-last", "bridge/offer",
+                     "bridge/connected", "bridge/timetable", "loop/through", "loop/refused",
+                     "loop/lift", "loop/diversion", "loop/alternate-first", "loop/survives"},
+        "approach": {"route/canal", "route/corner", "route/destination", "route/plan-3",
+                     "route/mark-C3", "route/ribbon-C3", "route/mark-C1", "route/ribbon-C1",
+                     "route/C3-quote", "route/plan-2", "route/C2-quote", "route/C2-signed",
+                     "route/plan-1", "route/C1-signed", "route/arrived", "reload/restored-goal"},
         "tenders": {"setup/now", "setup/next", "setup/preview", "setup/atlas", "setup/empty",
                     "setup/stock", "setup/terms", "invoice/offer", "invoice/confirm", "invoice/receipt",
                     "sponsor/confirm", "sponsor/receipt", "reload/still-spent", "reload/petition",
@@ -152,6 +160,16 @@ def check_reach(report, sections):
             required[name].update({"express-ticket", "next-loads"} & runs["return"]["captures"].keys())
         elif name == "panorama":
             runs = {"": data["replay"]}
+        elif name in {"route", "approach"}:
+            runs = {k: v["replay"] for k, v in data.items() if isinstance(v, dict) and "replay" in v}
+            if name == "route":
+                assert data["route"] == [5, 4, 10, 8]
+                assert data["loop"]["after"]["edges"] == [14, 49, 53]
+                assert data["bridge"]["saved_sha256"] == data["loop"]["loaded_sha256"]
+            else:
+                assert [p["cost"] for p in data["route"]["purchases"]] == [11, 9, 11]
+                assert data["route"]["saved"]["support"][0] == 3
+                assert data["route"]["saved_sha256"] == data["reload"]["loaded_sha256"]
         elif name == "tenders":
             runs = {k: v["replay"] for k, v in data.items() if isinstance(v, dict) and "replay" in v}
             assert [data[k]["quoted"] for k in ("invoice", "sponsor", "reload")] == [36, 12, 43]
@@ -201,7 +219,7 @@ def check_reach(report, sections):
                     continue
                 assert item["sha256"] == meta["sha256"]
                 verified.add((meta["seed"], key, meta["frame"], meta["turn"], item["image"]))
-                used.add(f"{folder}/{key}" if name in {"counter", "recovery", "restart", "tenders"} else key)
+                used.add(f"{folder}/{key}" if name in {"counter", "recovery", "restart", "tenders", "route", "approach"} else key)
         assert required[name] <= used, (name, required[name] - used)
         counts[name] = len(used)
     assert shots == verified

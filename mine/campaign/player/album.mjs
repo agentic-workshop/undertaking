@@ -597,6 +597,32 @@ if (counter) {
     { Cinder:'purchase/receipt-0', 'Sold out':'purchase/refusal-0', Salt:'purchase/receipt-1', 'Short $2':'purchase/refusal-1' });
 }
 
+const routesByRail = survey('route', 'route.json', (runs, folder) => runs[folder].replay);
+if (routesByRail) {
+  const add = routesByRail.scene;
+  add('The missing link', 'Coal Hospice has no train to Saint Orra. Press Right on the $35 petition. The surveyor has found a $20 link to Dove Relay that uses two lines already in your hands.',
+    { Direct:'bridge/express', Compare:'bridge/compare', Plan:'bridge/proposed-first', Close:'bridge/proposed-zoom' });
+  add('Two changes in the night', 'Follow the light with the D-pad. Change at Dove Relay and Vein Abbey. The last train reaches Coal Hospice on the third shift. B returns to the unsigned estimate.',
+    { Relay:'bridge/proposed-second', Abbey:'bridge/proposed-third', Hospice:'bridge/proposed-last', Terms:'bridge/offer' });
+  add('The price of speed', 'The $20 link opens the branch. The line pays fares and brings Cinder into town. After reopening the journal, the House is $13 short of an express.',
+    { Open:'bridge/connected', Ledger:'bridge/timetable', Express:'loop/through', Refused:'loop/refused' });
+  add('Salvage the express', 'Two shifts at the quay paid for a direct train. If we sell it for scrap, will the branch still run? Look for the detour before signing the salvage order.',
+    { Scrap:'loop/lift', Detour:'loop/diversion', Leg:'loop/alternate-first', After:'loop/survives' });
+}
+
+const approaches = survey('approach', 'approach.json', (runs, folder) => runs[folder].replay);
+if (approaches) {
+  const add = approaches.scene;
+  add('The end of Harrow Avenue', 'A canal interrupts the street. A diagonal corner cannot carry a claim either. At C1 the steward offers D4, but Plan approach works backwards from the land you want.',
+    { Canal:'route/canal', Corner:'route/corner', Goal:'route/destination', Survey:'route/plan-3' });
+  add('Three brass pins', 'Trace C4 to C1. Amber pins mark the next deeds. The diamond marks the destination. Press A+B for a plan and compare it to the green boundary of your estate.',
+    { Street:'route/mark-C3', Plan:'route/ribbon-C3', Diamond:'route/mark-C1', Edge:'route/ribbon-C1' });
+  add('Buy the middle block', 'The first purchase doubles rents to $4. C2 brings no more rent this shift. It buys a shared edge with the final property.',
+    { First:'route/C3-quote', Next:'route/plan-2', Price:'route/C2-quote', Signed:'route/C2-signed' });
+  add('A new voice in Glassworks', 'The last $11 deed raises rents to $5 and wins a third supporter. Three shifts later, the House owns the far end of the avenue. Reopen the journal to see the title.',
+    { Final:'route/plan-1', Deed:'route/C1-signed', Held:'route/arrived', Restored:'reload/restored-goal' });
+}
+
 const tenders = survey('tenders', 'tenders.json', (runs, folder) => runs[folder].replay);
 if (tenders) {
   const add = tenders.scene;
@@ -762,6 +788,7 @@ const surveyTrail = [
 ].filter(Boolean);
 sections.unshift(...[
   { name:'Survey to empire', plates:surveyTrail },
+  { name:'The Surveyors', plates:[...(routesByRail?.plates || []), ...(approaches?.plates || [])] },
   { name:'Saint Orra', plates:[...(city?.plates || []), ...(panorama?.plates || [])] },
   { name:'The Sixth Bell', plates:tenders?.plates },
   { name:'The Exchange', plates:counter?.plates },
@@ -775,6 +802,7 @@ const start = name => pick(routes[0].plates, name);
 const highlights = [
   start('title'), start('inez'), ...orientation, start('saint-orra'), start('creditor'), pick(lenses,'headframe'),
   from(atlas,'world-overview'), from(city,'one-door-plan'), from(railway,'whole-system'),
+  routesByRail?.plates[0], approaches?.plates[1],
   from(city,'earned-street'), from(enterprises,'lacuna-map'), from(guide,'note-lines'),
   from(capital, 'white-stair-line'), tenders?.plates[2],
   pick(switches,'sky-before'), pick(lenses,'aurora-noon-3x'), pick(lenses,'loaded-cart-3x') || pick(lenses,'loaded-cart'), pick(descent,'deep'), pick(descent,'counterfire'), pick(descent,'gem-crane'), start('house'),
