@@ -24,6 +24,10 @@ ATLAS_TEST := ../acceptance/undertaking-reach/atlas/atlas_test.c
 $(COUT)/atlas-test: $(ATLAS_TEST) campaign/atlas.c campaign/atlas_plates.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk $(COUT)/atlas_ink.inc campaign/atlas.h campaign/cityscape.h
 	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) $(ATLAS_TEST) campaign/atlas.c campaign/atlas_plates.c $(C_HOST) -o "$@"
 
+$(COUT)/lots-test: campaign/lots_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/socket.h
+	@mkdir -p $(@D)
+	$(HOST_CC) $(C_TEST_FLAGS) campaign/lots_test.c $(C_HOST) -o "$@"
+
 $(COUT)/privileges-test: campaign/privileges_test.c $(C_HOST) $(C_HEADERS) $(C_TRACK) campaign/quality.mk campaign/type.h campaign/socket.h
 	@mkdir -p $(@D)
 	$(HOST_CC) $(C_TEST_FLAGS) campaign/privileges_test.c $(C_HOST) -o "$@"
@@ -31,12 +35,13 @@ $(COUT)/privileges-test: campaign/privileges_test.c $(C_HOST) $(C_HEADERS) $(C_T
 $(COUT)/reach-test: campaign/reach_test.c campaign/range.c $(C_HOST) $(C_HEADERS) $(COUT)/face.h $(C_TRACK) campaign/quality.mk campaign/type.h
 	$(HOST_CC) $(C_TEST_FLAGS) -I$(COUT) campaign/reach_test.c campaign/range.c $(C_HOST) -o "$@"
 
-campaign-host: $(COUT)/atlas-test $(COUT)/privileges-test $(COUT)/rail-test $(COUT)/reach-test $(COUT)/streets-test $(COUT)/test $(COUT)/layout $(COUT)/journal-test $(COUT)/balance $(COUT)/settlement-test
+campaign-host: $(COUT)/lots-test $(COUT)/atlas-test $(COUT)/privileges-test $(COUT)/rail-test $(COUT)/reach-test $(COUT)/streets-test $(COUT)/test $(COUT)/layout $(COUT)/journal-test $(COUT)/balance $(COUT)/settlement-test
 	$(COUT)/test
 	$(COUT)/layout
 	$(COUT)/journal-test
 	$(COUT)/streets-test
 	$(COUT)/privileges-test
+	$(COUT)/lots-test
 	$(COUT)/atlas-test
 	$(COUT)/rail-test --all
 	$(COUT)/reach-test

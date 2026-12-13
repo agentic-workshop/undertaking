@@ -32,7 +32,8 @@ static void measure_page(uint8_t page,uint8_t ref,uint8_t leaf)
         ++errors;
     }
     assert(U.choices<=12u);
-    assert(U.choices || page==PG_WORLD || page==PG_TOWN || page==PG_RECIPES);
+    assert(U.choices || page==PG_WORLD || page==PG_TOWN || page==PG_RECIPES ||
+           (page==PG_GOOD && U.mark));
     assert(U.leaves && U.leaves<=9 && U.leaf==leaf && leaf<U.leaves);
     if (U.leaves>1) {
         assert(U.line[17][5]=='1'+leaf && U.line[17][7]=='0'+U.leaves);
@@ -231,6 +232,92 @@ static void walk(uint16_t seed,uint8_t state)
     }
 }
 
+/* Exercise the same controller dispatch and full proportional face as the
+ * handheld. Modal tickets never expose a selectable row under the cursor. */
+static void counter_cards(void)
+{
+    unsigned first=cards;
+    for (uint8_t ware=0;ware<GOODS;++ware) {
+        for (uint8_t sell=0;sell<=1;++sell) {
+            for (uint8_t n=1;n<=99u;++n) {
+                campaign_start(0x51a7);
+                R.ready=1;
+                R.where=CITY;
+                R.turn=65535u;
+                R.heat=18;
+                R.price[ware]=255;
+                R.inventory[ware]=sell ? 99 : 0;
+                R.supply[ware]=sell ? 0 : 99;
+                R.cash=sell ? 40000u : 65535u;
+                U.mark=0;
+                card(PG_GOOD,ware);
+                U.cursor=sell;
+                page_key(UI_LEFT);
+                assert(U.mark==99 && campaign_lot_limit(U.code,ware)==99);
+                for (uint8_t j=n;j<99u;++j) page_key(UI_LEFT);
+                assert(U.mark==n);
+                measure_page(PG_GOOD,ware,0);
+                assert(!U.choices);
+                page_key(UI_A|UI_B);
+                assert(!U.mark && U.cursor==sell && R.inventory[ware]==(sell ? 99u : 0u));
+                measure_page(PG_GOOD,ware,0);
+                page_key(UI_RIGHT);
+                for (uint8_t j=1;j<n;++j) page_key(UI_RIGHT);
+                assert(U.mark==n);
+                page_key(UI_A);
+                assert(U.mark==128u+n && R.turn==65535u);
+                measure_page(PG_GOOD,ware,0);
+                assert(!U.choices);
+                uint16_t paid=R.cash;
+                page_key(UI_A); page_key(UI_DOWN); page_key(UI_SELECT); page_key(UI_START);
+                assert(U.page==PG_GOOD && U.mark==128u+n && R.cash==paid);
+                page_key(UI_B);
+                assert(!U.mark && U.cursor==sell);
+                if (n==99u) {
+                    measure_page(PG_GOOD,ware,0);
+                    page_key(UI_A);
+                    assert(U.mark==128 && U.result==(sell ? NEED_GOODS : NO_STOCK));
+                    measure_page(PG_GOOD,ware,0);
+                    for (unsigned i=0;i<16;++i) page_key(UI_A);
+                    assert(U.mark==128 && U.page==PG_GOOD && R.cash==paid && R.turn==65535u);
+                    page_key(UI_B);
+                }
+            }
+            U.code=sell ? ACT_SELL_GOOD : ACT_BUY_GOOD;
+            U.mark=128;
+            for (uint8_t why=SHORT_CASH;why<=RISK;++why) {
+                U.result=why;
+                measure_page(PG_GOOD,ware,0);
+            }
+        }
+    }
+    U.mark=0;
+    /* A patron can take the entire vote on the very shift it is bought.
+     * Both zero and non-zero pre-existing support must be attributed. */
+    for (uint8_t before=0;before<3;++before) {
+        campaign_start(0x51a7);
+        R.ready=1;
+        R.where=CITY;
+        R.home=R.posts[CITY];
+        R.debt=84;
+        R.creditor=3;
+        R.deadline=1;
+        R.site[DISTRICT].owned=1;
+        R.site[DISTRICT].timer=7;
+        R.votes[0]=before;
+        R.cash=campaign_canvass_price(0);
+        card(PG_WARD,0);
+        U.cursor=1;
+        page_key(UI_A);
+        assert(!R.debt && !R.votes[0] && U.mark==2u);
+        measure_page(PG_WARD,0,0);
+        assert(strstr(U.line[8],"Patron"));
+        page_key(UI_DOWN);
+        assert(!U.mark && U.first==1u);
+    }
+    printf("PASS %u counter and patron layouts, quantities 1 to 99, cancel, receipts and repeated presses\n",cards-first);
+}
+
 #include "conclusion_test.inc"
 
 int main(void)
@@ -278,6 +365,7 @@ int main(void)
         }
     }
     primer_test();
+    counter_cards();
     if (errors) return 1;
     printf("PASS %u page layouts, %u nonempty lines, maximum right edge %u/160 pixels\n",cards,rows,widest);
     return 0;

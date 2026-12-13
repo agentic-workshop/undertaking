@@ -67,7 +67,8 @@ static void town(void)
     if (t.id<WARDS) {
         uint8_t id=DISTRICT+w;
         row(15,wares[GLASS+w]);
-        if (R.site[id].owned) {
+        if (t.stalled && !R.site[id].fault) add(15,"   Rents halted   Support 0");
+        else if (R.site[id].owned) {
             add(15,"   "); add(15,faults[R.site[id].fault]);
             add(15,"   Support "); num(15,R.votes[w]);
         } else {
@@ -141,7 +142,7 @@ static void directory(void)
         progress(6u+i,i);
     }
     privileges_link(15);
-    hint(16,"A marks the door on the plan.");
+    hint(16,"A marks the door on the map.");
     footer("A Locate   B Back   Sel House");
 }
 
@@ -340,9 +341,11 @@ static void block(void)
         row(10,"or the covered Exchange.");
         locator(12,71,"Find Exchange");
     } else if (kind==ST_MARSH) {
-        gold(9,"Awaiting development");
-        row(10,R.city_stage ? "Five leases or six crafts" : "Two leases or one craft");
-        row(11,R.city_stage ? "open the last bank." : "open one bank.");
+        /* Several purchases or batches can open both banks in one shift. */
+        uint8_t both=R.city_stage || R.chartered>=5u || R.crafted>=6u;
+        gold(9,both ? "Open both banks at shift end" : "Open first bank at shift end");
+        caption(10,"New leases   ",R.chartered); add(10,both ? "/5" : "/2");
+        caption(11,"or goods made   ",R.crafted); add(11,both ? "/6" : "/1");
         option(12,PG_RECIPES,GLASS,"See recipe map");
     } else if (kind==ST_HALL) {
         locator(10,cell,"Mark the door");
@@ -400,6 +403,7 @@ static void precinct(void)
 {
     uint8_t w=U.ref,id=DISTRICT+w;
     const Holding *h=&R.site[id];
+    uint8_t stalled=h->owned && (h->fault || !R.votes[w]);
     headline(0,wards[w]); add(0,"    "); address(0,street_address(w));
     status_line(1);
     hint(2,"Win a vote at 3 support.");
@@ -407,7 +411,7 @@ static void precinct(void)
     add(3,"    Support "); num(3,R.votes[w]); add(3,"/5");
     gold(4,"Blocks "); num(4,R.city_data[w]);
     add(4,"   Rent "); money(4,street_rent(w)); add(4," / shift");
-    if (h->owned && (h->fault || !R.votes[w])) {
+    if (stalled) {
         row(5,h->fault ? "Repair to restart rents." : "Canvass to restart rents.");
     } else row(5,"$1 per two lots, rounded up.");
     hint(6,"Base cap   twice support");
@@ -422,14 +426,18 @@ static void precinct(void)
         row(10,q.tile.stalled ? "Suspended with the rents." : effects[q.service]);
     } else {
         gold(9,"No service");
-        row(10,"Sponsor one on a held block.");
+        if (!stalled) row(10,"Sponsor one on a held block.");
     }
     if (h->owned) {
-        uint8_t next=street_next(w);
-        if (next!=NONE) locator(11,next,"Find next block");
+        if (h->fault) option(11,PG_UPKEEP,id,"Restore service");
+        else if (!R.votes[w]) option(11,PG_WARD,w,"Canvass at workshop");
+        else {
+            uint8_t next=street_next(w);
+            if (next!=NONE) locator(11,next,"Find next block");
+        }
         if (prior) locator(12,prior-1u,"Find service");
     } else hint(11,"Start beside your workshop.");
-    option(13,PG_WARD,w,h->owned ? "Visit workshop" : "Lease the workshop");
+    if (!stalled || h->fault) option(13,PG_WARD,w,h->owned ? "Visit workshop" : "Lease the workshop");
     locator(14,street_address(w),"Find workshop");
     option(15,PG_COUNCIL,0,"Go to Council");
     privileges_link(16);

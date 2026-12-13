@@ -69,6 +69,8 @@ uint8_t campaign_street(uint8_t cell) MINE_BANKED;
 void page_desk(void) MINE_BANKED;
 void page_land(void) MINE_BANKED;
 void page_borough(void) MINE_BANKED;
+void page_exchange(void) MINE_BANKED;
+void exchange_key(uint8_t key) MINE_BANKED;
 void page_finance(void) MINE_BANKED;
 void page_conclusion(void) MINE_BANKED;
 void page_directory(void) MINE_BANKED;

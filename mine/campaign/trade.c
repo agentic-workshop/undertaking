@@ -21,7 +21,10 @@ uint8_t campaign_need(uint8_t ware) MINE_BANKED
 
 uint8_t campaign_offer(uint8_t id) MINE_BANKED
 {
-    return R.price[id]-2u-(R.heat>=6u)+(id>=GLASS && street_privilege(ST_EXCHANGE));
+    if (id>=GOODS) return 0;
+    uint8_t spread=2u+(R.heat>=6u);
+    if (id>=GLASS && street_privilege(ST_EXCHANGE)) --spread;
+    return R.price[id]>spread ? R.price[id]-spread : 0;
 }
 
 /* A double mould makes a single piece if there is just one shelf left.
@@ -138,25 +141,79 @@ void campaign_market(void) MINE_BANKED
     }
 }
 
-static uint8_t exchange(uint8_t code,uint8_t ware)
+typedef struct {
+    uint8_t unit, limit;
+} Lot;
+
+/* Return the first refusal a trader would meet *after* moving limit
+ * units. Equal bounds keep the single-order priority: stock, room, cash. */
+static uint8_t quote(uint8_t code,uint8_t ware,Lot *q)
 {
-    if (ware>=GOODS) return BAD_SITE;
-    uint8_t ask=R.price[ware];
+    q->limit=0;
+    if (!R.ready || R.ending || R.looking || R.route) return CLOSED;
+    uint8_t buy=code==ACT_BUY_GOOD;
+    if (R.where!=CITY || R.travelling || ware>=GOODS || (!buy && code!=ACT_SELL_GOOD))
+        return BAD_SITE;
+    uint8_t stock=buy ? R.supply[ware] : R.inventory[ware];
+    uint8_t held=buy ? R.inventory[ware] : R.supply[ware];
+    if (stock>99u || held>99u) return FULL;
+    q->unit=buy ? R.price[ware] : campaign_offer(ware);
+    if (!q->unit) return CLOSED;
+
+    uint8_t why=buy ? NO_STOCK : NEED_GOODS;
+    q->limit=stock;
+    if (99u-held<stock) {
+        q->limit=99u-held;
+        why=FULL;
+    }
+    /* The purse must settle in full. Lifetime receipt and expense totals
+     * still saturate independently, as they do for every single trade. */
+    uint16_t funds=buy ? R.cash : 65535u-R.cash;
+    if ((uint16_t)q->limit*q->unit>funds) {
+        q->limit=(uint8_t)(funds/q->unit);
+        why=buy ? SHORT_CASH : FULL;
+    }
+    return why;
+}
+
+uint8_t campaign_lot_limit(uint8_t code,uint8_t ware) MINE_BANKED
+{
+    Lot q;
+    quote(code,ware,&q);
+    return q.limit;
+}
+
+static uint8_t check_lot(uint8_t code,uint8_t ware,uint8_t count,Lot *q)
+{
+    if (!count || count>99u) return BAD_SITE;
+    uint8_t why=quote(code,ware,q);
+    return count>q->limit ? why : OKAY;
+}
+
+uint8_t campaign_lot_check(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
+{
+    Lot q;
+    return check_lot(code,ware,count,&q);
+}
+
+uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
+{
+    Lot q;
+    uint8_t why=check_lot(code,ware,count,&q);
+    if (why!=OKAY) return why;
+    uint16_t total=(uint16_t)count*q.unit;
     if (code==ACT_BUY_GOOD) {
-        if (!R.supply[ware]) return NO_STOCK;
-        if (R.inventory[ware]>=99u) return FULL;
-        if (!campaign_enough(ask)) return SHORT_CASH;
-        campaign_pay(ask);
-        --R.supply[ware];
-        ++R.inventory[ware];
-        R.act_cost=ask;
+        campaign_pay(total);
+        R.supply[ware]-=count;
+        R.inventory[ware]+=count;
+        R.act_cost=q.unit;
+        R.act_value=0;
     } else {
-        if (!R.inventory[ware]) return NEED_GOODS;
-        if (R.supply[ware]>=99u) return FULL;
-        --R.inventory[ware];
-        ++R.supply[ware];
-        R.act_value=campaign_offer(ware);
-        campaign_gain(R.act_value);
+        campaign_gain(total);
+        R.inventory[ware]-=count;
+        R.supply[ware]+=count;
+        R.act_value=q.unit;
+        R.act_cost=0;
     }
     R.act_good=ware;
     return OKAY;
@@ -228,7 +285,7 @@ uint8_t campaign_economy(uint8_t code,uint8_t arg) MINE_BANKED
 {
     if (R.where!=CITY) return BAD_SITE;
     if (code==ACT_FIT) return socket_fit(arg);
-    if (code==ACT_BUY_GOOD || code==ACT_SELL_GOOD) return exchange(code,arg);
+    if (code==ACT_BUY_GOOD || code==ACT_SELL_GOOD) return campaign_lot(code,arg,1);
     if (code==ACT_STUDY) {
         if (R.research>=2u) return FULL;
         uint8_t cost=R.research ? 35 : 20;

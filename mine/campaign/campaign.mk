@@ -9,7 +9,7 @@ C_MODEL := vault journal survey letters shifts estates trade council sleeper cou
 C_FOLIOS := illustrations folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16
 C_BOOK_BANKS := 5 9 12 13 14 17
 C_BOOK := reader trail codex_pages specimens engraving $(addprefix codex_bank,$(C_BOOK_BANKS))
-C_REACH_PAGES := blocks lines range tutorial tutor_pages
+C_REACH_PAGES := blocks lines range tutorial tutor_pages exchange
 C_APP := $(C_REACH_PAGES) atlas atlas_plates cityscape cityplates $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h campaign/reach.h campaign/streets.h campaign/rail.h campaign/tutorial.h campaign/album.h
@@ -70,7 +70,7 @@ C_BANK_20 := display
 C_BANK_21 := navigation trail
 C_BANK_22 := desk
 C_BANK_23 := land
-C_BANK_24 := borough
+C_BANK_24 := borough exchange
 C_BANK_25 := finance
 C_BANK_26 := conclusion
 C_BANK_27 := directory
@@ -151,6 +151,7 @@ $(COUT)/primer.o $(COUT)/desk.o $(COUT)/directory.o $(COUT)/finance.o $(COUT)/bo
 $(COUT)/socket.o $(COUT)/trade.o $(COUT)/borough.o $(COUT)/navigation.o: campaign/socket.h
 $(COUT)/test $(COUT)/journal-test $(COUT)/layout $(COUT)/settlement-test $(COUT)/balance: campaign/socket.h campaign/type.h campaign/album.h
 $(COUT)/display.o: $(COUT)/face.h campaign/atlas.h campaign/cityscape.h
+$(COUT)/exchange.o: campaign/type.h campaign/primer.h
 $(COUT)/navigation.o: campaign/controls.h
 $(COUT)/tutorial.o $(COUT)/tutor_pages.o: $(COUT)/face.h
 $(addprefix $(COUT)/,$(addsuffix .o,blocks lines range reach frontier tutorial tutor_pages)): campaign/type.h

@@ -5,6 +5,7 @@
 #include "campaign.h"
 #include "ui.h"
 #ifdef MINE_BANKED_ROM
+#include "tutorial.h"
 #include <gb/gb.h>
 
 __at (0xd000) Realm realm;
@@ -108,10 +109,14 @@ void campaign_reset(void) MINE_BANKED
     uint8_t old=campaign_bank(BOOK_BANK,0);
     if (ui.session==1u) campaign_files();
     uint8_t mute=ui.session==1u ? 0u : R.muted;
+    /* New deed from the mine pause menu skips the title's tutorial
+     * switch. Keep that choice alone so Quill introduces the new pit. */
+    uint8_t guided=ui.session==1u ? 0u : R.tutor[0];
 #endif
     campaign_start(mine_sim.seed);
 #ifdef MINE_BANKED_ROM
     R.muted=mute;
+    guide_open=R.tutor[0]=guided;
     if (ui.session==1u) house.page=H_CAMPAIGN;
     campaign_bank(old,0);
 #endif

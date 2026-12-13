@@ -226,7 +226,7 @@ export default [
       'quashed leaves old fines due.'
     ], 'leverage', 'city_credit')),
 
-  entry('exchange', 'The Exchange', ['Market', 'Sold', 'Buy inputs', 'Prices'],
+  entry('exchange', 'The Exchange', ['Market', 'Sold', 'Buy inputs', 'Prices', 'Trade lots', 'Sell in bulk', 'Quantity'],
     'GOODS', trade,
     leaf('EXCHANGE', [
       'At the heart of Saint Orra,',
@@ -238,6 +238,16 @@ export default [
       'or $3 below at 6 Heat or more.',
       'Neither takes a shift.'
     ], 'heat', 'privileges'),
+    leaf('DOCK', [
+      'On Buy one or Sell one, A',
+      'trades one. Left quotes the',
+      'largest lot. Right starts at 1.',
+      'Left or Right changes by 1.',
+      'Up adds 10. Down takes 10 off.',
+      'Check Held and Cash. A signs',
+      'the whole lot. B cancels or',
+      'closes the receipt.'
+    ], 'charters', 'heat'),
     leaf('DOCK', [
       'Prices move with the deed,',
       'local trade, stock and shocks.',
@@ -669,8 +679,8 @@ export default [
       'Pay $10 plus $2 for each',
       'point already held. From 1,',
       'the next point costs $12.',
-      'From 2 it costs $14. Rivals',
-      'may work the same streets.'
+      'A rival can undo the gain',
+      'during that same shift.'
     ], 'wards', 'vote'),
     leaf('CROWN', [
       'Call in a debt on your lease.',
@@ -778,14 +788,14 @@ export default [
       '1 to the ward vote defence.'
     ],'support','privileges'),
     leaf('SHORE',[
-      'Marsh at the edge of town?',
-      'Take two leases or craft',
-      'once to open one bank.',
-      'Five leases or six crafts',
-      'open the other.',
-      '',
-      'Streets keep their old names.',
-      'All your deeds still stand.'
+      'Marsh opens at shift end.',
+      'Count new leases beyond',
+      'your first pit, or goods made.',
+      'A double batch counts as 2.',
+      '2 leases or 1 good open one.',
+      '5 leases or 6 goods open both.',
+      'Goods made by a steward',
+      'count on the next check.'
     ],'city_map','batch')),
   entry('services','Street services',['Sponsor service','Public baths','Night tram','Gas lamps',
       'Letterpress','Bell watch','Arcade'],

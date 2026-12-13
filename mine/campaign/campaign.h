@@ -184,6 +184,11 @@ uint8_t campaign_lending_quote(uint8_t ward) MINE_BANKED;
 uint8_t campaign_east_drill(void) MINE_BANKED;
 uint8_t campaign_canvass_price(uint8_t ward) MINE_BANKED;
 uint8_t campaign_offer(uint8_t id) MINE_BANKED;
+/* ACT_BUY_GOOD or ACT_SELL_GOOD. Quote the largest executable order.
+ * Settlement rechecks live terms and records the last unit on the receipt. */
+uint8_t campaign_lot_limit(uint8_t code,uint8_t ware) MINE_BANKED;
+uint8_t campaign_lot_check(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED;
+uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED;
 uint8_t campaign_need(uint8_t ware) MINE_BANKED;
 
 #endif

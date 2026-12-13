@@ -11,15 +11,25 @@ static void ward(void)
     status_line(6);
     row(7,"Rival   "); add(7,families[R.dynasty[w]]);
     if (h->owned) { add(7,"   Support   "); num(7,R.votes[w]); }
-    gold(8,h->owned ? faults[h->fault] : "Guest fee   $4");
-    if (h->owned) { add(8,"    "); add(8,person(h->officer)); }
+    if (!h->owned) gold(8,"Guest fee   $4");
+    else if (U.mark==1u) gold(8,"Rival erased the gain");
+    else if (U.mark==2u) gold(8,"Patron took your support");
+    else if (U.mark==3u) gold(8,"No gain this shift");
+    else {
+        gold(8,h->fault || R.votes[w] ? faults[h->fault] : "Rents halted");
+        add(8,"    "); add(8,person(h->officer));
+    }
     option(9,PG_MILL,w,"Refine   "); add(9,wares[good]); add(9,"   Held "); num(9,R.inventory[good]);
     if (h->owned) {
         if (R.votes[w]<5) {
-            order(10,ACT_CANVASS,w,"Canvass   +1    "); money(10,campaign_canvass_price(w));
-            if (street_privilege(ST_COUNCIL)) add(10,"   Save $4");
-            order(11,ACT_MERCY,w,"Call in a debt   +"); num(11,R.votes[w]==4 ? 1 : 2);
-            add(11,"   Leverage "); num(11,R.leverage);
+            if (h->fault) option(10,PG_UPKEEP,id,"Repair before canvassing");
+            else {
+                order(10,ACT_CANVASS,w,"Canvass +1 "); money(10,campaign_canvass_price(w));
+                add(10,"  1 shift");
+                if (street_privilege(ST_COUNCIL)) add(10," Save $4");
+            }
+            order(11,ACT_MERCY,w,"Spend 1 leverage  +"); num(11,R.votes[w]==4 ? 1 : 2);
+            add(11,"   Held "); num(11,R.leverage);
         } else hint(10,"Full support");
         option(12,PG_NOTEBOOK,w,"Lend to "); add(12,families[R.dynasty[w]]);
         option(13,PG_UPKEEP,id,"Service & patrols");
@@ -195,30 +205,6 @@ static void market(void)
     option(16,PG_ADDRESSES,0,"Street directory");
 }
 
-static void goods(void)
-{
-    uint8_t i=U.ref;
-    art(I_DOCK,5,wares[i]);
-    status_line(6);
-    static const char *const use[]={
-        "Burn with Salt for Glass.","Crystals for Glass or Tonic.",
-        "Pit blood for making Tonic.","Add Cinder for a Coil.",
-        "Use for Seals or the Chapel.","Add Tonic to bind a Seal.",
-        "Needed to stand at Council."
-    };
-    hint(7,use[i]);
-    caption(8,"For sale   ",R.supply[i]); add(8,"    Held   "); num(8,R.inventory[i]);
-    order(10,ACT_BUY_GOOD,i,"Buy one    "); money(10,R.price[i]);
-    order(11,ACT_SELL_GOOD,i,"Sell one    "); money(11,campaign_offer(i));
-    if (i>=GLASS && street_privilege(ST_EXCHANGE)) add(11,"   Bonus $1");
-    if (i>=RAW) { option(12,PG_MILL,i-GLASS,"Refine in "); add(12,wards[i-GLASS]); }
-    order(13,ACT_WORK,0,"Work the quay   +$9");
-    option(14,PG_RECIPES,i,"Recipe map");
-    option(15,PG_PRIMER,PR_CINDER+i,"About "); add(15,wares[i]);
-    if (R.turn>=6u && i==R.shock) gold(16,"Shortage. Prices high.");
-    else if (R.industry==i) gold(16,"A local speciality.");
-}
-
 void page_borough(void) MINE_BANKED
 {
     switch (U.page) {
@@ -230,6 +216,5 @@ void page_borough(void) MINE_BANKED
     case PG_LAB: laboratory(); break;
     case PG_RECIPES: recipes(); break;
     case PG_MARKET: market(); break;
-    case PG_GOOD: goods(); break;
     }
 }

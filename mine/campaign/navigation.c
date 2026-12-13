@@ -141,8 +141,9 @@ void page_build(void) MINE_BANKED
     case PG_TUTOR: page_tutorial(); break;
     case PG_RANGE: case PG_ROLL: case PG_SERVICE: page_range(); break;
     case PG_TOWN: case PG_WARD: case PG_MILL: case PG_COUNCIL: case PG_VOTES:
-    case PG_LAB: case PG_RECIPES: case PG_MARKET: case PG_GOOD:
+    case PG_LAB: case PG_RECIPES: case PG_MARKET:
         page_borough(); break;
+    case PG_GOOD: page_exchange(); break;
     case PG_FINANCE: case PG_BANK: case PG_CLUB: case PG_LOANS:
     case PG_NOTEBOOK: case PG_PATRON: case PG_BAD: case PG_DEMAND:
         page_finance(); break;
@@ -190,7 +191,8 @@ static void apply(uint8_t code,uint8_t arg)
     }
     U.open_cash=R.cash;
     U.has_bill=code==ACT_WAIT || code==ACT_WORK;
-    uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] : 0;
+    uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] :
+        code==ACT_CANVASS && arg<WARDS ? R.votes[arg] : 0;
     uint8_t result=campaign_act(code,arg);
     if (result!=OKAY) {
         fail(result);
@@ -208,6 +210,27 @@ static void apply(uint8_t code,uint8_t arg)
         break;
     case ACT_EXPLORE: push(PG_NEWS,code); break;
     case ACT_CHARTER: push(PG_SERVICE,arg); break;
+    case ACT_CANVASS:
+        /* A counter-bid can erase the new point. A patron calling in
+         * the entire ward on the same shift is a different loss. */
+        if (U.page==PG_WARD && R.votes[arg]<=before) {
+            U.mark=R.votes[arg]<before ? 2u : 1u;
+            if (!before) {
+                /* Losing the only point looks the same in the totals.
+                 * Use the public record, or stay neutral if it rolled off. */
+                U.mark=3;
+                for (uint8_t i=0;i<LOG_SIZE;++i) {
+                    const Chronicle *c=&R.log[i];
+                    if (c->tick!=R.turn) continue;
+                    if (c->kind==EV_FAVOUR && c->ref==arg) U.mark=2;
+                    if (c->kind==EV_LOST && c->ref==DISTRICT+arg) U.mark=1;
+                }
+            }
+        }
+        break;
+    case ACT_MERCY:
+        if (U.page==PG_WARD) U.mark=0;
+        break;
     case ACT_MAKE:
         U.mark=R.inventory[GLASS+arg]-before;
         U.tint=0;
@@ -238,7 +261,11 @@ static void select_item(uint8_t op,uint8_t ref)
     if (op<PG_TOTAL) {
         if (op==PG_LETTERS) R.unread=R.letters=0;
         if (op==PG_ORIGIN) U.intro=R.tutor[0];
+        uint8_t recover=op==PG_WARD && (U.page==PG_BLOCK || U.page==PG_PRECINCT) &&
+            ref<WARDS && R.site[DISTRICT+ref].owned && !R.site[DISTRICT+ref].fault &&
+            !R.votes[ref];
         push(op,ref);
+        if (recover) U.cursor=1; /* Highlight Canvass without spending anything. */
         if (op==PG_WORLD) R.focus=R.home;
     } else if (op>=OP_REVIEW) {
         U.code=op-OP_REVIEW;
@@ -409,6 +436,18 @@ void page_key(uint8_t key) MINE_BANKED
     uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN || U.page==PG_RECIPES;
     U.ready=0;
     if (U.page==PG_ORIGIN) { survey_key(key); return; }
+    if (U.page==PG_GOOD && (U.mark || U.cursor<2u)) {
+        /* Signing is always its own press, including on a D-pad repeat. */
+        if ((key&UI_A) && key!=UI_A && !(key&UI_B)) return;
+        if (U.mark || key==UI_A || key==UI_LEFT || key==UI_RIGHT) {
+            exchange_key(key);
+            return;
+        }
+    }
+    if (U.page==PG_WARD && U.mark) {
+        U.mark=0;
+        U.first=1;
+    }
     if ((U.page==PG_WORLD || U.page==PG_TOWN) &&
         (key&(UI_A|UI_B))==(UI_A|UI_B)) {
         U.overlay^=1u;

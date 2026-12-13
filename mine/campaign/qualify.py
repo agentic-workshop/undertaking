@@ -16,6 +16,7 @@ from playtest import BUILD, MINE, ROM, ROOT, digest, inspect
 
 PROOFS = MINE.parent / "acceptance" / "undertaking-campaign"
 REACH = MINE.parent / "acceptance" / "undertaking-reach"
+EXCHANGE = MINE.parent / "acceptance" / "undertaking-exchange"
 # Name, source module, report path relative to the playtest root.
 SUITES = {
     "deep": (ROOT / "deep_test.py", "deep/pad.json"),
@@ -46,6 +47,9 @@ SUITES = {
     "streets": (REACH / "town/neighbourhoods.py", "streets/neighbourhoods.json"),
     "panorama": (REACH / "town/panorama.py", "panorama/panorama.json"),
     "tutorial": (ROOT / "tutorial_test.py", "tutorial/tutorial.json"),
+    "counter": (EXCHANGE / "counter/orders.py", "counter/counter.json"),
+    "recovery": (EXCHANGE / "city/recovery.py", "recovery/recovery.json"),
+    "restart": (EXCHANGE / "restart/check.py", "restart/restart.json"),
     "mishap": (ROOT / "mishap_test.py", "mishap/mishap.json"),
     "opening": (PROOFS / "opening/prompts.py", "opening/prompts.json"),
     "continuity": (ROOT / "continuity_test.py", "continuity/continuity.json"),
