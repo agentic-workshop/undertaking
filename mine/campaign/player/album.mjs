@@ -1,4 +1,4 @@
-// ONO-069, ONO-117, ONO-122. Pack saved emulator frames without a running emulator or network.
+// ONO-069, ONO-117, ONO-122, ONO-129. Pack saved emulator frames without a running emulator or network.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -597,6 +597,19 @@ if (counter) {
     { Cinder:'purchase/receipt-0', 'Sold out':'purchase/refusal-0', Salt:'purchase/receipt-1', 'Short $2':'purchase/refusal-1' });
 }
 
+const tenders = survey('tenders', 'tenders.json', (runs, folder) => runs[folder].replay);
+if (tenders) {
+  const add = tenders.scene;
+  add('A letter from Eberl', 'A family wants Glass on the Night Mail to White Stair. You have two shifts. Look at the next book to see where a second line might pay.',
+    { Today:'setup/now', Next:'setup/next', Stop:'setup/preview', Atlas:'setup/atlas' });
+  add('Two panes, one order', 'Make two pieces. Eberl only wants one. A direct train, a working street service and a charter raise the $18 asking price to $36.',
+    { Empty:'setup/empty', Workshop:'setup/stock', Offer:'invoice/offer', Terms:'setup/terms' });
+  add('The price of a vote', 'Start twice from the same deed. Take $36, or accept $12 to win a third supporter at Glassworks. A rival could still undo your gain during the shift.',
+    { Invoice:'invoice/confirm', Paid:'invoice/receipt', Sponsor:'sponsor/confirm', Support:'sponsor/receipt' });
+  add('After the sixth bell', 'Even after closing the game and resuming, Eberl will take no more until the bell. Sign the $36 line to Vein Abbey. At the new price the second pane brings $43.',
+    { Signed:'reload/still-spent', Petition:'reload/petition', Open:'reload/connected', Receipt:'reload/receipt' });
+}
+
 const recovery = survey('recovery', 'recovery.json');
 if (recovery) {
   const add = recovery.scene;
@@ -750,6 +763,7 @@ const surveyTrail = [
 sections.unshift(...[
   { name:'Survey to empire', plates:surveyTrail },
   { name:'Saint Orra', plates:[...(city?.plates || []), ...(panorama?.plates || [])] },
+  { name:'The Sixth Bell', plates:tenders?.plates },
   { name:'The Exchange', plates:counter?.plates },
   { name:'Recovery & restart', plates:[...(recovery?.plates || []), ...(restart?.plates || [])] },
   { name:'Railways', plates:[...(railway?.plates || []), ...(allLines?.plates || [])] },
@@ -762,7 +776,7 @@ const highlights = [
   start('title'), start('inez'), ...orientation, start('saint-orra'), start('creditor'), pick(lenses,'headframe'),
   from(atlas,'world-overview'), from(city,'one-door-plan'), from(railway,'whole-system'),
   from(city,'earned-street'), from(enterprises,'lacuna-map'), from(guide,'note-lines'),
-  from(capital, 'white-stair-line'),
+  from(capital, 'white-stair-line'), tenders?.plates[2],
   pick(switches,'sky-before'), pick(lenses,'aurora-noon-3x'), pick(lenses,'loaded-cart-3x') || pick(lenses,'loaded-cart'), pick(descent,'deep'), pick(descent,'counterfire'), pick(descent,'gem-crane'), start('house'),
   start('region'), pick(journeys,'lease'), pick(industry, 'first-batch-before'), pick(industry, 'recall-night-post'), country[0], officers[1], officers[3], start('town'), start('college'),
   start('binding'), start('council'),

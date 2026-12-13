@@ -334,6 +334,11 @@ class Run(intro.Play):
 
     def find(self, opname, arg=None):
         op = E[opname] if isinstance(opname, str) else opname
+        # On the earlier journal witnesses the common controls start
+        # at 70. Keep the cartridge output raw and translate just the
+        # requested command. Pages and economic orders retain their IDs.
+        if "_page_waybill" not in self.s and E["OP_BACK"] <= op <= E["OP_STATION"]:
+            op = 70 + op - E["OP_BACK"]
         return next((i for i,(x,y) in enumerate(self.options()) if op==x and (arg is None or y==arg)), None)
 
     def leaf(self, index):

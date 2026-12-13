@@ -77,7 +77,7 @@ def check_replays(images, sections, afterwords):
 def check_reach(report, sections):
     """Match each new view back to a named, signed-off capture from this ROM."""
     chapters = {s["name"]: s["plates"] for s in sections}
-    topics = ["Survey to empire", "Saint Orra", "The Exchange", "Recovery & restart",
+    topics = ["Survey to empire", "Saint Orra", "The Sixth Bell", "The Exchange", "Recovery & restart",
               "Railways", "Enterprises", "The Salt Line", "Field notes"]
     plates = [p for title in topics for p in chapters.get(title, [])]
     shots = {(p["seed"], s["name"], s["frame"], s["shift"], s["image"])
@@ -94,6 +94,10 @@ def check_reach(report, sections):
     manifest = OUT / "qualification.json"
     suites = json.loads(manifest.read_text())["suites"] if manifest.exists() else {}
     required = {
+        "tenders": {"setup/now", "setup/next", "setup/preview", "setup/atlas", "setup/empty",
+                    "setup/stock", "setup/terms", "invoice/offer", "invoice/confirm", "invoice/receipt",
+                    "sponsor/confirm", "sponsor/receipt", "reload/still-spent", "reload/petition",
+                    "reload/connected", "reload/receipt"},
         "maps": {"world-overview", "world-detail", "town-overview", "town-detail", "quote-1"},
         "streets": {"one-door-plan", "block-5-plan", "suspended-street", "both-banks-plan"},
         "panorama": {"privilege", "bridge", "bridge-plan"},
@@ -148,6 +152,11 @@ def check_reach(report, sections):
             required[name].update({"express-ticket", "next-loads"} & runs["return"]["captures"].keys())
         elif name == "panorama":
             runs = {"": data["replay"]}
+        elif name == "tenders":
+            runs = {k: v["replay"] for k, v in data.items() if isinstance(v, dict) and "replay" in v}
+            assert [data[k]["quoted"] for k in ("invoice", "sponsor", "reload")] == [36, 12, 43]
+            assert data["sponsor"]["after"]["votes"][0] == 3
+            assert data["reload"]["loaded_sha256"] == data["sponsor"]["saved_sha256"]
         elif name == "counter":
             tape = path.with_name("pad.json").read_bytes()
             assert sha256(tape).hexdigest() == entry["pad_sha256"]
@@ -192,7 +201,7 @@ def check_reach(report, sections):
                     continue
                 assert item["sha256"] == meta["sha256"]
                 verified.add((meta["seed"], key, meta["frame"], meta["turn"], item["image"]))
-                used.add(f"{folder}/{key}" if name in {"counter", "recovery", "restart"} else key)
+                used.add(f"{folder}/{key}" if name in {"counter", "recovery", "restart", "tenders"} else key)
         assert required[name] <= used, (name, required[name] - used)
         counts[name] = len(used)
     assert shots == verified
