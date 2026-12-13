@@ -4,6 +4,10 @@
 
 **2026-12-10 · Accepted by JC.** Notespike owns project design, architecture, build scope and acceptance. The [local wiki](llm-wiki/wiki/index.md) owns reusable ModRetro development knowledge. This keeps the case for a technical option available across games while giving the selected solution one project record.
 
+## Exchange lots and ward feedback
+
+**13 December 2026 · ONO-118 through ONO-122.** Codex selected these controls to address the [controller trial](acceptance/undertaking-reach/balance/README.md). Price a lot against the current supply, House stock and cash. Validate the entire quantity again at signature. Settle in one transaction without advancing time. Keep transient quotes and receipts in the active book, with no journal extension. Use the previous vote count to explain a canvass upset on that shift. Carry only the tutorial switch through the pause menu’s new deed path. Recheck fixed-bank, book and stack budgets before accepting the build.
+
 ## Street and railway surveys
 
 **13 December 2026 · ONO-108 through ONO-117.** JC set the goals of growing urban influence, building transport networks and learning in play. Codex chose the following implementation for qualification on the [Reach build](FEATURE_DECOMPOSITION.md#saint-orra-and-the-reach).

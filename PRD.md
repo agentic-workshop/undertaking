@@ -28,6 +28,8 @@ Extend the chart beyond the first workings. Let players explore the new sites, q
 
 A guided deed should teach one idea at the point of use, tell the player why it matters and leave a clear next move. Reading should cost neither time nor money. A returning owner can play unguided. For implementation and tests see [the Reach packets](FEATURE_DECOMPOSITION.md#saint-orra-and-the-reach).
 
+**Handheld refinements, 13 December 2026.** The [Reach playtests](acceptance/undertaking-reach/README.md#results) exposed three costs of growing a House. A train can bring more goods than a player wants to sell one at a time. Let the player price and sign whole lots while retaining the one-unit order. Repeated presses after a refusal or signed lot must stop before a different action. State how much time and influence a ward order will spend, explain immediately opposed gains, and direct a stalled ward to repairs or support. Carry the tutorial preference to fresh mine deeds and reset its lessons. These are implementation choices for ONO-118 through ONO-122.
+
 ## Campaign playtest
 
 **2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.

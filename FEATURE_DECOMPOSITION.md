@@ -2,6 +2,18 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Exchange and district controls
+
+The [Reach controller trial](acceptance/undertaking-reach/balance/README.md) measured 61 inputs to clear a surplus and found that further taps could follow another economic order. The same playtest exposed a restart and two district recovery problems. These follow-up packets use the version 5 journal and a saved railway business on shift 64.
+
+| Packet | Work |
+| --- | --- |
+| ONO-118 | Settle a quoted Exchange lot in one order |
+| ONO-119 | Choose a quantity, show the result and stop repeated A from crossing an error |
+| ONO-120 | Explain ward bids, political costs and recovery |
+| ONO-121 | Preserve the tutorial preference on restart |
+| ONO-122 | Review the changes end to end on cartridge and the shared player |
+
 ## Saint Orra and the Reach
 
 On 13 December 2026 JC requested a procedural city, visible neighbourhood control, a scrollable region, player-built railways and contextual lessons. The [Reach cartridge](acceptance/undertaking-reach/README.md) builds on the illustrated Codex. The [design](PRD.md#saint-orra-and-the-reach) and [memory plan](ARCHITECTURE.md#street-and-railway-surveys) keep both editions compatible on import.
