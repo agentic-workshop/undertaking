@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Undertaking · Chromatic field test</title>
+<style>
+*{box-sizing:border-box}body{color:#f9e8c8;background:#12101c;font:16px/1.52 system-ui;margin:0 auto;padding:24px 16px 60px;max-width:742px}
+header,.row{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .8rem;flex-wrap:wrap}
+header{font:italic 20px Georgia;color:#ffc38b;padding-bottom:16px;border-bottom:1px solid #694457}
+.small,header span{color:#eeb47e;font:600 12px/1.6 monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3{font:normal 32px/1.12 Georgia;letter-spacing:-.02em;margin:0 0 8px}h1{font-size:clamp(36px,7vw,54px);margin-top:26px}h3{font-size:23px}
+section,article{border-top:1px solid #534257;padding:22px 0 19px}article{padding-bottom:0}
+p{margin:12px 0}a,summary,.keys{color:#85ebcf}a{text-underline-offset:4px;white-space:nowrap}summary{cursor:pointer;padding:8px 0}button{background:#ffc889;color:#24132b;font:700 16px system-ui;border:0;border-radius:4px;min-height:44px;padding:10px 18px;cursor:pointer}
+.keys{font:600 16px/1.6 monospace;padding:9px 12px;border-left:3px solid #ee9b6e;background:#211b2c}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0;max-width:649px}img{width:100%;height:auto;image-rendering:pixelated}
+label,output,textarea,input{display:block;width:100%;font:inherit}textarea,input{background:#201b2c;border:1px solid #665871;border-radius:4px;color:#fff0d8;padding:10px;margin:6px 0 14px}textarea{resize:vertical}input[type=file]{font:14px system-ui}
+label,small,.help{color:#d1c3d4;font-size:15px}textarea::placeholder,input::placeholder{color:#b8aabb}output{white-space:pre-line;overflow-wrap:anywhere;font:15px/1.6 monospace;color:#85ebcf}output.warn{color:#ffb185}
+code{overflow-wrap:anywhere;font-size:14px}*:focus-visible{outline:2px solid #97ffe7;outline-offset:3px}
+@media print{body{background:white;color:black}section{break-inside:avoid}input[type=file],button,a{display:none}.pair{max-width:400px}*{color:black!important;background:transparent!important}textarea{height:5rem}}
+</style>
+<header>◇ Undertaking <span>Chromatic &nbsp; / &nbsp; CE9AAF07</span></header>
+<h1>The field test</h1>
+<p>Take a train, claim a street and check the carts at 3×. The pictures below come from the emulator. Use the blank spaces for what you actually see on the handheld.</p>
+<p><b>Keep an independent copy of your game and save before flashing or loading a visit.</b> Everything here runs locally. This page reads files you choose and can download copies. It has no connection to the cartridge.</p>
+<section><h2>Check the files</h2>
+<label>Choose a .gbc image or an 8 KiB .sav copy<input id="files" type="file" multiple accept=".gbc,.sav"></label>
+<output id="result" aria-live="polite">No files checked.</output>
+<details><summary>What can this confirm?</summary>
+<p>The battery edition has this SHA-256 digest.</p><code>[[ROM]]</code>
+<p>Each journal has two slots. One can be blank after the first save. The reader checks the header and checksum and reports the sequence, deed and shift. Only the game can decode the full House and confirm that it resumes. Confirm retention by saving to a disposable copy, waiting for confirmation and trying a cold restart.</p></details>
+</section>
+<section><h2>Before the first ride</h2>
+<label>Device and conditions<textarea rows="2" data-label="Setup" placeholder="Date, hardware, firmware, cartridge, lighting, distance, sound"></textarea></label>
+<p>On a fresh game, choose Enter. Set Tutorial On with B, Select for 51A7 and A to sign. Stay in the pit through the lift failure on tick 32. If you leave first, the rider brings the news. Compare the advance terms and take one to pay the fitter.</p>
+<label>Opening and tutorial<textarea rows="2" data-label="First accident" placeholder="Place, timing, quoted cost and advance"></textarea></label>
+<h3>Jump ahead with a visit</h3>
+<p class="help">Each download is a separate 8 KiB example save for R8. Use a copy with the offline player, an emulator or a compatible save tool. Sequences start at the game title with that visit loaded. Each dot is a new press. A+B is a chord.</p></section>
+[[ROUTES]]
+<section><details><summary>Four more shifts, including the election</summary>[[OTHER]]</details></section>
+<section><h2>Read and resume</h2>
+<p>From Enter on the title screen, press Down and A. Find Empty truck under A to Z → D E F. Compare both poses and follow the dispatch link. Try holding B, then a quick tap. Select, B, Start should return to Read Codex. Listen for the music on exit.</p>
+<label>Codex and controls<textarea data-label="Codex" rows="3" placeholder="Text, colours, row markers, page numbers, art, sound and slowest transition"></textarea></label>
+<p>In the House, open the Journal with Start. On the battery edition, save a disposable House. Wait for confirmation. Power off, resume and compare. Repeat at a later shift. The temporary edition loses its bookmark on power off.</p>
+<label>Cold starts<textarea data-label="Retention" rows="3" placeholder="Before and after each restart, record deed, shift, cash and location"></textarea></label>
+<label>Verdict and how to repeat problems<textarea data-label="Verdict" rows="3" placeholder="Include the last buttons pressed and what you expected"></textarea></label>
+<button id="export">Save field notes</button>
+<p class="help">Download your notes before closing. The text file includes the file checks and your entries only. No ROM or save data is attached.</p>
+</section>
+<script>
+'use strict';
+const version=5;
+[[VALIDATOR]]
+const files=document.getElementById('files'),result=document.getElementById('result'),exporter=document.getElementById('export');
+const checks=[];
+async function inspect(file){
+  const n=file.size;
+  if(n!==8192 && n!==1048576)return ['Unexpected size ('+n+' bytes). Choose an extracted 1 MiB ROM or 8 KiB save.',false];
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(n===1048576){
+    if(!window.crypto?.subtle)return ['SHA-256 unavailable in this browser. ROM unverified.',false];
+    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const known=digest==='[[ROM]]', volatile=digest==='[[VOLATILE]]';
+    return [(known?'R8 battery edition · 8 KiB journal':volatile?'R8 temporary edition · no cold resume':'Unknown image for this test')+'\n'+digest,known];
+  }
+  const rows=[];
+  for(const start of [0,4096]){
+    const copy=new Uint8Array(8192), part=bytes.subarray(start,start+4096);
+    copy.set(part,start);
+    const s=journal(copy),empty=part.every(x=>x===0)||part.every(x=>x===255);
+    const name=start?'B':'A';
+    rows.push(name+' · '+(s?'v'+bytes[start+4082]+' · '+s.seed.toString(16).toUpperCase().padStart(4,'0')+' · shift '+s.turn+' · sequence '+s.sequence:empty?'blank':'unrecognised or failed checksum'));
+  }
+  const s=journal(bytes);
+  return [rows.join('\n')+'\n'+(s?'Latest passing checksum in '+(s.start?'B':'A')+'. Check Resume in game.':'No passing checksum. Preserve the original.'),!!s&&!rows.some(x=>x.includes('failed'))];
+}
+files.onchange=async()=>{
+  const incoming=Array.from(files.files);
+  if(!incoming.length)return;
+  exporter.disabled=files.disabled=true;
+  result.textContent='Reading locally…';
+  for(const f of incoming){
+    let detail,ok;
+    try{[detail,ok]=await inspect(f)}catch(e){detail='File could not be checked.'}
+    if(!ok)result.className='warn';
+    checks.push(f.name.replace(/[\r\n]/g,' ')+'\n'+detail);
+  }
+  result.textContent=checks.join('\n\n');
+  files.value='';files.disabled=exporter.disabled=false;
+};
+exporter.onclick=()=>{
+  const lines=['Undertaking · Chromatic field notes · R8 ce9aaf07',new Date().toISOString(),result.textContent];
+  for(const t of document.querySelectorAll('textarea'))lines.push(t.dataset.label+'\n'+(t.value.trim()||'Unrecorded'));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+  a.download='Undertaking-ce9aaf07-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+</script></html>

@@ -1,5 +1,7 @@
 # ONO-097 · Chromatic reading session
 
+For **The Surveyors · ce9aaf07**, use the [offline field page](ce9aaf07/README.md) with its own ROM check, visit files and empty observation sheet. The original Codex edition follows below.
+
 **Waiting for a physical test.** This is a blank observation sheet for [ONO-097](../../../FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md). All other observations in this release come from software.
 
 [Get the primary ROM](../release/49da9ceb/undertaking.gbc?raw=1) · [Both cartridge checksums](../release/49da9ceb/SHA256SUMS) · [Save modes](../../../references/undertaking/codex-cartridge.md)
