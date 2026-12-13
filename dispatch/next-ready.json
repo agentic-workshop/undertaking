@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:47:23.72366441Z",
+  "generated_at": "2026-12-13T05:58:20.388947375Z",
   "program": "project-ono-sendai",
   "source_registry": "dispatch/feature-registry.yaml",
   "source_graph": "dispatch/dependency-graph.yaml",
@@ -137,7 +137,10 @@
     "ONO-134",
     "ONO-135",
     "ONO-136",
-    "ONO-137"
+    "ONO-137",
+    "ONO-138",
+    "ONO-139",
+    "ONO-140"
   ],
   "ready_features": [
     {
@@ -247,86 +250,6 @@
       ],
       "packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md",
       "feature_packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md"
-    },
-    {
-      "id": "ONO-138",
-      "title": "Compare an express with the cheaper junction on every deed",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "rail_balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-rail-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/rail/"
-      ],
-      "packet_path": "FEATURES/ONO-138-compare-an-express-with-the-cheaper-junction-on-every-deed.md",
-      "feature_packet_path": "FEATURES/ONO-138-compare-an-express-with-the-cheaper-junction-on-every-deed.md"
-    },
-    {
-      "id": "ONO-139",
-      "title": "Test the cost of reaching a distant address in every town",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "city_balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-city-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/city/"
-      ],
-      "packet_path": "FEATURES/ONO-139-test-the-cost-of-reaching-a-distant-address-in-every-town.md",
-      "feature_packet_path": "FEATURES/ONO-139-test-the-cost-of-reaching-a-distant-address-in-every-town.md"
-    },
-    {
-      "id": "ONO-140",
-      "title": "Open the two survey trials to comparison across all deeds",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "fieldbook",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-fieldbook",
-      "delegation_class": "worker",
-      "parallel_safe": false,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/",
-        "acceptance/undertaking-survey/README.md",
-        "README.md"
-      ],
-      "packet_path": "FEATURES/ONO-140-open-the-two-survey-trials-to-comparison-across-all-deeds.md",
-      "feature_packet_path": "FEATURES/ONO-140-open-the-two-survey-trials-to-comparison-across-all-deeds.md"
     }
   ],
   "ready_dispatch_features": [
@@ -355,86 +278,6 @@
       ],
       "packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md",
       "feature_packet_path": "FEATURES/ONO-097-read-the-codex-on-a-physical-chromatic.md"
-    },
-    {
-      "id": "ONO-138",
-      "title": "Compare an express with the cheaper junction on every deed",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "rail_balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-rail-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/rail/"
-      ],
-      "packet_path": "FEATURES/ONO-138-compare-an-express-with-the-cheaper-junction-on-every-deed.md",
-      "feature_packet_path": "FEATURES/ONO-138-compare-an-express-with-the-cheaper-junction-on-every-deed.md"
-    },
-    {
-      "id": "ONO-139",
-      "title": "Test the cost of reaching a distant address in every town",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "city_balance",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-city-balance",
-      "delegation_class": "worker",
-      "parallel_safe": true,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/city/"
-      ],
-      "packet_path": "FEATURES/ONO-139-test-the-cost-of-reaching-a-distant-address-in-every-town.md",
-      "feature_packet_path": "FEATURES/ONO-139-test-the-cost-of-reaching-a-distant-address-in-every-town.md"
-    },
-    {
-      "id": "ONO-140",
-      "title": "Open the two survey trials to comparison across all deeds",
-      "status": "in_progress",
-      "priority": "P1",
-      "program": "project-ono-sendai",
-      "pillar": "undertaking-campaign",
-      "lane": "fieldbook",
-      "satisfies_gates": [],
-      "depends_on": [
-        "ONO-135"
-      ],
-      "incomplete_dependencies": [],
-      "missing_dependencies": [],
-      "owner_surface": "survey-fieldbook",
-      "delegation_class": "worker",
-      "parallel_safe": false,
-      "prime_only": false,
-      "gate_blocked": false,
-      "evidence_refs": [],
-      "write_scope": [
-        "acceptance/undertaking-survey/economy/",
-        "acceptance/undertaking-survey/README.md",
-        "README.md"
-      ],
-      "packet_path": "FEATURES/ONO-140-open-the-two-survey-trials-to-comparison-across-all-deeds.md",
-      "feature_packet_path": "FEATURES/ONO-140-open-the-two-survey-trials-to-comparison-across-all-deeds.md"
     }
   ],
   "blocked_features": [
@@ -566,13 +409,6 @@
   "parallel_batches": [
     [
       "ONO-097"
-    ],
-    [
-      "ONO-138",
-      "ONO-139"
-    ],
-    [
-      "ONO-140"
     ]
   ],
   "warnings": []

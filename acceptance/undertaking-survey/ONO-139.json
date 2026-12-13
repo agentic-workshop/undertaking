@@ -1,0 +1,32 @@
+{
+  "feature": "ONO-139",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "build": "undertaking-survey-balance@ce9aaf07",
+  "edition": "ce9aaf07",
+  "scope": [
+    "ONO-138",
+    "ONO-139",
+    "ONO-140"
+  ],
+  "base_build": "undertaking-survey@ce9aaf07",
+  "implementation_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "evidence_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "observations": [
+    "Both policies completed 380,370 funded purchases over 65,536 paired scenarios. Mean premium $14.55. Street rents and final support matched for each pair.",
+    "For $48 and ordinary calendar, 55,623 pairs completed, 5,376 pairs lost support and 4,537 distant plans stalled for cash while local purchases finished."
+  ],
+  "limits": [
+    "Uses a mature city, one active Glassworks and fixed purchase policies. It gives the optional future use of a civic privilege no cash value."
+  ],
+  "evidence": [
+    "acceptance/undertaking-survey/economy/city/README.md",
+    "acceptance/undertaking-survey/economy/city/run.py",
+    "acceptance/undertaking-survey/economy/city/city.c",
+    "acceptance/undertaking-survey/economy/city/Makefile",
+    "acceptance/undertaking-survey/economy/city/control.csv.gz",
+    "acceptance/undertaking-survey/economy/city/stress.csv.gz",
+    "acceptance/undertaking-survey/economy/city/results.json"
+  ]
+}

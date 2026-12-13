@@ -1,0 +1,30 @@
+{
+  "feature": "ONO-138",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "build": "undertaking-survey-balance@ce9aaf07",
+  "edition": "ce9aaf07",
+  "scope": [
+    "ONO-138",
+    "ONO-139",
+    "ONO-140"
+  ],
+  "base_build": "undertaking-survey@ce9aaf07",
+  "implementation_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "evidence_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "observations": [
+    "On 65,536 R8 seeds Dove Relay won 64,233 times, Vein Abbey 677 and the express 626. Median saving $22.",
+    "Without the relay spur direct wins or ties on 32,802 deeds. Options differ in journey time, changes and freight cadence."
+  ],
+  "limits": [
+    "Prices a single extension with two existing lines. It excludes the historical capital cost of the branch."
+  ],
+  "evidence": [
+    "acceptance/undertaking-survey/economy/rail/README.md",
+    "acceptance/undertaking-survey/economy/rail/branches.c",
+    "acceptance/undertaking-survey/economy/rail/rail.mk",
+    "acceptance/undertaking-survey/economy/rail/seedrail.csv.gz",
+    "acceptance/undertaking-survey/economy/rail/report.py"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "feature": "ONO-140",
+  "status": "pass",
+  "reviewer": "Codex / integration",
+  "build": "undertaking-survey-balance@ce9aaf07",
+  "edition": "ce9aaf07",
+  "scope": [
+    "ONO-138",
+    "ONO-139",
+    "ONO-140"
+  ],
+  "base_build": "undertaking-survey@ce9aaf07",
+  "implementation_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "evidence_commit": "88c5e0d1d4d95975442ceb641f8b3f1e44ea6b8f",
+  "rom_sha256": "ce9aaf07efed81a9b4362e77c9c06b5f5b2396a8bd9aff733fdc33cd663c1d68",
+  "observations": [
+    "Packed all deeds from both native trials with matching terrain and paths. Verified decoded table SHA-256 44e3b4f396b16409b62c5350133c2d916847fd3317734f62535f6f0bf61217e2.",
+    "Offline Playwright passed at 1350, 390 and 320 pixels. Checked price reversals, wrap, picking a histogram bin, presets, maps, route choices and switching between views."
+  ],
+  "limits": [
+    "Tested in headless Chromium. The reader uses recorded model scenarios, not a live journal."
+  ],
+  "evidence": [
+    "acceptance/undertaking-survey/economy/README.md",
+    "acceptance/undertaking-survey/economy/archive.py",
+    "acceptance/undertaking-survey/economy/check.py",
+    "acceptance/undertaking-survey/economy/pack.py",
+    "acceptance/undertaking-survey/economy/field.template.html",
+    "acceptance/undertaking-survey/economy/plan.c",
+    "acceptance/undertaking-survey/economy/plan.mk",
+    "acceptance/undertaking-survey/economy/Survey-Book-ce9aaf07.zip"
+  ]
+}
