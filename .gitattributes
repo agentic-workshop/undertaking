@@ -33,3 +33,6 @@ acceptance/undertaking-zoom-fix/coverage/llvm-lines.txt whitespace=-blank-at-eof
 
 # The deterministic atlas exporter terminates this generated bank with a blank line.
 mine/src/zoom_patterns_b.c whitespace=-blank-at-eof
+
+# The release manifest binds ROM, replay and reader output byte for byte.
+acceptance/undertaking-reach/release/** -text

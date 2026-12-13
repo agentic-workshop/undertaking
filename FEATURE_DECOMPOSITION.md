@@ -4,7 +4,7 @@
 
 ## Saint Orra and the Reach
 
-On 13 December 2026 JC requested a procedural city, visible neighbourhood control, a scrollable region, player-built railways and contextual lessons. The next cartridge builds on the illustrated Codex. The [design](PRD.md#saint-orra-and-the-reach) and [memory plan](ARCHITECTURE.md#street-and-railway-surveys) keep both editions compatible on import.
+On 13 December 2026 JC requested a procedural city, visible neighbourhood control, a scrollable region, player-built railways and contextual lessons. The [Reach cartridge](acceptance/undertaking-reach/README.md) builds on the illustrated Codex. The [design](PRD.md#saint-orra-and-the-reach) and [memory plan](ARCHITECTURE.md#street-and-railway-surveys) keep both editions compatible on import.
 
 | Packet | Work |
 | --- | --- |

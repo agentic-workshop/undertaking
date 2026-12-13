@@ -51,7 +51,7 @@ python3 -B acceptance/undertaking-reach/rail/saturation.py
   of a petition the House cannot afford. It compares quotes from both ends,
   checks the cash book after each order and follows two saves across three
   boots.
-- [Saturation](saturation.py) is a longer, optional run. It buys every one
+- [Saturation](saturation.py) is in the full qualification run. It buys every one
   of the 190 possible lines, reloads the full map, lifts every line and
   reloads the empty map. It independently calculates the fare after each
   order.

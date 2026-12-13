@@ -37,11 +37,13 @@ def staged():
 def stage_campaign():
     # Use the reviewed cartridge, never an untracked developer build. The
     # House player contains the emulator and handles its own battery files.
-    release = SITE.parent / "acceptance/undertaking-codex/release/49da9ceb"
+    from campaign_release import RELEASE, ROM_SHA256
+
+    release = SITE.parent / RELEASE
     kit = json.loads((release / "checks/kit.json").read_text())
     rom = release / "undertaking.gbc"
     digest = sha256(rom.read_bytes()).hexdigest()
-    if digest != kit["files"][rom.name] or not digest.startswith(release.name):
+    if digest != ROM_SHA256 or digest != kit["files"][rom.name]:
         raise ValueError("Campaign cartridge does not match the reviewed release")
     with staged() as player:
         shutil.copyfile(SITE / "campaign.ico", player / "favicon.ico")

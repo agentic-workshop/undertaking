@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ONO-107. Drive the local production worker with Chromium and the released tapes.
+"""Drive the local production worker with Chromium and the released tapes.
 
 python3 -B acceptance/undertaking-campaign/site/browser.py \
     --url http://127.0.0.1:18807/ --out /tmp/site-proof
@@ -21,12 +21,14 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[3]
 CODEX = ROOT / "acceptance/undertaking-codex"
-RELEASE = CODEX / "release/49da9ceb"
-CHECKS = RELEASE / "checks"
-ROM = "49da9cebf56148f08021d66d664a70c1d693a9517d03378ffeb1295ab7a0df7a"
-PLAYER = "47000a20d266482bd3408e181fe34d7d3488cbca29da4840979604435a8fc270"
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "site/scripts"))
+from campaign_release import RELEASE, ROM_SHA256 as ROM
+
+CHECKS = ROOT / RELEASE / "checks"
+PLAYER = json.loads((CHECKS / "kit.json").read_text())["files"]["Undertaking.html"]
+
 sys.path.insert(0, str(CODEX / "browser"))
 from replay import replay_title, reference
 from player_test import CLOCK, advance, export, key, lcd, save_bytes, screen, sha, tap, validate_slot
@@ -93,7 +95,7 @@ def open_worker(context, root, proof):
     html = delivered.body()
     assert sha(html) == PLAYER, "Unexpected player response"
     match = re.search(rb"const rom=decode\('([A-Za-z0-9+/=]+)'\)", html)
-    assert match and b64decode(match[1], validate=True) == (RELEASE/"undertaking.gbc").read_bytes()
+    assert match and b64decode(match[1], validate=True) == (ROOT/RELEASE/"undertaking.gbc").read_bytes()
     assert tab.locator("meta[name=rom-sha256]").get_attribute("content") == ROM
     tab.wait_for_function("!!window.draw")
     assert not tab.locator("#notice").inner_text()
@@ -121,10 +123,10 @@ def resume(tab, out, shift):
     advance(tab, 200)
     tap(tab, "A", 96)
     key(tab, "z", 180)
-    # PyBoy 2.9.0 cold boots after the same two orders below on 49da9ceb.
+    # PyBoy 2.9.0 cold boots after the same two orders in native.py.
     # The old and new towns visibly differ in both the turn and House cash.
-    towns = {9: "ef472b07132d0d57fad7fc4e6fb5591b767a906fff5c274d545d25c174d7175a",
-             10: "cf29695b77563ab0698abef0af9d7e7abfee9bc11da26893c261f13baee7dee3"}
+    towns = {9: "b4f75988c22043233c7e325c63a485e86fadaeb562be0bdfa9f6fa1978b763f6",
+             10: "11d35132398d9297f63e167cdabe0ace16e21e31a9736ee43035de3c27dbd2d2"}
     image = screen(tab)
     (out/f"town-{shift}.png").write_bytes(image)
     assert sha(lcd(image)) == towns[shift], (shift, sha(lcd(image)))
@@ -168,10 +170,10 @@ def exchange(tab, out, source, shift):
 def check(data, index, turn):
     assert len(data) == 8192
     page = data[4096*index:4096*(index+1)]
-    assert page[4080:4083] == b"UT\x04"
+    assert page[4080:4083] == b"UT\x05"
     assert int.from_bytes(page[:2], "little") == 0x51a7
     assert int.from_bytes(page[2:4], "little") == turn
-    validate_slot(data, index, turn)
+    validate_slot(data, index, turn, 5)
 
 
 def main():
@@ -190,8 +192,9 @@ def main():
     sealed = json.loads((CHECKS/"sealed/run.json").read_text())
     qualified = json.loads((CHECKS/"offline.json").read_text())
     assert run["rom_sha256"] == sealed["rom_sha256"] == qualified["rom_sha256"] == ROM
-    assert sha((RELEASE/"undertaking.gbc").read_bytes()) == ROM and qualified["html_sha256"] == PLAYER
+    assert sha((ROOT/RELEASE/"undertaking.gbc").read_bytes()) == ROM and qualified["html_sha256"] == PLAYER
     journal = qualified["journal"]
+    assert journal["version"] == 5
     first, second = journal["turns"]
     proof = dict(rom_sha256=ROM, html_sha256=PLAYER, smoke_sha256=sha(smoke.read_bytes()),
                  reader_inputs=len(run["pad"]), sealed_sha256=sha((CHECKS/"sealed/run.json").read_bytes()),
@@ -239,7 +242,7 @@ def main():
         assert tab.locator("#save-status").inner_text() == f"Saved at shift {second}"
         assert export(tab) == saved
         cold = {str(n):sha(lcd((out/f"town-{n}.png").read_bytes())) for n in (first, second)}
-        proof["journal"] = dict(version=4, bytes=len(source), shifts=[first,second],
+        proof["journal"] = dict(version=5, bytes=len(source), shifts=[first,second],
                                 import_sha256=sha(source), export_sha256=sha(saved),
                                 cold_match=True, cold_rgb555_sha256=cold)
         context.close()

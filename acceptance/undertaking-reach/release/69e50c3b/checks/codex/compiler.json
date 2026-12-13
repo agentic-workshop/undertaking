@@ -1,0 +1,113 @@
+{
+  "deterministic": [
+    "codex.json",
+    "codex_audit.h",
+    "codex_bank12.c",
+    "codex_bank13.c",
+    "codex_bank14.c",
+    "codex_bank17.c",
+    "codex_bank5.c",
+    "codex_bank9.c",
+    "codex_pages.c",
+    "codex_pages.h"
+  ],
+  "negative_cases": [
+    "duplicate key",
+    "duplicate home",
+    "duplicate menu",
+    "missing key",
+    "private key",
+    "invalid identifier",
+    "unfiled article",
+    "unknown rule",
+    "missing aliases",
+    "duplicate alias",
+    "lost heading",
+    "missing link",
+    "list as a link",
+    "duplicate edge",
+    "unsupported glyph",
+    "text bytes",
+    "title width",
+    "ink overflow",
+    "too many rows",
+    "empty text",
+    "no pages",
+    "three-digit pager",
+    "unknown icon",
+    "unknown plate",
+    "invalid illustration",
+    "sprite on portrait",
+    "unlabelled specimens",
+    "clipped caption",
+    "private heading",
+    "private alias",
+    "private lines",
+    "private target",
+    "misspelt gate",
+    "missing alternative",
+    "unmarked alternative",
+    "outside the summit",
+    "unguarded disclosure",
+    "missing art index",
+    "oversize caption row",
+    "zero caption origin",
+    "bank allowance"
+  ],
+  "long_fixture": 99,
+  "records": 130,
+  "leaves": 288,
+  "variants": 6,
+  "inputs": 84,
+  "unused": {
+    "art": [],
+    "plates": [],
+    "icons": []
+  },
+  "banks": [
+    {
+      "bank": 5,
+      "pages": 76,
+      "bytes": 11110,
+      "stream": 346,
+      "table": 194
+    },
+    {
+      "bank": 9,
+      "pages": 50,
+      "bytes": 11149,
+      "stream": 2681,
+      "table": 2581
+    },
+    {
+      "bank": 12,
+      "pages": 43,
+      "bytes": 11100,
+      "stream": 4200,
+      "table": 4114
+    },
+    {
+      "bank": 13,
+      "pages": 44,
+      "bytes": 11179,
+      "stream": 4047,
+      "table": 3959
+    },
+    {
+      "bank": 14,
+      "pages": 38,
+      "bytes": 11278,
+      "stream": 4135,
+      "table": 4059
+    },
+    {
+      "bank": 17,
+      "pages": 43,
+      "bytes": 10793,
+      "stream": 280,
+      "table": 194
+    }
+  ],
+  "manifest_sha256": "ef9ecfdf894a1f9211d42a571bb98eacbbd4d322c6883064cbf46868e4d79f80",
+  "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8"
+}

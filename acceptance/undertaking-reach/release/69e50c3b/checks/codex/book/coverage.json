@@ -1,0 +1,636 @@
+{
+  "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+  "symbols_sha256": "391a1365a1da01e2712d298bfe57f5f45a3cc4007b1f5e3c03dcca231ac84ef1",
+  "manifest_sha256": "ef9ecfdf894a1f9211d42a571bb98eacbbd4d322c6883064cbf46868e4d79f80",
+  "pyboy": "2.9.0",
+  "smoke": {
+    "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+    "steps": 29,
+    "frames": 443,
+    "glyph_runs": 429,
+    "held_turns": 0,
+    "B_returns": 2,
+    "checked_pages": 12,
+    "followed_edges": 8,
+    "fastest": {
+      "frame": 279,
+      "button": "right",
+      "origin": [
+        5,
+        0,
+        0
+      ],
+      "dest": [
+        5,
+        1,
+        0
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 11,
+      "displayed": 12,
+      "elapsed": 14
+    },
+    "slowest": {
+      "frame": 553,
+      "button": "a",
+      "origin": [
+        15,
+        0,
+        7
+      ],
+      "dest": [
+        129,
+        0,
+        0
+      ],
+      "depth": 7,
+      "changed": 5,
+      "ready": 24,
+      "displayed": 25,
+      "elapsed": 27
+    },
+    "png": 13,
+    "cold_matches": 13,
+    "stack_margin": 756,
+    "objects": 31,
+    "peak": 9,
+    "pad_sha256": "568cb101c461e932c369a3832b5d81c6668dc6b33609987f42fc1b6948221b82",
+    "index_sha256": "501af00c6889016b3bb55e8919b946b63a29c04d97578b1cae59903fc831cc71"
+  },
+  "boundaries": {
+    "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+    "redraws": 47,
+    "inspected_frames": 1232,
+    "seal_rgb_sha256": "14861f85ca9a4fae109ab3e2d2f4ddff0aa4e625a3ae0aa639ffa582ec954820",
+    "seal_frames": 717,
+    "seal_range": [
+      10,
+      28
+    ],
+    "contacts": [
+      {
+        "case": "quick-5",
+        "result": "ore_route",
+        "frames": [
+          17,
+          33
+        ]
+      },
+      {
+        "case": "quick-8",
+        "result": "ore_route",
+        "frames": [
+          17,
+          33
+        ]
+      },
+      {
+        "case": "quick-10",
+        "result": "ore_route",
+        "frames": [
+          17,
+          33
+        ]
+      },
+      {
+        "case": "quick-13",
+        "result": "ore_route",
+        "frames": [
+          17,
+          33
+        ]
+      },
+      {
+        "case": "quick-14",
+        "result": "ore_route",
+        "frames": [
+          17,
+          34
+        ]
+      },
+      {
+        "case": "quick-17",
+        "result": "ore_route",
+        "frames": [
+          17,
+          35
+        ]
+      },
+      {
+        "case": "held",
+        "result": "ore_route",
+        "frames": [
+          17,
+          34
+        ]
+      },
+      {
+        "case": "one-frame",
+        "result": "ore_route",
+        "frames": [
+          17,
+          34
+        ]
+      },
+      {
+        "case": "chord",
+        "result": "truck_sales",
+        "frames": [
+          17
+        ]
+      },
+      {
+        "case": "overlap",
+        "result": "truck_sales",
+        "frames": [
+          17
+        ]
+      },
+      {
+        "case": "repeat",
+        "result": "ore_route",
+        "frames": [
+          17,
+          33
+        ]
+      },
+      {
+        "case": "second-back",
+        "result": "freight",
+        "frames": [
+          18,
+          33
+        ]
+      },
+      {
+        "case": "page-turn",
+        "result": "ore_route",
+        "frames": [
+          20,
+          38
+        ]
+      }
+    ],
+    "steps": 107,
+    "frames": 2480,
+    "glyph_runs": 1658,
+    "held_turns": 0,
+    "B_returns": 3,
+    "checked_pages": 32,
+    "followed_edges": 18,
+    "fastest": {
+      "frame": 556,
+      "button": "right",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        1,
+        0
+      ],
+      "depth": 9,
+      "changed": 3,
+      "ready": 12,
+      "displayed": 13,
+      "elapsed": 15,
+      "source_seal_target": [
+        2,
+        10,
+        3
+      ]
+    },
+    "slowest": {
+      "frame": 390,
+      "button": "right",
+      "origin": [
+        26,
+        0,
+        0
+      ],
+      "dest": [
+        26,
+        1,
+        0
+      ],
+      "depth": 5,
+      "changed": 3,
+      "ready": 30,
+      "displayed": 31,
+      "elapsed": 33,
+      "source_seal_target": [
+        2,
+        28,
+        3
+      ]
+    },
+    "png": 15,
+    "cold_matches": 15,
+    "stack_margin": 754,
+    "objects": 31,
+    "peak": 10,
+    "pad_sha256": "50b4f60a0b89fd6c549855a66026d2eeb19cfe6f6f781b5cb8cdb8bceaefb1ad",
+    "index_sha256": "8d16a052467ba9848807cc81c8e0bb805478520b1f4dd72d1aaac76a769c39d8"
+  },
+  "public": {
+    "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+    "coverage": {
+      "records": {
+        "contents": 1,
+        "ranges": 1,
+        "section": 14,
+        "index": 8,
+        "article": 106
+      },
+      "leaves": {
+        "contents": 2,
+        "ranges": 1,
+        "section": 20,
+        "index": 51,
+        "article": 214
+      },
+      "links": {
+        "contents": 16,
+        "ranges": 8,
+        "section": 106,
+        "index": 383,
+        "article": 428
+      },
+      "pages": 288,
+      "edges": 941,
+      "templates": {
+        "section": 23,
+        "index": 51,
+        "article": 166,
+        "portrait": 5,
+        "text": 8,
+        "specimen": 35
+      },
+      "widest": {
+        "title": {
+          "key": "refinery",
+          "leaf": 0,
+          "text": "Glass and Tonic gear",
+          "width": 89
+        },
+        "parent": {
+          "key": "underground",
+          "leaf": 0,
+          "text": "The mountain   L/R 1/4",
+          "width": 103
+        },
+        "word": {
+          "key": "council",
+          "leaf": 0,
+          "text": "Neighbourhoods",
+          "width": 67
+        },
+        "item": {
+          "key": "index_MNO",
+          "leaf": 2,
+          "text": "New deed with tutorial",
+          "width": 94
+        },
+        "footer": {
+          "key": "contents",
+          "leaf": 0,
+          "text": "A Go  B Back  Sel Home  Start Exit",
+          "width": 149
+        },
+        "body": {
+          "key": "research",
+          "leaf": 0,
+          "text": "Cart steps drop from 4 to 3 ticks.",
+          "width": 148
+        },
+        "link": {
+          "key": "sockets",
+          "leaf": 0,
+          "text": "Glass and Tonic gear",
+          "width": 89
+        },
+        "caption": {
+          "key": "travel_time",
+          "leaf": 0,
+          "text": "Night mail",
+          "width": 39
+        }
+      },
+      "contrast": {
+        "brass": 8.89,
+        "paper": 15.11
+      }
+    },
+    "altered_cart_rejected": [
+      "CART_G2.0",
+      "CART_G2.1",
+      "CART_G2.2",
+      "CART_G2.3",
+      "CART_G2.4",
+      "CART_G2.5",
+      "CART_G2.6",
+      "CART_G2.7",
+      "CART_G2.8"
+    ],
+    "back_while_loading": {
+      "frame": 55801,
+      "button": "A then held B",
+      "origin": [
+        48,
+        0,
+        0
+      ],
+      "dest": [
+        48,
+        0,
+        0
+      ],
+      "depth": 2,
+      "entered": 17,
+      "restored": 34,
+      "elapsed": 99
+    },
+    "steps": 2851,
+    "frames": 55748,
+    "glyph_runs": 36638,
+    "held_turns": 7,
+    "B_returns": 977,
+    "checked_pages": 288,
+    "followed_edges": 941,
+    "fastest": {
+      "frame": 21094,
+      "button": "right",
+      "origin": [
+        23,
+        1,
+        7
+      ],
+      "dest": [
+        23,
+        2,
+        0
+      ],
+      "depth": 2,
+      "changed": 3,
+      "ready": 9,
+      "displayed": 10,
+      "elapsed": 12
+    },
+    "slowest": {
+      "frame": 22055,
+      "button": "b",
+      "origin": [
+        27,
+        0,
+        0
+      ],
+      "dest": [
+        26,
+        1,
+        0
+      ],
+      "depth": 2,
+      "changed": 5,
+      "ready": 32,
+      "displayed": 33,
+      "elapsed": 35
+    },
+    "png": 300,
+    "cold_matches": 300,
+    "stack_margin": 754,
+    "objects": 31,
+    "peak": 10,
+    "pad_sha256": "b3920abd82f198927217cec9a698303ff1591ba75655f1c655a3e83319c1e0e5",
+    "index_sha256": "d18a6c2b326fe27ea6b646e063e61f097f2ecd9d3a74436d299a1691ee173a70"
+  },
+  "volatile": {
+    "rom_sha256": "8d25e631b684eb7694d919ac3794eca79cdc1a3f155c55ec752bda2bcd9856ee",
+    "steps": 29,
+    "frames": 443,
+    "glyph_runs": 429,
+    "held_turns": 0,
+    "B_returns": 2,
+    "checked_pages": 12,
+    "followed_edges": 8,
+    "fastest": {
+      "frame": 279,
+      "button": "right",
+      "origin": [
+        5,
+        0,
+        0
+      ],
+      "dest": [
+        5,
+        1,
+        0
+      ],
+      "depth": 1,
+      "changed": 3,
+      "ready": 11,
+      "displayed": 12,
+      "elapsed": 14
+    },
+    "slowest": {
+      "frame": 553,
+      "button": "a",
+      "origin": [
+        15,
+        0,
+        7
+      ],
+      "dest": [
+        129,
+        0,
+        0
+      ],
+      "depth": 7,
+      "changed": 5,
+      "ready": 24,
+      "displayed": 25,
+      "elapsed": 27
+    },
+    "png": 13,
+    "cold_matches": 13,
+    "stack_margin": 756,
+    "objects": 31,
+    "peak": 9,
+    "pad_sha256": "81c340988f35f174b6458eec7ab5f9a7100fcbc99431d82b31f4cbfd4cdcdc87",
+    "index_sha256": "501af00c6889016b3bb55e8919b946b63a29c04d97578b1cae59903fc831cc71"
+  },
+  "known": {
+    "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+    "journal_sha256": "688f6ea6aaf7131241324c47b532593b898318855c36b801496f4299dc602813",
+    "seed": "51A7",
+    "turn": 20,
+    "clock": 28,
+    "known_leaves": [
+      [
+        "chapel",
+        1
+      ],
+      [
+        "awakening",
+        1
+      ],
+      [
+        "clock",
+        0
+      ],
+      [
+        "ascent",
+        1
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "resolve",
+        1
+      ]
+    ],
+    "journal_unchanged": true,
+    "steps": 54,
+    "frames": 759,
+    "glyph_runs": 654,
+    "held_turns": 0,
+    "B_returns": 0,
+    "checked_pages": 12,
+    "followed_edges": 6,
+    "fastest": {
+      "frame": 423,
+      "button": "right",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        1,
+        0
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 12,
+      "displayed": 13,
+      "elapsed": 15
+    },
+    "slowest": {
+      "frame": 486,
+      "button": "a",
+      "origin": [
+        14,
+        0,
+        2
+      ],
+      "dest": [
+        116,
+        0,
+        0
+      ],
+      "depth": 2,
+      "changed": 5,
+      "ready": 22,
+      "displayed": 23,
+      "elapsed": 25
+    },
+    "png": 7,
+    "cold_matches": 7,
+    "stack_margin": 736,
+    "objects": 18,
+    "peak": 6,
+    "pad_sha256": "e0bedfb2935b28d9145b43cb21f342725e946995bc8d51387001f4211be9ec0b",
+    "index_sha256": "03d2ea30a095bbbfdb15c778ff7ad61c62b06b92ac8a91ab7040e76baa33a608"
+  },
+  "legacy": {
+    "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+    "journal_sha256": "e7752580afb0d5bfcb1b2d470bff29a547ac1695bc650fd7f50236b4e5a0d2f1",
+    "seed": "51A7",
+    "turn": 20,
+    "clock": 28,
+    "known_leaves": [
+      [
+        "chapel",
+        1
+      ],
+      [
+        "awakening",
+        1
+      ],
+      [
+        "clock",
+        0
+      ],
+      [
+        "ascent",
+        1
+      ],
+      [
+        "resolve",
+        0
+      ],
+      [
+        "resolve",
+        1
+      ]
+    ],
+    "journal_unchanged": true,
+    "steps": 54,
+    "frames": 759,
+    "glyph_runs": 654,
+    "held_turns": 0,
+    "B_returns": 0,
+    "checked_pages": 12,
+    "followed_edges": 6,
+    "fastest": {
+      "frame": 421,
+      "button": "right",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dest": [
+        0,
+        1,
+        0
+      ],
+      "depth": 0,
+      "changed": 3,
+      "ready": 12,
+      "displayed": 13,
+      "elapsed": 15
+    },
+    "slowest": {
+      "frame": 484,
+      "button": "a",
+      "origin": [
+        14,
+        0,
+        2
+      ],
+      "dest": [
+        116,
+        0,
+        0
+      ],
+      "depth": 2,
+      "changed": 5,
+      "ready": 22,
+      "displayed": 23,
+      "elapsed": 25
+    },
+    "png": 7,
+    "cold_matches": 7,
+    "stack_margin": 736,
+    "objects": 18,
+    "peak": 6,
+    "pad_sha256": "3a4741125e4754360f57bd049591e400111c12c55e317df4e9c186ed40d7a5b5",
+    "index_sha256": "111ee3e922dc17f870b1f6748425e42f29c95c2f2d91126c5c0b6b5d1dc8e357"
+  }
+}

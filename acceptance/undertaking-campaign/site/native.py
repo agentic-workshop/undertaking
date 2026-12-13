@@ -10,9 +10,11 @@ import sys
 from pyboy import PyBoy
 
 ROOT = Path(__file__).resolve().parents[3]
-RELEASE = ROOT / "acceptance/undertaking-codex/release/49da9ceb"
-CHECKS = RELEASE / "checks"
-ROM = (RELEASE / "undertaking.gbc").read_bytes()
+sys.path.insert(0, str(ROOT / "site/scripts"))
+from campaign_release import RELEASE, ROM_SHA256
+
+CHECKS = ROOT / RELEASE / "checks"
+ROM = (ROOT / RELEASE / "undertaking.gbc").read_bytes()
 
 
 def boot(save=None):
@@ -70,7 +72,7 @@ def compare_slots(fresh, exported, count):
         start = 4096*i
         meta = start+4080
         length = int.from_bytes(fresh[meta+10:meta+12], "little")
-        assert fresh[meta:meta+3] == b"UT\x04" and 0 < length <= 4080
+        assert fresh[meta:meta+3] == b"UT\x05" and 0 < length <= 4080
         assert fresh[meta:meta+13] == exported[meta:meta+13]
         assert fresh[start:start+length] == exported[start:start+length]
         compared += length+13
@@ -83,7 +85,8 @@ def reference(worker):
         raise ValueError("Python assertions must be enabled")
     run = json.loads((CHECKS / "sealed/run.json").read_text())
     journal = json.loads((CHECKS / "offline.json").read_text())["journal"]
-    assert run["rom_sha256"] == sha256(ROM).hexdigest()
+    assert run["rom_sha256"] == sha256(ROM).hexdigest() == ROM_SHA256
+    assert journal["version"] == 5
     assert journal["turns"] == [9, 10]
     end = run["captures"]["town"]["frame"]
     p = boot()

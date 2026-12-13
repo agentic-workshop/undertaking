@@ -11,7 +11,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[3]
-RELEASE = Path("acceptance/undertaking-codex/release/49da9ceb")
+sys.path.insert(0, str(ROOT / "site/scripts"))
+from campaign_release import RELEASE, ROM_SHA256
+
 KIT = json.loads((ROOT / RELEASE / "checks/kit.json").read_text())
 ROM = RELEASE / "undertaking.gbc"
 
@@ -46,7 +48,7 @@ def inspect(site, campaign):
         assert match and base64.b64decode(match[1], validate=True) == (ROOT / ROM).read_bytes()
         assert not any((client / name).exists() for name in ("current.gbc", "telemetry.json", "state-model.json"))
         card = digest(ROOT / ROM)
-        assert card == KIT["files"]["undertaking.gbc"]
+        assert card == KIT["files"]["undertaking.gbc"] == ROM_SHA256
     else:
         card = digest(ROOT / "mine/build/ono-sendai-mine.gbc")
         assert card == assets["current.gbc"] == json.loads((client / "telemetry.json").read_text())["rom_sha256"]
@@ -57,7 +59,8 @@ def inspect(site, campaign):
 
 def exercise(root, expected):
     pack = Path("site/scripts/package-undertaking.py")
-    for relative in (pack, ROM, RELEASE / "checks/kit.json", "mine/house/pack.mjs",
+    for relative in (pack, pack.with_name("campaign_release.py"), ROM, RELEASE / "checks/kit.json",
+                     "mine/house/pack.mjs",
                      "mine/tools/preview/serve.py", "site/THIRD_PARTY_NOTICES.txt", "site/campaign.ico"):
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)

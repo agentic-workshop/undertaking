@@ -1,0 +1,1396 @@
+{
+  "rom_sha256": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+  "symbols_sha256": "391a1365a1da01e2712d298bfe57f5f45a3cc4007b1f5e3c03dcca231ac84ef1",
+  "probe_sha256": "077ae41decd0dd5bedfd24d83fb9e7e4cc331c79af04b0580479f4a31349b8e9",
+  "pyboy": "2.9.0",
+  "passed": true,
+  "seed": "51A7",
+  "loan": 2,
+  "method": "Two cold boots using pad input and the cartridge's 8192-byte battery save. Every transition frame compared against the full 160 by 144 LCD and OAM.",
+  "cards": [
+    {
+      "label": "lease",
+      "caption": "Red Abbey",
+      "plate": "coach",
+      "source": "RIDE",
+      "target": "LAND",
+      "first": 1623,
+      "last": 1640,
+      "lcd_frames": 18,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "2c1fdef1bbba7a0e6fac3bcefc97f57fc4c3c2bbb7bd5bf541d32eb065bea552",
+      "before": {
+        "seed": 20903,
+        "turn": 3,
+        "cash": 70,
+        "receipts": 70,
+        "expenses": 0,
+        "active": 0,
+        "where": 0,
+        "home": 23,
+        "debt": 0,
+        "rng": 20455,
+        "owned": [
+          0
+        ],
+        "pit_cash": 28,
+        "tick": 44,
+        "sold": 9,
+        "due": 119
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 4,
+        "cash": 70,
+        "receipts": 70,
+        "expenses": 0,
+        "active": 0,
+        "where": 1,
+        "home": 8,
+        "debt": 0,
+        "rng": 34105,
+        "owned": [
+          0
+        ],
+        "pit_cash": 28,
+        "tick": 44,
+        "sold": 12,
+        "due": 116
+      },
+      "shifts": 1,
+      "distance": 2,
+      "cancel_first": true
+    },
+    {
+      "label": "city",
+      "caption": "Saint Orra",
+      "plate": "coach",
+      "source": "RIDE",
+      "target": "TOWN",
+      "first": 1808,
+      "last": 1828,
+      "lcd_frames": 21,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "eb149d6b6de43d4e04cae79d2aeaff5d5178c87a57ebfcb632e4f8598dc94647",
+      "before": {
+        "seed": 20903,
+        "turn": 4,
+        "cash": 17,
+        "receipts": 70,
+        "expenses": 53,
+        "active": 1,
+        "where": 1,
+        "home": 8,
+        "debt": 0,
+        "rng": 44213,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 0,
+        "due": 116
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 5,
+        "cash": 25,
+        "receipts": 78,
+        "expenses": 53,
+        "active": 1,
+        "where": 5,
+        "home": 17,
+        "debt": 0,
+        "rng": 44213,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 3,
+        "due": 113
+      },
+      "shifts": 1,
+      "distance": 2,
+      "cancel_first": false
+    },
+    {
+      "label": "second",
+      "caption": "Red Abbey",
+      "plate": "coach",
+      "source": "RIDE",
+      "target": "MINE",
+      "first": 1951,
+      "last": 1971,
+      "lcd_frames": 21,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "2c1fdef1bbba7a0e6fac3bcefc97f57fc4c3c2bbb7bd5bf541d32eb065bea552",
+      "before": {
+        "seed": 20903,
+        "turn": 5,
+        "cash": 25,
+        "receipts": 78,
+        "expenses": 53,
+        "active": 1,
+        "where": 5,
+        "home": 17,
+        "debt": 0,
+        "rng": 44213,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 3,
+        "due": 113
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 6,
+        "cash": 47,
+        "receipts": 100,
+        "expenses": 53,
+        "active": 1,
+        "where": 1,
+        "home": 8,
+        "debt": 0,
+        "rng": 40449,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 6,
+        "due": 110
+      },
+      "shifts": 1,
+      "distance": 2,
+      "cancel_first": false
+    },
+    {
+      "label": "far",
+      "caption": "Orphan Hill",
+      "plate": "coach",
+      "source": "RIDE",
+      "target": "LAND",
+      "first": 2108,
+      "last": 2128,
+      "lcd_frames": 21,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "fc9f41ccf408425ac6e1ab8b7b7b1406f5e2413ee6024fc5be71954cd4703877",
+      "before": {
+        "seed": 20903,
+        "turn": 6,
+        "cash": 47,
+        "receipts": 100,
+        "expenses": 53,
+        "active": 1,
+        "where": 1,
+        "home": 8,
+        "debt": 0,
+        "rng": 40449,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 6,
+        "due": 110
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 8,
+        "cash": 66,
+        "receipts": 119,
+        "expenses": 53,
+        "active": 1,
+        "where": 2,
+        "home": 12,
+        "debt": 0,
+        "rng": 39185,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 12,
+        "due": 110
+      },
+      "shifts": 2,
+      "distance": 4,
+      "cancel_first": false
+    },
+    {
+      "label": "home",
+      "caption": "Nine Bells",
+      "plate": "coach",
+      "source": "RIDE",
+      "target": "MINE",
+      "first": 2273,
+      "last": 2300,
+      "lcd_frames": 28,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "32a2265f9a7ecf96c6ddd333be873f2e0cb893220c15ba9c1134e501fae2c091",
+      "before": {
+        "seed": 20903,
+        "turn": 8,
+        "cash": 66,
+        "receipts": 119,
+        "expenses": 53,
+        "active": 1,
+        "where": 2,
+        "home": 12,
+        "debt": 0,
+        "rng": 39185,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 0,
+        "sold": 12,
+        "due": 110
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 10,
+        "cash": 85,
+        "receipts": 138,
+        "expenses": 53,
+        "active": 0,
+        "where": 0,
+        "home": 23,
+        "debt": 0,
+        "rng": 34969,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "shifts": 2,
+      "distance": 4,
+      "cancel_first": false
+    },
+    {
+      "label": "signing",
+      "caption": "Signing",
+      "plate": "book",
+      "source": "GUIDE",
+      "target": "FILE",
+      "first": 2330,
+      "last": 2410,
+      "lcd_frames": 81,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "ae07293b117af24c175c4414e4853f0436b2b9b8f81c28ef31d6b031e51c96e3"
+    },
+    {
+      "label": "express",
+      "caption": "Orphan Hill",
+      "plate": "train",
+      "source": "RIDE",
+      "target": "LAND",
+      "first": 2852,
+      "last": 2870,
+      "lcd_frames": 19,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "b81b58e4f7cd655b38c888c49eb42b3b0efd319dbdfbfa943d43ff5ec8cd85e4",
+      "before": {
+        "seed": 20903,
+        "turn": 11,
+        "cash": 59,
+        "receipts": 138,
+        "expenses": 79,
+        "active": 0,
+        "where": 0,
+        "home": 23,
+        "debt": 0,
+        "rng": 34969,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "after": {
+        "seed": 20903,
+        "turn": 12,
+        "cash": 70,
+        "receipts": 149,
+        "expenses": 79,
+        "active": 0,
+        "where": 2,
+        "home": 12,
+        "debt": 0,
+        "rng": 63738,
+        "owned": [
+          0,
+          1
+        ],
+        "pit_cash": 28,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "shifts": 1,
+      "distance": 4,
+      "cancel_first": false
+    },
+    {
+      "label": "reopening",
+      "caption": "Reopening",
+      "plate": "book",
+      "source": "RESUME",
+      "target": "MINE",
+      "first": 267,
+      "last": 326,
+      "lcd_frames": 60,
+      "objects": 40,
+      "objects_per_line": 10,
+      "rgb_sha256": "27eb68ba2f4fee875965319b89ab252231cf153f1c3dd5f5ea8eb83c89c6bfe0"
+    }
+  ],
+  "saved": {
+    "seed": 20903,
+    "turn": 10,
+    "cash": 85,
+    "receipts": 138,
+    "expenses": 53,
+    "active": 0,
+    "where": 0,
+    "home": 23,
+    "debt": 0,
+    "rng": 34969,
+    "owned": [
+      0,
+      1
+    ],
+    "pit_cash": 28,
+    "tick": 44,
+    "sold": 18,
+    "due": 110
+  },
+  "battery_sha256": "5a9ede243c96d7f62a0398eabe1c4e95bb0a0cc30694e2d05b7ec9231bed6661",
+  "outbound": {
+    "frames": 2873,
+    "min_sp": "0xdf47",
+    "sampled_stack_margin": 711,
+    "sampled_sprites": 40,
+    "sampled_sprites_per_line": 10,
+    "pages": [
+      "CONFIRM",
+      "DESK",
+      "FILE",
+      "GUIDE",
+      "INTRO",
+      "LAND",
+      "LINK",
+      "MINE",
+      "ORIGIN",
+      "RIDE",
+      "SHIFT",
+      "TOWN",
+      "WORKS",
+      "WORLD"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        233,
+        "select"
+      ],
+      [
+        241,
+        "a"
+      ],
+      [
+        270,
+        "a"
+      ],
+      [
+        936,
+        "a"
+      ],
+      [
+        957,
+        "up"
+      ],
+      [
+        978,
+        "a"
+      ],
+      [
+        999,
+        "down"
+      ],
+      [
+        1020,
+        "a"
+      ],
+      [
+        1041,
+        "a"
+      ],
+      [
+        1062,
+        "a"
+      ],
+      [
+        1130,
+        "a"
+      ],
+      [
+        1155,
+        "a"
+      ],
+      [
+        1173,
+        "a"
+      ],
+      [
+        1205,
+        "b"
+      ],
+      [
+        1233,
+        "a"
+      ],
+      [
+        1257,
+        "a"
+      ],
+      [
+        1280,
+        "a"
+      ],
+      [
+        1290,
+        "select"
+      ],
+      [
+        1313,
+        "up"
+      ],
+      [
+        1321,
+        "up"
+      ],
+      [
+        1329,
+        "up"
+      ],
+      [
+        1337,
+        "a"
+      ],
+      [
+        1360,
+        "down"
+      ],
+      [
+        1368,
+        "down"
+      ],
+      [
+        1376,
+        "a"
+      ],
+      [
+        1385,
+        "a"
+      ],
+      [
+        1393,
+        "a"
+      ],
+      [
+        1401,
+        "b"
+      ],
+      [
+        1425,
+        "b"
+      ],
+      [
+        1449,
+        "select"
+      ],
+      [
+        1473,
+        "down"
+      ],
+      [
+        1481,
+        "a"
+      ],
+      [
+        1507,
+        "left"
+      ],
+      [
+        1519,
+        "up"
+      ],
+      [
+        1528,
+        "up"
+      ],
+      [
+        1540,
+        "a"
+      ],
+      [
+        1565,
+        "b"
+      ],
+      [
+        1592,
+        "a"
+      ],
+      [
+        1618,
+        "a"
+      ],
+      [
+        1643,
+        "a"
+      ],
+      [
+        1661,
+        "a"
+      ],
+      [
+        1689,
+        "select"
+      ],
+      [
+        1713,
+        "down"
+      ],
+      [
+        1721,
+        "a"
+      ],
+      [
+        1747,
+        "right"
+      ],
+      [
+        1759,
+        "right"
+      ],
+      [
+        1767,
+        "down"
+      ],
+      [
+        1777,
+        "a"
+      ],
+      [
+        1803,
+        "a"
+      ],
+      [
+        1831,
+        "select"
+      ],
+      [
+        1856,
+        "down"
+      ],
+      [
+        1864,
+        "a"
+      ],
+      [
+        1891,
+        "left"
+      ],
+      [
+        1903,
+        "left"
+      ],
+      [
+        1912,
+        "up"
+      ],
+      [
+        1920,
+        "a"
+      ],
+      [
+        1946,
+        "a"
+      ],
+      [
+        1974,
+        "select"
+      ],
+      [
+        1998,
+        "down"
+      ],
+      [
+        2006,
+        "a"
+      ],
+      [
+        2032,
+        "right"
+      ],
+      [
+        2044,
+        "right"
+      ],
+      [
+        2052,
+        "right"
+      ],
+      [
+        2064,
+        "right"
+      ],
+      [
+        2078,
+        "a"
+      ],
+      [
+        2103,
+        "a"
+      ],
+      [
+        2131,
+        "select"
+      ],
+      [
+        2154,
+        "down"
+      ],
+      [
+        2162,
+        "a"
+      ],
+      [
+        2188,
+        "left"
+      ],
+      [
+        2200,
+        "left"
+      ],
+      [
+        2208,
+        "left"
+      ],
+      [
+        2221,
+        "down"
+      ],
+      [
+        2233,
+        "down"
+      ],
+      [
+        2243,
+        "a"
+      ],
+      [
+        2268,
+        "a"
+      ],
+      [
+        2303,
+        "start"
+      ],
+      [
+        2325,
+        "a"
+      ],
+      [
+        2413,
+        "b"
+      ],
+      [
+        2436,
+        "b"
+      ],
+      [
+        2458,
+        "select"
+      ],
+      [
+        2482,
+        "down"
+      ],
+      [
+        2490,
+        "a"
+      ],
+      [
+        2516,
+        "a"
+      ],
+      [
+        2541,
+        "down"
+      ],
+      [
+        2549,
+        "a"
+      ],
+      [
+        2576,
+        "right"
+      ],
+      [
+        2584,
+        "right"
+      ],
+      [
+        2597,
+        "right"
+      ],
+      [
+        2612,
+        "up"
+      ],
+      [
+        2620,
+        "up"
+      ],
+      [
+        2634,
+        "a"
+      ],
+      [
+        2667,
+        "a"
+      ],
+      [
+        2698,
+        "select"
+      ],
+      [
+        2724,
+        "down"
+      ],
+      [
+        2732,
+        "a"
+      ],
+      [
+        2758,
+        "right"
+      ],
+      [
+        2770,
+        "right"
+      ],
+      [
+        2781,
+        "right"
+      ],
+      [
+        2797,
+        "up"
+      ],
+      [
+        2805,
+        "up"
+      ],
+      [
+        2821,
+        "a"
+      ],
+      [
+        2847,
+        "a"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [
+      [
+        1290,
+        "WITHDRAW",
+        0,
+        0,
+        32
+      ],
+      [
+        1385,
+        "WORK",
+        0,
+        1,
+        42
+      ],
+      [
+        1393,
+        "WORK",
+        0,
+        2,
+        56
+      ],
+      [
+        1401,
+        "WORK",
+        0,
+        3,
+        70
+      ],
+      [
+        1643,
+        "TRAVEL",
+        8,
+        4,
+        70
+      ],
+      [
+        1689,
+        "BUY",
+        1,
+        4,
+        17
+      ],
+      [
+        1831,
+        "TRAVEL",
+        17,
+        5,
+        25
+      ],
+      [
+        1974,
+        "TRAVEL",
+        8,
+        6,
+        47
+      ],
+      [
+        2131,
+        "TRAVEL",
+        12,
+        8,
+        66
+      ],
+      [
+        2303,
+        "TRAVEL",
+        23,
+        10,
+        85
+      ],
+      [
+        2698,
+        "CONNECT",
+        1,
+        11,
+        59
+      ],
+      [
+        2873,
+        "TRAVEL",
+        12,
+        12,
+        70
+      ]
+    ],
+    "captures": {
+      "title": {
+        "frame": 200,
+        "sha256": "7fbc1ec417be89f77c6e30ffb92d97ab5e46499d9ee8d7f907742e2bac15099a",
+        "page": "opening-0",
+        "seed": "0000",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "deed": {
+        "frame": 241,
+        "sha256": "45c104e991ca6216cb9d1b2d61c4a35a098d709f5825b1dbbe0703ac6d5dd1d9",
+        "page": "ORIGIN",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "inez": {
+        "frame": 270,
+        "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+        "page": "opening-2",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "saint-orra": {
+        "frame": 291,
+        "sha256": "9c8de0fae751946d6f3d2274d83d26c749e432bd19442e4ea996f539fa430ec5",
+        "page": "opening-1",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "accident": {
+        "frame": 936,
+        "sha256": "0a8b919652ada0b6b0e3b8d1d7c085c5260834b62b8c03b21aa97732fe1dc276",
+        "page": "opening-3",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "creditor": {
+        "frame": 999,
+        "sha256": "c58b5b7e70cdaddf486332c3db98926ecd05c128d56182445137e30bdcd9c917",
+        "page": "opening-4",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "offer": {
+        "frame": 1041,
+        "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+        "page": "opening-7",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "fitting": {
+        "frame": 1173,
+        "sha256": "e89f86a01a73647ac48f90b2ff2d48640ab5b7e4655e065480621deb37bbe9da",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 88
+      },
+      "overview": {
+        "frame": 1205,
+        "sha256": "63333365686cdce5b68f7fa8b931de859cae21c0cb7cb7bc0910b120060e984b",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 44,
+        "sold": 0,
+        "due": 88
+      },
+      "welcome": {
+        "frame": 1233,
+        "sha256": "e2aabe042f1de5b1c0429929ec3a50a14c3ca8d6e78cee98151feae28395bd4d",
+        "page": "INTRO",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 44,
+        "sold": 0,
+        "due": 88
+      },
+      "lease-before": {
+        "frame": 1618,
+        "sha256": "8cfa72224ecb28303546f7933a32bd6e97ca83411608fc7bbe1b3ed900875103",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 3,
+        "cash": 70,
+        "where": 0,
+        "tick": 44,
+        "sold": 9,
+        "due": 119
+      },
+      "lease": {
+        "frame": 1623,
+        "sha256": "6cdd949c5843f5f42338ccf29813c654712d1b03c010fa559485413dee8153bb",
+        "page": "LAND",
+        "seed": "51A7",
+        "turn": 4,
+        "cash": 70,
+        "where": 1,
+        "tick": 44,
+        "sold": 12,
+        "due": 116
+      },
+      "lease-after": {
+        "frame": 1643,
+        "sha256": "ec523aa89f7c04ce8f5c53b7939deb1f3ac89e40ff400f34d17c0a2025872ff9",
+        "page": "LAND",
+        "seed": "51A7",
+        "turn": 4,
+        "cash": 70,
+        "where": 1,
+        "tick": 44,
+        "sold": 12,
+        "due": 116
+      },
+      "city-before": {
+        "frame": 1803,
+        "sha256": "120aba9511dd84e94c48887940484154260cf36d7e6f0389688f7040c036ea71",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 4,
+        "cash": 17,
+        "where": 1,
+        "tick": 0,
+        "sold": 0,
+        "due": 116
+      },
+      "city": {
+        "frame": 1808,
+        "sha256": "36945b828fb3fc1fe8318aea3bc5fc1b855d4791374c2dcce05f17486b55a57a",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 5,
+        "cash": 17,
+        "where": 1,
+        "tick": 0,
+        "sold": 0,
+        "due": 113
+      },
+      "city-after": {
+        "frame": 1831,
+        "sha256": "7b7315f17c45aca8dfe59348c59c083510071f692ffe463fb562086c3e07d213",
+        "page": "TOWN",
+        "seed": "51A7",
+        "turn": 5,
+        "cash": 25,
+        "where": 5,
+        "tick": 0,
+        "sold": 3,
+        "due": 113
+      },
+      "second-before": {
+        "frame": 1946,
+        "sha256": "b24d2b3c84e0f72e97c0c012e7a2573f25d8ef8f2caa741a2b6078cdc145ddfc",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 5,
+        "cash": 25,
+        "where": 5,
+        "tick": 0,
+        "sold": 3,
+        "due": 113
+      },
+      "second": {
+        "frame": 1951,
+        "sha256": "6cdd949c5843f5f42338ccf29813c654712d1b03c010fa559485413dee8153bb",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 6,
+        "cash": 25,
+        "where": 5,
+        "tick": 0,
+        "sold": 3,
+        "due": 113
+      },
+      "second-after": {
+        "frame": 1974,
+        "sha256": "b4832bf5112486207a787af8248e6b9b4b971e82b57bc063ad6257080b770540",
+        "page": "MINE",
+        "seed": "51A7",
+        "turn": 6,
+        "cash": 47,
+        "where": 1,
+        "tick": 0,
+        "sold": 6,
+        "due": 110
+      },
+      "far-before": {
+        "frame": 2103,
+        "sha256": "4d06eae7dc4a2349939435d35e69c85c4446f2aa5f1c0263608912d9a736cd3a",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 6,
+        "cash": 47,
+        "where": 1,
+        "tick": 0,
+        "sold": 6,
+        "due": 110
+      },
+      "far": {
+        "frame": 2108,
+        "sha256": "9967deea1e4935263ce829e99e98a2212a513167a1aeb62b7b9a6a738bb49fa6",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 7,
+        "cash": 55,
+        "where": 1,
+        "tick": 0,
+        "sold": 6,
+        "due": 110
+      },
+      "far-after": {
+        "frame": 2131,
+        "sha256": "93f14964f8ed34a631349a0c6ae3bce8c02be60448f9aa643383b9dc1e85c3d8",
+        "page": "LAND",
+        "seed": "51A7",
+        "turn": 8,
+        "cash": 66,
+        "where": 2,
+        "tick": 0,
+        "sold": 12,
+        "due": 110
+      },
+      "home-before": {
+        "frame": 2268,
+        "sha256": "ac3b33a105bc046d432c0a60dc7db615f8ffa099828e5b1ef9090766ce815f31",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 8,
+        "cash": 66,
+        "where": 2,
+        "tick": 0,
+        "sold": 12,
+        "due": 110
+      },
+      "home": {
+        "frame": 2273,
+        "sha256": "bed96b7d59e094adb8d77feb74f9595952fa43961ce83ae60d5465ffd5a3d439",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 9,
+        "cash": 74,
+        "where": 2,
+        "tick": 0,
+        "sold": 12,
+        "due": 110
+      },
+      "home-after": {
+        "frame": 2303,
+        "sha256": "89bea3b3d589b8bf75bf1a3db9ed8091c6aaddfe4e323aa955f6cea5d339f9f7",
+        "page": "MINE",
+        "seed": "51A7",
+        "turn": 10,
+        "cash": 85,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "signing-before": {
+        "frame": 2325,
+        "sha256": "48574f0e0d2d9f8c5b028ec01cbf2793027260418d1f7de00ffd5f2004b8b6d3",
+        "page": "GUIDE",
+        "seed": "51A7",
+        "turn": 10,
+        "cash": 85,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "signing": {
+        "frame": 2330,
+        "sha256": "0550c3b0f181d68a7ffc0a6b2be5c7ca721fd83f66559d5c8ab0c781f50e752e",
+        "page": "GUIDE",
+        "seed": "51A7",
+        "turn": 10,
+        "cash": 85,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "signing-after": {
+        "frame": 2413,
+        "sha256": "38b30f29bb524148ba1b39843487a4e9b83c32b7506a2351b2bda5785c17e614",
+        "page": "FILE",
+        "seed": "51A7",
+        "turn": 10,
+        "cash": 85,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "express-before": {
+        "frame": 2847,
+        "sha256": "e4f6706b7799bd2d2a46c16c6ca9bf40121e5298f8481d79d42897bc10c6022a",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 11,
+        "cash": 59,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "express": {
+        "frame": 2852,
+        "sha256": "417c44d40f452d7c22cb23d6e93177d210fe9bda1140e48fe676d7f9af8e2b3d",
+        "page": "RIDE",
+        "seed": "51A7",
+        "turn": 12,
+        "cash": 59,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      },
+      "express-after": {
+        "frame": 2873,
+        "sha256": "ab85dd580a42f790e1d3a0fdb6fb70e8cf13ed4ba5ed5e67c7bdde1f464f66d6",
+        "page": "LAND",
+        "seed": "51A7",
+        "turn": 12,
+        "cash": 70,
+        "where": 2,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 47,
+        "median": 26,
+        "worst": 88
+      },
+      "cursor": {
+        "count": 42,
+        "median": 8.5,
+        "worst": 16
+      },
+      "action": {
+        "count": 4,
+        "median": 8.5,
+        "worst": 10
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 10,
+        "size": 2361,
+        "sha256": "365e3d22cf3654300d3ec90cd2365dd00264ae6befe7412998b03c93f6cf6b4b"
+      }
+    ]
+  },
+  "restored": {
+    "frames": 329,
+    "min_sp": "0xdf6c",
+    "sampled_stack_margin": 748,
+    "sampled_sprites": 40,
+    "sampled_sprites_per_line": 10,
+    "pages": [
+      "MINE",
+      "RESUME"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        262,
+        "a"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [],
+    "captures": {
+      "reopening-before": {
+        "frame": 262,
+        "sha256": "ff7dcbf7f12a35f4f78ab2049cb140ecf91f66fb58ba796608338b388093cd60",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "reopening": {
+        "frame": 267,
+        "sha256": "db915036d17fb5ff82ce89b7568bdc1406e7f39a468b27e4fad7251057aa83c0",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "reopening-after": {
+        "frame": 329,
+        "sha256": "89bea3b3d589b8bf75bf1a3db9ed8091c6aaddfe4e323aa955f6cea5d339f9f7",
+        "page": "MINE",
+        "seed": "51A7",
+        "turn": 10,
+        "cash": 85,
+        "where": 0,
+        "tick": 44,
+        "sold": 18,
+        "due": 110
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 2,
+        "median": 64.5,
+        "worst": 67
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 10,
+        "size": 2361,
+        "sha256": "365e3d22cf3654300d3ec90cd2365dd00264ae6befe7412998b03c93f6cf6b4b"
+      }
+    ]
+  }
+}
