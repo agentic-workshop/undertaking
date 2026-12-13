@@ -2,6 +2,19 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## The Sixth Bell
+
+The next cartridge trial connects ward politics to track investment. ONO-124 through ONO-129 share the existing version 5 journal. ONO-129 assembles and checks the cohort after the other tracks meet.
+
+| Packet | Work |
+| --- | --- |
+| ONO-124 | Settle one family tender per ward each sixth bell |
+| ONO-125 | Engrave the station at the sixth bell |
+| ONO-126 | Book family freight from the Exchange and railway |
+| ONO-127 | Explain family rail orders and rival support in the Codex |
+| ONO-128 | Play the same shipment for profit and political support |
+| ONO-129 | Qualify the Sixth Bell cartridge and returning Houses |
+
 ## Exchange and district controls
 
 The [Reach controller trial](acceptance/undertaking-reach/balance/README.md) measured 61 inputs to clear a surplus and found that further taps could follow another economic order. The same playtest exposed a restart and two district recovery problems. These follow-up packets use the version 5 journal and a saved railway business on shift 64.

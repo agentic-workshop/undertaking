@@ -21,14 +21,13 @@ export default [
   {key:'controls', title:'Field controls', aliases:['Zoom','A+B','1x and 3x','Controls & time'],
    icon:'WORKER', source:'src/ui.c', pages:[
      {art:'PAPER', lines:[
-       'At the title, pick Read Codex.',
-       'In the pit, press Start and',
-       'choose Info / Codex.',
+       'Title > Read Codex.',
+       'Pit > Start > Info / Codex.',
        '',
-       'D-pad moves the reticle.',
-       'A opens orders at that spot.',
+       'D-pad aims the reticle.',
+       'A opens local orders.',
        'A reviews, A confirms.',
-       'B backs out of an order.'], see:['placement','return_house']},
+       'B backs out.'], see:['placement','return_house']},
      {art:'PIT', lines:[
        'Press A+B together to swap',
        'the 1x view for 3x detail.',

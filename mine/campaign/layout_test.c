@@ -33,7 +33,7 @@ static void measure_page(uint8_t page,uint8_t ref,uint8_t leaf)
     }
     assert(U.choices<=12u);
     assert(U.choices || page==PG_WORLD || page==PG_TOWN || page==PG_RECIPES ||
-           (page==PG_GOOD && U.mark));
+           (page==PG_GOOD && U.mark) || page==PG_FREIGHT);
     assert(U.leaves && U.leaves<=9 && U.leaf==leaf && leaf<U.leaves);
     if (U.leaves>1) {
         assert(U.line[17][5]=='1'+leaf && U.line[17][7]=='0'+U.leaves);
@@ -149,6 +149,16 @@ static void walk(uint16_t seed,uint8_t state)
         case PG_TOWN: size=TOWN_SIZE; break;
         case PG_BLOCK: size=TOWN_SIZE; break;
         case PG_PRECINCT: size=WARDS; break;
+        case PG_WAYBILL: size=(STATIONS-PLACES)*WARDS; break;
+        case PG_FREIGHT: {
+            uint8_t cost=R.act_cost;
+            for (uint8_t n=PLACES;n<STATIONS;++n) {
+                R.act_cost=n;
+                for (uint8_t w=0;w<2u*WARDS;++w) card(p,w);
+            }
+            R.act_cost=cost;
+            continue;
+        }
         case PG_PRIVILEGE:
             card(p,0);
             for (uint8_t office=4;office<=8;++office) card(p,office);
@@ -201,6 +211,13 @@ static void walk(uint16_t seed,uint8_t state)
             R.route=0;
             continue;
         case PG_CONFIRM: {
+            for (uint8_t n=0;n<WARDS;++n) {
+                U.arg=n;
+                U.code=ACT_SPONSOR;
+                card(p,n);
+                U.code=ACT_INVOICE;
+                card(p,n);
+            }
             U.code=ACT_FIT;
             for (uint8_t j=0;j<FITTINGS;++j) {
                 U.arg=j;

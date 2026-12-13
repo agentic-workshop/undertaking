@@ -31,7 +31,7 @@ export const shelves = [
   section('mountain','summit','The mountain','PEAK','MOUNTAIN',
     'underground tremors chapel pacts awakening clock ascent resolve'),
   section('reach','reach','The Reach','ATLAS','REGION',
-    'rail_petition rail_costs rail_trips rail_fares rail_lift outlying charters freight_orders')
+    'rail_petition rail_costs rail_trips rail_fares rail_lift outlying charters freight_orders house_tenders')
 ];
 
 export const ranges = ['ABC','DEF','GHI','JKL','MNO','PQR','STU','VWXYZ'];

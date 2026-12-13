@@ -117,7 +117,7 @@ static uint8_t page_count(void)
     case PG_LINES: case PG_ROLL: return 4;
     case PG_HELP: case PG_BOOK: case PG_SHIFT: return 3;
     case PG_GUIDE: case PG_REPORT: case PG_TITLES:
-    case PG_LOANS: case PG_MILL: case PG_OFFICERS: case PG_BAG: return 2;
+    case PG_TENDERS: case PG_WAYBILL: case PG_LOANS: case PG_MILL: case PG_OFFICERS: case PG_BAG: return 2;
     case PG_LETTERS: return R.notices>3 ? 2 : 1;
     default: return 1;
     }
@@ -136,6 +136,7 @@ void page_build(void) MINE_BANKED
     case PG_WORLD: case PG_RIDE: case PG_WILD: case PG_LAND:
     case PG_MINE: case PG_WORKS: case PG_UPKEEP: case PG_NOTE:
         page_land(); break;
+    case PG_TENDERS: case PG_WAYBILL: case PG_FREIGHT: page_waybill(); break;
     case PG_LINK: case PG_LINES: page_lines(); break;
     case PG_BLOCK: case PG_PRECINCT: case PG_ADDRESSES: case PG_PRIVILEGE: page_blocks(); break;
     case PG_TUTOR: page_tutorial(); break;
@@ -148,7 +149,8 @@ void page_build(void) MINE_BANKED
     case PG_NOTEBOOK: case PG_PATRON: case PG_BAD: case PG_DEMAND:
         page_finance(); break;
     case PG_CONFIRM:
-        if (U.code==ACT_FIT) page_socket();
+        if (U.code==ACT_INVOICE || U.code==ACT_SPONSOR) page_waybill();
+        else if (U.code==ACT_FIT) page_socket();
         else if (U.code==ACT_BLOCK || U.code==ACT_IMPROVE) page_blocks();
         else if (U.code==ACT_CHARTER || U.code==ACT_SERVICE) page_range();
         else page_finance();
@@ -192,7 +194,7 @@ static void apply(uint8_t code,uint8_t arg)
     U.open_cash=R.cash;
     U.has_bill=code==ACT_WAIT || code==ACT_WORK;
     uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] :
-        code==ACT_CANVASS && arg<WARDS ? R.votes[arg] : 0;
+        (code==ACT_CANVASS || code==ACT_SPONSOR) && arg<WARDS ? R.votes[arg] : 0;
     uint8_t result=campaign_act(code,arg);
     if (result!=OKAY) {
         fail(result);
@@ -210,6 +212,10 @@ static void apply(uint8_t code,uint8_t arg)
         break;
     case ACT_EXPLORE: push(PG_NEWS,code); break;
     case ACT_CHARTER: push(PG_SERVICE,arg); break;
+    case ACT_INVOICE: case ACT_SPONSOR:
+        push(PG_FREIGHT,arg+(code==ACT_SPONSOR ? WARDS : 0u));
+        U.mark=before;
+        break;
     case ACT_CANVASS:
         /* A counter-bid can erase the new point. A patron calling in
          * the entire ward on the same shift is a different loss. */
@@ -251,7 +257,7 @@ static void apply(uint8_t code,uint8_t arg)
     }
     if (R.crisis && !U.wake) {
         U.wake=1;
-        if (U.page==PG_NEWS) back();
+        if (U.page==PG_NEWS || U.page==PG_FREIGHT) back();
         if (U.page!=PG_WOKE) push(PG_WOKE,0);
     }
 }
@@ -470,7 +476,7 @@ void page_key(uint8_t key) MINE_BANKED
         } else if (R.ready && !R.ending && !R.route && U.page!=PG_CONFIRM) {
             /* A receipt is ephemeral. A later order can change all three
              * result fields, so never leave one on the return stack. */
-            if (U.page==PG_NEWS) back();
+            if (U.page==PG_NEWS || U.page==PG_FREIGHT) back();
             if (key&UI_START) {
                 if (U.page==PG_GUIDE) back();
                 else push(PG_GUIDE,0);

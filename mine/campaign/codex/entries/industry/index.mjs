@@ -420,15 +420,15 @@ export default [
   entry('commission', 'Trade commission', ['Deliver one', 'Wanted'],
     'MONEY', council,
     leaf('EXCHANGE', [
-      'Read Commission at Exchange.',
-      'Bring one of the named goods.',
-      'Buy it or make it. Collect',
-      'the asking price plus $12',
-      'and 1 leverage. Delivery',
-      'advances one shift. Check the',
-      'next request before making',
-      'another batch. It changes.'
-    ], 'recipe_map', 'leverage')),
+      'At Exchange > Commission,',
+      'buy or make the good the',
+      'mayor wants. Deliver one',
+      'earns the ask plus $12 and',
+      '1 leverage in one shift.',
+      '',
+      'Check the new request',
+      'before making more.'
+    ], 'house_tenders', 'leverage')),
 
   entry('recipe_map', 'Recipe map', ['Pipes', 'Missing input', 'Held', 'Refinery recipes'],
     'INDEX', 'campaign/borough.c',
@@ -691,7 +691,7 @@ export default [
       'A closed ward can owe you a',
       'favour but its vote must wait',
       'for service to return.'
-    ], 'leverage', 'privileges')),
+    ], 'leverage', 'house_tenders')),
 
   entry('vote', 'Ward votes', ['No vote', 'Raid', 'Lost support'],
     'CITY', council,

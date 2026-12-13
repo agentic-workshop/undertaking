@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-13T04:50:39.641729439Z
+updated_at: 2026-12-13T05:06:35.481815936Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -4262,5 +4262,194 @@ features:
   status_source: feature complete
   status_reviewer: Codex / integration
   lane: qualification
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-124
+  title: Settle one family tender per ward each sixth bell
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-consignment
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/tenders.c
+  - mine/campaign/tenders.h
+  - mine/campaign/tenders_test.c
+  - acceptance/undertaking-bell/model/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-124-settle-one-family-tender-per-ward-each-sixth-bell.md
+  feature_packet_path: FEATURES/ONO-124-settle-one-family-tender-per-ward-each-sixth-bell.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: consignment
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-125
+  title: Engrave the station at the sixth bell
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-mail-art
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/art/mail.mjs
+  - mine/campaign/art/export.mjs
+  - acceptance/undertaking-bell/art/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-125-engrave-the-station-at-the-sixth-bell.md
+  feature_packet_path: FEATURES/ONO-125-engrave-the-station-at-the-sixth-bell.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: mail_art
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-126
+  title: Book family freight from the Exchange and railway
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-waybill
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/album.h
+  - mine/campaign/campaign.h
+  - mine/campaign/sleeper.c
+  - mine/campaign/shifts.c
+  - mine/campaign/navigation.c
+  - mine/campaign/finance.c
+  - mine/campaign/lines.c
+  - mine/campaign/waybill.c
+  - mine/campaign/layout_test.c
+  - mine/campaign/campaign.mk
+  - mine/campaign/quality.mk
+  - acceptance/undertaking-bell/counter/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-126-book-family-freight-from-the-exchange-and-railway.md
+  feature_packet_path: FEATURES/ONO-126-book-family-freight-from-the-exchange-and-railway.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: waybill
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-127
+  title: Explain family rail orders and rival support in the Codex
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-freight-codex
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/codex/
+  - acceptance/undertaking-bell/guide/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-127-explain-family-rail-orders-and-rival-support-in-the-codex.md
+  feature_packet_path: FEATURES/ONO-127-explain-family-rail-orders-and-rival-support-in-the-codex.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: freight_codex
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-128
+  title: Play the same shipment for profit and political support
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-freight-qa
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - mine/campaign/tenders_test.py
+  - acceptance/undertaking-bell/trial/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-128-play-the-same-shipment-for-profit-and-political-support.md
+  feature_packet_path: FEATURES/ONO-128-play-the-same-shipment-for-profit-and-political-support.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: freight_qa
+  pillar: undertaking-campaign
+  program: project-ono-sendai
+- id: ONO-129
+  title: Qualify the Sixth Bell cartridge and returning Houses
+  status: in_progress
+  priority: P1
+  depends_on:
+  - ONO-123
+  blocks: []
+  owner_surface: bell-release
+  read_scope:
+  - mine/
+  - acceptance/
+  write_scope:
+  - README.md
+  - mine/README.md
+  - mine/Makefile
+  - mine/campaign/
+  - mine/house/pack.mjs
+  - site/
+  - acceptance/undertaking-bell/
+  - acceptance/undertaking-codex/package.py
+  - acceptance/undertaking-exchange/visits/
+  - .gitattributes
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-129-qualify-the-sixth-bell-cartridge-and-returning-houses.md
+  feature_packet_path: FEATURES/ONO-129-qualify-the-sixth-bell-cartridge-and-returning-houses.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: release
   pillar: undertaking-campaign
   program: project-ono-sendai

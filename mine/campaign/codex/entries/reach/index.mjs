@@ -1,4 +1,4 @@
-// ONO-116. Prices are examples or fixed published rates. A chart in
+// ONO-116 / ONO-127. Prices are examples or fixed published rates. A chart in
 // this book never reveals a station or a hidden power from a live deed.
 const entry=(key,title,aliases,icon,source,...pages)=>({key,title,aliases,icon,source,pages});
 const leaf=(art,lines,...see)=>({art,lines,see});
@@ -91,7 +91,7 @@ export default [
       'The first two loops each add',
       '$1 a shift. All 19 stops and',
       'two loops bring $9 a shift.'
-    ],'rail_lift','charters')),
+    ],'rail_lift','house_tenders')),
   entry('rail_lift','Lift a line',['Sell track','Scrap value','Cut off'],
     'RAIL',rail,
     leaf('RAIL',[
@@ -188,6 +188,53 @@ export default [
       'Empty? The buyer waits.',
       '',
       'Suspend to keep a Coil or',
-      'Tonic for your next Seal.'
-    ],'seal','rail_lift'))
+      'Tonic for a Seal or tender.'
+    ],'house_tenders','rail_lift')),
+  entry('house_tenders','House tenders',['Night Mail orders','Sixth bell','Sponsor'],
+    'FREIGHT','campaign/tenders.c',
+    leaf('EXPRESS',[
+      'Select > Railway ledger or',
+      'Exchange > Commission.',
+      'Choose House tenders.',
+      'Glass, Tonic, Coil and Seal.',
+      'One family each. One load',
+      'per family per book. Stops',
+      'change every sixth shift.',
+      'Right shows the next book.'
+    ],'commission','freight_orders'),
+    leaf('ATLAS',[
+      'A on a family shows terms.',
+      'Find the stop or pick Quote',
+      'direct line. Build at shift 11',
+      'and the offer expires at 12.',
+      'Ship by rail from Saint Orra.',
+      'A reviews. A signs. B cancels.',
+      'Either order takes one good',
+      'and one shift. No favour.'
+    ],'rail_petition','recipe_map'),
+    leaf('PAPER',[
+      'Invoice adds a train bonus',
+      'to the current Exchange ask.',
+      'Direct $12, one change $8,',
+      'longer routes $4.',
+      '',
+      'Add $2 for your charter there',
+      'and $4 for a working street',
+      'service in the family ward.'
+    ],'charters','services'),
+    leaf('NONE',[
+      'Sponsor in the family ward',
+      'if you lease it, it is open',
+      'and support is below 5.',
+      'Take the ask less $6 and',
+      '1 support. No bonuses.',
+      '',
+      'One Tonic, one vote short.',
+      'Say the ask is $22. Direct',
+      'with both extras pays $40.',
+      'Sponsor for $16 to lift',
+      'support from 2 to 3. Check',
+      'the receipt. A rival can',
+      'undo it in that same shift.'
+    ],'support','vote'))
 ];

@@ -2,6 +2,7 @@
 #include "streets.h"
 #include "reach.h"
 #include "rail.h"
+#include "tenders.h"
 
 /* The three powers share the same vocabulary of goods, victories and
  * obligations. A different debtor lies beneath the mountain on each run. */
@@ -145,6 +146,7 @@ uint8_t campaign_act(uint8_t code,uint8_t arg) MINE_BANKED
 {
     if (!R.ready || R.ending || R.looking) return CLOSED;
     if (R.route && code!=ACT_ADVANCE && code!=ACT_FLEE) return CLOSED;
+    if (code==ACT_INVOICE || code==ACT_SPONSOR) return tender_order(code,arg);
     R.act_cost=R.act_value=0;
     R.act_good=NONE;
     switch (code) {

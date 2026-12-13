@@ -92,7 +92,7 @@ static void timetable(uint8_t start)
     option(13,OP_PLAN,start,"Plot a line on the map");
     option(14,PG_SHIFT,0,"Run the works");
     option(15,OP_BACK,0,"Return");
-    hint(16,"Right   Rates to all stops");
+    option(16,PG_TENDERS,0,"House tenders");
 }
 
 /* Three leaves cover all nineteen other stations. A direct line sells

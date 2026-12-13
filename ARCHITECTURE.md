@@ -1,5 +1,15 @@
 # Project Ono Sendai architecture
 
+## Family waybills on the Night Mail
+
+**13 December 2026 · Implemented for playtest by Codex, ONO-124 through ONO-129.** The city needs a market that rewards a particular railway connection. Run four seeded offers against the existing world clock. Every family has one group of three stations. Each six-shift book advances one stop per group. This visits all twelve on each deed in eighteen shifts. A new book starts at shift zero, including after the 16-bit clock wraps. A preview is a pure read with the current prices. The postal ledger uses the last received ward report when the player is away. The counter in town settles against current conditions.
+
+Reserve the high four bits of the family loan byte for the current book's consumed offers. The original low bits still mark repaid loans. The high bits were zero in existing journals and clear on a new book. The version 5 payload, checksum and slot size stay unchanged. Keep a backup when changing cartridges. An earlier executable does not know when to clear these stamps.
+
+A waybill stores its destination in the menu bookmark. Returning across a change of book must never silently readdress an order. The sale consumes the good before advancing the shift. Industry, scheduled trains and politics can act on that same shift. Show the actual payment and support on a receipt. Both the book and the original mayor's commission draw on the same physical stock.
+
+The implementation uses switchable banks 50, 51 and 52 for rules, type and animation. The equipment, title and older plates retain their IDs. The CGB image remains 64 banks. Test [the contracts](mine/campaign/tenders_test.c), [controller routes](mine/campaign/tenders_test.py) and [layout](mine/campaign/layout_test.c) on the campaign build.
+
 ## Accepted record ownership
 
 **2026-12-10 · Accepted by JC.** Notespike owns project design, architecture, build scope and acceptance. The [local wiki](llm-wiki/wiki/index.md) owns reusable ModRetro development knowledge. This keeps the case for a technical option available across games while giving the selected solution one project record.

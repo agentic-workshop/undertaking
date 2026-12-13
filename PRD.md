@@ -32,6 +32,12 @@ A guided deed should teach one idea at the point of use, tell the player why it 
 
 **Visiting a signed shift.** For playtesting, a separate optional file can start a House at an interesting moment earned through ordinary controls. A short objective points at the next decision. Keep the real cartridge, allow export, and isolate visits from the regular browser save. Offer ordinary 8 KiB saves for other players and emulators. This is a convenience for reviewing the campaign, with no extra cartridge menu or advantage on a new deed.
 
+### The Sixth Bell
+
+**Playtest choice by Codex, 13 December 2026.** A family in each ward offers to pay for one consignment on the Night Mail. Every sixth shift a bell closes the book and the four destinations change. Let the player see what comes next before building. A train with fewer changes, a local charter and an operating street service all raise the offer. At a leased workshop, the player may take a lower payment to win support instead. An enemy can still oppose the gain. The decision competes with the Exchange, automatic exports and the mayor's commission for the same stock.
+
+Let the player inspect a destination on the atlas, price its line and see what a better connection would earn. Make shipping an explicit choice at Saint Orra. No order should consume stock while reading, fail silently or sign itself twice. Explain the opportunity in the field guide. A House that ignores these offers can follow its old path to the election and mountain. Keep its signed journal readable. These rules and amounts are provisional for the handheld trial.
+
 ## Campaign playtest
 
 **2026-12-12 · ONO-057.** The [campaign](mine/campaign/README.md) should let a player complete a whole career on the supplied Codex cartridge. Play from the first accident to a final ledger in one sitting or return through a signed journal. The numerical costs, durations, casting, controls and names here are working choices by Codex for JC to judge through play.

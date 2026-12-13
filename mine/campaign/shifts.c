@@ -2,6 +2,7 @@
 #include "rail.h"
 #include "streets.h"
 #include "reach.h"
+#include "tenders.h"
 
 /* Each shift contracts a crew for one run along every equipped route.
  * Stock comes out of the exact cells used by the field simulation. Cargo
@@ -250,6 +251,7 @@ uint8_t campaign_next(void) MINE_BANKED
 {
     if (!R.ready || R.ending) return CLOSED;
     ++R.turn;
+    tender_bell();
     campaign_industry();
     rail_shift();
     reach_shift();

@@ -266,6 +266,7 @@ void page_finance(void) MINE_BANKED
         order(12,ACT_CONTRACT,0,"Deliver one    "); money(12,R.price[good]+12u);
         option(13,PG_MILL,R.deal,"Visit the workshop");
         option(14,PG_GOOD,good,"Ask at Exchange");
+        option(15,PG_TENDERS,0,"House tenders by rail");
         break;
     }
     }

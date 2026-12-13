@@ -44,7 +44,8 @@ enum Actions {
     ACT_AUTOMATE, ACT_CANVASS, ACT_LEND, ACT_CREDIT, ACT_SETTLE, ACT_SUMMIT,
     ACT_PACT, ACT_WARD, ACT_STAND, ACT_RITE, ACT_ADVANCE, ACT_FLEE, ACT_MERCY,
     ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH, ACT_FIT,
-    ACT_BLOCK, ACT_IMPROVE, ACT_CONNECT, ACT_LIFT_LINE, ACT_EXPLORE, ACT_CHARTER, ACT_SERVICE
+    ACT_BLOCK, ACT_IMPROVE, ACT_CONNECT, ACT_LIFT_LINE, ACT_EXPLORE, ACT_CHARTER, ACT_SERVICE,
+    ACT_INVOICE, ACT_SPONSOR
 };
 
 typedef struct {
@@ -80,8 +81,9 @@ typedef struct {
     uint8_t price[GOODS], supply[GOODS], inventory[GOODS];
     uint8_t posts[PLACES], found[5], bargain[5], name[PITS], mineral[PITS];
     uint8_t votes[WARDS], dynasty[WARDS], maturity[WARDS], claim[WARDS];
-    /* loan_terms reserves one bit for each family with a repaid advance.
-     * A v4 record predating renewals will offer the first terms again. */
+    /* loan_terms bits 0..3 remember repaid advances. Bits 4..7 are the
+     * four family waybills already honoured in the current six shifts.
+     * Older books set the new bits to zero, leaving all offers open. */
     /* Two socket bits per ward. Existing v4 journals start with empty fittings. */
     uint8_t press, bonus, aid, loan_terms, deal, owed, limit, roll, strikes;
     uint8_t insight, regent, old_note, act_value, act_cost, act_good;
