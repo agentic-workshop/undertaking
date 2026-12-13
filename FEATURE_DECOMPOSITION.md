@@ -13,6 +13,7 @@ The [Reach controller trial](acceptance/undertaking-reach/balance/README.md) mea
 | ONO-120 | Explain ward bids, political costs and recovery |
 | ONO-121 | Preserve the tutorial preference on restart |
 | ONO-122 | Review the changes end to end on cartridge and the shared player |
+| ONO-123 | Offer optional visits to real signed shifts, isolated from ordinary saves |
 
 ## Saint Orra and the Reach
 
