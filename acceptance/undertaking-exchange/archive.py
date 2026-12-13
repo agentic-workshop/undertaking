@@ -22,6 +22,7 @@ CARDS = ("undertaking.gbc", "undertaking-volatile.gbc", "undertaking.noi")
 NATIVE = ("capital", "tutorial", "streets", "maps", "rail", "frontier",
           "panorama", "saturation", "passages", "deep", "sprites",
           "counter", "recovery", "restart")
+ENDINGS = ("sealed", "usurped", "devoured", "ascended")
 BOOKS = ("smoke", "boundaries", "public", "volatile", "known", "legacy")
 MODELS = ("balance", "opening", "lending", "compiler", "codex", "trail", "ink", "atlas")
 
@@ -63,8 +64,14 @@ def archive(build, extra, dest):
     book = read(reader / "qualification.json")
     assert len(run["suites"]) == 35 and len(book["checks"]) == 19
     assert ROM_SHA256 == run["rom_sha256"] == book["build"]["undertaking.gbc"] == digest(build / CARDS[0])
+    rebuild = read(extra / "rebuild.json")
+    assert rebuild["worktree_clean"]
+    for entry in run["suites"].values():
+        assert rebuild["identical_native_reports"][entry["report"]] == entry["sha256"], entry["report"]
+        assert rebuild["sources"][entry["source"]] == entry["source_sha256"], entry["source"]
     for report in ("budget.json", "pans/pans.json", "counter-cores/summary.json",
-                   "network/summary.json", "consumer/browser.json", "site/local-worker.json"):
+                   "network/summary.json", "consumer/browser.json",
+                   "site/archive.json", "site/local-worker.json"):
         assert read(extra / report)["rom_sha256"] == ROM_SHA256, report
     name = run["rom_sha256"][:8]
     dest.mkdir(exist_ok=True, parents=True)
@@ -88,7 +95,7 @@ def archive(build, extra, dest):
             take(player, tests, item)
         for entry in run["suites"].values():
             take(player, tests, entry["report"])
-        for item in ("sealed", "usurped", "devoured", "ascended"):
+        for item in ENDINGS:
             take(player, tests, item + "/run.json")
             for path in (player / item).glob("*.png"):
                 take(player, tests, path.relative_to(player))

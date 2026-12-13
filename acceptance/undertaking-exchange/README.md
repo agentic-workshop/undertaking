@@ -4,6 +4,8 @@
 
 Your House has more Cinder than it can burn. You could sell the whole lot to keep the bank quiet. Leave five sacks behind and the Glassworks can take the night shift.
 
+[Jump to one of six playable moments](visits/README.md) with a copy of a signed House, or start a new deed.
+
 ## Play a deed
 
 Unpack the kit and open **Undertaking.html**. It contains the same cartridge as the download. Use the arrow keys, **Z** for A, **X** for B, **Shift** for Select and **Enter** for Start. A+B changes the scale in the mine, town or region. [The quick guide](START-HERE.txt) also ships inside the kit.

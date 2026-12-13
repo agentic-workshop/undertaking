@@ -8,7 +8,8 @@ import re
 from struct import unpack
 from zipfile import ZipFile
 
-from archive import BOOKS, CARDS, MODELS, NATIVE, REACH, RELEASE, ROM_SHA256, ROOT, digest, read
+from archive import (BOOKS, CARDS, ENDINGS, HERE, MODELS, NATIVE, REACH, RELEASE,
+                     ROM_SHA256, ROOT, digest, read)
 
 
 def cartridge(path, expected, header):
@@ -44,9 +45,8 @@ def archive_zip(path, kit, rom):
             assert sha256(player.read(member)).hexdigest() == expected, member
         match = re.search(rb"const rom=decode\('([A-Za-z0-9+/=]+)'\)", player.read("Undertaking.html"))
         assert match and b64decode(match[1], validate=True) == player.read("undertaking.gbc") == rom
-        for row in player.read("SHA256SUMS").decode().splitlines():
-            expected, name = row.split()
-            assert kit["files"][name] == expected
+        assert player.read("SHA256SUMS").decode() == "".join(
+            f"{value}  {key}\n" for key, value in sorted(kit["files"].items()) if key != "SHA256SUMS")
 
 
 def monitored(checks, name, run):
@@ -93,7 +93,7 @@ def counter(checks, run, network):
     assert orders["deed_sha256"] == digest(checks / "baseline/deed.sav")
     assert cases["surplus"]["final"] == cases["singles"]["final"] == previous["final"]
     assert cases["surplus"]["sold"] == previous["sold"] == [23, 16, 11]
-    assert cases["surplus"]["controls"] == 29 < previous["controls"] == 61
+    assert cases["surplus"]["controls"] == 29 and previous["controls"] == 61
     assert cases["surplus"]["frames"] < previous["frames"]
     for route in ("surplus", "purchase"):
         resumed = cases[route + "-resume"]
@@ -137,7 +137,8 @@ def exchange_browser(checks, orders, worker):
     assert browser["pad_sha256"] == digest(base / "pad.json")
     assert browser["signed_sha256"] == digest(checks / "counter/surplus/signed.sav")
     assert browser["shift"] == 64 and browser["units"] == orders["tests"]["surplus"]["sold"]
-    assert browser["sale_inputs"] == 29 < browser["previous_inputs"] == 61
+    assert browser["sale_inputs"] == orders["tests"]["surplus"]["controls"]
+    assert browser["previous_inputs"] == orders["comparison"]["r5"]["controls"]
     assert pad.keys() == browser["runs"].keys() == worker["cases"].keys()
     assert set(pad) == {"surplus", "resumed", "purchase", "controls", "hold", "overshoot", "overbuy"}
     for name, route in pad.items():
@@ -159,9 +160,12 @@ def exchange_browser(checks, orders, worker):
         assert local["rgb555_sha256"] == {k: v["rgb555_sha256"] for k, v in captures.items()}
         for stem, photo in captures.items():
             assert native_png(base / name / (stem + ".png")) == photo["sha256"], stem
-    assert browser["totals"] == dict(boots=len(pad), matched_save_bytes=8192,
-        exact_lcds=sum(len(v["captures"]) for v in pad.values()),
-        frames=sum(v["frames"] for v in pad.values()), inputs=sum(len(v["pad"]) for v in pad.values()))
+    assert browser["totals"] == {
+        "boots": len(pad), "matched_save_bytes": 8192,
+        "exact_lcds": sum(len(v["captures"]) for v in pad.values()),
+        "frames": sum(v["frames"] for v in pad.values()),
+        "inputs": sum(len(v["pad"]) for v in pad.values()),
+    }
 
 
 def districts(checks, run, worker):
@@ -190,7 +194,13 @@ def districts(checks, run, worker):
         assert case["frames"] == route["frames"] and case["inputs"] == len(route["pad"])
         assert case["signed"] == route["journal_records"]
         assert case["rgb555_sha256"].keys() == route["captures"].keys()
-    assert worker["totals"]["exact_lcds"] == sum(len(r["captures"]) for r in routes.values())
+    assert worker["totals"] == {
+        "boots": len(routes),
+        "exact_lcds": sum(len(r["captures"]) for r in routes.values()),
+        "frames": sum(r["frames"] for r in routes.values()),
+        "inputs": sum(len(r["pad"]) for r in routes.values()),
+        "signed_records": sum(len(r["journal_records"]) for r in routes.values()),
+    }
 
 
 def sites(checks, run, offline, orders, site_zip):
@@ -215,6 +225,16 @@ def sites(checks, run, offline, orders, site_zip):
         report = read(base / name)
         assert report["rom_sha256"] == ROM_SHA256 and report["html_sha256"] == site["html_sha256"]
         assert not report["errors"] and not report["blocked"] and not report["external_requests"]
+    reach = read(base / "local-reach/worker.json")["cases"]
+    for key, case in reach.items():
+        assert case["report_sha256"] == run["suites"][key.split("/")[0]]["sha256"], key
+    assert site["reach"] == {
+        "boots": len(reach),
+        "exact_lcds": sum(len(v["captures"]) for v in reach.values()),
+        "frames": sum(v["frames"] for v in reach.values()),
+        "inputs": sum(v["inputs"] for v in reach.values()),
+        "signed_records": sum(len(v["signed_records"]) for v in reach.values()),
+    }
     exchange = read(base / "local-exchange/worker.json")
     wards = read(base / "local-wards/worker.json")
     assert exchange["totals"] == site["exchange"] and wards["totals"] == site["district_and_restart"]
@@ -244,7 +264,15 @@ def verify(folder, candidate, sources, site_zip=None):
     alt = cartridge(folder / CARDS[1], run["volatile_sha256"], (0x19, 5, 0))
     assert [i for i,(a,b) in enumerate(zip(main, alt)) if a != b] == run["header_change_offsets"]
     assert files[CARDS[2]] == run["symbols_sha256"]
+    assert files[kit["archive"]] == kit["sha256"]
     archive_zip(candidate or folder / kit["archive"], kit, main)
+    budget = read(checks / "budget.json")
+    for key in ("rom_sha256", "symbols_sha256", "volatile_sha256", "rom_bytes",
+                "bank_bytes", "fixed_wram_free", "stack_floor"):
+        assert budget[key] == run[key], key
+    assert budget["used"] == run["used_bytes"] == sum(run["bank_bytes"]) <= len(main)
+    assert budget["fixed_rom_free"] == 16384 - run["bank_bytes"][0] >= 0
+    assert budget["banked_calls"] == run["cross_bank_call_sites"]
     offline = read(checks / "offline.json")
     assert not offline["external_requests"] and not offline["page_errors"]
     assert offline["previous_deed"]["versions"] == [4, 5] and offline["previous_deed"]["bytes"] == 8192
@@ -257,14 +285,20 @@ def verify(folder, candidate, sources, site_zip=None):
     for name, expected in gate["reports"].items():
         if name != "Field-Codex.html":
             assert digest(book / name) == expected, name
+    rebuild = read(checks / "rebuild.json")
+    assert rebuild["worktree_clean"] and re.fullmatch("[0-9a-f]{40}", rebuild["commit"])
     assert len(run["suites"]) == 35 and len(gate["checks"]) == 19
     for base, group, entry in ((checks, run["suites"], "report"), (book, gate["checks"], "log")):
         for v in group.values():
             assert digest(base / v[entry]) == v["sha256"], v[entry]
-            if sources:
-                assert digest(ROOT / v["source"]) == v["source_sha256"], v["source"]
-    rebuild = read(checks/"rebuild.json")
-    assert rebuild["worktree_clean"]
+            assert rebuild["sources"][v["source"]] == v["source_sha256"], v["source"]
+    player = {"offline.json", "album-qa.json", *(name + "/run.json" for name in ENDINGS)}
+    assert rebuild["identical_player_reports"] == {name: digest(checks / name) for name in player}
+    for name in ENDINGS:
+        report = read(checks / name / "run.json")
+        assert report["rom_sha256"] == ROM_SHA256 and report["route"] == name
+        for stem, capture in report["captures"].items():
+            assert native_png(checks / name / (stem + ".png")) == capture["sha256"]
     products = {*CARDS, "Undertaking.html", *(name + ".json" for name in MODELS)}
     assert set(rebuild["identical_products"]) == products
     assert rebuild["identical_album_sha256"] == album["html_sha256"]
@@ -307,12 +341,15 @@ def verify(folder, candidate, sources, site_zip=None):
     text = read(model)
     assert text["leaves"] == coverage["public"]["checked_pages"]
     assert sum(len(page["targets"]) for r in text["records"] for page in r["pages"]) == coverage["public"]["followed_edges"]
+    for item in ("deed.sav", "sales.json"):
+        source = (REACH / item).relative_to(ROOT).as_posix()
+        assert digest(checks / "baseline" / item) == rebuild["sources"][source]
     if sources:
-        for item in ("deed.sav", "sales.json"):
-            assert digest(checks / "baseline" / item) == digest(REACH / item)
+        guide = (HERE / "START-HERE.txt").read_bytes().replace(b"@release@", folder.name.encode())
+        assert sha256(guide).hexdigest() == kit["files"]["START-HERE.txt"]
         for item, expected in text["inputs"].items():
             assert digest(ROOT / "mine" / item) == expected, item
-        for item, expected in read(checks / "rebuild.json")["sources"].items():
+        for item, expected in rebuild["sources"].items():
             assert digest(ROOT / item) == expected, item
     for case in BOOKS:
         base = book / "book" / case
@@ -331,6 +368,15 @@ def verify(folder, candidate, sources, site_zip=None):
     for engine in ("pyboy","sameboy"):
         for name, screen in core[engine]["screens"].items():
             assert native_png(checks / "cores/reader" / engine / (name+".png")) == screen["sha256"]
+    boot = read(checks / "hardware/boot.json")
+    for name in CARDS[:2]:
+        assert boot["cartridges"][name]["sha256"] == files[name]
+    sameboy = read(checks / "hardware/sameboy.json")
+    assert sameboy["boot_sha256"] == core["boot_sha256"] == network["boot_sha256"]
+    for trial in sameboy["trials"]:
+        assert trial["sha256"] == files[trial["rom"]]
+        persistent = trial["rom"] == CARDS[0] and not trial["missing_ram"]
+        assert trial["cold_boot"] == ("resumed" if persistent else "new deed")
     shaft = read(checks / "hardware/secondcore/report.json")
     assert shaft["rom_sha256"] == ROM_SHA256 and shaft["orders"] == 75
     assert digest(checks / "hardware/secondcore/pad.csv") == shaft["pad_sha256"]

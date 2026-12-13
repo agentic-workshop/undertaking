@@ -12,6 +12,8 @@ Choose whether to extend a railway to the salt flats or buy two streets around t
 | --- | --- | --- | --- |
 | ![Drill lesson](acceptance/undertaking-exchange/release/1d7fb4c5/checks/tutorial/pit/note-drill.png) | ![New line](acceptance/undertaking-exchange/release/1d7fb4c5/checks/rail/first/branch-detail.png) | ![Council privilege](acceptance/undertaking-exchange/release/1d7fb4c5/checks/streets/privilege/earned-street.png) | ![Haulage at 3×](acceptance/undertaking-exchange/release/1d7fb4c5/checks/sprites/busy-3x.png) |
 
+**[Play six saved shifts](acceptance/undertaking-exchange/visits/README.md)** to pick up the controls at a Council election, a stalled railway, the Exchange, a contested ward, the gas lamps or a working two-level mine. Your regular House stays separate.
+
 ## Play the campaign
 
 Unzip the kit and open **Undertaking.html**. The desktop player embeds the same 1 MiB Game Boy Color cartridge. Use arrows, **Z** for A, **X** for B, **Shift** for Select and **Enter** for Start. Back up your existing cartridge and save before writing. The [temporary edition](acceptance/undertaking-exchange/release/1d7fb4c5/undertaking-volatile.gbc?raw=1) loses its bookmark at power-off. Physical testing and battery retention remain open.
