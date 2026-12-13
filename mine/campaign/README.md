@@ -1,6 +1,6 @@
 # Saint Orra and the Reach
 
-[Get the Reach cartridge and player kit](../../acceptance/undertaking-reach/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
+[Get the current cartridge and player kit](../../acceptance/undertaking-exchange/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
 
 Choose **Enter**. At **A new deed**, press **B** for **Tutorial On** and **A** to sign. With a saved House, choose **New deed with tutorial**. Mr Quill's forty lessons appear as you encounter the ideas. A or B closes a note. Start stops the tips. In the House Journal turn right and open **Tutorial** to resume or reread any of the notes.
 
@@ -38,6 +38,12 @@ A gold star means you hold two healthy sides of a public office and have a servi
 ### Try the gas lamps on 51A7
 
 Find Glassworks at **C4**, take the lease and buy **C5** and **B4**. Keep the workshop open with at least one support. Take a Cinder to B4 and fund the gas lamps. Both lots touch Council at **B5**. Look for the gold star on the plan, then check the canvass quote at Glassworks. Another seed changes the streets and may demand a different approach.
+
+### Sell a trainload
+
+At the Exchange choose a good, then highlight **Buy one** or **Sell one**. A trades a single unit. **Left** quotes the largest possible order. **Right** opens the quote at one. Adjust the number with Left or Right and jump ten at a time with Up or Down. The ticket shows both cash and stock after the order. A signs and B cancels. Read the receipt and press B to return. Orders take no time.
+
+When a rival opposes a canvass, check the ward's final support before spending again. A raid can leave you with two problems. Repair the workshop first, then canvass if support is still zero. Rents start once both conditions are met.
 
 ## Build a railway
 

@@ -108,7 +108,8 @@ def package(build, dest):
         offline = json.loads((play/"offline.json").read_text())
         assert offline["rom_sha256"] == campaign["rom_sha256"] and offline["html_sha256"] == digest(html)
         assert offline["reach_replays"]["identical_frame"] and not offline["page_errors"] and not offline["external_requests"]
-        guide = ROOT / "acceptance/undertaking-reach/START-HERE.txt"
+        edition = "undertaking-exchange" if "counter" in campaign["suites"] else "undertaking-reach"
+        guide = ROOT / "acceptance" / edition / "START-HERE.txt"
         files["START-HERE.txt"] = guide.read_bytes().replace(b"@release@", release.encode("ascii"))
     else:
         files["START-HERE.txt"]=readme(release)

@@ -4,7 +4,7 @@ Choose the player before building. Both targets run an actual Game Boy Color ROM
 
 ## House campaign and Field Codex
 
-To run the [Reach campaign](../acceptance/undertaking-reach/release/69e50c3b/) on a local worker, start in the project root.
+To run the [Reach campaign](../acceptance/undertaking-exchange/release/1d7fb4c5/) on a local worker, start in the project root.
 
 ```sh
 cd site
@@ -21,7 +21,7 @@ After the first repair, press **X** in the mine and choose **Visit Saint Orra**.
 
 **Moving an existing House.** Browser journals belong to one browser and origin. Reach has its own version 5 journal. To bring in a version 4 save, use **Export .sav** in the illustrated Codex edition first. Keep that backup. In Reach choose **Import .sav**, confirm **Load & restart** and resume the House. In the House books, press **Enter** for the Journal and choose **Save to cartridge**. Import alone leaves your saved House untouched.
 
-The [release pin](scripts/campaign_release.py) selects the committed cartridge. The build runs the offline [packer](../mine/house/pack.mjs) and checks both cartridge and finished HTML against [the reviewed kit](../acceptance/undertaking-reach/release/69e50c3b/checks/kit.json) before replacing the staged player. It needs no GBDK installation. A new pin requires matching release evidence.
+The [release pin](scripts/campaign_release.py) selects the committed cartridge. The build runs the offline [packer](../mine/house/pack.mjs) and checks both cartridge and finished HTML against [the reviewed kit](../acceptance/undertaking-exchange/release/1d7fb4c5/checks/kit.json) before replacing the staged player. It needs no GBDK installation. A new pin requires matching release evidence.
 
 This worker opens its own `/play.html` even when the shell normally tracks main. Wrangler may shorten that path to `/play`. The [local worker test](../acceptance/undertaking-campaign/site/browser.py) checks routing, Codex navigation and save transfers.
 

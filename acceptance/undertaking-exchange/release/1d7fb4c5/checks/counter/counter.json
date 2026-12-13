@@ -1,0 +1,852 @@
+{
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "symbols_sha256": "71ef19e612727adaa022113b1844084f9b1686a860d57b0e7f98b954edf46334",
+  "pyboy": "2.9.0",
+  "seed": "51A7",
+  "fps": 59.72750056960583,
+  "deed_sha256": "4a8dcaab5749a4976016a66fe0484528531d83a48e6dedf166c92bf235193a04",
+  "baseline_rom": "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8",
+  "opening": {
+    "cash": 116,
+    "receipts": 375,
+    "expenses": 259,
+    "turn": 64,
+    "rng": 1355,
+    "inventory": [
+      28,
+      20,
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    "supply": [
+      8,
+      11,
+      8,
+      3,
+      3,
+      2,
+      0
+    ],
+    "price": [
+      8,
+      6,
+      13,
+      22,
+      32,
+      32,
+      54
+    ]
+  },
+  "tests": {
+    "surplus": {
+      "sold": [
+        23,
+        16,
+        11
+      ],
+      "controls": 29,
+      "frames": 496,
+      "seconds": 8.3,
+      "final": {
+        "cash": 439,
+        "receipts": 698,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          5,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          31,
+          27,
+          19,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 291,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        },
+        {
+          "number": 1,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "ce771a15f48692b61d98e3f391fbfb293a7dc69e3e1612251461f40ad55eee71"
+        }
+      ]
+    },
+    "surplus-resume": {
+      "restored": true,
+      "final": {
+        "cash": 439,
+        "receipts": 698,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          5,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          31,
+          27,
+          19,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 18,
+      "widest_text": 122,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        },
+        {
+          "number": 1,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "ce771a15f48692b61d98e3f391fbfb293a7dc69e3e1612251461f40ad55eee71"
+        }
+      ]
+    },
+    "purchase": {
+      "bought": [
+        8,
+        8
+      ],
+      "final": {
+        "cash": 4,
+        "receipts": 375,
+        "expenses": 371,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          36,
+          28,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          0,
+          3,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 252,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        },
+        {
+          "number": 1,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "005f31e3f7aab34ddbe3afeeab33b291042ca6965c0c89451dd8e216769a389f"
+        }
+      ]
+    },
+    "purchase-resume": {
+      "restored": true,
+      "final": {
+        "cash": 4,
+        "receipts": 375,
+        "expenses": 371,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          36,
+          28,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          0,
+          3,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 18,
+      "widest_text": 122,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        },
+        {
+          "number": 1,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "005f31e3f7aab34ddbe3afeeab33b291042ca6965c0c89451dd8e216769a389f"
+        }
+      ]
+    },
+    "controls": {
+      "rows": [
+        {
+          "good": "Cinder",
+          "buy": true,
+          "maximum": 8
+        },
+        {
+          "good": "Cinder",
+          "buy": false,
+          "maximum": 28
+        },
+        {
+          "good": "Salt",
+          "buy": true,
+          "maximum": 11
+        },
+        {
+          "good": "Salt",
+          "buy": false,
+          "maximum": 20
+        },
+        {
+          "good": "Ichor",
+          "buy": true,
+          "maximum": 8
+        },
+        {
+          "good": "Ichor",
+          "buy": false,
+          "maximum": 12
+        },
+        {
+          "good": "Glass",
+          "buy": true,
+          "maximum": 3
+        },
+        {
+          "good": "Glass",
+          "buy": false,
+          "maximum": 0
+        },
+        {
+          "good": "Tonic",
+          "buy": true,
+          "maximum": 3
+        },
+        {
+          "good": "Tonic",
+          "buy": false,
+          "maximum": 0
+        },
+        {
+          "good": "Coil",
+          "buy": true,
+          "maximum": 2
+        },
+        {
+          "good": "Coil",
+          "buy": false,
+          "maximum": 0
+        },
+        {
+          "good": "Seal",
+          "buy": true,
+          "maximum": 0
+        },
+        {
+          "good": "Seal",
+          "buy": false,
+          "maximum": 0
+        }
+      ],
+      "final": {
+        "cash": 116,
+        "receipts": 375,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          28,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          8,
+          11,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 2210,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    },
+    "hold": {
+      "held_frames": 120,
+      "bought": 1,
+      "sold": 1,
+      "lot": 28,
+      "ignored_after_receipt": 9,
+      "final": {
+        "cash": 282,
+        "receipts": 549,
+        "expenses": 267,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          0,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          36,
+          11,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 234,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    },
+    "repeat": {
+      "held_frames": 120,
+      "clamps": [
+        28,
+        1
+      ],
+      "shortage": "Tonic",
+      "final": {
+        "cash": 114,
+        "receipts": 405,
+        "expenses": 291,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          28,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          8,
+          11,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 221,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    },
+    "overshoot": {
+      "units": 12,
+      "empty": {
+        "cash": 248,
+        "receipts": 507,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          28,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          8,
+          11,
+          20,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "steps": [
+        {
+          "extra": 1,
+          "frame": 794,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        },
+        {
+          "extra": 2,
+          "frame": 824,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        },
+        {
+          "extra": 3,
+          "frame": 854,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        },
+        {
+          "extra": 4,
+          "frame": 884,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        },
+        {
+          "extra": 5,
+          "frame": 914,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        },
+        {
+          "extra": 6,
+          "frame": 944,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 248,
+          "turn": 64
+        }
+      ],
+      "changed": false,
+      "final": {
+        "cash": 248,
+        "receipts": 507,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          28,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          8,
+          11,
+          20,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 260,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    },
+    "overbuy": {
+      "units": 8,
+      "empty": {
+        "cash": 52,
+        "receipts": 375,
+        "expenses": 323,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          36,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          0,
+          11,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "steps": [
+        {
+          "extra": 1,
+          "frame": 649,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        },
+        {
+          "extra": 2,
+          "frame": 679,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        },
+        {
+          "extra": 3,
+          "frame": 709,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        },
+        {
+          "extra": 4,
+          "frame": 739,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        },
+        {
+          "extra": 5,
+          "frame": 769,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        },
+        {
+          "extra": 6,
+          "frame": 799,
+          "page": "GOOD",
+          "mark": 128,
+          "choices": 0,
+          "cash": 52,
+          "turn": 64
+        }
+      ],
+      "changed": false,
+      "final": {
+        "cash": 52,
+        "receipts": 375,
+        "expenses": 323,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          36,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          0,
+          11,
+          8,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 208,
+      "widest_text": 135,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    },
+    "singles": {
+      "period": 10,
+      "sold": [
+        23,
+        16,
+        11
+      ],
+      "frames": 747,
+      "seconds": 12.51,
+      "controls": 61,
+      "sale_frames": 500,
+      "final": {
+        "cash": 439,
+        "receipts": 698,
+        "expenses": 259,
+        "turn": 64,
+        "rng": 1355,
+        "inventory": [
+          5,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supply": [
+          31,
+          27,
+          19,
+          3,
+          3,
+          2,
+          0
+        ],
+        "price": [
+          8,
+          6,
+          13,
+          22,
+          32,
+          32,
+          54
+        ]
+      },
+      "rows_checked": 0,
+      "widest_text": 0,
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 64,
+          "size": 2363,
+          "sha256": "f2f74cff24cabe5c3006735eda61e3470f6caaa10dd1c9b06e800eb8bbbad225"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "r5": {
+      "controls": 61,
+      "frames": 742,
+      "seconds": 12.42,
+      "sold": [
+        23,
+        16,
+        11
+      ]
+    },
+    "singles": {
+      "controls": 61,
+      "frames": 747,
+      "seconds": 12.51,
+      "sold": [
+        23,
+        16,
+        11
+      ]
+    },
+    "lots": {
+      "controls": 29,
+      "frames": 496,
+      "seconds": 8.3,
+      "sold": [
+        23,
+        16,
+        11
+      ]
+    }
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "symbols_sha256": "71ef19e612727adaa022113b1844084f9b1686a860d57b0e7f98b954edf46334",
+  "monitor_sha256": "ad17ae01f3c67cc8c4fb2fe877d3090875f6739b7ad1c1cd6dba87c16dcabb6a",
+  "boot_sha256": "01a7f5653241af177ab16959231121745cc25915b10cd6773dfe68d7a6b67cdb",
+  "sameboy": "1.0.5 CGB-E",
+  "pyboy": "2.9.0",
+  "seed": "51A7",
+  "totals": {
+    "boots": 13,
+    "frames": 123130,
+    "observed_lcd_frames": 120530,
+    "lowest_sp": "0xdf20",
+    "stack_floor": "0xdc80",
+    "stack_reserve": 672,
+    "objects": 40,
+    "objects_per_line": 10,
+    "uniform_before_entry": 75,
+    "uniform_after_entry": 0,
+    "counters": {
+      "vram_writes": 16386980,
+      "palette_writes": 120972,
+      "direct_oam": 0,
+      "dma": 65783,
+      "blocked_vram": 0,
+      "blocked_palette": 0,
+      "blocked_oam": 0,
+      "active_dma": 0,
+      "active_scroll": 0,
+      "active_lcdc": 25,
+      "empty_obj_switches": 25,
+      "clipped": 0
+    },
+    "matched_rgb555": 115,
+    "train_steps": 6
+  },
+  "cases": {
+    "rail": {
+      "boots": 3,
+      "frames": 8216,
+      "observed_lcd_frames": 7616,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 40,
+      "objects_per_line": 10,
+      "uniform_before_entry": 15,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 1170402,
+        "palette_writes": 14286,
+        "direct_oam": 0,
+        "dma": 4923,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 5,
+        "empty_obj_switches": 5,
+        "clipped": 0
+      },
+      "presses": 414,
+      "matched_rgb555": 52,
+      "sameboy_pad_sha256": "6ab402b6cc4de55cf0c4de19a998cddafafee5b5f252e174c720b2a7bd5fbb63",
+      "pyboy_pad_sha256": "ad367381df1b0aa6f69112ce025a8dd66cac897ed9558641d4fa3ab8aa3c0579",
+      "sp_by_boot": {
+        "first": "0xdf20",
+        "second": "0xdf32",
+        "third": "0xdf30"
+      },
+      "journals": [
+        {
+          "number": 0,
+          "turn": 30,
+          "size": 1683,
+          "sha256": "c7ef6b3aaf6f8e362559a0cf0b8e14e9eb034af6d0bfb75d1d6448af6078ff76"
+        },
+        {
+          "number": 1,
+          "turn": 48,
+          "size": 1683,
+          "sha256": "063daf3a4196f0fbf48b96e9893063ebde63108f243ce11dbe691daaf0ec104e"
+        }
+      ]
+    },
+    "services": {
+      "boots": 2,
+      "frames": 10764,
+      "observed_lcd_frames": 10364,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 40,
+      "objects_per_line": 10,
+      "uniform_before_entry": 12,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 1830854,
+        "palette_writes": 22934,
+        "direct_oam": 0,
+        "dma": 5923,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 4,
+        "empty_obj_switches": 4,
+        "clipped": 0
+      },
+      "presses": 614,
+      "matched_rgb555": 25,
+      "sameboy_pad_sha256": "83338ebfc9bf79fa340362af4398b1a382208acb74b28f808f5638b3edad3cad",
+      "pyboy_pad_sha256": "451c8b6a222cf56e784d6abcf38294aa839d0e647110de9f755cb6117d63c77a",
+      "sp_by_boot": {
+        "outward": "0xdf20",
+        "return": "0xdf32"
+      },
+      "journals": [
+        {
+          "number": 0,
+          "turn": 89,
+          "size": 1683,
+          "sha256": "aac5463cc74384b56161dbbb8a2936fca961caee9446085447b773db085eb608"
+        }
+      ]
+    },
+    "panorama": {
+      "boots": 1,
+      "frames": 5191,
+      "observed_lcd_frames": 4991,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 40,
+      "objects_per_line": 10,
+      "uniform_before_entry": 9,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 558529,
+        "palette_writes": 7718,
+        "direct_oam": 0,
+        "dma": 4115,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 3,
+        "empty_obj_switches": 3,
+        "clipped": 0
+      },
+      "presses": 356,
+      "matched_rgb555": 6,
+      "sameboy_pad_sha256": "304b1e72b1ac2668b70586789368f76327c9248417efe61a2190b94dfd7f4acd",
+      "pyboy_pad_sha256": "5ff57389cd6ae0c49274e73057faae1dae4331da325f1aff45577526bab4d92c",
+      "sp_by_boot": {
+        "panorama": "0xdf20"
+      },
+      "region": {
+        "moves": 56,
+        "frames": 641,
+        "pans": 44,
+        "min_pixels": 17156
+      },
+      "town": {
+        "moves": 142,
+        "frames": 1389,
+        "pans": 72,
+        "min_pixels": 15887
+      }
+    },
+    "pans": {
+      "boots": 1,
+      "frames": 9127,
+      "observed_lcd_frames": 8927,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 10,
+      "objects_per_line": 4,
+      "uniform_before_entry": 9,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 647379,
+        "palette_writes": 4734,
+        "direct_oam": 0,
+        "dma": 7460,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 3,
+        "empty_obj_switches": 3,
+        "clipped": 0
+      },
+      "presses": 820,
+      "matched_rgb555": 0,
+      "sameboy_pad_sha256": "d8940c479b6daea49179841b4810f48c8e0e9f523ada1c1a516b57ab324970a1",
+      "pyboy_pad_sha256": "50f422a54f446d2505f28be4837fb59ca6fc0fc2f8e6c6a0ae499e425a7ad2fc",
+      "sp_by_boot": {
+        "pans": "0xdf20"
+      },
+      "moves": 716,
+      "sameboy_pan_frames": 6901,
+      "pyboy_pan_frames": 7011
+    },
+    "freight": {
+      "boots": 3,
+      "frames": 38790,
+      "observed_lcd_frames": 38190,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 40,
+      "objects_per_line": 10,
+      "uniform_before_entry": 15,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 5400867,
+        "palette_writes": 38582,
+        "direct_oam": 0,
+        "dma": 19157,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 5,
+        "empty_obj_switches": 5,
+        "clipped": 0
+      },
+      "presses": 2010,
+      "matched_rgb555": 12,
+      "sameboy_pad_sha256": "2d975974b1daef91b8635ed8b2ddc7755ddc1f50d0e1e6cb911b1dd38d9a5b5a",
+      "pyboy_pad_sha256": "4bc3b8df4e22166181f1fac30fcf2f6fbace623afdc42e4650481d75757ab7db",
+      "sp_by_boot": {
+        "build": "0xdf20",
+        "contracts": "0xdf2e",
+        "dispatch": "0xdf2c"
+      },
+      "journals": [
+        {
+          "number": 0,
+          "turn": 534,
+          "size": 1683,
+          "sha256": "190371c76580090c78d5b108c03b3873969424510f12d909c014a4a3727fef9f"
+        },
+        {
+          "number": 1,
+          "turn": 574,
+          "size": 1683,
+          "sha256": "de10d8f726a362e17d2e709c622d74dcf70971303bfc10904f3d666b2dbef2de"
+        }
+      ],
+      "train_steps": {
+        "build/connections-19.png": {
+          "page": "WORLD",
+          "changed": 6,
+          "train_step": [
+            1,
+            1
+          ]
+        },
+        "build/connections-37.png": {
+          "page": "WORLD",
+          "changed": 8,
+          "train_step": [
+            1,
+            0
+          ]
+        },
+        "build/connections-124.png": {
+          "page": "WORLD",
+          "changed": 6,
+          "train_step": [
+            1,
+            1
+          ]
+        }
+      },
+      "loaded": {
+        "turn": 574,
+        "cash": 488,
+        "receipts": 7941,
+        "lines": 190,
+        "charters": 12,
+        "orders": 12,
+        "stock": {
+          "cinder": 9,
+          "salt": 6,
+          "ichor": 14,
+          "glass": 0,
+          "tonic": 3,
+          "coil": 3,
+          "seal": 0
+        },
+        "insight": 0,
+        "agitation": 250
+      },
+      "delivered": {
+        "turn": 577,
+        "cash": 748,
+        "receipts": 8201,
+        "lines": 190,
+        "charters": 12,
+        "orders": 12,
+        "stock": {
+          "cinder": 10,
+          "salt": 7,
+          "ichor": 15,
+          "glass": 0,
+          "tonic": 0,
+          "coil": 0,
+          "seal": 0
+        },
+        "insight": 3,
+        "agitation": 253
+      },
+      "after_lift": {
+        "turn": 578,
+        "lines": 189,
+        "orders": 12
+      }
+    },
+    "saturation": {
+      "boots": 3,
+      "frames": 51042,
+      "observed_lcd_frames": 50442,
+      "lowest_sp": "0xdf20",
+      "stack_floor": "0xdc80",
+      "stack_reserve": 672,
+      "objects": 40,
+      "objects_per_line": 10,
+      "uniform_before_entry": 15,
+      "uniform_after_entry": 0,
+      "counters": {
+        "vram_writes": 6778949,
+        "palette_writes": 32718,
+        "direct_oam": 0,
+        "dma": 24205,
+        "blocked_vram": 0,
+        "blocked_palette": 0,
+        "blocked_oam": 0,
+        "active_dma": 0,
+        "active_scroll": 0,
+        "active_lcdc": 5,
+        "empty_obj_switches": 5,
+        "clipped": 0
+      },
+      "presses": 2366,
+      "matched_rgb555": 20,
+      "sameboy_pad_sha256": "e6bcf081afe347ec7ca4f5cdf65ef3c7ab12a09bccfe4448711ad878c2ca7848",
+      "pyboy_pad_sha256": "752bed2270ca948ed5e8796464bab5c135f1554a254d7cbca6d41bc4df2555f3",
+      "sp_by_boot": {
+        "build": "0xdf20",
+        "lift": "0xdf2c",
+        "verify": "0xdf57"
+      },
+      "journals": [
+        {
+          "number": 0,
+          "turn": 534,
+          "size": 1683,
+          "sha256": "190371c76580090c78d5b108c03b3873969424510f12d909c014a4a3727fef9f"
+        },
+        {
+          "number": 1,
+          "turn": 724,
+          "size": 1683,
+          "sha256": "2305d8b2815630d1dab3593cb0cb2f2aed92c2f6805618a4ac50494fb52180a7"
+        }
+      ],
+      "train_steps": {
+        "build/connections-19.png": {
+          "page": "WORLD",
+          "changed": 6,
+          "train_step": [
+            1,
+            1
+          ]
+        },
+        "build/connections-37.png": {
+          "page": "WORLD",
+          "changed": 8,
+          "train_step": [
+            1,
+            0
+          ]
+        },
+        "build/connections-124.png": {
+          "page": "WORLD",
+          "changed": 6,
+          "train_step": [
+            1,
+            1
+          ]
+        }
+      },
+      "lines_by_boot": [
+        190,
+        0,
+        0
+      ]
+    }
+  },
+  "screens": [
+    {
+      "path": "screens/rail-branch-detail.png",
+      "case": "rail",
+      "page": "WORLD",
+      "shift": 27,
+      "source": "first/branch-detail.png",
+      "sha256": "286d17f48c8484bbcff15649785a950e4b75de1ca5bccff84858ff5a4832b8b0"
+    },
+    {
+      "path": "screens/rail-whole-system.png",
+      "case": "rail",
+      "page": "WORLD",
+      "shift": 62,
+      "source": "third/whole-system.png",
+      "sha256": "30153e214a18ee05df3383b02ab8e8af407f3476b4098ef0a7b62b070a3a499f"
+    },
+    {
+      "path": "screens/services-lacuna-running.png",
+      "case": "services",
+      "page": "SERVICE",
+      "shift": 86,
+      "source": "outward/lacuna-running.png",
+      "sha256": "60d2f40fa3a984e81a509a6538966388b072b72c00cf68c27335e7166b03c4f2"
+    },
+    {
+      "path": "screens/services-next-loads.png",
+      "case": "services",
+      "page": "SHIFT",
+      "shift": 92,
+      "source": "return/next-loads.png",
+      "sha256": "94a866b74952f156e09a303fd15a530b0ce54c6aef2b8ba2f9acc9c8d1d0b352"
+    },
+    {
+      "path": "screens/panorama-bridge.png",
+      "case": "panorama",
+      "page": "TOWN",
+      "shift": 22,
+      "source": "bridge.png",
+      "sha256": "91b9d4f7fd17112729595c9c5c09f23874ae869616e33ffaed06661ae63f2b42"
+    },
+    {
+      "path": "screens/panorama-bridge-plan.png",
+      "case": "panorama",
+      "page": "TOWN",
+      "shift": 22,
+      "source": "bridge-plan.png",
+      "sha256": "7982bb7250a18fed83e3f02ca9fafa7b5b87c0b299fcc7d8768cb1836f604130"
+    },
+    {
+      "path": "screens/freight-all-orders.png",
+      "case": "freight",
+      "page": "SHIFT",
+      "shift": 574,
+      "source": "contracts/all-orders.png",
+      "sha256": "035a9a78c9876db2b0983ff20982bcda105d75213c513ea4be736ab02b0d6023"
+    },
+    {
+      "path": "screens/freight-panorama.png",
+      "case": "freight",
+      "page": "WORLD",
+      "shift": 574,
+      "source": "dispatch/panorama.png",
+      "sha256": "5b581a6bfbc298790d81ce749bd1b3788ebca4eb9296a3b5fecff5610c7da1f7"
+    },
+    {
+      "path": "screens/freight-review-chart.png",
+      "case": "freight",
+      "page": "WORLD",
+      "shift": 574,
+      "source": "dispatch/review-chart.png",
+      "sha256": "99eb979453eaa6a0ac94b414f7f543ce8e41a59ea2f535863e2e1c53e4bebcba"
+    },
+    {
+      "path": "screens/freight-review-detail.png",
+      "case": "freight",
+      "page": "WORLD",
+      "shift": 574,
+      "source": "dispatch/review-detail.png",
+      "sha256": "3a63becdb2f5647268928889af6d1fbc65e59388fd208aa3a7169c431ff8a81a"
+    },
+    {
+      "path": "screens/freight-review-quote.png",
+      "case": "freight",
+      "page": "LINK",
+      "shift": 574,
+      "source": "dispatch/review-quote.png",
+      "sha256": "cb415e31e33607fdb3eb3865e990178dc77500f45f3623901dc341b4733a7bc5"
+    },
+    {
+      "path": "screens/saturation-complete.png",
+      "case": "saturation",
+      "page": "LINES",
+      "shift": 534,
+      "source": "build/complete.png",
+      "sha256": "9c31bfe6577e71c59ae4c2cb05f683a697df9f4cfef54c7d587c28d01b661af1"
+    },
+    {
+      "path": "screens/saturation-panorama.png",
+      "case": "saturation",
+      "page": "WORLD",
+      "shift": 724,
+      "source": "verify/panorama.png",
+      "sha256": "2dee889cb4d6389adfcd8da0a96239f9913bd34a878732268e7cc5e66b6d268b"
+    }
+  ]
+}

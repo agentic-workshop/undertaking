@@ -1,0 +1,1470 @@
+{
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "symbols_sha256": "71ef19e612727adaa022113b1844084f9b1686a860d57b0e7f98b954edf46334",
+  "source_sha256": "3e545029c95677d24be7c5b31e3755bfdb3c2ecdf3c3315138a036482f19b83b",
+  "pyboy": "2.9.0",
+  "cases": {
+    "unguided": {
+      "seed_before": "51A7",
+      "seed_after": "51A7",
+      "flags_before": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": [],
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replay": {
+        "frames": 699,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 711,
+        "sampled_sprites": 10,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            233,
+            "select"
+          ],
+          [
+            241,
+            "a"
+          ],
+          [
+            270,
+            "down"
+          ],
+          [
+            291,
+            "a"
+          ],
+          [
+            406,
+            "start"
+          ],
+          [
+            454,
+            "down"
+          ],
+          [
+            502,
+            "a"
+          ],
+          [
+            550,
+            "select"
+          ],
+          [
+            598,
+            "a"
+          ],
+          [
+            646,
+            "a"
+          ],
+          [
+            678,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "deed": {
+            "frame": 241,
+            "sha256": "45c104e991ca6216cb9d1b2d61c4a35a098d709f5825b1dbbe0703ac6d5dd1d9",
+            "page": "ORIGIN",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "pause-new-deed": {
+            "frame": 502,
+            "sha256": "76e445d18ca39f1f376a55be4f35aa00142619120e1ef0730db7f9036b4a7351",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 6,
+            "sold": 0,
+            "due": 0
+          },
+          "confirm": {
+            "frame": 646,
+            "sha256": "4fb0011133f90e56a57beea523ec92a74b34988c252a31dc961df6c8157b6fe8",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 6,
+            "sold": 0,
+            "due": 0
+          },
+          "new-deed": {
+            "frame": 678,
+            "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "station-quarter": {
+            "frame": 699,
+            "sha256": "9c8de0fae751946d6f3d2274d83d26c749e432bd19442e4ea996f539fa430ec5",
+            "page": "opening-1",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 3,
+            "median": 32,
+            "worst": 33
+          },
+          "cursor": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          }
+        },
+        "journal_records": []
+      }
+    },
+    "stopped": {
+      "seed_before": "51A7",
+      "seed_after": "51A7",
+      "flags_before": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags_after": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "lesson": "DEED",
+          "title": "A new deed",
+          "review": false,
+          "frame": 277,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Quill, clerk to seven dead",
+            "owners. Time stands still",
+            "while you read my notes."
+          ],
+          "prompt": [
+            "Tap A for Saint Orra.",
+            "To stay, press Down then A."
+          ]
+        },
+        {
+          "id": 2,
+          "lesson": "DRILL",
+          "title": "Find your drill",
+          "review": false,
+          "frame": 439,
+          "tick": 0,
+          "turn": 0,
+          "close": "start",
+          "body": [
+            "A cart hauls ore to the lift.",
+            "Your drill is four spaces",
+            "down and three left of it."
+          ],
+          "prompt": [
+            "Use the D-pad. A for orders.",
+            "B closes them. A+B zooms."
+          ]
+        }
+      ],
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replay": {
+        "frames": 913,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 711,
+        "sampled_sprites": 10,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            233,
+            "b"
+          ],
+          [
+            241,
+            "select"
+          ],
+          [
+            249,
+            "a"
+          ],
+          [
+            362,
+            "b"
+          ],
+          [
+            392,
+            "down"
+          ],
+          [
+            413,
+            "a"
+          ],
+          [
+            524,
+            "start"
+          ],
+          [
+            620,
+            "start"
+          ],
+          [
+            668,
+            "down"
+          ],
+          [
+            716,
+            "a"
+          ],
+          [
+            764,
+            "select"
+          ],
+          [
+            812,
+            "a"
+          ],
+          [
+            860,
+            "a"
+          ],
+          [
+            892,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "deed": {
+            "frame": 249,
+            "sha256": "104ccc9b96da0d09715ec9e6a913bcde29b9f384af0ed1bde87649a96b48b0c4",
+            "page": "ORIGIN",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-deed": {
+            "frame": 281,
+            "sha256": "a84b8ad830bee2d719f3c3c43c68eb9c8e27dbcfb0520afdecb930150705ddf8",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-drill": {
+            "frame": 443,
+            "sha256": "e6c1d9dbe2f252a115b2444d4f537d1eec3c378697fc81d51dcc587e1b643541",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "pause-new-deed": {
+            "frame": 716,
+            "sha256": "8da26c73e88afa1f885f8f5acf122ac42d278db871f5b7a27c584cd599f54ee2",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "confirm": {
+            "frame": 860,
+            "sha256": "a7b1ee3a66da6505294a731c77ca28237ad17cfcb8dd4c55f5a9a8e6f11c5de3",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "new-deed": {
+            "frame": 892,
+            "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "station-quarter": {
+            "frame": 913,
+            "sha256": "9c8de0fae751946d6f3d2274d83d26c749e432bd19442e4ea996f539fa430ec5",
+            "page": "opening-1",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 3,
+            "median": 33,
+            "worst": 143
+          },
+          "action": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          },
+          "cursor": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          }
+        },
+        "journal_records": []
+      }
+    },
+    "guided-reroll": {
+      "seed_before": "51A7",
+      "seed_after": "B738",
+      "flags_before": [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags_after": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "lesson": "DEED",
+          "title": "A new deed",
+          "review": false,
+          "frame": 277,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Quill, clerk to seven dead",
+            "owners. Time stands still",
+            "while you read my notes."
+          ],
+          "prompt": [
+            "Tap A for Saint Orra.",
+            "To stay, press Down then A."
+          ]
+        },
+        {
+          "id": 2,
+          "lesson": "DRILL",
+          "title": "Find your drill",
+          "review": false,
+          "frame": 439,
+          "tick": 0,
+          "turn": 0,
+          "close": "a",
+          "body": [
+            "A cart hauls ore to the lift.",
+            "Your drill is four spaces",
+            "down and three left of it."
+          ],
+          "prompt": [
+            "Use the D-pad. A for orders.",
+            "B closes them. A+B zooms."
+          ]
+        },
+        {
+          "id": 1,
+          "lesson": "DEED",
+          "title": "A new deed",
+          "review": false,
+          "frame": 846,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Quill, clerk to seven dead",
+            "owners. Time stands still",
+            "while you read my notes."
+          ],
+          "prompt": [
+            "Tap A for Saint Orra.",
+            "To stay, press Down then A."
+          ]
+        },
+        {
+          "id": 2,
+          "lesson": "DRILL",
+          "title": "Find your drill",
+          "review": false,
+          "frame": 1008,
+          "tick": 0,
+          "turn": 0,
+          "close": "a",
+          "body": [
+            "A cart hauls ore to the lift.",
+            "Your drill is four spaces",
+            "down and three left of it."
+          ],
+          "prompt": [
+            "Use the D-pad. A for orders.",
+            "B closes them. A+B zooms."
+          ]
+        },
+        {
+          "id": 3,
+          "lesson": "RIDER",
+          "title": "News travels by horse",
+          "review": false,
+          "frame": 1241,
+          "tick": 4,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Just the station quarter",
+            "for now. Your House books",
+            "open up the rest of town."
+          ],
+          "prompt": [
+            "Wait on the map for mail.",
+            "Select opens House Ledger."
+          ]
+        }
+      ],
+      "flags": [
+        1,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replay": {
+        "frames": 1351,
+        "min_sp": "0xdf47",
+        "sampled_stack_margin": 711,
+        "sampled_sprites": 9,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            233,
+            "b"
+          ],
+          [
+            241,
+            "select"
+          ],
+          [
+            249,
+            "a"
+          ],
+          [
+            362,
+            "b"
+          ],
+          [
+            392,
+            "down"
+          ],
+          [
+            413,
+            "a"
+          ],
+          [
+            524,
+            "a"
+          ],
+          [
+            620,
+            "start"
+          ],
+          [
+            668,
+            "down"
+          ],
+          [
+            716,
+            "a"
+          ],
+          [
+            764,
+            "a"
+          ],
+          [
+            812,
+            "a"
+          ],
+          [
+            931,
+            "b"
+          ],
+          [
+            961,
+            "down"
+          ],
+          [
+            982,
+            "a"
+          ],
+          [
+            1093,
+            "a"
+          ],
+          [
+            1189,
+            "b"
+          ],
+          [
+            1215,
+            "a"
+          ],
+          [
+            1326,
+            "b"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "deed": {
+            "frame": 249,
+            "sha256": "104ccc9b96da0d09715ec9e6a913bcde29b9f384af0ed1bde87649a96b48b0c4",
+            "page": "ORIGIN",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-deed": {
+            "frame": 281,
+            "sha256": "a84b8ad830bee2d719f3c3c43c68eb9c8e27dbcfb0520afdecb930150705ddf8",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-drill": {
+            "frame": 443,
+            "sha256": "e6c1d9dbe2f252a115b2444d4f537d1eec3c378697fc81d51dcc587e1b643541",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "pause-new-deed": {
+            "frame": 716,
+            "sha256": "8da26c73e88afa1f885f8f5acf122ac42d278db871f5b7a27c584cd599f54ee2",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "confirm": {
+            "frame": 812,
+            "sha256": "172c7af54dbb6d0304425eefacf87cfc2949e4d7cd39da51ce6336cc6fcd1c6d",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "again-note-deed": {
+            "frame": 850,
+            "sha256": "7e7be7edc73e34a9af49c984ea48934ee004b9f23943224cac76e465723c8393",
+            "page": "opening-2",
+            "seed": "B738",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "new-deed": {
+            "frame": 961,
+            "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+            "page": "opening-2",
+            "seed": "B738",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "again-note-drill": {
+            "frame": 1012,
+            "sha256": "e6c1d9dbe2f252a115b2444d4f537d1eec3c378697fc81d51dcc587e1b643541",
+            "page": "opening-0",
+            "seed": "B738",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-rider": {
+            "frame": 1245,
+            "sha256": "d2d296f9c9797eb959f66a4e0e85964f1fd18e05c50369aa6c18296a0827b832",
+            "page": "opening-1",
+            "seed": "B738",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "station-quarter": {
+            "frame": 1351,
+            "sha256": "5b28aaf57528fc903854f7ea3ed19f961082f917cb8ff0b7c80f497571d56885",
+            "page": "opening-1",
+            "seed": "B738",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 3,
+            "median": 143,
+            "worst": 149
+          },
+          "action": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          },
+          "cursor": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          }
+        },
+        "journal_records": []
+      }
+    },
+    "guided-same": {
+      "seed_before": "51A7",
+      "seed_after": "51A7",
+      "flags_before": [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags_after": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "lesson": "DEED",
+          "title": "A new deed",
+          "review": false,
+          "frame": 277,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Quill, clerk to seven dead",
+            "owners. Time stands still",
+            "while you read my notes."
+          ],
+          "prompt": [
+            "Tap A for Saint Orra.",
+            "To stay, press Down then A."
+          ]
+        },
+        {
+          "id": 2,
+          "lesson": "DRILL",
+          "title": "Find your drill",
+          "review": false,
+          "frame": 439,
+          "tick": 0,
+          "turn": 0,
+          "close": "a",
+          "body": [
+            "A cart hauls ore to the lift.",
+            "Your drill is four spaces",
+            "down and three left of it."
+          ],
+          "prompt": [
+            "Use the D-pad. A for orders.",
+            "B closes them. A+B zooms."
+          ]
+        },
+        {
+          "id": 1,
+          "lesson": "DEED",
+          "title": "A new deed",
+          "review": false,
+          "frame": 990,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Quill, clerk to seven dead",
+            "owners. Time stands still",
+            "while you read my notes."
+          ],
+          "prompt": [
+            "Tap A for Saint Orra.",
+            "To stay, press Down then A."
+          ]
+        },
+        {
+          "id": 3,
+          "lesson": "RIDER",
+          "title": "News travels by horse",
+          "review": false,
+          "frame": 1131,
+          "tick": 0,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Just the station quarter",
+            "for now. Your House books",
+            "open up the rest of town."
+          ],
+          "prompt": [
+            "Wait on the map for mail.",
+            "Select opens House Ledger."
+          ]
+        },
+        {
+          "id": 5,
+          "lesson": "CREDIT",
+          "title": "The price of a hand",
+          "review": false,
+          "frame": 1916,
+          "tick": 42,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Exchange Bank, Cinder Club",
+            "and Saint's Well all lend.",
+            "Compare what they take."
+          ],
+          "prompt": [
+            "Tap B for Pit Station.",
+            "Press Up then A for the Bank."
+          ]
+        },
+        {
+          "id": 6,
+          "lesson": "NOTE",
+          "title": "A cut of every sale",
+          "review": false,
+          "frame": 2093,
+          "tick": 42,
+          "turn": 0,
+          "close": "a",
+          "body": [
+            "The advance is cash now.",
+            "You repay it from sales.",
+            "Bank takes 1/4, Club 1/2."
+          ],
+          "prompt": [
+            "A signs and buys the drum.",
+            "B takes you back."
+          ]
+        },
+        {
+          "id": 9,
+          "lesson": "FIT",
+          "title": "Fit the drum",
+          "review": false,
+          "frame": 2251,
+          "tick": 42,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Your lender has paid",
+            "the supplier. The fitter",
+            "still needs $12."
+          ],
+          "prompt": [
+            "At the lift tap A to look,",
+            "A to repair, A to confirm."
+          ]
+        },
+        {
+          "id": 10,
+          "lesson": "FREIGHT",
+          "title": "Follow the freight",
+          "review": false,
+          "frame": 2521,
+          "tick": 42,
+          "turn": 0,
+          "close": "a",
+          "body": [
+            "Watch the lift feed the",
+            "truck. Each sale pays",
+            "your lender first."
+          ],
+          "prompt": [
+            "Try A+B to zoom. Tap B",
+            "outside menus for House."
+          ]
+        },
+        {
+          "id": 11,
+          "lesson": "HOUSE",
+          "title": "Your House",
+          "review": false,
+          "frame": 2739,
+          "tick": 47,
+          "turn": 0,
+          "close": "b",
+          "body": [
+            "Each pit keeps its own",
+            "till. Your House pays for",
+            "leases and officers."
+          ],
+          "prompt": [
+            "Tap Up then A to explore",
+            "all of Saint Orra."
+          ]
+        }
+      ],
+      "flags": [
+        1,
+        53,
+        7,
+        0,
+        0,
+        0
+      ],
+      "replay": {
+        "frames": 3010,
+        "min_sp": "0xdf37",
+        "sampled_stack_margin": 695,
+        "sampled_sprites": 10,
+        "sampled_sprites_per_line": 4,
+        "pages": [
+          "FILE",
+          "GUIDE",
+          "INTRO",
+          "MINE",
+          "ORIGIN"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            233,
+            "b"
+          ],
+          [
+            241,
+            "select"
+          ],
+          [
+            249,
+            "a"
+          ],
+          [
+            362,
+            "b"
+          ],
+          [
+            392,
+            "down"
+          ],
+          [
+            413,
+            "a"
+          ],
+          [
+            524,
+            "a"
+          ],
+          [
+            620,
+            "start"
+          ],
+          [
+            668,
+            "down"
+          ],
+          [
+            716,
+            "a"
+          ],
+          [
+            764,
+            "select"
+          ],
+          [
+            812,
+            "a"
+          ],
+          [
+            860,
+            "b"
+          ],
+          [
+            908,
+            "a"
+          ],
+          [
+            956,
+            "a"
+          ],
+          [
+            1075,
+            "b"
+          ],
+          [
+            1105,
+            "a"
+          ],
+          [
+            1216,
+            "b"
+          ],
+          [
+            1890,
+            "a"
+          ],
+          [
+            2001,
+            "b"
+          ],
+          [
+            2026,
+            "up"
+          ],
+          [
+            2047,
+            "a"
+          ],
+          [
+            2068,
+            "a"
+          ],
+          [
+            2178,
+            "a"
+          ],
+          [
+            2205,
+            "a"
+          ],
+          [
+            2226,
+            "a"
+          ],
+          [
+            2336,
+            "b"
+          ],
+          [
+            2440,
+            "a"
+          ],
+          [
+            2465,
+            "a"
+          ],
+          [
+            2490,
+            "a"
+          ],
+          [
+            2606,
+            "a"
+          ],
+          [
+            2709,
+            "b"
+          ],
+          [
+            2824,
+            "b"
+          ],
+          [
+            2851,
+            "a"
+          ],
+          [
+            2875,
+            "start"
+          ],
+          [
+            2897,
+            "a"
+          ],
+          [
+            2965,
+            "b"
+          ],
+          [
+            2988,
+            "b"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "deed": {
+            "frame": 249,
+            "sha256": "104ccc9b96da0d09715ec9e6a913bcde29b9f384af0ed1bde87649a96b48b0c4",
+            "page": "ORIGIN",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-deed": {
+            "frame": 281,
+            "sha256": "a84b8ad830bee2d719f3c3c43c68eb9c8e27dbcfb0520afdecb930150705ddf8",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-drill": {
+            "frame": 443,
+            "sha256": "e6c1d9dbe2f252a115b2444d4f537d1eec3c378697fc81d51dcc587e1b643541",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "pause-new-deed": {
+            "frame": 716,
+            "sha256": "8da26c73e88afa1f885f8f5acf122ac42d278db871f5b7a27c584cd599f54ee2",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "confirm": {
+            "frame": 860,
+            "sha256": "a7b1ee3a66da6505294a731c77ca28237ad17cfcb8dd4c55f5a9a8e6f11c5de3",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 4,
+            "sold": 0,
+            "due": 0
+          },
+          "again-note-deed": {
+            "frame": 994,
+            "sha256": "7e7be7edc73e34a9af49c984ea48934ee004b9f23943224cac76e465723c8393",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "new-deed": {
+            "frame": 1105,
+            "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+            "page": "opening-2",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-rider": {
+            "frame": 1135,
+            "sha256": "d2d296f9c9797eb959f66a4e0e85964f1fd18e05c50369aa6c18296a0827b832",
+            "page": "opening-1",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "station-quarter": {
+            "frame": 1241,
+            "sha256": "0aa51b1bf125882ee4b4e098a791e47947860f57178ee50cbd64f4413ec8055a",
+            "page": "opening-1",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "note-credit": {
+            "frame": 1920,
+            "sha256": "8eb4c96b47c835af8bfb63f46ab681ee7e497c1ec24bec2a6ed14911ad9a24c6",
+            "page": "opening-1",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "note-note": {
+            "frame": 2097,
+            "sha256": "b227d5d18f46902ae5a2a1b597c5737bb34980f1b75f571b980f1ea7ddb436af",
+            "page": "opening-7",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 0
+          },
+          "note-fit": {
+            "frame": 2255,
+            "sha256": "707cc9dc21366a8b75413518dfba25e3c6dcb4915435b96de7d99b144b30ef69",
+            "page": "opening-0",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 76
+          },
+          "note-freight": {
+            "frame": 2525,
+            "sha256": "ba001a9b7518bdb740fa79e6b9119cade7075864f6304056a0a58d6604224f8b",
+            "page": "opening-17",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 42,
+            "sold": 0,
+            "due": 76
+          },
+          "note-house": {
+            "frame": 2743,
+            "sha256": "b269d1d9128a66719599955b865db23a5239be1e4ff5f56a26cf396e7634d351",
+            "page": "INTRO",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 47,
+            "sold": 0,
+            "due": 76
+          },
+          "journal": {
+            "frame": 2965,
+            "sha256": "87e8972493599b7782d68d8d8d6968d67868bc77120c27b97f9774c9c599710e",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 47,
+            "sold": 0,
+            "due": 76
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 9,
+            "median": 33,
+            "worst": 149
+          },
+          "action": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          },
+          "cursor": {
+            "count": 1,
+            "median": 8,
+            "worst": 8
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 0,
+            "size": 1683,
+            "sha256": "a79c854f194607d02ddca83d9769e7730b8f8306f153495219367809d20f6514"
+          }
+        ]
+      }
+    },
+    "resume": {
+      "replay": {
+        "frames": 422,
+        "min_sp": "0xdf6c",
+        "sampled_stack_margin": 748,
+        "sampled_sprites": 1,
+        "sampled_sprites_per_line": 1,
+        "pages": [
+          "MINE",
+          "ORIGIN",
+          "RESUME"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            253,
+            "up"
+          ],
+          [
+            261,
+            "a"
+          ],
+          [
+            284,
+            "b"
+          ],
+          [
+            306,
+            "up"
+          ],
+          [
+            314,
+            "a"
+          ],
+          [
+            337,
+            "b"
+          ],
+          [
+            359,
+            "up"
+          ],
+          [
+            367,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "ticket": {
+            "frame": 253,
+            "sha256": "eb6399554c7d056382ab6d6b24ccc8a53f068daab423fa5bd687feba7deefe6d",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 422,
+            "sha256": "f030ee42f8d3b17f3eafbf8333a3e6254efc282a56fcea13930478c6a4cb06d4",
+            "page": "MINE",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 47,
+            "sold": 0,
+            "due": 76
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 6,
+            "median": 23.0,
+            "worst": 55
+          },
+          "cursor": {
+            "count": 3,
+            "median": 8,
+            "worst": 8
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 0,
+            "size": 1683,
+            "sha256": "a79c854f194607d02ddca83d9769e7730b8f8306f153495219367809d20f6514"
+          }
+        ]
+      },
+      "flags": [
+        1,
+        53,
+        7,
+        0,
+        0,
+        0
+      ],
+      "notes": []
+    }
+  }
+}

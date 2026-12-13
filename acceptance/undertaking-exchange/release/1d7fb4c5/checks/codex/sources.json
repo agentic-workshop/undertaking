@@ -1,0 +1,1563 @@
+{
+  "field_sources": [
+    "BOILER_L",
+    "CAGE_EMPTY",
+    "CAGE_G2",
+    "CAGE_G3",
+    "CART",
+    "CART_EMPTY",
+    "CART_G2",
+    "CART_G3",
+    "CART_LOAD_HIGH",
+    "CRANE_G2",
+    "CRANE_LOAD",
+    "DRILL_R0",
+    "DRILL_R1",
+    "ENEMY_R0",
+    "ENEMY_R1",
+    "FRAMED_ICON_ARROW",
+    "FRAMED_ICON_CASH",
+    "FRAMED_ICON_CLOCK",
+    "FRAMED_ICON_CREW",
+    "FRAMED_ICON_ORE",
+    "FRAMED_ICON_POWER",
+    "FRAMED_ICON_THREAT",
+    "FRAMED_ICON_WORK",
+    "FUNGUS_0",
+    "FUNGUS_1",
+    "GALLERY_LAMP",
+    "HUD_WARNING",
+    "LIFT_CARGO",
+    "LIFT_L",
+    "OOZE0",
+    "OOZE1",
+    "OOZE_0",
+    "OOZE_1",
+    "PLANT_BOILER_GALLERY",
+    "PLANT_DRILL_RUNNING_0_OBJ",
+    "PLANT_DRILL_RUNNING_1_OBJ",
+    "PLANT_HEAVY_DRILL_RUNNING_0_OBJ",
+    "PLANT_HEAVY_DRILL_RUNNING_1_OBJ",
+    "RAIL_LIT",
+    "RAIL_SWITCH",
+    "TRUCK",
+    "TRUCK_EMPTY",
+    "TRUCK_G2",
+    "VINE0",
+    "VINE1",
+    "VINE_0",
+    "VINE_1",
+    "passage_train"
+  ],
+  "goods": [
+    "CINDER",
+    "SALT",
+    "ICHOR",
+    "GLASS",
+    "TONIC",
+    "COIL",
+    "SEAL"
+  ],
+  "plates": {
+    "NONE": {
+      "labels": [],
+      "sources": [
+        [],
+        []
+      ],
+      "measured": [
+        {
+          "objects": 1,
+          "peak": 1
+        },
+        {
+          "objects": 1,
+          "peak": 1
+        }
+      ]
+    },
+    "ROUTE": {
+      "labels": [
+        "Cart",
+        "Lift",
+        "Crane"
+      ],
+      "sources": [
+        [
+          "CAGE_G2",
+          "CART_G2",
+          "CART_LOAD_HIGH",
+          "CRANE_G2",
+          "CRANE_LOAD",
+          "LIFT_CARGO"
+        ],
+        [
+          "CAGE_G2",
+          "CART_G2",
+          "CART_LOAD_HIGH",
+          "CRANE_G2",
+          "CRANE_LOAD",
+          "LIFT_CARGO"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 31,
+          "peak": 9
+        },
+        {
+          "objects": 31,
+          "peak": 9
+        }
+      ]
+    },
+    "CART": {
+      "labels": [
+        "Empty",
+        "Loaded"
+      ],
+      "sources": [
+        [
+          "CART",
+          "CART_EMPTY",
+          "CART_G3",
+          "CART_LOAD_HIGH"
+        ],
+        [
+          "CART",
+          "CART_EMPTY",
+          "CART_G3",
+          "CART_LOAD_HIGH"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "CAGE": {
+      "labels": [
+        "Empty",
+        "Loaded"
+      ],
+      "sources": [
+        [
+          "CAGE_EMPTY",
+          "CAGE_G3",
+          "LIFT_CARGO",
+          "LIFT_L"
+        ],
+        [
+          "CAGE_EMPTY",
+          "CAGE_G3",
+          "LIFT_CARGO",
+          "LIFT_L"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "DRILL": {
+      "labels": [
+        "Drill",
+        "Heavy"
+      ],
+      "sources": [
+        [
+          "DRILL_R0",
+          "PLANT_DRILL_RUNNING_0_OBJ",
+          "PLANT_HEAVY_DRILL_RUNNING_0_OBJ"
+        ],
+        [
+          "DRILL_R1",
+          "PLANT_DRILL_RUNNING_1_OBJ",
+          "PLANT_HEAVY_DRILL_RUNNING_1_OBJ"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 20,
+          "peak": 6
+        },
+        {
+          "objects": 20,
+          "peak": 6
+        }
+      ]
+    },
+    "CRANE": {
+      "labels": [
+        "Crane",
+        "Truck"
+      ],
+      "sources": [
+        [
+          "CRANE_G2",
+          "CRANE_LOAD",
+          "TRUCK",
+          "TRUCK_G2"
+        ],
+        [
+          "CRANE_G2",
+          "CRANE_LOAD",
+          "TRUCK",
+          "TRUCK_G2"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "TRUCK": {
+      "labels": [
+        "Empty",
+        "Loaded"
+      ],
+      "sources": [
+        [
+          "TRUCK",
+          "TRUCK_EMPTY",
+          "TRUCK_G2"
+        ],
+        [
+          "TRUCK",
+          "TRUCK_EMPTY",
+          "TRUCK_G2"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 20,
+          "peak": 6
+        },
+        {
+          "objects": 20,
+          "peak": 6
+        }
+      ]
+    },
+    "THREATS": {
+      "labels": [
+        "Fungus",
+        "Vine",
+        "Ooze"
+      ],
+      "sources": [
+        [
+          "ENEMY_R0",
+          "FUNGUS_0",
+          "OOZE0",
+          "OOZE_0",
+          "VINE0",
+          "VINE_0"
+        ],
+        [
+          "ENEMY_R1",
+          "FUNGUS_1",
+          "OOZE1",
+          "OOZE_1",
+          "VINE1",
+          "VINE_1"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 27,
+          "peak": 9
+        },
+        {
+          "objects": 27,
+          "peak": 9
+        }
+      ]
+    },
+    "GAUGES_TOP": {
+      "labels": [
+        "Till",
+        "Ore",
+        "Crew",
+        "Threats"
+      ],
+      "sources": [
+        [
+          "FRAMED_ICON_CASH",
+          "FRAMED_ICON_CREW",
+          "FRAMED_ICON_ORE",
+          "FRAMED_ICON_THREAT"
+        ],
+        [
+          "FRAMED_ICON_CASH",
+          "FRAMED_ICON_CREW",
+          "FRAMED_ICON_ORE",
+          "FRAMED_ICON_THREAT"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 5,
+          "peak": 4
+        },
+        {
+          "objects": 5,
+          "peak": 4
+        }
+      ]
+    },
+    "GAUGES_BASE": {
+      "labels": [
+        "Steam",
+        "Fuel",
+        "Depth",
+        "Truck"
+      ],
+      "sources": [
+        [
+          "FRAMED_ICON_ARROW",
+          "FRAMED_ICON_CLOCK",
+          "FRAMED_ICON_POWER",
+          "FRAMED_ICON_WORK"
+        ],
+        [
+          "FRAMED_ICON_ARROW",
+          "FRAMED_ICON_CLOCK",
+          "FRAMED_ICON_POWER",
+          "FRAMED_ICON_WORK"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 5,
+          "peak": 4
+        },
+        {
+          "objects": 5,
+          "peak": 4
+        }
+      ]
+    },
+    "WARNINGS": {
+      "labels": [
+        "Till",
+        "Threats"
+      ],
+      "sources": [
+        [
+          "FRAMED_ICON_CASH",
+          "FRAMED_ICON_THREAT",
+          "HUD_WARNING"
+        ],
+        [
+          "FRAMED_ICON_CASH",
+          "FRAMED_ICON_THREAT",
+          "HUD_WARNING"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 5,
+          "peak": 4
+        },
+        {
+          "objects": 5,
+          "peak": 4
+        }
+      ]
+    },
+    "TRAIN": {
+      "labels": [
+        "Night mail"
+      ],
+      "sources": [
+        [
+          "passage_train"
+        ],
+        [
+          "passage_train"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 31,
+          "peak": 10
+        },
+        {
+          "objects": 31,
+          "peak": 10
+        }
+      ]
+    },
+    "RAIL": {
+      "labels": [
+        "Rail",
+        "Fast rail"
+      ],
+      "sources": [
+        [
+          "RAIL_LIT",
+          "RAIL_SWITCH"
+        ],
+        [
+          "RAIL_LIT",
+          "RAIL_SWITCH"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "BOILER": {
+      "labels": [
+        "Boiler",
+        "Lamp"
+      ],
+      "sources": [
+        [
+          "BOILER_L",
+          "GALLERY_LAMP",
+          "PLANT_BOILER_GALLERY"
+        ],
+        [
+          "BOILER_L",
+          "GALLERY_LAMP",
+          "PLANT_BOILER_GALLERY"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "LAMP": {
+      "labels": [
+        "Lamp",
+        "Rail"
+      ],
+      "sources": [
+        [
+          "GALLERY_LAMP",
+          "RAIL_LIT"
+        ],
+        [
+          "GALLERY_LAMP",
+          "RAIL_LIT"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 21,
+          "peak": 6
+        },
+        {
+          "objects": 21,
+          "peak": 6
+        }
+      ]
+    },
+    "GALLERY": {
+      "labels": [
+        "Lamp",
+        "Rail",
+        "Drill"
+      ],
+      "sources": [
+        [
+          "DRILL_R0",
+          "GALLERY_LAMP",
+          "PLANT_DRILL_RUNNING_0_OBJ",
+          "RAIL_LIT"
+        ],
+        [
+          "DRILL_R0",
+          "GALLERY_LAMP",
+          "PLANT_DRILL_RUNNING_0_OBJ",
+          "RAIL_LIT"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 30,
+          "peak": 9
+        },
+        {
+          "objects": 30,
+          "peak": 9
+        }
+      ]
+    },
+    "CINDER": {
+      "labels": [
+        "Cinder"
+      ],
+      "sources": [
+        [
+          "WARE_CINDER"
+        ],
+        [
+          "WARE_CINDER"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 6,
+          "peak": 2
+        },
+        {
+          "objects": 6,
+          "peak": 2
+        }
+      ]
+    },
+    "SALT": {
+      "labels": [
+        "Salt"
+      ],
+      "sources": [
+        [
+          "WARE_SALT"
+        ],
+        [
+          "WARE_SALT"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 6,
+          "peak": 2
+        },
+        {
+          "objects": 6,
+          "peak": 2
+        }
+      ]
+    },
+    "ICHOR": {
+      "labels": [
+        "Ichor"
+      ],
+      "sources": [
+        [
+          "WARE_ICHOR"
+        ],
+        [
+          "WARE_ICHOR"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 6,
+          "peak": 2
+        },
+        {
+          "objects": 6,
+          "peak": 2
+        }
+      ]
+    },
+    "GLASS": {
+      "labels": [
+        "Cinder",
+        "Salt",
+        "Glass"
+      ],
+      "sources": [
+        [
+          "WARE_CINDER",
+          "WARE_GLASS",
+          "WARE_SALT",
+          "WARE_SIGN"
+        ],
+        [
+          "WARE_CINDER",
+          "WARE_GLASS",
+          "WARE_SALT",
+          "WARE_SIGN"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 18,
+          "peak": 8
+        },
+        {
+          "objects": 18,
+          "peak": 8
+        }
+      ]
+    },
+    "TONIC": {
+      "labels": [
+        "Salt",
+        "Ichor",
+        "Tonic"
+      ],
+      "sources": [
+        [
+          "WARE_ICHOR",
+          "WARE_SALT",
+          "WARE_SIGN",
+          "WARE_TONIC"
+        ],
+        [
+          "WARE_ICHOR",
+          "WARE_SALT",
+          "WARE_SIGN",
+          "WARE_TONIC"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 18,
+          "peak": 8
+        },
+        {
+          "objects": 18,
+          "peak": 8
+        }
+      ]
+    },
+    "COIL": {
+      "labels": [
+        "Glass",
+        "Cinder",
+        "Coil"
+      ],
+      "sources": [
+        [
+          "WARE_CINDER",
+          "WARE_COIL",
+          "WARE_GLASS",
+          "WARE_SIGN"
+        ],
+        [
+          "WARE_CINDER",
+          "WARE_COIL",
+          "WARE_GLASS",
+          "WARE_SIGN"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 18,
+          "peak": 8
+        },
+        {
+          "objects": 18,
+          "peak": 8
+        }
+      ]
+    },
+    "SEAL": {
+      "labels": [
+        "Coil",
+        "Tonic",
+        "Seal"
+      ],
+      "sources": [
+        [
+          "WARE_COIL",
+          "WARE_SEAL",
+          "WARE_SIGN",
+          "WARE_TONIC"
+        ],
+        [
+          "WARE_COIL",
+          "WARE_SEAL",
+          "WARE_SIGN",
+          "WARE_TONIC"
+        ]
+      ],
+      "measured": [
+        {
+          "objects": 18,
+          "peak": 8
+        },
+        {
+          "objects": 18,
+          "peak": 8
+        }
+      ]
+    }
+  },
+  "budget": {
+    "objects": 31,
+    "line": 10,
+    "patterns": 59,
+    "ramps": 5
+  },
+  "illustrations": {
+    "BANK": {
+      "origin": "house/art/director.mjs",
+      "topic": "Lady Vale",
+      "top": 0,
+      "rows": 10,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        4130,
+        7302,
+        12556,
+        14805,
+        4130,
+        6281,
+        10449,
+        13691,
+        4130,
+        9416,
+        16816,
+        19099,
+        4163,
+        9454,
+        12794,
+        18175,
+        4132,
+        12626,
+        17086,
+        23455,
+        4130,
+        9417,
+        10579,
+        9789,
+        4130,
+        8359,
+        16849,
+        23455
+      ],
+      "width": 160,
+      "patterns": 207
+    },
+    "CLUB": {
+      "origin": "house/art/broker.mjs",
+      "topic": "Mr Bell",
+      "top": 0,
+      "rows": 10,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        3106,
+        5190,
+        7310,
+        9532,
+        4130,
+        8325,
+        12555,
+        14740,
+        3106,
+        5223,
+        6383,
+        9623,
+        4131,
+        6348,
+        8566,
+        12927,
+        3105,
+        7332,
+        12614,
+        20108,
+        4163,
+        8330,
+        11540,
+        12894,
+        3106,
+        7340,
+        8568,
+        15135
+      ],
+      "width": 160,
+      "patterns": 197
+    },
+    "RIDER": {
+      "origin": "house/art/rider.mjs",
+      "topic": "Inez Shaw",
+      "top": 0,
+      "rows": 10,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        8328,
+        10548,
+        11741,
+        16191,
+        5186,
+        9416,
+        11536,
+        10650,
+        4130,
+        6282,
+        8500,
+        12926,
+        4132,
+        8432,
+        13885,
+        19263,
+        3106,
+        6245,
+        8396,
+        10581,
+        4130,
+        8325,
+        15691,
+        21010,
+        4130,
+        8396,
+        9720,
+        14143
+      ],
+      "width": 160,
+      "patterns": 208
+    },
+    "MASTER": {
+      "origin": "house/art/master.mjs",
+      "topic": "Stationmaster",
+      "top": 0,
+      "rows": 10,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        4162,
+        8390,
+        16780,
+        22164,
+        4164,
+        11532,
+        10679,
+        16159,
+        4162,
+        8396,
+        9591,
+        12927,
+        4163,
+        9490,
+        11838,
+        17183,
+        4162,
+        10505,
+        19028,
+        25535,
+        3106,
+        7300,
+        12552,
+        18896,
+        4131,
+        8398,
+        8728,
+        15231
+      ],
+      "width": 160,
+      "patterns": 209
+    },
+    "PIT": {
+      "origin": "campaign/art/vignettes.mjs#pit",
+      "topic": "First shift",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 109
+    },
+    "DESK": {
+      "origin": "campaign/art/vignettes.mjs#desk",
+      "topic": "House desk",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 101
+    },
+    "LAB": {
+      "origin": "campaign/art/vignettes.mjs#lab",
+      "topic": "College",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 109
+    },
+    "MILL": {
+      "origin": "campaign/art/vignettes.mjs#mill",
+      "topic": "Industry",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 100
+    },
+    "CHAPEL": {
+      "origin": "campaign/art/vignettes.mjs#chapel",
+      "topic": "Chapel",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 101
+    },
+    "RAIL": {
+      "origin": "campaign/art/vignettes.mjs#rail",
+      "topic": "Freight",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 107
+    },
+    "CROWN": {
+      "origin": "campaign/art/vignettes.mjs#crown",
+      "topic": "Council",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 104
+    },
+    "PEAK": {
+      "origin": "campaign/art/vignettes.mjs#peak",
+      "topic": "Mount Orra",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 97
+    },
+    "PAPER": {
+      "origin": "campaign/art/vignettes.mjs#paper",
+      "topic": "Contents and neutral subjects",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 99
+    },
+    "CAVE": {
+      "origin": "campaign/art/vignettes.mjs#cave",
+      "topic": "Underground dangers",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 93
+    },
+    "EXCHANGE": {
+      "origin": "campaign/art/vignettes.mjs#exchange",
+      "topic": "Credit",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 101
+    },
+    "DOCK": {
+      "origin": "campaign/art/vignettes.mjs#dock",
+      "topic": "Trade goods",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 105
+    },
+    "SHORE": {
+      "origin": "campaign/art/vignettes.mjs#shore",
+      "topic": "Open country",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 105
+    },
+    "EXPRESS": {
+      "origin": "campaign/art/vignettes.mjs#express",
+      "topic": "Rail travel",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        7269,
+        10448,
+        11642,
+        15071,
+        4130,
+        7270,
+        10443,
+        13651,
+        4130,
+        7338,
+        8532,
+        10975,
+        4130,
+        8325,
+        14634,
+        18963,
+        4130,
+        11526,
+        18956,
+        24340,
+        4130,
+        8451,
+        20192,
+        24564,
+        4130,
+        9354,
+        15612,
+        23359
+      ],
+      "width": 160,
+      "patterns": 102
+    },
+    "DISTRICT": {
+      "origin": "campaign/art/city.mjs",
+      "topic": "Industrial wards",
+      "top": 0,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        6244,
+        10444,
+        12565,
+        12830,
+        4130,
+        7302,
+        10445,
+        13651,
+        4130,
+        9420,
+        9558,
+        15135,
+        4130,
+        10407,
+        13647,
+        16985,
+        4130,
+        8325,
+        16745,
+        23186,
+        4130,
+        8386,
+        14788,
+        23279,
+        4130,
+        8420,
+        20227,
+        24567
+      ],
+      "width": 160,
+      "patterns": 99
+    },
+    "ATLAS": {
+      "origin": "campaign/art/region.mjs",
+      "topic": "Reading the regional chart",
+      "top": 24,
+      "rows": 5,
+      "palette": [
+        4130,
+        10509,
+        10909,
+        23455,
+        4162,
+        9413,
+        16778,
+        22099,
+        5186,
+        8387,
+        10631,
+        11856,
+        4130,
+        8327,
+        10512,
+        12792,
+        5185,
+        10434,
+        16835,
+        24365,
+        4130,
+        7306,
+        9495,
+        10879,
+        4130,
+        8394,
+        10678,
+        15167,
+        4130,
+        9351,
+        19169,
+        23543
+      ],
+      "width": 160,
+      "patterns": 100
+    }
+  }
+}

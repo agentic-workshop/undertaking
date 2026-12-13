@@ -1,0 +1,55 @@
+{
+  "build": "npm run build:campaign",
+  "checked_node_versions": [
+    "22.13.0",
+    "24.22.3"
+  ],
+  "checked_builds": [
+    "default standalone",
+    "campaign",
+    "campaign with VITE_UNDERTAKING_TRACK_MAIN=1"
+  ],
+  "wrangler": "4.92.0",
+  "local_worker": true,
+  "published": false,
+  "rom_sha256": "1d7fb4c57ce418ccf5e3c209dca4cda2e6faf3fd4ffbbc74021822c59679a54f",
+  "html_sha256": "f15870c19cf606c45c30bf4e49d6a115f58c4bfc59ae6db97358f7b1d5eab26c",
+  "reports": {
+    "staging.json": "2e77e9ed8a8c597c420a292b39ea2591b21fcb1f3401270f16f195e37cb682dc",
+    "results/browser.json": "5c9de998566247cbf690c8e3dab437704cbe3ab48501c97ba631a09ef699c09f",
+    "local-reach/worker.json": "bc16b440c6a82d3a2c4675758ba186868a6e52f96a64f2cb542d523a0c659ea4",
+    "local-exchange/worker.json": "2a8359f170bd52fe351edf006c34185dc31e012b4c0932e3848d89e6630a811f",
+    "local-wards/worker.json": "74856b4fa257f4e697cf0a0aee57507a594d9adc9e1faf0df4e92c91734bcd5a"
+  },
+  "district_and_restart": {
+    "boots": 7,
+    "frames": 12456,
+    "inputs": 364,
+    "exact_lcds": 75,
+    "signed_records": 2
+  },
+  "exchange": {
+    "boots": 7,
+    "inputs": 151,
+    "frames": 5613,
+    "exact_lcds": 54,
+    "matched_save_bytes": 8192
+  },
+  "reach": {
+    "boots": 4,
+    "frames": 12677,
+    "inputs": 459,
+    "exact_lcds": 104,
+    "signed_records": 3
+  },
+  "selected_screenshots": {
+    "results/codex.png": "8fc13eebe8f29fdda4f1c2f47fb3c79c1397183130e2d5008063f07a1e37065c",
+    "results/export.png": "831dbcffb4e6a5d1b3e6990d54fb33d85af9b50b2799a75e9762229f971b5627",
+    "results/town.png": "2b7b1190347c719230d7f694461d2782ec83904a2754a191926fa73d38c1c54f",
+    "local-reach/maps/zoom/world-overview.png": "623e1e5c47b08e528be9a12687ef0b913e4b18e4e4a267f1bf1d428998dbdbc4",
+    "local-reach/maps/zoom/town-overview.png": "aca964fa2f31e100f1a0c8bfb61b5fe36a48f4308ee744864b0866f84ce2e3f1",
+    "local-reach/streets/lease/public-baths-street.png": "d0e3f95f1274c761ddc8d37b0633ca529959d9adac0b8c05ab9b3afe9e048922",
+    "local-reach/rail/first/branch-detail.png": "b5e82b849924cc8ccacaa721bddc8671edc452577b11e73effcd841b311be72d",
+    "local-reach/tutorial/pit/note-world.png": "ed77a17f3478072ed9388f36c4f649a6ba5b96a8b8c2e32da67945ba2a62907a"
+  }
+}

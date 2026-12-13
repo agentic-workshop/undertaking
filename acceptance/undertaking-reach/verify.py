@@ -6,13 +6,13 @@ from hashlib import sha256
 from pathlib import Path
 import re
 from struct import unpack
-import sys
 from zipfile import ZipFile
 
 from archive import BOOKS, CARDS, NATIVE, ROOT, digest, read
 
-sys.path.insert(0, str(ROOT/"site/scripts"))
-from campaign_release import RELEASE, ROM_SHA256
+# The current Sites pin moves with each release. Retain the original Reach identity.
+ROM_SHA256 = "69e50c3bdad1b99ee9a1aaadf12e602a83cd29da231b51d5259f3a040a71d1e8"
+RELEASE = Path("acceptance/undertaking-reach/release") / ROM_SHA256[:8]
 
 
 def cartridge(path, expected, header):
