@@ -81,6 +81,25 @@ static void confirm(void)
         row(10,"two more freight slots.");
         row(11,"The pit till stays intact.");
         break;
+#ifdef MINE_TRIAL
+    case ACT_WARRANT: {
+        uint8_t permit=a<PITS ? R.trial_permit[a] : PERMIT_NONE;
+        if (permit && permit<=STAFF) {
+            gold(8,"Revoke East permit");
+            row(9,person(permit)); add(9," will stand down.");
+            row(10,"No charge is due.");
+        } else {
+            gold(8,"East permit    $23 once");
+            caption(9,"Survey depth ",WORLD_FIRST_LEVEL_Y);
+            add(9,"    Ore "); num(9,world_ore_remaining(WORLD_BACKUP_DRILL_X,WORLD_FIRST_LEVEL_Y));
+            row(10,"Steward   "); add(10,a<PITS ? person(R.site[a].officer) : "Vacant");
+            row(11,"Build at 12 West ore or less.");
+            row(12,"Keep $12 House and $28 pit.");
+            row(13,"Cash only. Paid on completion.");
+        }
+        break;
+    }
+#endif
     case ACT_ASSIGN:
         gold(8,person(a&7u));
         row(9,"New post   "); add(9,site(a>>3));

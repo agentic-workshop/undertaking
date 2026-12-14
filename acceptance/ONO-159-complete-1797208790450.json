@@ -1,0 +1,41 @@
+{
+  "action": "complete",
+  "evidence": [
+    "acceptance/undertaking-trials/market/README.md",
+    "acceptance/undertaking-trials/market/market_test.c",
+    "acceptance/undertaking-trials/qa/host.json",
+    "acceptance/undertaking-trials/journeys/exchange/trace.json"
+  ],
+  "evidence_artifacts": [
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-trials/market/README.md",
+      "sha256": "59cdfeae0fc192b2ea7fedc36a61300f59827e94fa0be4c3c472e217f9617b5f",
+      "size_bytes": 2155
+    },
+    {
+      "format": "c",
+      "path": "acceptance/undertaking-trials/market/market_test.c",
+      "sha256": "d188dc59f6cd92178ccf4cdf714c4cb13fdc36a8599cf2d826444abc4b4b7e6d",
+      "size_bytes": 12080
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-trials/qa/host.json",
+      "sha256": "f0de929538141b5fd1fbafdd062590a988fd962ddf9c429fc25cbafcc10101f3",
+      "size_bytes": 5014
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-trials/journeys/exchange/trace.json",
+      "sha256": "0083497d3898346f655ceb1f688ee09b7f6b11f9e3c6a6e1c8e38a9efb10ceaf",
+      "size_bytes": 39739
+    }
+  ],
+  "feature_id": "ONO-159",
+  "gates": [],
+  "recorded_at": "2026-12-14T00:39:50.505446Z",
+  "reviewer": "Codex, local campaign lead",
+  "title": "Settle Exchange lots against shelf demand",
+  "verdict": "accepted"
+}

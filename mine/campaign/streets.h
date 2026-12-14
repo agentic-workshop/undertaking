@@ -33,9 +33,16 @@ typedef struct {
     StreetTile tile;
     uint8_t service, good, cost, sides, support, rent, after;
     uint8_t office, earns, loses;
+#ifdef MINE_TRIAL
+    uint8_t upkeep, after_upkeep;
+#endif
 } StreetQuote;
 void street_quote(uint8_t cell,StreetQuote *q) MINE_BANKED;
 uint8_t street_rent(uint8_t ward) MINE_BANKED;
+#ifdef MINE_TRIAL
+/* Return the ward's block and concession rent after idle upkeep. */
+uint8_t street_idle_rent(uint8_t ward,uint8_t *upkeep) MINE_BANKED;
+#endif
 uint8_t street_next(uint8_t ward) MINE_BANKED;
 /* A ward fits in six rows on one side of the river (at most eight
  * columns including the bridges). The held edge is not a purchase.

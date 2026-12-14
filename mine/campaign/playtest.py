@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import os
 import re
 import statistics
 import sys
@@ -16,7 +17,8 @@ from pyboy import PyBoy
 
 MINE = Path(__file__).resolve().parents[1]
 ROOT = MINE / "campaign"
-BUILD = MINE / "build" / "campaign"
+TRIAL = os.environ.get("UNDERTAKING_TRIAL") == "1"
+BUILD = MINE / "build" / ("campaign-trial" if TRIAL else "campaign")
 # Reuse the real opening checks without executing the 256 KiB qualification.
 spec = spec_from_file_location("opening", MINE / "house/playtest.py")
 intro = module_from_spec(spec)
@@ -26,7 +28,7 @@ from qualify_rom import check_bank_references, read_symbols, zoom_wram_layout, F
 ROM = BUILD / "undertaking.gbc"
 CAMPAIGN = 16
 STACK_FLOOR = 0xdc80
-JOURNAL_VERSION = 5
+JOURNAL_VERSION = 6 if TRIAL else 5
 SYMBOLS = read_symbols(ROM.with_suffix(".noi"))
 digest = intro.digest
 
@@ -37,9 +39,13 @@ def declarations():
     # The packed House from house/house.h forms the last 44 bytes of the
     # original journal. The Reach state follows it, with no intervening pad.
     size = {"uint8_t": 1, "char": 1, "uint16_t": 2, "House": 44}
-    for filename in ("campaign.h", "album.h", "primer.h", "socket.h"):
+    headers = ("campaign.h", "album.h", "primer.h", "socket.h")
+    for filename in headers + (("trial.h",) if TRIAL else ()):
         src = (ROOT / filename).read_text()
         src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+        # Only non-nested, additive declarations in the common headers.
+        src = re.sub(r"^#ifdef MINE_TRIAL\n(.*?)^#endif\b",
+                     r"\1" if TRIAL else "", src, flags=re.M | re.S)
         for _, body in re.findall(r"enum\s*(\w*)\s*{([^{}]+)};", src):
             k = 0
             for item in body.split(","):
@@ -106,11 +112,13 @@ def journal_records(ram):
     for number in (0,1):
         slot = ram[number*4096:(number+1)*4096]
         header = slot[4080:4093]
-        if len(slot)!=4096 or header[:3]!=b"UT"+bytes([JOURNAL_VERSION]):
+        if len(slot)!=4096 or header[:2]!=b"UT" or header[2] not in ((4,5,6) if TRIAL else (5,)):
             continue
         size = int.from_bytes(header[10:12],"little")
         stamps.append(dict(number=number, turn=int.from_bytes(header[7:9],"little"), size=size,
                            sha256=hashlib.sha256(slot[:size]+header).hexdigest()))
+        if TRIAL:
+            stamps[-1]["version"]=header[2]
     return stamps
 
 
@@ -163,7 +171,7 @@ def inspect():
     assert TABLE["Realm"]["copy"] == (868,44) and TABLE["Realm"]["rail"][0] == 912
     assert s["_realm"] + SIZE["Realm"] <= s["_album"]
     assert s["_album"] + SIZE["Album"] <= s["_house_video"]
-    objects = [MINE / name for name in re.findall(r"^(build/campaign/\S+\.o)\s+",
+    objects = [MINE / name for name in re.findall(r"^(build/"+re.escape(BUILD.name)+r"/\S+\.o)\s+",
                                                   ROM.with_suffix(".map").read_text(), re.M)]
     assert len(objects) >= 60
     calls = check_bank_references(s, objects, tail_calls=True)
@@ -185,7 +193,7 @@ def inspect():
 
 class Run(intro.Play):
     """Read game values for assertions and route decisions. Never poke memory."""
-    def __init__(self, folder, ram=None, trace=False, rom=ROM):
+    def __init__(self, folder, ram=None, trace=False, rom=ROM, rules=None):
         self.out = folder
         folder.mkdir(parents=True, exist_ok=True)
         self.trace = trace
@@ -195,6 +203,11 @@ class Run(intro.Play):
         self.m = self.p.memory
         symbols = rom.with_suffix(".noi")
         self.s = read_symbols(symbols) if rom != ROM and symbols.exists() else SYMBOLS
+        self.trial = "_trial_imported" in self.s
+        if self.trial and not TRIAL:
+            raise ValueError("Set UNDERTAKING_TRIAL=1 for the trial ROM")
+        self.rules = (31 if self.trial else 0) if rules is None else rules
+        assert 0 <= self.rules <= (31 if self.trial else 0)
         # The v4 transfer tests also play the old cartridge with its own
         # symbol table, wrapping maps and nine-cell office index.
         self.reach = "_reach_cell" in self.s
@@ -520,6 +533,17 @@ class Run(intro.Play):
             result["journal_records"] = journal_records(battery)
         return result, battery
 
+    def sign_terms(self, target=None):
+        self.check("TERMS")
+        if self.rules == 0 and self.u("mark"):
+            self.pick("OP_RULE",0,"TERMS")
+        for bit in (1,2,4,8,16):
+            if (self.u("mark") ^ self.rules) & bit:
+                self.pick("OP_RULE",bit,"TERMS")
+        assert self.u("mark")==self.rules
+        self.pick("OP_SIGN_RULES",target=target)
+        assert self.r("trial_rules")==self.rules
+
     def pick_seed(self, seed):
         self.check("ORIGIN")
         self.key("select","ORIGIN")
@@ -533,7 +557,11 @@ class Run(intro.Play):
                 self.key("right","ORIGIN")
         assert self.u("draft")==seed
         self.capture("deed")
-        self.key("a","deed")
+        if self.trial:
+            self.key("a","TERMS")
+            self.sign_terms("deed")
+        else:
+            self.key("a","deed")
         assert self.r("seed")==seed
 
     def news(self):
@@ -599,6 +627,8 @@ class Run(intro.Play):
         self.key("a","RESUME")
         self.capture("ticket")
         self.pick("OP_LOAD")
+        if self.page=="TERMS":
+            self.sign_terms()
         assert self.r("turn")==turn and self.r("ready"), self.dump()
         self.capture("restored")
 

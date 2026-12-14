@@ -8,8 +8,8 @@ import {join} from 'node:path';
 import {example} from '../catalogue/shelf.mjs';
 import {specimens} from '../specimens/plates.mjs';
 import {measure, footer} from '../pages/layout.mjs';
-import {articles, link, root} from './link.mjs';
-import {emit, packPage} from './pack.mjs';
+import {link, root} from './link.mjs';
+import {edition, emit, packPage} from './pack.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = (...path) => readFileSync(join(...path));
@@ -183,9 +183,9 @@ function check(dest,book,rom) {
 const work=mkdtempSync(join(tmpdir(),'undertaking-codex-'));
 try {
   const a=join(work,'a'), b=join(work,'b'), current=process.argv[2];
-  const source=await articles();
-  const m=emit(link(source),a);
-  emit(link([...source].reverse()),b);
+  const {source,inputs}=await edition(process.argv[4]==='--trial');
+  const m=emit(link(source),a,inputs);
+  emit(link([...source].reverse()),b,inputs);
   const files=readdirSync(a).sort();
   assert.deepEqual(files,readdirSync(b).sort());
   for (const file of files) {

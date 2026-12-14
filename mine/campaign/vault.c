@@ -28,6 +28,10 @@ extern uint8_t drill_order[SIM_MACHINE_CAPACITY], lift_cursor, lift_cart;
 extern uint16_t wave_rng;
 extern uint8_t wave_countdown, wave_gap, wave_member, wave_order;
 
+#ifdef MINE_TRIAL
+#include "trial/seams.inc"
+#endif
+
 void campaign_archive(void) MINE_BANKED
 {
     uint8_t pit=R.active;
@@ -77,6 +81,9 @@ void campaign_fetch(uint8_t pit) MINE_BANKED
     wave_member=p->member;
     wave_order=p->order;
     campaign_bank(old,0);
+#ifdef MINE_TRIAL
+    trial_set_pace();
+#endif
     world_revise_rows(0,WORLD_H-1u);
     world_revise_render();
 }
@@ -100,6 +107,10 @@ void campaign_new_pit(uint8_t pit) MINE_BANKED
         mine_sim.cash+=sim_build_price(SHAFT_X+1u,WORLD_FIRST_LEVEL_Y,B_TUNNEL);
         sim_build(SHAFT_X+1u,WORLD_FIRST_LEVEL_Y,B_TUNNEL);
     }
+#ifdef MINE_TRIAL
+    if (TRIAL_ON(T_SEAMS)) extend_recovery();
+    trial_set_pace();
+#endif
     campaign_archive();
 }
 
@@ -112,8 +123,19 @@ void campaign_reset(void) MINE_BANKED
     /* New deed from the mine pause menu skips the title's tutorial
      * switch. Keep that choice alone so Quill introduces the new pit. */
     uint8_t guided=ui.session==1u ? 0u : R.tutor[0];
+#ifdef MINE_TRIAL
+    /* The field pause menu can restart a seed during the opening
+     * repair. Carry the agreed settings through that path as well. */
+    uint8_t terms=ui.session==1u ? 0u : R.trial_rules;
+#endif
 #endif
     campaign_start(mine_sim.seed);
+#ifdef MINE_TRIAL
+#ifdef MINE_BANKED_ROM
+    R.trial_rules=terms;
+#endif
+    trial_set_pace();
+#endif
 #ifdef MINE_BANKED_ROM
     R.muted=mute;
     guide_open=R.tutor[0]=guided;
@@ -128,9 +150,15 @@ void campaign_ready(void) MINE_BANKED
     /* The Station Quarter animation is over. Do not let a decorative
      * idle frame change the first signed record on different LCD cores. */
     house.street_frame=0;
+#ifdef MINE_TRIAL
+    if (!R.ready && TRIAL_ON(T_SEAMS)) extend_recovery();
+#endif
     R.ready=1;
     R.looking=1;
     R.where=R.active=0;
+#ifdef MINE_TRIAL
+    trial_set_pace();
+#endif
     R.site[0].owned=1;
     R.site[0].timer=7;
     campaign_accounts(0);
@@ -175,6 +203,10 @@ void campaign_detail(uint8_t pit) MINE_BANKED
     R.focus=R.posts[pit];
     house.away=0;
     house.page=H_FIELD;
+#ifdef MINE_TRIAL
+    /* The crew may have posted the first sale while we were at the desk. */
+    trial_set_pace();
+#endif
     campaign_accounts(0);
     campaign_report(pit,1);
 }

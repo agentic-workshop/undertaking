@@ -1,0 +1,104 @@
+{
+  "feature": "ONO-166",
+  "sample": 1024,
+  "holdout": 128,
+  "named_fresh": 7,
+  "signed": 1,
+  "signed_sha256": "f6877d2c282eaffdde4b33214db1aff7e9cb057f933deea3220e5e8e1c92e752",
+  "raw_audits": [
+    {
+      "chapel_cap": 3,
+      "upkeep_cap": 3,
+      "sample_with_named_sha256": "1c90c1ed24c80b3d1448ce125cf1f40662f944f0a8f432d9a370b6272081be43",
+      "holdout_sha256": "277d5321c003766dfaf15f105f927c71cafebf0f2c26bbd2eda5f3f974d260fd",
+      "rows": 97436
+    },
+    {
+      "chapel_cap": 2,
+      "upkeep_cap": 3,
+      "sample_with_named_sha256": "1dd54edead8e2fc270eb77d20c056e470d3ead78b0eb06897fa8998a23579acf",
+      "holdout_sha256": "6c65dd27141150a09c26f1e5fa508524fb0e83b30691f5539e66ea8dc48f1d47",
+      "rows": 32480
+    },
+    {
+      "chapel_cap": 3,
+      "upkeep_cap": 2,
+      "sample_with_named_sha256": "852931f86b9ce91a24a42780fb210f8e54bbbd394a4f93a5a63d39c6ddd50c5e",
+      "holdout_sha256": "ea3993dad37048ff6d865927d0474c73dac38426a26418dc0dbcc9afe220be5c",
+      "rows": 32480
+    },
+    {
+      "chapel_cap": 2,
+      "upkeep_cap": 2,
+      "sample_with_named_sha256": "0df4d5386f940892b7632b9f4a4d04d086e68c5a81893d0dce5d6115bfa8ae2c",
+      "holdout_sha256": "5f22fbab46e26a22c67f6b7123d2bcbb0b88bd5955719dea7f26bd7cf4bdf1f9",
+      "rows": 97436
+    },
+    {
+      "chapel_cap": 3,
+      "upkeep_cap": 1,
+      "sample_with_named_sha256": "dc2b5904c2e9339b1f158bfee4215ce774fe2464b9505d19bf3d694b99898688",
+      "holdout_sha256": "d7d182a1fa72a67c401e3254634db505a323fa03a5177b2c614fdd1534c33536",
+      "rows": 32480
+    },
+    {
+      "chapel_cap": 2,
+      "upkeep_cap": 1,
+      "sample_with_named_sha256": "675b44ffa5352069f6b905e3f1a54f26aeeaedd9a6f41804e560e169680d8b85",
+      "holdout_sha256": "dff8316c6250caf5119ba13ce4ce08595ba57f8df03a8d22d5cbaa0b9132bd0e",
+      "rows": 32480
+    }
+  ],
+  "r8_control": {
+    "source_commit": "f70fa077efb3a06794d846ba279b871b59012aa1",
+    "classic_equal_native_rows": 8256,
+    "classic_equal_sha256": "ec2114388b6037879b107d1b570af8a526d03d671a299d44e58fddafc11e5796",
+    "estate_hold_raw_equal_rows": 1032,
+    "estate_hold_raw_equal_fields": [
+      "answers",
+      "arrival",
+      "bond",
+      "cash",
+      "cash_refused",
+      "catalog",
+      "chapel_offers",
+      "chapel_trips",
+      "chapel_turns",
+      "clock",
+      "election",
+      "election_clock",
+      "ending",
+      "final_shift",
+      "full_shift",
+      "income",
+      "leave_land",
+      "min_cash",
+      "opening_cash",
+      "opening_work",
+      "order_signature",
+      "orders",
+      "outlay",
+      "owned",
+      "repair_cost",
+      "repair_count",
+      "research",
+      "resolve",
+      "stock_refused",
+      "stop",
+      "summit",
+      "tonic_bought",
+      "tonic_cash_refused",
+      "tonic_cost",
+      "tonic_held",
+      "tonic_stock_refused",
+      "tonic_used",
+      "wait_cash",
+      "wait_frontage",
+      "wait_stock",
+      "wake",
+      "ward_gross",
+      "work"
+    ],
+    "sample_full_and_warden": 1016
+  }
+}

@@ -357,12 +357,49 @@ static void select_item(uint8_t op,uint8_t ref)
         else {
             U.city=street_address(4);
             U.wake=R.crisis;
+#ifdef MINE_TRIAL
+            if (trial_imported()) {
+                root(PG_TERMS,TERMS_IMPORT);
+                U.mark=T_ALL;
+                break;
+            }
+#endif
             if (R.ending) root(PG_END,0);
             else if (R.route) root(PG_CLASH,0);
             else here();
         }
         break;
     case OP_LEAVE: push(PG_ORIGIN,0); U.intro=ref; break;
+#ifdef MINE_TRIAL
+    case OP_NEW:
+        push(PG_TERMS,ref==1 ? TERMS_REPLAY : TERMS_NEW);
+        U.mark=ref==1 ? R.trial_rules : T_ALL;
+        break;
+    case OP_RULE:
+        if (U.ref!=TERMS_BOOK) {
+            if (ref) U.mark^=ref;
+            else U.mark=U.mark ? 0 : T_ALL;
+        }
+        break;
+    case OP_SIGN_RULES: {
+        /* The pending mask lives on this page only. A new House clears
+         * its books, so carry the signature on the stack over ui_init. */
+        uint8_t terms=U.mark;
+        if (U.ref==TERMS_IMPORT) {
+            R.trial_rules=terms;
+            trial_set_pace();
+            here();
+        } else {
+            uint8_t guided=U.ref==TERMS_REPLAY ? R.tutor[0] : U.intro;
+            sim_init(U.ref==TERMS_REPLAY ? R.seed : U.draft);
+            ui_init();
+            R.tutor[0]=guided;
+            R.trial_rules=terms;
+            trial_set_pace();
+        }
+        break;
+    }
+#else
     case OP_NEW: {
         uint16_t seed=ref==2 ? U.draft : ref ? R.seed : (uint16_t)(R.seed*25173u+13849u);
         uint8_t guided=ref==1 ? R.tutor[0] : U.page==PG_ORIGIN && U.intro;
@@ -371,6 +408,7 @@ static void select_item(uint8_t op,uint8_t ref)
         R.tutor[0]=guided;
         break;
     }
+#endif
     }
 }
 
@@ -466,6 +504,43 @@ void page_key(uint8_t key) MINE_BANKED
     uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN || U.page==PG_RECIPES;
     U.ready=0;
     if (U.page==PG_ORIGIN) { survey_key(key); return; }
+#ifdef MINE_TRIAL
+    if (U.page==PG_CLAUSE) {
+        if (key&(UI_B|UI_LEFT) || key==UI_A) {
+            uint8_t terms=U.ref&T_ALL;
+            back();
+            U.mark=terms;
+            U.first=1;
+            page_beep(2);
+        }
+        return;
+    }
+    if (U.page==PG_TERMS) {
+        /* Never let the House or the journal bypass an unsigned import.
+         * Require a fresh A press, even when the pad repeats a direction. */
+        if (key&UI_B) {
+            if (U.ref==TERMS_IMPORT) U.mark=U.cursor=0;
+            else back();
+            page_beep(2);
+        } else if (U.cursor && U.cursor<=5u &&
+                  (key==UI_RIGHT || (key==UI_A && U.ref==TERMS_BOOK))) {
+            /* Clause number and the as yet unsigned terms fit in one
+             * reference. No permanent state changes while reading. */
+            uint8_t terms=U.ref==TERMS_BOOK ? R.trial_rules : U.mark;
+            push(PG_CLAUSE,(U.cursor<<5)|terms);
+            page_beep(1);
+        } else if (key==UI_A && U.choices) {
+            page_beep(1);
+            select_item(U.opcode[U.cursor],U.param[U.cursor]);
+        } else if (!(key&0xf0u) && U.choices) {
+            if (key&(UI_DOWN|UI_RIGHT)) U.cursor=(U.cursor+1u)%U.choices;
+            else U.cursor=U.cursor ? U.cursor-1u : U.choices-1u;
+            page_beep(0);
+        } else return;
+        U.first=1;
+        return;
+    }
+#endif
     if (U.page==PG_GOOD && (U.mark || U.cursor<2u)) {
         /* Signing is always its own press, including on a D-pad repeat. */
         if ((key&UI_A) && key!=UI_A && !(key&UI_B)) return;

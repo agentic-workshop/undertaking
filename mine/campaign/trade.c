@@ -19,13 +19,30 @@ uint8_t campaign_need(uint8_t ware) MINE_BANKED
     return study[ware-GLASS];
 }
 
+#ifdef MINE_TRIAL
+static uint8_t flat_offer(uint8_t id)
+#else
 uint8_t campaign_offer(uint8_t id) MINE_BANKED
+#endif
 {
     if (id>=GOODS) return 0;
     uint8_t spread=2u+(R.heat>=6u);
     if (id>=GLASS && street_privilege(ST_EXCHANGE)) --spread;
     return R.price[id]>spread ? R.price[id]-spread : 0;
 }
+
+#ifdef MINE_TRIAL
+#include "trial/market.inc"
+
+uint8_t campaign_offer(uint8_t id) MINE_BANKED
+{
+    uint8_t base=flat_offer(id);
+    if (!base || !TRIAL_ON(T_MARKET)) return base;
+    uint8_t anchor=market_anchor(id),shelf=R.supply[id];
+    uint8_t excess=shelf>anchor ? shelf-anchor : 0;
+    return market_bid(base,excess>>market_shift(id));
+}
+#endif
 
 /* A double mould makes a single piece if there is just one shelf left.
  * Full shelves still refuse the entire order before the inputs are spent. */
@@ -157,7 +174,12 @@ static uint8_t quote(uint8_t code,uint8_t ware,Lot *q)
     uint8_t stock=buy ? R.supply[ware] : R.inventory[ware];
     uint8_t held=buy ? R.inventory[ware] : R.supply[ware];
     if (stock>99u || held>99u) return FULL;
+#ifdef MINE_TRIAL
+    /* Keep the full bid here. Each run discounts it against its own shelf. */
+    q->unit=buy ? R.price[ware] : flat_offer(ware);
+#else
     q->unit=buy ? R.price[ware] : campaign_offer(ware);
+#endif
     if (!q->unit) return CLOSED;
 
     uint8_t why=buy ? NO_STOCK : NEED_GOODS;
@@ -169,6 +191,15 @@ static uint8_t quote(uint8_t code,uint8_t ware,Lot *q)
     /* The purse must settle in full. Lifetime receipt and expense totals
      * still saturate independently, as they do for every single trade. */
     uint16_t funds=buy ? R.cash : 65535u-R.cash;
+#ifdef MINE_TRIAL
+    if (!buy && TRIAL_ON(T_MARKET)) {
+        uint8_t filled,last;
+        market_depth(ware,q->unit,held,q->limit,funds,&filled,&last);
+        if (filled==q->limit) return why;
+        q->limit=filled;
+        return FULL;
+    }
+#endif
     if ((uint16_t)q->limit*q->unit>funds) {
         q->limit=(uint8_t)(funds/q->unit);
         why=buy ? SHORT_CASH : FULL;
@@ -202,6 +233,12 @@ uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
     uint8_t why=check_lot(code,ware,count,&q);
     if (why!=OKAY) return why;
     uint16_t total=(uint16_t)count*q.unit;
+#ifdef MINE_TRIAL
+    if (code==ACT_SELL_GOOD && TRIAL_ON(T_MARKET)) {
+        uint8_t filled;
+        total=market_depth(ware,q.unit,R.supply[ware],count,65535u,&filled,&q.unit);
+    }
+#endif
     if (code==ACT_BUY_GOOD) {
         campaign_pay(total);
         R.supply[ware]-=count;

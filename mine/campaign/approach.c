@@ -85,13 +85,23 @@ void page_approach(void) MINE_BANKED
     gold(10,"First deed   "); address(10,first);
     if (q.sides>1u) add(10,"   Save $3");
     else if (q.tile.contested) add(10,"   Rival +$4");
-    row(11,"Ward rents   "); money(11,q.rent);
+#ifdef MINE_TRIAL
+    row(11,q.upkeep || q.after_upkeep ? "Idle net   " : "Ward rents   ");
+#else
+    row(11,"Ward rents   ");
+#endif
+    money(11,q.rent);
     add(11," to "); money(11,q.after);
     if (q.support) add(11,"   +1 support");
     if (R.cash<q.cost) {
         hint(12,"Short by $"); num(12,q.cost-R.cash);
     } else if (R.crisis && R.clock<=route.count) hint(12,"Orra falls within this run.");
     else hint(12,"Prices may change each shift.");
+#ifdef MINE_TRIAL
+    if (q.after_upkeep) {
+        hint(13,"Upkeep "); money(13,q.after_upkeep); add(13," without an auto batch.");
+    }
+#endif
     option(14,PG_BLOCK,first,"Inspect "); address(14,first);
     add(14,"    "); money(14,q.cost);
     option(15,OP_LOCATE,first,"Mark next block   "); address(15,first);

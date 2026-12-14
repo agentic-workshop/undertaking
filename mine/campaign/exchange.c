@@ -54,8 +54,21 @@ static void ticket(void)
     uint8_t i=U.ref, n=U.mark&127u, signed_lot=U.mark&RECEIPT;
     uint8_t buy=U.code==ACT_BUY_GOOD;
     if (!n) { returned(i,buy); return; }
-    uint8_t unit=buy ? R.price[i] : campaign_offer(i);
-    uint16_t total=(uint16_t)unit*n;
+    uint8_t unit;
+    uint16_t total;
+#ifdef MINE_TRIAL
+    uint8_t depth=!buy && TRIAL_ON(T_MARKET),last=0;
+    if (depth) {
+        uint8_t shelf=signed_lot ? R.supply[i]-n : R.supply[i];
+        unit=(uint8_t)trial_sale_total(i,shelf,1);
+        last=(uint8_t)trial_sale_total(i,shelf+n-1u,1);
+        total=trial_sale_total(i,shelf,n);
+    } else
+#endif
+    {
+        unit=buy ? R.price[i] : campaign_offer(i);
+        total=(uint16_t)unit*n;
+    }
     uint8_t held=R.inventory[i], next=held;
     uint16_t cash=R.cash, after=cash;
     if (signed_lot) {
@@ -68,9 +81,21 @@ static void ticket(void)
     art(I_DOCK,5,signed_lot ? (buy ? "BOUGHT   " : "SOLD   ") :
                              (buy ? "BUY   " : "SELL   "));
     add(5,wares[i]);
-    row(6,"Each   "); money(6,unit);
-    if (!buy && i>=GLASS && street_privilege(ST_EXCHANGE)) add(6,"   Bonus $1 incl.");
-    else if (!buy && R.heat>=6u) add(6,"   High Heat");
+#ifdef MINE_TRIAL
+    if (depth) {
+        row(6,"First   "); money(6,unit);
+        add(6,"   Last   "); money(6,last);
+        if (i>=GLASS && street_privilege(ST_EXCHANGE)) {
+            hint(13,"Bonus in base bid");
+            if (R.heat>=6u) add(13,"   High Heat");
+        } else if (R.heat>=6u) hint(13,"High Heat");
+    } else
+#endif
+    {
+        row(6,"Each   "); money(6,unit);
+        if (!buy && i>=GLASS && street_privilege(ST_EXCHANGE)) add(6,"   Bonus $1 incl.");
+        else if (!buy && R.heat>=6u) add(6,"   High Heat");
+    }
     if (signed_lot) {
         gold(8,"Units traded    "); num(8,n);
         hint(14,"Entered in the ledger.");
@@ -104,7 +129,13 @@ void page_exchange(void) MINE_BANKED
     hint(9,"Lots    Left max    Right pick");
     order(10,ACT_BUY_GOOD,i,"Buy one    "); money(10,R.price[i]);
     order(11,ACT_SELL_GOOD,i,"Sell one    "); money(11,campaign_offer(i));
-    if (i>=GLASS && street_privilege(ST_EXCHANGE)) add(11,"   Bonus $1");
+    if (i>=GLASS && street_privilege(ST_EXCHANGE)) {
+#ifdef MINE_TRIAL
+        if (TRIAL_ON(T_MARKET)) add(11,"   Base bid bonus");
+        else
+#endif
+        add(11,"   Bonus $1");
+    }
     if (i>=RAW) { option(12,PG_MILL,i-GLASS,"Refine in "); add(12,wards[i-GLASS]); }
     order(13,ACT_WORK,0,"Work the quay   +$9");
     option(14,PG_RECIPES,i,"Recipe map");

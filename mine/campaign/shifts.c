@@ -145,6 +145,9 @@ static void gang(uint8_t id)
     uint8_t capacity=3u+h->rank;
     uint8_t (*terrain)[WORLD_W]=id==R.active ? world_terrain_cells : PIT(id).terrain;
     uint8_t duty=(R.site[DEPOT_YARD].owned && !R.site[DEPOT_YARD].fault) ? 2 : 4;
+#ifdef MINE_TRIAL
+    uint8_t longer=TRIAL_ON(T_SEAMS) && s->sold;
+#endif
     if (rail_city(id)) --duty;
     if (s->debt) {
         /* Operating arrears belong to the original service accounts.
@@ -164,6 +167,9 @@ static void gang(uint8_t id)
         if (++working==2u) capacity+=2u;
         if (units>=capacity) continue;
         uint8_t n=m->kind==B_DRILL ? 3u : 5u;
+#ifdef MINE_TRIAL
+        if (longer) n=m->kind==B_DRILL ? 2u : 3u;
+#endif
         if (n>capacity-units) n=capacity-units;
         if (n>*stock) n=*stock;
         *stock-=n;
@@ -252,6 +258,9 @@ uint8_t campaign_next(void) MINE_BANKED
     if (!R.ready || R.ending) return CLOSED;
     ++R.turn;
     tender_bell();
+#ifdef MINE_TRIAL
+    if (TRIAL_ON(T_STEWARD) && !R.looking) trial_stewards();
+#endif
     campaign_industry();
     rail_shift();
     reach_shift();

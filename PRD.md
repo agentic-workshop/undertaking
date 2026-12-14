@@ -42,6 +42,18 @@ Let the player inspect a destination on the atlas, price its line and see what a
 
 **Playtest choice by Codex, 13 December 2026.** Give the House a way to plan from its present holdings. For an unreachable destination show the least expensive single line joining its rail network to yours. Price the direct alternative alongside it. Trace each leg on the atlas, including any detour left if you sell a line. In the city, inspect an outlying block and find the first lease that would extend your boundary towards it. Follow streets within the ward. Surveying is free and takes no shifts. Only a separate order can spend money or change the estate. Preserve signed journals and the existing campaign.
 
+### Balance trials
+
+**JC requested trials on 14 December 2026.** The [balance cartridge](acceptance/undertaking-trials/README.md) tests these choices independently. JC retains the release decision. Preserve the opening accident and first sale. Keep the [Pit Books build](acceptance/undertaking-pit-books/release/README.md) as a fixed reference. Let a tester choose a single change, a combination or the original rules and review the terms from the House books.
+
+* Let the Exchange pay less for each additional band of four raw goods or sixteen finished goods on its shelves. Quote the whole sale. Break a lot into pieces and the total should be the same.
+* Protect the first three blocks in each ward. On the playable terms, each extra pair or part costs $1 from block rent, capped at $2 per shift. Show the deduction before the owner extends the boundary. Making a batch through a standing order waives that shift's upkeep.
+* Leave the first rescue at Ash Chapel accessible. Each offering buys five shifts for one Tonic on the first paid visit and two on later visits. Show the demand and let a player decline without cost. An oath still costs one.
+* Test deeper reserves at the two shallow drill sites on fresh leases and slower mature production. Preserve existing deposits in restored journals. Compare shifts, field ticks, service costs and breakdowns.
+* Give the owner a choice to survey and authorise one eastern gallery per mine. The designated steward may spend exactly $23 from the House at 12 West ore or fewer, leaving $12 there and $28 at the pit. Never borrow or appoint staff for the player. Show an urgent warning if a delivered report puts a steward at risk. A failed or cancelled mandate must be visible.
+
+Record quick wins separately from complete city ownership. Compare cash, deliveries and management attention on the same deeds. Preserve ordinary saves and give trial journals a separate identity. [Trial packets](FEATURE_DECOMPOSITION.md#balance-trials)
+
 ### Reading the pit books
 
 **Local playtest, 13 December 2026.** The mine summary paired a trade good's name with a shrinking count of unmined ore. Show ore left under connected, intact drills beside the quantity of that good the House actually holds. Let owners watch both counts when they run one or three shifts at a pit. Show how much ore the local crew sold and how the House stock of that good changed over the whole order. A distant statement still covers its own dated shift. Keep the till visible, separate dated figures from current warehouse stock, and explain when samples arrive. Reading the books must leave time, cash, deposits, mail and the journal untouched. See [the pit books trial](FEATURE_DECOMPOSITION.md#reading-the-pit-books).

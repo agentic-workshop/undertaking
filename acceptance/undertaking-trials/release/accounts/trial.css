@@ -1,0 +1,64 @@
+:root{font-variant-numeric:lining-nums tabular-nums}
+header .right{letter-spacing:.14em}
+#capture-options{display:flex;justify-content:center;margin-top:.8em}
+#capture-note{margin:.62em .25em;text-align:center}
+.single-capture .photo{justify-content:center}
+#capture-options:empty,#capture-note:empty{display:none}
+.chart{font-size:20px}
+.chart .series,.chart .axes{vector-effect:non-scaling-stroke}
+.key{font-size:1.02em}
+.key span:before{background:transparent;border-top:.17em solid var(--colour);height:0}
+.key .classic:before{border-top-style:dashed}
+.plotHead{margin-bottom:.6em}
+.numbers{padding-top:.8em}
+.numbers strong{font-size:clamp(32px,3.1vw,50px)}
+.numbers div{font-size:1.02em;min-width:0}
+.selection{margin-top:.85em}
+.selection .steps{margin:.45em 0 .15em}
+.steps button{min-height:40px;font-size:.86em}
+details.ledger-detail{margin-top:1.12em;border-top:1px solid var(--grid);padding-top:.72em}
+table th[scope=row]{color:var(--ink);font-weight:400}
+.tableClip{margin:.75em 0}
+table{font-size:max(.88em,15px)}
+.applied{color:var(--quiet);font:400 .94em/1.48 var(--sans);margin:.3em 0}
+#rule-form fieldset{margin:.85em 0;padding:.7em 0 .45em;border:0;border-top:1px solid var(--grid);min-inline-size:0}
+#rule-form legend{padding-right:.55em;font-size:1.07em}
+.rules{display:flex;flex-wrap:wrap;gap:.42em}
+.rules label{display:flex;align-items:center;gap:.42em;padding:.4em .57em;border:1px solid var(--grid);cursor:pointer;font:500 max(.86em,14px)/1.22 var(--sans);min-height:40px}
+.rules input{width:1.08em;height:1.08em;margin:0;accent-color:var(--gold)}
+.rules label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.rules label:has(input:focus-visible){outline:2px solid var(--sea);outline-offset:3px}
+.rules input:focus-visible{outline:0}
+.presets{display:flex;flex-wrap:wrap;gap:.45em;margin:.6em 0}
+.presets button{font:500 max(.82em,14px)/1.25 var(--sans);padding:.43em .65em;min-height:40px}
+.council-steps{display:grid;grid-template-columns:1fr 1fr;gap:1.05em}
+.cohort{min-width:0;padding:.55em 0}
+.cohort h3{font-size:1.16em;margin:.15em 0 .35em}
+.cohort h4{font-size:1.03em;font-weight:400;margin:.8em 0 .24em}
+.cohort h4:first-of-type{margin-top:.35em}
+.bar-line{display:grid;grid-template-columns:3.95em minmax(16px,1fr) auto;gap:.42em;align-items:center;font:400 max(.77em,14px)/1.35 var(--sans);margin:.32em 0}
+.bar-line > span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-track{height:.55em;background:var(--dark);border-radius:1px;overflow:hidden}
+.bar-track i{display:block;width:var(--fraction);height:100%;background:var(--sea)}
+.bar-line.classic .bar-track i{background:var(--copper)}
+.council-steps .cohort + .cohort{border-left:1px solid var(--grid);padding-left:1em}
+.tableClip td:not(:first-child){white-space:normal}
+@media(max-width:880px){.council-steps{grid-template-columns:1fr;gap:0}.council-steps .cohort + .cohort{padding-left:0;border-left:0;border-top:1px solid var(--grid)}}
+@media(max-width:780px){
+  .right{letter-spacing:0}
+  nav button{min-height:42px}
+  .numbers strong{font-size:clamp(24px,5.82vw,32px)}
+  .chart text{font-size:21px}
+  .selection .steps{grid-template-columns:repeat(3,1fr)}
+  .council-steps{gap:.2em}
+  figure{width:min(100%,390px)}
+}
+@media(max-width:420px){
+  .segments[aria-label="Sensitivity cohort"]{display:grid;grid-template-columns:auto auto auto;width:100%}
+  .segments[aria-label="Sensitivity cohort"] button{font-size:13px;padding:.5em .1em}
+  .chart text{font-size:21px}
+  .steps button{font-size:.85em}
+  #capture-options .segments{width:100%;justify-content:stretch}
+  #capture-options .segments button{flex:1}
+  .tableClip td,.tableClip th{padding:.5em .2em}
+}

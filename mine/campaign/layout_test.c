@@ -80,6 +80,9 @@ static void card(uint8_t page,uint8_t ref)
 }
 
 #include "primer_test.inc"
+#ifdef MINE_TRIAL
+#include "trial/terms_test.inc"
+#endif
 
 static void walk(uint16_t seed,uint8_t state)
 {
@@ -557,6 +560,9 @@ int main(void)
     }
     primer_test();
     counter_cards();
+#ifdef MINE_TRIAL
+    terms_test();
+#endif
     if (errors) return 1;
     printf("PASS %u page layouts, %u nonempty lines, maximum right edge %u/160 pixels\n",cards,rows,widest);
     return 0;

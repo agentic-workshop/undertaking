@@ -132,15 +132,39 @@ static void directory(void)
     headline(0,"SAINT ORRA   DIRECTORY");
     status_line(1);
     gold(3,"Find a workshop");
+#ifdef MINE_TRIAL
+    uint8_t any_upkeep=0;
+#endif
     for (uint8_t w=0;w<4u;++w) {
         uint8_t y=4u+w;
+#ifdef MINE_TRIAL
+        if (TRIAL_ON(T_ESTATE)) {
+            uint8_t cell=street_address(w);
+            option(y,OP_LOCATE,cell,wards[w]); add(y," "); address(y,cell);
+        } else
+#endif
         locator(y,street_address(w),wards[w]);
         if (R.site[DISTRICT+w].owned) {
+#ifdef MINE_TRIAL
+            add(y,TRIAL_ON(T_ESTATE) ? " " : "    ");
+#else
             add(y,"    ");
+#endif
             num(y,R.city_data[w]);
             add(y,R.city_data[w]==1u ? " lot" : " lots");
+#ifdef MINE_TRIAL
+            if (TRIAL_ON(T_ESTATE)) {
+                uint8_t upkeep,rent=street_idle_rent(w,&upkeep);
+                add(y,upkeep ? " Net " : " Rent ");
+                money(y,rent);
+                any_upkeep|=upkeep;
+            }
+#endif
         }
     }
+#ifdef MINE_TRIAL
+    if (any_upkeep) hint(8,"Net if idle. Auto batch waives fee.");
+#endif
     gold(9,"Public doors     Sides held");
     for (uint8_t i=4;i<9u;++i) {
         locator(6u+i,street_address(i),ward_name(i));
@@ -219,8 +243,22 @@ static void privilege(uint8_t id)
 
 static void rents(uint8_t y,const StreetQuote *q)
 {
-    gold(y,"Ward rents   "); money(y,q->rent); add(y," to ");
+#ifdef MINE_TRIAL
+    gold(y,q->upkeep || q->after_upkeep ? "Idle net   " : "Ward rents   ");
+#else
+    gold(y,"Ward rents   ");
+#endif
+    money(y,q->rent); add(y," to ");
+#ifdef MINE_TRIAL
+    money(y,q->after);
+    if (q->after_upkeep) {
+        add(y,"   -"); money(y,q->after_upkeep); add(y," upkeep");
+        return;
+    }
+    add(y," / shift");
+#else
     money(y,q->after); add(y," / shift");
+#endif
 }
 
 static void terms(uint8_t y,const StreetQuote *q)
@@ -303,6 +341,9 @@ static void sign_page(void)
         if (q.earns==NONE || q.loses==NONE) add(13," privilege");
     }
     option(15,OP_BACK,0,"Decline");
+#ifdef MINE_TRIAL
+    if (q.after_upkeep) hint(16,"Auto batch waives upkeep.");
+#endif
     footer("A Choose    B Cancel");
 }
 
@@ -370,7 +411,12 @@ static void block(void)
         if (q.tile.active) {
             gold(8,services[q.service]); add(8,"    Funded");
             row(9,effects[q.service]);
-            gold(10,"Ward rents   "); money(10,q.rent); add(10," / shift");
+#ifdef MINE_TRIAL
+            gold(10,q.upkeep ? "Idle net   " : "Ward rents   ");
+#else
+            gold(10,"Ward rents   ");
+#endif
+            money(10,q.rent); add(10," / shift");
             option(11,PG_REPORT,id,"See ward accounts");
         } else {
             terms(8,&q);
@@ -391,6 +437,9 @@ static void block(void)
         review(11,ACT_BLOCK,cell,"Take block    "); money(11,q.cost);
         /* Preview the optional concession before the player buys the lot. */
         terms(12,&q);
+#ifdef MINE_TRIAL
+        if (q.after_upkeep) hint(13,"Auto batch waives upkeep.");
+#endif
         offer=1;
     }
     if (offer) option(14,PG_PRECINCT,w,"Neighbourhood");
@@ -415,10 +464,21 @@ static void precinct(void)
     row(3,"Rival   "); add(3,families[R.dynasty[w]]);
     add(3,"    Support "); num(3,R.votes[w]); add(3,"/5");
     gold(4,"Blocks "); num(4,R.city_data[w]);
+#ifdef MINE_TRIAL
+    uint8_t upkeep,rent=street_idle_rent(w,&upkeep);
+    add(4,upkeep ? "   Idle net " : "   Rent "); money(4,rent); add(4," / shift");
+#else
     add(4,"   Rent "); money(4,street_rent(w)); add(4," / shift");
+#endif
     if (stalled) {
         row(5,h->fault ? "Repair to restart rents." : "Canvass to restart rents.");
-    } else row(5,"$1 per two lots, rounded up.");
+    }
+#ifdef MINE_TRIAL
+    else if (upkeep) {
+        row(5,"Upkeep "); money(5,upkeep); add(5," without an auto batch.");
+    }
+#endif
+    else row(5,"$1 per two lots, rounded up.");
     hint(6,"Base cap   twice support");
     caption(7,"Extra vote defence    ",street_guard(w));
     hint(8,"Lots 2 and 5 win +1 support.");

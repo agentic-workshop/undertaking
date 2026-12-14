@@ -116,6 +116,24 @@ static void works(void)
     row(7,"Pit   "); money(7,mine_sim.cash);
     add(7,"   Arrears   "); money(7,mine_sim.debt);
     hint(8,"The crew keep at least $24.");
+#ifdef MINE_TRIAL
+    if (TRIAL_ON(T_STEWARD) && id<PITS) {
+        uint8_t permit=R.trial_permit[id];
+        if (permit==PERMIT_DONE) hint(9,"East permit completed");
+        else if (permit && permit<=STAFF) {
+            uint8_t gate=trial_local_service();
+            if (gate==NO_DRILL) hint(8,"Check the East face.");
+            else if (gate==NOT_READY || gate==OVERDRAWN) hint(8,"Permit awaits service.");
+            else if (R.cash<35u || gate==NO_TRANSFER) hint(8,"Permit awaits cash.");
+            else {
+                caption(8,"West ore   ",world_ore_remaining(WORLD_START_DRILL_X,WORLD_FIRST_LEVEL_Y));
+                add(8,"   Build at 12 or less");
+            }
+            review(9,ACT_WARRANT,id,"Revoke East permit");
+        } else if (permit==PERMIT_REVIEW) review(9,ACT_WARRANT,id,"Review blocked East permit");
+        else review(9,ACT_WARRANT,id,"Survey East permit   $23");
+    }
+#endif
     order(10,ACT_WITHDRAW,id,"Draw surplus    "); money(10,sim_investment_cash());
     order(11,ACT_DEPOSIT,id,"Send to pit    $24");
     if (campaign_east_drill()) hint(12,"East drill installed");

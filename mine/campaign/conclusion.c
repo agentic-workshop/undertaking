@@ -8,19 +8,44 @@ static const char *const omens[][3]={
     {"The snow is alive. A wing","brushes the sun and all","the lamps go out."}
 };
 
+#ifdef MINE_TRIAL
+static void chapel_offers(void)
+{
+    caption(11,"T",R.clock);
+    if (R.trial_chapel&TRIAL_OFFERED) {
+        add(11,"   Next visit "); num(11,trial_next_ward_price()); add(11," Tonic");
+    } else if (R.clock>28u) add(11,"   Offer at T28 or less");
+    else add(11,"   The Sleeper stirs.");
+    if (R.pact) {
+        gold(12,"Oath to "); add(12,powers[R.patron]);
+        caption(13,"Tonic held ",R.inventory[TONIC]);
+    } else {
+        row(12,"The rivals ask for an oath.");
+        option(13,PG_OATH,0,"Oath 1 Tonic   Held "); num(13,R.inventory[TONIC]);
+    }
+    order(14,ACT_WARD,0,""); num(14,trial_ward_price()); add(14," Tonic for 5 shifts");
+}
+#endif
+
 static void chapel(void)
 {
     art(I_WELL,10,"ASH CHAPEL");
-    if (R.pact) {
-        row(11,"Your name is written under");
-        gold(12,powers[R.patron]);
-        if (R.crisis) caption(13,"Tonic held    ",R.inventory[TONIC]);
-    } else {
-        row(11,"Two outcasts want the chair");
-        row(12,"beneath the mountain.");
-        option(13,PG_OATH,0,"Offer 1 Tonic    Held "); num(13,R.inventory[TONIC]);
+#ifdef MINE_TRIAL
+    if (TRIAL_ON(T_CHAPEL) && R.crisis) chapel_offers();
+    else
+#endif
+    {
+        if (R.pact) {
+            row(11,"Your name is written under");
+            gold(12,powers[R.patron]);
+            if (R.crisis) caption(13,"Tonic held    ",R.inventory[TONIC]);
+        } else {
+            row(11,"Two outcasts want the chair");
+            row(12,"beneath the mountain.");
+            option(13,PG_OATH,0,"Offer 1 Tonic    Held "); num(13,R.inventory[TONIC]);
+        }
+        if (R.crisis) { order(14,ACT_WARD,0,"1 Tonic for 5 shifts   T"); num(14,R.clock); }
     }
-    if (R.crisis) { order(14,ACT_WARD,0,"1 Tonic for 5 shifts   T"); num(14,R.clock); }
     option(15,PG_WORLD,0,"Regional map");
     option(16,OP_TOWN,0,"Return to town");
 }

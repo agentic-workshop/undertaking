@@ -28,6 +28,9 @@ SimState mine_sim;
 
 SIM_LOCAL uint8_t fuel_owed, wages_owed, repairs_owed;
 SIM_LOCAL uint8_t payroll_timer, crew_work;
+#ifdef MINE_TRIAL
+uint8_t trial_slow_field;
+#endif
 
 const SimState *sim_state(void)
 {
@@ -521,6 +524,9 @@ static void tick_drills(void)
         ore = machine->tier > 1u ? world_ore_kind(machine->x, machine->y) : TERRAIN_ORE1;
         rate = mine_sim.tech & TECH_HEAVY_DRILL ? 14u : 18u;
         if (ore == TERRAIN_ORE_FOXFIRE) rate += MINE_FOXFIRE_EXTRA_TICKS;
+#ifdef MINE_TRIAL
+        if (trial_slow_field) rate += rate >> 1;
+#endif
         if (++machine->timer < rate) continue;
         machine->timer = 0;
         quantity = 2u;

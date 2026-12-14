@@ -1,6 +1,21 @@
 #include "pit_stock.h"
 #include "primer.h"
 #include "reach.h"
+#ifdef MINE_TRIAL
+#include "trial/terms.inc"
+
+/* Only delivered reports can interrupt the owner's ordinary prompts. */
+static uint8_t endangered_pit(void)
+{
+    if (TRIAL_ON(T_STEWARD)) {
+        for (uint8_t i=0;i<PITS;++i) {
+            const Ledger *l=&R.site[i].known;
+            if (l->officer && l->strength>=5u && l->fault && l->fault!=DRY) return i;
+        }
+    }
+    return NONE;
+}
+#endif
 
 static const char *const next_goal[]={
     "Fund a second mine", "Lease a second mine", "Buy three city wards",
@@ -22,6 +37,10 @@ static void desk(void)
     option(10,PG_BAG,0,"Warehouse & recipes");
     option(11,PG_BOOK,0,"Balance sheet");
     option(12,PG_LETTERS,0,"Dispatches");
+#ifdef MINE_TRIAL
+    if (endangered_pit()!=NONE) add(12,"   Steward at risk");
+    else
+#endif
     if (R.letters) { add(12,"   "); num(12,R.letters); add(12," new"); }
     option(13,PG_LINES,NONE,"Railway ledger");
     option(14,PG_SHIFT,0,"Run the works");
@@ -63,6 +82,12 @@ static void run(void)
     order(11,ACT_WAIT,1,"Run one shift");
     order(12,ACT_WAIT,3,"Run three shifts");
     order(13,ACT_WORK,0,R.where==CITY ? "Work the quay   +$9" : "Work a gang   +$6");
+#ifdef MINE_TRIAL
+    uint8_t danger=endangered_pit();
+    if (danger!=NONE) {
+        option(14,PG_REPORT,danger,"At risk   "); add(14,site(danger));
+    }
+#endif
     option(15,PG_GOAL,0,"What's next?");
     hint(16,"Left   Trains    Right   Post");
 }
@@ -231,6 +256,9 @@ static void journal(void)
         if (campaign_slot()) option(10,PG_RESTORE,0,"Return to saved shift");
         else hint(10,"No signed journal yet.");
         option(11,PG_RESTART,0,"Begin another deed");
+#ifdef MINE_TRIAL
+        option(12,PG_TERMS,TERMS_BOOK,"Review trial terms");
+#endif
         option(13,PG_TUTOR,0,R.tutor[0] ? "Tutorial   On" : "Tutorial   Off");
         hint(15,"A new deed leaves your last");
         hint(16,"save intact until you sign.");
@@ -257,6 +285,10 @@ static void warehouse(void)
 void page_desk(void) MINE_BANKED
 {
     switch (U.page) {
+#ifdef MINE_TRIAL
+    case PG_TERMS: trial_terms(); break;
+    case PG_CLAUSE: trial_clause(); break;
+#endif
     case PG_INTRO:
         art(I_RIDER,10,"INEZ SHAW");
         row(11,"Draw surplus at Mine works.");
@@ -282,8 +314,13 @@ void page_desk(void) MINE_BANKED
         hint(12,"D-pad edits. Start rerolls.");
         hint(13,"Select for seed 51A7.");
         gold(15,U.intro ? "Tutorial   On" : "Tutorial   Off");
+#ifdef MINE_TRIAL
+        option(16,OP_NEW,2,"Choose trial terms");
+        footer(U.depth ? "A Terms    B Cancel" : "A Terms   B Toggle tutorial");
+#else
         option(16,OP_NEW,2,"Sign the deed");
         footer(U.depth ? "A Accept    B Cancel" : "A Sign    B Toggle tutorial");
+#endif
         break;
     }
     case PG_RESUME:

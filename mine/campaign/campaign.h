@@ -46,6 +46,9 @@ enum Actions {
     ACT_CONTRACT, ACT_GUARD, ACT_WORK, ACT_TRADE, ACT_QUASH, ACT_FIT,
     ACT_BLOCK, ACT_IMPROVE, ACT_CONNECT, ACT_LIFT_LINE, ACT_EXPLORE, ACT_CHARTER, ACT_SERVICE,
     ACT_INVOICE, ACT_SPONSOR
+#ifdef MINE_TRIAL
+    , ACT_WARRANT
+#endif
 };
 
 typedef struct {
@@ -97,6 +100,10 @@ typedef struct {
     uint8_t rail[24], rail_data[12];
     uint8_t blocks[18], city_data[8];
     uint8_t tutor[6], outer[24], contracts[2], freight[2];
+#ifdef MINE_TRIAL
+    /* Append only. The complete version 5 prefix stays at 1,008 bytes. */
+    uint8_t trial_rules, trial_chapel, trial_permit[PITS];
+#endif
 } Realm;
 
 typedef struct {
@@ -192,5 +199,9 @@ uint8_t campaign_lot_limit(uint8_t code,uint8_t ware) MINE_BANKED;
 uint8_t campaign_lot_check(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED;
 uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED;
 uint8_t campaign_need(uint8_t ware) MINE_BANKED;
+
+#ifdef MINE_TRIAL
+#include "trial.h"
+#endif
 
 #endif

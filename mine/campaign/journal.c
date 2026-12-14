@@ -23,6 +23,12 @@ void campaign_damage_slot(uint8_t n) { PAGE(n)[37]^=8u; }
 static uint8_t temporary,newest;
 static uint16_t saved;
 
+#ifdef MINE_TRIAL
+#include "trial/journal.inc"
+#else
+#define JOURNAL_VERSION VERSION
+#endif
+
 static uint16_t crc(const uint8_t *p,uint16_t size,uint16_t sum)
 {
     static const uint16_t step[16]={
@@ -45,12 +51,21 @@ static uint16_t word(volatile const uint8_t *p)
 static uint8_t valid(uint8_t bank)
 {
     volatile const uint8_t *h=META(bank);
+#ifdef MINE_TRIAL
+    if (h[2]!=JOURNAL_VERSION && h[2]!=VERSION && h[2]!=PRIOR) return 0;
+    if (h[0]!=0x55 || h[1]!=0x54 || h[3]!=(uint8_t)~h[4] ||
+#else
     if (h[0]!=0x55 || h[1]!=0x54 || (h[2]!=VERSION && h[2]!=PRIOR) || h[3]!=(uint8_t)~h[4] ||
+#endif
         h[9]!=0x7c || h[12]==0 || h[12]>=8u) return 0;
     uint16_t size=word(h+10);
     if (!size || size>LIMIT) return 0;
     uint16_t sum=crc(PAGE(bank),size,0xffffu);
+#ifdef MINE_TRIAL
+    sum=crc(PAGE(bank)+LIMIT+7,6,sum^h[3]^(h[2]==PRIOR ? 0u : h[2]));
+#else
     sum=crc(PAGE(bank)+LIMIT+7,6,sum^h[3]^(h[2]==PRIOR ? 0u : VERSION));
+#endif
     return word(h+5)==sum;
 }
 
@@ -68,6 +83,9 @@ void campaign_files(void) MINE_BANKED
 {
     newest=temporary=0;
     saved=0;
+#ifdef MINE_TRIAL
+    imported=0;
+#endif
 #ifdef MINE_BANKED_ROM
     if (*(const uint8_t *)0x0149u!=2u) { temporary=1; return; }
     ENABLE_RAM_MBC5;
@@ -206,16 +224,16 @@ static uint8_t write_slot(uint8_t bank)
         if (n==WRITE_FAULT) return CANNOT_SAVE;
     }
     if (n>LIMIT) return NO_ROOM;
-    header[2]=VERSION;
+    header[2]=JOURNAL_VERSION;
     header[3]=seq; header[4]=~seq;
     header[7]=R.turn; header[8]=R.turn>>8;
     header[9]=0x7c;
     header[10]=n; header[11]=n>>8;
     header[12]=mask;
-    if (header[2]!=VERSION || header[3]!=seq || word(header+7)!=R.turn || word(header+10)!=n ||
+    if (header[2]!=JOURNAL_VERSION || header[3]!=seq || word(header+7)!=R.turn || word(header+10)!=n ||
         header[12]!=mask || !readable(bank)) return CANNOT_SAVE;
     uint16_t sum=crc(data,n,0xffffu);
-    sum=crc(data+LIMIT+7,6,sum^seq^VERSION);
+    sum=crc(data+LIMIT+7,6,sum^seq^JOURNAL_VERSION);
     header[5]=sum; header[6]=sum>>8;
     header[0]=0x55;
     return valid(bank) ? OKAY : CANNOT_SAVE;
@@ -247,6 +265,9 @@ static uint8_t read_slot(uint8_t bank,uint8_t trial)
     const uint8_t *data=PAGE(bank);
     uint8_t old=META(bank)[2]==PRIOR;
     uint16_t end=word(META(bank)+10),n=old ? LEGACY_BYTES : sizeof(R);
+#ifdef MINE_TRIAL
+    if (META(bank)[2]==VERSION) n=V5_BYTES;
+#endif
     if (n>end || end>LIMIT) return 0;
     memcpy(&R,data,n);
     /* The original inner chart retains all v4 addresses. No site or
@@ -255,6 +276,9 @@ static uint8_t read_slot(uint8_t bank,uint8_t trial)
         if (R.home>=HEXES) return 0;
         memset((uint8_t *)&R+LEGACY_BYTES,0,sizeof(R)-LEGACY_BYTES);
     }
+#ifdef MINE_TRIAL
+    else if (n==V5_BYTES) memset((uint8_t *)&R+V5_BYTES,0,sizeof(R)-V5_BYTES);
+#endif
     if (word(META(bank)+7)!=R.turn || !sane()) return 0;
     uint8_t mask=0;
     for (uint8_t i=0;i<PITS;++i) {
@@ -333,6 +357,9 @@ static void checkpoint(uint8_t read)
 uint8_t campaign_save(void) MINE_BANKED
 {
     if (!R.ready || R.looking || R.travelling || R.route || R.ending) return CANNOT_SAVE;
+#ifdef MINE_TRIAL
+    if (!trial_sane()) return CANNOT_SAVE;
+#endif
     campaign_archive();
     memcpy(&R.copy,&house,sizeof house);
     uint8_t result=OKAY;
@@ -407,11 +434,17 @@ static uint8_t sane(void)
             !sane_event(h->last,i,h->charge) ||
             !sane_event(h->letter.incident,i,h->letter.charge)) return 0;
     }
+#ifdef MINE_TRIAL
+    if (!trial_sane()) return 0;
+#endif
     return R.tutor[0]<=1u && reach_sane() && rail_sane() && street_sane();
 }
 
 uint8_t campaign_restore(void) MINE_BANKED
 {
+#ifdef MINE_TRIAL
+    imported=0;
+#endif
 #ifdef MINE_BANKED_ROM
     if (temporary) {
         if (!newest) return NO_SAVE;
@@ -426,6 +459,9 @@ uint8_t campaign_restore(void) MINE_BANKED
 #endif
         newest=select_slot();
         uint8_t good=newest && read_slot(newest,0);
+#ifdef MINE_TRIAL
+        if (good) imported=META(newest)[2]!=JOURNAL_VERSION;
+#endif
 #ifdef MINE_BANKED_ROM
         DISABLE_RAM_MBC5;
 #endif

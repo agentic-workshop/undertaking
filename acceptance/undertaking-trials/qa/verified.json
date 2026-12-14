@@ -1,0 +1,942 @@
+{
+  "control": {
+    "rom": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74",
+    "campaign": [
+      "approach",
+      "camera",
+      "campaign",
+      "capital",
+      "chord",
+      "continuity",
+      "counter",
+      "country",
+      "deep",
+      "epilogues",
+      "foundry",
+      "frontier",
+      "industrial",
+      "journal",
+      "lending",
+      "maps",
+      "mishap",
+      "opening",
+      "pages",
+      "panorama",
+      "passages",
+      "playback",
+      "playtests",
+      "portraits",
+      "rail",
+      "recovery",
+      "restart",
+      "returns",
+      "risk",
+      "route",
+      "saturation",
+      "score",
+      "sprites",
+      "streets",
+      "tenders",
+      "tutorial",
+      "weather",
+      "workshop"
+    ],
+    "codex": [
+      "album",
+      "art",
+      "bind",
+      "catalogue",
+      "compiler",
+      "disclosure",
+      "industry",
+      "journal",
+      "mine",
+      "offline",
+      "pages",
+      "pause",
+      "previous",
+      "rapid",
+      "remittances",
+      "sources",
+      "subjects",
+      "veil",
+      "walk"
+    ],
+    "used": 619012,
+    "offline": {
+      "routes": 4,
+      "snapshots": 136,
+      "identical_frame": 134,
+      "adjacent_frame": 1,
+      "mine_animation": 1,
+      "frames": 35034,
+      "pad_events": 2062
+    },
+    "album": true
+  },
+  "trial": {
+    "rom_sha256": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+    "symbols_sha256": "952738a6f6864c06e2c141dac7b473511d7f446dd5ef213f9022dd03265ea971",
+    "rom_bytes": 1048576,
+    "header": "CGB only, MBC5 + RAM + battery",
+    "sram_bytes": 8192,
+    "volatile_sha256": "c6c09bf454d45f0d126fdf0596656b66147c319ce62b91a4e0b3da233c67d04b",
+    "header_change_offsets": [
+      327,
+      329,
+      333
+    ],
+    "bank_bytes": [
+      16375,
+      15837,
+      15717,
+      5533,
+      10107,
+      11692,
+      13086,
+      15287,
+      16113,
+      13956,
+      11620,
+      7903,
+      15477,
+      15305,
+      15406,
+      10235,
+      7162,
+      15244,
+      6339,
+      3337,
+      9815,
+      7567,
+      13282,
+      7591,
+      11838,
+      8708,
+      11883,
+      8678,
+      6825,
+      11282,
+      4811,
+      9034,
+      4055,
+      4396,
+      6768,
+      10259,
+      10260,
+      9930,
+      10117,
+      16186,
+      13850,
+      8091,
+      7508,
+      12100,
+      6705,
+      6808,
+      9454,
+      8587,
+      4657,
+      9279,
+      1488,
+      6335,
+      2330,
+      3565,
+      3376,
+      8085,
+      7998,
+      8187,
+      15107,
+      13300,
+      12632,
+      15329,
+      4770,
+      13673
+    ],
+    "used_bytes": 628230,
+    "fixed_wram_free": 37,
+    "camera_cache_bytes": 2517,
+    "stack_floor": "0xdc80",
+    "objects_checked": 105,
+    "album_bytes": 1600,
+    "realm_bytes": 1013,
+    "cross_bank_call_sites": 798,
+    "volatile_finish": {
+      "seed": 20903,
+      "turn": 30,
+      "cash": 26,
+      "victory": 1,
+      "ending": 1,
+      "sleeper": 2,
+      "chartered": 4,
+      "crafted": 7,
+      "extracted": 46,
+      "receipts": 528,
+      "expenses": 502
+    },
+    "routes": {
+      "sealed": {
+        "seed": 20903,
+        "turn": 30,
+        "cash": 26,
+        "victory": 1,
+        "ending": 1,
+        "sleeper": 2,
+        "chartered": 4,
+        "crafted": 7,
+        "extracted": 46,
+        "receipts": 528,
+        "expenses": 502,
+        "frames": 9185,
+        "buttons": 536,
+        "captures": 34,
+        "stack_margin": 711,
+        "timings": {
+          "navigate": {
+            "count": 202,
+            "median": 24.0,
+            "worst": 33
+          },
+          "cursor": {
+            "count": 284,
+            "median": 11.0,
+            "worst": 14
+          },
+          "action": {
+            "count": 39,
+            "median": 11,
+            "worst": 20
+          }
+        }
+      },
+      "usurped": {
+        "seed": 51966,
+        "turn": 31,
+        "cash": 181,
+        "victory": 1,
+        "ending": 2,
+        "sleeper": 0,
+        "chartered": 4,
+        "crafted": 6,
+        "extracted": 130,
+        "receipts": 649,
+        "expenses": 468,
+        "frames": 8882,
+        "buttons": 525,
+        "captures": 35,
+        "stack_margin": 711,
+        "timings": {
+          "navigate": {
+            "count": 187,
+            "median": 23,
+            "worst": 33
+          },
+          "cursor": {
+            "count": 294,
+            "median": 10.5,
+            "worst": 15
+          },
+          "action": {
+            "count": 33,
+            "median": 10,
+            "worst": 19
+          }
+        }
+      },
+      "ascended": {
+        "seed": 25289,
+        "turn": 37,
+        "cash": 29,
+        "victory": 1,
+        "ending": 3,
+        "sleeper": 1,
+        "chartered": 4,
+        "crafted": 4,
+        "extracted": 42,
+        "receipts": 522,
+        "expenses": 493,
+        "frames": 8368,
+        "buttons": 491,
+        "captures": 34,
+        "stack_margin": 697,
+        "timings": {
+          "navigate": {
+            "count": 183,
+            "median": 24,
+            "worst": 33
+          },
+          "cursor": {
+            "count": 258,
+            "median": 8.0,
+            "worst": 15
+          },
+          "action": {
+            "count": 40,
+            "median": 11.0,
+            "worst": 19
+          }
+        }
+      },
+      "devoured": {
+        "seed": 6626,
+        "turn": 36,
+        "cash": 17,
+        "victory": 1,
+        "ending": 4,
+        "sleeper": 1,
+        "chartered": 4,
+        "crafted": 7,
+        "extracted": 28,
+        "receipts": 505,
+        "expenses": 488,
+        "frames": 9757,
+        "buttons": 594,
+        "captures": 33,
+        "stack_margin": 711,
+        "timings": {
+          "navigate": {
+            "count": 211,
+            "median": 24,
+            "worst": 33
+          },
+          "cursor": {
+            "count": 328,
+            "median": 8.0,
+            "worst": 14
+          },
+          "action": {
+            "count": 45,
+            "median": 10,
+            "worst": 19
+          }
+        }
+      }
+    },
+    "primary_repeat_equal": true
+  },
+  "trial_reports": {
+    "campaign": "3b844070ac310c50d2829b2d5f9f7fd5e1614b916310b6f541439f6795c6bc60",
+    "camera": "36a865a0d3e461001756000c507c9e5eb9309844b31a6f28f38a9b96b08cf883",
+    "chord": "35aaf6e699a5f716df279ecc4e3d7d78539bb8f99506fd6716675b96de1a1128",
+    "sprites": "684c49ca680622cd440657589f5d8a51c7370c8877627431e71cfad3ad63999e",
+    "deep": "d7808f03086c2476521a8424da09a0e28424f13be7f7004a9276bfdf7e184646",
+    "playback": "4997406c2b69b099644527681fa4fc9c78ac675d741da378f48a37d99e4bba94",
+    "passages": "67b08e09261a5e846ccdaa56e42f4fbc3fb6adb12048500f9bffa06df304ecbd",
+    "tutorial": "6006899c7e0d83395c6155444b162f0747cbb11285553e80e254e372c8d74545",
+    "mishap": "7ebbaf53072ce26efcef14d8f6c4c40aac5ea0a7d8b4be0769f9d288c44e4c4f",
+    "opening": "f75c523b62b90d7116d9cc7e7738ec4c29445bb7a99db1c75b41dec767deaa0e",
+    "industrial": "ddc2523f811b0b5fbeb736f89a4c6bf7daec17abc229265d648ae374467e222c",
+    "weather": "4ab8b545b042335e6b14f073e3c576cc32717737c09af52532a588a739b5a94e",
+    "portraits": "dad2a37300456ca6e84ea4e3103701a0faa042c630e2940f85183a5aa59e4531",
+    "score": "c23269e2746e5efee66f442af5826c0b29a4f2f58d50efc9f908b3e0beaacc1c"
+  },
+  "reference_actor_check": {
+    "scenes": 9,
+    "paired_bodies": 41,
+    "dense_tick": 400,
+    "arrival": {
+      "image": "arrival-3x.png",
+      "tick": 450,
+      "origin": [
+        168,
+        184
+      ],
+      "objects": 13,
+      "max_per_line": 3,
+      "bodies": [
+        {
+          "kind": "heavy",
+          "site": [
+            7,
+            8
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            22
+          ],
+          "width": 22,
+          "height": 20,
+          "pixels": 330,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_HEAVY_DRILL_EXHAUSTED_OBJ_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "arc",
+          "site": [
+            9,
+            8
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 269,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_ARC_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "drill",
+          "site": [
+            12,
+            8
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            23
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 313,
+          "colors": 3,
+          "layer": "BG",
+          "name": "PLANT_DRILL_RUNNING_0_OBJ_TRACK",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "turret",
+          "site": [
+            8,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            11,
+            12
+          ],
+          "box": [
+            1,
+            4,
+            22,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "turret",
+          "site": [
+            7,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            9,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            12,
+            12
+          ],
+          "box": [
+            1,
+            4,
+            22,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "fungus",
+          "site": [
+            10,
+            12
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            23
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 310,
+          "colors": 3,
+          "layer": "OBJ",
+          "art": 18,
+          "pieces": 9,
+          "role": 99,
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "simulation_sha256": "086c8d5dbf566318439b0088344247ffc560bda09fb2f7a32940e50e20d09476"
+    },
+    "crowd": {
+      "image": "stack.png",
+      "tick": 801,
+      "bodies": [
+        {
+          "kind": "fungus",
+          "site": [
+            8,
+            8
+          ],
+          "width": 22,
+          "height": 22,
+          "pixels": 320,
+          "visible": 320,
+          "layer": "OBJ",
+          "art": 19,
+          "pieces": 9,
+          "role": 105,
+          "offset": [
+            -6,
+            0
+          ]
+        },
+        {
+          "kind": "vine",
+          "site": [
+            8,
+            8
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 197,
+          "visible": 146,
+          "layer": "OBJ",
+          "art": 38,
+          "pieces": 8,
+          "role": 107,
+          "offset": [
+            6,
+            -4
+          ]
+        },
+        {
+          "kind": "ooze",
+          "site": [
+            8,
+            8
+          ],
+          "width": 16,
+          "height": 21,
+          "pixels": 207,
+          "visible": 58,
+          "layer": "OBJ",
+          "art": 40,
+          "pieces": 6,
+          "role": 157,
+          "offset": [
+            0,
+            -10
+          ]
+        }
+      ],
+      "objects": 27,
+      "max_per_line": 10
+    }
+  },
+  "actors": {
+    "scenes": 9,
+    "paired_bodies": 41,
+    "dense_tick": 402,
+    "arrival": {
+      "image": "arrival-3x.png",
+      "tick": 450,
+      "origin": [
+        168,
+        184
+      ],
+      "objects": 13,
+      "max_per_line": 3,
+      "bodies": [
+        {
+          "kind": "heavy",
+          "site": [
+            7,
+            8
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            23
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 348,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_HEAVY_DRILL_OBJ_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "arc",
+          "site": [
+            9,
+            8
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 269,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_ARC_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "drill",
+          "site": [
+            12,
+            8
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            23
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 313,
+          "colors": 3,
+          "layer": "BG",
+          "name": "PLANT_DRILL_RUNNING_0_OBJ_TRACK",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "turret",
+          "site": [
+            8,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            11,
+            12
+          ],
+          "box": [
+            1,
+            4,
+            22,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "turret",
+          "site": [
+            7,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            9,
+            12
+          ],
+          "box": [
+            2,
+            4,
+            23,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET_TRACK",
+          "pieces": 9,
+          "mirror": false
+        },
+        {
+          "kind": "turret",
+          "site": [
+            12,
+            12
+          ],
+          "box": [
+            1,
+            4,
+            22,
+            21
+          ],
+          "width": 21,
+          "height": 17,
+          "pixels": 268,
+          "colors": 6,
+          "layer": "BG",
+          "name": "PLANT_TURRET",
+          "pieces": 9,
+          "mirror": true
+        },
+        {
+          "kind": "fungus",
+          "site": [
+            10,
+            12
+          ],
+          "box": [
+            1,
+            2,
+            23,
+            23
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 310,
+          "colors": 3,
+          "layer": "OBJ",
+          "art": 18,
+          "pieces": 9,
+          "role": 99,
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "simulation_sha256": "541eedb79664d25aba379a4677fd4c350894e88c4e82fb2f23d01e5097935806"
+    },
+    "crowd": {
+      "image": "stack.png",
+      "tick": 801,
+      "bodies": [
+        {
+          "kind": "fungus",
+          "site": [
+            8,
+            8
+          ],
+          "width": 22,
+          "height": 22,
+          "pixels": 320,
+          "visible": 320,
+          "layer": "OBJ",
+          "art": 19,
+          "pieces": 9,
+          "role": 105,
+          "offset": [
+            -6,
+            0
+          ]
+        },
+        {
+          "kind": "vine",
+          "site": [
+            8,
+            8
+          ],
+          "width": 22,
+          "height": 21,
+          "pixels": 197,
+          "visible": 146,
+          "layer": "OBJ",
+          "art": 38,
+          "pieces": 8,
+          "role": 107,
+          "offset": [
+            6,
+            -4
+          ]
+        },
+        {
+          "kind": "ooze",
+          "site": [
+            8,
+            8
+          ],
+          "width": 16,
+          "height": 21,
+          "pixels": 207,
+          "visible": 58,
+          "layer": "OBJ",
+          "art": 40,
+          "pieces": 6,
+          "role": 157,
+          "offset": [
+            0,
+            -10
+          ]
+        }
+      ],
+      "objects": 27,
+      "max_per_line": 10
+    }
+  },
+  "field": {
+    "depth": 56,
+    "machines": 24,
+    "sold": 470,
+    "tick": 1055,
+    "replay": {
+      "rom_sha256": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+      "pad_sha256": "d7808f03086c2476521a8424da09a0e28424f13be7f7004a9276bfdf7e184646",
+      "frames": 37133,
+      "inputs": 2256,
+      "identical_lcds": 31
+    },
+    "chords": 86,
+    "shutter": {
+      "settled_frames": {
+        "peak": 29,
+        "total": 1613
+      },
+      "pending_frames": {
+        "peak": 5,
+        "total": 144
+      },
+      "shutter_frames": {
+        "peak": 17,
+        "total": 1027
+      },
+      "uniform_frames": {
+        "peak": 0,
+        "total": 0
+      }
+    },
+    "camera": {
+      "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+      "pause_and_cancel_unchanged": true,
+      "order": "Boiler at (12,4), $22",
+      "order_tick": 60,
+      "before_order_sha256": "0a8e8617bf4477d5a2cf3dfb0e43ab3c94d36a95d87a934aca5f294dbebaff08",
+      "matched_ticks": 124,
+      "first": 61,
+      "last": 184,
+      "trace_sha256": "03d19494bc7c68d108e3379c1a4857dbe95c1f35cc407d1c241148180847ecec"
+    }
+  },
+  "codex": {
+    "records": 131,
+    "leaves": 294,
+    "variants": 6,
+    "negative_tests": 41,
+    "sha256": "ac739ad0c2ad3cafcf4d305d8906b6a952caa76775d9e11a864a103a1d9cf327"
+  },
+  "ordinary_browser_screens": 22,
+  "trial_browser_endings": {
+    "rgb555_sha256": 131,
+    "adjacent_frame": 4,
+    "mine_animation": 1
+  },
+  "signed_visits": 16,
+  "visit_screens": 85
+}

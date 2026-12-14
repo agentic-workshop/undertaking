@@ -2,6 +2,25 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## Balance trials
+
+`undertaking-trials@r1` starts from the signed Pit Books commit `3306184`. JC requested the trials on 14 December. Test each change on its own before combining them. The reference campaign and main branch stay in place. [Playtest terms](PRD.md#balance-trials) · [Results](acceptance/undertaking-trials/README.md) · [Try paired shifts](acceptance/undertaking-trials/release/Saved-shifts.html)
+
+| Packet | Work |
+| --- | --- |
+| [ONO-158](FEATURES/ONO-158-set-up-the-balance-trials-on-the-signed-branch.md) | Set up the balance trials on the signed branch |
+| [ONO-159](FEATURES/ONO-159-settle-exchange-lots-against-shelf-demand.md) | Settle Exchange lots against shelf demand |
+| [ONO-160](FEATURES/ONO-160-price-large-idle-holdings-in-saint-orra.md) | Price large idle holdings in Saint Orra |
+| [ONO-161](FEATURES/ONO-161-make-repeated-chapel-visits-cost-more-tonic.md) | Make repeated Chapel visits cost more Tonic |
+| [ONO-162](FEATURES/ONO-162-extend-mature-seams-after-the-first-sale.md) | Extend mature seams after the first sale |
+| [ONO-163](FEATURES/ONO-163-authorise-one-eastern-gallery-for-a-steward.md) | Authorise one eastern gallery for a steward |
+| [ONO-164](FEATURES/ONO-164-keep-trial-charters-and-existing-journals-separate.md) | Keep trial charters and existing journals separate |
+| [ONO-165](FEATURES/ONO-165-compare-two-mines-with-industry-and-officer-orders.md) | Compare two mines with industry and officer orders |
+| [ONO-166](FEATURES/ONO-166-measure-ordinary-victories-and-city-ownership-separately.md) | Measure ordinary victories and city ownership separately |
+| [ONO-167](FEATURES/ONO-167-choose-and-review-the-trial-rules-on-the-cartridge.md) | Choose and review the trial rules on the cartridge |
+| [ONO-168](FEATURES/ONO-168-play-the-trials-on-the-handheld-emulator-and-offline-player.md) | Play the trials on the handheld emulator and offline player |
+| [ONO-169](FEATURES/ONO-169-qualify-the-combined-balance-trial-and-its-controls.md) | Qualify the combined balance trial and its controls |
+
 ## Reading the pit books
 
 `undertaking-pit-books@r4` addresses the drop in the apparent Ichor count after running shifts. Keep the [Surveyors rules](PRD.md#reading-the-pit-books) and check both reads on the same deed. [Playtest 6de07564](acceptance/undertaking-pit-books/release/README.md) · [Ichor walkthrough](acceptance/undertaking-pit-books/film/Ichor.mp4)

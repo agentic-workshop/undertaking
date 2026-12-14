@@ -1,5 +1,9 @@
 #include "country.h"
 
+#ifdef MINE_TRIAL
+static void steward_recall(void);
+#endif
+
 /* A job is an appointment at a lease. Office is portable, authority is
  * personal. A move removes the previous appointment in the same order. */
 static uint8_t appoint(uint8_t id,uint8_t officer)
@@ -14,6 +18,9 @@ static uint8_t appoint(uint8_t id,uint8_t officer)
     }
     if (id==CITY_COUNCIL) R.regent=officer;
     else R.site[id].officer=officer;
+#ifdef MINE_TRIAL
+    if (TRIAL_ON(T_STEWARD)) steward_recall();
+#endif
     for (uint8_t i=0;i<TITLES;++i) {
         if ((i>=DISTRICT ? CITY : i)==R.where) R.site[i].known.officer=R.site[i].officer;
     }
@@ -37,6 +44,9 @@ static uint8_t visit(uint8_t target)
     R.travelling=1;
     while (shifts-- && !R.ending) campaign_next();
     R.travelling=0;
+#ifdef MINE_TRIAL
+    if (R.where==CHAPEL && to!=CHAPEL) R.trial_chapel&=~TRIAL_OFFERED;
+#endif
     R.where=to;
     R.focus=R.home=target;
     if (to==CITY) {
@@ -108,9 +118,17 @@ uint8_t campaign_east_drill(void) MINE_BANKED
 
 /* Commission the protected eastern gallery. Use the same placement
  * checks as the mine. Restore the entire pit if any order fails. */
-static uint8_t gallery(uint8_t id)
+static uint8_t gallery(uint8_t id
+#ifdef MINE_TRIAL
+    ,uint8_t steward
+#endif
+)
 {
     uint8_t x=SHAFT_X+1u,y=world_recovery_y(),d=WORLD_BACKUP_DRILL_X;
+#ifdef MINE_TRIAL
+    if (steward) y=WORLD_FIRST_LEVEL_Y;
+    else
+#endif
     if (campaign_east_drill()) return ALREADY;
     if (!campaign_enough(23)) return SHORT_CASH;
     if (mine_sim.debt || !world_ore_remaining(d,y)) return NO_DRILL;
@@ -128,6 +146,9 @@ static uint8_t gallery(uint8_t id)
         return NO_DRILL;
     }
     campaign_pay(23);
+#ifdef MINE_TRIAL
+    if (!steward)
+#endif
     R.act_cost=23;
     mine_sim.cash=old;
     campaign_credit(id);
@@ -135,11 +156,18 @@ static uint8_t gallery(uint8_t id)
     return OKAY;
 }
 
+#ifdef MINE_TRIAL
+#include "trial/steward.inc"
+#endif
+
 uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
 {
     if (code==ACT_TRAVEL) return visit(arg);
     if (code==ACT_SURVEY) return country_search(arg);
     if (code==ACT_ASSIGN) return appoint(arg>>3,arg&7u);
+#ifdef MINE_TRIAL
+    if (code==ACT_WARRANT) return warrant(arg);
+#endif
     if (code==ACT_HIRE) {
         if (arg>=STAFF) return NO_OFFICER;
         Officer *p=&R.officer[arg];
@@ -188,7 +216,11 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
         campaign_pay(12);
         R.act_cost=12;
     } else if (arg>=PITS) return BAD_SITE;
-    else if (code==ACT_LOCAL_BUILD) result=gallery(arg);
+    else if (code==ACT_LOCAL_BUILD) result=gallery(arg
+#ifdef MINE_TRIAL
+        ,0
+#endif
+    );
     else if (code==ACT_WITHDRAW) {
         uint16_t amount=sim_investment_cash();
         if (!amount) return NO_TRANSFER;

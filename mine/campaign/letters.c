@@ -75,6 +75,9 @@ static void receive(uint8_t id,Ledger *l,uint16_t money)
             R.officer[lost-1u].dead=DEAD;
             if (R.regent==lost) R.regent=0;
             for (uint8_t i=0;i<TITLES;++i) {
+#ifdef MINE_TRIAL
+                if (i<PITS && R.trial_permit[i]==lost) R.trial_permit[i]=PERMIT_REVIEW;
+#endif
                 if (R.site[i].officer==lost) R.site[i].officer=0;
                 if (R.site[i].known.officer==lost) R.site[i].known.officer=0;
             }
@@ -160,6 +163,9 @@ uint8_t campaign_sale(uint8_t amount) MINE_BANKED
     if (h->cargo<99u && !(R.active==HOME_PIT && house.loan==TITHES && house.balance)) ++h->cargo;
     room_for_salvage(h,amount);
     R.last_sale=amount;
+#ifdef MINE_TRIAL
+    if (amount && TRIAL_ON(T_SEAMS)) trial_set_pace();
+#endif
     uint8_t first=R.active==HOME_PIT;
     campaign_bank(old,0);
     return first;

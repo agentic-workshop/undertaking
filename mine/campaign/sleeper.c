@@ -111,6 +111,28 @@ static uint8_t answer(uint8_t offer)
     return OKAY;
 }
 
+#ifdef MINE_TRIAL
+typedef char ChapelPriceFits[TRIAL_CHAPEL_CAP>=1 && TRIAL_CHAPEL_CAP<=TRIAL_CHAPEL_MAX ? 1 : -1];
+
+static uint8_t chapel_price(uint8_t visit)
+{
+    if (!TRIAL_ON(T_CHAPEL)) return 1u;
+    uint8_t price=visit&(TRIAL_OFFERED-1u);
+    if (!(visit&TRIAL_OFFERED)) ++price;
+    return price>TRIAL_CHAPEL_CAP ? TRIAL_CHAPEL_CAP : price;
+}
+
+uint8_t trial_ward_price(void) MINE_BANKED
+{
+    return chapel_price(R.trial_chapel);
+}
+
+uint8_t trial_next_ward_price(void) MINE_BANKED
+{
+    return chapel_price(R.trial_chapel&(TRIAL_OFFERED-1u));
+}
+#endif
+
 uint8_t campaign_ritual(uint8_t code,uint8_t arg) MINE_BANKED
 {
     switch (code) {
@@ -125,12 +147,23 @@ uint8_t campaign_ritual(uint8_t code,uint8_t arg) MINE_BANKED
         if (R.leverage<99u) ++R.leverage;
         campaign_record(EV_PACT,arg,0);
         return OKAY;
-    case ACT_WARD:
+    case ACT_WARD: {
         if (R.where!=CHAPEL || !R.crisis || R.clock>28u) return NOT_READY;
+#ifdef MINE_TRIAL
+        uint8_t price=trial_ward_price();
+        if (R.inventory[TONIC]<price) return NEED_GOODS;
+        R.inventory[TONIC]-=price;
+        if (TRIAL_ON(T_CHAPEL) && !(R.trial_chapel&TRIAL_OFFERED)) {
+            if (R.trial_chapel<TRIAL_CHAPEL_MAX) ++R.trial_chapel;
+            R.trial_chapel|=TRIAL_OFFERED;
+        }
+#else
         if (!R.inventory[TONIC]) return NEED_GOODS;
         --R.inventory[TONIC];
+#endif
         R.clock+=5;
         return OKAY;
+    }
     case ACT_STAND: return coronation();
     case ACT_RITE: return line(arg);
     case ACT_ADVANCE: return answer(arg);

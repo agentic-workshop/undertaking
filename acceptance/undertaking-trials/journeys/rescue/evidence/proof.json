@@ -1,0 +1,1498 @@
+{
+  "rom_sha256": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+  "seed": "66D5",
+  "rules": 31,
+  "warning_save_sha256": "814792a1b10bb8bb7863d9cf978d23cc3d814e0c6bf48ed893a85c24776cc49b",
+  "states": {
+    "fault_begins": {
+      "turn": 27,
+      "where": 5,
+      "cash": 98,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 0,
+      "mail_in": 1,
+      "known": {
+        "tick": 24,
+        "fault": 0,
+        "strength": 1,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "fault_in_transit": {
+      "turn": 29,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 2,
+      "mail_in": 1,
+      "known": {
+        "tick": 26,
+        "fault": 0,
+        "strength": 1,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "warning": {
+      "turn": 30,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 3,
+      "mail_in": 2,
+      "known": {
+        "tick": 28,
+        "fault": 1,
+        "strength": 5,
+        "incident": 8,
+        "officer": 1
+      }
+    },
+    "before_service": {
+      "turn": 31,
+      "where": 0,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 4,
+      "mail_in": 0,
+      "known": {
+        "tick": 31,
+        "fault": 1,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "after_service": {
+      "turn": 31,
+      "where": 0,
+      "cash": 93,
+      "expenses": 33,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 0,
+      "fault_age": 0,
+      "mail_in": 0,
+      "known": {
+        "tick": 31,
+        "fault": 0,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "rescue_shift_32": {
+      "turn": 32,
+      "where": 0,
+      "cash": 97,
+      "expenses": 33,
+      "extracted": 55,
+      "permit": 1,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 0,
+      "fault_age": 0,
+      "mail_in": 0,
+      "known": {
+        "tick": 32,
+        "fault": 0,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "rescue_shift_34": {
+      "turn": 34,
+      "where": 0,
+      "cash": 89,
+      "expenses": 56,
+      "extracted": 61,
+      "permit": 7,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 0,
+      "fault_age": 0,
+      "mail_in": 0,
+      "known": {
+        "tick": 34,
+        "fault": 0,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "rescue_shift_48": {
+      "turn": 48,
+      "where": 0,
+      "cash": 173,
+      "expenses": 56,
+      "extracted": 99,
+      "permit": 7,
+      "vital": 0,
+      "posted_officer": 1,
+      "fault": 0,
+      "fault_age": 0,
+      "mail_in": 0,
+      "known": {
+        "tick": 48,
+        "fault": 0,
+        "strength": 2,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "control_shift_32": {
+      "turn": 32,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 2,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 5,
+      "mail_in": 2,
+      "known": {
+        "tick": 30,
+        "fault": 1,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "control_shift_33": {
+      "turn": 33,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 1,
+      "vital": 2,
+      "posted_officer": 1,
+      "fault": 1,
+      "fault_age": 6,
+      "mail_in": 1,
+      "known": {
+        "tick": 30,
+        "fault": 1,
+        "strength": 5,
+        "incident": 0,
+        "officer": 1
+      }
+    },
+    "control_shift_34": {
+      "turn": 34,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 8,
+      "vital": 1,
+      "posted_officer": 0,
+      "fault": 1,
+      "fault_age": 7,
+      "mail_in": 2,
+      "known": {
+        "tick": 32,
+        "fault": 1,
+        "strength": 5,
+        "incident": 7,
+        "officer": 0
+      }
+    },
+    "control_shift_48": {
+      "turn": 48,
+      "where": 5,
+      "cash": 106,
+      "expenses": 20,
+      "extracted": 53,
+      "permit": 8,
+      "vital": 1,
+      "posted_officer": 0,
+      "fault": 1,
+      "fault_age": 21,
+      "mail_in": 2,
+      "known": {
+        "tick": 46,
+        "fault": 1,
+        "strength": 5,
+        "incident": 0,
+        "officer": 0
+      }
+    }
+  },
+  "replays": {
+    "departure": {
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          233,
+          "select"
+        ],
+        [
+          241,
+          "up"
+        ],
+        [
+          249,
+          "right"
+        ],
+        [
+          257,
+          "up"
+        ],
+        [
+          265,
+          "up"
+        ],
+        [
+          273,
+          "up"
+        ],
+        [
+          281,
+          "up"
+        ],
+        [
+          289,
+          "up"
+        ],
+        [
+          297,
+          "right"
+        ],
+        [
+          305,
+          "up"
+        ],
+        [
+          313,
+          "up"
+        ],
+        [
+          321,
+          "up"
+        ],
+        [
+          329,
+          "right"
+        ],
+        [
+          337,
+          "down"
+        ],
+        [
+          345,
+          "down"
+        ],
+        [
+          353,
+          "a"
+        ],
+        [
+          375,
+          "a"
+        ],
+        [
+          404,
+          "a"
+        ],
+        [
+          1130,
+          "a"
+        ],
+        [
+          1151,
+          "up"
+        ],
+        [
+          1172,
+          "a"
+        ],
+        [
+          1193,
+          "down"
+        ],
+        [
+          1214,
+          "a"
+        ],
+        [
+          1235,
+          "a"
+        ],
+        [
+          1256,
+          "a"
+        ],
+        [
+          1324,
+          "a"
+        ],
+        [
+          1349,
+          "a"
+        ],
+        [
+          1367,
+          "a"
+        ],
+        [
+          1399,
+          "b"
+        ],
+        [
+          1428,
+          "a"
+        ],
+        [
+          1453,
+          "a"
+        ],
+        [
+          1477,
+          "down"
+        ],
+        [
+          1485,
+          "a"
+        ],
+        [
+          1495,
+          "select"
+        ],
+        [
+          1518,
+          "up"
+        ],
+        [
+          1526,
+          "up"
+        ],
+        [
+          1534,
+          "up"
+        ],
+        [
+          1542,
+          "a"
+        ],
+        [
+          1566,
+          "a"
+        ],
+        [
+          1579,
+          "a"
+        ],
+        [
+          1590,
+          "a"
+        ],
+        [
+          1600,
+          "a"
+        ],
+        [
+          1610,
+          "a"
+        ],
+        [
+          1620,
+          "a"
+        ],
+        [
+          1630,
+          "select"
+        ],
+        [
+          1654,
+          "down"
+        ],
+        [
+          1662,
+          "down"
+        ],
+        [
+          1670,
+          "down"
+        ],
+        [
+          1678,
+          "a"
+        ],
+        [
+          1703,
+          "a"
+        ],
+        [
+          1723,
+          "a"
+        ],
+        [
+          1731,
+          "a"
+        ],
+        [
+          1750,
+          "a"
+        ],
+        [
+          1768,
+          "a"
+        ],
+        [
+          1788,
+          "select"
+        ],
+        [
+          1812,
+          "a"
+        ],
+        [
+          1837,
+          "a"
+        ],
+        [
+          1861,
+          "down"
+        ],
+        [
+          1869,
+          "down"
+        ],
+        [
+          1877,
+          "down"
+        ],
+        [
+          1885,
+          "down"
+        ],
+        [
+          1893,
+          "a"
+        ],
+        [
+          1913,
+          "down"
+        ],
+        [
+          1921,
+          "a"
+        ],
+        [
+          1939,
+          "a"
+        ],
+        [
+          1960,
+          "b"
+        ],
+        [
+          1981,
+          "down"
+        ],
+        [
+          1989,
+          "down"
+        ],
+        [
+          1997,
+          "down"
+        ],
+        [
+          2005,
+          "down"
+        ],
+        [
+          2013,
+          "a"
+        ],
+        [
+          2035,
+          "a"
+        ],
+        [
+          2060,
+          "select"
+        ],
+        [
+          2084,
+          "down"
+        ],
+        [
+          2092,
+          "a"
+        ],
+        [
+          2118,
+          "left"
+        ],
+        [
+          2130,
+          "left"
+        ],
+        [
+          2140,
+          "a"
+        ],
+        [
+          2166,
+          "a"
+        ],
+        [
+          2193,
+          "select"
+        ],
+        [
+          2218,
+          "up"
+        ],
+        [
+          2226,
+          "up"
+        ],
+        [
+          2234,
+          "up"
+        ],
+        [
+          2242,
+          "a"
+        ],
+        [
+          2265,
+          "a"
+        ],
+        [
+          2274,
+          "a"
+        ],
+        [
+          2282,
+          "a"
+        ],
+        [
+          2291,
+          "a"
+        ],
+        [
+          2300,
+          "a"
+        ],
+        [
+          2308,
+          "a"
+        ],
+        [
+          2317,
+          "a"
+        ],
+        [
+          2326,
+          "a"
+        ],
+        [
+          2335,
+          "a"
+        ],
+        [
+          2344,
+          "a"
+        ],
+        [
+          2352,
+          "a"
+        ],
+        [
+          2361,
+          "a"
+        ],
+        [
+          2370,
+          "a"
+        ],
+        [
+          2379,
+          "a"
+        ],
+        [
+          2388,
+          "a"
+        ],
+        [
+          2396,
+          "a"
+        ],
+        [
+          2405,
+          "a"
+        ],
+        [
+          2414,
+          "a"
+        ],
+        [
+          2423,
+          "a"
+        ],
+        [
+          2432,
+          "a"
+        ],
+        [
+          2440,
+          "select"
+        ],
+        [
+          2464,
+          "up"
+        ],
+        [
+          2472,
+          "up"
+        ],
+        [
+          2480,
+          "up"
+        ],
+        [
+          2488,
+          "a"
+        ],
+        [
+          2511,
+          "a"
+        ],
+        [
+          2520,
+          "a"
+        ],
+        [
+          2528,
+          "select"
+        ],
+        [
+          2553,
+          "up"
+        ],
+        [
+          2561,
+          "up"
+        ],
+        [
+          2569,
+          "up"
+        ],
+        [
+          2577,
+          "a"
+        ],
+        [
+          2600,
+          "a"
+        ],
+        [
+          2610,
+          "select"
+        ],
+        [
+          2635,
+          "up"
+        ],
+        [
+          2643,
+          "up"
+        ],
+        [
+          2651,
+          "up"
+        ],
+        [
+          2659,
+          "a"
+        ],
+        [
+          2683,
+          "up"
+        ],
+        [
+          2691,
+          "up"
+        ],
+        [
+          2699,
+          "a"
+        ],
+        [
+          2727,
+          "right"
+        ],
+        [
+          2746,
+          "start"
+        ],
+        [
+          2769,
+          "a"
+        ],
+        [
+          2837,
+          "b"
+        ],
+        [
+          2861,
+          "b"
+        ]
+      ],
+      "hold_frames": 4,
+      "captures": {
+        "01-survey": {
+          "frame": 2035,
+          "sha256": "046e6a328b1a102b0a7c111f64f45e7a6b4aa160a0dbafc79adb0ba0ac88e81e",
+          "page": "CONFIRM",
+          "seed": "66D5",
+          "turn": 6,
+          "cash": 36,
+          "where": 0,
+          "tick": 48,
+          "sold": 13,
+          "due": 111
+        },
+        "02-fault-in-transit": {
+          "frame": 2553,
+          "sha256": "ca0ed1f18c26704dd214abf22c54bd1b4d4e20bc5716212d1b62fb79a73463b6",
+          "page": "DESK",
+          "seed": "66D5",
+          "turn": 29,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "03-warning": {
+          "frame": 2635,
+          "sha256": "b7089d98849b8486e86f846ef0ae6f9c04d301c901b4f4b0909ae500e8ee5027",
+          "page": "DESK",
+          "seed": "66D5",
+          "turn": 30,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "04-direct-report": {
+          "frame": 2683,
+          "sha256": "4cfaba7f0f729dae8c019c3eec393e3321c7a78d3bae0eb15752527dec62e3fc",
+          "page": "SHIFT",
+          "seed": "66D5",
+          "turn": 30,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "05-dated-report": {
+          "frame": 2727,
+          "sha256": "2d16d8627ea6ab9cc2c2134777e0c6cd609496c6ebc472d6597864f4b1775bf6",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 30,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 30,
+          "size": 1691,
+          "sha256": "0a130ace3ea61156d594c6bb9c625af858103cc3c66fa42e3226e0ba1233d409",
+          "version": 6
+        }
+      ]
+    },
+    "rescue": {
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          308,
+          "select"
+        ],
+        [
+          335,
+          "up"
+        ],
+        [
+          343,
+          "up"
+        ],
+        [
+          351,
+          "up"
+        ],
+        [
+          359,
+          "a"
+        ],
+        [
+          383,
+          "up"
+        ],
+        [
+          391,
+          "up"
+        ],
+        [
+          399,
+          "a"
+        ],
+        [
+          427,
+          "right"
+        ],
+        [
+          446,
+          "a"
+        ],
+        [
+          473,
+          "a"
+        ],
+        [
+          499,
+          "a"
+        ],
+        [
+          527,
+          "a"
+        ],
+        [
+          551,
+          "down"
+        ],
+        [
+          559,
+          "down"
+        ],
+        [
+          567,
+          "down"
+        ],
+        [
+          575,
+          "down"
+        ],
+        [
+          583,
+          "a"
+        ],
+        [
+          604,
+          "a"
+        ],
+        [
+          615,
+          "select"
+        ],
+        [
+          639,
+          "up"
+        ],
+        [
+          647,
+          "up"
+        ],
+        [
+          655,
+          "up"
+        ],
+        [
+          663,
+          "a"
+        ],
+        [
+          688,
+          "a"
+        ],
+        [
+          701,
+          "select"
+        ],
+        [
+          725,
+          "up"
+        ],
+        [
+          733,
+          "up"
+        ],
+        [
+          741,
+          "up"
+        ],
+        [
+          749,
+          "a"
+        ],
+        [
+          774,
+          "a"
+        ],
+        [
+          787,
+          "a"
+        ],
+        [
+          801,
+          "select"
+        ],
+        [
+          825,
+          "down"
+        ],
+        [
+          833,
+          "down"
+        ],
+        [
+          841,
+          "a"
+        ],
+        [
+          868,
+          "a"
+        ],
+        [
+          893,
+          "right"
+        ],
+        [
+          910,
+          "select"
+        ],
+        [
+          935,
+          "up"
+        ],
+        [
+          943,
+          "up"
+        ],
+        [
+          951,
+          "up"
+        ],
+        [
+          959,
+          "a"
+        ],
+        [
+          984,
+          "a"
+        ],
+        [
+          997,
+          "a"
+        ],
+        [
+          1006,
+          "a"
+        ],
+        [
+          1016,
+          "a"
+        ],
+        [
+          1026,
+          "a"
+        ],
+        [
+          1036,
+          "a"
+        ],
+        [
+          1049,
+          "a"
+        ],
+        [
+          1058,
+          "a"
+        ],
+        [
+          1068,
+          "a"
+        ],
+        [
+          1078,
+          "a"
+        ],
+        [
+          1088,
+          "a"
+        ],
+        [
+          1099,
+          "a"
+        ],
+        [
+          1110,
+          "a"
+        ],
+        [
+          1121,
+          "a"
+        ],
+        [
+          1130,
+          "select"
+        ],
+        [
+          1155,
+          "down"
+        ],
+        [
+          1163,
+          "down"
+        ],
+        [
+          1171,
+          "a"
+        ],
+        [
+          1198,
+          "a"
+        ],
+        [
+          1223,
+          "right"
+        ]
+      ],
+      "hold_frames": 4,
+      "captures": {
+        "01-ride-now": {
+          "frame": 446,
+          "sha256": "89d99081970fc582d13332c4c983dc8f526451d0f23a0d975de05d7818d00a6c",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 30,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "02-one-shift-ride": {
+          "frame": 499,
+          "sha256": "03bbfafd85f941e8b22734987de0e2025caffffff10cf41c748128364259c38c",
+          "page": "RIDE",
+          "seed": "66D5",
+          "turn": 30,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "03-local-service": {
+          "frame": 604,
+          "sha256": "7d552a9f654922897543d904c4dcaa19bfcab0db00db3d44d6aeac174fc61fd6",
+          "page": "UPKEEP",
+          "seed": "66D5",
+          "turn": 31,
+          "cash": 106,
+          "where": 0,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "04-service-restored": {
+          "frame": 615,
+          "sha256": "ae4761c20e15c3cc0cfc672fcbb83c0586a6a92547b3b35c9f099327a9a5254a",
+          "page": "UPKEEP",
+          "seed": "66D5",
+          "turn": 31,
+          "cash": 93,
+          "where": 0,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "05-permit-executed": {
+          "frame": 910,
+          "sha256": "b53d303fc62eb83a111c1fd8a3ed88f236fbbb61e7b2025932c5341d729e1acd",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 34,
+          "cash": 89,
+          "where": 0,
+          "tick": 48,
+          "sold": 61,
+          "due": 62
+        },
+        "06-steward-survives": {
+          "frame": 1240,
+          "sha256": "a1ffc582394595a66cf5fe52a999b08019af0900331f6f16dff3b81add954d93",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 48,
+          "cash": 173,
+          "where": 0,
+          "tick": 48,
+          "sold": 99,
+          "due": 19
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 30,
+          "size": 1691,
+          "sha256": "0a130ace3ea61156d594c6bb9c625af858103cc3c66fa42e3226e0ba1233d409",
+          "version": 6
+        }
+      ]
+    },
+    "control": {
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          253,
+          "a"
+        ],
+        [
+          308,
+          "select"
+        ],
+        [
+          335,
+          "up"
+        ],
+        [
+          343,
+          "up"
+        ],
+        [
+          351,
+          "up"
+        ],
+        [
+          359,
+          "a"
+        ],
+        [
+          383,
+          "a"
+        ],
+        [
+          392,
+          "select"
+        ],
+        [
+          417,
+          "up"
+        ],
+        [
+          425,
+          "up"
+        ],
+        [
+          433,
+          "up"
+        ],
+        [
+          441,
+          "a"
+        ],
+        [
+          465,
+          "a"
+        ],
+        [
+          474,
+          "up"
+        ],
+        [
+          482,
+          "up"
+        ],
+        [
+          490,
+          "a"
+        ],
+        [
+          517,
+          "right"
+        ],
+        [
+          536,
+          "select"
+        ],
+        [
+          561,
+          "up"
+        ],
+        [
+          569,
+          "up"
+        ],
+        [
+          577,
+          "up"
+        ],
+        [
+          585,
+          "a"
+        ],
+        [
+          609,
+          "a"
+        ],
+        [
+          618,
+          "up"
+        ],
+        [
+          626,
+          "up"
+        ],
+        [
+          634,
+          "a"
+        ],
+        [
+          661,
+          "right"
+        ],
+        [
+          680,
+          "select"
+        ],
+        [
+          705,
+          "up"
+        ],
+        [
+          713,
+          "up"
+        ],
+        [
+          721,
+          "up"
+        ],
+        [
+          729,
+          "a"
+        ],
+        [
+          753,
+          "a"
+        ],
+        [
+          762,
+          "select"
+        ],
+        [
+          786,
+          "down"
+        ],
+        [
+          794,
+          "down"
+        ],
+        [
+          802,
+          "a"
+        ],
+        [
+          829,
+          "a"
+        ],
+        [
+          853,
+          "right"
+        ],
+        [
+          870,
+          "up"
+        ],
+        [
+          878,
+          "up"
+        ],
+        [
+          886,
+          "a"
+        ],
+        [
+          908,
+          "select"
+        ],
+        [
+          932,
+          "up"
+        ],
+        [
+          940,
+          "up"
+        ],
+        [
+          948,
+          "up"
+        ],
+        [
+          956,
+          "a"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          988,
+          "a"
+        ],
+        [
+          996,
+          "a"
+        ],
+        [
+          1004,
+          "a"
+        ],
+        [
+          1012,
+          "a"
+        ],
+        [
+          1020,
+          "a"
+        ],
+        [
+          1028,
+          "a"
+        ],
+        [
+          1036,
+          "a"
+        ],
+        [
+          1044,
+          "a"
+        ],
+        [
+          1052,
+          "a"
+        ],
+        [
+          1060,
+          "a"
+        ],
+        [
+          1068,
+          "a"
+        ],
+        [
+          1076,
+          "a"
+        ],
+        [
+          1084,
+          "a"
+        ]
+      ],
+      "hold_frames": 4,
+      "captures": {
+        "01-loss-in-transit": {
+          "frame": 536,
+          "sha256": "47b268747bd43c62edc829908fb507db4d4a418fdd73f925de8e1e048966b054",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 32,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "02-permit-needs-review": {
+          "frame": 870,
+          "sha256": "9ed641f9ba9647c83783b857efdd193e1a6c9de7fde3e8f4e0a3d26ef3be1828",
+          "page": "REPORT",
+          "seed": "66D5",
+          "turn": 34,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        },
+        "03-delivered-loss": {
+          "frame": 908,
+          "sha256": "ff086d6c2b9b7b355e8e241ba8cb66a3f37352d43f3b4cbecee222df29a4077e",
+          "page": "LETTERS",
+          "seed": "66D5",
+          "turn": 34,
+          "cash": 106,
+          "where": 5,
+          "tick": 48,
+          "sold": 53,
+          "due": 71
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 30,
+          "size": 1691,
+          "sha256": "0a130ace3ea61156d594c6bb9c625af858103cc3c66fa42e3226e0ba1233d409",
+          "version": 6
+        }
+      ]
+    }
+  }
+}

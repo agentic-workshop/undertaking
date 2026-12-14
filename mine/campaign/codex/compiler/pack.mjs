@@ -70,7 +70,14 @@ function section(k,part) {
     lookup:2*offsets.length,stream_sha256:sha(Buffer.from(stream)),c_sha256:sha(c)}};
 }
 
-export function emit(records,dest) {
+export async function edition(trial) {
+  const source=await articles();
+  if (!trial) return {source,inputs:[]};
+  const {trialArticles,inputs}=await import('../../trial/codex.mjs');
+  return {source:trialArticles(source,read('campaign/trial.h').toString()),inputs};
+}
+
+export function emit(records,dest,extraInputs=[]) {
   mkdirSync(dest,{recursive:true});
   const write=(name,content)=>writeFileSync(join(dest,name),content);
   const pages=[],extra=[],start=[0];
@@ -143,7 +150,7 @@ export function emit(records,dest) {
         'campaign/mine','house/art'].flatMap(dir => readdirSync(join(root,dir))
         .filter(f=>/\.(?:mjs|h)$/.test(f)).map(f=>dir+'/'+f)),
     ...lanes.map(k=>'campaign/codex/entries/'+k+'/index.mjs'),
-    ...new Set(records.map(r=>r.source).filter(Boolean))
+    ...new Set(records.map(r=>r.source).filter(Boolean)),...extraInputs
   ];
   const manifest={
     schema:1,records,leaves,variants:extra.length,
@@ -161,7 +168,8 @@ export function emit(records,dest) {
 }
 
 if (process.argv[1]===fileURLToPath(import.meta.url)) {
-  const m=emit(link(await articles()),process.argv[2]);
+  const {source,inputs}=await edition(process.argv[3]==='--trial');
+  const m=emit(link(source),process.argv[2],inputs);
   console.log('Codex',m.records.length,'records,',m.leaves,'leaves and',m.variants,
       'alternates in',m.banks.reduce((sum,b)=>sum+b.text_and_metadata+b.lookup,0),'bytes');
 }

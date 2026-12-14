@@ -1,0 +1,1521 @@
+{
+  "pyboy": "2.9.0",
+  "hold_frames": 4,
+  "rom": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+  "symbols": "952738a6f6864c06e2c141dac7b473511d7f446dd5ef213f9022dd03265ea971",
+  "source_rom": "6de07564ae20804f8bd833fcb6365c115cd89cf8a468b8da2c53501bc9b44c74",
+  "source": {
+    "tape_frames": 27921,
+    "tape_gestures": 347,
+    "tape_sha256": "0f138d3acdf083d0cc6de4a000bb6daf22700520f2a2e8389c12e0e721c9a3a3",
+    "frames": 28082,
+    "pad": "27921:start 27943:a 28033:b 28057:b",
+    "lcd": {
+      "exchange": {
+        "frame": 27921,
+        "sha256": "bfb348c75eaf9e38f3afcf67409fd786237207e0862ccc2b6b1579c750e37eac",
+        "page": "MARKET",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 323,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      },
+      "signed-shift-22": {
+        "frame": 28033,
+        "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+        "page": "FILE",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 323,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      }
+    },
+    "journal": [
+      {
+        "number": 0,
+        "turn": 11,
+        "size": 2363,
+        "sha256": "91386f7e3d892d17e3d9b71b2a01f598eefc81205fd822b84a501e3c1fdca072",
+        "version": 5
+      },
+      {
+        "number": 1,
+        "turn": 22,
+        "size": 2361,
+        "sha256": "aa8b8c423b49254f795aaf794de0c6756ffcf75fbb92f8a9adba01ad58021402",
+        "version": 5
+      }
+    ],
+    "min_sp": "0xdf5b",
+    "timings": {
+      "navigate": {
+        "count": 4,
+        "median": 24.5,
+        "worst": 90
+      }
+    }
+  },
+  "source_save": "62fa8ca03198ed703634886fa036bfd8f0dee90b65be812d39081d98a3d9b26a",
+  "saves": {
+    "classic": "aa7ae86e894ad242ac1f7e33d9647460a8c52a5cb73e2a840738a355e21e85c9",
+    "market": "6c3795676245d20cc42d6b369f40dc8a06c9eb3a6475f61e2f34c1742487953f",
+    "all": "03e8c8cc7ec28b1196bdd646743ea6a7fb213959df740fb0db25e57204f8a1a8"
+  },
+  "variants": {
+    "classic": {
+      "imported": {
+        "frames": 710,
+        "pad": "200:a 263:a 333:up 341:a 356:down 364:a 386:start 411:a 501:b 525:b 548:start 573:a 663:b 687:b",
+        "lcd": {
+          "ticket": {
+            "frame": 263,
+            "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 386,
+            "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+            "page": "TOWN",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "first-seal": {
+            "frame": 501,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "second-seal": {
+            "frame": 663,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          }
+        },
+        "journal": [
+          {
+            "number": 0,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "72f38136a7f61f8aaae5ce6f89bb5706146d922840a2b359777aa1b64aa6da01",
+            "version": 6
+          },
+          {
+            "number": 1,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "96ae96d7f15f05133ac86406753989d66e0b8287d827a3ed1204297b62d90e7d",
+            "version": 6
+          }
+        ],
+        "min_sp": "0xdf56",
+        "timings": {
+          "navigate": {
+            "count": 11,
+            "median": 25,
+            "worst": 90
+          },
+          "cursor": {
+            "count": 2,
+            "median": 8.0,
+            "worst": 8
+          },
+          "action": {
+            "count": 1,
+            "median": 15,
+            "worst": 15
+          }
+        }
+      },
+      "rules": 0,
+      "cancel": {
+        "seed": 20903,
+        "turn": 22,
+        "where": 5,
+        "cash": 323,
+        "receipts": 739,
+        "expenses": 416,
+        "rng": 12041,
+        "clock": 0,
+        "research": 0,
+        "victory": 0,
+        "ending": 0,
+        "strength": 0,
+        "extracted": 160,
+        "crafted": 0,
+        "held": 21,
+        "shelf": 8
+      },
+      "sale": {
+        "units": 21,
+        "proceeds": 399,
+        "before": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 323,
+          "receipts": 739,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 21,
+          "shelf": 8
+        },
+        "after": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 722,
+          "receipts": 1138,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 29
+        },
+        "quote": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SELL   Ichor",
+          "Each   $19",
+          "",
+          "Quantity    < 21 >    of 21",
+          "",
+          "House earns    $399",
+          "Held     21   >   0",
+          "Cash    $323   >   $722",
+          "",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A  Sign lot        B  Cancel"
+        ],
+        "receipt": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SOLD   Ichor",
+          "Each   $19",
+          "",
+          "Units traded    21",
+          "",
+          "House earns    $399",
+          "Held     21   >   0",
+          "Cash    $323   >   $722",
+          "",
+          "Entered in the ledger.",
+          "",
+          "",
+          "B  Back to the counter"
+        ]
+      },
+      "warden": {
+        "studies": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 729,
+          "receipts": 1188,
+          "expenses": 459,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "provisions": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 626,
+          "receipts": 1188,
+          "expenses": 562,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "election": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 601,
+          "receipts": 1188,
+          "expenses": 587,
+          "rng": 18655,
+          "clock": 28,
+          "research": 2,
+          "victory": 1,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "score": {
+          "seed": 20903,
+          "turn": 27,
+          "where": 7,
+          "cash": 618,
+          "receipts": 1205,
+          "expenses": 587,
+          "rng": 4071,
+          "clock": 25,
+          "research": 2,
+          "victory": 1,
+          "ending": 1,
+          "strength": 4,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 27
+        },
+        "lcd": [
+          "THE WARDEN",
+          "",
+          "The Moth Queen",
+          "",
+          "",
+          "Shifts    27",
+          "Titles    6",
+          "Officers alive    1",
+          "Ore sold    160",
+          "Goods made    0",
+          "House receipts    $1205",
+          "Closing cash    $618",
+          "Resolve    4",
+          "Lord Provost of Saint Orra",
+          "",
+          "Close the books",
+          "Another undertaking",
+          "A Choose     B Back"
+        ]
+      },
+      "frames": 1894,
+      "pad": "200:a 263:a 333:a 363:down 371:down 379:a 401:down 409:right 428:b 450:left 470:a 482:a 490:b 512:start 534:right 552:up 560:a 581:a 589:b 613:b 637:select 662:a 685:right 697:right 708:right 719:right 727:right 735:a 763:a 782:b 804:a 823:b 844:select 868:a 891:left 899:left 907:left 918:left 929:left 941:a 970:up 978:up 986:up 994:up 1002:a 1024:a 1033:select 1057:a 1080:a 1109:down 1117:down 1125:down 1133:a 1155:a 1164:select 1188:a 1211:a 1240:down 1248:down 1256:down 1264:down 1272:down 1280:a 1302:a 1311:select 1335:a 1358:left 1370:left 1381:left 1392:up 1404:up 1416:up 1428:a 1458:down 1466:a 1486:a 1497:b 1517:select 1542:a 1564:right 1576:up 1584:a 1612:a 1633:a 1654:select 1680:down 1688:a 1715:up 1728:up 1742:a 1768:a 1795:a 1816:a 1832:a 1848:a 1869:a",
+      "lcd": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 333,
+          "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "counter": {
+          "frame": 409,
+          "sha256": "8ea7e56e2ef52ee69c449cbdcff526bbeb498d3566ce225888ff69cb222c20aa",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "quote": {
+          "frame": 470,
+          "sha256": "68872d6c7ad55a5c35498b9e0f791ceffa3d16a2204c1ac82a4dabbb6f9f8a25",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "receipt": {
+          "frame": 482,
+          "sha256": "cf601f39b3943af5e98ec60422632fbd26ebed7c3696f2bc7596403ef6d0afa8",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 722,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "warden": {
+          "frame": 1894,
+          "sha256": "6c24aad4413f2c27b7ef8345db296166100b080da2b2026869130c3e031313ff",
+          "page": "SCORE",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 618,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "journal": [
+        {
+          "number": 0,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "72f38136a7f61f8aaae5ce6f89bb5706146d922840a2b359777aa1b64aa6da01",
+          "version": 6
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "96ae96d7f15f05133ac86406753989d66e0b8287d827a3ed1204297b62d90e7d",
+          "version": 6
+        }
+      ],
+      "min_sp": "0xdf6a",
+      "timings": {
+        "navigate": {
+          "count": 44,
+          "median": 23.5,
+          "worst": 70
+        },
+        "cursor": {
+          "count": 41,
+          "median": 8,
+          "worst": 20
+        },
+        "action": {
+          "count": 11,
+          "median": 11,
+          "worst": 22
+        }
+      }
+    },
+    "market": {
+      "imported": {
+        "frames": 770,
+        "pad": "200:a 263:a 333:down 343:down 351:a 359:down 367:a 375:down 383:a 391:down 399:a 407:down 416:down 424:a 446:start 471:a 561:b 585:b 608:start 633:a 723:b 747:b",
+        "lcd": {
+          "ticket": {
+            "frame": 263,
+            "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 446,
+            "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+            "page": "TOWN",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "first-seal": {
+            "frame": 561,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "second-seal": {
+            "frame": 723,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          }
+        },
+        "journal": [
+          {
+            "number": 0,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "9317d700226e943db37976e7e7103532b8456cc770c1245cdfa619442c7b5e82",
+            "version": 6
+          },
+          {
+            "number": 1,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "441267f57371b21c7bf8a702e20ccc60bd50017b06f6b18be4200eaf065ead7a",
+            "version": 6
+          }
+        ],
+        "min_sp": "0xdf56",
+        "timings": {
+          "navigate": {
+            "count": 11,
+            "median": 25,
+            "worst": 90
+          },
+          "cursor": {
+            "count": 7,
+            "median": 8,
+            "worst": 10
+          },
+          "action": {
+            "count": 4,
+            "median": 8.0,
+            "worst": 8
+          }
+        }
+      },
+      "rules": 1,
+      "cancel": {
+        "seed": 20903,
+        "turn": 22,
+        "where": 5,
+        "cash": 323,
+        "receipts": 739,
+        "expenses": 416,
+        "rng": 12041,
+        "clock": 0,
+        "research": 0,
+        "victory": 0,
+        "ending": 0,
+        "strength": 0,
+        "extracted": 160,
+        "crafted": 0,
+        "held": 21,
+        "shelf": 8
+      },
+      "sale": {
+        "units": 21,
+        "proceeds": 208,
+        "before": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 323,
+          "receipts": 739,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 21,
+          "shelf": 8
+        },
+        "after": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 531,
+          "receipts": 947,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 29
+        },
+        "quote": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SELL   Ichor",
+          "First   $19   Last   $4",
+          "",
+          "Quantity    < 21 >    of 21",
+          "",
+          "House earns    $208",
+          "Held     21   >   0",
+          "Cash    $323   >   $531",
+          "",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A  Sign lot        B  Cancel"
+        ],
+        "receipt": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SOLD   Ichor",
+          "First   $19   Last   $4",
+          "",
+          "Units traded    21",
+          "",
+          "House earns    $208",
+          "Held     21   >   0",
+          "Cash    $323   >   $531",
+          "",
+          "Entered in the ledger.",
+          "",
+          "",
+          "B  Back to the counter"
+        ]
+      },
+      "warden": {
+        "studies": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 538,
+          "receipts": 997,
+          "expenses": 459,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "provisions": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 435,
+          "receipts": 997,
+          "expenses": 562,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "election": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 410,
+          "receipts": 997,
+          "expenses": 587,
+          "rng": 18655,
+          "clock": 28,
+          "research": 2,
+          "victory": 1,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "score": {
+          "seed": 20903,
+          "turn": 27,
+          "where": 7,
+          "cash": 427,
+          "receipts": 1014,
+          "expenses": 587,
+          "rng": 4071,
+          "clock": 25,
+          "research": 2,
+          "victory": 1,
+          "ending": 1,
+          "strength": 4,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 27
+        },
+        "lcd": [
+          "THE WARDEN",
+          "",
+          "The Moth Queen",
+          "",
+          "",
+          "Shifts    27",
+          "Titles    6",
+          "Officers alive    1",
+          "Ore sold    160",
+          "Goods made    0",
+          "House receipts    $1014",
+          "Closing cash    $427",
+          "Resolve    4",
+          "Lord Provost of Saint Orra",
+          "",
+          "Close the books",
+          "Another undertaking",
+          "A Choose     B Back"
+        ]
+      },
+      "frames": 1894,
+      "pad": "200:a 263:a 333:a 363:down 371:down 379:a 401:down 409:right 429:b 450:left 470:a 482:a 490:b 512:start 534:right 552:up 560:a 581:a 589:b 613:b 637:select 662:a 685:right 697:right 708:right 719:right 727:right 735:a 763:a 782:b 804:a 823:b 844:select 868:a 891:left 899:left 907:left 918:left 929:left 941:a 970:up 978:up 986:up 994:up 1002:a 1024:a 1033:select 1057:a 1080:a 1109:down 1117:down 1125:down 1133:a 1155:a 1164:select 1188:a 1211:a 1240:down 1248:down 1256:down 1264:down 1272:down 1280:a 1302:a 1311:select 1335:a 1358:left 1370:left 1381:left 1392:up 1404:up 1416:up 1428:a 1458:down 1466:a 1486:a 1497:b 1517:select 1542:a 1564:right 1576:up 1584:a 1612:a 1633:a 1654:select 1680:down 1688:a 1715:up 1728:up 1742:a 1768:a 1795:a 1816:a 1832:a 1848:a 1869:a",
+      "lcd": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 333,
+          "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "counter": {
+          "frame": 409,
+          "sha256": "8ea7e56e2ef52ee69c449cbdcff526bbeb498d3566ce225888ff69cb222c20aa",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "quote": {
+          "frame": 470,
+          "sha256": "d55a36e795ed4e6aed88129d85f256bcf63c8203ae5e89bf85f2301ead5ce964",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "receipt": {
+          "frame": 482,
+          "sha256": "e4572fbb5547baa6bbe1788aba37b320e77075c7be8853614eb722849550d268",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 531,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "warden": {
+          "frame": 1894,
+          "sha256": "ffda3b34b078bea771579d30798c79f84d84796ebba85be5b9be3c6432606b68",
+          "page": "SCORE",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 427,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "journal": [
+        {
+          "number": 0,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "9317d700226e943db37976e7e7103532b8456cc770c1245cdfa619442c7b5e82",
+          "version": 6
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "441267f57371b21c7bf8a702e20ccc60bd50017b06f6b18be4200eaf065ead7a",
+          "version": 6
+        }
+      ],
+      "min_sp": "0xdf6a",
+      "timings": {
+        "navigate": {
+          "count": 44,
+          "median": 23.5,
+          "worst": 70
+        },
+        "cursor": {
+          "count": 41,
+          "median": 8,
+          "worst": 20
+        },
+        "action": {
+          "count": 11,
+          "median": 11,
+          "worst": 22
+        }
+      }
+    },
+    "all": {
+      "imported": {
+        "frames": 680,
+        "pad": "200:a 263:a 333:a 356:start 381:a 471:b 495:b 518:start 543:a 633:b 657:b",
+        "lcd": {
+          "ticket": {
+            "frame": 263,
+            "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 356,
+            "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+            "page": "TOWN",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "first-seal": {
+            "frame": 471,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          },
+          "second-seal": {
+            "frame": 633,
+            "sha256": "328b4ed1591a76f64ac772f92941155aa802813ed2efb52a973f07d69ec79efb",
+            "page": "FILE",
+            "seed": "51A7",
+            "turn": 22,
+            "cash": 323,
+            "where": 5,
+            "tick": 349,
+            "sold": 85,
+            "due": 0
+          }
+        },
+        "journal": [
+          {
+            "number": 0,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "01c89c5bb9363ab2d7b2789ec47bd1de1a92c6253f7217269cd5d80d12a88c69",
+            "version": 6
+          },
+          {
+            "number": 1,
+            "turn": 22,
+            "size": 2366,
+            "sha256": "124cdb7e2bfffef86eb89272d74d864a94e6374663e3f520261784cb66ca70db",
+            "version": 6
+          }
+        ],
+        "min_sp": "0xdf56",
+        "timings": {
+          "navigate": {
+            "count": 11,
+            "median": 25,
+            "worst": 90
+          }
+        }
+      },
+      "rules": 31,
+      "cancel": {
+        "seed": 20903,
+        "turn": 22,
+        "where": 5,
+        "cash": 323,
+        "receipts": 739,
+        "expenses": 416,
+        "rng": 12041,
+        "clock": 0,
+        "research": 0,
+        "victory": 0,
+        "ending": 0,
+        "strength": 0,
+        "extracted": 160,
+        "crafted": 0,
+        "held": 21,
+        "shelf": 8
+      },
+      "sale": {
+        "units": 21,
+        "proceeds": 208,
+        "before": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 323,
+          "receipts": 739,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 21,
+          "shelf": 8
+        },
+        "after": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 531,
+          "receipts": 947,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 29
+        },
+        "quote": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SELL   Ichor",
+          "First   $19   Last   $4",
+          "",
+          "Quantity    < 21 >    of 21",
+          "",
+          "House earns    $208",
+          "Held     21   >   0",
+          "Cash    $323   >   $531",
+          "",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A  Sign lot        B  Cancel"
+        ],
+        "receipt": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SOLD   Ichor",
+          "First   $19   Last   $4",
+          "",
+          "Units traded    21",
+          "",
+          "House earns    $208",
+          "Held     21   >   0",
+          "Cash    $323   >   $531",
+          "",
+          "Entered in the ledger.",
+          "",
+          "",
+          "B  Back to the counter"
+        ]
+      },
+      "warden": {
+        "studies": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 535,
+          "receipts": 994,
+          "expenses": 459,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "provisions": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 432,
+          "receipts": 994,
+          "expenses": 562,
+          "rng": 23956,
+          "clock": 0,
+          "research": 2,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "election": {
+          "seed": 20903,
+          "turn": 24,
+          "where": 5,
+          "cash": 407,
+          "receipts": 994,
+          "expenses": 587,
+          "rng": 18655,
+          "clock": 28,
+          "research": 2,
+          "victory": 1,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 28
+        },
+        "score": {
+          "seed": 20903,
+          "turn": 27,
+          "where": 7,
+          "cash": 422,
+          "receipts": 1009,
+          "expenses": 587,
+          "rng": 4071,
+          "clock": 25,
+          "research": 2,
+          "victory": 1,
+          "ending": 1,
+          "strength": 4,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 27
+        },
+        "lcd": [
+          "THE WARDEN",
+          "",
+          "The Moth Queen",
+          "",
+          "",
+          "Shifts    27",
+          "Titles    6",
+          "Officers alive    1",
+          "Ore sold    160",
+          "Goods made    0",
+          "House receipts    $1009",
+          "Closing cash    $422",
+          "Resolve    4",
+          "Lord Provost of Saint Orra",
+          "",
+          "Close the books",
+          "Another undertaking",
+          "A Choose     B Back"
+        ]
+      },
+      "frames": 1894,
+      "pad": "200:a 263:a 333:a 363:down 371:down 379:a 401:down 409:right 429:b 450:left 470:a 482:a 490:b 512:start 534:right 552:up 560:a 581:a 589:b 613:b 637:select 662:a 685:right 697:right 708:right 719:right 727:right 735:a 763:a 782:b 804:a 823:b 844:select 868:a 891:left 899:left 907:left 918:left 929:left 941:a 970:up 978:up 986:up 994:up 1002:a 1024:a 1033:select 1057:a 1080:a 1109:down 1117:down 1125:down 1133:a 1155:a 1164:select 1188:a 1211:a 1240:down 1248:down 1256:down 1264:down 1272:down 1280:a 1302:a 1311:select 1335:a 1358:left 1370:left 1381:left 1392:up 1404:up 1416:up 1428:a 1458:down 1466:a 1486:a 1497:b 1517:select 1542:a 1564:right 1576:up 1584:a 1612:a 1633:a 1654:select 1680:down 1688:a 1715:up 1728:up 1742:a 1768:a 1795:a 1816:a 1832:a 1848:a 1869:a",
+      "lcd": {
+        "ticket": {
+          "frame": 263,
+          "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+          "page": "RESUME",
+          "seed": "51A7",
+          "turn": 0,
+          "cash": 0,
+          "where": 0,
+          "tick": 0,
+          "sold": 0,
+          "due": 0
+        },
+        "restored": {
+          "frame": 333,
+          "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+          "page": "TOWN",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "counter": {
+          "frame": 409,
+          "sha256": "8ea7e56e2ef52ee69c449cbdcff526bbeb498d3566ce225888ff69cb222c20aa",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "quote": {
+          "frame": 470,
+          "sha256": "d55a36e795ed4e6aed88129d85f256bcf63c8203ae5e89bf85f2301ead5ce964",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 323,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "receipt": {
+          "frame": 482,
+          "sha256": "e4572fbb5547baa6bbe1788aba37b320e77075c7be8853614eb722849550d268",
+          "page": "GOOD",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 531,
+          "where": 5,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        },
+        "warden": {
+          "frame": 1894,
+          "sha256": "4c420d140ec04e4038ef19543077a9631b5d227f3cc58d86e7131e020ed9ef6f",
+          "page": "SCORE",
+          "seed": "51A7",
+          "turn": 27,
+          "cash": 422,
+          "where": 7,
+          "tick": 349,
+          "sold": 85,
+          "due": 0
+        }
+      },
+      "journal": [
+        {
+          "number": 0,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "01c89c5bb9363ab2d7b2789ec47bd1de1a92c6253f7217269cd5d80d12a88c69",
+          "version": 6
+        },
+        {
+          "number": 1,
+          "turn": 22,
+          "size": 2366,
+          "sha256": "124cdb7e2bfffef86eb89272d74d864a94e6374663e3f520261784cb66ca70db",
+          "version": 6
+        }
+      ],
+      "min_sp": "0xdf6a",
+      "timings": {
+        "navigate": {
+          "count": 44,
+          "median": 23.5,
+          "worst": 70
+        },
+        "cursor": {
+          "count": 41,
+          "median": 8,
+          "worst": 20
+        },
+        "action": {
+          "count": 11,
+          "median": 11,
+          "worst": 22
+        }
+      }
+    }
+  },
+  "split": {
+    "lots": [
+      {
+        "units": 11,
+        "proceeds": 163,
+        "before": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 323,
+          "receipts": 739,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 21,
+          "shelf": 8
+        },
+        "after": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 486,
+          "receipts": 902,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 10,
+          "shelf": 19
+        },
+        "quote": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SELL   Ichor",
+          "First   $19   Last   $9",
+          "",
+          "Quantity    < 11 >    of 21",
+          "",
+          "House earns    $163",
+          "Held     21   >   10",
+          "Cash    $323   >   $486",
+          "",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A  Sign lot        B  Cancel"
+        ],
+        "receipt": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SOLD   Ichor",
+          "First   $19   Last   $9",
+          "",
+          "Units traded    11",
+          "",
+          "House earns    $163",
+          "Held     21   >   10",
+          "Cash    $323   >   $486",
+          "",
+          "Entered in the ledger.",
+          "",
+          "",
+          "B  Back to the counter"
+        ]
+      },
+      {
+        "units": 10,
+        "proceeds": 45,
+        "before": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 486,
+          "receipts": 902,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 10,
+          "shelf": 19
+        },
+        "after": {
+          "seed": 20903,
+          "turn": 22,
+          "where": 5,
+          "cash": 531,
+          "receipts": 947,
+          "expenses": 416,
+          "rng": 12041,
+          "clock": 0,
+          "research": 0,
+          "victory": 0,
+          "ending": 0,
+          "strength": 0,
+          "extracted": 160,
+          "crafted": 0,
+          "held": 0,
+          "shelf": 29
+        },
+        "quote": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SELL   Ichor",
+          "First   $9   Last   $4",
+          "",
+          "Quantity    < 10 >    of 10",
+          "",
+          "House earns    $45",
+          "Held     10   >   0",
+          "Cash    $486   >   $531",
+          "",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A  Sign lot        B  Cancel"
+        ],
+        "receipt": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SOLD   Ichor",
+          "First   $9   Last   $4",
+          "",
+          "Units traded    10",
+          "",
+          "House earns    $45",
+          "Held     10   >   0",
+          "Cash    $486   >   $531",
+          "",
+          "Entered in the ledger.",
+          "",
+          "",
+          "B  Back to the counter"
+        ]
+      }
+    ],
+    "restored": {
+      "seed": 20903,
+      "turn": 22,
+      "where": 5,
+      "cash": 323,
+      "receipts": 739,
+      "expenses": 416,
+      "rng": 12041,
+      "clock": 0,
+      "research": 0,
+      "victory": 0,
+      "ending": 0,
+      "strength": 0,
+      "extracted": 160,
+      "crafted": 0,
+      "held": 21,
+      "shelf": 8
+    },
+    "frames": 783,
+    "pad": "200:a 263:a 333:a 363:down 371:down 379:a 401:down 409:right 429:up 441:a 453:a 461:b 483:left 503:a 515:a 523:b 544:start 566:right 584:down 592:a 609:down 617:a 687:a 717:down 725:down 733:a 755:down 763:left",
+    "lcd": {
+      "ticket": {
+        "frame": 263,
+        "sha256": "9a3fd04a8dd53f0ab777ea71073be9f9a0fd1503a4836f4ce4f654d6d3f263fa",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "restored": {
+        "frame": 333,
+        "sha256": "036d1246f483eb5d01cedc208c0c24e3a64cc81773a105b42b5d685bca368bb3",
+        "page": "TOWN",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 323,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      },
+      "receipt-11": {
+        "frame": 453,
+        "sha256": "487a4b0dc350b6db61c02675cb6276c56a80915b6a26ae90cafef804e6e0cd61",
+        "page": "GOOD",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 486,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      },
+      "receipt-10": {
+        "frame": 515,
+        "sha256": "00250f5730f2fe68c0e97e695383cd8278f85a411c94950cd500a2397b257f1c",
+        "page": "GOOD",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 531,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      },
+      "quote-after-restore": {
+        "frame": 783,
+        "sha256": "8835539b614a52d9fdd137eaf3f265f026af5ce8ae6429bcdb688c30e6a6a442",
+        "page": "GOOD",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 323,
+        "where": 5,
+        "tick": 349,
+        "sold": 85,
+        "due": 0
+      }
+    },
+    "journal": [
+      {
+        "number": 0,
+        "turn": 22,
+        "size": 2366,
+        "sha256": "01c89c5bb9363ab2d7b2789ec47bd1de1a92c6253f7217269cd5d80d12a88c69",
+        "version": 6
+      },
+      {
+        "number": 1,
+        "turn": 22,
+        "size": 2366,
+        "sha256": "124cdb7e2bfffef86eb89272d74d864a94e6374663e3f520261784cb66ca70db",
+        "version": 6
+      }
+    ],
+    "min_sp": "0xdf6a",
+    "timings": {
+      "navigate": {
+        "count": 9,
+        "median": 30,
+        "worst": 70
+      },
+      "cursor": {
+        "count": 13,
+        "median": 8,
+        "worst": 20
+      },
+      "action": {
+        "count": 6,
+        "median": 12.0,
+        "worst": 22
+      }
+    }
+  }
+}

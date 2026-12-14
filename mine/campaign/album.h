@@ -14,7 +14,11 @@ enum Page {
     PG_CONFIRM, PG_BAD, PG_NEWS, PG_DEMAND, PG_PATHS, PG_WOKE, PG_ORIGIN, PG_RESTORE,
     PG_PRIMER, PG_SOCKET, PG_CODEX, PG_BLOCK, PG_PRECINCT, PG_ADDRESSES,
     PG_LINK, PG_LINES, PG_TUTOR, PG_RANGE, PG_ROLL, PG_SERVICE, PG_PRIVILEGE,
-    PG_TENDERS, PG_WAYBILL, PG_FREIGHT, PG_TRACE, PG_APPROACH, PG_TOTAL
+    PG_TENDERS, PG_WAYBILL, PG_FREIGHT, PG_TRACE, PG_APPROACH,
+#ifdef MINE_TRIAL
+    PG_TERMS, PG_CLAUSE,
+#endif
+    PG_TOTAL
 };
 
 enum Illus {
@@ -30,13 +34,21 @@ enum Illus {
 enum MenuOp {
     OP_BACK=80, OP_ATLAS, OP_HERE, OP_DESK, OP_ENTER, OP_SOUND, OP_HOME, OP_READ,
     OP_SAVE, OP_LOAD, OP_LEAVE, OP_NEW, OP_ACCEPT, OP_STREET, OP_ADVANCE,
-    OP_TOWN, OP_CODEX, OP_PLAN, OP_LOCATE, OP_TUTOR, OP_STATION, OP_TRACE, OP_ACTION=128, OP_REVIEW=192
+    OP_TOWN, OP_CODEX, OP_PLAN, OP_LOCATE, OP_TUTOR, OP_STATION, OP_TRACE,
+#ifdef MINE_TRIAL
+    OP_RULE, OP_SIGN_RULES,
+#endif
+    OP_ACTION=128, OP_REVIEW=192
 };
 
 /* The controller distinguishes pages, common commands and orders by
  * number. An extra page must never turn Back into a forward link. */
 typedef char MenuNumbersFit[(int)PG_TOTAL<=(int)OP_BACK && OP_TRACE<OP_ACTION &&
     OP_ACTION+ACT_SPONSOR<OP_REVIEW && OP_REVIEW+ACT_SPONSOR<=255 ? 1 : -1];
+#ifdef MINE_TRIAL
+typedef char TrialNumbersFit[OP_SIGN_RULES<OP_ACTION && OP_ACTION+ACT_WARRANT<OP_REVIEW &&
+    OP_REVIEW+ACT_WARRANT<=255 ? 1 : -1];
+#endif
 
 typedef struct {
     uint8_t page, ref, cursor;

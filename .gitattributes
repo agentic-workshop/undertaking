@@ -42,3 +42,11 @@ acceptance/undertaking-bell/release/** -text
 acceptance/undertaking-survey/release/** -text
 acceptance/undertaking-pit-books/release/** -text
 acceptance/undertaking-balance/pad/land/*/*.csv -text whitespace=cr-at-eol
+
+# Trial saves, compiler output and comparison data are verified by SHA-256.
+acceptance/undertaking-trials/**/*.sav -text
+acceptance/undertaking-trials/**/*.csv -text whitespace=cr-at-eol
+acceptance/undertaking-trials/release/*.gbc -text
+acceptance/undertaking-trials/release/*.noi -text
+acceptance/undertaking-trials/release/*.zip -text
+acceptance/undertaking-trials/release/*.html -text

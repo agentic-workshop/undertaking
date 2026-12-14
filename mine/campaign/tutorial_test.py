@@ -97,6 +97,14 @@ class Guided(Run):
             self.key("b", "ORIGIN")
             assert self.u("intro") == expected and self.u("draft") == 0x51a7
         self.capture("guided-deed")
+        if self.trial:
+            self.key("a","TERMS")
+            assert self.u("intro")==1 and self.u("mark")==self.rules
+            self.key("down","TERMS")
+            self.key("right","CLAUSE")
+            self.key("b","TERMS")
+            self.key("up","TERMS")
+            assert not self.seen and not self.u("cursor")
         self.held = True
         self.buttons.append((self.p.frame_count, "a"))
         self.p.button_press("a")
@@ -340,7 +348,12 @@ def qualify(folder: Path, rom=ROM):
     t.back("RESTART")
     t.seen.clear()
     t.silence_at = ""
-    t.pick("OP_NEW", 1, "deed")
+    if t.trial:
+        t.pick("OP_NEW", 1, "TERMS")
+        assert t.u("mark")==t.r("trial_rules")==t.rules
+        t.sign_terms("deed")
+    else:
+        t.pick("OP_NEW", 1, "deed")
     assert t.seen == ["DEED"] and t.flags() == [1, 1, 0, 0, 0, 0]
     end("retry", t)
 

@@ -2,7 +2,7 @@
 """ONO-071. Compare actual 1x and 3x actor pixels on the campaign LCD, from a cold boot."""
 import hashlib
 import json
-import sys
+from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
 from struct import unpack_from
@@ -48,8 +48,11 @@ def ink(data, attr, palette, left, top, mask=None):
 
 
 class Sprites(Deep):
-    def __init__(self, out):
+    def __init__(self, out, *, rules=None):
         super().__init__(out)
+        if rules is not None:
+            assert 0 <= rules <= (31 if self.trial else 0)
+            self.rules = rules
         self.atlas = json.loads((BUILD/"atlas.json").read_text())
         self.bg, self.obj = patterns(ROM.read_bytes(),self.s)
         read = self.lens.rom_span
@@ -340,6 +343,10 @@ class Sprites(Deep):
             dense.append(("turret",x,y))
         self.goto(10,10)
         self.tick(400)
+        # The arc and drill sites share the cart route. A passing cart has
+        # foreground priority and can cover a machine at this tick.
+        fixed_sites = {(x,y) for _,x,y in dense}
+        self.until(lambda s: all((c["x"],c["y"]) not in fixed_sites for c in s.carts),12)
         self.compare("dense",dense)
         self.wait(lambda: self.settled_mine() and any(
             e["kind"]==1 and e["hp"] and e["x"]==10 and e["y"]==12
@@ -347,17 +354,17 @@ class Sprites(Deep):
         self.compare("arrival",dense+[("fungus",10,12)])
 
 
-def qualify(folder: Path):
+def qualify(folder: Path, *, rules=None):
     sources = {"rom":ROM, "symbols":ROM.with_suffix(".noi"), "atlas":BUILD/"atlas.json",
                "probe":Path(__file__), "deep":Path(__file__).with_name("deep_test.py"),
                "camera":Path(__file__).with_name("camera_test.py")}
     hashes = {key+"_sha256":digest(path) for key,path in sources.items()}
-    t = Sprites(folder)
+    t = Sprites(folder,rules=rules)
     try:
         t.run()
     finally:
         result,_ = t.stop()
-    c = Sprites(folder/"crowd")
+    c = Sprites(folder/"crowd",rules=rules)
     try:
         samples = c.crowd()
     finally:
@@ -365,7 +372,7 @@ def qualify(folder: Path):
     stack.update(orders=c.orders,samples=samples)
     assert all(hashes[key+"_sha256"]==digest(path) for key,path in sources.items())
     result.update(hashes)
-    result.update(crowd=stack,seed="51A7",loan=2,orders=t.orders,pyboy=version("pyboy"),
+    result.update(crowd=stack,seed="51A7",loan=2,rules=t.rules,orders=t.orders,pyboy=version("pyboy"),
                   method="Two cold boots using only the pad. The 160 by 144 LCD is checked "
                          "against decoded BG and OBJ pixels after each sampled VBlank.",
                   comparisons=t.pairs,movement=t.movement,
@@ -374,7 +381,11 @@ def qualify(folder: Path):
 
 
 if __name__=="__main__":
-    folder = Path(sys.argv[1]) if len(sys.argv)>1 else BUILD/"sprites"
-    evidence = qualify(folder)
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("folder",type=Path,nargs="?",default=BUILD/"sprites")
+    parser.add_argument("--rules",type=int,choices=range(32),help="trial rule mask, with 0 for the control")
+    args = parser.parse_args()
+    folder = args.folder
+    evidence = qualify(folder,rules=args.rules)
     (folder/"qualification.json").write_text(json.dumps(evidence,indent=2)+"\n")
     print("PASS",len(evidence["comparisons"]),"paired scenes",folder)

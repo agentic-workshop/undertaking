@@ -165,6 +165,17 @@ static void report(void)
             caption(7,"Support    ",l->sway);
             if (h->autonomous) add(7,"    Auto");
         }
+#ifdef MINE_TRIAL
+        if (TRIAL_ON(T_STEWARD) && id<PITS) {
+            uint8_t permit=R.trial_permit[id];
+            if (permit==PERMIT_REVIEW) gold(7,"East permit needs review.");
+            else if (permit==PERMIT_DONE) row(7,"East permit paid   $23");
+            else if (permit) row(7,"East permit signed   $23");
+            else hint(7,"No East permit.");
+            if (l->officer && l->strength>=5u && l->fault && l->fault!=DRY)
+                gold(9,"Steward at risk. Ride now.");
+        }
+#endif
         if (l->fault) { gold(8,"Severity   "); num(8,l->strength); }
         if (p!=R.where) option(10,OP_ATLAS,p,"Find on map");
         else if (p==CITY) option(10,PG_WARD,id-DISTRICT,"Visit the ward");

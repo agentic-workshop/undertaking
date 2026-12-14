@@ -373,10 +373,32 @@ static void patronage(uint8_t cell,StreetQuote *q)
     }
 }
 
-static uint8_t rent(uint8_t blocks,uint8_t votes,uint8_t project,uint8_t batches)
+#ifdef MINE_TRIAL
+#if TRIAL_UPKEEP_CAP < 1 || TRIAL_UPKEEP_CAP > 3
+#error TRIAL_UPKEEP_CAP must be between 1 and 3
+#endif
+
+uint8_t trial_upkeep(uint8_t blocks,uint8_t rent,uint8_t batches) MINE_BANKED
+{
+    if (!TRIAL_ON(T_ESTATE) || batches || blocks<=3u) return 0;
+    uint8_t fee=(blocks-2u)>>1;
+    if (fee>TRIAL_UPKEEP_CAP) fee=TRIAL_UPKEEP_CAP;
+    return fee>rent ? rent : fee;
+}
+#endif
+
+static uint8_t rent(uint8_t blocks,uint8_t votes,uint8_t project,uint8_t batches
+#ifdef MINE_TRIAL
+    ,uint8_t *upkeep
+#endif
+)
 {
     uint8_t cash=(blocks+1u)>>1;
     if (cash>2u*votes) cash=2u*votes;
+#ifdef MINE_TRIAL
+    /* Only block rent is available for upkeep. Concessions are separate. */
+    *upkeep=trial_upkeep(blocks,cash,batches);
+#endif
     switch (project) {
     case ST_TRAM: cash+=rail_city(HOME_PIT) ? 3u : 1u; break;
     case ST_GAS: cash+=blocks>=3u ? 2u : 1u; break;
@@ -387,10 +409,30 @@ static uint8_t rent(uint8_t blocks,uint8_t votes,uint8_t project,uint8_t batches
     return cash;
 }
 
+#ifdef MINE_TRIAL
+static uint8_t idle_rent(uint8_t blocks,uint8_t votes,uint8_t project,uint8_t *upkeep)
+{
+    uint8_t gross=rent(blocks,votes,project,0,upkeep);
+    return gross-*upkeep;
+}
+
+uint8_t street_idle_rent(uint8_t w,uint8_t *upkeep) MINE_BANKED
+{
+    *upkeep=0;
+    if (w>=WARDS || !R.city_data[w] || !in_business(w)) return 0;
+    return idle_rent(R.city_data[w],R.votes[w],concession(w),upkeep);
+}
+#endif
+
 uint8_t street_rent(uint8_t w) MINE_BANKED
 {
+#ifdef MINE_TRIAL
+    uint8_t upkeep;
+    return street_idle_rent(w,&upkeep);
+#else
     if (w>=WARDS || !R.city_data[w] || !in_business(w)) return 0;
     return rent(R.city_data[w],R.votes[w],concession(w),0);
+#endif
 }
 
 static void quote(uint8_t cell,StreetQuote *q)
@@ -411,10 +453,19 @@ static void quote(uint8_t cell,StreetQuote *q)
     }
     q->support=!t->held && support<5u && (n==1u || n==4u);
     q->rent=q->after=0;
+#ifdef MINE_TRIAL
+    q->upkeep=q->after_upkeep=0;
+#endif
     if (in_business(w)) {
         uint8_t project=concession(w);
+#ifdef MINE_TRIAL
+        q->rent=idle_rent(n,support,project,&q->upkeep);
+        q->after=t->held ? idle_rent(n,support,q->service,&q->after_upkeep) :
+            idle_rent(n+1u,support+q->support,project,&q->after_upkeep);
+#else
         q->rent=rent(n,support,project,0);
         q->after=t->held ? rent(n,support,q->service,0) : rent(n+1u,support+q->support,project,0);
+#endif
     }
     patronage(cell,q);
 }
@@ -448,9 +499,20 @@ void street_shift(void) MINE_BANKED
         Holding *h=R.site+DISTRICT+w;
         /* Only the standing order records its output in h->units.
          * A double mould is one run of the press for the printer. */
+#ifdef MINE_TRIAL
+        uint8_t upkeep;
+        uint8_t paid=rent(R.city_data[w],R.votes[w],concession(w),h->units,&upkeep);
+        /* The ward pays from this shift's earnings, before the mail is sealed. */
+        h->cost+=upkeep;
+        h->spent=campaign_total(h->spent,upkeep);
+#else
         uint8_t paid=rent(R.city_data[w],R.votes[w],concession(w),h->units);
+#endif
         h->gross+=paid;
         h->earned=campaign_total(h->earned,paid);
+#ifdef MINE_TRIAL
+        paid-=upkeep;
+#endif
         h->remitted=campaign_total(h->remitted,paid);
     }
 }

@@ -398,6 +398,29 @@ void page_primer(void) MINE_BANKED
         if (ref==PR_LEVERAGE) { add(0,"    Held "); num(0,R.leverage); }
         gold(1,a->lead);
         for (uint8_t i=0;i<8;++i) row(i+(i<4 ? 3u : 4u),a->lines[i]);
+#ifdef MINE_TRIAL
+        if (ref==PR_MARKET && TRIAL_ON(T_MARKET)) {
+            row(4,"Bids start $2 lower.");
+            row(5,"At 6 Heat the gap adds $1.");
+            row(6,"Frontage helps made goods.");
+            row(8,"Bids fall as shelves fill.");
+            row(9,"Each band holds 4 raw or");
+            row(10,"16 finished goods. Split");
+            row(11,"sales keep the same total.");
+        }
+        if (ref==PR_BLOCKS && TRIAL_ON(T_ESTATE)) {
+            row(8,"After 3 blocks, idle wards");
+            row(9,"pay up to $"); num(9,TRIAL_UPKEEP_CAP); add(9," from rent.");
+            row(10,"A standing order waives it");
+            row(11,"when it makes a batch.");
+        }
+        if (ref==PR_STEWARD && TRIAL_ON(T_STEWARD)) {
+            row(8,"At severity 5 or more a");
+            row(9,"steward can die after five");
+            row(10,"shifts. Mail takes time.");
+            row(11,"Ride to restore service.");
+        }
+#endif
         for (uint8_t i=0;i<3;++i) link(13u+i,a->see[i]);
         link(16,PR_INDEX);
     }

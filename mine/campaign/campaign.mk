@@ -1,6 +1,22 @@
 # MBC5 campaign. Stock and first-journey links retain their own outputs.
 NODE ?= node
+ifeq ($(TRIAL),1)
+COUT := build/campaign-trial
+ifneq ($(abspath $(COUT)),$(abspath build/campaign-trial))
+$(error TRIAL=1 uses build/campaign-trial to keep the normal cartridge and its objects separate)
+endif
+ifneq ($(filter campaign-host campaign-qualify codex-host codex-qualify,$(MAKECMDGOALS)),)
+$(error These checks use v5 fixtures. Run campaign-trial-check for the v6 cartridge)
+endif
+C_TRIAL_FLAGS := -DMINE_TRIAL
+C_CODEX_FLAGS := --trial
+C_PLAYER_FLAGS := --trial --input $(COUT)/undertaking.gbc --output $(COUT)/Undertaking.html
+else
 COUT := build/campaign
+ifeq ($(abspath $(COUT)),$(abspath build/campaign-trial))
+$(error Set TRIAL=1 to build the trial cartridge)
+endif
+endif
 CROM := $(COUT)/undertaking.gbc
 CFLAGS_GAME := -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT)
 CART_BANKS := 64
@@ -13,11 +29,32 @@ C_REACH_PAGES := blocks lines range tutorial tutor_pages exchange waybill itiner
 C_APP := $(C_REACH_PAGES) atlas atlas_plates cityscape cityplates $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h campaign/reach.h campaign/streets.h campaign/rail.h campaign/tenders.h campaign/tutorial.h campaign/album.h
+ifeq ($(TRIAL),1)
+CFLAGS_GAME += $(C_TRIAL_FLAGS)
+C_HEADERS += campaign/trial.h
+$(COUT)/trade.o: campaign/trial/market.inc
+$(COUT)/vault.o: campaign/trial/seams.inc
+$(COUT)/estates.o: campaign/trial/steward.inc
+$(COUT)/journal.o: campaign/trial/journal.inc
+$(COUT)/desk.o: campaign/trial/terms.inc
+endif
 C_BASE := $(patsubst build/obj/%,$(COUT)/obj/%,$(OBJECTS))
 C_OBJECTS := $(filter-out $(COUT)/obj/title.o $(COUT)/obj/title_art.o $(COUT)/obj/book.o,$(C_BASE)) $(COUT)/obj/elevation.o $(COUT)/obj/weather.o $(addprefix $(COUT)/,$(addsuffix .o,story screen $(C_FIRST) $(C_APP) $(C_FOLIOS)))
 C_TRACK := Makefile campaign/campaign.mk
 
-.PHONY: campaign campaign-host campaign-qualify campaign-player
+.PHONY: campaign campaign-host campaign-qualify campaign-player campaign-trial campaign-trial-check
+campaign-trial:
+	$(MAKE) TRIAL=1 campaign-player
+
+campaign-trial-check: campaign-trial
+	$(MAKE) TRIAL=1 build/campaign-trial/layout
+	build/campaign-trial/layout
+	$(NODE) campaign/codex/compiler/verify.mjs build/campaign-trial build/campaign-trial/undertaking.gbc --trial > build/campaign-trial/compiler.json
+	UNDERTAKING_TRIAL=1 "$(REPLAY_PYTHON)" -B campaign/qualify.py --jobs $(CAMPAIGN_JOBS) \
+		campaign chord sprites camera weather industrial portraits score \
+		deep passages tutorial mishap opening playback
+	UNDERTAKING_TRIAL=1 "$(REPLAY_PYTHON)" -B campaign/sprite_test.py build/campaign-trial/control-sprites --rules 0
+
 campaign: model-check $(CROM) $(COUT)/undertaking-volatile.gbc
 
 $(COUT)/undertaking-volatile.gbc: $(CROM) campaign/cartridge.mjs
@@ -114,6 +151,9 @@ $(COUT)/engraving.o: BANK_FLAGS := -Wf-bo41
 CB := campaign/codex
 CB_HEADERS := $(wildcard $(CB)/*/*.h)
 CB_SOURCES := $(wildcard $(CB)/entries/*/*.mjs $(CB)/catalogue/*.mjs $(CB)/compiler/*.mjs $(CB)/pages/*.mjs)
+ifeq ($(TRIAL),1)
+CB_SOURCES += campaign/trial/codex.mjs $(filter-out %_test.inc,$(wildcard campaign/trial/*.inc))
+endif
 CB_GENERATED := $(addprefix $(COUT)/,codex.json codex_audit.h codex_pages.h codex_pages.c $(addsuffix .c,$(addprefix codex_bank,$(C_BOOK_BANKS))))
 ifneq ($(words $(wildcard $(CB_GENERATED))),$(words $(CB_GENERATED)))
 .PHONY: $(COUT)/codex.stamp
@@ -121,7 +161,7 @@ endif
 $(COUT)/codex.stamp: $(CB_SOURCES) $(CB_HEADERS) $(wildcard $(CB)/specimens/*.mjs $(CB)/engraving/*.mjs) $(wildcard house/art/*.mjs campaign/art/*.mjs campaign/mine/*.mjs) \
     src/art_assets.c src/zoom_assets.h campaign/crossing.inc assets/glyphs.txt $(C_CORE) $(C_HEADERS) $(wildcard campaign/*.c) campaign/album.h house/screen.c house/story.c src/ui.c src/hud.c
 	@mkdir -p $(@D)
-	$(NODE) $(CB)/compiler/pack.mjs $(COUT)
+	$(NODE) $(CB)/compiler/pack.mjs $(COUT) $(C_CODEX_FLAGS)
 	@touch $@
 $(CB_GENERATED): $(COUT)/codex.stamp
 	@test -f "$@"
@@ -211,9 +251,14 @@ $(COUT)/test: campaign/campaign_test.c campaign/country_test.c campaign/socket_t
 		campaign/campaign_test.c campaign/country_test.c campaign/socket_test.c $(C_HOST) -o "$@"
 C_PAGES := $(addprefix campaign/,$(addsuffix .c,navigation desk land borough finance conclusion directory primer $(C_REACH_PAGES)))
 $(COUT)/layout: campaign/layout_test.c campaign/conclusion_test.inc campaign/primer_test.inc $(C_HOST) $(C_PAGES) $(C_HEADERS) $(C_TRACK) campaign/album.h campaign/type.h $(COUT)/face.h
-	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT) \
-		campaign/layout_test.c $(C_HOST) $(C_PAGES) -o "$@"
+	$(HOST_CC) -std=c99 -Wall -Wextra -Werror -pedantic -O2 -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT) $(C_LAYOUT_FLAGS) \
+		campaign/layout_test.c $(C_HOST) $(C_PAGES) $(C_LAYOUT_LIBS) -o "$@"
 include campaign/quality.mk
+ifeq ($(TRIAL),1)
+$(COUT)/layout: $(wildcard campaign/trial/*.inc)
+C_LAYOUT_FLAGS := $(C_TRIAL_FLAGS) -fpack-struct=1
+C_LAYOUT_LIBS := $(JOURNAL_LDFLAGS)
+endif
 
 campaign-player: campaign
-	$(NODE) house/pack.mjs --campaign
+	$(NODE) house/pack.mjs --campaign $(C_PLAYER_FLAGS)

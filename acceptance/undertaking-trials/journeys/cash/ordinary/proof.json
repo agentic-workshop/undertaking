@@ -1,0 +1,397 @@
+{
+  "rom_sha256": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+  "symbols_sha256": "952738a6f6864c06e2c141dac7b473511d7f446dd5ef213f9022dd03265ea971",
+  "pyboy_version": "2.9.0",
+  "deed": "133E",
+  "staging": null,
+  "initial": {
+    "seed": 4926,
+    "turn": 155,
+    "cash": 12,
+    "receipts": 2140,
+    "expenses": 2128,
+    "where": 5,
+    "clock": 0,
+    "trial_rules": 31,
+    "ending": 0,
+    "deeds": 125,
+    "ward_faults": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "ward_pending": 0,
+    "pit_pending": 0
+  },
+  "repair_ward": 0,
+  "repair_address": "D3",
+  "all_repair_prices": [
+    13,
+    17,
+    17,
+    15
+  ],
+  "journal": {
+    "file": "cash-stall.sav",
+    "bytes": 8192,
+    "sha256": "bdefd5b67f2355b85d9b852b6a79a835bd3eed75229dfc6ca08f8a0b4b5d9551"
+  },
+  "wait": {
+    "after_shifts": [
+      {
+        "seed": 4926,
+        "turn": 156,
+        "cash": 12,
+        "receipts": 2140,
+        "expenses": 2128,
+        "where": 5,
+        "clock": 0,
+        "trial_rules": 31,
+        "ending": 0,
+        "deeds": 125,
+        "ward_faults": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ward_pending": 0,
+        "pit_pending": 0
+      },
+      {
+        "seed": 4926,
+        "turn": 157,
+        "cash": 12,
+        "receipts": 2140,
+        "expenses": 2128,
+        "where": 5,
+        "clock": 0,
+        "trial_rules": 31,
+        "ending": 0,
+        "deeds": 125,
+        "ward_faults": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ward_pending": 0,
+        "pit_pending": 0
+      }
+    ],
+    "after_repair_order": {
+      "seed": 4926,
+      "turn": 157,
+      "cash": 12,
+      "receipts": 2140,
+      "expenses": 2128,
+      "where": 5,
+      "clock": 0,
+      "trial_rules": 31,
+      "ending": 0,
+      "deeds": 125,
+      "ward_faults": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ward_pending": 0,
+      "pit_pending": 0
+    }
+  },
+  "work": {
+    "after_shifts": [
+      {
+        "seed": 4926,
+        "turn": 156,
+        "cash": 21,
+        "receipts": 2149,
+        "expenses": 2128,
+        "where": 5,
+        "clock": 0,
+        "trial_rules": 31,
+        "ending": 0,
+        "deeds": 125,
+        "ward_faults": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ward_pending": 0,
+        "pit_pending": 0
+      },
+      {
+        "seed": 4926,
+        "turn": 157,
+        "cash": 30,
+        "receipts": 2158,
+        "expenses": 2128,
+        "where": 5,
+        "clock": 0,
+        "trial_rules": 31,
+        "ending": 0,
+        "deeds": 125,
+        "ward_faults": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ward_pending": 0,
+        "pit_pending": 0
+      }
+    ],
+    "after_repair_order": {
+      "seed": 4926,
+      "turn": 157,
+      "cash": 17,
+      "receipts": 2158,
+      "expenses": 2141,
+      "where": 5,
+      "clock": 0,
+      "trial_rules": 31,
+      "ending": 0,
+      "deeds": 125,
+      "ward_faults": [
+        0,
+        5,
+        5,
+        5
+      ],
+      "ward_pending": 0,
+      "pit_pending": 0
+    }
+  },
+  "replays": {
+    "prepare": {
+      "frames": 49549,
+      "hold_frames": 4,
+      "captures": {
+        "repair-at-stall": {
+          "frame": 49328,
+          "sha256": "5099fe9ef58f292135759f7df64060d84514b19c74238b1fb7e97aa361911367",
+          "page": "UPKEEP",
+          "seed": "133E",
+          "turn": 155,
+          "cash": 12,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 155,
+          "size": 2371,
+          "sha256": "b1ce0655397480e2462669de55ea0acc8d578e4e72b0591d582646986928df92",
+          "version": 6
+        }
+      ],
+      "screens": {
+        "repair-at-stall": [
+          "Glassworks",
+          "Shift 155  House $12",
+          "Raid   Severity   5",
+          "Grade 1   Patrols left 0",
+          "Steward authority   0",
+          "Restore service    $13",
+          "Raise grade    $20",
+          "Two patrols    $12",
+          "Appoint a steward",
+          "Run the works",
+          "Latest ledger",
+          "A Choose    B Back    Sel House"
+        ]
+      }
+    },
+    "wait": {
+      "frames": 728,
+      "hold_frames": 4,
+      "captures": {
+        "wait-receipt": {
+          "frame": 542,
+          "sha256": "4f8382f53facf38fc2761781a4f0b88b0b8a21e9685dcc1006ee49b6e4dbb5e7",
+          "page": "SHIFT",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 12,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        },
+        "wait-repair-quote": {
+          "frame": 711,
+          "sha256": "6736fc874c92baf4ccab4dd05d2f3bf79d965a912660037704fe762d70774ae5",
+          "page": "UPKEEP",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 12,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        },
+        "wait-repair-returned": {
+          "frame": 728,
+          "sha256": "6c702aefeea1cc729a304a2ae77492fe60dc00c236ffb8f40f8bbbeb6eb831c9",
+          "page": "BAD",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 12,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 155,
+          "size": 2371,
+          "sha256": "b1ce0655397480e2462669de55ea0acc8d578e4e72b0591d582646986928df92",
+          "version": 6
+        }
+      ],
+      "screens": {
+        "wait-receipt": [
+          "SHIFT   ORDERS",
+          "Shift 157  House $12",
+          "All holdings work each shift.",
+          "A paid job takes one shift.",
+          "House cash change    +$0",
+          "Run one shift",
+          "Run three shifts",
+          "Work the quay   +$9",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "wait-repair-quote": [
+          "Glassworks",
+          "Shift 157  House $12",
+          "Raid   Severity   5",
+          "Grade 1   Patrols left 0",
+          "Steward authority   0",
+          "Restore service    $13",
+          "Raise grade    $20",
+          "Two patrols    $12",
+          "Appoint a steward",
+          "Run the works",
+          "Latest ledger",
+          "A Choose    B Back    Sel House"
+        ],
+        "wait-repair-returned": [
+          "ORDER RETURNED",
+          "Shift 157  House $12",
+          "Short of House funds.",
+          "Work a shift for wages.",
+          "Run the works",
+          "Return",
+          "A Choose    B Return"
+        ]
+      }
+    },
+    "work": {
+      "frames": 754,
+      "hold_frames": 4,
+      "captures": {
+        "work-receipt": {
+          "frame": 574,
+          "sha256": "502a71385006e52cdfb967077359814ee0fe2f103eb6ab89a46f58a006d77879",
+          "page": "SHIFT",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 30,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        },
+        "work-repair-quote": {
+          "frame": 743,
+          "sha256": "4b27dca71e4f2e6b1ccf794faafea617726e8f3af374ddf9042de457b4df0488",
+          "page": "UPKEEP",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 30,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        },
+        "work-repair-cleared": {
+          "frame": 754,
+          "sha256": "0d48aa279af1c016d8f3a17db8fee683e4413a233de4ed54eb3cd20ab09cf31a",
+          "page": "UPKEEP",
+          "seed": "133E",
+          "turn": 157,
+          "cash": 17,
+          "where": 5,
+          "tick": 0,
+          "sold": 25,
+          "due": 53
+        }
+      },
+      "journal_records": [
+        {
+          "number": 0,
+          "turn": 155,
+          "size": 2371,
+          "sha256": "b1ce0655397480e2462669de55ea0acc8d578e4e72b0591d582646986928df92",
+          "version": 6
+        }
+      ],
+      "screens": {
+        "work-receipt": [
+          "SHIFT   ORDERS",
+          "Shift 157  House $30",
+          "All holdings work each shift.",
+          "A paid job takes one shift.",
+          "House cash change    +$9",
+          "Run one shift",
+          "Run three shifts",
+          "Work the quay   +$9",
+          "What's next?",
+          "Left   Trains    Right   Post",
+          "L/R  1/3    A Pick    B Back"
+        ],
+        "work-repair-quote": [
+          "Glassworks",
+          "Shift 157  House $30",
+          "Raid   Severity   5",
+          "Grade 1   Patrols left 0",
+          "Steward authority   0",
+          "Restore service    $13",
+          "Raise grade    $20",
+          "Two patrols    $12",
+          "Appoint a steward",
+          "Run the works",
+          "Latest ledger",
+          "A Choose    B Back    Sel House"
+        ],
+        "work-repair-cleared": [
+          "Glassworks",
+          "Shift 157  House $17",
+          "Open",
+          "Grade 1   Patrols left 0",
+          "Steward authority   0",
+          "Severe trouble can kill.",
+          "Patrols cut risk by three.",
+          "Raise grade    $20",
+          "Two patrols    $12",
+          "Appoint a steward",
+          "Run the works",
+          "Latest ledger",
+          "A Choose    B Back    Sel House"
+        ]
+      }
+    }
+  }
+}
