@@ -1,7 +1,12 @@
 #include "type.h"
 #include "country.h"
 #include "primer.h"
+#ifdef MINE_HOURS
+#include "hours/leaders.h"
+#include "hours/research.h"
+#endif
 
+#ifndef MINE_HOURS
 static uint8_t post(uint8_t o)
 {
     if (R.regent==o) return CITY_COUNCIL;
@@ -103,6 +108,7 @@ static void steward(void)
     option(14,PG_SHIFT,0,"Run the works");
     hint(16,"A transfer vacates old post.");
 }
+#endif
 
 static void titles(void)
 {
@@ -127,6 +133,9 @@ static void titles(void)
     option(16,PG_SHIFT,0,"Run the works");
 }
 
+#ifdef MINE_HOURS
+#include "hours/statements.inc"
+#else
 static void report(void)
 {
     uint8_t id=U.ref,p=id>=DISTRICT ? CITY : id;
@@ -186,14 +195,39 @@ static void report(void)
         option(15,PG_TITLES,0,"All holdings");
     }
 }
+#endif
 
 static const char *const news[]={
+#ifdef MINE_HOURS
+    "-","Lease signed","Fray","Guard held","Fixed","Rigs idle","Dividend","Killed",
+#else
     "-","Lease signed","Fray","Guard held","Fixed","Seam dry","Dividend","Killed",
+#endif
     "Halted","Support","Favour called","Advanced","Repaid","Inspection",
     "Sworn","Awake","Borrowed","Arrears","Town grows","Customs writ","Theft",
-    "East drill","Vote lost","Oath","Research","Elected","Reckoning","Survey",
+#ifdef MINE_HOURS
+    "Pit works",
+#else
+    "East drill",
+#endif
+    "Vote lost","Oath","Research","Elected","Reckoning","Survey",
     "Appointed","Truce","Uprising"
 };
+
+#ifdef MINE_HOURS
+static void dispatch_name(uint8_t y,uint8_t value)
+{
+    if (value&HOURS_ARCHIVED_NAME) {
+        char name[HOURS_NAME_LENGTH];
+        hours_candidate_name(value&127u,name);
+        add(y,name);
+        return;
+    }
+    add(y,person(value));
+}
+#else
+#define dispatch_name(y,value) add(y,person(value))
+#endif
 
 static void letters(void)
 {
@@ -208,13 +242,13 @@ static void letters(void)
         case EV_KILLED: case EV_FIX: case EV_ESCALATE: case EV_GUARD:
         case EV_EMPTY: case EV_LEASE: case EV_SUPPLY: case EV_LOST:
             option(y+1u,PG_REPORT,id,site(id));
-            if (k==EV_KILLED) { add(y+1u,"   "); add(y+1u,person(c->value)); }
+            if (k==EV_KILLED) { add(y+1u,"   "); dispatch_name(y+1u,c->value); }
             else if (c->value && k!=EV_LOST) { add(y+1u,"    "); money(y+1u,c->value); }
             break;
         case EV_FOUND: country_label(y+1u,id); break;
         case EV_OFFICER:
             option(y+1u,PG_POST,id,site(id));
-            if (c->value) { add(y+1u,"   "); add(y+1u,person(c->value)); }
+            if (c->value) { add(y+1u,"   "); dispatch_name(y+1u,c->value); }
             break;
         case EV_WRIT:
             option(y+1u,PG_LOANS,0,c->value ? "Fine   " : "Case dismissed");
@@ -224,7 +258,19 @@ static void letters(void)
             row(y+1u,wards[id]); add(y+1u,"   "); num(y+1u,c->value); break;
         case EV_AUDIT: option(y+1u,PG_NOTE,0,c->value==1 ? "$40 penalty" : "Cleared"); break;
         case EV_WAKE: case EV_PACT: case EV_DARK: row(y+1u,powers[id]); break;
-        case EV_STUDY: row(y+1u,id==1 ? "Coils" : "Seals"); break;
+        case EV_STUDY:
+#ifdef MINE_HOURS
+            if (id<HX_TOTAL && c->value<=HOURS_LEVELS) {
+                char name[12];
+                hours_research_name(id,name);
+                option(y+1u,PG_TECHNIQUE,id,name);
+                add(y+1u,"    Rank ");
+                num(y+1u,c->value);
+                break;
+            }
+#endif
+            row(y+1u,id==1 ? "Coils" : "Seals");
+            break;
         case EV_BOOM: case EV_ELECTION: row(y+1u,"Saint Orra"); break;
         case EV_REPAID: case EV_CREDIT: case EV_BREACH:
             option(y+1u,PG_LOANS,0,id>=DISTRICT ? site(id) : "House debt"); break;
@@ -249,13 +295,20 @@ static void news_card(void)
         row(9,R.research==1 ? "Visit Engine Hall." : "Visit Seal Court.");
     } else if (n==ACT_LEND) {
         gold(8,"You hold the note.");
+#ifdef MINE_HOURS
+        uint8_t left=HRS.last_arg<WARDS ? R.maturity[HRS.last_arg] : 0;
+        caption(9,"Collect in   ",left); add(9,left==1u ? " shift." : " shifts.");
+#else
         row(9,"Four shifts until collection.");
+#endif
     } else if (n==ACT_CREDIT) {
         gold(8,"Your signature is enough.");
         row(9,"House debt    "); money(9,R.debt);
+#ifndef MINE_HOURS
     } else if (n==ACT_LOCAL_BUILD) {
         gold(8,"East gallery opened.");
         row(9,"A second drill is installed.");
+#endif
     } else if (n==ACT_TRADE) {
         gold(8,"No witnesses. So far.");
         caption(9,"Heat   ",R.heat);
@@ -280,10 +333,12 @@ void page_directory(void) MINE_BANKED
     case PG_TITLES: titles(); break;
     case PG_REPORT: report(); break;
     case PG_LETTERS: letters(); break;
+#ifndef MINE_HOURS
     case PG_OFFICERS: roster(); break;
     case PG_OFFICER: interview(); break;
     case PG_WATCH: jobs(); break;
     case PG_POST: steward(); break;
+#endif
     case PG_NEWS: news_card(); break;
     }
 }

@@ -35,7 +35,13 @@ typedef enum {
     SIM_THREAT_NONE,
     SIM_THREAT_FUNGUS,
     SIM_THREAT_VINE,
-    SIM_THREAT_OOZE
+    SIM_THREAT_OOZE,
+#ifdef MINE_HOURS
+    SIM_THREAT_BELL_MITE,
+    SIM_THREAT_FLINTBACK,
+    SIM_THREAT_GIANT_FUNGUS,
+    SIM_THREAT_GIANT_OOZE,
+#endif
 } SimThreat;
 
 typedef enum {

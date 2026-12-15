@@ -213,6 +213,15 @@ uint8_t tutorial_house(void) MINE_BANKED
 {
     if (!R.ready || R.ending) return 0;
     switch (U.page) {
+#ifdef MINE_HOURS
+    case PG_CABINET: return offer(TIP_HOUSE);
+    case PG_PLANS: case PG_CREWS: case PG_SUPPLY: return offer(TIP_WORKS);
+    case PG_CANDIDATES: case PG_OFFICE: return offer(TIP_HIRE);
+    case PG_RISK: case PG_SECURITY: return offer(TIP_UPKEEP);
+    case PG_CASES: return offer(TIP_RANGE);
+    case PG_HOURS_MARKET: return offer(TIP_MARKET);
+    case PG_SCIENCE: return offer(TIP_STUDY);
+#endif
     case PG_INTRO: case PG_DESK: return offer(TIP_HOUSE);
     case PG_WORKS: return offer(TIP_WORKS);
     case PG_SHIFT: return offer(TIP_SHIFT);

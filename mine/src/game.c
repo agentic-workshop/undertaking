@@ -15,6 +15,15 @@
 #include "house.h"
 #endif
 
+/* Calls inside the controller stay near when Hours puts it in bank 127. */
+#ifdef MINE_HOURS
+#define GAME_LOCAL static
+#else
+#define GAME_LOCAL
+#define observe_view game_observe_view
+#define read_late_pad game_detail_late_pad
+#endif
+
 static uint8_t repeat_timer, simulation_timer, observed_serial;
 static uint8_t detail_tick_render_pending, detail_direction_wait, detail_tick_holds;
 static uint8_t detail_allow_late_pad, detail_pending_pad;
@@ -29,7 +38,7 @@ static void observe_word(uint8_t offset, uint16_t value)
     mine_zoom_telemetry[offset + 1u] = (uint8_t)(value >> 8);
 }
 
-void game_observe_view(void)
+GAME_LOCAL void observe_view(void)
 {
     uint8_t serial = mine_view_serial;
     uint8_t scale = MINE_ZOOM_OFFSCREEN;
@@ -72,7 +81,7 @@ void game_observe_view(void)
     mine_frame_settled = 1;
 }
 
-void game_boot(void) {
+void game_boot(void) MINE_GAME_BANKED {
     hal_boot();
     mine_pad_sample = repeat_timer = simulation_timer = observed_serial = 0;
     detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
@@ -84,7 +93,7 @@ void game_boot(void) {
     render_init();
     render_frame();
     hal_enable();
-    game_observe_view();
+    observe_view();
 }
 
 static void show_pan_intent(uint8_t old_x, uint8_t old_y)
@@ -96,7 +105,7 @@ static void show_pan_intent(uint8_t old_x, uint8_t old_y)
     hal_zoom_pan_intent(old_x * 8u, old_y * 8u, dx, dy);
 }
 
-uint8_t game_detail_late_pad(void)
+GAME_LOCAL uint8_t read_late_pad(void)
 {
     if (!detail_allow_late_pad || mine_view_pending ||
         ui.mode != MINE_MODE_ACTIVE || ui.interaction != MINE_INTERACTION_FIELD)
@@ -121,13 +130,13 @@ uint8_t game_detail_late_pad(void)
     return 1u;
 }
 
-void game_frame(void) {
+void game_frame(void) MINE_GAME_BANKED {
     uint8_t pad, pressed, direction, redraw = detail_tick_render_pending;
     uint8_t prior_session = ui.session;
     uint8_t was_paused = ui_paused();
     hal_vsync();
     /* Publish the new latch before input or the next simulation tick. */
-    if (!detail_tick_render_pending && !mine_frame_settled && !mine_view_pending) game_observe_view();
+    if (!detail_tick_render_pending && !mine_frame_settled && !mine_view_pending) observe_view();
     /* Idle polling leaves the previous observation valid. Invalidate it
      * immediately before changing any state that a frame reader can see. */
     if (mine_zoom_request.scale == MINE_ZOOM_3X) {
@@ -138,6 +147,10 @@ void game_frame(void) {
             detail_allow_late_pad = detail_direction_wait = detail_tick_holds = 0u;
         }
     }
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    uint8_t previous_pad = mine_pad_sample;
+    previous_pad &= hal_overview_hold_mask();
+#endif
     pad = hal_pad();
     if (detail_pending_pad) {
         /* Consume the recorded edge first while retaining a later press. */
@@ -145,7 +158,9 @@ void game_frame(void) {
         detail_pending_pad = pad & (uint8_t)~recorded ? pad : 0u;
         pad = recorded;
     }
+#if !defined(MINE_HOURS) || defined(MINE_HOST)
     uint8_t previous_pad = mine_pad_sample;
+#endif
 #ifdef MINE_CAMPAIGN
     if ((pad & LENS_KEYS) && ui.mode < MINE_MODE_CODEX) {
         pad = lens_buttons(pad, previous_pad);
@@ -176,13 +191,16 @@ void game_frame(void) {
 #ifdef MINE_CAMPAIGN
         visit_house:
 #endif
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+            hal_watch_overview_hold(0u);
+#endif
             house_play();
             simulation_timer = 0;
             detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
             detail_allow_late_pad = detail_pending_pad = 0u;
             mine_pad_sample = hal_pad();
             repeat_timer = 14u;
-            game_observe_view();
+            observe_view();
             return;
         }
 #endif
@@ -194,6 +212,12 @@ void game_frame(void) {
         }
         redraw = 1;
     }
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    if (direction && mine_zoom_request.scale == MINE_ZOOM_1X && !mine_zoom_switching &&
+        ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD) {
+        hal_watch_overview_hold(direction);
+    }
+#endif
     if (ui.session != prior_session) {
         simulation_timer = 0;
         detail_tick_render_pending = detail_direction_wait = detail_tick_holds = 0u;
@@ -212,7 +236,7 @@ void game_frame(void) {
             render_set_ambient_time(simulation_timer);
             render_frame();
             detail_tick_render_pending = 0u;
-            if (!mine_frame_settled) game_observe_view();
+            if (!mine_frame_settled) observe_view();
             return;
         }
         uint8_t defer_view = !redraw && !pad && mine_frame_settled && !mine_view_pending &&
@@ -228,7 +252,7 @@ void game_frame(void) {
 #endif
         if (defer_view) {
             detail_allow_late_pad = 1u;
-            if (!game_detail_late_pad()) {
+            if (!read_late_pad()) {
                 detail_tick_render_pending = 1u;
                 return;
             }
@@ -250,9 +274,21 @@ void game_frame(void) {
         title_render(0u);
 #endif
     } else if (!ui_paused()) {
-        if (!mine_frame_settled) game_observe_view();
+        if (!mine_frame_settled) observe_view();
         render_ambient(simulation_timer);
         return;
     }
-    if (!mine_frame_settled) game_observe_view();
+    if (!mine_frame_settled) observe_view();
 }
+
+#ifdef MINE_HOURS
+void game_observe_view(void) MINE_GAME_BANKED
+{
+    observe_view();
+}
+
+uint8_t game_detail_late_pad(void) MINE_GAME_BANKED
+{
+    return read_late_pad();
+}
+#endif

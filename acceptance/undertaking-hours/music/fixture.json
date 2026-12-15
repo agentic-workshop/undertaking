@@ -1,0 +1,353 @@
+{
+  "edition": "House of Hours, isolated native APU fixture",
+  "pyboy": "2.9.0",
+  "sample_rate": 48000,
+  "rom_sha256": "21a930000e9d5dd9122aa839180f86254a1f1cc85b18b1862607943ff813296c",
+  "link": {
+    "bank": 120,
+    "bank_bytes": 7521,
+    "fixed_wram_bytes": 3,
+    "legacy_reference": "3902f10043fa7409f666064af6b754d1652be435",
+    "legacy_objects_byte_equal": {
+      "v5": "428b0479e8a00128ecafb49e00cb5b821e18284f3bc9222667b03401eb4f66bd",
+      "v6": "428b0479e8a00128ecafb49e00cb5b821e18284f3bc9222667b03401eb4f66bd"
+    },
+    "commands": [
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -DMINE_TRIAL -DMINE_HOURS -DFIXTURE_SCORE -Wf-bo120 -c -o music.o ./acceptance/undertaking-hours/music/fixture.c",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -DMINE_TRIAL -DMINE_HOURS -c -o driver.o ./acceptance/undertaking-hours/music/fixture.c",
+      "'lcc' -Wl-m -Wl-j -Wm-yC -Wm-ynHOURSAUDIO -Wm-yt0x1B -Wm-yo128 -Wm-ya1 -o hours-audio.gbc driver.o music.o",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -DMINE_TRIAL -DMINE_HOURS -Wf-bo120 -c -o score.o ./mine/campaign/score.c",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -Wf-bo4 -c -o v5-prior.o /private/tmp/house-hours-score/prior/score.c",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -Wf-bo4 -c -o v5-current.o ./mine/campaign/score.c",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -DMINE_TRIAL -Wf-bo4 -c -o v6-prior.o /private/tmp/house-hours-score/prior/score.c",
+      "'lcc' -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -I./mine/src -I./mine/campaign -I./mine/house -DMINE_TRIAL -Wf-bo4 -c -o v6-current.o ./mine/campaign/score.c"
+    ]
+  },
+  "excerpts": {
+    "house": {
+      "start_seconds": 0,
+      "frames": 390,
+      "samples": 313423,
+      "peak": 16,
+      "ac_rms": 2.375,
+      "pcm_sha256": "8d9b11f07e3d03392f9b5a1b6a647e6c1615bee6238a2c943129a82c3f3b2f6a",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "municipal": {
+      "start_seconds": 6.78,
+      "frames": 260,
+      "samples": 208949,
+      "peak": 17,
+      "ac_rms": 2.774,
+      "pcm_sha256": "84bdcc9787ce80c5e1636773b0268b92ab52becc3bed1938d76d6e6e405b1f99",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "workshops": {
+      "start_seconds": 11.383,
+      "frames": 260,
+      "samples": 208949,
+      "peak": 17,
+      "ac_rms": 2.774,
+      "pcm_sha256": "7bcb97725d2a34fd5ce9332f983a8e1b8513875c88d8e34a396f93d1f08922ad",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "metropolis": {
+      "start_seconds": 15.986,
+      "frames": 260,
+      "samples": 208949,
+      "peak": 16,
+      "ac_rms": 2.948,
+      "pcm_sha256": "3183da4aee80697d77bcaa2e78a2b285018cf1923026d2b9a7ea3ca9ef4e1d64",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "casebook": {
+      "start_seconds": 20.589,
+      "frames": 390,
+      "samples": 313423,
+      "peak": 13,
+      "ac_rms": 1.978,
+      "pcm_sha256": "9e6604af605aa0a148ed09235b3878d8795d87f1c6a926161f57a4fa9ce50368",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "bell": {
+      "start_seconds": 27.369,
+      "frames": 390,
+      "samples": 313423,
+      "peak": 18,
+      "ac_rms": 2.4,
+      "pcm_sha256": "f1f8e40cdcb38bcc9c9202406bb21a25b587c7075adf2796f2b4a5c97ff20054",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "stag": {
+      "start_seconds": 34.148,
+      "frames": 390,
+      "samples": 313423,
+      "peak": 18,
+      "ac_rms": 2.913,
+      "pcm_sha256": "a14dfaa42dff9544bbd36a41a01771d751c0a9c1bfdb96d451980d52830a7e97",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "moth": {
+      "start_seconds": 40.928,
+      "frames": 390,
+      "samples": 313423,
+      "peak": 10,
+      "ac_rms": 1.377,
+      "pcm_sha256": "d86ffdafd19d71f7dcd0cdc7afa9ef5daa6823022177ca66b037f4d4612bcd9a",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "shaft": {
+      "start_seconds": 47.708,
+      "frames": 270,
+      "samples": 216985,
+      "peak": 12,
+      "ac_rms": 1.194,
+      "pcm_sha256": "4e0272aabe32c5050fc569805f789800450429e540af606a8716d8636e708f6e",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "gallery": {
+      "start_seconds": 52.478,
+      "frames": 270,
+      "samples": 216985,
+      "peak": 16,
+      "ac_rms": 2.233,
+      "pcm_sha256": "adbc9af44100ff10e3df25eb3bce966fd82e42a2c290b4ea12254a485e934472",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "breach": {
+      "start_seconds": 57.249,
+      "frames": 270,
+      "samples": 216985,
+      "peak": 16,
+      "ac_rms": 2.417,
+      "pcm_sha256": "392aa7ea36be6226c16115b2285ee6e512fa379d17577c8143e5a05b85c1b15b",
+      "channels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "transitions": {
+    "city": {
+      "step_at_growth": 1,
+      "frames_until_next_step": 7,
+      "wait_frames_before_growth": 7
+    },
+    "field": {
+      "simulation_ticks_apart": 15,
+      "stable_part": 4,
+      "step_before_descent": 1,
+      "step_after_descent": 5,
+      "surface_wave_level": 96,
+      "gallery_wave_level": 64,
+      "resumed_after_breach": true,
+      "revealed_part_in_field": 17
+    },
+    "powered_off_frames": 383,
+    "sound_on": {
+      "frames": 140,
+      "samples": 112511,
+      "peak": 17,
+      "ac_rms": 2.605,
+      "pcm_sha256": "747adf5b47a04bdfeaf761909d656ffb18da4ea9bb57ea0bfe191d51e632c596",
+      "channels": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "reveals": {
+    "unrevealed_shrine": "32669aa3643068107414ab79a964ac5c2e0f837c323817e38bcdfdb5ca0d27a5",
+    "revealed_power_matches_public_case": [
+      {
+        "part": 15,
+        "awakening": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 18,
+          "ac_rms": 2.453,
+          "pcm_sha256": "28d407b08134b7314e28207d3d18e46e3e6516a65676d75ba77ddba4a1851a0c",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "public_case": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 18,
+          "ac_rms": 2.452,
+          "pcm_sha256": "add148176ec8ff5ad1a0fb5636faa428f668ba4f3a9791c4f8078264411ec17b",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "part": 16,
+        "awakening": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 18,
+          "ac_rms": 2.888,
+          "pcm_sha256": "6e245f897ce5e056f5080ac0b24b42a72368474b5f2ea0a9c668fe5a5fdfbf56",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "public_case": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 18,
+          "ac_rms": 2.875,
+          "pcm_sha256": "4643625e1f9568137d4903ad0206da6347d0879dd381bbd03bb706febe76fe42",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "part": 17,
+        "awakening": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 10,
+          "ac_rms": 1.38,
+          "pcm_sha256": "c888b45babd534da527f25ceaafb91c9c68ffdf55f53d9b8113d30c2b8b2f050",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "public_case": {
+          "frames": 350,
+          "samples": 281277,
+          "peak": 10,
+          "ac_rms": 1.405,
+          "pcm_sha256": "cf5c4080deeac61256cb99ca3f33ea91bb3a1d165db3f51b4d46520d131abd93",
+          "channels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    ]
+  },
+  "receipts": {
+    "signed": {
+      "frames": 24,
+      "samples": 19287,
+      "peak": 17,
+      "ac_rms": 3.123,
+      "pcm_sha256": "ca5b7627df1cb1dcc727422fe1d2f6b49df611f231baa3e66c8771630413b471",
+      "channels": [
+        1,
+        2,
+        3
+      ]
+    },
+    "refused": {
+      "frames": 24,
+      "samples": 19287,
+      "peak": 17,
+      "ac_rms": 3.146,
+      "pcm_sha256": "a66507cbd32883ffbbb241e66a933ea6cb737d3d503656ac6f7824ea39f5f27c",
+      "channels": [
+        1,
+        2,
+        3
+      ]
+    },
+    "cursor_preserves_signed_receipt": true,
+    "signed_pulse_envelopes": [
+      66,
+      67
+    ]
+  },
+  "endings": {
+    "sealed": {
+      "peak": 16,
+      "silent_tail_frames": 120
+    },
+    "usurped": {
+      "peak": 16,
+      "silent_tail_frames": 120
+    },
+    "ascended": {
+      "peak": 16,
+      "silent_tail_frames": 120
+    },
+    "devoured": {
+      "peak": 16,
+      "silent_tail_frames": 120
+    }
+  }
+}

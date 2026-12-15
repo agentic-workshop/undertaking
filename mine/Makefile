@@ -124,6 +124,6 @@ ifneq ($(filter house%,$(MAKECMDGOALS)),)
 include house/house.mk
 endif
 
-ifneq ($(filter campaign% codex% build/campaign/% build/campaign-trial/%,$(MAKECMDGOALS)),)
+ifneq ($(filter campaign% codex% build/campaign/% build/campaign-trial/% build/campaign-hours/%,$(MAKECMDGOALS)),)
 include campaign/campaign.mk
 endif

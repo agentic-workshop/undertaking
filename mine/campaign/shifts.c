@@ -3,6 +3,14 @@
 #include "streets.h"
 #include "reach.h"
 #include "tenders.h"
+#ifdef MINE_HOURS
+#include "hours/risk.h"
+#include "hours/workers.h"
+#include "hours/fuel.h"
+#include "hours/talents.h"
+#include "hours/security.h"
+#include "hours/leaders.h"
+#endif
 
 /* Each shift contracts a crew for one run along every equipped route.
  * Stock comes out of the exact cells used by the field simulation. Cargo
@@ -17,10 +25,28 @@ static uint8_t defended(uint8_t id)
     if (id>=PITS) return R.site[id].rank>1u;
     const SimState *s=engine(id);
     uint8_t n=s->lift.max_hp>20;
+#ifdef MINE_HOURS
+    /* Armour is passive. The watch needs paid staff and steam when
+     * the incident starts, before this shift's production can help. */
+    uint8_t pay=hours_crew_pay(id);
+    if (!pay || s->debt || s->cash<pay) return n;
+    uint8_t steam=0;
+#endif
     for (uint8_t i=0;i<s->machine_count;++i) {
         uint8_t kind=s->machines[i].kind;
-        if (s->machines[i].hp && (kind==B_TURRET || kind==B_ARC)) ++n;
+#ifdef MINE_HOURS
+        if (kind==B_BOILER && s->machines[i].hp &&
+            (s->machines[i].timer || HRS.crew[id].bunker)) steam=1;
+#endif
+        if (s->machines[i].hp && (kind==B_TURRET || kind==B_ARC)
+#ifdef MINE_HOURS
+            && hours_staffed(id,i)
+#endif
+        ) ++n;
     }
+#ifdef MINE_HOURS
+    if (!steam) return s->lift.max_hp>20;
+#endif
     return n;
 }
 
@@ -30,7 +56,11 @@ static void disable(uint8_t id,uint8_t kind)
     SimState *s=engine(id);
     if (kind==RAID) {
         for (uint8_t i=0;i<s->machine_count;++i) {
-            if (s->machines[i].kind==B_BOILER) {
+            if (s->machines[i].kind==B_BOILER
+#ifdef MINE_HOURS
+                && s->machines[i].hp
+#endif
+            ) {
                 s->machines[i].hp=0;
                 return;
             }
@@ -54,6 +84,14 @@ void campaign_incident(uint8_t id) MINE_BANKED
     if (h->timer) --h->timer;
     if (h->timer) return;
     h->timer=7u+campaign_random(7)+h->rank;
+#ifdef MINE_HOURS
+    uint8_t risk=hours_incident(id,defended(id));
+    if (risk==HOURS_QUIET) return;
+    if (!risk) {
+        hours_risk_dispatch(id,EV_GUARD,0);
+        return;
+    }
+#else
     uint8_t risk=2u+campaign_random(5)+(R.agitation>=70u);
     uint8_t guard=defended(id)+(h->rank>>1);
     if (h->patrol) {
@@ -66,6 +104,7 @@ void campaign_incident(uint8_t id) MINE_BANKED
         return;
     }
     risk-=guard;
+#endif
     h->strength=risk;
     uint8_t fee=3u+2u*risk;
     if (h->officer && campaign_grade(id)>=risk) {
@@ -84,14 +123,29 @@ void campaign_incident(uint8_t id) MINE_BANKED
         if (can_pay) {
             h->cost+=fee;
             h->spent=campaign_total(h->spent,fee);
+#ifdef MINE_HOURS
+            /* Credit the person who did the work. A delayed report can
+             * be merged with a newer report signed by their successor. */
+            Officer *officer=&R.officer[h->officer-1u];
+            if (officer->victories<255u) ++officer->victories;
+            hours_leader_service(h->officer-1u,id,6u);
+            hours_risk_dispatch(id,EV_FIX,fee);
+#else
             campaign_dispatch(id,EV_FIX,fee);
+#endif
             return;
         }
     }
     h->since=0;
+#ifdef MINE_HOURS
+    h->fault=hours_risk_fault(id);
+    disable(id,h->fault);
+    hours_risk_dispatch(id,EV_ESCALATE,fee);
+#else
     h->fault=id<PITS ? (campaign_random(2) ? RAID : BELT) : id<DISTRICT ? STRIKE : RUIN;
     disable(id,h->fault);
     campaign_dispatch(id,EV_ESCALATE,fee);
+#endif
 }
 
 /* Surface service matters to the remote crew too. A player who fixes the
@@ -137,6 +191,9 @@ void campaign_credit(uint8_t id) MINE_BANKED
     }
 }
 
+#ifdef MINE_HOURS
+#include "hours/shift.inc"
+#else
 static void gang(uint8_t id)
 {
     Holding *h=&R.site[id];
@@ -215,10 +272,15 @@ static void gang(uint8_t id)
     s->cash=till>65535u ? 65535u : (uint16_t)till;
 }
 
+#endif
+
 static void supporting(uint8_t id)
 {
     Holding *h=&R.site[id];
     uint8_t rent=h->rank+1u;
+#ifdef MINE_HOURS
+    rent+=hours_gear_rent(id);
+#endif
     if (id==DEPOT_YARD) rent+=campaign_count(N_PITS);
     if (id>=DISTRICT) rent+=R.votes[id-DISTRICT]>1u;
     h->units=0;
@@ -256,9 +318,14 @@ void campaign_industry(void) MINE_BANKED
 uint8_t campaign_next(void) MINE_BANKED
 {
     if (!R.ready || R.ending) return CLOSED;
+#ifdef MINE_HOURS
+    if (!R.looking && !R.route) hours_buy_coal();
+#endif
     ++R.turn;
     tender_bell();
-#ifdef MINE_TRIAL
+#ifdef MINE_HOURS
+    if (!R.looking) hours_plans();
+#elif defined(MINE_TRIAL)
     if (TRIAL_ON(T_STEWARD) && !R.looking) trial_stewards();
 #endif
     campaign_industry();
@@ -267,6 +334,9 @@ uint8_t campaign_next(void) MINE_BANKED
     campaign_politics();
     campaign_market();
     street_shift();
+#ifdef MINE_HOURS
+    hours_shift();
+#endif
     for (uint8_t i=DISTRICT;i<TITLES;++i) campaign_report(i,0);
     campaign_reckoning();
     return OKAY;

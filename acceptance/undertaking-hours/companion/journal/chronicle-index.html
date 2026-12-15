@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="rom-sha256" content="CHRONICLE_ROM">
+<title>Undertaking · Playtest journal</title>
+<style>CHRONICLE_CSS</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path d="m18 2 16 16-16 16L2 18z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8h4v5h3v3h3v8h-3v3H13v-3h-3v-8h3v-3h3z" fill="currentColor"/><path d="M13 17h10v4h-2v-2h-6v2h-2zM16 24h4" fill="#281c28"/></svg>
+  <div><b>UNDERTAKING</b><span>Playtest journal</span></div></div>
+  <nav class="modes" aria-label="Explore">
+    <button data-mode="journey">Journeys <span>100</span></button>
+    <button data-mode="choice">Decisions <span>11</span></button>
+    <button data-mode="feature">Features <span>69</span></button>
+  </nav>
+  <button class="about" data-action="about" aria-label="How to play"><span class="info">i</span> <span>How to play</span></button>
+</header>
+<div class="layout">
+  <aside aria-label="Journal index" id="index">
+    <div class="filter">
+      <button class="closeIndex" data-action="closelist">← Return to page</button>
+      <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.2" cy="10.2" r="6.7"/><path d="m15.5 15.4 5 5"/></svg><input type="search" id="find" autocomplete="off" placeholder="Search journeys" aria-label="Search the index"></label>
+      <div class="facets"><select id="group" aria-label="Filter section"></select><small id="count" aria-live="polite"></small></div>
+    </div>
+    <div id="list" role="navigation" aria-label="Journal pages"></div>
+  </aside>
+  <main id="reading">
+    <div class="tools">
+      <button data-action="back" id="back">← Back</button>
+      <button data-action="index" aria-controls="index" class="mobileIndex">Index</button>
+      <span class="folio" id="folio"></span>
+      <div class="jump"><button title="Previous entry" aria-label="Previous entry" data-action="prev">‹</button><button title="Next entry" aria-label="Next entry" data-action="next">›</button></div>
+    </div>
+    <article id="page" tabindex="-1"></article>
+    <footer><span>House of Hours  /  Deed 51A7</span><span>ROM 86c5c497  ·  Emulator playtest</span></footer>
+  </main>
+</div>
+<dialog id="session"><form method="dialog"><div><h2 id="sessionTitle" tabindex="-1"></h2><div class="sessionTip">Press <b>Z</b> on the title, then choose <b>Resume the House</b>. Save and export before closing to keep your branch.</div></div><button aria-label="Close visit">Close visit</button></form><div id="game"></div></dialog>
+<dialog id="guide"><form method="dialog"><h2>The playtest journal</h2><button>Close</button></form><div id="story"></div></dialog>
+<script type="application/json" id="content">CHRONICLE_DATA</script>
+<script type="application/json" id="pictures">CHRONICLE_IMAGES</script>
+<script type="application/json" id="books">CHRONICLE_BOOKS</script>
+<script type="application/json" id="player">CHRONICLE_PLAYER</script>
+<script>CHRONICLE_JS</script>
+</body></html>

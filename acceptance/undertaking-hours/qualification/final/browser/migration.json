@@ -1,0 +1,109 @@
+{
+  "verdict": "pass",
+  "assets": {
+    "battery_sha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3",
+    "volatile_sha256": "653f9fe5b3618817cbba936c2ec54068d63898909315633196636a5ba9743f96",
+    "html_sha256": "71b56932f1b325ea6c86606481a3f803f3f51d53dfed38e6a92b1b9e6424fc2a"
+  },
+  "browser_report_sha256": "4f4fc566e994f1973b38aba4218621869973594c899ef71b3fcf04bd3fe97a5e",
+  "chromium": "151.0.7922.34",
+  "checked_lcd_captures": 20,
+  "preserved_browser_keys": [
+    "undertaking.journal.4",
+    "undertaking.journal.5",
+    "undertaking.trials.journal.6"
+  ],
+  "imports": [
+    {
+      "source": "acceptance/undertaking-hours/player/source-v4.sav",
+      "input_sha256": "5981a85dc9f6ee15f3e564079f53cf26ee40d191d50ecee38eb638eb560d13c5",
+      "original_slots": 1,
+      "original_record": {
+        "start": 0,
+        "version": 4,
+        "turn": 10,
+        "sequence": 1,
+        "record_sha256": "e3846e100405a3891a626f6240bd0af0007f7b248f33c5e5e79f96ad005a3e47"
+      },
+      "signed_record": {
+        "start": 4096,
+        "version": 7,
+        "turn": 10,
+        "sequence": 2,
+        "record_sha256": "c52e1d272c4666f3e96d87e934e2cc8fc92a3575b00f865421f093d46d9e8be4"
+      }
+    },
+    {
+      "source": "acceptance/undertaking-trials/journeys/exchange/source-v5.sav",
+      "input_sha256": "62fa8ca03198ed703634886fa036bfd8f0dee90b65be812d39081d98a3d9b26a",
+      "original_slots": 2,
+      "original_record": {
+        "start": 4096,
+        "version": 5,
+        "turn": 22,
+        "sequence": 2,
+        "record_sha256": "aa8b8c423b49254f795aaf794de0c6756ffcf75fbb92f8a9adba01ad58021402"
+      },
+      "signed_record": {
+        "start": 0,
+        "version": 7,
+        "turn": 22,
+        "sequence": 3,
+        "record_sha256": "83b30efbd789c6c8bf6479a0a4d176ba189c555810b98a54dfc08f1f0979d0a7"
+      }
+    },
+    {
+      "source": "acceptance/undertaking-trials/journeys/exchange/all-v6.sav",
+      "input_sha256": "03e8c8cc7ec28b1196bdd646743ea6a7fb213959df740fb0db25e57204f8a1a8",
+      "original_slots": 2,
+      "original_record": {
+        "start": 4096,
+        "version": 6,
+        "turn": 22,
+        "sequence": 4,
+        "record_sha256": "124cdb7e2bfffef86eb89272d74d864a94e6374663e3f520261784cb66ca70db"
+      },
+      "signed_record": {
+        "start": 0,
+        "version": 7,
+        "turn": 22,
+        "sequence": 5,
+        "record_sha256": "0ef32f8c529bf45ef0b800a93f75e0b6cedd1fc7c5399dcea48903e55d20aa43"
+      }
+    }
+  ],
+  "native_semantic_rejection": {
+    "field": "Hours.quarter",
+    "malformed_turn": 23,
+    "recovered_turn": 22,
+    "correct_crc": true,
+    "rejected_in_isolation": true,
+    "image_unchanged": true
+  },
+  "reports": {
+    "host": [
+      "PASS v4 shift 24 import, exact mine state, v7 write and legacy fallback",
+      "PASS v5 shift 24 import, exact mine state, v7 write and legacy fallback",
+      "PASS v6 shift 31 import, exact mine state, v7 write and legacy fallback",
+      "PASS v6 shift 147 import, exact mine state, v7 write and legacy fallback",
+      "PASS v6 shift 31 import, exact mine state, v7 write and legacy fallback",
+      "PASS exact 4061-byte v7 payload, 72 machines, 12 officers, cases, plans and crews",
+      "PASS 4072 torn prefixes, corrupt data and malformed replacement isolation",
+      "PASS 6143-byte temporary bookmark with all claims and no SRAM writes"
+    ],
+    "native": [
+      "PASS native v4 shift 24 cold import and v7 resume",
+      "PASS native v5 shift 24 cold import and v7 resume",
+      "PASS native v6 shift 31 cold import and v7 resume",
+      "PASS native v6 shift 147 cold import and v7 resume",
+      "PASS native full v7 cold resume, 4,061-byte commit, previous slot and CRC fallback",
+      "PASS native 6,143-byte bookmark across two WRAM banks and power-cycle loss"
+    ],
+    "identity": {
+      "signed_seats": 12,
+      "archived_candidate_id": 47,
+      "saved_again": true,
+      "cold_restored": true
+    }
+  }
+}

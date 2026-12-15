@@ -1,0 +1,222 @@
+[
+  {
+    "parent": "market-visit",
+    "title": "Sell locally or book the Express?",
+    "intro": "The line to White Stair is open. The House has three panes of Glass, $32 and a four-shift offer from Eberl.",
+    "a": {
+      "stage": "market-express",
+      "frame": "freight-receipt",
+      "label": "Send by express",
+      "outcome": "Two panes bring in $35 after the $3 fee. Freight adds $2 to demand. Eberl standing rises to 51. A separate $1 receipt brings the balance to $68.",
+      "meet": "freight-quote"
+    },
+    "b": {
+      "stage": "market-exchange",
+      "frame": "local-receipt",
+      "label": "Sell at the counter",
+      "outcome": "Two panes bring in $28. The purse rises from $32 to $60 at signature. Freight demand stays at zero.",
+      "meet": "local-offer"
+    },
+    "note": "The Express costs one shift and spends the family seal. The sale takes a quarter shift. The sale replay then spends another shift to observe prices."
+  },
+  {
+    "parent": "petition",
+    "title": "Whose bread will the House secure?",
+    "intro": "A widow holds company scrip. The case offers a public wage demand or a private guarantee for the bakehouse.",
+    "a": {
+      "stage": "public",
+      "frame": "stage-18-3",
+      "label": "Demand wages in coin",
+      "outcome": "Pay $5. Pit Union standing rises from 66 to 73, while Eberl falls from 50 to 46. The widow can buy bread in her own name.",
+      "meet": "stage-18-3"
+    },
+    "b": {
+      "stage": "private",
+      "frame": "stage-18-4",
+      "label": "Guarantee the bakehouse",
+      "outcome": "Pay $3. Eberl rises from 50 to 56 and the Pit Union falls from 66 to 63. The baker returns the boots. On Friday he sets a new price.",
+      "meet": "stage-18-4"
+    },
+    "note": "Both verdicts award Aster’s Blue Tally. At Inkwell, the first decision changes Nella’s testimony and the price of her appeal."
+  },
+  {
+    "parent": "public-evidence",
+    "title": "Should Nella serve her sentence?",
+    "intro": "After the public wage verdict, the House hears Nella's appeal at Inkwell Gaol.",
+    "a": {
+      "stage": "public-commute",
+      "frame": "sentence",
+      "label": "Commute her sentence",
+      "outcome": "Pay $4 and receive 1 Tonic. Pit Union gains 6 and the Bank loses 4. Nella works the ovens and the widow keeps her slips.",
+      "meet": "quote-commute"
+    },
+    "b": {
+      "stage": "public-uphold",
+      "frame": "sentence",
+      "label": "Uphold her sentence",
+      "outcome": "Pay $6 and receive 2 Glass. The Bank gains 6 and Pit Union loses 4. Nella serves her term and the Bank locks up the slips.",
+      "meet": "quote-uphold"
+    },
+    "note": "Both orders leave the first verdict standing. A different initial wage verdict changes the appeal fees and the story."
+  },
+  {
+    "parent": "civic-weight",
+    "title": "Hear the witnesses or take the bond?",
+    "intro": "The safety case can bring lost names before the owners or buy timber while the false roll remains.",
+    "a": {
+      "stage": "civic-hearing",
+      "frame": "case-23-3-terms",
+      "label": "Open the safety hearing",
+      "outcome": "Pay $5. Pit Union rises from 74 to 84 and Falk falls from 63 to 56. Owners pay for new props after the names are read.",
+      "meet": "case-23-3-terms"
+    },
+    "b": {
+      "stage": "civic-bond",
+      "frame": "case-23-4-terms",
+      "label": "Take the repair bond",
+      "outcome": "Pay $6. Falk rises from 63 to 70 and Pit Union falls from 74 to 68. New props hold, but the false names stay on the roll.",
+      "meet": "case-23-4-terms"
+    },
+    "note": "Both verdicts award Shaw’s Brass Weight. The two branches later choose different appeal rulings. Compare their standing at signature."
+  },
+  {
+    "parent": "bell-chapel",
+    "title": "Will six more shifts save the ascent?",
+    "intro": "At Ash Chapel, the crisis has 4 shifts left and the Still Clock is available.",
+    "a": {
+      "stage": "bell-clock",
+      "frame": "six-shifts-credited",
+      "label": "Let the clock strike",
+      "outcome": "The clock adds 6 crisis shifts, raising the countdown from 4 to 10. The House keeps the clock, but its privilege is spent.",
+      "meet": "six-shifts-quoted"
+    },
+    "b": {
+      "stage": "bell-clockless",
+      "frame": "warden-road",
+      "label": "Climb without the clock",
+      "outcome": "The road spends two shifts. The trial consumes the last two. With resolve still in hand, the owner takes the Empty Chair at shift 150.",
+      "meet": "warden-road"
+    },
+    "note": "Using the clock costs a quarter shift. The owner saves again before climbing. Follow the next journey from that book to see the Warden win with six shifts left."
+  },
+  {
+    "parent": "stag-bond",
+    "title": "Who may cross the Stag's road?",
+    "intro": "The House can turn a disputed road into a right of passage or buy a winter lane for the herd.",
+    "a": {
+      "stage": "stag-public",
+      "frame": "case-11-3-terms",
+      "label": "Record a right to pass",
+      "outcome": "Pay $10 and 1 Seal. Pit Union rises from 90 to 99 and the Bank falls from 50 to 42. The Passing Ring grants 3 resolve.",
+      "meet": "case-11-3-terms"
+    },
+    "b": {
+      "stage": "stag-private",
+      "frame": "case-11-4-terms",
+      "label": "Buy a winter truce",
+      "outcome": "Pay $9 and 1 Seal. The Bank rises from 50 to 58 and Pit Union falls from 90 to 83. The Passing Ring grants 2 resolve.",
+      "meet": "case-11-4-terms"
+    },
+    "note": "Both verdicts award the Passing Ring. Its resolve applies when the related rite begins."
+  },
+  {
+    "parent": "moth-evidence",
+    "title": "Where should Ada's face live?",
+    "intro": "Ada's case asks whether to keep her whole in one body or assign her face to the mill's workers.",
+    "a": {
+      "stage": "moth-own-lamp",
+      "frame": "case-17-3-terms",
+      "label": "Give Ada her own lamp",
+      "outcome": "Pay $6 and 1 Glass. Ash Chapel rises from 62 to 69 and Cinder Club falls from 46 to 41. Her Pearl Locket grants 3 resolve.",
+      "meet": "case-17-3-terms"
+    },
+    "b": {
+      "stage": "moth-mill",
+      "frame": "case-17-4-terms",
+      "label": "Assign her face to the mill",
+      "outcome": "Pay $6 and 1 Seal. Cinder Club rises from 46 to 54 and Ash Chapel falls from 62 to 57. Her Pearl Locket grants 2 resolve.",
+      "meet": "case-17-4-terms"
+    },
+    "note": "The mill journey advances a shift before signing, so its cash at the verdict includes intervening income. Both verdicts award the locket."
+  },
+  {
+    "parent": "public-office",
+    "title": "Shutters for all or a lamp on patrol?",
+    "intro": "At shift 16, the House has $39 and an officer who can pursue either political reform or tactical study.",
+    "a": {
+      "stage": "articles",
+      "frame": "first-ratification",
+      "label": "Ratify the Foundry Article",
+      "outcome": "The Foundry Article costs $10. Pit Union gains five standing and the Bank loses four. With two sponsors, Darkness falls from 16 to 9 in 64.",
+      "meet": "preview"
+    },
+    "b": {
+      "stage": "lamplight",
+      "frame": "in-service",
+      "label": "Study and fit Lamp Round",
+      "outcome": "Drainage I costs $15 and Ventilation I costs $24. Together they unlock Lamp Round. At a mine, the order removes up to six Darkness tickets out of 64.",
+      "meet": "round-ready"
+    },
+    "note": "The article journey also recruits and assigns a second sponsor and advances to shift 20. Lamp Round is in service at shift 17, so cash is not comparable."
+  },
+  {
+    "parent": "private-evidence",
+    "title": "Does a private settlement change the appeal?",
+    "intro": "After the private bakehouse guarantee, Nella's appeal reaches the same gaol with different terms.",
+    "a": {
+      "stage": "private-commute",
+      "frame": "sentence",
+      "label": "Commute her sentence",
+      "outcome": "Pay $6 and receive 1 Tonic. Pit Union gains 6 and the Bank loses 4. Nella works the ovens and Friday's loaves sell at cost.",
+      "meet": "quote-commute"
+    },
+    "b": {
+      "stage": "private-uphold",
+      "frame": "sentence",
+      "label": "Uphold her sentence",
+      "outcome": "Pay $4 and receive 2 Glass. The Bank gains 6 and Pit Union loses 4. Nella serves her winter term and the Bank buys a new slate.",
+      "meet": "quote-uphold"
+    },
+    "note": "The first verdict remains in force. Here commutation costs $6 and upholding $4, the reverse of the public settlement's appeal fees."
+  },
+  {
+    "parent": "public-election",
+    "title": "Can tribute carry the mountain rite?",
+    "intro": "The same elected House approaches the Moth Queen with Glass, Coil and a Seal for the mountain rite.",
+    "a": {
+      "stage": "warden",
+      "frame": "score",
+      "label": "Offer the three tributes",
+      "outcome": "The rite succeeds as the Warden at shift 53 with 5 resolve remaining.",
+      "meet": "trial-2"
+    },
+    "b": {
+      "stage": "empty-chair",
+      "frame": "score",
+      "label": "Defy at the first two trials",
+      "outcome": "Resolve falls from 8 to 0 by shift 52. The journey ends at the Empty Chair.",
+      "meet": "trial-2"
+    },
+    "note": "The successful journey offers Glass, Coil and Seal. Defiance costs more resolve and ends the other journey before the third trial."
+  },
+  {
+    "parent": "stag-oath-private",
+    "title": "What will the last trial cost?",
+    "intro": "The House has sworn to crown the Stag. The two journeys reach the last trial with 3 resolve and a Seal.",
+    "a": {
+      "stage": "stag-crown-tribute",
+      "frame": "score",
+      "label": "Offer the Seal",
+      "outcome": "The Stag is crowned in the Usurper ending at shift 119, with 3 resolve remaining.",
+      "meet": "trial-3"
+    },
+    "b": {
+      "stage": "stag-crown-private",
+      "frame": "score",
+      "label": "Defy the final demand",
+      "outcome": "Defiance costs the remaining 3 resolve. The Empty Chair follows at shift 119.",
+      "meet": "trial-3"
+    },
+    "note": "Both journeys start from the same sworn journal and follow the same first two trial choices. The last answer changes the ending."
+  }
+]

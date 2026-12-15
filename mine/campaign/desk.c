@@ -2,12 +2,18 @@
 #include "primer.h"
 #include "reach.h"
 #ifdef MINE_TRIAL
+#ifndef MINE_HOURS
 #include "trial/terms.inc"
+#endif
 
 /* Only delivered reports can interrupt the owner's ordinary prompts. */
 static uint8_t endangered_pit(void)
 {
+#ifdef MINE_HOURS
+    {
+#else
     if (TRIAL_ON(T_STEWARD)) {
+#endif
         for (uint8_t i=0;i<PITS;++i) {
             const Ledger *l=&R.site[i].known;
             if (l->officer && l->strength>=5u && l->fault && l->fault!=DRY) return i;
@@ -19,7 +25,11 @@ static uint8_t endangered_pit(void)
 
 static const char *const next_goal[]={
     "Fund a second mine", "Lease a second mine", "Buy three city wards",
+#ifdef MINE_HOURS
+    "Win three ward votes", "Study Binding in Patents", "Make a Seal",
+#else
     "Win three ward votes", "Study binding at College", "Make a Seal",
+#endif
     "Stand for Lord Provost", "Ascend Mount Orra", "Survive the reckoning", "At rest"
 };
 
@@ -101,7 +111,11 @@ static void goal(void)
         row(7,"Draw surplus at Mine works.");
         if (house.loan==GROWTH_NOTE && R.site[0].known.balance && !R.site[0].known.audit) {
             gold(8,"Sale 2 may test your claim.");
+#ifdef MINE_HOURS
+            row(9,"Second drill or risk $40.");
+#else
             row(9,"East drill or risk $40.");
+#endif
         } else {
             row(8,"Run shifts for dividends.");
             row(9,"Give Inez charge of the pit.");
@@ -117,7 +131,12 @@ static void goal(void)
         row(11,"later, call in the debt.");
         option(13,OP_TOWN,0,"Visit Saint Orra");
     } else if (g<=G_SEAL) {
+#ifdef MINE_HOURS
+        row(7,"Metallurgy, then Binding.");
+        option(12,PG_SCIENCE,0,"Open the Patent Book");
+#else
         row(7,"Study twice at the College.");
+#endif
         row(8,"Make Glass, Tonic and a Coil.");
         row(9,"Bind them at Seal Court.");
         row(10,"Every works takes guests.");
@@ -128,14 +147,23 @@ static void goal(void)
         row(8,"three votes and one Seal.");
         row(9,"Bond by last signed report");
         row(10,"2+ pits working    No bond");
+#ifdef MINE_HOURS
+        row(11,"Today's surety    "); money(11,campaign_surety());
+#else
         row(11,campaign_surety_rate()==12u ? "One    $12      None    $24" : "One    $18      None    $36");
+#endif
         option(13,OP_TOWN,0,"Visit Saint Orra");
     } else {
         row(7,"Three demands in the dark.");
         row(8,"Pay in goods, influence or");
         row(9,"your remaining resolve.");
+#ifdef MINE_HOURS
+        row(10,"Offer Tonic at Ash Chapel.");
+        caption(11,"Each rite buys shifts   ",5u+hours_level(HX_CHEMISTRY));
+#else
         row(10,"Ash Chapel takes a Tonic");
         row(11,"to buy five more shifts.");
+#endif
         if (!R.pact) row(12,"Swear there to crown a rival.");
         option(13,OP_ATLAS,PEAK,"Find Mount Orra");
     }
@@ -194,10 +222,17 @@ static void help(void)
     if (!U.leaf) {
         headline(0,"GUIDE   THE BOOKS");
         gold(2,"On a list");
+#ifdef MINE_HOURS
+        row(3,"Up or Down    Scroll");
+        row(4,"Left or Right    Change tab");
+        row(5,"A    Choose    B    Go back");
+        row(6,"[i]  Read about a value");
+#else
         row(3,"Up or Down    Move the quill");
         row(4,"Left or Right    Turn page");
         row(5,"A    Open or place an order");
         row(6,"B    Back one step");
+#endif
         gold(8,"On a map");
         row(9,"D-pad    Move between sites");
         row(10,"A    Inspect the location");
@@ -214,17 +249,28 @@ static void help(void)
         row(5,"A+B switches 1x and 3x.");
         row(6,"Start pauses the pit.");
         gold(8,"Select opens Mine Office");
+#ifdef MINE_HOURS
+        row(9,"Read patents, hire hands");
+        row(10,"or order coal for the pit.");
+#else
         row(9,"See accounts, research new");
         row(10,"gear or return to the lift.");
+#endif
         row(12,"64 mine ticks run a shift.");
         option(14,PG_PRIMER,PR_PIT,"Read a pit account");
         option(15,PG_PRIMER,PR_CARGO,"Freight and dividends");
     } else {
         headline(0,"GUIDE   WHILE AWAY");
         gold(2,"Time");
+#ifdef MINE_HOURS
+        row(3,"Signing uses quarters.");
+        row(4,"Four close a whole shift.");
+        row(5,"Reading leaves time still.");
+#else
         row(3,"Travel, work and College");
         row(4,"study advance all holdings.");
         row(5,"House maps and menus pause.");
+#endif
         gold(7,"Stewards and repairs");
         row(8,"Match authority to severity.");
         row(9,"Pits pay. House pays elsewhere.");
@@ -246,7 +292,11 @@ static void journal(void)
         option(9,OP_SAVE,0,campaign_volatile() ? "Set a temporary bookmark" : "Save to cartridge");
         option(10,PG_GOAL,0,"Next objective");
         option(11,PG_HELP,0,"Controls & time");
+#ifdef MINE_HOURS
+        option(12,PG_MANUAL,HI_INDEX,"[i] Codex of terms");
+#else
         option(12,PG_PRIMER,PR_INDEX,"Terms and goods");
+#endif
         option(13,PG_RECIPES,GLASS,"Recipe map");
         option(14,PG_PATHS,0,"The three paths");
         option(15,OP_CODEX,0,"Read Codex");
@@ -256,7 +306,7 @@ static void journal(void)
         if (campaign_slot()) option(10,PG_RESTORE,0,"Return to saved shift");
         else hint(10,"No signed journal yet.");
         option(11,PG_RESTART,0,"Begin another deed");
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
         option(12,PG_TERMS,TERMS_BOOK,"Review trial terms");
 #endif
         option(13,PG_TUTOR,0,R.tutor[0] ? "Tutorial   On" : "Tutorial   Off");
@@ -285,7 +335,7 @@ static void warehouse(void)
 void page_desk(void) MINE_BANKED
 {
     switch (U.page) {
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     case PG_TERMS: trial_terms(); break;
     case PG_CLAUSE: trial_clause(); break;
 #endif

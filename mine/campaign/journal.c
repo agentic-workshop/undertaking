@@ -1,16 +1,30 @@
 /* A save is the only use of cartridge RAM. Both copies fit in the first
  * 8 KiB. Each record contains the actual Realm and every owned mine.
- * A sparse mask covers the editable terrain in each mine. The old slot
- * is never touched until a replacement was written and checked. */
+ * A sparse mask covers the editable terrain in each mine. The current
+ * slot remains intact while its replacement is written and checked. */
 #include <stddef.h>
 #include <string.h>
 #include "campaign.h"
 #include "rail.h"
 #include "streets.h"
 #include "reach.h"
+#ifdef MINE_HOURS
+#include "hours/leaders.h"
+#include "hours/research.h"
+#include "hours/workers.h"
+#endif
 
-enum { SLOT_SIZE=4096, LIMIT=SLOT_SIZE-16, VERSION=5, PRIOR=4, WRITE_FAULT=LIMIT+2 };
+enum { SLOT_SIZE=4096, LIMIT=SLOT_SIZE-16, VERSION=5, PRIOR=4,
+       TRIAL_VERSION=6, WRITE_FAULT=LIMIT+2 };
+#ifdef MINE_HOURS
+#define JOURNAL_VERSION 7
+#define OFFICER_GROWTH ((STAFF-6u)*sizeof(Officer))
+#define LEGACY_BYTES (offsetof(Realm,rail)-OFFICER_GROWTH)
+#define V5_BYTES (offsetof(Realm,trial_rules)-OFFICER_GROWTH)
+#define V6_BYTES (offsetof(Realm,hours)-OFFICER_GROWTH)
+#else
 #define LEGACY_BYTES offsetof(Realm,rail)
+#endif
 #ifdef MINE_BANKED_ROM
 #include <gb/gb.h>
 #define PAGE(n) ((uint8_t *)((n)==1u ? 0xa000u : 0xb000u))
@@ -52,7 +66,11 @@ static uint8_t valid(uint8_t bank)
 {
     volatile const uint8_t *h=META(bank);
 #ifdef MINE_TRIAL
-    if (h[2]!=JOURNAL_VERSION && h[2]!=VERSION && h[2]!=PRIOR) return 0;
+    if (h[2]!=JOURNAL_VERSION && h[2]!=VERSION && h[2]!=PRIOR
+#ifdef MINE_HOURS
+        && h[2]!=TRIAL_VERSION
+#endif
+        ) return 0;
     if (h[0]!=0x55 || h[1]!=0x54 || h[3]!=(uint8_t)~h[4] ||
 #else
     if (h[0]!=0x55 || h[1]!=0x54 || (h[2]!=VERSION && h[2]!=PRIOR) || h[3]!=(uint8_t)~h[4] ||
@@ -83,7 +101,7 @@ void campaign_files(void) MINE_BANKED
 {
     newest=temporary=0;
     saved=0;
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     imported=0;
 #endif
 #ifdef MINE_BANKED_ROM
@@ -117,7 +135,9 @@ enum { MASK_BYTES=100, MAX_PADS=272, MAX_ORE=182 };
 typedef char TerrainFits[WORLD_W==20 && WORLD_H==64 && WORLD_FIRST_LEVEL_Y==8 &&
     WORLD_LAST_LEVEL_Y==56 && WORLD_GALLERY_LEFT==2 && WORLD_GALLERY_RIGHT==18 &&
     SHAFT_X==10 ? 1 : -1];
+#ifndef MINE_HOURS
 typedef char JournalFits[sizeof(Realm)+PITS*MAX_CLAIM<=LIMIT ? 1 : -1];
+#endif
 
 /* A CRC of the destination alone could bless stale SRAM after a missed
  * write. Compare each copied run with its source while the bank is mapped. */
@@ -128,6 +148,7 @@ static uint8_t stored(volatile const uint8_t *data,const void *source,uint16_t n
     return 1;
 }
 
+#ifndef MINE_HOURS
 static uint16_t pack(uint8_t *data,uint16_t at,const Claim *pit)
 {
     if (at>LIMIT-MAX_CLAIM) return LIMIT+1u;
@@ -164,6 +185,7 @@ static uint16_t pack(uint8_t *data,uint16_t at,const Claim *pit)
     }
     return at;
 }
+#endif
 
 static uint16_t unpack(const uint8_t *data,uint16_t at,uint16_t end,Claim *pit)
 {
@@ -203,6 +225,10 @@ static uint16_t unpack(const uint8_t *data,uint16_t at,uint16_t end,Claim *pit)
     return at;
 }
 
+#ifdef MINE_HOURS
+#include "hours/save.inc"
+#endif
+
 static uint8_t write_slot(uint8_t bank)
 {
     uint8_t previous=3u-bank;
@@ -219,7 +245,11 @@ static uint8_t write_slot(uint8_t bank)
         if (!R.site[i].owned) continue;
         mask|=1u<<i;
         campaign_bank(PIT_BANK+i,0);
+#ifdef MINE_HOURS
+        n=pack_hours(data,n,&PIT(i));
+#else
         n=pack(data,n,&PIT(i));
+#endif
         campaign_bank(BOOK_BANK,0);
         if (n==WRITE_FAULT) return CANNOT_SAVE;
     }
@@ -263,6 +293,13 @@ static uint8_t sane(void);
 static uint8_t read_slot(uint8_t bank,uint8_t trial)
 {
     const uint8_t *data=PAGE(bank);
+#ifdef MINE_HOURS
+    uint8_t version=META(bank)[2];
+    uint16_t end=word(META(bank)+10);
+    uint16_t n=read_hours(data,end,version);
+    uint8_t legacy_tech=0;
+    if (!n) return 0;
+#else
     uint8_t old=META(bank)[2]==PRIOR;
     uint16_t end=word(META(bank)+10),n=old ? LEGACY_BYTES : sizeof(R);
 #ifdef MINE_TRIAL
@@ -279,6 +316,7 @@ static uint8_t read_slot(uint8_t bank,uint8_t trial)
 #ifdef MINE_TRIAL
     else if (n==V5_BYTES) memset((uint8_t *)&R+V5_BYTES,0,sizeof(R)-V5_BYTES);
 #endif
+#endif
     if (word(META(bank)+7)!=R.turn || !sane()) return 0;
     uint8_t mask=0;
     for (uint8_t i=0;i<PITS;++i) {
@@ -286,12 +324,29 @@ static uint8_t read_slot(uint8_t bank,uint8_t trial)
         mask|=1u<<i;
         if (!trial) campaign_bank(PIT_BANK+i,0);
         Claim *pit=&PIT(trial ? 0 : i);
+#ifdef MINE_HOURS
+        n=version==JOURNAL_VERSION ? unpack_hours(data,n,end,pit) : unpack(data,n,end,pit);
+#else
         n=unpack(data,n,end,pit);
+#endif
         uint8_t okay=n<=end && sane_pit(pit);
+#ifdef MINE_HOURS
+        if (okay && version!=JOURNAL_VERSION) legacy_tech|=pit->sim.tech;
+#endif
         if (!trial) campaign_bank(BOOK_BANK,0);
         if (!okay) return 0;
     }
+#ifdef MINE_HOURS
+    if (n!=end || mask!=META(bank)[12]) return 0;
+    if (!trial && version!=JOURNAL_VERSION) {
+        hours_import_tech(legacy_tech);
+        for (uint8_t i=0;i<PITS;++i)
+            if (R.site[i].owned) hours_crew_inherit(i);
+    }
+    return 1;
+#else
     return n==end && mask==META(bank)[12];
+#endif
 }
 
 /* Battery cartridges do not use the volatile checkpoint. Validate the
@@ -315,15 +370,24 @@ static uint8_t readable(uint8_t bank)
     return result;
 }
 
-#ifdef MINE_BANKED_ROM
+#if defined(MINE_BANKED_ROM) || defined(MINE_HOURS)
 /* A mapper without save RAM still plays the entire game. A single
  * power-on bookmark uses the last two internal banks. Each span stops
  * immediately below the mirrored House at $DC10. */
 enum { SPAN=0x0c10 };
+#ifdef MINE_HOURS
+/* The solid bedrock below the last possible ore row is always zero. */
+enum { BEDROCK_ROW=WORLD_LAST_LEVEL_Y+2u };
+#define CLAIM_SPAN (offsetof(Claim,terrain)+BEDROCK_ROW*WORLD_W)
+#define BOOKMARK_CLAIM (CLAIM_SPAN+TAIL_BYTES)
+typedef char CheckpointFits[sizeof(Realm)+PITS*BOOKMARK_CLAIM<=2u*SPAN ? 1 : -1];
+#else
 typedef char CheckpointFits[sizeof(Realm)+PITS*sizeof(Claim)<=2u*SPAN ? 1 : -1];
+#endif
 typedef char LegacyPrefix[LEGACY_BYTES==912u ? 1 : -1];
 static void page_copy(uint8_t read,uint8_t *p,uint16_t off,uint16_t n)
 {
+#ifdef MINE_BANKED_ROM
     uint8_t *buffer=campaign_buffer();
     while (n) {
         uint8_t second=off>=SPAN;
@@ -340,6 +404,11 @@ static void page_copy(uint8_t read,uint8_t *p,uint16_t off,uint16_t n)
         if (read) memcpy(p,buffer,size);
         n-=size; p+=size; off+=size;
     }
+#else
+    static uint8_t bookmark[2u*SPAN];
+    if (read) memcpy(p,bookmark+off,n);
+    else memcpy(bookmark+off,p,n);
+#endif
 }
 
 static void checkpoint(uint8_t read)
@@ -348,7 +417,16 @@ static void checkpoint(uint8_t read)
     for (uint8_t i=0;i<PITS;++i) {
         if (!R.site[i].owned) continue;
         campaign_bank(PIT_BANK+i,0);
+#ifdef MINE_HOURS
+        uint16_t off=sizeof(Realm)+i*BOOKMARK_CLAIM;
+        Claim *pit=&PIT(i);
+        uint8_t *base=(uint8_t *)pit;
+        page_copy(read,base,off,CLAIM_SPAN);
+        page_copy(read,base+offsetof(Claim,surface),off+CLAIM_SPAN,TAIL_BYTES);
+        if (read) memset(&pit->terrain[BEDROCK_ROW],0,(WORLD_H-BEDROCK_ROW)*WORLD_W);
+#else
         page_copy(read,(uint8_t *)&PIT(i),sizeof(Realm)+i*sizeof(Claim),sizeof(Claim));
+#endif
         campaign_bank(BOOK_BANK,0);
     }
 }
@@ -359,6 +437,9 @@ uint8_t campaign_save(void) MINE_BANKED
     if (!R.ready || R.looking || R.travelling || R.route || R.ending) return CANNOT_SAVE;
 #ifdef MINE_TRIAL
     if (!trial_sane()) return CANNOT_SAVE;
+#endif
+#ifdef MINE_HOURS
+    if (!hours_sane()) return CANNOT_SAVE;
 #endif
     campaign_archive();
     memcpy(&R.copy,&house,sizeof house);
@@ -374,7 +455,7 @@ uint8_t campaign_save(void) MINE_BANKED
         DISABLE_RAM_MBC5;
 #endif
     }
-#ifdef MINE_BANKED_ROM
+#if defined(MINE_BANKED_ROM) || defined(MINE_HOURS)
     if (temporary || (result==CANNOT_SAVE && !newest)) {
         temporary=1;
         target=1;
@@ -397,6 +478,21 @@ static uint8_t sane_event(uint8_t kind,uint8_t ref,uint8_t value)
     default: return kind<=EV_REVOLUTION && ref<TITLES;
     }
 }
+
+#ifdef MINE_HOURS
+static uint8_t sane_chronicle(const Chronicle *entry)
+{
+    uint8_t value=entry->value;
+    if (entry->kind==EV_STUDY) {
+        if (value>HOURS_LEVELS) return entry->ref==1u || entry->ref==2u;
+        return entry->ref<HX_TOTAL && value;
+    }
+    /* A reused seat leaves the original person's identity in the news. */
+    if ((entry->kind==EV_KILLED || entry->kind==EV_OFFICER) &&
+        value>=HOURS_ARCHIVED_NAME && value<HOURS_ARCHIVED_NAME+HOURS_CANDIDATES) value=1;
+    return sane_event(entry->kind,entry->ref,value);
+}
+#endif
 
 static uint8_t sane(void)
 {
@@ -422,7 +518,11 @@ static uint8_t sane(void)
         if (R.inventory[i]>99u || R.supply[i]>99u) return 0;
     for (uint8_t i=0;i<LOG_SIZE;++i) {
         const Chronicle *c=R.log+i;
+#ifdef MINE_HOURS
+        if (!sane_chronicle(c)) return 0;
+#else
         if (!sane_event(c->kind,c->ref,c->value)) return 0;
+#endif
     }
     for (uint8_t i=0;i<PITS;++i) if (R.name[i]>=12 || R.mineral[i]>=RAW) return 0;
     for (uint8_t i=0;i<STAFF;++i) if (R.officer[i].name>12 || R.officer[i].trade>=3) return 0;
@@ -437,15 +537,18 @@ static uint8_t sane(void)
 #ifdef MINE_TRIAL
     if (!trial_sane()) return 0;
 #endif
+#ifdef MINE_HOURS
+    if (!hours_sane()) return 0;
+#endif
     return R.tutor[0]<=1u && reach_sane() && rail_sane() && street_sane();
 }
 
 uint8_t campaign_restore(void) MINE_BANKED
 {
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     imported=0;
 #endif
-#ifdef MINE_BANKED_ROM
+#if defined(MINE_BANKED_ROM) || defined(MINE_HOURS)
     if (temporary) {
         if (!newest) return NO_SAVE;
         checkpoint(1);
@@ -459,7 +562,7 @@ uint8_t campaign_restore(void) MINE_BANKED
 #endif
         newest=select_slot();
         uint8_t good=newest && read_slot(newest,0);
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
         if (good) imported=META(newest)[2]!=JOURNAL_VERSION;
 #endif
 #ifdef MINE_BANKED_ROM
@@ -470,6 +573,9 @@ uint8_t campaign_restore(void) MINE_BANKED
     saved=R.turn;
     memcpy(&house,&R.copy,sizeof house);
     house.page=H_CAMPAIGN;
+#ifdef MINE_HOURS
+    hours_after_load();
+#endif
     campaign_fetch(R.active);
     return OKAY;
 }

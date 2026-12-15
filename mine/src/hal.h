@@ -10,6 +10,11 @@ void hal_show_objects(uint8_t visible);
 uint8_t hal_running(void);
 void hal_vsync(void);
 uint8_t hal_pad(void);
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+/* Watch held directions through a 1x field update. Consume and stop before polling. */
+void hal_watch_overview_hold(uint8_t pad);
+uint8_t hal_overview_hold_mask(void);
+#endif
 void hal_load_bg(uint8_t count, const uint8_t *data);
 void hal_extra_bg(uint8_t first, uint8_t count, const uint8_t *data);
 enum { HAL_SKY_BANDS = 10u, HAL_SKY_BAND_HEIGHT = 4u };

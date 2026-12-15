@@ -44,6 +44,18 @@ static const Lesson lessons[]={
 
     { I_DESK, "Your House",
       "Each pit keeps its own", "till. Your House pays for", "leases and officers.",
+#ifdef MINE_HOURS
+      "Start opens your Journal.", "Find Tutorial in Options." },
+    { I_RAIL, "Keep the pit working",
+      "Draw surplus grows House", "cash. Leave a wage float", "and enough coal to work.",
+      "Check Works in Cabinet.", "Open crew, bunker or plan." },
+    { I_PIT, "The shift bell",
+      "Four quarters ring a", "shift. Books and quotes", "give you time to think.",
+      "Read the time before A.", "B cancels the quote." },
+    { I_PAPER, "The balance sheet",
+      "House cash is separate", "from wages in the pit.", "Check both before work.",
+      "Left or Right changes tab.", "Up or Down reads the list." },
+#else
       "Start opens the Journal.", "Right finds these tips." },
     { I_RAIL, "Your first dividend",
       "Draw surplus moves cash", "to the House. The crew", "keep at least $24.",
@@ -54,18 +66,28 @@ static const Lesson lessons[]={
     { I_PAPER, "The balance sheet",
       "Receipts are cash in.", "Outlay is cash spent.", "These are House figures.",
       "Right turns to influence.", "Right again for industry." },
+#endif
     { I_CROWN, "The long game",
       "Your House needs two", "mines, three ward votes", "and a Seal to stand.",
       "Follow the first lead.", "B returns to your books." },
     { I_EXPRESS, "Signed and dated",
       "Distant news takes time.", "A pit may already be", "idle when its post arrives.",
       "Read the date. Check", "Holdings for the report." },
+#ifdef MINE_HOURS
+    { I_DESK, "A steady hand",
+      "Retain a leader, then", "choose a post or office.", "Trade and conduct matter.",
+      "Check authority at the post.", "Rigs need hired hands too." },
+    { I_CAVE, "Keeping order",
+      "Read Danger forecast.", "Severity sets the bill and", "the authority needed.",
+      "Visit for a fresh report.", "Restore service if idle." },
+#else
     { I_DESK, "A steady hand",
       "Authority is the trouble", "an officer can settle", "without a letter to you.",
       "A opens an interview.", "Retain, then pick a post." },
     { I_CAVE, "Keeping order",
       "Compare the severity", "of a stoppage with your", "steward's authority.",
       "Restore service if idle.", "Patrols cut future risk." },
+#endif
 
     { I_SHORE, "The Reach",
       "The map scrolls past the", "first valley. Time stands", "still while you look.",
@@ -76,9 +98,15 @@ static const Lesson lessons[]={
     { I_PIT, "Another holding",
       "A lease puts the site", "in your books. A new pit", "comes with its own till.",
       "Review the lease with A.", "Short? Run the works." },
+#ifdef MINE_HOURS
+    { I_CAVE, "A lead in the Casebook",
+      "A file names its evidence", "and where to take it.", "A survey can bring samples.",
+      "Check the price of a trip.", "A verdict closes a file." },
+#else
     { I_CAVE, "The distant survey",
       "Each new report takes", "one shift and pays once.", "Check the sample first.",
       "File your report. Look", "for a charter at a stop." },
+#endif
     { I_DOCK, "A charter",
       "A station trade can", "work for you. Survey", "the stop before signing.",
       "Check its terms. Give it", "a rail route to Saint Orra." },
@@ -96,7 +124,11 @@ static const Lesson lessons[]={
       "Lease a workshop to buy", "the blocks beside it and", "start collecting rent.",
       "Check the lease or pick", "Neighbourhood to plan." },
     { I_SHORE, "Along the street",
+#ifdef MINE_HOURS
+      "Buy lots that share a side", "with your ground here.", "Review the price and rent.",
+#else
       "Buy lots that share a side", "with your ground here.", "Two sides save you $3.",
+#endif
       "Choose Neighbourhood", "to find your next block." },
     { I_CROWN, "Making a district",
       "Blocks 2 and 5 each win", "one support. Rents stop", "at zero support.",
@@ -106,14 +138,24 @@ static const Lesson lessons[]={
       "Check ward support.", "Canvass in a weak ward." },
     { I_DESK, "City credit",
       "City loans come due in", "shifts. Watch the term", "before a long journey.",
+#ifdef MINE_HOURS
+      "Short? Work the quay.", "Read standing and arrears." },
+#else
       "Right shows the houses", "you can lend to in town." },
+#endif
     { I_PAPER, "The other side",
       "Tie up $26 for 4 shifts.", "You earn a favour called", "leverage at repayment.",
       "Compare the sum due.", "Call in favours for votes." },
 
+#ifdef MINE_HOURS
+    { I_EXCHANGE, "Price a lot",
+      "Goods have a mark and name.", "Stock and bids change.", "A lot takes one quarter.",
+      "A opens a ticket. Size it.", "A signs. B cancels." },
+#else
     { I_EXCHANGE, "Salt and its uses",
       "Salt is a pale crystal.", "Add Cinder for Glass or", "Ichor for Tonic.",
       "Choose Salt. A shows", "today's price and stock." },
+#endif
     { I_LAB, "Read the pipes",
       "Pipes join ingredients", "to products. Glass and", "Cinder make a Coil.",
       "D-pad follows the pipes.", "A inspects a good." },
@@ -123,9 +165,15 @@ static const Lesson lessons[]={
     { I_LAB, "A permanent fitting",
       "A plate in a socket changes", "how the machine works.", "Fittings are permanent.",
       "Lease first. A reviews", "the part and the price." },
+#ifdef MINE_HOURS
+    { I_LAB, "The Patent Book",
+      "Studies serve all mines.", "Metallurgy I opens Coils.", "Binding I opens Seals.",
+      "Choose a branch with L/R.", "A shows ranks and price." },
+#else
     { I_LAB, "College studies",
       "Coils need one study.", "Seals need two. Research", "helps all your workshops.",
       "Check the fee. Study,", "then open the recipe map." },
+#endif
     { I_CHAPEL, "An oath",
       "The Chapel takes Tonic.", "One oath opens a path", "up the mountain.",
       "Review the oath first.", "B leaves you unbound." },
@@ -183,8 +231,13 @@ uint8_t tutorial_lesson(uint8_t id,uint8_t review) MINE_BANKED
         row(13,"A enters your current stop.");
         row(14,"Or pick Plot a line.");
     } else if (!review && id==TIP_HOUSE && U.page==PG_INTRO) {
+#ifdef MINE_HOURS
+        row(13,"Select opens the Cabinet.");
+        row(14,"Open boxed i to read a term.");
+#else
         row(13,"Tap Up then A to explore");
         row(14,"all of Saint Orra.");
+#endif
     }
     row(16,review ? "A or B    Return" : "A or B   Close   Start   Tips off");
     return p->scene;

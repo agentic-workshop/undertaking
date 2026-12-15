@@ -1,0 +1,553 @@
+{
+  "edition": "The House of Hours",
+  "pyboy": "2.9.0",
+  "verdict": "no regression observed",
+  "comparisons": {
+    "09-to-10": [],
+    "09-to-11": []
+  },
+  "cartridges": {
+    "09": {
+      "rom_sha256": "2aee0694c6c21b2b1744412b5a5b05eceda72eddf9f735134c61f5a8d5c8d704",
+      "symbols_sha256": "f3eac159e1c2c3d9e05f68202c23d448b755218324a9446100e0a56278163770",
+      "duration_seconds": 24.54,
+      "palette_sha256": "fb0c1b7ae98e4768908b91e1159cf27f53628aa4b7c79589269bf94cffe5660c",
+      "1x": {
+        "checked_frames": 16984,
+        "checked_lines": 388968,
+        "checked_pixels": 37911064,
+        "bad_lines": 0
+      },
+      "3x": {
+        "checked_frames": 64,
+        "checked_lines": 4224,
+        "checked_pixels": 366144,
+        "bad_lines": 0
+      },
+      "deeds": {
+        "51A7": "scarlet",
+        "11A7": "aurora",
+        "D1A7": "violet",
+        "91A7": "copper"
+      }
+    },
+    "10": {
+      "rom_sha256": "1ae0bf3dbeaec4002843e4179d8427dbf75aa72125532336432124e3b307905f",
+      "symbols_sha256": "3f5efe16783f6008868e93f4a26b3a7260c7d195b2da73b28a8e45b297ad8a73",
+      "duration_seconds": 25.92,
+      "palette_sha256": "fb0c1b7ae98e4768908b91e1159cf27f53628aa4b7c79589269bf94cffe5660c",
+      "1x": {
+        "checked_frames": 16980,
+        "checked_lines": 388876,
+        "checked_pixels": 37902024,
+        "bad_lines": 0
+      },
+      "3x": {
+        "checked_frames": 64,
+        "checked_lines": 4224,
+        "checked_pixels": 366144,
+        "bad_lines": 0
+      },
+      "deeds": {
+        "51A7": "scarlet",
+        "11A7": "aurora",
+        "D1A7": "violet",
+        "91A7": "copper"
+      }
+    },
+    "11": {
+      "rom_sha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3",
+      "symbols_sha256": "d073c58af85f8276d857a5c9848a425b97632624bff12cb28d80d47eefebe3e5",
+      "duration_seconds": 24.24,
+      "palette_sha256": "fb0c1b7ae98e4768908b91e1159cf27f53628aa4b7c79589269bf94cffe5660c",
+      "1x": {
+        "checked_frames": 16980,
+        "checked_lines": 388876,
+        "checked_pixels": 37902024,
+        "bad_lines": 0
+      },
+      "3x": {
+        "checked_frames": 64,
+        "checked_lines": 4224,
+        "checked_pixels": 366144,
+        "bad_lines": 0
+      },
+      "deeds": {
+        "51A7": "scarlet",
+        "11A7": "aurora",
+        "D1A7": "violet",
+        "91A7": "copper"
+      }
+    }
+  },
+  "matching_lcd_frames": {
+    "09": 64,
+    "10": 64,
+    "11": 64
+  },
+  "timings": {
+    "all_cartridges_and_deeds": {
+      "active_tick_frames": {
+        "hold-and-tap": {
+          "count": 3,
+          "min": 16,
+          "p95": 16,
+          "max": 16
+        },
+        "scroll": {
+          "count": 17,
+          "min": 15,
+          "p95": 19,
+          "max": 19
+        },
+        "fade-into-night": {
+          "count": 59,
+          "min": 16,
+          "p95": 16,
+          "max": 18
+        },
+        "fade-into-dawn": {
+          "count": 62,
+          "min": 16,
+          "p95": 16,
+          "max": 17
+        },
+        "fade-into-noon": {
+          "count": 62,
+          "min": 16,
+          "p95": 16,
+          "max": 17
+        },
+        "fade-into-sunset": {
+          "count": 62,
+          "min": 16,
+          "p95": 16,
+          "max": 17
+        }
+      },
+      "checkpoints": {
+        "mine-command": {
+          "open_frames": 12,
+          "close_frames": 5,
+          "pause_tick": 70,
+          "title": "MINE COMMAND"
+        },
+        "lens-night": {
+          "to_3x_frames": 21,
+          "to_1x_frames": 14
+        },
+        "lens-dawn": {
+          "to_3x_frames": 20,
+          "to_1x_frames": 14
+        },
+        "lens-noon": {
+          "to_3x_frames": 21,
+          "to_1x_frames": 14
+        },
+        "lens-sunset": {
+          "to_3x_frames": 20,
+          "to_1x_frames": 14
+        }
+      }
+    }
+  },
+  "sprite_composition": [
+    {
+      "frame": 2788,
+      "stage": "detail-night",
+      "tick": 132,
+      "screen_y": 55,
+      "old_oam": [
+        {
+          "index": 4,
+          "hardware": [
+            64,
+            32,
+            29,
+            14
+          ],
+          "pattern_row": "0201",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 5,
+          "hardware": [
+            64,
+            40,
+            30,
+            14
+          ],
+          "pattern_row": "00FF",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 6,
+          "hardware": [
+            64,
+            48,
+            33,
+            78
+          ],
+          "pattern_row": "8000",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        }
+      ],
+      "end_oam": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "matched_pixels": {
+        "30": "1C86",
+        "31": "2D0D",
+        "32": "2D0D",
+        "33": "2D0D",
+        "34": "2D0D",
+        "35": "2D0D",
+        "36": "2D0D",
+        "37": "2D0D",
+        "38": "2D0D",
+        "39": "2D0D",
+        "40": "1C86"
+      },
+      "stable_background_tiles": [
+        118,
+        119,
+        120
+      ],
+      "stable_background_attrs": [
+        6,
+        6,
+        6
+      ],
+      "lcd_png_sha256": "ca45058512496a5a5d2241eebb5f7a13b6ef8ad16ead1abedd229e07b80cc04f"
+    },
+    {
+      "frame": 3843,
+      "stage": "detail-dawn",
+      "tick": 196,
+      "screen_y": 55,
+      "old_oam": [
+        {
+          "index": 4,
+          "hardware": [
+            64,
+            32,
+            29,
+            14
+          ],
+          "pattern_row": "0201",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 5,
+          "hardware": [
+            64,
+            40,
+            30,
+            14
+          ],
+          "pattern_row": "00FF",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 6,
+          "hardware": [
+            64,
+            48,
+            33,
+            78
+          ],
+          "pattern_row": "8000",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        }
+      ],
+      "end_oam": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "matched_pixels": {
+        "30": "1C86",
+        "31": "2D0D",
+        "32": "2D0D",
+        "33": "2D0D",
+        "34": "2D0D",
+        "35": "2D0D",
+        "36": "2D0D",
+        "37": "2D0D",
+        "38": "2D0D",
+        "39": "2D0D",
+        "40": "1C86"
+      },
+      "stable_background_tiles": [
+        118,
+        119,
+        120
+      ],
+      "stable_background_attrs": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "frame": 4899,
+      "stage": "detail-noon",
+      "tick": 260,
+      "screen_y": 55,
+      "old_oam": [
+        {
+          "index": 4,
+          "hardware": [
+            64,
+            32,
+            29,
+            14
+          ],
+          "pattern_row": "0201",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 5,
+          "hardware": [
+            64,
+            40,
+            30,
+            14
+          ],
+          "pattern_row": "00FF",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 6,
+          "hardware": [
+            64,
+            48,
+            33,
+            78
+          ],
+          "pattern_row": "8000",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        }
+      ],
+      "end_oam": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "matched_pixels": {
+        "30": "1C86",
+        "31": "2D0D",
+        "32": "2D0D",
+        "33": "2D0D",
+        "34": "2D0D",
+        "35": "2D0D",
+        "36": "2D0D",
+        "37": "2D0D",
+        "38": "2D0D",
+        "39": "2D0D",
+        "40": "1C86"
+      },
+      "stable_background_tiles": [
+        118,
+        119,
+        120
+      ],
+      "stable_background_attrs": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "frame": 5954,
+      "stage": "detail-sunset",
+      "tick": 324,
+      "screen_y": 55,
+      "old_oam": [
+        {
+          "index": 4,
+          "hardware": [
+            64,
+            32,
+            29,
+            14
+          ],
+          "pattern_row": "0201",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 5,
+          "hardware": [
+            64,
+            40,
+            30,
+            14
+          ],
+          "pattern_row": "00FF",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        },
+        {
+          "index": 6,
+          "hardware": [
+            64,
+            48,
+            33,
+            78
+          ],
+          "pattern_row": "8000",
+          "palette": [
+            "0000",
+            "1C86",
+            "2D0D",
+            "3574"
+          ]
+        }
+      ],
+      "end_oam": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "matched_pixels": {
+        "30": "1C86",
+        "31": "2D0D",
+        "32": "2D0D",
+        "33": "2D0D",
+        "34": "2D0D",
+        "35": "2D0D",
+        "36": "2D0D",
+        "37": "2D0D",
+        "38": "2D0D",
+        "39": "2D0D",
+        "40": "1C86"
+      },
+      "stable_background_tiles": [
+        118,
+        119,
+        120
+      ],
+      "stable_background_attrs": [
+        6,
+        6,
+        6
+      ]
+    }
+  ]
+}

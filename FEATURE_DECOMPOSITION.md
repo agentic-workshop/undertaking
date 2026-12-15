@@ -2,6 +2,108 @@
 
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
+## The House of Hours
+
+`undertaking-hours@r6` follows [the signed balance study](acceptance/undertaking-trials/README.md). The baseline review sets the shared constraints. Separate units of work meet at the menu, balance, journey and hardware checks. The final playtest depends on all of them. The [commission](PRD.md#the-house-of-hours) and [architecture](ARCHITECTURE.md#the-house-of-hours) state the intended experience and technical boundaries. The [campaign plan](acceptance/undertaking-hours/PLAN.md) follows each choice through its consequences.
+
+| Packet | Work |
+| --- | --- |
+| [ONO-170](FEATURES/ONO-170-review-the-signed-campaign-and-commission-the-house-of-hours.md) | Review the signed campaign and commission the House of Hours |
+| [ONO-171](FEATURES/ONO-171-link-a-separate-two-megabyte-house-of-hours-edition.md) | Link a separate two-megabyte House of Hours edition |
+| [ONO-172](FEATURES/ONO-172-extend-working-memory-without-stealing-the-lens-or-the-stack.md) | Extend working memory without stealing the lens or the stack |
+| [ONO-173](FEATURES/ONO-173-store-the-expanded-house-in-two-crash-safe-journals.md) | Store the expanded House in two crash-safe journals |
+| [ONO-174](FEATURES/ONO-174-unify-context-tabs-and-vertical-reading-on-the-handheld.md) | Unify context tabs and vertical reading on the handheld |
+| [ONO-175](FEATURES/ONO-175-cut-a-seven-good-alphabet-and-a-shared-menu-frame.md) | Cut a seven-good alphabet and a shared menu frame |
+| [ONO-176](FEATURES/ONO-176-give-the-house-a-seat-and-a-working-cabinet.md) | Give the House a seat and a working cabinet |
+| [ONO-177](FEATURES/ONO-177-recruit-a-deed-specific-company-of-leaders.md) | Recruit a deed-specific company of leaders |
+| [ONO-178](FEATURES/ONO-178-earn-experience-and-shape-ranks-and-quirks.md) | Earn experience and shape ranks and quirks |
+| [ONO-179](FEATURES/ONO-179-illustrate-the-hiring-hall-and-house-seals.md) | Illustrate the hiring hall and House seals |
+| [ONO-180](FEATURES/ONO-180-let-families-and-institutions-remember-the-owner.md) | Let families and institutions remember the owner |
+| [ONO-181](FEATURES/ONO-181-count-time-spent-doing-business-in-saint-orra.md) | Count time spent doing business in Saint Orra |
+| [ONO-182](FEATURES/ONO-182-trade-into-a-changing-regional-market.md) | Trade into a changing regional market |
+| [ONO-183](FEATURES/ONO-183-make-frontage-and-transport-alter-the-industrial-plan.md) | Make frontage and transport alter the industrial plan |
+| [ONO-184](FEATURES/ONO-184-commission-living-mine-plans-in-place-of-the-east-order.md) | Commission living mine plans in place of the East order |
+| [ONO-185](FEATURES/ONO-185-put-work-crews-on-rigs-and-towers.md) | Put work crews on rigs and towers |
+| [ONO-186](FEATURES/ONO-186-fire-the-boilers-with-bought-or-mined-coal.md) | Fire the boilers with bought or mined coal |
+| [ONO-187](FEATURES/ONO-187-cut-caverns-aquifers-and-hard-strata-into-the-mountain.md) | Cut caverns, aquifers and hard strata into the mountain |
+| [ONO-188](FEATURES/ONO-188-paint-the-deep-rocks-and-light-rare-seams.md) | Paint the deep rocks and light rare seams |
+| [ONO-189](FEATURES/ONO-189-face-new-species-and-large-creatures-with-displacement.md) | Face new species and large creatures with displacement |
+| [ONO-190](FEATURES/ONO-190-reproduce-missing-equipment-at-high-density.md) | Reproduce missing equipment at high density |
+| [ONO-191](FEATURES/ONO-191-make-permanent-machinery-part-of-the-mine-tile-map.md) | Make permanent machinery part of the mine tile map |
+| [ONO-192](FEATURES/ONO-192-animate-miners-and-oversize-bodies-within-scanline-limits.md) | Animate miners and oversize bodies within scanline limits |
+| [ONO-193](FEATURES/ONO-193-keep-a-casebook-of-interlocking-frontier-histories.md) | Keep a casebook of interlocking frontier histories |
+| [ONO-194](FEATURES/ONO-194-give-the-bell-its-witnesses-and-lost-hours.md) | Give the Bell its witnesses and lost hours |
+| [ONO-195](FEATURES/ONO-195-give-the-hollow-stag-its-disputed-crossings.md) | Give the Hollow Stag its disputed crossings |
+| [ONO-196](FEATURES/ONO-196-give-the-moth-queen-her-exchanged-lives.md) | Give the Moth Queen her exchanged lives |
+| [ONO-197](FEATURES/ONO-197-bind-the-families-by-competing-civic-petitions.md) | Bind the families by competing civic petitions |
+| [ONO-198](FEATURES/ONO-198-award-heirlooms-and-advance-the-summit-through-story.md) | Award heirlooms and advance the summit through story |
+| [ONO-199](FEATURES/ONO-199-score-the-house-city-crises-and-three-old-gods.md) | Score the House, city, crises and three Old Gods |
+| [ONO-200](FEATURES/ONO-200-teach-the-new-game-through-the-codex-and-first-shift.md) | Teach the new game through the Codex and first shift |
+| [ONO-201](FEATURES/ONO-201-give-the-expanded-cartridge-its-own-offline-player.md) | Give the expanded cartridge its own offline player |
+| [ONO-202](FEATURES/ONO-202-show-the-cost-and-outcome-before-the-owner-commits.md) | Show the cost and outcome before the owner commits |
+| [ONO-203](FEATURES/ONO-203-balance-opportunities-across-the-map-and-through-time.md) | Balance opportunities across the map and through time |
+| [ONO-204](FEATURES/ONO-204-play-a-dynasty-through-crises-and-all-four-outcomes.md) | Play a dynasty through crises and all four outcomes |
+| [ONO-205](FEATURES/ONO-205-audit-hardware-budgets-art-audio-and-visible-machine-limits.md) | Audit hardware budgets, art, audio and visible machine limits |
+| [ONO-206](FEATURES/ONO-206-deliver-a-reproducible-house-of-hours-playtest.md) | Deliver a reproducible House of Hours playtest |
+
+### Character and security sheets
+
+The second revision includes the following linked work.
+
+| Packet | Work |
+| --- | --- |
+| [ONO-207](FEATURES/ONO-207-give-every-managed-asset-a-comparable-character-sheet.md) | Give every managed asset a comparable character sheet |
+| [ONO-208](FEATURES/ONO-208-make-four-types-of-danger-forecast-the-actual-incident.md) | Make four types of danger forecast the actual incident |
+| [ONO-209](FEATURES/ONO-209-keep-staff-loyal-and-resist-corruption.md) | Keep staff loyal and resist corruption |
+| [ONO-210](FEATURES/ONO-210-invest-in-lasting-defences-for-every-holding.md) | Invest in lasting defences for every holding |
+| [ONO-211](FEATURES/ONO-211-prove-the-register-against-actual-service-and-survival.md) | Prove the register against actual service and survival |
+
+### Shared research and tactical choices
+
+The third revision connects research, equipment and contextual reading to the campaign and makes all combined checks prerequisites of delivery.
+
+| Packet | Work |
+| --- | --- |
+| [ONO-212](FEATURES/ONO-212-unify-twenty-four-disciplines-under-one-house-patent-book.md) | Unify twenty-four disciplines under one House patent book |
+| [ONO-213](FEATURES/ONO-213-apply-engineering-patents-on-the-live-mine-clock.md) | Apply engineering patents on the live mine clock |
+| [ONO-214](FEATURES/ONO-214-read-plan-and-buy-research-in-six-branches.md) | Read, plan and buy research in six branches |
+| [ONO-215](FEATURES/ONO-215-equip-complementary-field-and-office-skills.md) | Equip complementary field and office skills |
+| [ONO-216](FEATURES/ONO-216-fit-a-special-purpose-to-a-working-holding.md) | Fit a special purpose to a working holding |
+| [ONO-217](FEATURES/ONO-217-prove-a-complete-tactical-combination-on-each-branch.md) | Prove a complete tactical combination on each branch |
+| [ONO-218](FEATURES/ONO-218-open-the-exact-codex-entry-beside-each-stat.md) | Open the exact Codex entry beside each stat |
+| [ONO-219](FEATURES/ONO-219-verify-information-and-back-navigation-from-every-sheet.md) | Verify information and back navigation from every sheet |
+| [ONO-220](FEATURES/ONO-220-make-the-field-panel-a-route-into-the-same-registers.md) | Make the field panel a route into the same registers |
+| [ONO-221](FEATURES/ONO-221-write-and-validate-the-case-graph-across-all-four-cycles.md) | Write and validate the case graph across all four cycles |
+| [ONO-222](FEATURES/ONO-222-follow-public-and-private-testimony-to-the-summit.md) | Follow public and private testimony to the summit |
+| [ONO-223](FEATURES/ONO-223-test-work-orders-against-difficult-actual-geology.md) | Test work orders against difficult actual geology |
+| [ONO-224](FEATURES/ONO-224-verify-paid-labour-and-fuel-by-both-clocks.md) | Verify paid labour and fuel by both clocks |
+| [ONO-225](FEATURES/ONO-225-prove-simultaneous-dense-placements-giant-motion-and-staff.md) | Prove simultaneous dense placements, giant motion and staff |
+| [ONO-226](FEATURES/ONO-226-exercise-all-three-journal-generations-before-a-new-save.md) | Exercise all three journal generations before a new save |
+| [ONO-227](FEATURES/ONO-227-compare-signed-transactions-across-time-boundaries.md) | Compare signed transactions across time boundaries |
+| [ONO-228](FEATURES/ONO-228-rehearse-a-new-owner-s-first-hour-and-recovery.md) | Rehearse a new owner's first hour and recovery |
+| [ONO-229](FEATURES/ONO-229-check-long-run-economic-stability-across-professions.md) | Check long-run economic stability across professions |
+| [ONO-230](FEATURES/ONO-230-make-the-edition-inspectable-without-a-development-environment.md) | Make the edition inspectable without a development environment |
+| [ONO-231](FEATURES/ONO-231-close-the-loop-on-scope-evidence-and-unresolved-hardware-questions.md) | Close the loop on scope, evidence and unresolved hardware questions |
+| [ONO-232](FEATURES/ONO-232-authorise-coal-deliveries-at-a-price-ceiling.md) | Authorise coal deliveries at a price ceiling |
+| [ONO-233](FEATURES/ONO-233-give-long-study-a-return-in-service-and-capital.md) | Give long study a return in service and capital |
+| [ONO-234](FEATURES/ONO-234-keep-the-signed-receipt-at-the-last-bell.md) | Keep the signed receipt at the last bell |
+| [ONO-235](FEATURES/ONO-235-hear-eight-appeals-at-the-gaols-and-on-mount-orra.md) | Hear eight appeals at the gaols and on Mount Orra |
+| [ONO-236](FEATURES/ONO-236-let-a-veteran-acquire-a-second-disposition-through-service.md) | Let a veteran acquire a second disposition through service |
+| [ONO-237](FEATURES/ONO-237-bind-two-house-offices-to-a-public-article.md) | Bind two House offices to a public article |
+| [ONO-238](FEATURES/ONO-238-trace-a-veteran-and-two-offices-across-a-full-career.md) | Trace a veteran and two offices across a full career |
+
+The [operating study](acceptance/undertaking-hours/balance/) and matched late signatures exposed three more decisions. Revision 4 adds an optional coal bid, a reason to invest in Banking and Recruiting, and a record of the last transaction. All three are required for the local kit. Revision 5 links an optional court of appeal to each institution. Earlier rulings follow their witnesses to prison or to the survey house on Mount Orra. Revision 6 follows a veteran across two appointments and asks what the House will stand for when two of its officers act together.
+
+### The playable journal
+
+`undertaking-journal@r1` follows the 69 cartridge packets in `undertaking-hours@r6`. A tester can try the choice that led to a recorded screen, change the order and carry a different result into the next shift. The follow-up uses the same cartridge. The first kit remains available for comparison.
+
+| Packet | Work | Test |
+| --- | --- | --- |
+| [ONO-239](FEATURES/ONO-239-keep-touch-controls-aligned-inside-a-saved-visit.md) | Correct single taps in embedded visits | Open and close the save book, export a copy and retain two-button play |
+| [ONO-240](FEATURES/ONO-240-let-a-tester-play-from-any-recorded-screen.md) | Recreate a chosen screen from its journal and controller history | Match all 1,017 displays, stop before the next choice and give the player control |
+| [ONO-241](FEATURES/ONO-241-verify-and-bind-the-playable-journal-to-the-offline-kit.md) | Combine the campaign, field book and journal | Rebuild and test the extracted kit, including an alternate receipt read back in a second emulator |
+
 ## Balance trials
 
 `undertaking-trials@r1` starts from the signed Pit Books commit `3306184`. JC requested the trials on 14 December. Test each change on its own before combining them. The reference campaign and main branch stay in place. [Playtest terms](PRD.md#balance-trials) · [Results](acceptance/undertaking-trials/README.md) · [Try paired shifts](acceptance/undertaking-trials/release/Saved-shifts.html)

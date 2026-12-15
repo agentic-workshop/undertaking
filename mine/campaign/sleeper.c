@@ -3,6 +3,10 @@
 #include "reach.h"
 #include "rail.h"
 #include "tenders.h"
+#ifdef MINE_HOURS
+#include "hours/standing.h"
+#include "hours/relics.h"
+#endif
 
 /* The three powers share the same vocabulary of goods, victories and
  * obligations. A different debtor lies beneath the mountain on each run. */
@@ -42,6 +46,11 @@ uint8_t campaign_danger(void) MINE_BANKED
     uint8_t power=2u+(R.sleeper+R.round+R.route)%3u;
     if (R.route==2 && R.pact) --power;
     if (R.route==3 && R.agitation>=95u) --power;
+#ifdef MINE_HOURS
+    uint8_t ward=hours_level(HX_WARDING);
+    if (ward>R.round && power>1u) --power;
+    if (ward>3u+R.round && power>1u) --power;
+#endif
     return power;
 }
 
@@ -49,16 +58,32 @@ uint8_t campaign_danger(void) MINE_BANKED
  * cash surety, so credible operators can beat richer absentee owners. */
 uint8_t campaign_surety_rate(void) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    uint8_t rate=hours_bank_surety(street_privilege(ST_BANK) ? 12u : 18u);
+    uint8_t discount=hours_level(HX_BANKING);
+    return rate>discount ? rate-discount : 1u;
+#else
     return street_privilege(ST_BANK) ? 12u : 18u;
+#endif
 }
 
+#ifdef MINE_HOURS
+static uint8_t before_stamp(void)
+#else
 uint8_t campaign_surety(void) MINE_BANKED
+#endif
 {
     uint8_t working=0;
     for (uint8_t i=0;i<PITS;++i)
         if (R.site[i].owned && !R.site[i].known.fault) ++working;
     return working>=2u ? 0 : (2u-working)*campaign_surety_rate();
 }
+#ifdef MINE_HOURS
+uint8_t campaign_surety(void) MINE_BANKED
+{
+    return hours_relic_surety(before_stamp());
+}
+#endif
 
 static uint8_t coronation(void)
 {
@@ -69,6 +94,9 @@ static uint8_t coronation(void)
     uint8_t bond=campaign_surety();
     if (!campaign_enough(bond)) return SHORT_CASH;
     campaign_pay(bond);
+#ifdef MINE_HOURS
+    hours_relic_elect(before_stamp());
+#endif
     R.act_cost=bond;
     R.victory=1;
     campaign_record(EV_ELECTION,CITY,campaign_count(N_VOTES));
@@ -83,6 +111,9 @@ static uint8_t line(uint8_t route)
     if (route==2 && !R.pact) return NEED_PACT;
     R.route=route;
     R.strength=4u+campaign_count(N_KNOWN_VOTES)+(R.regent && !R.officer[R.regent-1u].dead);
+#ifdef MINE_HOURS
+    R.strength+=hours_level(HX_BINDING)+hours_relic_rite(route);
+#endif
     R.round=0;
     return OKAY;
 }
@@ -162,6 +193,9 @@ uint8_t campaign_ritual(uint8_t code,uint8_t arg) MINE_BANKED
         --R.inventory[TONIC];
 #endif
         R.clock+=5;
+#ifdef MINE_HOURS
+        R.clock+=hours_level(HX_CHEMISTRY);
+#endif
         return OKAY;
     }
     case ACT_STAND: return coronation();
@@ -175,13 +209,21 @@ uint8_t campaign_ritual(uint8_t code,uint8_t arg) MINE_BANKED
     }
 }
 
+#ifdef MINE_HOURS
+static uint8_t settle(uint8_t code,uint8_t arg)
+#else
 uint8_t campaign_act(uint8_t code,uint8_t arg) MINE_BANKED
+#endif
 {
     if (!R.ready || R.ending || R.looking) return CLOSED;
     if (R.route && code!=ACT_ADVANCE && code!=ACT_FLEE) return CLOSED;
     if (code==ACT_INVOICE || code==ACT_SPONSOR) return tender_order(code,arg);
     R.act_cost=R.act_value=0;
     R.act_good=NONE;
+#ifdef MINE_HOURS
+    if (code==ACT_STUDY || code==ACT_WARRANT) return CLOSED;
+    if (code==ACT_HIRE || code>=ACT_RECRUIT) return hours_act(code,arg);
+#endif
     switch (code) {
     case ACT_WAIT: {
         if (!arg || arg>3u) return BAD_SITE;
@@ -203,3 +245,25 @@ uint8_t campaign_act(uint8_t code,uint8_t arg) MINE_BANKED
     default: return campaign_manage(code,arg);
     }
 }
+#ifdef MINE_HOURS
+/* The order settles on the posted terms. Only a successful signature
+ * consumes time. Full-shift business, including travel, owns its clock. */
+uint8_t campaign_act(uint8_t code,uint8_t arg) MINE_BANKED
+{
+    uint16_t before=R.turn;
+    uint8_t prior_cost=R.act_cost,prior_value=R.act_value,prior_good=R.act_good;
+    uint8_t quarters=hours_time(code,arg);
+    uint8_t result=settle(code,arg);
+    if (result!=OKAY) {
+        R.act_cost=prior_cost;
+        R.act_value=prior_value;
+        R.act_good=prior_good;
+        return result;
+    }
+    hours_politics(code,arg);
+    if (R.turn==before) hours_spend_time(quarters);
+    HRS.last_code=code;
+    HRS.last_arg=arg;
+    return OKAY;
+}
+#endif

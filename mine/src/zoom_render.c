@@ -10,6 +10,11 @@
 #include "zoom_assets.h"
 #include "zoom_projection.h"
 #include "zoom_objects.h"
+#ifdef MINE_HOURS
+#include "hours/giants.h"
+#include "hours/machinery.h"
+#include "hours/stone.h"
+#endif
 
 enum {
     BUILD_ROWS = 4u,
@@ -33,7 +38,13 @@ enum {
     OBJ_SLOTS = 64u,
     OBJ_PALETTE_BANK = 8u,
     OBJ_NO_ROLE = 0xffu,
+#ifdef MINE_HOURS
+    OBJ_STAMP_LIMIT = 16u,
+    ANIMATED_FROM_Y = WORLD_FIRST_LEVEL_Y,
+#else
     OBJ_STAMP_LIMIT = 9u,
+    ANIMATED_FROM_Y = WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET,
+#endif
     OBJ_DETAIL_CUES = 4u
 };
 
@@ -93,11 +104,20 @@ static uint8_t *object_tags;
 enum { ROLE_MASK = ZOOM_MAP_ROLE_ROWS - 1u };
 static ZoomMapRoles *role_cache;
 static uint8_t visible_revision;
+#ifdef MINE_HOURS
+/* A departed wagon or cage still dirties the cached row it occupied. */
+enum { ROLE_TICK_WRAPPED = 0x80u };
+typedef char WorldRowFits[(WORLD_H <= ROLE_TICK_WRAPPED) ? 1 : -1];
+static uint8_t cached_machine_rows;
+#endif
 
 void zoom_map_invalidate(ZoomMapRoles *cache) MINE_BANKED
 {
     role_cache = cache;
     memset(role_cache, 0xff, sizeof(ZoomMapRoles) * ZOOM_MAP_ROLE_ROWS);
+#ifdef MINE_HOURS
+    cached_machine_rows = 0u;
+#endif
     valid = 0u;
     building_row = 0u;
     retire_row = relief_row = 0u;
@@ -566,15 +586,30 @@ static uint8_t surface_change(const ZoomMapRequest *old, const ZoomMapRequest *r
 static uint8_t role_tile(const ZoomMapRoles *roles, uint8_t x, uint8_t foxfire)
 {
     uint8_t tile = roles->tiles[x];
+#ifdef MINE_HOURS
+    return hours_stone_tile(tile, foxfire);
+#else
     if (tile == MINE_FOXFIRE_BG_TILE && (roles->attrs[x] & BG_VRAM_BANK))
         return foxfire ? ART_ORE_FOXFIRE_GLINT : ART_ORE_FOXFIRE;
     return tile;
+#endif
 }
 
 static uint8_t surface_tile_role(uint8_t tile)
 {
     return tile == ART_SURFACE_SKY || tile == ART_SURFACE_FLOOR;
 }
+
+#ifdef MINE_HOURS
+static const ZoomTile *detail_plant(uint8_t tile, uint8_t attr, uint8_t sub_y, ZoomTile *pieces)
+{
+    const ZoomTile *art = &zoom_bg_cells[zoom_bg_roles[tile]][sub_y];
+    if (!(attr & HOURS_MACHINE_INLAY)) return art;
+    pieces[0] = art[0]; pieces[1] = art[1]; pieces[2] = art[2];
+    hours_machine_patterns(tile, attr, sub_y, pieces);
+    return pieces;
+}
+#endif
 
 static uint8_t fill_geology_span(ZoomMapRow *row, const ZoomMapRequest *request,
                                  const ZoomSpan *span, const ZoomMapRoles *roles,
@@ -586,11 +621,18 @@ static uint8_t fill_geology_span(ZoomMapRow *row, const ZoomMapRequest *request,
     uint8_t remaining = span->count;
     uint8_t *tile_out = &row->tiles[span->first], *attr_out = &row->attrs[span->first];
     while (remaining) {
+#ifdef MINE_HOURS
+        uint8_t tile = role_tile(roles, world_x, request->foxfire);
+        uint8_t attrs = roles->attrs[world_x++];
+        ZoomTile decorated[3];
+        const ZoomTile *art = detail_plant(tile, attrs, sub_y, decorated);
+#else
         uint8_t tile = roles->tiles[world_x];
         uint8_t attrs = roles->attrs[world_x++];
         if (tile == MINE_FOXFIRE_BG_TILE && (attrs & BG_VRAM_BANK))
             tile = request->foxfire ? ART_ORE_FOXFIRE_GLINT : ART_ORE_FOXFIRE;
         const uint16_t *art = &zoom_bg_cells[zoom_bg_roles[tile]][sub_y];
+#endif
         do {
             uint16_t resolved = resolve_pattern(art[attrs & BG_FLIP_X ? 2u - sub_x : sub_x], attrs);
             if (resolved == 0xffffu) return 0u;
@@ -622,7 +664,12 @@ static uint8_t fill_detail_span(ZoomMapRow *row, const ZoomMapRequest *request,
     while (i < end) {
         uint8_t tile = role_tile(roles, world_x, request->foxfire);
         uint8_t base_attr = roles->attrs[world_x];
+#ifdef MINE_HOURS
+        ZoomTile decorated[3];
+        const ZoomTile *art = detail_plant(tile, base_attr, sub_y, decorated);
+#else
         const uint16_t *art = &zoom_bg_cells[zoom_bg_roles[tile]][sub_y];
+#endif
         uint8_t use_surface = sky && surface_tile_role(tile);
         do {
             uint16_t packed = use_surface ? surface[i - span->first] :
@@ -696,16 +743,27 @@ static uint8_t lift_change(uint8_t old_y, uint8_t lift_y, uint8_t world_y)
 }
 
 static uint8_t roles_stale(const ZoomMapRoles *roles, uint8_t world_y,
-                           uint8_t revision, uint8_t lift_y)
+                           uint8_t revision, uint8_t lift_y
+#ifdef MINE_HOURS
+                           , uint8_t machine_row
+#endif
+                           )
 {
     return roles->world_y != world_y || roles->revision != revision ||
-#ifdef MINE_CAMPAIGN
+#ifdef MINE_HOURS
+           ((machine_row || (cached_machine_rows & bg_slot_masks[world_y & ROLE_MASK])) &&
+            roles->tick != actor_tick) ||
+#elif defined(MINE_CAMPAIGN)
            (world_y>=WORLD_SURFACE_Y && world_y<=world_shaft_bottom() && roles->tick!=actor_tick) ||
 #endif
            lift_change(roles->lift_y, lift_y, world_y);
 }
 
-static void refresh_roles(ZoomMapRoles *roles, uint8_t world_y, uint8_t revision, uint8_t lift_y)
+static void refresh_roles(ZoomMapRoles *roles, uint8_t world_y, uint8_t revision, uint8_t lift_y
+#ifdef MINE_HOURS
+                          , uint8_t machine_row
+#endif
+                          )
 {
     roles->world_y = world_y;
     roles->revision = revision;
@@ -713,7 +771,16 @@ static void refresh_roles(ZoomMapRoles *roles, uint8_t world_y, uint8_t revision
     render_zoom_roles(world_y, lift_y, roles->tiles, roles->attrs);
 #ifdef MINE_CAMPAIGN
     roles->tick=actor_tick;
+#ifdef MINE_HOURS
+    uint8_t slot = bg_slot_masks[world_y & ROLE_MASK];
+    cached_machine_rows &= (uint8_t)~slot;
+    if (machine_row && world_y >= WORLD_SURFACE_Y && world_y <= world_shaft_bottom()) {
+        cached_machine_rows |= slot;
+        hours_machine_detail(roles);
+    }
+#else
     if (world_y>=WORLD_SURFACE_Y && world_y<=world_shaft_bottom()) campaign_actors(roles);
+#endif
 #endif
 }
 
@@ -797,7 +864,7 @@ static ZoomMapResult build_hidden(const ZoomMapRequest *request)
 #endif
                 lift_change(building.lift_y, request->lift_y, world_y) ||
                 (sky_changed && tile_y < SKY_ROWS) ||
-                (fox_changed && world_y >= WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET)) {
+                (fox_changed && world_y >= ANIMATED_FROM_Y)) {
                 building_row = row;
                 break;
             }
@@ -808,7 +875,12 @@ static ZoomMapResult build_hidden(const ZoomMapRequest *request)
         memset(present, 0, BG_SLOT_BYTES);
         for (row = 0u; row < building_row; ++row) reference_row(&next_rows[row], present);
     }
-    if (building.session != request->session) memset(role_cache, 0xff, sizeof(ZoomMapRoles) * ZOOM_MAP_ROLE_ROWS);
+    if (building.session != request->session) {
+        memset(role_cache, 0xff, sizeof(ZoomMapRoles) * ZOOM_MAP_ROLE_ROWS);
+#ifdef MINE_HOURS
+        cached_machine_rows = 0u;
+#endif
+    }
     building = *request;
     relief_target = relief_at(request->y);
     begin_span_build();
@@ -816,13 +888,21 @@ static ZoomMapResult build_hidden(const ZoomMapRequest *request)
     if (stop > ZOOM_FIELD_ROWS) stop = ZOOM_FIELD_ROWS;
     tile_y = request->y + building_row;
     world_y = zoom_cell_index[tile_y];
+#ifdef MINE_HOURS
+    uint8_t machine_rows = hours_machine_detail_rows(world_y);
+#endif
     sub_y = (tile_y - world_y * ZOOM_CELL_TILES) * ZOOM_CELL_TILES;
     for (row = building_row; row < stop; ++row, ++tile_y) {
         ZoomMapRow *line = &next_rows[row];
         ZoomMapRoles *roles = &role_cache[world_y & ROLE_MASK];
         uint8_t revision = world_row_revision(world_y);
+#ifdef MINE_HOURS
+        if (roles_stale(roles, world_y, revision, request->lift_y, machine_rows & 1u))
+            refresh_roles(roles, world_y, revision, request->lift_y, machine_rows & 1u);
+#else
         if (roles_stale(roles, world_y, revision, request->lift_y))
             refresh_roles(roles, world_y, revision, request->lift_y);
+#endif
         line->revision = revision;
         if (!fill_entering_span(line, request, tile_y, &screen_span, roles, sub_y))
             return ZOOM_MAP_FAILED;
@@ -831,6 +911,9 @@ static ZoomMapResult build_hidden(const ZoomMapRequest *request)
         if (sub_y == ZOOM_CELL_TILES * ZOOM_CELL_TILES) {
             sub_y = 0u;
             ++world_y;
+#ifdef MINE_HOURS
+            machine_rows >>= 1u;
+#endif
         }
     }
     building_row = stop;
@@ -844,9 +927,16 @@ static void compare_roles(const ZoomMapRoles *old, const ZoomMapRoles *next, uin
 {
     uint8_t x;
     for (x = first; x < stop; ++x) {
+#ifdef MINE_HOURS
+        uint8_t tile = next->tiles[x];
+        changed[x] = old->tiles[x] != tile || old->attrs[x] != next->attrs[x] ||
+                     (fox_changed && (tile == HOURS_STONE_WATER || tile == HOURS_STONE_COPPER ||
+                                      tile == HOURS_STONE_FOXFIRE));
+#else
         changed[x] = old->tiles[x] != next->tiles[x] || old->attrs[x] != next->attrs[x] ||
                      (fox_changed && next->tiles[x] == MINE_FOXFIRE_BG_TILE &&
                       (next->attrs[x] & BG_VRAM_BANK));
+#endif
     }
 }
 
@@ -867,6 +957,14 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
 
     if (request->x > ZOOM_DETAIL_MAX_X || request->y > ZOOM_DETAIL_MAX_Y) return ZOOM_MAP_FAILED;
 #ifdef MINE_CAMPAIGN
+#ifdef MINE_HOURS
+    if (request->tick < actor_tick) {
+        /* Preserve the previous role IDs for comparison but force any old
+         * machine row to refresh even if its sixteen-bit tick now matches. */
+        for (row = 0u; row < ZOOM_MAP_ROLE_ROWS; ++row)
+            if (cached_machine_rows & bg_slot_masks[row]) role_cache[row].world_y |= ROLE_TICK_WRAPPED;
+    }
+#endif
     actor_tick=request->tick;
 #endif
     if (field_hidden) return build_hidden(request);
@@ -877,7 +975,7 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
     sky_changed = request->y < SKY_ROWS &&
         (visible.settlement != request->settlement || visible.night != request->night);
     fox_changed = visible.foxfire != request->foxfire &&
-                  request->y + ZOOM_FIELD_ROWS > (WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET) * ZOOM_CELL_TILES;
+                  request->y + ZOOM_FIELD_ROWS > ANIMATED_FROM_Y * ZOOM_CELL_TILES;
     if (!shift && !dy && !sky_changed && !fox_changed &&
 #ifdef MINE_CAMPAIGN
         (visible.tick==request->tick || request->y>=(world_shaft_bottom()+1u)*ZOOM_CELL_TILES) &&
@@ -900,6 +998,9 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
     uint8_t last = zoom_cell_index[request->x + column + retained - 1u] + 1u;
     tile_y = request->y;
     world_y = zoom_cell_index[tile_y];
+#ifdef MINE_HOURS
+    uint8_t machine_rows = hours_machine_detail_rows(world_y);
+#endif
     sub_y = (tile_y - world_y * ZOOM_CELL_TILES) * ZOOM_CELL_TILES;
     for (row = 0u; row < ZOOM_FIELD_ROWS; ++row, ++tile_y) {
         const uint8_t old_row = row + dy;
@@ -910,11 +1011,18 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
         if (!roles || !sub_y) {
             roles = &role_cache[world_y & ROLE_MASK];
             revision = world_row_revision(world_y);
-            uint8_t fox = fox_changed && world_y >= WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET;
+            uint8_t fox = fox_changed && world_y >= ANIMATED_FROM_Y;
             roles_changed = 0u;
+#ifdef MINE_HOURS
+            if (roles_stale(roles, world_y, revision, request->lift_y, machine_rows & 1u)) {
+                ZoomMapRoles before = *roles;
+                refresh_roles(roles, world_y, revision, request->lift_y, machine_rows & 1u);
+                before.world_y &= (uint8_t)~ROLE_TICK_WRAPPED;
+#else
             if (roles_stale(roles, world_y, revision, request->lift_y)) {
                 ZoomMapRoles before = *roles;
                 refresh_roles(roles, world_y, revision, request->lift_y);
+#endif
                 if (before.world_y == world_y) {
                     compare_roles(&before, roles, first, last, fox, change);
                     roles_changed = 1u;
@@ -972,6 +1080,9 @@ ZoomMapResult zoom_map_update(const ZoomMapRequest *request, const PanelBounds *
         if (sub_y == ZOOM_CELL_TILES * ZOOM_CELL_TILES) {
             sub_y = 0u;
             ++world_y;
+#ifdef MINE_HOURS
+            machine_rows >>= 1u;
+#endif
         }
     }
     publish_map(request);
@@ -1249,19 +1360,32 @@ static uint8_t place_visible(const ZoomObjectStamp *stamp)
 #endif
 
 static uint8_t add_stamp(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t attr,
+#ifdef MINE_HOURS
+                         const ZoomObjPiece *candidate, uint8_t count, uint8_t dx, uint8_t dy)
+#else
                          const ZoomObjRole *stamp)
+#endif
 {
     ZoomObjectPiece pieces[OBJ_STAMP_LIMIT];
     ZoomObjectStamp staged = { x, y, pieces, 0u };
     uint8_t i, original_count = mine_zoom_cache.object_budget.count;
+#ifndef MINE_HOURS
     uint8_t count = stamp->count;
+#endif
     uint8_t flip_x = attr & BG_FLIP_X, flip_y = attr & BG_FLIP_Y;
     uint8_t base_attr = (attr & (uint8_t)~PALETTE_MASK) | OBJ_PALETTE_BANK;
+#ifndef MINE_HOURS
     const ZoomObjPiece *candidate = &zoom_obj_pieces[stamp->first];
+#endif
     ZoomObjectPiece *piece = pieces;
     for (i = 0u; i < count && staged.count < OBJ_STAMP_LIMIT; ++i, ++candidate) {
+#ifdef MINE_HOURS
+        uint8_t offset_x = flip_x ? dx - candidate->x : candidate->x;
+        uint8_t offset_y = flip_y ? dy - candidate->y : candidate->y;
+#else
         uint8_t offset_x = flip_x ? 16u - candidate->x : candidate->x;
         uint8_t offset_y = flip_y ? 16u - candidate->y : candidate->y;
+#endif
         int16_t piece_x = x + offset_x, piece_y = y + offset_y;
         /* Bias the coordinate so either clipped edge fails one test. */
         if ((uint16_t)(piece_x + ZOOM_TILE_PIXELS - 1u) >= ZOOM_FIELD_WIDTH + ZOOM_TILE_PIXELS - 1u ||
@@ -1309,8 +1433,26 @@ static uint8_t add_role(int16_t x, int16_t y, uint8_t art, uint8_t role, uint8_t
 #ifndef MINE_CAMPAIGN
     if (stamp->compact != OBJ_NO_ROLE && art != ART_S_CURSOR) stamp = &zoom_obj_stamps[stamp->compact];
 #endif
+#ifdef MINE_HOURS
+    return add_stamp(x, y, art, role, attr, &zoom_obj_pieces[stamp->first], stamp->count, 16u, 16u);
+#else
     return add_stamp(x, y, art, role, attr, stamp);
+#endif
 }
+
+#ifdef MINE_HOURS
+uint8_t zoom_sprite_add_wide(int16_t x, int16_t y, uint8_t art,
+                             const ZoomObjPiece *pieces, uint8_t count, uint8_t attr,
+                             uint8_t width, uint8_t height) MINE_BANKED
+{
+    x -= object_camera_x;
+    y -= object_camera_y;
+    if ((uint16_t)(x + width - 1) >= ZOOM_FIELD_WIDTH + width - 1 ||
+        (uint16_t)(y + height - 1) >= ZOOM_FIELD_HEIGHT + height - 1 ||
+        count > OBJ_STAMP_LIMIT) return 0u;
+    return add_stamp(x, y, art, OBJ_NO_ROLE, attr, pieces, count, width - 8u, height - 8u);
+}
+#endif
 
 uint8_t zoom_sprite_add(int16_t x, int16_t y, uint8_t art, uint8_t attr) MINE_BANKED
 {

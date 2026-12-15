@@ -4,21 +4,33 @@
 #include <string.h>
 #include "campaign.h"
 #include "ui.h"
+#ifdef MINE_HOURS
+#include "hours/fuel.h"
+#include "hours/research.h"
+#include "hours/engineering.h"
+#endif
 #ifdef MINE_BANKED_ROM
 #include "tutorial.h"
 #include <gb/gb.h>
 
 __at (0xd000) Realm realm;
+#ifdef MINE_HOURS
+__at (0xd540) Claim dormant;
+#else
 __at (0xd400) Claim dormant;
+#endif
 #else
 Realm realm;
 Claim claims[PITS];
 #endif
-#ifdef MINE_BANKED_ROM
-typedef char RealmFits[sizeof(Realm)<=1024 ? 1 : -1];
-typedef char ClaimFits[sizeof(Claim)<=1728 ? 1 : -1];
+#ifdef MINE_HOURS
+typedef char RealmFits[sizeof(Realm)<=0x540u ? 1 : -1];
 #else
 typedef char RealmFits[sizeof(Realm)<=1024 ? 1 : -1];
+#endif
+#ifdef MINE_BANKED_ROM
+typedef char ClaimFits[sizeof(Claim)<=1728 ? 1 : -1];
+#else
 typedef char ClaimsFit[sizeof(claims)<=5376 ? 1 : -1];
 #endif
 extern uint8_t world_shaft_depth;
@@ -35,6 +47,10 @@ extern uint8_t wave_countdown, wave_gap, wave_member, wave_order;
 void campaign_archive(void) MINE_BANKED
 {
     uint8_t pit=R.active;
+#ifdef MINE_HOURS
+    hours_crew_archive(pit);
+    hours_fuel_archive(pit);
+#endif
     uint8_t old=campaign_bank(PIT_BANK+pit,0);
     Claim *p=&PIT(pit);
     memcpy(&p->sim, &mine_sim, sizeof mine_sim);
@@ -81,6 +97,11 @@ void campaign_fetch(uint8_t pit) MINE_BANKED
     wave_member=p->member;
     wave_order=p->order;
     campaign_bank(old,0);
+#ifdef MINE_HOURS
+    mine_sim.tech=hours_tech_flags();
+    hours_crew_fetch(pit);
+    hours_fuel_fetch(pit);
+#endif
 #ifdef MINE_TRIAL
     trial_set_pace();
 #endif
@@ -96,6 +117,12 @@ void campaign_new_pit(uint8_t pit) MINE_BANKED
     campaign_archive();
     R.active=pit;
     sim_init(R.seed ^ (pit==RED_PIT ? 0x759bu : 0xbd37u));
+#ifdef MINE_HOURS
+    mine_sim.tech=hours_tech_flags();
+    hours_crew_init(pit,0);
+    hours_fuel_init(pit);
+    hours_fuel_fetch(pit);
+#endif
     mine_sim.cash=SHIFT_RESERVE;
     world_terrain_cells[WORLD_FIRST_LEVEL_Y+1u][WORLD_START_DRILL_X]=
         52u+(mine_sim.seed&15u)+pit*3u;
@@ -123,7 +150,7 @@ void campaign_reset(void) MINE_BANKED
     /* New deed from the mine pause menu skips the title's tutorial
      * switch. Keep that choice alone so Quill introduces the new pit. */
     uint8_t guided=ui.session==1u ? 0u : R.tutor[0];
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     /* The field pause menu can restart a seed during the opening
      * repair. Carry the agreed settings through that path as well. */
     uint8_t terms=ui.session==1u ? 0u : R.trial_rules;
@@ -131,7 +158,7 @@ void campaign_reset(void) MINE_BANKED
 #endif
     campaign_start(mine_sim.seed);
 #ifdef MINE_TRIAL
-#ifdef MINE_BANKED_ROM
+#if defined(MINE_BANKED_ROM) && !defined(MINE_HOURS)
     R.trial_rules=terms;
 #endif
     trial_set_pace();
@@ -154,6 +181,11 @@ void campaign_ready(void) MINE_BANKED
     if (!R.ready && TRIAL_ON(T_SEAMS)) extend_recovery();
 #endif
     R.ready=1;
+#ifdef MINE_HOURS
+    hours_crew_archive(HOME_PIT);
+    hours_fuel_archive(HOME_PIT);
+    hours_field_sync();
+#endif
     R.looking=1;
     R.where=R.active=0;
 #ifdef MINE_TRIAL
@@ -182,6 +214,12 @@ uint16_t campaign_seed(void) MINE_BANKED
 void campaign_open(void) MINE_BANKED
 {
     uint8_t old=campaign_bank(BOOK_BANK,0);
+#ifdef MINE_HOURS
+    if (R.looking) {
+        hours_crew_archive(R.active);
+        hours_fuel_archive(R.active);
+    }
+#endif
     if (R.looking) campaign_accounts(1);
     R.looking=0;
     R.focus=R.posts[R.where];
@@ -203,6 +241,11 @@ void campaign_detail(uint8_t pit) MINE_BANKED
     R.focus=R.posts[pit];
     house.away=0;
     house.page=H_FIELD;
+#ifdef MINE_HOURS
+    hours_crew_fetch(pit);
+    hours_fuel_fetch(pit);
+    hours_field_sync();
+#endif
 #ifdef MINE_TRIAL
     /* The crew may have posted the first sale while we were at the desk. */
     trial_set_pace();
@@ -243,7 +286,14 @@ static void move_frame(uint8_t to,uint8_t accounts) __naked
         ld a, d
         ld (hl+), a
         ld a, h
+#ifdef MINE_HOURS
+        cp #0xd5
+        jr nz, 07101$
+        ld a, l
+        cp #0x40
+#else
         cp #0xd4
+#endif
         jr nz, 07101$
 07102$:
         ld hl, #_house

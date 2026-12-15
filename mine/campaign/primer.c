@@ -1,6 +1,16 @@
 #include "primer.h"
 #include "type.h"
 
+#ifdef MINE_HOURS
+static const uint8_t notes[]={
+    HI_GOODS,HI_PRICE,HI_PRODUCTION,HI_RESEARCH,HI_TENDER,HI_LEVERAGE,
+    HI_WARD,HI_SUPPORT,HI_HEAT,HI_SURETY,HI_PURSE,HI_LOANS,HI_DEBT,
+    HI_REPAIR,HI_INTEREST,HI_MAIL,HI_AUTHORITY,HI_CARGO,HI_ROUTE,
+    HI_UPKEEP,HI_WARDS,HI_ROUTE,HI_CHARTER,HI_FREIGHT
+};
+typedef char AllNotes[sizeof notes==PR_TOTAL-PR_HELD ? 1 : -1];
+#endif
+
 /* Keep the type and its compositor in this bank. The book reads only
  * public information, even when the House is a long ride from a pit. */
 typedef struct {
@@ -21,6 +31,18 @@ static const Article articles[]={
       "mould can yield 2 Glass."},
      {PR_SALT,PR_ORDER,PR_MARKET}},
 
+#ifdef MINE_HOURS
+    {"Exchange prices","A signed lot costs a quarter.",
+     {"Ask is the price to buy.",
+      "Bid is the price to sell.",
+      "A opens a ticket. Set size.",
+      "Check first and last price.",
+      "A signs the lot. B cancels.",
+      "Bids fall as shelves fill.",
+      "Check Prices and forecast",
+      "for buyers and rail demand."},
+     {PR_HELD,PR_STUDY,PR_HEAT}},
+#else
     {"Exchange prices","The House pays for purchases.",
      {"Buy at the asking price.",
       "Sell for $2 less.",
@@ -31,18 +53,48 @@ static const Article articles[]={
       "Public study brings new goods",
       "to market as the city grows."},
      {PR_HELD,PR_STUDY,PR_HEAT}},
+#endif
 
     {"Making a batch","Ward > Refine > Make",
      {"Take one of each ingredient",
       "to an open workshop. Guests",
       "pay $4 from the House. Your",
       "own bench is free by hand.",
+#ifdef MINE_HOURS
+      "Hand work takes two quarters.",
+      "A steward can run one batch",
+      "per shift for $1, unless a",
+      "Cold still or Governor fits."},
+#else
       "A steward can run one batch",
       "per shift for $1 House cash.",
       "Fit a Cold still or Governor",
       "in Machine sockets to waive it."},
+#endif
      {PR_HELD,PR_WARD,PR_STUDY}},
 
+#ifdef MINE_HOURS
+    {"Patents and rank","Open the House Patent Book.",
+     {"Every mine shares the book.",
+      "Left and Right change branch.",
+      "Read the price and ranks.",
+      "Check the study it needs.",
+      "Metallurgy I opens Coils.",
+      "Binding I opens Seals.",
+      "Engineering rank I opens",
+      "gear. The mine buys the gear."},
+     {PR_ORDER,PR_COIL,PR_SEAL}},
+    {"Commissions","Exchange > Commission",
+     {"Deliver the requested good",
+      "from your warehouse.",
+      "Check the quoted payment.",
+      "You also earn one leverage.",
+      "Delivery takes one shift.",
+      "It uses the ward's stamp.",
+      "A tender uses that stamp too.",
+      "Wait for the next book."},
+     {PR_LEVERAGE,PR_HELD,PR_ORDER}},
+#else
     {"Study and rank","Visit Orra College in town.",
      {"Study Coils for rank 1,",
       "then Seals for rank 2.",
@@ -64,6 +116,7 @@ static const Article articles[]={
       "allow for debt payments.",
       "The next request will differ."},
      {PR_LEVERAGE,PR_HELD,PR_ORDER}},
+#endif
 
     {"Leverage","A favour owed to your House.",
      {"Gain one when a family pays",
@@ -90,10 +143,17 @@ static const Article articles[]={
     {"Support and votes","3 support secures one vote.",
      {"Take a lease for 1 support.",
       "Canvass for one more. Pay",
+#ifdef MINE_HOURS
+      "the signed quote. Standing",
+      "and Council affect it.",
+      "A closure suspends the vote.",
+      "A regent and defences help.",
+#else
       "$10 plus $2 per support from",
       "the House and spend a shift.",
       "Council privilege saves $4.",
       "A raid suspends the vote.",
+#endif
       "Call in a debt for support",
       "or buy blocks two and five."},
      {PR_LEVERAGE,PR_PRIVILEGES,PR_BOND}},
@@ -115,9 +175,15 @@ static const Article articles[]={
       "You keep the Seal. Council",
       "checks the last pit reports.",
       "Two open pits waive the bond.",
+#ifdef MINE_HOURS
+      "Read the exact cash quote.",
+      "Banking, standing and",
+      "frontage can change it."},
+#else
       "Each missing report of an",
       "open pit costs $18 or $12",
       "with the Bank privilege."},
+#endif
      {PR_REPORT,PR_PRIVILEGES,PR_SEAL}},
 
     {"House and pit cash","Two purses. Check the label.",
@@ -139,7 +205,11 @@ static const Article articles[]={
       "Marquis lends $70. Owe $84",
       "in 12 shifts or risk losing",
       "your best ward's support.",
+#ifdef MINE_HOURS
+      "Check term and standing."},
+#else
       "All collect from the House."},
+#endif
      {PR_OPENING,PR_PIT,PR_ADVANCE}},
 
     {"Opening agreement","The first pit pays from sales.",
@@ -156,8 +226,13 @@ static const Article articles[]={
     {"Pit credit and arrears","Ordinary builds leave $24.",
      {"The pit can use that reserve",
       "then borrow up to $48 for",
+#ifdef MINE_HOURS
+      "wages and vital repairs.",
+      "Buy coal from the House.",
+#else
       "wages, vital coal and most",
       "repairs. Debt blocks builds.",
+#endif
       "In command, sales and salvage",
       "pay arrears. For a strike,",
       "Restore service pays them",
@@ -175,7 +250,12 @@ static const Article articles[]={
       "it, only $22 comes back."},
      {PR_REPORT,PR_LEVERAGE,PR_CREDIT}},
 
-    {"Reports and delays","Select > Holdings",
+    {"Reports and delays",
+#ifdef MINE_HOURS
+     "Cabinet > Works > Titles",
+#else
+     "Select > Holdings",
+#endif
      {"Age counts shifts since the",
       "last signed report. Compare",
       "Report with Now. Next mail",
@@ -186,6 +266,18 @@ static const Article articles[]={
       "Dove Relay speeds the post."},
      {PR_CARGO,PR_RAIL,PR_STEWARD}},
 
+#ifdef MINE_HOURS
+    {"Stewards and regents","Open Staff in the Cabinet.",
+     {"Retain, then choose a post.",
+      "Check authority at that post.",
+      "It must match the severity.",
+      "Pits need cash for the bill.",
+      "House pays bills elsewhere.",
+      "Check loyalty and conduct.",
+      "Read dated reports for harm.",
+      "A regent helps hold votes."},
+     {PR_REPORT,PR_HOUSE,PR_VOTE}},
+#else
     {"Stewards and regents","Select > Officers & regent",
      {"One officer holds one post.",
       "A steward needs authority",
@@ -196,6 +288,7 @@ static const Article articles[]={
       "can cost a life. A regent",
       "defends votes in your absence."},
      {PR_REPORT,PR_HOUSE,PR_VOTE}},
+#endif
 
     {"Cargo and dividends","Ore at drills is still buried.",
      {"Only sound, connected drills",
@@ -210,9 +303,15 @@ static const Article articles[]={
 
     {"Depot and relay","Lease on the regional map.",
      {"Iron Depot cuts long rides",
+#ifdef MINE_HOURS
+      "by one shift while open.",
+      "Check the trip before",
+      "deciding road or rail.",
+#else
       "by one shift. Your pit crews",
       "pay $2 less per load while",
       "the depot stays open.",
+#endif
       "Dove Relay cuts mail time by",
       "one shift. Raise it to grade",
       "two for mail in one shift.",
@@ -267,11 +366,19 @@ static const Article articles[]={
      {"three shifts. One change",
       "takes four. More take five.",
       "Freight stops send samples.",
+#ifdef MINE_HOURS
+      "Read signed sales terms.",
+      "Look for freight demand",
+      "and route bonuses before",
+      "ordering more goods.",
+      "Open the Consignment Office."},
+#else
       "Timber remits $4 per call.",
       "A spa buys Tonic at $10 over",
       "market. An observatory pays",
       "$13 over for a Coil, with one",
       "study note and one tremor."},
+#endif
      {PR_CHARTERS,PR_STUDY,PR_COIL}}
 };
 
@@ -305,6 +412,9 @@ static void contents(uint8_t ref)
         link(11,PR_HELD);
         link(12,PR_WARD);
         link(13,PR_BOND);
+#ifdef MINE_HOURS
+        option(14,PG_MANUAL,HI_INDEX,"[i] Look up a term");
+#endif
         hint(15,"Reading takes no time.");
     } else if (ref==PR_GOODS) {
         gold(2,"Raw goods");
@@ -329,7 +439,11 @@ typedef struct {
 } WareEntry;
 
 static const WareEntry goods[]={
+#ifdef MINE_HOURS
+    {"Clinker used in two recipes.",
+#else
     {"Black grit that burns cold.",
+#endif
      "With Salt it makes Glass.",
      "With Glass it makes a Coil.",{PR_GLASS,PR_COIL}},
     {"Pale crystals from the rock.",
@@ -340,7 +454,11 @@ static const WareEntry goods[]={
      "Take both to Physic Row.",{PR_TONIC,PR_SALT}},
     {"A pane that holds a shadow.",
      "Add Cinder for a Coil.",
+#ifdef MINE_HOURS
+     "Metallurgy I opens Coils.",{PR_COIL,PR_SALT}},
+#else
      "Study Coils at the College.",{PR_COIL,PR_SALT}},
+#endif
     {"A cordial for the unquiet.",
      "Add a Coil for a Seal.",
      "Ash Chapel takes Tonic too.",{PR_SEAL,PR_ICHOR}},
@@ -367,7 +485,11 @@ static void material(uint8_t i)
     } else {
         uint8_t rank=campaign_need(i);
         row(3,wards[i-GLASS]);
+#ifdef MINE_HOURS
+        if (rank) add(3,i==SEAL ? "   Binding I" : "   Metallurgy I");
+#else
         if (rank) { add(3,"    College rank "); num(3,rank); }
+#endif
         row(4,"Use 1 "); add(4,wares[campaign_supplies(i,0)]);
         add(4," + 1 "); add(4,wares[campaign_supplies(i,1)]);
         row(5,"Guest fee   $4 House cash");
@@ -398,7 +520,7 @@ void page_primer(void) MINE_BANKED
         if (ref==PR_LEVERAGE) { add(0,"    Held "); num(0,R.leverage); }
         gold(1,a->lead);
         for (uint8_t i=0;i<8;++i) row(i+(i<4 ? 3u : 4u),a->lines[i]);
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
         if (ref==PR_MARKET && TRIAL_ON(T_MARKET)) {
             row(4,"Bids start $2 lower.");
             row(5,"At 6 Heat the gap adds $1.");
@@ -420,6 +542,9 @@ void page_primer(void) MINE_BANKED
             row(10,"shifts. Mail takes time.");
             row(11,"Ride to restore service.");
         }
+#endif
+#ifdef MINE_HOURS
+        option(12,PG_MANUAL,notes[ref-PR_HELD],"[i] Read the current rule");
 #endif
         for (uint8_t i=0;i<3;++i) link(13u+i,a->see[i]);
         link(16,PR_INDEX);

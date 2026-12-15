@@ -1,0 +1,44 @@
+#ifndef HOUSE_HOURS_MARKS_H
+#define HOUSE_HOURS_MARKS_H
+
+/* One byte in the compositor's row, in enum Good order. The name
+ * follows the mark so a crowded line can keep the whole word. */
+#ifdef MINE_HOURS
+#define WARE_CINDER "\200Cinder"
+#define WARE_SALT   "\201Salt"
+#define WARE_ICHOR  "\202Ichor"
+#define WARE_GLASS  "\203Glass"
+#define WARE_TONIC  "\204Tonic"
+#define WARE_COIL   "\205Coil"
+#define WARE_SEAL   "\206Seal"
+#else
+#define WARE_CINDER "Cinder"
+#define WARE_SALT   "Salt"
+#define WARE_ICHOR  "Ichor"
+#define WARE_GLASS  "Glass"
+#define WARE_TONIC  "Tonic"
+#define WARE_COIL   "Coil"
+#define WARE_SEAL   "Seal"
+#endif
+
+#ifdef HOUSE_LETTERPRESS_MARKS
+enum { WARE_MARK=0x80u, INFO_MARK=0x87u, OPEN_MARK, CLOSE_MARK };
+
+/* High bit at left. Ore, salt cluster, drop, pane, bottle, helix,
+ * wax wafer, information plaque and the two tab brackets. */
+static const uint8_t mark_face[][7]={
+    {0x00,0x30,0x7c,0xda,0xf6,0x7e,0x3c},
+    {0x20,0x70,0xf8,0x74,0x2e,0x1c,0x08},
+    {0x10,0x30,0x38,0x6c,0x6c,0x7c,0x38},
+    {0xfc,0x84,0x8c,0x94,0xa4,0xc4,0xfc},
+    {0x38,0x10,0x38,0x44,0x54,0x7c,0x38},
+    {0x00,0x54,0xfe,0xaa,0xaa,0xfe,0x54},
+    {0x38,0x44,0x92,0xba,0x44,0x38,0x28},
+    {0x7c,0x82,0x92,0x82,0x92,0x92,0x7c},
+    {0xe0,0x80,0x80,0x80,0x80,0x80,0xe0},
+    {0xe0,0x20,0x20,0x20,0x20,0x20,0xe0}
+};
+
+static const uint8_t mark_advance[]={8,8,8,8,8,8,8,8,4,4};
+#endif
+#endif

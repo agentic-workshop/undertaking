@@ -54,7 +54,7 @@ function spoken(name) {
   return key;
 }
 
-function resolve(node, page, index, lookup) {
+function resolve(node, page, index, lookup, vertical) {
   const list = node.kind !== 'article';
   if (!list) fields(page,['art','plate','lines','see','requires','known'],'page');
   const targets = list ? page.items.map(i => i.key) : page.see;
@@ -77,7 +77,7 @@ function resolve(node, page, index, lookup) {
     portrait ? 'portrait' : plate!=='NONE' ? 'specimen' : art==='NONE' ? 'text' : 'article';
   const geometry = {
     template,title:node.title,parent:node.parent,page:index+1,pages:node.pages.length,
-    items,links,captions,compact,aside:directory && items.every(x => measure(x)<=72),
+    items,links,captions,compact,vertical,aside:directory && items.every(x => measure(x)<=72),
   };
   function draw(lines) {
     if (!list) {
@@ -107,7 +107,7 @@ function resolve(node, page, index, lookup) {
   return out;
 }
 
-export function link(entries, sections=shelves, previous=legacy) {
+export function link(entries, sections=shelves, previous=legacy, vertical=false) {
   for (const s of sections) {
     if (typeof s.key!=='string' || !/^[a-z][a-z0-9_]*$/.test(s.key)) fail('invalid section key');
     safe(s.key);
@@ -122,7 +122,7 @@ export function link(entries, sections=shelves, previous=legacy) {
     fields(e,['key','title','aliases','icon','source','pages','visibility'],'article');
     if (typeof key!=='string' || !/^[a-z][a-z0-9_]*$/.test(key)) fail('invalid key '+key);
     safe(key);
-    if (!/^(?:src|house|campaign)\/[a-z_0-9]+\.[ch]$/.test(e.source) || !existsSync(root+e.source))
+    if (!/^(?:src|house|campaign(?:\/hours)?)\/[a-z_0-9]+\.[ch]$/.test(e.source) || !existsSync(root+e.source))
       fail('unknown rule '+e.source);
     if (!Array.isArray(e.pages) || !e.pages.length || e.pages.length>99) fail('invalid leaf count '+key);
     if (!Array.isArray(e.aliases) || !e.aliases.length) fail('no aliases '+key);
@@ -139,7 +139,7 @@ export function link(entries, sections=shelves, previous=legacy) {
   const index={key:'ranges',title:'A to Z',icon:'INDEX'};
   const nodes=[
     directory('contents','Field Codex','Contents','contents','PAPER',
-      sheets(sections,7).map(part=>[index,...part])),
+      vertical ? sheets([index,...sections]) : sheets(sections,7).map(part=>[index,...part])),
     directory(index.key,index.title,'Contents','ranges','DESK',
       [ranges.map(set=>({key:'index_'+set,title:set.split('').join('   '),icon:'JOURNAL'}))]),
     ...sections.map(s=>directory(s.key,s.title,'Contents','section',s.art,
@@ -153,7 +153,7 @@ export function link(entries, sections=shelves, previous=legacy) {
   const lookup=unique(nodes.map((n,id)=>[n.key,{...n,id}]),'record');
   const records=Array.from(lookup.values(), n => {
     try {
-      return {...n,pages:n.pages.map((p,i)=>resolve(n,p,i,lookup))};
+      return {...n,pages:n.pages.map((p,i)=>resolve(n,p,i,lookup,vertical))};
     } catch (error) { fail(n.key+' '+error.message); }
   });
   // Either path must lead to all the same facts. A related-article shortcut

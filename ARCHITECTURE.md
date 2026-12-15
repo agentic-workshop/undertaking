@@ -1,5 +1,31 @@
 # Project Ono Sendai architecture
 
+## The House of Hours
+
+**14 December 2026 · ONO-170 through ONO-238.** JC commissioned the expanded campaign. Codex owns the following implementation choices for the local playtest. Release and hardware acceptance remain with JC.
+
+Keep the original campaign and trial as executable controls. Build the new GBDK cartridge under `MINE_HOURS` with its own object directory and a 128-bank MBC5 image. Keep the original 8 KiB, two-slot save contract. Reclaim space in the text cache, extend account mirroring and compact the actual editable mine rather than discard mines or save only their seeds. Give the new journal its own version and browser namespace. Import old books as copies and expire their obsolete East permits.
+
+Generation is keyed by the deed and stable IDs. Reading never rolls the economic random stream. Keep static prose and art in switched ROM banks. Only mutable facts enter the journal. Orders use native campaign and placement rules in both emulators. The cartridge owns every outcome. Avoid storing a second simulation in the player. A whole shift runs the same mail, incident, production, fiscal and crisis cycle whether earned in the town or the field. Files, office and staff survive time away. Movable actors share the finite sprite table. Stationary plant belongs to the map.
+
+Use [the baseline review](acceptance/undertaking-hours/review/README.md) and the exact [build scope](FEATURE_DECOMPOSITION.md#the-house-of-hours) to check the integration. Older proof applies to the cited builds only.
+
+**15 December · candidate review.** For ONO-232 to ONO-234 Codex chose to keep the two-slot v7 layout. The standing coal ceiling belongs to each crew. Use reserved bytes for price and order history. A purchase follows the same shelf rule as a manual lot. It can run before an away shift, using the posted rate and prior balance. Preserve the initiating order's receipt. Apply Banking when a renewed family note is signed and Recruiting when the candidate actually joins. A final paid order can present a locked receipt before the ending without a second settlement or a new save.
+
+**15 December · ONO-235.** The four chronicle cycles use all 24 existing case slots. A hearing reads the verdict of the parent file and evidence from a second file. Two unused v7 bytes record which hearings have closed and which sentences stand. Use a separate page with a register and focused reading, one of the reserved order codes and the existing signature clock. Preserve the cold-load size and every older docket ID. Check the decision masks against their source files before resuming. The survey house below the summit lock is accessible before the election. Its witnesses must never name the current Sleeper.
+
+**15 December · ONO-236 to ONO-238.** Codex selected a persistent veteran disposition alongside the first service specialty. Pack it into unused high bits of the specialty byte. Use two reserved Hours bytes for the public article and ratification history. The chamber belongs to the existing offices page. Its signed orders use a disjoint part of the office argument space. Public estimates read the staff on file. Incident checks use the actual incumbents. The design preserves the Realm size, 12 officer seats and the previous action numbers.
+
+**15 December · ONO-205.** The working gallery revealed a lost direction between foreground polls. Codex assigned a single fixed WRAM byte to held directions while the active 1× field can span multiple VBlanks. The interrupt observes releases only. The foreground handles every press, repeat and chord. The release mask is disarmed before polling the controller normally. Check [both cores and the crowded gallery](acceptance/undertaking-hours/qualification/pulse/README.md) and repeat the camera, raster and chord routes with the exact linked build.
+
+**15 December · ONO-222.** A controller run through the Upper Survey House found a travel hint tied to crisis state. Codex chose to derive summit access from election, as the arrival card does. Keep a single hearing register with the same case checks. The mountain shortcut opens its Heights tab and the standard bookmark stack owns the return. Remove the unreachable trial contract cards from the Hours object. Preserve v6 IDs for import.
+
+### Playable journal
+
+**15 December · ONO-239 through ONO-241.** Codex selected an offline companion to the qualified cartridge for the local playtest. JC retains the release decision. The working campaign has its own storage. Each visit instead opens a fresh sandboxed frame with an in-memory battery. A screen starts with its original signed parent or a blank deed. Replay the recorded four-frame presses, stopping before the selected screen's next input. Allow only the five single-frame corrections already measured in the [browser comparison](acceptance/undertaking-hours/qualification/player/README.md). Compare the entire live screen at five bits per channel before giving control to the player. Clear all inputs on transfer. No CPU snapshot, memory edit or alternate game rules enter the replay.
+
+An embedded touch can arrive at the right control and generate a mouse click at a different height. Handle a completed, unmoved single tap at its original target and suppress its duplicate click. Keep the existing joypad pointer handlers for simultaneous buttons. Freeze the first field book and acceptance files as the baseline. Reuse the original campaign HTML, ROM, symbols and exported journals byte for byte in the companion kit. Test every link to a moment and a new exported consequence in an independent emulator.
+
 ## A separate balance cartridge
 
 **14 December 2026 · ONO-158 through ONO-169.** JC requested the balance trials on the feature branch and retains the release decision. Codex selected the following design for the [local experiment](acceptance/undertaking-trials/README.md). Pit Books at `3306184` remains the reference. The ordinary campaign continues to write version 5.

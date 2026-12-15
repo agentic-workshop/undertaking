@@ -180,12 +180,43 @@ function check(dest,book,rom) {
   return banks;
 }
 
+function checkHours(book) {
+  const entries=new Map(book.records.map(record=>[record.key,record]));
+  const body=key=>entries.get(key).pages.map(page=>
+    page.runs.filter(run=>run.role==='body').map(run=>run.text).join(' ')).join('\n');
+  for (const entry of book.records.filter(record=>record.kind==='article')) {
+    assert.doesNotMatch(body(entry.key),
+      /east (?:gallery|permit|warrant)|mine office|trading takes no time|each private study/i,
+      entry.key+' uses an obsolete rule');
+  }
+  assert.match(body('drum'),/fitter at the lift still needs \$12/);
+  assert.match(body('recovery'),/owner|commission one job yourself/i);
+  assert.match(body('crew'),/idle hands still draw wages/i);
+  assert.match(body('bunker'),/Buy a lot using House cash/);
+  assert.match(body('exchange'),/each signed lot takes one quarter/i);
+  assert.match(body('college'),/Binding I opens Seals and needs Metallurgy I/);
+  assert.match(body('hazards'),/Darkness and Wilds,[^\n]*Politics and Crime/);
+  assert.match(body('casework'),/verdict closes a file/i);
+  for (const record of book.records) {
+    const plural=record.pages.length>1;
+    for (const [index,page] of record.pages.entries()) {
+      const parent=page.runs.find(run=>run.role==='parent').text;
+      assert.equal(parent,record.parent+(plural ? '   Up/Dn ' : '   ')+
+        (index+1)+'/'+record.pages.length);
+    }
+  }
+  return ['drum','recovery','crew','bunker','exchange','college','hazards','casework'];
+}
+
 const work=mkdtempSync(join(tmpdir(),'undertaking-codex-'));
 try {
-  const a=join(work,'a'), b=join(work,'b'), current=process.argv[2];
-  const {source,inputs}=await edition(process.argv[4]==='--trial');
-  const m=emit(link(source),a,inputs);
-  emit(link([...source].reverse()),b,inputs);
+  const args=process.argv.slice(2);
+  const flag=args.at(-1)?.startsWith('--') ? args.pop() : undefined;
+  const [current,romPath]=args;
+  const a=join(work,'a'), b=join(work,'b'), vertical=flag==='--hours';
+  const {source,inputs,catalogue}=await edition(flag);
+  const m=emit(link(source,catalogue,undefined,vertical),a,inputs,vertical);
+  emit(link([...source].reverse(),catalogue,undefined,vertical),b,inputs,vertical);
   const files=readdirSync(a).sort();
   assert.deepEqual(files,readdirSync(b).sort());
   for (const file of files) {
@@ -195,12 +226,13 @@ try {
   const oversized=structuredClone(m.records);
   for (const r of oversized) r.pages=Array(4).fill(r.pages).flat();
   rejects('bank allowance',/over Codex allowance|invalid group size/,
-    ()=>emit(oversized,join(work,'bad')));
-  const rom=process.argv[3] && read(process.argv[3]);
+    ()=>emit(oversized,join(work,'bad'),[],vertical));
+  const rom=romPath && read(romPath);
   const banks=check(a,m,rom);
   const result={deterministic:files,negative_cases:rejected,long_fixture:stall.pages.length,
       records:m.records.length,leaves:m.leaves,variants:m.variants,
       inputs:Object.keys(m.inputs).length,unused:m.unused,banks,
-      manifest_sha256:sha(read(a,'codex.json')),rom_sha256:rom && sha(rom)};
+      manifest_sha256:sha(read(a,'codex.json')),rom_sha256:rom && sha(rom),
+      hours_rules:vertical ? checkHours(m) : undefined};
   console.log(JSON.stringify(result,null,2));
 } finally {rmSync(work,{recursive:true,force:true});}

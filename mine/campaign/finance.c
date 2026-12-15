@@ -1,5 +1,8 @@
 #include "type.h"
 #include "primer.h"
+#ifdef MINE_HOURS
+#include "hours/finance.inc"
+#else
 
 static const char *const reason[]={
     "Agreed.","Short of House funds.","Visit the property first.","The shelf is bare.",
@@ -290,3 +293,4 @@ void page_finance(void) MINE_BANKED
     }
     }
 }
+#endif

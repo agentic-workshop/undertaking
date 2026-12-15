@@ -1,10 +1,14 @@
-#define JOURNAL_VERSION 6
+#ifndef MINE_HOURS
+#define JOURNAL_VERSION TRIAL_VERSION
 #define V5_BYTES offsetof(Realm,trial_rules)
 typedef char TrialPrefix[V5_BYTES==1008u && LEGACY_BYTES==912u && sizeof(Realm)==1013u ? 1 : -1];
 
 static uint8_t imported;
 
 uint8_t trial_imported(void) MINE_BANKED { return imported; }
+#else
+uint8_t trial_imported(void) MINE_BANKED { return 0; }
+#endif
 
 static uint8_t trial_sane(void)
 {

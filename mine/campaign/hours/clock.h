@@ -1,0 +1,6 @@
+#ifndef HOURS_CLOCK_H
+#define HOURS_CLOCK_H
+
+enum { HOURS_QUARTERS_PER_SHIFT=4, HOURS_LOT_QUARTERS=1 };
+
+#endif

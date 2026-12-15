@@ -6,7 +6,11 @@
  * the pit's signed reading. Held excludes samples still in the post. */
 LOCAL void pit_stock(uint8_t y,const Holding *pit)
 {
+#ifdef MINE_HOURS
+    caption(y,pit->known.stock>=1000u ? "Rig ore " : "Ore at drills ",pit->known.stock);
+#else
     caption(y,"Ore at drills ",pit->known.stock);
+#endif
     add(y,"  "); add(y,wares[pit->product]);
     add(y," held "); num(y,R.inventory[pit->product]);
 }

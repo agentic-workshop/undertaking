@@ -1,6 +1,7 @@
 #ifndef HOUSE_TYPE_H
 #define HOUSE_TYPE_H
 #include "album.h"
+#include "hours/marks.h"
 #include <string.h>
 #ifdef MINE_BANKED_ROM
 #define LOCAL static
@@ -18,14 +19,20 @@ static const char *const place_names[]={
     "Iron Depot","Dove Relay","Saint Orra","Ash Chapel","Mount Orra"
 };
 static const char *const wards[]={"Glassworks","Physic Row","Engine Hall","Seal Court"};
-static const char *const wares[]={"Cinder","Salt","Ichor","Glass","Tonic","Coil","Seal"};
+static const char *const wares[]={WARE_CINDER,WARE_SALT,WARE_ICHOR,WARE_GLASS,WARE_TONIC,WARE_COIL,WARE_SEAL};
 static const char *const powers[]={"The Bell Below","The Hollow Stag","The Moth Queen"};
 static const char *const families[]={"Morel","Falk","Duval","Eberl","Lutz","Weiss","Grau","Sorel"};
 static const char *const people[]={
     "Inez Shaw","Mlle. Voss","Herr Kurz","Dame Aster","Abbe Rill","Miss Cato",
     "Lord Fenn","Miss Finch","Sir Ames","Frau Kohl","Dr. Moss","Mme. Arno","Freiherr Eck"
 };
+#ifdef MINE_HOURS
+/* A filed DRY means no connected, intact rig has stock. Only the local
+ * survey may say whether the cause was damage, access, or exhaustion. */
+static const char *const faults[]={"Open","Lift out","Plant damage","Arrears","Rigs idle","Raid","Fallen"};
+#else
 static const char *const faults[]={"Open","Lift out","Breach","Arrears","Seam dry","Raid","Fallen"};
+#endif
 static const char *const agents[]={"Mine","Rail","Ward"};
 static const char *const districts[]={"Exchange","Council","College","Bank","Cinder Club"};
 static const char *const loans[]={"None","Repair","Growth","Club","Tithe"};
@@ -43,7 +50,11 @@ LOCAL const char *place(uint8_t p)
 }
 LOCAL const char *person(uint8_t index)
 {
+#ifdef MINE_HOURS
+    return index ? hours_person(index) : "Vacant";
+#else
     return index ? people[R.officer[index-1u].name] : "Vacant";
+#endif
 }
 LOCAL const char *ward_name(uint8_t cell)
 {
@@ -111,10 +122,22 @@ LOCAL void review(uint8_t y,uint8_t code,uint8_t arg,const char *s)
 {
     option(y,OP_REVIEW+code,arg,s);
 }
+/* An instant order in a legacy book now uses part of the owner's shift.
+ * Show a ticket before debiting materials, time or money. */
+#ifdef MINE_HOURS
+#define timed_order review
+#else
+#define timed_order order
+#endif
 LOCAL void status_line(uint8_t y)
 {
     gold(y,"Shift "); num(y,R.turn);
-    add(y,"  House "); money(y,R.cash);
+#ifdef MINE_HOURS
+    add(y,R.crisis && R.turn>=10000u ? " House " : "  House ");
+#else
+    add(y,"  House ");
+#endif
+    money(y,R.cash);
     if (R.crisis && !R.ending) { add(y,"  T"); num(y,R.clock); }
 }
 LOCAL void caption(uint8_t y,const char *s,uint16_t n)

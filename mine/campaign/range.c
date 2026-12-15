@@ -124,7 +124,7 @@ static void service(uint8_t n)
                 (t==1u ? R.inventory[TONIC] : R.inventory[COIL])))
             add(12,"Running");
         else shorthand(12,n);
-        if (reach_running(n)) order(13,ACT_SERVICE,n,"Suspend this order");
+        if (reach_running(n)) timed_order(13,ACT_SERVICE,n,"Suspend this order");
         else review(13,ACT_SERVICE,n,"Start a standing order");
     }
     option(14,OP_PLAN,n,"Plot a line from here");
@@ -143,7 +143,15 @@ static void contract(uint8_t n)
         row(12,t&1u ? "Sales start on your order." : "Service starts on signing.");
         row(13,"One shift. Keep the rights.");
         option(14,OP_ACCEPT,0,"Pay   "); money(14,reach_price(n));
-    } else {
+    }
+#ifdef MINE_HOURS
+    else if (reach_running(n)) {
+        row(12,"No further shipments.");
+        row(13,"Resume at this station.");
+        option(14,OP_ACCEPT,0,"Suspend service");
+    }
+#endif
+    else {
         row(12,t&1u ? "Draw stock automatically." : "Start on the next train.");
         row(13,"Suspend at any time.");
         option(14,OP_ACCEPT,0,"Authorise service");

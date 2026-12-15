@@ -1,5 +1,24 @@
 #include "sim_internal.h"
 
+#ifdef MINE_HOURS
+/* The field's technology mask is a projection of the House patent book.
+ * Placement still reads it, while all upgrades settle against House cash. */
+uint8_t sim_research_cost(uint8_t research) MINE_BANKED
+{
+    (void)research;
+    return 0;
+}
+
+uint8_t sim_research_reason(uint8_t research) MINE_BANKED
+{
+    return research<SIM_RESEARCH_COUNT ? P_LOCKED : P_KIND;
+}
+
+uint8_t sim_research(uint8_t research) MINE_BANKED
+{
+    return sim_research_reason(research);
+}
+#else
 static uint8_t research_flag(uint8_t research)
 {
     switch (research) {
@@ -42,3 +61,4 @@ uint8_t sim_research(uint8_t research) MINE_BANKED
     sim_spend(sim_research_cost(research));
     return P_OK;
 }
+#endif

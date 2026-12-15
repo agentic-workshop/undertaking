@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211724">
+  <meta name="rom-sha256" content="FIELD_BOOK_SHA256">
+  <title>House of Hours · Field Book</title>
+  <style>FIELD_BOOK_CSS</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to field book</a>
+  <header class="banner" style="--skyline:url('data:image/png;base64,FIELD_BOOK_SKYLINE')">
+    <div class="wrap">
+      <div class="masthead">
+        <a href="#main" class="imprint"><i aria-hidden="true"></i> Undertaking</a>
+        <nav aria-label="Field book">
+          <a href="#visits">Saved visits</a>
+          <a href="#guide">Player guide</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <p class="eyebrow">Experimental cartridge edition</p>
+        <h1>House of Hours</h1>
+        <p class="lede">The lift has broken. The bank wants a share of every load. And someone at the pay office is still charging six drowned men for the ferry home.</p>
+        <div class="hero-links">
+          <a class="button button-brass" href="./Undertaking.html">Open the campaign <span aria-hidden="true">↗</span></a>
+          <a class="sample" href="#visit-depths">Try the cavern watch <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="visits" class="visits" aria-labelledby="visits-title">
+      <div class="section-title">
+        <h2 id="visits-title">Saved visits</h2>
+        <p>Choose a moment in the campaign. You play a copy of a signed journal. Export your save before closing the visit to keep your changes.</p>
+      </div>
+      <div class="subjects" role="tablist" aria-labelledby="visits-title">FIELD_BOOK_TABS</div>
+      FIELD_BOOK_PANELS
+      <noscript><p>Enable JavaScript to browse and play the saved visits.</p></noscript>
+    </section>
+
+    <section id="guide" class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Player guide</h2>
+      <div class="guide-grid">
+        <div class="guide-article">
+          <h3>The first shift</h3>
+          <ol>
+            <li>Press <strong>A</strong> on the title. On the deed, use <strong>B</strong> to turn on Quill’s tutorial, then <strong>A</strong> to sign. If you already have a journal, select <strong>New deed with tutorial</strong> to start fresh.</li>
+            <li>Follow the lift report to the Exchange Bank in Saint Orra. From Pit Station, go <strong>Up</strong>. Compare what each loan advances, what it takes from sales and what work the bank expects.</li>
+            <li>Bring the drum back to the mine. Use <strong>A</strong> on the lift and review the separate fitting cost. Once it runs, watch the ore travel from drill to cart, lift and truck.</li>
+          </ol>
+        </div>
+
+        <div class="controls">
+          <h3>Controls at a glance</h3>
+          <table>
+            <thead><tr><th scope="col">Cartridge</th><th scope="col">Keyboard</th><th scope="col">In the books</th></tr></thead>
+            <tbody>
+              <tr><td>Directions</td><td>Arrows</td><td>Left and Right change subject. Up and Down choose a line.</td></tr>
+              <tr><td>A</td><td><kbd>Z</kbd></td><td>Open a line or follow <strong>[i]</strong> into the Codex.</td></tr>
+              <tr><td>B</td><td><kbd>X</kbd></td><td>Return to the same line or cancel a quote.</td></tr>
+              <tr><td>Select</td><td><kbd>Shift</kbd></td><td>Open the Cabinet. In the mine, open Mine Office.</td></tr>
+              <tr><td>Start</td><td><kbd>Enter</kbd></td><td>Open the field guide and save menu.</td></tr>
+            </tbody>
+          </table>
+          <p class="aside">On a map, move the cursor and use <strong>A</strong> to inspect a place. <strong>A + B</strong> together (<kbd>Z</kbd> + <kbd>X</kbd>) folds the map or changes the mine lens. The player also has touch controls and supports standard gamepads where the browser allows them. <kbd>Esc</kbd> pauses the browser player.</p>
+        </div>
+      </div>
+
+      <div class="warehouse">
+        <h3 id="trade-key">Marks of the Exchange</h3>
+        <p>Choose a mark to trace the ingredients for a Seal. The same marks appear beside goods in the House books.</p>
+        <div class="marks" role="tablist" aria-labelledby="trade-key">FIELD_BOOK_MARKS</div>
+        FIELD_BOOK_RECIPES
+      </div>
+      <div class="index">
+        <details>
+          <summary>Choose a steward, a working post and an office</summary>
+          <div class="entry">
+            <p>Choose <strong>Staff → Search the hiring hall</strong>. Compare Mine, Rail and Ward candidates. A hire can work at a holding and hold a House office at the same time. The post determines where they earn experience. The office can help other holdings.</p>
+            <p>Open <strong>Read complete sheet → Work</strong> for authority and earned traits. The job that takes an officer to 48 XP leaves a lasting mark. A Chamber hand is better at Regency and less effective in a mine. Promotion is a separate decision.</p>
+            <p>In <strong>Choose tactical kit</strong>, fit an Order and a Drill. If a study is missing, choose its name. Follow the links to its foundation, then press <strong>B</strong> to return. Buy patents once for the whole House.</p>
+            <p>In <strong>Articles of the House</strong>, compare the hazard odds before and after signing. Scroll to see both required offices. A vacancy suspends both terms until the House has qualified sponsors again.</p>
+            <a class="sample" href="#visit-vacancy">Return Voss to the Purse</a>
+          </div>
+        </details>
+        <details>
+          <summary>When freight stops</summary>
+          <div class="entry">
+            <p><strong>Ore at drills</strong> measures what your drills can still reach underground. It falls as they extract ore. <strong>Ichor held</strong> is the Ichor available to the House. Look in <strong>Trade → Warehouse</strong> to check what you can spend.</p>
+            <p>Open <strong>Mine sheet</strong> for the condition of the lift and rig, then <strong>Hands, rigs and coal</strong> for the crew and bunker. A damaged rig can have ore below it. Choose the repair link to put the reticle on that rig. Check the Stations tab for a free hand.</p>
+            <p>If the House cannot afford coal, follow <strong>Find work</strong> from the quote and sign a <strong>Work a gang</strong> shift. Use <strong>B</strong> to return to the bunker. If the pit has a surplus, <strong>Draw surplus</strong> in <strong>Mine works</strong> can fund the purchase from the House purse.</p>
+            <p>Reading, inspecting and cancelling a quote leave the clock alone. A signed order can use one or more quarters. Four quarters make a shift.</p>
+            <a class="sample" href="#visit-gallery">Follow the coal crew at Nine Bells</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Read a forecast and spend a shift</summary>
+          <div class="entry">
+            <p>Choose <strong>Works → Danger forecast</strong>. Each check draws one of 64 tickets. Compare Darkness, Wilds, Politics and Crime. A steward changes the odds while serving. A permanent improvement stays at the holding after the steward leaves.</p>
+            <p>One patrol order covers two checks, even if both are quiet. Read the live patrol count at the pit. A distant forecast uses the last report and leaves patrols out. At Red Abbey, look at <strong>Mine sheet → Risk</strong> for the guard and the watches left.</p>
+            <p>Use <strong>Works → Mine plan &amp; budget</strong> to give a steward a spending limit and a purpose. The steward surveys the actual workings each shift. A wet cut can already cost the $1 minimum even when another Drainage rank is available.</p>
+            <p>Town business uses the same clock as mine work. Compare <strong>Deed → The three paths</strong> before you sign. Scroll from provisions to journey time, then to resolve and heirlooms.</p>
+            <a class="sample" href="#visit-protection-patrol">Inspect Red Abbey’s two watches</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Sell locally or send a consignment</summary>
+          <div class="entry">
+            <p>Open <strong>Trade</strong> and scroll down to <strong>Exchange and College</strong>. Each pane you sell changes the next bid. Check the whole lot before you sign. An Exchange sale costs a quarter shift.</p>
+            <p>Under <strong>Works</strong>, scroll down to <strong>Rail and roads → Consignment Office</strong>. Compare the freight fee, time and the patron offering the contract. After delivery, <strong>Market forecast</strong> shows how the order changed demand.</p>
+            <a class="sample" href="#visit-market-visit">Compare the Exchange with Eberl’s offer</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Follow a verdict and the family it affects</summary>
+          <div class="entry">
+            <p>Under <strong>Deed → Reputation &amp; patrons</strong>, compare Families and Institutions. An offer can win over a patron and anger a rival. Check both changes on the proposed order before you sign.</p>
+            <p>Open <strong>Casebook &amp; relics</strong> to follow a witness. A closed file can supply evidence in a second case. <strong>Court of Appeal</strong> lists the earlier verdict, the supporting file and the place to hear the appeal. At Mount Orra, the Upper Survey House is open before the election.</p>
+            <p>Find each award in <strong>Trade → Heirloom Treasury</strong>. Some privileges are spent once. Check the clock, your supplies and the route you intend to take.</p>
+            <a class="sample" href="#visit-public-evidence">Hear Nella Venn at Inkwell Gaol</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Save, resume and recover a journal</summary>
+          <div class="entry">
+            <p>In the House books, press <strong>Start</strong> and choose <strong>Save to cartridge</strong>. The book icon on the browser player opens the journal tools. On the title screen, press <strong>A</strong>, then choose <strong>Resume the House</strong>.</p>
+            <p>The main player can open an <strong>8 KiB .sav</strong> as a copy. It keeps the imported game when you save in the House. If the copy replaces your main browser journal, <strong>Reopen previous save</strong> can open the earlier record. Keep an exported copy with your files.</p>
+            <p>For a saved visit, <strong>Download .sav</strong> gives you the original checkpoint for the matching cartridge image in an emulator or compatible flash cartridge. <strong>Export visit .sav</strong> inside the visit gives you the most recent in-game save from that session.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Find a subject in the Codex</summary>
+          <div class="entry">
+            <p>On any sheet, select an <strong>[i]</strong> line to read its entry. Use <strong>B</strong> to resume on that line. Choose <strong>Codex of terms</strong> in the Journal to browse the index.</p>
+            <p>For the illustrated volume, choose <strong>Read Codex</strong> on the title screen or in the House Journal. In the mine, press <strong>Start</strong> and choose <strong>Info / Codex</strong>.</p>
+            <p>Use <strong>Up / Down</strong> to move through rows and continue onto the next leaf. <strong>A</strong> follows a link and <strong>B</strong> retraces. <strong>Select</strong> opens Contents. <strong>Start</strong> exits.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <span>Undertaking · House of Hours</span>
+      <span>Offline playtest · Cartridge <code>FIELD_BOOK_SHORT_SHA</code></span>
+    </div>
+  </footer>
+
+  <dialog id="visit-player" aria-labelledby="session-title" aria-describedby="session-help">
+    <header class="session-bar">
+      <div>
+        <h2 id="session-title" tabindex="-1">Saved visit</h2>
+        <p id="session-help">Press <strong>A</strong> (<kbd>Z</kbd>) on the title, then choose <strong>Resume the House</strong>. To keep your latest in-game save, export it under the book icon before closing.</p>
+      </div>
+      <button id="leave-visit" type="button" class="button">Close visit</button>
+    </header>
+    <div id="session-frame"></div>
+  </dialog>
+
+  <script id="packed-player" type="application/json">FIELD_BOOK_PLAYER</script>
+  <script>FIELD_BOOK_SCRIPT</script>
+</body>
+</html>

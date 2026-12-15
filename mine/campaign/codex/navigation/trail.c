@@ -117,6 +117,30 @@ uint8_t codex_trail_key(CodexTrail *t,uint8_t pad,uint8_t leaves,
         t->cursor=0;
         return TRAIL_REDRAW;
     }
+#ifdef MINE_HOURS
+    if (choices>TRAIL_ROWS || (choices && !targets)) return TRAIL_NONE;
+    if (key==UI_UP || key==UI_DOWN) {
+        if (key==UI_UP && t->cursor) {
+            --t->cursor;
+            return TRAIL_CURSOR;
+        }
+        if (key==UI_DOWN && t->cursor+1u<choices) {
+            ++t->cursor;
+            return TRAIL_CURSOR;
+        }
+        if (key==UI_UP && t->leaf) {
+            --t->leaf;
+            t->cursor=TRAIL_ROWS-1u; /* Clamp to the last choice after loading. */
+            return TRAIL_REDRAW;
+        }
+        if (key==UI_DOWN && t->leaf+1u<leaves) {
+            ++t->leaf;
+            t->cursor=0;
+            return TRAIL_REDRAW;
+        }
+        return TRAIL_NONE;
+    }
+#else
     if (key==UI_LEFT || key==UI_RIGHT) {
         if (leaves==1) return TRAIL_NONE;
         if (key==UI_LEFT) t->leaf=t->leaf ? t->leaf-1u : leaves-1u;
@@ -124,6 +148,7 @@ uint8_t codex_trail_key(CodexTrail *t,uint8_t pad,uint8_t leaves,
         t->cursor=0;
         return TRAIL_REDRAW;
     }
+#endif
     if (!choices || choices>TRAIL_ROWS || !targets) return TRAIL_NONE;
     if (t->cursor>=choices) {
         t->cursor=0;
@@ -133,9 +158,13 @@ uint8_t codex_trail_key(CodexTrail *t,uint8_t pad,uint8_t leaves,
         uint8_t id=targets[t->cursor];
         return id<count ? follow(t,id) : TRAIL_NONE;
     }
+#ifdef MINE_HOURS
+    return TRAIL_NONE;
+#else
     if (choices<=1) return TRAIL_NONE;
     if (key==UI_UP) t->cursor=t->cursor ? t->cursor-1u : choices-1u;
     else if (key==UI_DOWN) t->cursor=t->cursor+1u<choices ? t->cursor+1u : 0;
     else return TRAIL_NONE;
     return TRAIL_CURSOR;
+#endif
 }

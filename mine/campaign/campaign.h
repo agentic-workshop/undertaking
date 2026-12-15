@@ -5,11 +5,20 @@
 #include "house.h"
 #include "sim_internal.h"
 #include "world_internal.h"
+#ifdef MINE_HOURS
+#include "hours/state.h"
+#endif
 
 /* The first five place numbers are also title numbers. The four town
  * holdings share a railway station, but have separate books and officers. */
 enum Place { HOME_PIT, RED_PIT, DEEP_PIT, DEPOT_YARD, RELAY, CITY, CHAPEL, PEAK, PLACES };
-enum { PITS=3, WARDS=4, TITLES=9, RAW=3, GOODS=7, STAFF=6, SPIRITS=3,
+enum { PITS=3, WARDS=4, TITLES=9, RAW=3, GOODS=7,
+#ifdef MINE_HOURS
+       STAFF=12,
+#else
+       STAFF=6,
+#endif
+       SPIRITS=3,
        CHARTS=16, CHART_COLS=7, CHART_ROWS=5, HEXES=35, LOG_SIZE=6, NONE=255,
        DISTRICT=5, CITY_COUNCIL=9, FIELD_TICKS=64, SHIFT_RESERVE=28 };
 /* The first survey keeps its 35 addresses in the middle of the new map.
@@ -48,6 +57,12 @@ enum Actions {
     ACT_INVOICE, ACT_SPONSOR
 #ifdef MINE_TRIAL
     , ACT_WARRANT
+#endif
+#ifdef MINE_HOURS
+    , ACT_RECRUIT, ACT_RANK, ACT_OFFICE, ACT_FAVOUR, ACT_PLAN,
+      ACT_CREW, ACT_FUEL, ACT_CASE, ACT_TRAIN,
+      ACT_SECURE, ACT_RESEARCH, ACT_BUREAU, ACT_PLEDGE, ACT_RELIC,
+      ACT_POLICY, ACT_PORT, ACT_CURATE, ACT_RELIEVE, ACT_RETIRE_STAFF
 #endif
 };
 
@@ -104,6 +119,9 @@ typedef struct {
     /* Append only. The complete version 5 prefix stays at 1,008 bytes. */
     uint8_t trial_rules, trial_chapel, trial_permit[PITS];
 #endif
+#ifdef MINE_HOURS
+    Hours hours;
+#endif
 } Realm;
 
 typedef struct {
@@ -118,7 +136,11 @@ typedef struct {
 
 #ifdef MINE_BANKED_ROM
 extern __at (0xd000) Realm realm;
+#ifdef MINE_HOURS
+extern __at (0xd540) Claim dormant;
+#else
 extern __at (0xd400) Claim dormant;
+#endif
 #define PIT(n) dormant
 #else
 extern Realm realm;
@@ -202,6 +224,9 @@ uint8_t campaign_need(uint8_t ware) MINE_BANKED;
 
 #ifdef MINE_TRIAL
 #include "trial.h"
+#endif
+#ifdef MINE_HOURS
+#include "hours/hours.h"
 #endif
 
 #endif

@@ -1,0 +1,206 @@
+{
+  "initial": {
+    "turn": 22,
+    "quarter": 0,
+    "funds": 61,
+    "stock": 9,
+    "supply": 8,
+    "rng": 1963
+  },
+  "cancelled": {
+    "turn": 22,
+    "quarter": 3,
+    "funds": 37,
+    "stock": 10,
+    "supply": 7,
+    "rng": 1963
+  },
+  "signed": {
+    "turn": 23,
+    "quarter": 0,
+    "funds": 49,
+    "stock": 9,
+    "supply": 8,
+    "rng": 1963
+  },
+  "credit": 10,
+  "rom_sha256": "eef7ce4a69220aec3b9f56cc071dd44d97395caa0c4bdd82c066a3b0ffdbe832",
+  "source_sha256": "ace7340f756a375448b8f00029264f3f7c32f81075513cc30fac4ab93d245143",
+  "replay": {
+    "frames": 658,
+    "min_sp": "0xdf64",
+    "sampled_stack_margin": 740,
+    "sampled_sprites": 15,
+    "sampled_sprites_per_line": 6,
+    "pages": [
+      "GOOD",
+      "MARKET",
+      "RESUME",
+      "TOWN"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        262,
+        "a"
+      ],
+      [
+        332,
+        "a"
+      ],
+      [
+        361,
+        "a"
+      ],
+      [
+        384,
+        "a"
+      ],
+      [
+        404,
+        "a"
+      ],
+      [
+        417,
+        "b"
+      ],
+      [
+        438,
+        "down"
+      ],
+      [
+        446,
+        "a"
+      ],
+      [
+        466,
+        "a"
+      ],
+      [
+        480,
+        "b"
+      ],
+      [
+        501,
+        "up"
+      ],
+      [
+        509,
+        "a"
+      ],
+      [
+        529,
+        "a"
+      ],
+      [
+        543,
+        "b"
+      ],
+      [
+        564,
+        "down"
+      ],
+      [
+        572,
+        "a"
+      ],
+      [
+        592,
+        "b"
+      ],
+      [
+        613,
+        "a"
+      ],
+      [
+        633,
+        "a"
+      ],
+      [
+        650,
+        "a"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [],
+    "captures": {
+      "ticket": {
+        "frame": 262,
+        "sha256": "c748ebcfb8c69377894e3ddf2dc4fdcac716476756f676a1c37b6e43e553b920",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "restored": {
+        "frame": 332,
+        "sha256": "ada44f5e95effcc8242752c3cb5580d485f7bb415b25d1bac67e0c3c2c379743",
+        "page": "TOWN",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 61,
+        "where": 5,
+        "tick": 0,
+        "sold": 30,
+        "due": 52
+      },
+      "unsigned-three-quarters": {
+        "frame": 592,
+        "sha256": "4f596efdb2943ba6468abf8d754da84363e6d41787287e10878eb7e388280d43",
+        "page": "GOOD",
+        "seed": "51A7",
+        "turn": 22,
+        "cash": 37,
+        "where": 5,
+        "tick": 0,
+        "sold": 30,
+        "due": 52
+      },
+      "signed-fourth-quarter": {
+        "frame": 650,
+        "sha256": "dd91a2b2912f7af31429306576dc45e78220afe3dbf652075bd9281416d7a27e",
+        "page": "GOOD",
+        "seed": "51A7",
+        "turn": 23,
+        "cash": 49,
+        "where": 5,
+        "tick": 0,
+        "sold": 30,
+        "due": 52
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 4,
+        "median": 45.5,
+        "worst": 70
+      },
+      "action": {
+        "count": 14,
+        "median": 20.0,
+        "worst": 21
+      },
+      "cursor": {
+        "count": 3,
+        "median": 8,
+        "worst": 8
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 22,
+        "size": 2363,
+        "sha256": "6926f8c64c3802ed5bb35f6d6e2c7965c05d0dd6099060a181662ee888d4ab76",
+        "version": 5
+      }
+    ]
+  }
+}

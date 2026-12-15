@@ -18,7 +18,10 @@ from pyboy import PyBoy
 MINE = Path(__file__).resolve().parents[1]
 ROOT = MINE / "campaign"
 TRIAL = os.environ.get("UNDERTAKING_TRIAL") == "1"
-BUILD = MINE / "build" / ("campaign-trial" if TRIAL else "campaign")
+HOURS = os.environ.get("UNDERTAKING_HOURS") == "1"
+if TRIAL and HOURS:
+    raise ValueError("Select one of UNDERTAKING_TRIAL or UNDERTAKING_HOURS")
+BUILD = MINE / "build" / ("campaign-hours" if HOURS else "campaign-trial" if TRIAL else "campaign")
 # Reuse the real opening checks without executing the 256 KiB qualification.
 spec = spec_from_file_location("opening", MINE / "house/playtest.py")
 intro = module_from_spec(spec)
@@ -28,9 +31,42 @@ from qualify_rom import check_bank_references, read_symbols, zoom_wram_layout, F
 ROM = BUILD / "undertaking.gbc"
 CAMPAIGN = 16
 STACK_FLOOR = 0xdc80
-JOURNAL_VERSION = 6 if TRIAL else 5
-SYMBOLS = read_symbols(ROM.with_suffix(".noi"))
+JOURNAL_VERSION = 7 if HOURS else 6 if TRIAL else 5
+DEFAULT_SYMBOLS = ROM.with_suffix(".noi")
+# The offline kit includes its own linked ROM and symbols. Importing the
+# controller driver in a fresh checkout need not depend on a previous build.
+SYMBOLS = read_symbols(DEFAULT_SYMBOLS) if DEFAULT_SYMBOLS.is_file() else None
 digest = intro.digest
+
+
+def symbols_for(rom):
+    adjacent = rom.with_suffix(".noi")
+    if rom != ROM and adjacent.is_file():
+        return read_symbols(adjacent)
+    # Header-only comparison ROMs intentionally reuse the main link.
+    return SYMBOLS if SYMBOLS is not None else read_symbols(DEFAULT_SYMBOLS)
+
+
+def edition_source(path, defines):
+    """Read the declarations included by the native edition flags."""
+    enabled = [True]
+    lines = []
+    source = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+    for line in source.splitlines():
+        if line.startswith("#"):
+            directive, *args = line.split()
+            if directive in ("#ifdef", "#ifndef"):
+                enabled.append(enabled[-1] and ((args[0] in defines) == (directive == "#ifdef")))
+            elif directive == "#else":
+                enabled[-1] = enabled[-2] and not enabled[-1]
+            elif directive == "#endif":
+                enabled.pop()
+            elif directive in ("#if", "#elif"):
+                raise ValueError(f"Unsupported edition directive in {path.name}: {line}")
+        elif enabled[-1]:
+            lines.append(line)
+    assert enabled == [True], path
+    return "\n".join(lines)
 
 
 def declarations():
@@ -39,13 +75,16 @@ def declarations():
     # The packed House from house/house.h forms the last 44 bytes of the
     # original journal. The Reach state follows it, with no intervening pad.
     size = {"uint8_t": 1, "char": 1, "uint16_t": 2, "House": 44}
-    headers = ("campaign.h", "album.h", "primer.h", "socket.h")
-    for filename in headers + (("trial.h",) if TRIAL else ()):
-        src = (ROOT / filename).read_text()
-        src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-        # Only non-nested, additive declarations in the common headers.
-        src = re.sub(r"^#ifdef MINE_TRIAL\n(.*?)^#endif\b",
-                     r"\1" if TRIAL else "", src, flags=re.M | re.S)
+    defines = {"MINE_BANKED_ROM", "MINE_HOUSE", "MINE_CAMPAIGN"}
+    headers = ["campaign.h", "album.h", "primer.h", "socket.h"]
+    if TRIAL or HOURS:
+        defines.add("MINE_TRIAL")
+        headers.append("trial.h")
+    if HOURS:
+        defines.add("MINE_HOURS")
+        headers.insert(0, "hours/state.h")
+    for filename in headers:
+        src = edition_source(ROOT / filename, defines)
         for _, body in re.findall(r"enum\s*(\w*)\s*{([^{}]+)};", src):
             k = 0
             for item in body.split(","):
@@ -109,15 +148,16 @@ def distance(start, end):
 def journal_records(ram):
     """Identify written payloads and headers independently of SRAM power-on fill."""
     stamps = []
+    versions = range(4, JOURNAL_VERSION + 1) if TRIAL or HOURS else (5,)
     for number in (0,1):
         slot = ram[number*4096:(number+1)*4096]
         header = slot[4080:4093]
-        if len(slot)!=4096 or header[:2]!=b"UT" or header[2] not in ((4,5,6) if TRIAL else (5,)):
+        if len(slot)!=4096 or header[:2]!=b"UT" or header[2] not in versions:
             continue
         size = int.from_bytes(header[10:12],"little")
         stamps.append(dict(number=number, turn=int.from_bytes(header[7:9],"little"), size=size,
                            sha256=hashlib.sha256(slot[:size]+header).hexdigest()))
-        if TRIAL:
+        if TRIAL or HOURS:
             stamps[-1]["version"]=header[2]
     return stamps
 
@@ -140,7 +180,7 @@ def addresses(seed, street):
 
 
 def inspect():
-    data, s = ROM.read_bytes(), SYMBOLS
+    data, s = ROM.read_bytes(), symbols_for(ROM)
     banks, trailing = divmod(len(data), 16384)
     assert not trailing and len(data) == 32768 << data[0x148] <= 4 * 1024**2
     assert "_reach_node" in s and "_reach_cell" in s
@@ -148,7 +188,10 @@ def inspect():
     assert data[0x143] == 0xc0 and data[0x147] == 0x1b and data[0x149] == 2
     assert data[0x14d] == (-sum(data[0x134:0x14d]) - 25) % 256
     assert int.from_bytes(data[0x14e:0x150], "big") == (sum(data)-sum(data[0x14e:0x150])) % 65536
-    assert data[0x134:0x13f] == b"UNDERTAKING"
+    if HOURS:
+        assert banks == 128 and data[0x134:0x143].rstrip(b"\0") == b"UNDERTAKINGHRS"
+    else:
+        assert data[0x134:0x13f] == b"UNDERTAKING"
     alternate = ROM.with_name("undertaking-volatile.gbc")
     alt = alternate.read_bytes()
     assert len(alt) == len(data) and alt[0x147] == 0x19 and alt[0x149] == 0
@@ -166,9 +209,12 @@ def inspect():
     assert max(used) <= 16384
     assert s["_mine_zoom_cache_ceiling"] <= s["_house_video"] == 0xda40
     assert s["_house"] == 0xdc10
-    assert s["_realm"] == 0xd000 and s["_dormant"] == 0xd400 and s["_album"] == 0xd400
+    album = 0xd540 if HOURS else 0xd400
+    assert s["_realm"] == 0xd000 and s["_dormant"] == s["_album"] == album
     assert s["_reading"] == 0xdc40 and s["_reading"] + 64 <= STACK_FLOOR
-    assert TABLE["Realm"]["copy"] == (868,44) and TABLE["Realm"]["rail"][0] == 912
+    extra_leaders = 42 if HOURS else 0
+    assert TABLE["Realm"]["copy"] == (868 + extra_leaders,44)
+    assert TABLE["Realm"]["rail"][0] == 912 + extra_leaders
     assert s["_realm"] + SIZE["Realm"] <= s["_album"]
     assert s["_album"] + SIZE["Album"] <= s["_house_video"]
     objects = [MINE / name for name in re.findall(r"^(build/"+re.escape(BUILD.name)+r"/\S+\.o)\s+",
@@ -197,13 +243,15 @@ class Run(intro.Play):
         self.out = folder
         folder.mkdir(parents=True, exist_ok=True)
         self.trace = trace
+        self.s = symbols_for(rom)
         self.p = PyBoy(io.BytesIO(rom.read_bytes()), window="null", sound_emulated=False,
                        ram_file=io.BytesIO(ram) if ram else None)
         self.p.set_emulation_speed(0)
         self.m = self.p.memory
-        symbols = rom.with_suffix(".noi")
-        self.s = read_symbols(symbols) if rom != ROM and symbols.exists() else SYMBOLS
-        self.trial = "_trial_imported" in self.s
+        self.hours = "_hours_scroll_begin" in self.s
+        if self.hours != HOURS:
+            raise ValueError("Select UNDERTAKING_HOURS=1 for the Hours ROM")
+        self.trial = not self.hours and "_trial_imported" in self.s
         if self.trial and not TRIAL:
             raise ValueError("Set UNDERTAKING_TRIAL=1 for the trial ROM")
         self.rules = (31 if self.trial else 0) if rules is None else rules
@@ -355,18 +403,53 @@ class Run(intro.Play):
         return next((i for i,(x,y) in enumerate(self.options()) if op==x and (arg is None or y==arg)), None)
 
     def leaf(self, index):
-        """Use visible controls, including on the v4 single-leaf predecessor."""
+        """Read a chunk within the current Hours subject or a legacy leaf."""
         if "_page_primer" not in self.s:
             return
         n=self.u("leaves")
         assert 0<=index<n<=16, (index, self.dump())
+        if self.hours:
+            key = "up" if index<self.u("leaf") else "down"
+            for _ in range(1 + 12*abs(index - self.u("leaf"))):
+                if self.u("leaf")==index:
+                    return
+                self.key(key,self.page)
+            raise AssertionError((index, self.dump()))
         for _ in range(n):
             if self.u("leaf")==index:
                 return
             self.key("right",self.page)
         raise AssertionError((index, self.dump()))
 
+    def tab(self, index):
+        """Select an Hours subject with Left or Right."""
+        assert self.hours and 0<=index<self.u("tabs"), (index, self.dump())
+        old = self.u("tab")
+        direction = "left" if old>index else "right"
+        for _ in range(abs(old-index)):
+            self.key(direction,self.page)
+        assert self.u("tab")==index, (index, self.dump())
+
+    def seek_hours(self, op, arg, alternative):
+        """Search by visiting the visible chunks and subjects on the pad."""
+        row = self.find(op,arg)
+        if row is not None or (alternative is not None and self.find(alternative,arg) is not None):
+            return row
+        original = (self.u("tab"),self.u("leaf"))
+        for tab in range(self.u("tabs")):
+            self.tab(tab)
+            for chunk in range(self.u("leaves")):
+                self.leaf(chunk)
+                if (tab,chunk)==original:
+                    continue
+                row = self.find(op,arg)
+                if row is not None or (alternative is not None and self.find(alternative,arg) is not None):
+                    return row
+        return None
+
     def seek(self, op, arg=None, alternative=None):
+        if self.hours:
+            return self.seek_hours(op,arg,alternative)
         n=self.u("leaves") if "_page_primer" in self.s else 1
         for i in range(max(1,n)):
             if i:
@@ -378,16 +461,20 @@ class Run(intro.Play):
                 return None
         return None
 
-    def pick(self, op, arg=None, target=None, allow_error=False):
+    def highlight(self, op, arg=None):
         row = self.seek(op,arg)
         assert row is not None, (op, arg, self.dump())
         count = self.u("choices")
         for _ in range(count):
-            diff = (row - self.u("cursor")) % count
+            diff = row - self.u("cursor")
             if not diff:
                 break
-            self.key("up" if diff>count//2 else "down")
+            up = diff<0 if self.hours else diff%count>count//2
+            self.key("up" if up else "down")
         assert self.u("cursor")==row, (op, self.dump())
+
+    def pick(self, op, arg=None, target=None, allow_error=False):
+        self.highlight(op,arg)
         self.key("a", target, allow_error)
 
     def nav(self, page, arg=None):
@@ -414,7 +501,7 @@ class Run(intro.Play):
         self.key("b",page)
 
     def desk(self):
-        if self.page!="DESK":
+        if self.page!="DESK" and not (self.hours and self.page=="CABINET"):
             self.key("select","DESK")
 
     def here(self):

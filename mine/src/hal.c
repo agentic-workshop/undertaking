@@ -56,6 +56,28 @@ volatile uint8_t mine_view_scroll;
 volatile uint8_t mine_view_serial;
 volatile uint8_t mine_view_pending;
 
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+enum { OVERVIEW_DIRECTIONS = 0x0fu, OVERVIEW_INPUT_IDLE = 0xffu };
+/* A busy redraw can span more than one foreground pad poll. VBlank can
+ * clear a held direction, but can never add a new direction or action. */
+static volatile uint8_t overview_held;
+
+static void sample_overview_release(void)
+{
+    uint8_t held = overview_held;
+    if (!held || held == OVERVIEW_INPUT_IDLE) return;
+    P1_REG = P1F_GET_DPAD;
+    /* Let the contacts settle before reading active-low directions. */
+    (void)P1_REG;
+    (void)P1_REG;
+    (void)P1_REG;
+    (void)P1_REG;
+    uint8_t released = P1_REG;
+    P1_REG = P1F_GET_NONE;
+    overview_held = held & (uint8_t)~released;
+}
+#endif
+
 #ifndef MINE_HOST
 enum { SKY_IDLE, SKY_GRADIENT, SKY_FLAT };
 static uint16_t sky_staged_palette[4];
@@ -260,6 +282,9 @@ static void latch_view_registers(void)
 }
 
 static void present_view(void) {
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    sample_overview_release();
+#endif
     uint8_t bank = VBK_REG;
 #ifndef MINE_HOST
     uint8_t interrupt_mask = 0u;
@@ -321,6 +346,9 @@ static void present_view(void) {
 void hal_boot(void) {
     cpu_fast();
     DISPLAY_OFF;
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    overview_held = OVERVIEW_INPUT_IDLE;
+#endif
     staged_panel_rows = mine_panel_rows_pending = 0;
     staged_overlap = overlap_pending = 0;
     next_scroll_row = next_panel_phase = next_scroll_x = next_scroll_y = 0;
@@ -358,7 +386,37 @@ void hal_show_objects(uint8_t visible) {
     else LCDC_REG &= (uint8_t)~0x02u;
 }
 void hal_vsync(void) { vsync(); }
-uint8_t hal_pad(void) { return joypad(); }
+uint8_t hal_pad(void) {
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    /* The normal poll disarms the sampler first. Keep any incidental
+     * foreground read from sharing the selection lines with VBlank. */
+    if (overview_held != OVERVIEW_INPUT_IDLE) {
+        uint8_t pad;
+        CRITICAL { pad = joypad(); }
+        return pad;
+    }
+#endif
+    return joypad();
+}
+
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+uint8_t hal_overview_hold_mask(void)
+{
+    uint8_t held;
+    CRITICAL {
+        held = overview_held;
+        overview_held = OVERVIEW_INPUT_IDLE;
+    }
+    /* Action buttons keep their original foreground edge semantics. */
+    return held | (uint8_t)~OVERVIEW_DIRECTIONS;
+}
+
+void hal_watch_overview_hold(uint8_t pad)
+{
+    uint8_t held = pad & OVERVIEW_DIRECTIONS;
+    overview_held = held ? held : OVERVIEW_INPUT_IDLE;
+}
+#endif
 
 uint8_t hal_running(void) {
 #ifdef MINE_HOST

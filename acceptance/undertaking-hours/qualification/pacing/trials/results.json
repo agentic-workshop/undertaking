@@ -1,0 +1,6532 @@
+{
+  "edition": "trials",
+  "pyboy": "2.9.0",
+  "seed": "51A7",
+  "timing_or_display_exceptions": [],
+  "rom_sha256": "4367a4aabe71d3d2dd140d6906c7fe9ee9501e10511c1135f1cc4172f8384924",
+  "symbols_sha256": "952738a6f6864c06e2c141dac7b473511d7f446dd5ef213f9022dd03265ea971",
+  "linked_stack_top": 57344,
+  "linked_zoom_cache_ceiling": 55808,
+  "fixed_wram_end": 53205,
+  "cases": {
+    "opening-1x-steady": {
+      "frames": 380,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 16,
+        "median": 16,
+        "max": 16,
+        "p95": 16.0
+      },
+      "tick_interval_cycles": {
+        "count": 23,
+        "min": 2247168,
+        "median": 2247168,
+        "max": 2247168,
+        "p95": 2247168.0
+      },
+      "controller_interval_cycles": {
+        "count": 355,
+        "min": 109480,
+        "median": 140448,
+        "max": 315920,
+        "p95": 257022.0
+      },
+      "vblank_interval_cycles": {
+        "count": 379,
+        "min": 140440,
+        "median": 140448,
+        "max": 140456,
+        "p95": 140448.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 128,
+        "pattern/1/1": 451,
+        "pattern/1/0": 355,
+        "palette/1/1": 16,
+        "pattern/1/2": 14
+      },
+      "peak_writes": 80,
+      "peak_oam": 9,
+      "peak_oam_per_line": 4,
+      "peak_bg_lease": null,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": null,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57109,
+        "_set_bkg_palette+28",
+        1689,
+        1
+      ],
+      "stack_cache_margin": 1301,
+      "stack_samples": 8046,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "ticks_elapsed": 24,
+      "machine_count": 3,
+      "state": {
+        "ui": {
+          "x": 8,
+          "y": 8,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 1,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 56,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 4,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 73,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 1,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 1,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 9,
+            "ore": 6,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 0,
+            "tier": 0,
+            "phase": 2,
+            "timer": 2,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "motion": [],
+      "image": "opening-1x-steady-steady.png"
+    },
+    "opening-1x-camera": {
+      "frames": 80,
+      "ticks": 5,
+      "tick_interval_frames": {
+        "count": 4,
+        "min": 16,
+        "median": 16.0,
+        "max": 16,
+        "p95": 16.0
+      },
+      "tick_interval_cycles": {
+        "count": 4,
+        "min": 2244696,
+        "median": 2247198.0,
+        "max": 2249580,
+        "p95": 2249227.2
+      },
+      "controller_interval_cycles": {
+        "count": 74,
+        "min": 74696,
+        "median": 140448.0,
+        "max": 297864,
+        "p95": 250397.6
+      },
+      "vblank_interval_cycles": {
+        "count": 79,
+        "min": 140444,
+        "median": 140448,
+        "max": 140452,
+        "p95": 140448.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 32,
+        "pattern/1/1": 113,
+        "pattern/1/0": 108,
+        "pattern/1/2": 3
+      },
+      "peak_writes": 40,
+      "peak_oam": 9,
+      "peak_oam_per_line": 3,
+      "peak_bg_lease": null,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": null,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57126,
+        "_set_bkg_palette+28",
+        1878,
+        1
+      ],
+      "stack_cache_margin": 1318,
+      "stack_samples": 1817,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "moves": [
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 1836,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 49,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 1849,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "down"
+          ],
+          "queued_frame": 1864,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              9
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "queued_frame": 1877,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              9
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 3,
+          "first_reticle_lcd_frame": 4,
+          "first_settled_frame": 3,
+          "lcd_camera_agreement_frame": 3
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 1890,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 53,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 1903,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 53,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 54,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        }
+      ],
+      "first_change_frames": {
+        "count": 6,
+        "min": 3,
+        "median": 3.0,
+        "max": 4,
+        "p95": 3.75
+      },
+      "response_over_6_frames": 0,
+      "first_late_input": null,
+      "settle_frames": {
+        "count": 6,
+        "min": 2,
+        "median": 2.0,
+        "max": 3,
+        "p95": 2.75
+      },
+      "image": "opening-1x-camera-camera.png"
+    },
+    "opening-3x-steady": {
+      "frames": 430,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 18,
+        "median": 18,
+        "max": 18,
+        "p95": 18.0
+      },
+      "tick_interval_cycles": {
+        "count": 23,
+        "min": 2528064,
+        "median": 2528064,
+        "max": 2528064,
+        "p95": 2528064.0
+      },
+      "controller_interval_cycles": {
+        "count": 356,
+        "min": 52584,
+        "median": 140448.0,
+        "max": 628312,
+        "p95": 516024.0
+      },
+      "vblank_interval_cycles": {
+        "count": 429,
+        "min": 140436,
+        "median": 140448,
+        "max": 140460,
+        "p95": 140456.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "pattern/1/0": 1019,
+        "pattern/1/2": 33,
+        "pattern/0/0": 122,
+        "pattern/0/2": 6,
+        "overlap-tile/0/1": 165,
+        "overlap-attr/1/1": 165,
+        "pattern/1/1": 215
+      },
+      "peak_writes": 144,
+      "peak_oam": 12,
+      "peak_oam_per_line": 5,
+      "peak_bg_lease": 177,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 9,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57011,
+        "__standard_VBL_handler",
+        2210,
+        1
+      ],
+      "stack_cache_margin": 1203,
+      "stack_samples": 12242,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "ticks_elapsed": 24,
+      "machine_count": 3,
+      "state": {
+        "ui": {
+          "x": 8,
+          "y": 8,
+          "scroll": 0,
+          "selection": 0,
+          "mode": 1,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 56,
+          "extracted": 6,
+          "sold": 0,
+          "revenue": 0,
+          "fuel_paid": 4,
+          "wages_paid": 0,
+          "spent": 64,
+          "tick": 73,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 1,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 3,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 1,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 9,
+            "ore": 6,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 0,
+            "tier": 0,
+            "phase": 2,
+            "timer": 2,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "motion": [],
+      "image": "opening-3x-steady-steady.png"
+    },
+    "opening-3x-camera": {
+      "frames": 80,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 18,
+        "median": 21,
+        "max": 21,
+        "p95": 21.0
+      },
+      "tick_interval_cycles": {
+        "count": 3,
+        "min": 2528124,
+        "median": 2949348,
+        "max": 2949348,
+        "p95": 2949348.0
+      },
+      "controller_interval_cycles": {
+        "count": 67,
+        "min": 41388,
+        "median": 140448,
+        "max": 623256,
+        "p95": 482009.6
+      },
+      "vblank_interval_cycles": {
+        "count": 79,
+        "min": 140440,
+        "median": 140448,
+        "max": 140460,
+        "p95": 140448.4
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "pattern/1/0": 230,
+        "pattern/1/2": 10,
+        "pattern/0/0": 32,
+        "overlap-tile/0/1": 20,
+        "overlap-attr/1/1": 20
+      },
+      "peak_writes": 80,
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "peak_bg_lease": 168,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 1,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57025,
+        "_set_bkg_data+46",
+        2388,
+        1
+      ],
+      "stack_cache_margin": 1217,
+      "stack_samples": 2219,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "moves": [
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 2375,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 49,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 2390,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "down"
+          ],
+          "queued_frame": 2403,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 50,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              9
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "queued_frame": 2416,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              9
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 51,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 2429,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              10,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 2442,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              9,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 52,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 53,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        }
+      ],
+      "first_change_frames": {
+        "count": 6,
+        "min": 3,
+        "median": 3.0,
+        "max": 3,
+        "p95": 3.0
+      },
+      "response_over_6_frames": 0,
+      "first_late_input": null,
+      "settle_frames": {
+        "count": 6,
+        "min": 2,
+        "median": 2.0,
+        "max": 2,
+        "p95": 2.0
+      },
+      "image": "opening-3x-camera-camera.png"
+    },
+    "opening-lens-chord": {
+      "frames": 43,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "tick_interval_cycles": null,
+      "controller_interval_cycles": {
+        "count": 16,
+        "min": 71692,
+        "median": 236120.0,
+        "max": 1587884,
+        "p95": 824375.0
+      },
+      "vblank_interval_cycles": {
+        "count": 42,
+        "min": 140440,
+        "median": 140448.0,
+        "max": 140456,
+        "p95": 140456.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 16,
+        "pattern/0/0": 3554,
+        "pattern/0/2": 130,
+        "map/1/0": 954,
+        "map/1/2": 21,
+        "map/0/0": 1019,
+        "map/0/2": 16,
+        "pattern/1/0": 2214,
+        "pattern/0/1": 270,
+        "pattern/1/2": 34,
+        "pattern/1/1": 264,
+        "map/1/1": 217,
+        "map/0/1": 157,
+        "palette/0/0": 68,
+        "palette/0/2": 4,
+        "palette/1/1": 8
+      },
+      "peak_writes": 977,
+      "peak_oam": 8,
+      "peak_oam_per_line": 3,
+      "peak_bg_lease": 163,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 0,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 24,
+      "stack_low": [
+        57057,
+        "__standard_VBL_handler",
+        2461,
+        1
+      ],
+      "stack_cache_margin": 1249,
+      "stack_samples": 10044,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "moves": [
+        {
+          "buttons": [
+            "a",
+            "b"
+          ],
+          "queued_frame": 2456,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 49,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 49,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": null,
+          "first_reticle_lcd_frame": null,
+          "first_settled_frame": 22,
+          "lcd_camera_agreement_frame": 22
+        },
+        {
+          "buttons": [
+            "a",
+            "b"
+          ],
+          "queued_frame": 2478,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 120,
+            "y": 136,
+            "scx": 120,
+            "scy": 136,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 49,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              8,
+              8
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 49,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": null,
+          "first_reticle_lcd_frame": null,
+          "first_settled_frame": 21,
+          "lcd_camera_agreement_frame": 21
+        }
+      ],
+      "image": "opening-lens-chord-lens-return.png"
+    },
+    "yard-verified-equipment": {
+      "shot": {
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            3,
+            4
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 70,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "frame": 4044,
+        "simulation_sha256": "8a84b2bbd653bf200ce3d6389a20aea5238065bcb8f30110ee00fa4be13226e2",
+        "world_sha256": "496537914dbae83dab4ac84b11bcfed7b1d2d7d68f2fa2cd24c29b939b71afcc",
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 4,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 15,
+            "ore": 4,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          },
+          {
+            "x": 5,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 6,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 9,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 12,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          }
+        ],
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "power": 8,
+        "cash": 276,
+        "peak_scanline": 10,
+        "scanlines": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oam": [
+          [
+            0,
+            24,
+            32,
+            24,
+            5,
+            24
+          ],
+          [
+            1,
+            80,
+            32,
+            11,
+            0,
+            11
+          ],
+          [
+            2,
+            128,
+            32,
+            32,
+            0,
+            32
+          ],
+          [
+            3,
+            88,
+            32,
+            2,
+            4,
+            2
+          ],
+          [
+            4,
+            56,
+            64,
+            4,
+            4,
+            4
+          ],
+          [
+            5,
+            40,
+            32,
+            14,
+            1,
+            14
+          ],
+          [
+            6,
+            112,
+            32,
+            15,
+            1,
+            15
+          ],
+          [
+            7,
+            8,
+            32,
+            14,
+            1,
+            14
+          ],
+          [
+            8,
+            16,
+            32,
+            14,
+            1,
+            14
+          ],
+          [
+            9,
+            24,
+            32,
+            14,
+            1,
+            14
+          ],
+          [
+            10,
+            32,
+            32,
+            14,
+            1,
+            14
+          ],
+          [
+            11,
+            64,
+            16,
+            48,
+            6,
+            48
+          ],
+          [
+            39,
+            4,
+            22,
+            113,
+            135,
+            113
+          ]
+        ],
+        "cells": {
+          "5,4": {
+            "box": [
+              40,
+              32,
+              48,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                5,
+                14
+              ]
+            ],
+            "obj_pixels": {
+              "14": 27
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "0aa02a8b134e0563f6f35fad8356e2b9c38eea3811086efd6103e759728c11e5"
+          },
+          "14,4": {
+            "box": [
+              112,
+              32,
+              120,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                6,
+                15
+              ]
+            ],
+            "obj_pixels": {
+              "15": 27
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "a6087ea4fb5656c1b56b789251d2bd16a17c8e1cb54f8e6d016405f53be54f9b"
+          },
+          "1,4": {
+            "box": [
+              8,
+              32,
+              16,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                7,
+                14
+              ]
+            ],
+            "obj_pixels": {
+              "14": 27
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "0aa02a8b134e0563f6f35fad8356e2b9c38eea3811086efd6103e759728c11e5"
+          },
+          "2,4": {
+            "box": [
+              16,
+              32,
+              24,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                8,
+                14
+              ]
+            ],
+            "obj_pixels": {
+              "14": 27
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "0aa02a8b134e0563f6f35fad8356e2b9c38eea3811086efd6103e759728c11e5"
+          },
+          "3,4": {
+            "box": [
+              24,
+              32,
+              32,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                0,
+                24
+              ],
+              [
+                9,
+                14
+              ]
+            ],
+            "obj_pixels": {
+              "24": 24,
+              "14": 23
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "5fc6a32f3e428a0cf33763ffc321fef7216ec97d9c7dfba61ef587167c7cd539"
+          },
+          "4,4": {
+            "box": [
+              32,
+              32,
+              40,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [
+              [
+                10,
+                14
+              ]
+            ],
+            "obj_pixels": {
+              "14": 27
+            },
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "0aa02a8b134e0563f6f35fad8356e2b9c38eea3811086efd6103e759728c11e5"
+          },
+          "6,4": {
+            "box": [
+              48,
+              32,
+              56,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "7,4": {
+            "box": [
+              56,
+              32,
+              64,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "9,4": {
+            "box": [
+              72,
+              32,
+              80,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "12,4": {
+            "box": [
+              96,
+              32,
+              104,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "13,4": {
+            "box": [
+              104,
+              32,
+              112,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "15,4": {
+            "box": [
+              120,
+              32,
+              128,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "17,4": {
+            "box": [
+              136,
+              32,
+              144,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "18,4": {
+            "box": [
+              144,
+              32,
+              152,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "19,4": {
+            "box": [
+              152,
+              32,
+              160,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          },
+          "0,4": {
+            "box": [
+              0,
+              32,
+              8,
+              40
+            ],
+            "bg": [
+              [
+                50,
+                4,
+                "0000810081008100c300669981ffe700"
+              ]
+            ],
+            "oam": [],
+            "obj_pixels": {},
+            "lcd_pixels_matched": 64,
+            "lcd_sha256": "ddabaaa9b061f2d5da72bbb35362c54c46fc7380408c67347dc14aafc4555ae2"
+          }
+        },
+        "image": "dense-yard-1x.png",
+        "image_sha256": "6ce3308d1fa2c80243bce9e700b42d1cadd8b9e2b9f339bebbbfc71dc4dcc791"
+      },
+      "turrets": {
+        "5": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 27
+        },
+        "14": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 27
+        },
+        "1": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 27
+        },
+        "2": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 27
+        },
+        "3": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 23
+        },
+        "4": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 27
+        },
+        "6": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "7": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "9": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "12": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "13": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "15": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "17": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "18": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "19": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        },
+        "0": {
+          "background_tile": 50,
+          "visible_turret_obj_pixels": 0
+        }
+      }
+    },
+    "yard-1x-steady": {
+      "frames": 408,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 17,
+        "median": 17,
+        "max": 17,
+        "p95": 17.0
+      },
+      "tick_interval_cycles": {
+        "count": 23,
+        "min": 2387616,
+        "median": 2387616,
+        "max": 2387616,
+        "p95": 2387616.0
+      },
+      "controller_interval_cycles": {
+        "count": 359,
+        "min": 90544,
+        "median": 140448,
+        "max": 473868,
+        "p95": 423809.2
+      },
+      "vblank_interval_cycles": {
+        "count": 407,
+        "min": 140436,
+        "median": 140448,
+        "max": 140460,
+        "p95": 140452.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 144,
+        "pattern/1/0": 830,
+        "pattern/1/2": 34
+      },
+      "peak_writes": 80,
+      "peak_oam": 16,
+      "peak_oam_per_line": 10,
+      "peak_bg_lease": null,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": null,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57138,
+        "LCD frame end",
+        4200,
+        1
+      ],
+      "stack_cache_margin": 1330,
+      "stack_samples": 8980,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": {
+        "frame": 4066,
+        "objects": 13,
+        "lines": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "image": "yard-1x-steady-first-full-scanline.png"
+      },
+      "ticks_elapsed": 24,
+      "machine_count": 19,
+      "state": {
+        "ui": {
+          "x": 3,
+          "y": 4,
+          "scroll": 0,
+          "selection": 1,
+          "mode": 1,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 274,
+          "extracted": 19,
+          "sold": 13,
+          "revenue": 65,
+          "fuel_paid": 18,
+          "wages_paid": 12,
+          "spent": 320,
+          "tick": 95,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 11,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 19,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 11,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 13,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          },
+          {
+            "x": 5,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 6,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 9,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 12,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 2,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "motion": [],
+      "image": "yard-1x-steady-steady.png"
+    },
+    "yard-1x-camera": {
+      "frames": 79,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 17,
+        "median": 18,
+        "max": 18,
+        "p95": 18.0
+      },
+      "tick_interval_cycles": {
+        "count": 3,
+        "min": 2390096,
+        "median": 2525588,
+        "max": 2528064,
+        "p95": 2527816.4
+      },
+      "controller_interval_cycles": {
+        "count": 68,
+        "min": 46512,
+        "median": 140448.0,
+        "max": 464792,
+        "p95": 365348.2
+      },
+      "vblank_interval_cycles": {
+        "count": 78,
+        "min": 140440,
+        "median": 140448.0,
+        "max": 140460,
+        "p95": 140448.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 24,
+        "pattern/1/0": 185,
+        "pattern/1/2": 10,
+        "pattern/1/1": 45
+      },
+      "peak_writes": 80,
+      "peak_oam": 15,
+      "peak_oam_per_line": 10,
+      "peak_bg_lease": null,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": null,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57140,
+        "LCD frame end",
+        4490,
+        1
+      ],
+      "stack_cache_margin": 1332,
+      "stack_samples": 1824,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": {
+        "frame": 4475,
+        "objects": 13,
+        "lines": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "image": "yard-1x-camera-first-full-scanline.png"
+      },
+      "moves": [
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 4474,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 71,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 71,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 4487,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 71,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 72,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 4,
+          "first_reticle_lcd_frame": 5,
+          "first_settled_frame": 4,
+          "lcd_camera_agreement_frame": 4
+        },
+        {
+          "buttons": [
+            "down"
+          ],
+          "queued_frame": 4500,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 72,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              5
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 3,
+          "first_reticle_lcd_frame": 4,
+          "first_settled_frame": 3,
+          "lcd_camera_agreement_frame": 3
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "queued_frame": 4513,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              5
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 3,
+          "first_reticle_lcd_frame": 4,
+          "first_settled_frame": 3,
+          "lcd_camera_agreement_frame": 3
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 4527,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 4540,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 75,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 4,
+          "first_reticle_lcd_frame": 5,
+          "first_settled_frame": 4,
+          "lcd_camera_agreement_frame": 4
+        }
+      ],
+      "first_change_frames": {
+        "count": 6,
+        "min": 3,
+        "median": 4.0,
+        "max": 5,
+        "p95": 5.0
+      },
+      "response_over_6_frames": 0,
+      "first_late_input": null,
+      "settle_frames": {
+        "count": 6,
+        "min": 2,
+        "median": 3.0,
+        "max": 4,
+        "p95": 4.0
+      },
+      "image": "yard-1x-camera-camera.png"
+    },
+    "yard-3x-steady": {
+      "frames": 433,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 18,
+        "median": 18,
+        "max": 19,
+        "p95": 18.0
+      },
+      "tick_interval_cycles": {
+        "count": 23,
+        "min": 2528064,
+        "median": 2528064,
+        "max": 2668512,
+        "p95": 2528064.0
+      },
+      "controller_interval_cycles": {
+        "count": 359,
+        "min": 26656,
+        "median": 140448,
+        "max": 475776,
+        "p95": 437692.8
+      },
+      "vblank_interval_cycles": {
+        "count": 432,
+        "min": 140436,
+        "median": 140448.0,
+        "max": 140460,
+        "p95": 140452.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "pattern/1/0": 1282,
+        "pattern/1/2": 46,
+        "palette/0/1": 144
+      },
+      "peak_writes": 144,
+      "peak_oam": 21,
+      "peak_oam_per_line": 3,
+      "peak_bg_lease": 192,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 16,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57118,
+        "_set_bkg_data+46",
+        4603,
+        1
+      ],
+      "stack_cache_margin": 1310,
+      "stack_samples": 13132,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "ticks_elapsed": 24,
+      "machine_count": 19,
+      "state": {
+        "ui": {
+          "x": 3,
+          "y": 4,
+          "scroll": 0,
+          "selection": 1,
+          "mode": 1,
+          "interaction": 0,
+          "viewport": 0,
+          "last_reason": 0,
+          "session": 2
+        },
+        "mine": {
+          "cash": 274,
+          "extracted": 19,
+          "sold": 13,
+          "revenue": 65,
+          "fuel_paid": 18,
+          "wages_paid": 12,
+          "spent": 320,
+          "tick": 95,
+          "seed": 20903,
+          "debt": 0,
+          "power": 8,
+          "demand": 2,
+          "powered": 8,
+          "fuel": 11,
+          "tech": 0,
+          "wave": 0,
+          "machine_count": 19,
+          "steam_service": 1,
+          "freight_service": 1,
+          "labour_service": 1,
+          "crew": 1,
+          "truck_load": 0,
+          "truck_tier": 0,
+          "truck_timer": 0,
+          "truck_away": 0,
+          "crane_load": 0,
+          "crane_tier": 0,
+          "salvage": 0
+        },
+        "machines": [
+          {
+            "x": 8,
+            "y": 4,
+            "kind": 3,
+            "hp": 16,
+            "max_hp": 16,
+            "timer": 11,
+            "ore": 0,
+            "powered": 1,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "kind": 5,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 8,
+            "kind": 1,
+            "hp": 12,
+            "max_hp": 12,
+            "timer": 13,
+            "ore": 0,
+            "powered": 1,
+            "tier": 1,
+            "phase": 1,
+            "connected": 1,
+            "drill_basis": 12
+          },
+          {
+            "x": 5,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 6,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 7,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 9,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 12,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "kind": 4,
+            "hp": 14,
+            "max_hp": 14,
+            "timer": 0,
+            "ore": 0,
+            "powered": 0,
+            "tier": 0,
+            "phase": 0,
+            "connected": 0,
+            "drill_basis": 0
+          }
+        ],
+        "carts": [
+          {
+            "x": 8,
+            "y": 8,
+            "load": 6,
+            "tier": 1,
+            "phase": 3,
+            "timer": 2,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "lift": {
+          "y": 4,
+          "target": 0,
+          "load": 0,
+          "tier": 0,
+          "phase": 0,
+          "timer": 0,
+          "hp": 20,
+          "max_hp": 20
+        },
+        "enemies": [
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "kind": 0,
+            "hp": 0,
+            "timer": 0,
+            "phase": 0,
+            "target": 254
+          }
+        ]
+      },
+      "motion": [],
+      "image": "yard-3x-steady-steady.png"
+    },
+    "yard-3x-camera": {
+      "frames": 88,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 18,
+        "median": 18,
+        "max": 22,
+        "p95": 21.6
+      },
+      "tick_interval_cycles": {
+        "count": 3,
+        "min": 2528064,
+        "median": 2528064,
+        "max": 3089752,
+        "p95": 3033583.2
+      },
+      "controller_interval_cycles": {
+        "count": 72,
+        "min": 31616,
+        "median": 140448.0,
+        "max": 634692,
+        "p95": 429461.2
+      },
+      "vblank_interval_cycles": {
+        "count": 87,
+        "min": 140440,
+        "median": 140448,
+        "max": 140456,
+        "p95": 140452.0
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "pattern/1/0": 562,
+        "palette/0/1": 24,
+        "pattern/0/0": 325,
+        "pattern/0/2": 11,
+        "map/1/0": 48,
+        "map/0/0": 58,
+        "map/0/2": 1,
+        "pattern/1/2": 14,
+        "map/1/1": 29,
+        "map/0/1": 19,
+        "map/1/2": 1
+      },
+      "peak_writes": 208,
+      "peak_oam": 12,
+      "peak_oam_per_line": 3,
+      "peak_bg_lease": 215,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 7,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 0,
+      "stack_low": [
+        57086,
+        "_set_bkg_data+46",
+        5057,
+        1
+      ],
+      "stack_cache_margin": 1278,
+      "stack_samples": 3420,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": null,
+      "moves": [
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 5020,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 71,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 72,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "right"
+          ],
+          "queued_frame": 5038,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 72,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "down"
+          ],
+          "queued_frame": 5056,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              5,
+              5
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 5,
+          "lcd_camera_agreement_frame": 5
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "queued_frame": 5069,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              5,
+              5
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 73,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 5082,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              5,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 74,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 75,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "queued_frame": 5095,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              4,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 75,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 16,
+            "scx": 0,
+            "scy": 16,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 0,
+            "tick": 75,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": 2,
+          "first_reticle_lcd_frame": 3,
+          "first_settled_frame": 2,
+          "lcd_camera_agreement_frame": 2
+        }
+      ],
+      "first_change_frames": {
+        "count": 6,
+        "min": 3,
+        "median": 3.0,
+        "max": 3,
+        "p95": 3.0
+      },
+      "response_over_6_frames": 0,
+      "first_late_input": null,
+      "settle_frames": {
+        "count": 6,
+        "min": 2,
+        "median": 2.0,
+        "max": 5,
+        "p95": 4.25
+      },
+      "image": "yard-3x-camera-camera.png"
+    },
+    "yard-lens-chord": {
+      "frames": 44,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "tick_interval_cycles": null,
+      "controller_interval_cycles": {
+        "count": 16,
+        "min": 69868,
+        "median": 249082.0,
+        "max": 1629036,
+        "p95": 897483.0
+      },
+      "vblank_interval_cycles": {
+        "count": 43,
+        "min": 140440,
+        "median": 140448,
+        "max": 140456,
+        "p95": 140455.6
+      },
+      "ticks_over_24_frames": 0,
+      "bkg_store_counts": {
+        "palette/0/1": 24,
+        "pattern/0/0": 3724,
+        "pattern/0/2": 95,
+        "pattern/1/0": 2478,
+        "map/1/0": 903,
+        "map/0/0": 939,
+        "pattern/1/2": 42,
+        "map/1/1": 271,
+        "map/0/1": 235,
+        "map/1/2": 18,
+        "pattern/0/1": 325,
+        "pattern/1/1": 265,
+        "map/0/2": 19,
+        "palette/0/0": 70,
+        "palette/0/2": 2,
+        "palette/1/1": 8
+      },
+      "peak_writes": 974,
+      "peak_oam": 13,
+      "peak_oam_per_line": 10,
+      "peak_bg_lease": 192,
+      "bg_lease_capacity": 350,
+      "peak_obj_tiles": 1,
+      "lcd_off_frames": 0,
+      "obj_off_frames": 25,
+      "stack_low": [
+        56991,
+        "_memcpy",
+        5122,
+        1
+      ],
+      "stack_cache_margin": 1183,
+      "stack_samples": 10633,
+      "first_issue": null,
+      "first_timing_exception": null,
+      "first_full_scanline": {
+        "frame": 5110,
+        "objects": 12,
+        "lines": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "image": "yard-lens-chord-first-full-scanline.png"
+      },
+      "moves": [
+        {
+          "buttons": [
+            "a",
+            "b"
+          ],
+          "queued_frame": 5109,
+          "held": 12,
+          "before": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 70,
+            "generation": 1,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 70,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": null,
+          "first_reticle_lcd_frame": null,
+          "first_settled_frame": 22,
+          "lcd_camera_agreement_frame": 22
+        },
+        {
+          "buttons": [
+            "a",
+            "b"
+          ],
+          "queued_frame": 5131,
+          "held": 12,
+          "before": {
+            "scale": 3,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 70,
+            "generation": 2,
+            "fallback_reason": 0
+          },
+          "after": {
+            "scale": 1,
+            "x": 0,
+            "y": 0,
+            "scx": 0,
+            "scy": 0,
+            "reticle": [
+              3,
+              4
+            ],
+            "hud": 128,
+            "panel": 4,
+            "tick": 70,
+            "generation": 3,
+            "fallback_reason": 0
+          },
+          "first_ui_frame": 1,
+          "first_oam_or_scroll_change_frame": null,
+          "first_reticle_lcd_frame": null,
+          "first_settled_frame": 22,
+          "lcd_camera_agreement_frame": 22
+        }
+      ],
+      "image": "yard-lens-chord-lens-return.png"
+    }
+  },
+  "routes": {
+    "typical": {
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          233,
+          "select"
+        ],
+        [
+          241,
+          "a"
+        ],
+        [
+          263,
+          "up"
+        ],
+        [
+          271,
+          "up"
+        ],
+        [
+          280,
+          "a"
+        ],
+        [
+          288,
+          "down"
+        ],
+        [
+          298,
+          "down"
+        ],
+        [
+          306,
+          "a"
+        ],
+        [
+          335,
+          "a"
+        ],
+        [
+          1001,
+          "a"
+        ],
+        [
+          1022,
+          "up"
+        ],
+        [
+          1043,
+          "a"
+        ],
+        [
+          1064,
+          "down"
+        ],
+        [
+          1085,
+          "a"
+        ],
+        [
+          1106,
+          "a"
+        ],
+        [
+          1127,
+          "a"
+        ],
+        [
+          1195,
+          "a"
+        ],
+        [
+          1220,
+          "a"
+        ],
+        [
+          1238,
+          "a"
+        ],
+        [
+          1270,
+          "b"
+        ],
+        [
+          1298,
+          "a"
+        ],
+        [
+          1324,
+          "down"
+        ],
+        [
+          1332,
+          "down"
+        ],
+        [
+          1340,
+          "a"
+        ],
+        [
+          1409,
+          "left"
+        ],
+        [
+          1414,
+          "left"
+        ],
+        [
+          1419,
+          "down"
+        ],
+        [
+          1424,
+          "down"
+        ],
+        [
+          1429,
+          "down"
+        ],
+        [
+          1434,
+          "down"
+        ],
+        [
+          1439,
+          "start"
+        ],
+        [
+          1450,
+          "start"
+        ],
+        [
+          1836,
+          "right",
+          12
+        ],
+        [
+          1849,
+          "right",
+          12
+        ],
+        [
+          1864,
+          "down",
+          12
+        ],
+        [
+          1877,
+          "up",
+          12
+        ],
+        [
+          1890,
+          "left",
+          12
+        ],
+        [
+          1903,
+          "left",
+          12
+        ],
+        [
+          1917,
+          "a+b",
+          8
+        ],
+        [
+          1939,
+          "start"
+        ],
+        [
+          2375,
+          "right",
+          12
+        ],
+        [
+          2390,
+          "right",
+          12
+        ],
+        [
+          2403,
+          "down",
+          12
+        ],
+        [
+          2416,
+          "up",
+          12
+        ],
+        [
+          2429,
+          "left",
+          12
+        ],
+        [
+          2442,
+          "left",
+          12
+        ],
+        [
+          2456,
+          "a+b",
+          12
+        ],
+        [
+          2478,
+          "a+b",
+          12
+        ],
+        [
+          2500,
+          "start"
+        ]
+      ],
+      "paid_orders": [],
+      "house_orders": []
+    },
+    "dense": {
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          233,
+          "select"
+        ],
+        [
+          241,
+          "a"
+        ],
+        [
+          263,
+          "up"
+        ],
+        [
+          271,
+          "up"
+        ],
+        [
+          280,
+          "a"
+        ],
+        [
+          288,
+          "down"
+        ],
+        [
+          298,
+          "down"
+        ],
+        [
+          306,
+          "a"
+        ],
+        [
+          335,
+          "a"
+        ],
+        [
+          1001,
+          "a"
+        ],
+        [
+          1022,
+          "up"
+        ],
+        [
+          1043,
+          "a"
+        ],
+        [
+          1064,
+          "down"
+        ],
+        [
+          1085,
+          "a"
+        ],
+        [
+          1106,
+          "a"
+        ],
+        [
+          1127,
+          "a"
+        ],
+        [
+          1195,
+          "a"
+        ],
+        [
+          1220,
+          "a"
+        ],
+        [
+          1238,
+          "a"
+        ],
+        [
+          1270,
+          "b"
+        ],
+        [
+          1298,
+          "a"
+        ],
+        [
+          1324,
+          "select"
+        ],
+        [
+          1348,
+          "up"
+        ],
+        [
+          1356,
+          "up"
+        ],
+        [
+          1364,
+          "up"
+        ],
+        [
+          1372,
+          "a"
+        ],
+        [
+          1396,
+          "down"
+        ],
+        [
+          1404,
+          "down"
+        ],
+        [
+          1412,
+          "a"
+        ],
+        [
+          1425,
+          "a"
+        ],
+        [
+          1437,
+          "a"
+        ],
+        [
+          1447,
+          "a"
+        ],
+        [
+          1457,
+          "a"
+        ],
+        [
+          1467,
+          "a"
+        ],
+        [
+          1477,
+          "a"
+        ],
+        [
+          1487,
+          "a"
+        ],
+        [
+          1495,
+          "a"
+        ],
+        [
+          1503,
+          "a"
+        ],
+        [
+          1511,
+          "a"
+        ],
+        [
+          1519,
+          "a"
+        ],
+        [
+          1527,
+          "a"
+        ],
+        [
+          1535,
+          "a"
+        ],
+        [
+          1543,
+          "a"
+        ],
+        [
+          1551,
+          "a"
+        ],
+        [
+          1559,
+          "a"
+        ],
+        [
+          1567,
+          "a"
+        ],
+        [
+          1575,
+          "b"
+        ],
+        [
+          1599,
+          "b"
+        ],
+        [
+          1624,
+          "select"
+        ],
+        [
+          1649,
+          "up"
+        ],
+        [
+          1657,
+          "up"
+        ],
+        [
+          1665,
+          "up"
+        ],
+        [
+          1673,
+          "a"
+        ],
+        [
+          1698,
+          "down"
+        ],
+        [
+          1706,
+          "down"
+        ],
+        [
+          1714,
+          "a"
+        ],
+        [
+          1725,
+          "a"
+        ],
+        [
+          1733,
+          "a"
+        ],
+        [
+          1741,
+          "a"
+        ],
+        [
+          1749,
+          "a"
+        ],
+        [
+          1757,
+          "a"
+        ],
+        [
+          1765,
+          "a"
+        ],
+        [
+          1773,
+          "a"
+        ],
+        [
+          1781,
+          "a"
+        ],
+        [
+          1789,
+          "a"
+        ],
+        [
+          1797,
+          "a"
+        ],
+        [
+          1805,
+          "a"
+        ],
+        [
+          1813,
+          "a"
+        ],
+        [
+          1821,
+          "a"
+        ],
+        [
+          1829,
+          "a"
+        ],
+        [
+          1837,
+          "a"
+        ],
+        [
+          1845,
+          "a"
+        ],
+        [
+          1853,
+          "a"
+        ],
+        [
+          1861,
+          "a"
+        ],
+        [
+          1869,
+          "a"
+        ],
+        [
+          1877,
+          "a"
+        ],
+        [
+          1885,
+          "a"
+        ],
+        [
+          1893,
+          "a"
+        ],
+        [
+          1901,
+          "a"
+        ],
+        [
+          1909,
+          "a"
+        ],
+        [
+          1917,
+          "a"
+        ],
+        [
+          1925,
+          "a"
+        ],
+        [
+          1933,
+          "b"
+        ],
+        [
+          1957,
+          "b"
+        ],
+        [
+          1982,
+          "select"
+        ],
+        [
+          2007,
+          "up"
+        ],
+        [
+          2015,
+          "up"
+        ],
+        [
+          2023,
+          "up"
+        ],
+        [
+          2031,
+          "a"
+        ],
+        [
+          2056,
+          "down"
+        ],
+        [
+          2064,
+          "down"
+        ],
+        [
+          2072,
+          "a"
+        ],
+        [
+          2083,
+          "a"
+        ],
+        [
+          2091,
+          "a"
+        ],
+        [
+          2099,
+          "a"
+        ],
+        [
+          2107,
+          "a"
+        ],
+        [
+          2115,
+          "a"
+        ],
+        [
+          2123,
+          "a"
+        ],
+        [
+          2131,
+          "a"
+        ],
+        [
+          2139,
+          "a"
+        ],
+        [
+          2147,
+          "a"
+        ],
+        [
+          2155,
+          "a"
+        ],
+        [
+          2163,
+          "a"
+        ],
+        [
+          2171,
+          "a"
+        ],
+        [
+          2179,
+          "a"
+        ],
+        [
+          2187,
+          "a"
+        ],
+        [
+          2195,
+          "a"
+        ],
+        [
+          2203,
+          "a"
+        ],
+        [
+          2211,
+          "a"
+        ],
+        [
+          2219,
+          "a"
+        ],
+        [
+          2227,
+          "a"
+        ],
+        [
+          2235,
+          "a"
+        ],
+        [
+          2243,
+          "a"
+        ],
+        [
+          2251,
+          "a"
+        ],
+        [
+          2259,
+          "a"
+        ],
+        [
+          2267,
+          "a"
+        ],
+        [
+          2275,
+          "a"
+        ],
+        [
+          2283,
+          "a"
+        ],
+        [
+          2291,
+          "b"
+        ],
+        [
+          2315,
+          "b"
+        ],
+        [
+          2340,
+          "select"
+        ],
+        [
+          2365,
+          "up"
+        ],
+        [
+          2373,
+          "up"
+        ],
+        [
+          2381,
+          "up"
+        ],
+        [
+          2389,
+          "a"
+        ],
+        [
+          2414,
+          "down"
+        ],
+        [
+          2422,
+          "down"
+        ],
+        [
+          2430,
+          "a"
+        ],
+        [
+          2441,
+          "a"
+        ],
+        [
+          2449,
+          "a"
+        ],
+        [
+          2457,
+          "a"
+        ],
+        [
+          2465,
+          "a"
+        ],
+        [
+          2473,
+          "a"
+        ],
+        [
+          2481,
+          "b"
+        ],
+        [
+          2506,
+          "b"
+        ],
+        [
+          2531,
+          "select"
+        ],
+        [
+          2556,
+          "a"
+        ],
+        [
+          2581,
+          "down"
+        ],
+        [
+          2589,
+          "down"
+        ],
+        [
+          2597,
+          "down"
+        ],
+        [
+          2605,
+          "a"
+        ],
+        [
+          2627,
+          "a"
+        ],
+        [
+          2638,
+          "b"
+        ],
+        [
+          2660,
+          "up"
+        ],
+        [
+          2668,
+          "up"
+        ],
+        [
+          2676,
+          "up"
+        ],
+        [
+          2684,
+          "a"
+        ],
+        [
+          2708,
+          "down"
+        ],
+        [
+          2716,
+          "a"
+        ],
+        [
+          2726,
+          "a"
+        ],
+        [
+          2735,
+          "a"
+        ],
+        [
+          2745,
+          "a"
+        ],
+        [
+          2755,
+          "a"
+        ],
+        [
+          2765,
+          "a"
+        ],
+        [
+          2775,
+          "a"
+        ],
+        [
+          2784,
+          "a"
+        ],
+        [
+          2794,
+          "a"
+        ],
+        [
+          2804,
+          "a"
+        ],
+        [
+          2814,
+          "a"
+        ],
+        [
+          2824,
+          "a"
+        ],
+        [
+          2833,
+          "a"
+        ],
+        [
+          2843,
+          "a"
+        ],
+        [
+          2853,
+          "a"
+        ],
+        [
+          2863,
+          "a"
+        ],
+        [
+          2873,
+          "a"
+        ],
+        [
+          2882,
+          "a"
+        ],
+        [
+          2892,
+          "a"
+        ],
+        [
+          2902,
+          "a"
+        ],
+        [
+          2912,
+          "a"
+        ],
+        [
+          2922,
+          "up"
+        ],
+        [
+          2930,
+          "up"
+        ],
+        [
+          2938,
+          "a"
+        ],
+        [
+          3007,
+          "left"
+        ],
+        [
+          3012,
+          "left"
+        ],
+        [
+          3017,
+          "left"
+        ],
+        [
+          3022,
+          "left"
+        ],
+        [
+          3027,
+          "left"
+        ],
+        [
+          3032,
+          "a"
+        ],
+        [
+          3044,
+          "a"
+        ],
+        [
+          3053,
+          "down"
+        ],
+        [
+          3058,
+          "a"
+        ],
+        [
+          3067,
+          "a"
+        ],
+        [
+          3073,
+          "right"
+        ],
+        [
+          3078,
+          "right"
+        ],
+        [
+          3083,
+          "right"
+        ],
+        [
+          3088,
+          "right"
+        ],
+        [
+          3093,
+          "right"
+        ],
+        [
+          3098,
+          "right"
+        ],
+        [
+          3103,
+          "right"
+        ],
+        [
+          3108,
+          "right"
+        ],
+        [
+          3113,
+          "right"
+        ],
+        [
+          3118,
+          "a"
+        ],
+        [
+          3130,
+          "a"
+        ],
+        [
+          3139,
+          "down"
+        ],
+        [
+          3144,
+          "a"
+        ],
+        [
+          3153,
+          "a"
+        ],
+        [
+          3159,
+          "left"
+        ],
+        [
+          3164,
+          "left"
+        ],
+        [
+          3169,
+          "left"
+        ],
+        [
+          3174,
+          "left"
+        ],
+        [
+          3180,
+          "left"
+        ],
+        [
+          3185,
+          "left"
+        ],
+        [
+          3190,
+          "left"
+        ],
+        [
+          3196,
+          "left"
+        ],
+        [
+          3201,
+          "left"
+        ],
+        [
+          3206,
+          "left"
+        ],
+        [
+          3212,
+          "left"
+        ],
+        [
+          3217,
+          "left"
+        ],
+        [
+          3222,
+          "left"
+        ],
+        [
+          3228,
+          "a"
+        ],
+        [
+          3240,
+          "a"
+        ],
+        [
+          3249,
+          "down"
+        ],
+        [
+          3254,
+          "a"
+        ],
+        [
+          3263,
+          "a"
+        ],
+        [
+          3269,
+          "right"
+        ],
+        [
+          3274,
+          "a"
+        ],
+        [
+          3286,
+          "a"
+        ],
+        [
+          3295,
+          "down"
+        ],
+        [
+          3300,
+          "a"
+        ],
+        [
+          3309,
+          "a"
+        ],
+        [
+          3315,
+          "right"
+        ],
+        [
+          3320,
+          "a"
+        ],
+        [
+          3332,
+          "a"
+        ],
+        [
+          3341,
+          "down"
+        ],
+        [
+          3346,
+          "a"
+        ],
+        [
+          3355,
+          "a"
+        ],
+        [
+          3363,
+          "right"
+        ],
+        [
+          3368,
+          "a"
+        ],
+        [
+          3380,
+          "a"
+        ],
+        [
+          3389,
+          "down"
+        ],
+        [
+          3394,
+          "a"
+        ],
+        [
+          3403,
+          "a"
+        ],
+        [
+          3409,
+          "right"
+        ],
+        [
+          3414,
+          "right"
+        ],
+        [
+          3419,
+          "a"
+        ],
+        [
+          3431,
+          "a"
+        ],
+        [
+          3440,
+          "down"
+        ],
+        [
+          3445,
+          "a"
+        ],
+        [
+          3454,
+          "a"
+        ],
+        [
+          3460,
+          "right"
+        ],
+        [
+          3465,
+          "a"
+        ],
+        [
+          3477,
+          "a"
+        ],
+        [
+          3486,
+          "down"
+        ],
+        [
+          3491,
+          "a"
+        ],
+        [
+          3500,
+          "a"
+        ],
+        [
+          3506,
+          "right"
+        ],
+        [
+          3512,
+          "right"
+        ],
+        [
+          3517,
+          "a"
+        ],
+        [
+          3529,
+          "a"
+        ],
+        [
+          3539,
+          "down"
+        ],
+        [
+          3544,
+          "down"
+        ],
+        [
+          3549,
+          "a"
+        ],
+        [
+          3559,
+          "a"
+        ],
+        [
+          3565,
+          "right"
+        ],
+        [
+          3570,
+          "right"
+        ],
+        [
+          3575,
+          "right"
+        ],
+        [
+          3580,
+          "a"
+        ],
+        [
+          3593,
+          "a"
+        ],
+        [
+          3602,
+          "down"
+        ],
+        [
+          3607,
+          "a"
+        ],
+        [
+          3617,
+          "a"
+        ],
+        [
+          3623,
+          "right"
+        ],
+        [
+          3628,
+          "a"
+        ],
+        [
+          3641,
+          "a"
+        ],
+        [
+          3650,
+          "down"
+        ],
+        [
+          3655,
+          "a"
+        ],
+        [
+          3665,
+          "a"
+        ],
+        [
+          3673,
+          "right"
+        ],
+        [
+          3678,
+          "right"
+        ],
+        [
+          3683,
+          "a"
+        ],
+        [
+          3696,
+          "a"
+        ],
+        [
+          3705,
+          "down"
+        ],
+        [
+          3710,
+          "a"
+        ],
+        [
+          3720,
+          "a"
+        ],
+        [
+          3726,
+          "right"
+        ],
+        [
+          3731,
+          "right"
+        ],
+        [
+          3736,
+          "a"
+        ],
+        [
+          3749,
+          "a"
+        ],
+        [
+          3758,
+          "down"
+        ],
+        [
+          3763,
+          "a"
+        ],
+        [
+          3773,
+          "a"
+        ],
+        [
+          3779,
+          "right"
+        ],
+        [
+          3784,
+          "a"
+        ],
+        [
+          3797,
+          "a"
+        ],
+        [
+          3806,
+          "down"
+        ],
+        [
+          3811,
+          "a"
+        ],
+        [
+          3821,
+          "a"
+        ],
+        [
+          3830,
+          "right"
+        ],
+        [
+          3835,
+          "a"
+        ],
+        [
+          3848,
+          "a"
+        ],
+        [
+          3857,
+          "down"
+        ],
+        [
+          3862,
+          "a"
+        ],
+        [
+          3872,
+          "a"
+        ],
+        [
+          3878,
+          "left"
+        ],
+        [
+          3883,
+          "left"
+        ],
+        [
+          3889,
+          "left"
+        ],
+        [
+          3894,
+          "left"
+        ],
+        [
+          3899,
+          "left"
+        ],
+        [
+          3906,
+          "left"
+        ],
+        [
+          3911,
+          "left"
+        ],
+        [
+          3916,
+          "left"
+        ],
+        [
+          3923,
+          "left"
+        ],
+        [
+          3928,
+          "left"
+        ],
+        [
+          3933,
+          "left"
+        ],
+        [
+          3940,
+          "left"
+        ],
+        [
+          3945,
+          "left"
+        ],
+        [
+          3950,
+          "left"
+        ],
+        [
+          3957,
+          "left"
+        ],
+        [
+          3962,
+          "left"
+        ],
+        [
+          3967,
+          "left"
+        ],
+        [
+          3974,
+          "left"
+        ],
+        [
+          3979,
+          "left"
+        ],
+        [
+          3984,
+          "a"
+        ],
+        [
+          3997,
+          "a"
+        ],
+        [
+          4006,
+          "down"
+        ],
+        [
+          4011,
+          "a"
+        ],
+        [
+          4021,
+          "a"
+        ],
+        [
+          4027,
+          "right"
+        ],
+        [
+          4033,
+          "right"
+        ],
+        [
+          4038,
+          "right"
+        ],
+        [
+          4044,
+          "start"
+        ],
+        [
+          4057,
+          "start"
+        ],
+        [
+          4474,
+          "right",
+          12
+        ],
+        [
+          4487,
+          "right",
+          12
+        ],
+        [
+          4500,
+          "down",
+          12
+        ],
+        [
+          4513,
+          "up",
+          12
+        ],
+        [
+          4527,
+          "left",
+          12
+        ],
+        [
+          4540,
+          "left",
+          12
+        ],
+        [
+          4554,
+          "a+b",
+          8
+        ],
+        [
+          4576,
+          "start"
+        ],
+        [
+          5020,
+          "right",
+          12
+        ],
+        [
+          5038,
+          "right",
+          12
+        ],
+        [
+          5056,
+          "down",
+          12
+        ],
+        [
+          5069,
+          "up",
+          12
+        ],
+        [
+          5082,
+          "left",
+          12
+        ],
+        [
+          5095,
+          "left",
+          12
+        ],
+        [
+          5109,
+          "a+b",
+          12
+        ],
+        [
+          5131,
+          "a+b",
+          12
+        ],
+        [
+          5154,
+          "start"
+        ]
+      ],
+      "paid_orders": [
+        [
+          3073,
+          48,
+          "TURRET",
+          5,
+          4,
+          16
+        ],
+        [
+          3159,
+          51,
+          "TURRET",
+          14,
+          4,
+          16
+        ],
+        [
+          3269,
+          56,
+          "TURRET",
+          1,
+          4,
+          16
+        ],
+        [
+          3315,
+          56,
+          "TURRET",
+          2,
+          4,
+          16
+        ],
+        [
+          3363,
+          57,
+          "TURRET",
+          3,
+          4,
+          16
+        ],
+        [
+          3409,
+          57,
+          "TURRET",
+          4,
+          4,
+          16
+        ],
+        [
+          3460,
+          58,
+          "TURRET",
+          6,
+          4,
+          16
+        ],
+        [
+          3506,
+          58,
+          "TURRET",
+          7,
+          4,
+          16
+        ],
+        [
+          3565,
+          59,
+          "TURRET",
+          9,
+          4,
+          16
+        ],
+        [
+          3623,
+          60,
+          "TURRET",
+          12,
+          4,
+          16
+        ],
+        [
+          3673,
+          61,
+          "TURRET",
+          13,
+          4,
+          16
+        ],
+        [
+          3726,
+          61,
+          "TURRET",
+          15,
+          4,
+          16
+        ],
+        [
+          3779,
+          62,
+          "TURRET",
+          17,
+          4,
+          16
+        ],
+        [
+          3830,
+          63,
+          "TURRET",
+          18,
+          4,
+          16
+        ],
+        [
+          3878,
+          63,
+          "TURRET",
+          19,
+          4,
+          16
+        ],
+        [
+          4027,
+          69,
+          "TURRET",
+          0,
+          4,
+          16
+        ]
+      ],
+      "house_orders": [
+        [
+          1425,
+          "WORK",
+          0,
+          1,
+          42
+        ],
+        [
+          1437,
+          "WORK",
+          0,
+          2,
+          52
+        ],
+        [
+          1447,
+          "WORK",
+          0,
+          3,
+          62
+        ],
+        [
+          1457,
+          "WORK",
+          0,
+          4,
+          72
+        ],
+        [
+          1467,
+          "WORK",
+          0,
+          5,
+          82
+        ],
+        [
+          1477,
+          "WORK",
+          0,
+          6,
+          92
+        ],
+        [
+          1487,
+          "WORK",
+          0,
+          7,
+          98
+        ],
+        [
+          1495,
+          "WORK",
+          0,
+          8,
+          104
+        ],
+        [
+          1503,
+          "WORK",
+          0,
+          9,
+          110
+        ],
+        [
+          1511,
+          "WORK",
+          0,
+          10,
+          116
+        ],
+        [
+          1519,
+          "WORK",
+          0,
+          11,
+          122
+        ],
+        [
+          1527,
+          "WORK",
+          0,
+          12,
+          128
+        ],
+        [
+          1535,
+          "WORK",
+          0,
+          13,
+          134
+        ],
+        [
+          1543,
+          "WORK",
+          0,
+          14,
+          140
+        ],
+        [
+          1551,
+          "WORK",
+          0,
+          15,
+          146
+        ],
+        [
+          1559,
+          "WORK",
+          0,
+          16,
+          152
+        ],
+        [
+          1567,
+          "WORK",
+          0,
+          17,
+          158
+        ],
+        [
+          1575,
+          "WORK",
+          0,
+          18,
+          164
+        ],
+        [
+          1725,
+          "WORK",
+          0,
+          19,
+          170
+        ],
+        [
+          1733,
+          "WORK",
+          0,
+          20,
+          176
+        ],
+        [
+          1741,
+          "WORK",
+          0,
+          21,
+          182
+        ],
+        [
+          1749,
+          "WORK",
+          0,
+          22,
+          188
+        ],
+        [
+          1757,
+          "WORK",
+          0,
+          23,
+          194
+        ],
+        [
+          1765,
+          "WORK",
+          0,
+          24,
+          200
+        ],
+        [
+          1773,
+          "WORK",
+          0,
+          25,
+          206
+        ],
+        [
+          1781,
+          "WORK",
+          0,
+          26,
+          212
+        ],
+        [
+          1789,
+          "WORK",
+          0,
+          27,
+          218
+        ],
+        [
+          1797,
+          "WORK",
+          0,
+          28,
+          224
+        ],
+        [
+          1805,
+          "WORK",
+          0,
+          29,
+          230
+        ],
+        [
+          1813,
+          "WORK",
+          0,
+          30,
+          236
+        ],
+        [
+          1821,
+          "WORK",
+          0,
+          31,
+          242
+        ],
+        [
+          1829,
+          "WORK",
+          0,
+          32,
+          248
+        ],
+        [
+          1837,
+          "WORK",
+          0,
+          33,
+          254
+        ],
+        [
+          1845,
+          "WORK",
+          0,
+          34,
+          260
+        ],
+        [
+          1853,
+          "WORK",
+          0,
+          35,
+          266
+        ],
+        [
+          1861,
+          "WORK",
+          0,
+          36,
+          272
+        ],
+        [
+          1869,
+          "WORK",
+          0,
+          37,
+          278
+        ],
+        [
+          1877,
+          "WORK",
+          0,
+          38,
+          284
+        ],
+        [
+          1885,
+          "WORK",
+          0,
+          39,
+          290
+        ],
+        [
+          1893,
+          "WORK",
+          0,
+          40,
+          296
+        ],
+        [
+          1901,
+          "WORK",
+          0,
+          41,
+          302
+        ],
+        [
+          1909,
+          "WORK",
+          0,
+          42,
+          308
+        ],
+        [
+          1917,
+          "WORK",
+          0,
+          43,
+          314
+        ],
+        [
+          1925,
+          "WORK",
+          0,
+          44,
+          320
+        ],
+        [
+          1933,
+          "WORK",
+          0,
+          45,
+          326
+        ],
+        [
+          2083,
+          "WORK",
+          0,
+          46,
+          332
+        ],
+        [
+          2091,
+          "WORK",
+          0,
+          47,
+          338
+        ],
+        [
+          2099,
+          "WORK",
+          0,
+          48,
+          344
+        ],
+        [
+          2107,
+          "WORK",
+          0,
+          49,
+          350
+        ],
+        [
+          2115,
+          "WORK",
+          0,
+          50,
+          356
+        ],
+        [
+          2123,
+          "WORK",
+          0,
+          51,
+          362
+        ],
+        [
+          2131,
+          "WORK",
+          0,
+          52,
+          368
+        ],
+        [
+          2139,
+          "WORK",
+          0,
+          53,
+          374
+        ],
+        [
+          2147,
+          "WORK",
+          0,
+          54,
+          380
+        ],
+        [
+          2155,
+          "WORK",
+          0,
+          55,
+          386
+        ],
+        [
+          2163,
+          "WORK",
+          0,
+          56,
+          392
+        ],
+        [
+          2171,
+          "WORK",
+          0,
+          57,
+          398
+        ],
+        [
+          2179,
+          "WORK",
+          0,
+          58,
+          404
+        ],
+        [
+          2187,
+          "WORK",
+          0,
+          59,
+          410
+        ],
+        [
+          2195,
+          "WORK",
+          0,
+          60,
+          416
+        ],
+        [
+          2203,
+          "WORK",
+          0,
+          61,
+          422
+        ],
+        [
+          2211,
+          "WORK",
+          0,
+          62,
+          428
+        ],
+        [
+          2219,
+          "WORK",
+          0,
+          63,
+          434
+        ],
+        [
+          2227,
+          "WORK",
+          0,
+          64,
+          440
+        ],
+        [
+          2235,
+          "WORK",
+          0,
+          65,
+          446
+        ],
+        [
+          2243,
+          "WORK",
+          0,
+          66,
+          452
+        ],
+        [
+          2251,
+          "WORK",
+          0,
+          67,
+          458
+        ],
+        [
+          2259,
+          "WORK",
+          0,
+          68,
+          464
+        ],
+        [
+          2267,
+          "WORK",
+          0,
+          69,
+          470
+        ],
+        [
+          2275,
+          "WORK",
+          0,
+          70,
+          476
+        ],
+        [
+          2283,
+          "WORK",
+          0,
+          71,
+          482
+        ],
+        [
+          2291,
+          "WORK",
+          0,
+          72,
+          488
+        ],
+        [
+          2441,
+          "WORK",
+          0,
+          73,
+          494
+        ],
+        [
+          2449,
+          "WORK",
+          0,
+          74,
+          500
+        ],
+        [
+          2457,
+          "WORK",
+          0,
+          75,
+          506
+        ],
+        [
+          2465,
+          "WORK",
+          0,
+          76,
+          512
+        ],
+        [
+          2473,
+          "WORK",
+          0,
+          77,
+          518
+        ],
+        [
+          2481,
+          "WORK",
+          0,
+          78,
+          524
+        ],
+        [
+          2638,
+          "REPAIR",
+          0,
+          78,
+          515
+        ],
+        [
+          2726,
+          "DEPOSIT",
+          0,
+          78,
+          491
+        ],
+        [
+          2735,
+          "DEPOSIT",
+          0,
+          78,
+          467
+        ],
+        [
+          2745,
+          "DEPOSIT",
+          0,
+          78,
+          443
+        ],
+        [
+          2755,
+          "DEPOSIT",
+          0,
+          78,
+          419
+        ],
+        [
+          2765,
+          "DEPOSIT",
+          0,
+          78,
+          395
+        ],
+        [
+          2775,
+          "DEPOSIT",
+          0,
+          78,
+          371
+        ],
+        [
+          2784,
+          "DEPOSIT",
+          0,
+          78,
+          347
+        ],
+        [
+          2794,
+          "DEPOSIT",
+          0,
+          78,
+          323
+        ],
+        [
+          2804,
+          "DEPOSIT",
+          0,
+          78,
+          299
+        ],
+        [
+          2814,
+          "DEPOSIT",
+          0,
+          78,
+          275
+        ],
+        [
+          2824,
+          "DEPOSIT",
+          0,
+          78,
+          251
+        ],
+        [
+          2833,
+          "DEPOSIT",
+          0,
+          78,
+          227
+        ],
+        [
+          2843,
+          "DEPOSIT",
+          0,
+          78,
+          203
+        ],
+        [
+          2853,
+          "DEPOSIT",
+          0,
+          78,
+          179
+        ],
+        [
+          2863,
+          "DEPOSIT",
+          0,
+          78,
+          155
+        ],
+        [
+          2873,
+          "DEPOSIT",
+          0,
+          78,
+          131
+        ],
+        [
+          2882,
+          "DEPOSIT",
+          0,
+          78,
+          107
+        ],
+        [
+          2892,
+          "DEPOSIT",
+          0,
+          78,
+          83
+        ],
+        [
+          2902,
+          "DEPOSIT",
+          0,
+          78,
+          59
+        ],
+        [
+          2912,
+          "DEPOSIT",
+          0,
+          78,
+          35
+        ],
+        [
+          2922,
+          "DEPOSIT",
+          0,
+          78,
+          11
+        ]
+      ]
+    }
+  }
+}

@@ -2,6 +2,12 @@
 
 #include "fsm.h"
 #include "sim_internal.h"
+#ifdef MINE_HOURS
+#include "hours/beasts.h"
+#include "hours/engineering.h"
+#include "hours/state.h"
+#include "hours/workers.h"
+#endif
 
 enum {
     TARGET_NONE = 254,
@@ -35,7 +41,13 @@ typedef struct {
 static const ThreatProfile threat_profiles[] = {
     {6, 4, 12, 2},  /* Fungus */
     {5, 3, 8, 1},   /* Vine */
-    {12, 6, 16, 4}  /* Ooze */
+    {12, 6, 16, 4}, /* Ooze */
+#ifdef MINE_HOURS
+    {4, 2, 5, 1},   /* Bell mite */
+    {9, 5, 11, 3},  /* Flintback */
+    {13, 5, 15, 3}, /* Giant fungus */
+    {19, 7, 18, 5}, /* Giant ooze */
+#endif
 };
 
 static const DefenceProfile normal_defence = {5, 12, 2};
@@ -57,6 +69,7 @@ static uint8_t enemy_distance(const SimEnemy *enemy, uint8_t x, uint8_t y)
     return distance(enemy->x, x) + distance(enemy->y, y);
 }
 
+#ifndef MINE_HOURS
 static uint8_t step_towards(uint8_t from, uint8_t to)
 {
     if (from < to) return from + 1;
@@ -75,6 +88,7 @@ static void move_enemy(SimEnemy *enemy, uint8_t x, uint8_t y)
         enemy->y = step_towards(enemy->y, y);
     }
 }
+#endif
 
 static void set_enemy_state(SimEnemy *enemy, uint8_t event, uint8_t ticks)
 {
@@ -159,6 +173,26 @@ static uint8_t choose_threat_target(const SimEnemy *enemy)
     uint8_t shaft_distance = WORLD_W;
     uint8_t i;
 
+#ifdef MINE_HOURS
+    if (enemy->kind == SIM_THREAT_BELL_MITE) {
+        uint8_t cart = hours_mite_cart(enemy, TARGET_NONE);
+        if (cart != TARGET_NONE) return cart;
+    }
+    if (enemy->kind == SIM_THREAT_FLINTBACK) {
+        uint8_t closest = UINT8_MAX;
+        uint8_t defence = TARGET_NONE;
+        for (i = 0; i < mine_sim.machine_count; ++i) {
+            const SimMachine *machine = &mine_sim.machines[i];
+            uint8_t offset;
+            if (!machine->hp || (machine->kind != B_TURRET && machine->kind != B_ARC)) continue;
+            offset = enemy_distance(enemy, machine->x, machine->y);
+            if (offset >= closest) continue;
+            defence = i;
+            closest = offset;
+        }
+        if (defence != TARGET_NONE) return defence;
+    }
+#endif
     if (best != TARGET_NONE) return best;
     for (i = 0; i < mine_sim.machine_count; ++i) {
         const SimMachine *machine = &mine_sim.machines[i];
@@ -205,13 +239,55 @@ static uint8_t *live_target(uint8_t target, uint8_t *x, uint8_t *y)
     return &machine->hp;
 }
 
+#ifdef MINE_HOURS
+static uint8_t targets_cart(uint8_t target)
+{
+    return target >= BEAST_CART_TARGET && target < BEAST_PUSH_TARGET;
+}
+
+static uint8_t target_position(uint8_t target, uint8_t *x, uint8_t *y)
+{
+    if (targets_cart(target)) return hours_cart_target(target, x, y);
+    return live_target(target, x, y) != NULL;
+}
+
+uint8_t hours_beast_facing(const SimEnemy *enemy) MINE_BANKED
+{
+    uint8_t x, y;
+    if (enemy->phase == MINE_THREAT_RETREATING) {
+        return hours_beast_direction(enemy, SHAFT_X, world_shaft_bottom());
+    }
+    if (enemy->phase == MINE_THREAT_ATTACKING) {
+        uint8_t direction = hours_beast_windup(enemy);
+        if (direction) return direction;
+    } else if (enemy->phase != MINE_THREAT_ADVANCING) {
+        return 0;
+    }
+    if (!target_position(enemy->target, &x, &y)) return 0;
+    return hours_beast_direction(enemy, x, y);
+}
+
+static uint8_t attack_interval(const SimEnemy *enemy, const ThreatProfile *profile)
+{
+    if (targets_cart(enemy->target)) return profile->attack_ticks;
+    return profile->attack_ticks + 2u * hours_field_level(HX_ARMOUR);
+}
+#endif
+
 static void advance_enemy(SimEnemy *enemy, const ThreatProfile *profile)
 {
     uint8_t x, y;
 
+#ifdef MINE_HOURS
+    if (enemy->kind == SIM_THREAT_BELL_MITE) enemy->target = hours_mite_cart(enemy, enemy->target);
+    if (!target_position(enemy->target, &x, &y)) {
+        enemy->target = choose_threat_target(enemy);
+        if (!target_position(enemy->target, &x, &y)) {
+#else
     if (!live_target(enemy->target, &x, &y)) {
         enemy->target = choose_threat_target(enemy);
         if (!live_target(enemy->target, &x, &y)) {
+#endif
             set_enemy_state(enemy, MINE_THREAT_NO_TARGET, profile->step_ticks);
             return;
         }
@@ -219,7 +295,16 @@ static void advance_enemy(SimEnemy *enemy, const ThreatProfile *profile)
 
     if (enemy_distance(enemy, x, y) > 1 && timer_elapsed(&enemy->timer)) {
         uint8_t previous_y = enemy->y;
+#ifdef MINE_HOURS
+        uint8_t direction = hours_beast_direction(enemy, x, y);
+        if (hours_beast_step(enemy, direction) == BEAST_BRACING) {
+            enemy->target = BEAST_PUSH_TARGET + direction - BEAST_UP;
+            set_enemy_state(enemy, MINE_THREAT_REACHED_TARGET, BEAST_WINDUP_TICKS);
+            return;
+        }
+#else
         move_enemy(enemy, x, y);
+#endif
         enemy->timer = profile->step_ticks;
         if (enemy->y != previous_y && world_gallery_open(enemy->y)) {
             uint8_t boiler = nearby_firing_boiler(enemy);
@@ -232,7 +317,11 @@ static void advance_enemy(SimEnemy *enemy, const ThreatProfile *profile)
     }
 
     if (enemy_distance(enemy, x, y) <= 1) {
+#ifdef MINE_HOURS
+        set_enemy_state(enemy, MINE_THREAT_REACHED_TARGET, attack_interval(enemy, profile));
+#else
         set_enemy_state(enemy, MINE_THREAT_REACHED_TARGET, profile->attack_ticks);
+#endif
     }
 }
 
@@ -240,8 +329,30 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
 {
     uint8_t x, y;
     uint8_t damage = profile->damage;
-    uint8_t *hp = live_target(enemy->target, &x, &y);
+    uint8_t *hp;
 
+#ifdef MINE_HOURS
+    uint8_t direction = hours_beast_windup(enemy);
+    if (direction) {
+        if (!timer_elapsed(&enemy->timer)) return;
+        hours_beast_push(enemy, direction);
+        enemy->target = TARGET_NONE;
+        set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, profile->step_ticks);
+        return;
+    }
+    if (targets_cart(enemy->target)) {
+        if (!hours_cart_target(enemy->target, &x, &y) || enemy_distance(enemy, x, y) > 1) {
+            enemy->target = TARGET_NONE;
+            set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, profile->step_ticks);
+        } else if (timer_elapsed(&enemy->timer)) {
+            hours_cart_brake(enemy->target);
+            enemy->target = TARGET_NONE;
+            set_enemy_state(enemy, MINE_THREAT_DISABLED_TARGET, profile->step_ticks);
+        }
+        return;
+    }
+#endif
+    hp = live_target(enemy->target, &x, &y);
     if (!hp || enemy_distance(enemy, x, y) > 1) {
         enemy->target = TARGET_NONE;
         set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, 0);
@@ -249,7 +360,9 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
     }
     if (!timer_elapsed(&enemy->timer)) return;
 
+#ifndef MINE_HOURS
     if (damage > 1 && (mine_sim.tech & TECH_ARMOURED_LIFT)) --damage;
+#endif
     if (damage > 1 && enemy->target == TARGET_LIFT &&
         world_building(SHAFT_X, WORLD_SURFACE_Y) == B_ARMOURED_LIFT) {
         --damage;
@@ -257,7 +370,11 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
 
     if (*hp > damage) {
         *hp -= damage;
+#ifdef MINE_HOURS
+        enemy->timer = attack_interval(enemy, profile);
+#else
         enemy->timer = profile->attack_ticks;
+#endif
     } else {
         *hp = 0;
         if (enemy->target != TARGET_LIFT) abort_defence(&mine_sim.machines[enemy->target]);
@@ -304,7 +421,12 @@ static void update_enemy(SimEnemy *enemy)
         break;
     case MINE_THREAT_RETREATING:
         if (timer_elapsed(&enemy->timer)) {
+#ifdef MINE_HOURS
+            uint8_t direction = hours_beast_direction(enemy, SHAFT_X, world_shaft_bottom());
+            (void)hours_beast_step(enemy, direction);
+#else
             move_enemy(enemy, SHAFT_X, world_shaft_bottom());
+#endif
             enemy->timer = profile->step_ticks;
         }
         if (enemy->x == SHAFT_X && enemy->y == world_shaft_bottom()) {
@@ -326,6 +448,17 @@ static uint16_t next_wave_random(void)
 
 static uint8_t next_threat_kind(void)
 {
+#ifdef MINE_HOURS
+    static const uint8_t mixed_wave[] = {
+        SIM_THREAT_GIANT_FUNGUS, SIM_THREAT_BELL_MITE, SIM_THREAT_GIANT_OOZE,
+        SIM_THREAT_FLINTBACK, SIM_THREAT_FUNGUS, SIM_THREAT_VINE, SIM_THREAT_OOZE
+    };
+
+    if (mine_sim.wave >= 3u) {
+        uint8_t index = mine_sim.wave == UINT8_MAX ? (uint8_t)next_wave_random() : mine_sim.wave - 3u;
+        return mixed_wave[index % sizeof mixed_wave];
+    }
+#endif
     if (wave_member == 0) {
         wave_order = next_wave_random() & 1;
         wave_member = 1;
@@ -343,6 +476,9 @@ static void spawn_threat(void)
 {
     uint8_t i;
 
+#ifdef MINE_HOURS
+    if (!hours_beast_entrance_clear()) return;
+#endif
     for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) {
         SimEnemy *enemy = &mine_sim.enemies[i];
 
@@ -455,9 +591,19 @@ static void hit_enemy(SimMachine *machine, SimEnemy *enemy, const DefenceProfile
     machine->tier = enemy->y;
     machine->timer = profile->shot_ticks - SHOT_APPROACH_TICKS;
     set_defence_state(machine, MINE_DEFENCE_HIT);
+#ifdef MINE_HOURS
+    damage += hours_field_level(HX_GUNNERY);
+#else
     if (mine_sim.tech & TECH_ARC) ++damage;
+#endif
     if (enemy->hp > damage) {
         enemy->hp -= damage;
+#ifdef MINE_HOURS
+        if (hours_beast_windup(enemy)) {
+            enemy->target = TARGET_NONE;
+            set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, BEAST_WINDUP_TICKS);
+        }
+#endif
     } else {
         enemy->hp = 0;
         enemy->target = TARGET_NONE;
@@ -478,7 +624,11 @@ void sim_defence_tick(SimMachine *machine) MINE_BANKED
         return;
     }
     /* Allocation clears powered whenever machine HP is zero. */
+#ifdef MINE_HOURS
+    if (!machine->powered || !mine_sim.labour_service || !hours_worker(machine - mine_sim.machines)) {
+#else
     if (!machine->powered) {
+#endif
         abort_defence(machine);
         return;
     }

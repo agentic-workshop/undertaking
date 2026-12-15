@@ -1,5 +1,11 @@
 #include "socket.h"
 #include "streets.h"
+#ifdef MINE_HOURS
+#include "hours/clock.h"
+#include "hours/market.h"
+#include "hours/regional.h"
+#include "hours/standing.h"
+#endif
 
 /* Each ward owns a different transformation. Craft by hand for a fee,
  * or put an appointed officer in charge of a standing instruction. */
@@ -7,7 +13,9 @@ static const uint8_t recipe[WARDS][2]={
     {CINDER,SALT}, {SALT,ICHOR}, {GLASS,CINDER}, {COIL,TONIC}
 };
 static const uint8_t study[WARDS]={0,0,1,2};
+#ifndef MINE_HOURS
 static const uint8_t worth[GOODS]={6,7,9,16,19,27,51};
+#endif
 
 uint8_t campaign_supplies(uint8_t ware,uint8_t side) MINE_BANKED
 {
@@ -36,11 +44,15 @@ uint8_t campaign_offer(uint8_t id) MINE_BANKED
 
 uint8_t campaign_offer(uint8_t id) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    return hours_market_bid(id);
+#else
     uint8_t base=flat_offer(id);
     if (!base || !TRIAL_ON(T_MARKET)) return base;
     uint8_t anchor=market_anchor(id),shelf=R.supply[id];
     uint8_t excess=shelf>anchor ? shelf-anchor : 0;
     return market_bid(base,excess>>market_shift(id));
+#endif
 }
 #endif
 
@@ -89,10 +101,16 @@ static uint8_t refine(uint8_t ward,uint8_t staffed)
     uint8_t toll=h->owned ? (staffed && !quiet) : 4u;
     if (!campaign_enough(toll)) return SHORT_CASH;
     uint8_t extra=h->owned ? premium(ward) : 0;
+#ifdef MINE_HOURS
+    if (h->owned && (ware==GLASS || ware==COIL)) extra+=hours_level(HX_METALLURGY);
+#endif
     campaign_pay(toll);
     h->spent=h->spent>65535u-toll ? 65535u : h->spent+toll;
     --R.inventory[left];
     --R.inventory[right];
+#ifdef MINE_HOURS
+    hours_workshop_dispatch(ward);
+#endif
     R.crafted=R.crafted>65535u-units ? 65535u : R.crafted+units;
     if (!quiet && R.agitation<250u) {
         R.agitation+=units;
@@ -123,6 +141,7 @@ static uint8_t refine(uint8_t ward,uint8_t staffed)
 
 void campaign_market(void) MINE_BANKED
 {
+#ifndef MINE_HOURS
     /* The Sleeper creates excess demand for one raw material. Public
      * workshops gradually bring the other products to market. */
     if (R.turn && !(R.turn%6u)) {
@@ -150,14 +169,82 @@ void campaign_market(void) MINE_BANKED
         if (R.supply[i]<cap && (i<RAW || !(R.turn&1u))) ++R.supply[i];
         if (i==R.trade && R.supply[i]>1u && R.turn%3u==0u) --R.supply[i];
     }
+#endif
     if (R.turn) {
         for (uint8_t i=0;i<WARDS;++i) {
             Holding *h=&R.site[DISTRICT+i];
             if (h->owned && h->autonomous && h->officer && !R.officer[h->officer-1u].dead && !h->fault) refine(i,1);
         }
     }
+#ifdef MINE_HOURS
+    hours_market();
+#endif
 }
 
+#ifdef MINE_HOURS
+/* Build a whole-lot quote before moving any stock or cash. Stock and
+ * storage still take precedence over cash when both stop the same unit. */
+uint8_t hours_lot_quote(uint8_t code,uint8_t ware,uint8_t count,HoursLot *lot) MINE_BANKED
+{
+    lot->total=lot->first=lot->last=lot->filled=0;
+    if (!count || count>99u) return BAD_SITE;
+    if (!R.ready || R.ending || R.looking || R.route) return CLOSED;
+    uint8_t buy=code==ACT_BUY_GOOD;
+    if (R.where!=CITY || R.travelling || ware>=GOODS || (!buy && code!=ACT_SELL_GOOD))
+        return BAD_SITE;
+    uint8_t stock=buy ? R.supply[ware] : R.inventory[ware];
+    uint8_t held=buy ? R.inventory[ware] : R.supply[ware];
+    if (stock>99u || held>99u) return FULL;
+    uint8_t limit=stock,why=buy ? NO_STOCK : NEED_GOODS;
+    if (99u-held<limit) {
+        limit=99u-held;
+        why=FULL;
+    }
+    if (count<limit) limit=count;
+    uint16_t funds=buy ? R.cash : 65535u-R.cash;
+    hours_market_depth(ware,buy,limit,funds,lot);
+    if (lot->filled==count) return OKAY;
+    if (lot->filled<limit) return buy ? SHORT_CASH : FULL;
+    return why;
+}
+
+uint8_t campaign_lot_limit(uint8_t code,uint8_t ware) MINE_BANKED
+{
+    HoursLot lot;
+    hours_lot_quote(code,ware,99,&lot);
+    return lot.filled;
+}
+
+uint8_t campaign_lot_check(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
+{
+    HoursLot lot;
+    return hours_lot_quote(code,ware,count,&lot);
+}
+
+uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
+{
+    HoursLot lot;
+    uint8_t why=hours_lot_quote(code,ware,count,&lot);
+    if (why!=OKAY) return why;
+    if (code==ACT_BUY_GOOD) {
+        campaign_pay(lot.total);
+        R.supply[ware]-=count;
+        R.inventory[ware]+=count;
+        R.act_cost=lot.last;
+        R.act_value=0;
+    } else {
+        campaign_gain(lot.total);
+        R.inventory[ware]-=count;
+        R.supply[ware]+=count;
+        R.act_value=lot.last;
+        R.act_cost=0;
+    }
+    R.act_good=ware;
+    hours_market_reprice(ware);
+    hours_spend_time(HOURS_LOT_QUARTERS);
+    return OKAY;
+}
+#else
 typedef struct {
     uint8_t unit, limit;
 } Lot;
@@ -255,11 +342,17 @@ uint8_t campaign_lot(uint8_t code,uint8_t ware,uint8_t count) MINE_BANKED
     R.act_good=ware;
     return OKAY;
 }
+#endif
 
 uint8_t campaign_canvass_price(uint8_t ward) MINE_BANKED
 {
     if (ward>=WARDS) return 0;
-    return (street_privilege(ST_COUNCIL) ? 6u : 10u)+R.votes[ward]*2u;
+    uint8_t base=(street_privilege(ST_COUNCIL) ? 6u : 10u)+R.votes[ward]*2u;
+#ifdef MINE_HOURS
+    return hours_canvass_quote(base,ward);
+#else
+    return base;
+#endif
 }
 
 static uint8_t canvass(uint8_t ward)
@@ -285,6 +378,9 @@ uint8_t campaign_lending_quote(uint8_t ward) MINE_BANKED
 {
     uint8_t face=34u+R.dynasty[ward];
     if (!(R.loan_terms&(1u<<ward))) return face;
+#ifdef MINE_HOURS
+    face+=hours_level(HX_BANKING);
+#endif
     const Ledger *local=&R.site[DISTRICT+ward].known;
     if (local->units && !local->fault) return face;
     for (uint8_t i=0;i<PITS;++i) {

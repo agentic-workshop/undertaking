@@ -171,6 +171,9 @@ const char *world_reason_text(PlacementReason reason)
         "NEEDS ROUTE", "NEEDS BASE ITEM", "LOW CASH", "MACHINE LIMIT", "FREIGHT RESERVE",
         "NEEDS A LAMP", "NEEDS DIG FACE", "BEDROCK LIMIT", "NEEDS ROCK ABOVE", "NEEDS ROCK BELOW",
         "ORE REMAINS", "WAIT FOR ORE HAULAGE"
+#ifdef MINE_HOURS
+        , "HARD ROCK", "NEEDS DRAINAGE"
+#endif
     };
     return reason < sizeof messages / sizeof *messages ? messages[reason] : "INVALID";
 }

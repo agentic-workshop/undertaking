@@ -1,4 +1,8 @@
 #include "type.h"
+#ifdef MINE_HOURS
+#include "hours/relics.h"
+void hours_ascent(void) MINE_BANKED;
+#endif
 
 static const char *const rites[]={"","Seal the mountain","Crown a rival","Open the gate"};
 static const char *const titles[]={"","THE WARDEN","THE USURPER","THE ASCENDANT","THE EMPTY CHAIR"};
@@ -13,17 +17,22 @@ static void chapel_offers(void)
 {
     caption(11,"T",R.clock);
     if (R.trial_chapel&TRIAL_OFFERED) {
-        add(11,"   Next visit "); num(11,trial_next_ward_price()); add(11," Tonic");
+        add(11,"   Next visit "); num(11,trial_next_ward_price()); add(11," " WARE_TONIC);
     } else if (R.clock>28u) add(11,"   Offer at T28 or less");
     else add(11,"   The Sleeper stirs.");
     if (R.pact) {
         gold(12,"Oath to "); add(12,powers[R.patron]);
-        caption(13,"Tonic held ",R.inventory[TONIC]);
+        caption(13,WARE_TONIC " held ",R.inventory[TONIC]);
     } else {
         row(12,"The rivals ask for an oath.");
-        option(13,PG_OATH,0,"Oath 1 Tonic   Held "); num(13,R.inventory[TONIC]);
+        option(13,PG_OATH,0,"Oath 1 " WARE_TONIC "   Held "); num(13,R.inventory[TONIC]);
     }
-    order(14,ACT_WARD,0,""); num(14,trial_ward_price()); add(14," Tonic for 5 shifts");
+#ifdef MINE_HOURS
+    review(14,ACT_WARD,0,""); num(14,trial_ward_price()); add(14," " WARE_TONIC " for ");
+    num(14,5u+hours_level(HX_CHEMISTRY)); add(14," shifts");
+#else
+    order(14,ACT_WARD,0,""); num(14,trial_ward_price()); add(14," " WARE_TONIC " for 5 shifts");
+#endif
 }
 #endif
 
@@ -38,13 +47,13 @@ static void chapel(void)
         if (R.pact) {
             row(11,"Your name is written under");
             gold(12,powers[R.patron]);
-            if (R.crisis) caption(13,"Tonic held    ",R.inventory[TONIC]);
+            if (R.crisis) caption(13,WARE_TONIC " held    ",R.inventory[TONIC]);
         } else {
             row(11,"Two outcasts want the chair");
             row(12,"beneath the mountain.");
-            option(13,PG_OATH,0,"Offer 1 Tonic    Held "); num(13,R.inventory[TONIC]);
+            option(13,PG_OATH,0,"Offer 1 " WARE_TONIC "    Held "); num(13,R.inventory[TONIC]);
         }
-        if (R.crisis) { order(14,ACT_WARD,0,"1 Tonic for 5 shifts   T"); num(14,R.clock); }
+        if (R.crisis) { order(14,ACT_WARD,0,"1 " WARE_TONIC " for 5 shifts   T"); num(14,R.clock); }
     }
     option(15,PG_WORLD,0,"Regional map");
     option(16,OP_TOWN,0,"Return to town");
@@ -53,10 +62,10 @@ static void chapel(void)
 static void oath(void)
 {
     art(I_CHAPEL,5,"THE DISPOSSESSED");
-    row(7,"One Tonic to give them form.");
+    row(7,"One " WARE_TONIC " to give them form.");
     row(8,"Swear to crown your ally.");
     row(9,"Both other paths break the oath.");
-    caption(10,"Tonic held    ",R.inventory[TONIC]);
+    caption(10,WARE_TONIC " held    ",R.inventory[TONIC]);
     uint8_t y=12;
     for (uint8_t i=0;i<SPIRITS;++i)
         if (i!=R.sleeper && !R.pact) review(y++,ACT_PACT,i,powers[i]);
@@ -65,6 +74,7 @@ static void oath(void)
     option(16,OP_TOWN,0,"Return to town");
 }
 
+#ifndef MINE_HOURS
 static void paths(void)
 {
     headline(0,"THE THREE PATHS");
@@ -73,7 +83,7 @@ static void paths(void)
         uint8_t y=route*3;
         gold(y,rites[route]);
         if (route==2 && !R.pact) row(y+1u,"Swear at Ash Chapel first.");
-        else if (route==3 && !R.crisis) row(y+1u,"Its ore, Ichor, Seal");
+        else if (route==3 && !R.crisis) row(y+1u,"Its ore, " WARE_ICHOR ", " WARE_SEAL);
         else {
             for (uint8_t i=0;i<3;++i) {
                 uint8_t g=campaign_toll(route,i);
@@ -83,33 +93,60 @@ static void paths(void)
         }
     }
     if (R.pact) { row(8,"Oath to "); add(8,powers[R.patron]); }
-    else row(8,"Then Tonic, ally's ore, Seal");
+    else row(8,"Then " WARE_TONIC ", ally's ore, " WARE_SEAL);
     caption(12,"Leverage    ",R.leverage);
     row(13,"A favour softens the cost.");
     row(14,"Defiance costs two more.");
     option(15,PG_BAG,0,"See provisions");
     option(16,OP_ATLAS,R.victory ? PEAK : CITY,R.victory ? "Find the summit" : "Find the Council");
 }
+#endif
 
 static void mountain(void)
 {
     if (!R.victory) {
         art(I_PEAK,5,"MOUNT ORRA");
+#ifdef MINE_HOURS
+        row(7,"Upper Survey House open.");
+        row(8,"Only the Lord Provost");
+        row(9,"may unseal the summit.");
+        status_line(11);
+        option(12,PG_APPEAL,NONE,"Survey House hearings");
+#else
         row(7,"The royal survey ends here.");
         row(8,"Only a Lord Provost may");
         row(9,"break the city's lock.");
         status_line(11);
+#endif
         option(13,OP_TOWN,0,"Return to town");
         option(14,PG_WORLD,0,"Regional map");
         option(15,PG_GOAL,0,"Next objective");
+#ifdef MINE_HOURS
+        option(16,PG_PATHS,0,"Plan the ascent");
+#endif
         return;
     }
     art(I_BELL+R.sleeper,10,powers[R.sleeper]);
     caption(11,"Shifts   ",R.clock); add(11,"     Leverage   "); num(11,R.leverage);
+#ifdef MINE_HOURS
+    for (uint8_t i=1;i<=3;++i) {
+        uint8_t y=i+11u;
+        order(y,ACT_RITE,i,rites[i]);
+        uint8_t bonus=hours_relic_resolve(i);
+        if (bonus) { add(y,"  +"); num(y,bonus); add(y," resolve"); }
+    }
+#else
     for (uint8_t i=1;i<=3;++i) order(i+11u,ACT_RITE,i,rites[i]);
+#endif
+#ifdef MINE_HOURS
+    option(15,PG_PATHS,0,"Plan the ascent");
+    option(16,PG_APPEAL,NONE,"Survey House hearings");
+    footer("A Pick   B Back   Sel House");
+#else
     option(15,PG_PATHS,0,"Read the three paths");
     option(16,PG_WORLD,0,"Go back down");
     footer("A Enter   B Region   Sel House");
+#endif
 }
 
 /* One voice on each side of a bargain. The speaker in the trials is
@@ -228,7 +265,10 @@ static void clash(void)
     art(I_BELL+R.sleeper,10,powers[R.sleeper]);
     gold(11,"Trial "); num(11,R.round+1u); add(11,"    Resolve "); num(11,R.strength);
     add(11,"    T"); num(11,R.clock);
-    row(12,rite(R.route)->ask[R.round]);
+#ifdef MINE_HOURS
+    if (!hours_relic_parley(12))
+#endif
+        row(12,rite(R.route)->ask[R.round]);
     order(13,ACT_ADVANCE,0,"Give 1 "); add(13,wares[good]); add(13,"   Held "); num(13,R.inventory[good]);
     add(13,"    -"); num(13,power>=2u ? power-2u : 0);
     order(14,ACT_ADVANCE,1,"Use 1 leverage   Held "); num(14,R.leverage); add(14,"    -"); num(14,power-1u);
@@ -333,6 +373,9 @@ static void ending(void)
 
 static void score(void)
 {
+#ifdef MINE_HOURS
+    if (U.ref==1u) { hours_relic_ledger(); return; }
+#endif
     headline(0,titles[R.ending]);
     gold(2,powers[R.sleeper]);
     if (R.pact) { row(3,"Oath    "); add(3,powers[R.patron]); }
@@ -345,7 +388,12 @@ static void score(void)
     row(11,"Closing cash    "); money(11,R.cash);
     caption(12,"Resolve    ",R.strength);
     gold(13,R.victory ? "Lord Provost of Saint Orra" : "The Council kept its seat.");
+#ifdef MINE_HOURS
+    option(14,PG_SCORE,1,"Read the last testimony");
+    option(15,PG_SHEET,SHEET_OWNER,"Owner's record");
+#else
     option(15,OP_BACK,0,"Close the books");
+#endif
     option(16,PG_RESTART,0,"Another undertaking");
     footer("A Choose     B Back");
 }
@@ -355,7 +403,13 @@ void page_conclusion(void) MINE_BANKED
     switch (U.page) {
     case PG_CHAPEL: chapel(); break;
     case PG_OATH: oath(); break;
-    case PG_PATHS: paths(); break;
+    case PG_PATHS:
+#ifdef MINE_HOURS
+        hours_ascent();
+#else
+        paths();
+#endif
+        break;
     case PG_MOUNT: mountain(); break;
     case PG_CLASH: clash(); break;
     case PG_END: ending(); break;

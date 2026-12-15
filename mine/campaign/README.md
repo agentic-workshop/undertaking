@@ -1,5 +1,7 @@
 # Saint Orra and the Reach
 
+For the separate **House of Hours** playtest, see the [campaign guide and offline kit](../../acceptance/undertaking-hours/README.md). In that edition Left and Right change tabs, Up and Down choose a line and continue through longer entries, and B returns to the same place after opening an [i] explanation. The notes below describe the earlier Saint Orra campaign.
+
 [Get the current cartridge and player kit](../../acceptance/undertaking-survey/README.md) · [Earlier campaigns](../../acceptance/undertaking-campaign/README.md) · [Hardware notes](../../references/undertaking/codex-cartridge.md)
 
 Choose **Enter**. At **A new deed**, press **B** for **Tutorial On** and **A** to sign. With a saved House, choose **New deed with tutorial**. Mr Quill's forty lessons appear as you encounter the ideas. A or B closes a note. Start stops the tips. In the House Journal turn right and open **Tutorial** to resume or reread any of the notes.

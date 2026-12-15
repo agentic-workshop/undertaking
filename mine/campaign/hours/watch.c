@@ -1,0 +1,198 @@
+#include "type.h"
+#include "leaders.h"
+#include "risk.h"
+
+static const char *const names[]={"Darkness","Wilds","Politics","Crime"};
+static const char *const sources[]={"Depth, tremors, awakening", "Country roads, awakening",
+                                  "Heat and local standing", "Freight, heat and theft"};
+
+static uint8_t onsite(uint8_t site_id)
+{
+    return !R.travelling && R.where==(site_id<DISTRICT ? site_id : CITY);
+}
+
+static void ratio(uint8_t y,uint8_t chances)
+{
+    num(y,chances);
+    add(y," in 64");
+}
+
+static void difference(uint8_t y,uint8_t before,uint8_t after)
+{
+    num(y,before);
+    add(y," to ");
+    num(y,after);
+}
+
+static void opening(uint8_t id,const HoursCover *cover,const uint8_t *chances)
+{
+    const Holding *h=&R.site[id];
+    char word[11];
+    if (!onsite(id)) hint(2,"Remote patrol use can vary.");
+    else if (h->fault) hint(2,"Next check after service resumes.");
+    else {
+        caption(2,"Next check in ",h->timer ? h->timer : 1u);
+        add(2,h->timer>1u ? " office shifts" : " office shift");
+    }
+    if (onsite(id)) caption(3,"Patrol checks left  ",cover->patrol);
+    else hint(3,"Odds per check before repairs");
+
+    for (uint8_t hazard=0;hazard<HZ_COUNT;++hazard) {
+        uint8_t y=4u+2u*hazard;
+        option(y,PG_MANUAL,HI_DARK+hazard,"[i] ");
+        add(y,names[hazard]);
+        add(y,"   ");
+        hours_risk_text(chances[hazard],word);
+        add(y,word);
+        row(y+1u,"     ");
+        ratio(y+1u,chances[hazard]);
+    }
+    option(12,PG_MANUAL,HI_BILL,"[i] How repairs are priced");
+    option(13,PG_MANUAL,HI_HAZARD,"[i] How service checks work");
+    option(14,PG_SECURITY,id,"Fit works or equipment");
+    option(16,PG_REPORT,id,"Dated statement");
+    hours_hazard_name(id,1,word);
+    if (*word) {
+        row(15,"Filed   ");
+        add(15,word);
+        add(15,"   Shift ");
+        num(15,h->known.tick);
+    }
+}
+
+static void comparison(uint8_t id,uint8_t hazard,HoursCover cover,const uint8_t *current)
+{
+    static const uint8_t opposing[]={HZ_WILDS,HZ_DARK,HZ_CRIME,HZ_POLITICS};
+    uint8_t odds[HZ_COUNT];
+    uint8_t steward=cover.steward, patrol=cover.patrol, works=cover.works;
+    uint8_t bit=1u<<hazard;
+    char band[11];
+
+    gold(2,names[hazard]);
+    option(3,PG_MANUAL,HI_DARK+hazard,"[i] Place and opposition   ");
+    num(3,hours_pressure(id,hazard));
+    hint(4,sources[hazard]);
+    option(5,PG_MANUAL,HI_HAZARD,"[i] ");
+    hours_risk_text(current[hazard],band);
+    add(5,band); add(5,"   "); ratio(5,current[hazard]);
+    hint(6,"Chances before and after cover");
+
+    cover.steward=0;
+    hours_forecast(id,&cover,odds);
+    option(7,PG_MANUAL,HI_POST,"[i] With steward   ");
+    difference(7,odds[hazard],current[hazard]);
+    cover.steward=steward;
+
+    cover.patrol=!patrol;
+    hours_forecast(id,&cover,odds);
+    option(8,PG_MANUAL,HI_PATROL,"[i] With patrol   ");
+    difference(8,patrol ? odds[hazard] : current[hazard],patrol ? current[hazard] : odds[hazard]);
+    cover.patrol=patrol;
+
+    if (works&(1u<<opposing[hazard]))
+        option(9,PG_MANUAL,HI_SECURITY,"[i] Conflicting works");
+    else {
+        cover.works=works^bit;
+        hours_forecast(id,&cover,odds);
+        option(9,PG_MANUAL,HI_SECURITY,"[i] Lasting work   ");
+        difference(9,works&bit ? odds[hazard] : current[hazard],works&bit ? current[hazard] : odds[hazard]);
+    }
+    cover.works=works;
+
+    cover.gear=0;
+    hours_forecast(id,&cover,odds);
+    option(10,PG_MANUAL,HI_GEAR,"[i] Fitted gear   ");
+    difference(10,odds[hazard],current[hazard]);
+
+    cover.gear=HRS.gear[id];
+    if (cover.grade<3u) ++cover.grade;
+    hours_forecast(id,&cover,odds);
+    if (R.site[id].rank<3u) {
+        option(11,PG_MANUAL,HI_GRADE,"[i] Raise grade   ");
+        difference(11,current[hazard],odds[hazard]);
+    } else option(11,PG_MANUAL,HI_GRADE,"[i] Highest grade");
+
+    if (onsite(id) && !patrol) review(12,ACT_GUARD,id,"Two patrol checks   $12");
+    else hint(12,"$12 buys two service checks.");
+    option(13,PG_POST,id,"Choose a steward");
+    option(14,PG_SECURITY,id,"See fit and conflict");
+    option(15,PG_MANUAL,HI_AUTHORITY,"[i] Repair authority   ");
+    num(15,steward ? hours_leader_filed(steward-1u,id) : 0);
+    option(16,PG_MANUAL,HI_REPAIR,"[i] Pay for repairs");
+}
+
+void hours_page_risk(void) MINE_BANKED
+{
+    uint8_t id=U.ref;
+    if (id>=TITLES || !R.site[id].owned) {
+        headline(1,"SERVICE FORECAST");
+        hint(3,"Take a lease to post a forecast.");
+        return;
+    }
+    HoursCover cover;
+    uint8_t chances[HZ_COUNT];
+    hours_cover(id,1,&cover);
+    hours_forecast(id,&cover,chances);
+    headline(1,site(id));
+    if (U.tab && U.leaf<HZ_COUNT) comparison(id,U.leaf,cover,chances);
+    else opening(id,&cover,chances);
+}
+
+void hours_risk_post_review(uint8_t id,uint8_t steward) MINE_BANKED
+{
+    if (id>=TITLES || steward>STAFF) return;
+    HoursCover cover;
+    uint8_t before[HZ_COUNT], after[HZ_COUNT];
+    hours_cover(id,1,&cover);
+    hours_forecast(id,&cover,before);
+    cover.steward=steward;
+    cover.filed=1;
+    hours_forecast(id,&cover,after);
+
+    for (uint8_t h=0;h<HZ_COUNT;++h) {
+        row(8u+h,names[h]); add(8u+h,"   ");
+        difference(8u+h,before[h],after[h]); add(8u+h," in 64");
+    }
+    caption(12,"Repair authority   ",steward ? hours_leader_filed(steward-1u,id) : 0);
+}
+
+static void cover_quote(uint8_t id,uint8_t patrol)
+{
+    if (id>=TITLES || !R.site[id].owned) return;
+    HoursCover cover;
+    uint8_t before[HZ_COUNT], after[HZ_COUNT], price;
+    hours_cover(id,1,&cover);
+    hours_forecast(id,&cover,before);
+    if (patrol) {
+        price=12;
+        cover.patrol=2;
+    } else {
+        price=campaign_cost(id);
+        if (cover.grade<3u) ++cover.grade;
+    }
+    hours_forecast(id,&cover,after);
+
+    gold(4,site(id));
+    row(5,patrol ? "Two checks   " : "Next grade   ");
+    money(5,price);
+    hint(6,"Chances per check out of 64");
+    for (uint8_t h=0;h<HZ_COUNT;++h) {
+        row(7u+h,names[h]); add(7u+h,"   ");
+        difference(7u+h,before[h],after[h]);
+    }
+    if (patrol) hint(12,"Used at checks, even quiet ones.");
+    if (!onsite(id)) gold(13,"Visit to place the order.");
+    else if (patrol && R.site[id].patrol) gold(13,"Patrols already in service.");
+    else if (!patrol && R.site[id].rank>=3) gold(13,"Highest grade already held.");
+    else if (!campaign_enough(price)) gold(13,"Insufficient House cash.");
+}
+
+void hours_guard_review(uint8_t id) MINE_BANKED
+{
+    cover_quote(id,1);
+}
+
+void hours_upgrade_review(uint8_t id) MINE_BANKED
+{
+    cover_quote(id,0);
+}

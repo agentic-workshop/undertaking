@@ -1,0 +1,1358 @@
+{
+  "edition": "hours",
+  "pyboy": "2.9.0",
+  "seed": "51A7",
+  "control": {
+    "rom_sha256": "1ce416e48b4482d0da1ce2da2fc1edca7029528aebff862f7da9da6789996c79",
+    "symbols_sha256": "e8c8824c9faa4e8da1b2ebff5e501b8cc9577f7c229a0e35d0a9c9e3c39edeee",
+    "timing_or_display_exceptions": [
+      "mixed-threats-3x-camera",
+      "natural-wave-3x-camera"
+    ],
+    "fixed_wram_end": 53212,
+    "linked_zoom_cache_ceiling": 55808,
+    "linked_stack_top": 57344,
+    "trace_sha256": "d60493b4c84286efd42b40395a6e487270a1079a60c4d2ebbf109fde2194d705",
+    "strict_exit_status": 1
+  },
+  "optimized": {
+    "rom_sha256": "18934857ce2b1c18abae7e9369c09fce0f929a9784d50d3d5b02342d9af054be",
+    "symbols_sha256": "a51f2dbe757328a336bc9252ecf2dd57a83d531df3a0eff5931dbb3c2d5d8853",
+    "timing_or_display_exceptions": [],
+    "fixed_wram_end": 53213,
+    "linked_zoom_cache_ceiling": 55808,
+    "linked_stack_top": 57344,
+    "trace_sha256": "2e82aa6b4c0125537f9ac112cbca0d85ad598e9557e96efc7c27714aa4152ad7",
+    "strict_exit_status": 0
+  },
+  "bank_byte_deltas": {
+    "7": [
+      15835,
+      16117
+    ],
+    "90": [
+      3165,
+      3327
+    ]
+  },
+  "scenes": {
+    "opening-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 16,
+          "median": 16,
+          "max": 16,
+          "p95": 16.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 3,
+        "stack_cache_margin": 1331
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 16,
+          "median": 16,
+          "max": 16,
+          "p95": 16.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 3,
+        "stack_cache_margin": 1331
+      }
+    },
+    "opening-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 16,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.5,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1317
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 16,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.5,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1317
+      }
+    },
+    "opening-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 18,
+          "median": 18,
+          "max": 19,
+          "p95": 18.9
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 12,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1197
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 12,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1187
+      }
+    },
+    "opening-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 18,
+          "median": 18,
+          "max": 21,
+          "p95": 20.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1211
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 17,
+          "median": 17,
+          "max": 20,
+          "p95": 19.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 10,
+        "peak_oam_per_line": 3,
+        "stack_cache_margin": 1210
+      }
+    },
+    "opening-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 6,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1216
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 6,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1213
+      }
+    },
+    "yard-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 6,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1404
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 6,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1404
+      }
+    },
+    "yard-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 18,
+          "median": 18.0,
+          "max": 19,
+          "p95": 18.85
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 4,
+          "median": 4.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1331
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 18,
+          "median": 18.0,
+          "max": 19,
+          "p95": 18.85
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 4,
+          "median": 4.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1331
+      }
+    },
+    "yard-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 18,
+          "median": 18,
+          "max": 19,
+          "p95": 18.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 21,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1268
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 17,
+          "max": 18,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 21,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1283
+      }
+    },
+    "yard-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 18,
+          "median": 18,
+          "max": 21,
+          "p95": 20.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1268
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 17,
+          "median": 17.0,
+          "max": 22,
+          "p95": 21.25
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1270
+      }
+    },
+    "yard-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1174
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1173
+      }
+    },
+    "full-registry-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 18,
+          "max": 18,
+          "p95": 18.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1302
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 18,
+          "max": 18,
+          "p95": 18.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1302
+      }
+    },
+    "full-registry-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 19,
+          "median": 19,
+          "max": 20,
+          "p95": 19.9
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 4,
+          "median": 4.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1314
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 19,
+          "median": 19,
+          "max": 20,
+          "p95": 19.9
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 4,
+          "median": 4.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1314
+      }
+    },
+    "full-registry-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 20,
+          "median": 20,
+          "max": 20,
+          "p95": 20.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 12,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1207
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 18,
+          "median": 18,
+          "max": 19,
+          "p95": 19.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 12,
+        "peak_oam_per_line": 4,
+        "stack_cache_margin": 1207
+      }
+    },
+    "full-registry-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 20,
+          "median": 20,
+          "max": 23,
+          "p95": 22.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 18,
+          "median": 19,
+          "max": 21,
+          "p95": 20.8
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1207
+      }
+    },
+    "full-registry-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1220
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 7,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1241
+      }
+    },
+    "mixed-threats-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "p95": 18.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 18,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1331
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 18,
+          "median": 18,
+          "max": 18,
+          "p95": 18.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 18,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1331
+      }
+    },
+    "mixed-threats-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 20,
+          "median": 20,
+          "max": 22,
+          "p95": 21.8
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 5,
+          "median": 5.0,
+          "max": 5,
+          "p95": 5.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 18,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1331
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 20,
+          "median": 20,
+          "max": 22,
+          "p95": 21.8
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 5,
+          "median": 5.0,
+          "max": 5,
+          "p95": 5.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 18,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1331
+      }
+    },
+    "mixed-threats-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 21,
+          "median": 21,
+          "max": 22,
+          "p95": 21.9
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 33,
+        "peak_oam_per_line": 10,
+        "stack_cache_margin": 1199
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 19,
+          "median": 19,
+          "max": 20,
+          "p95": 20.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 33,
+        "peak_oam_per_line": 10,
+        "stack_cache_margin": 1199
+      }
+    },
+    "mixed-threats-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 21,
+          "median": 25,
+          "max": 25,
+          "p95": 25.0
+        },
+        "ticks_over_24_frames": 2,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 33,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1198
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 20,
+          "median": 23,
+          "max": 24,
+          "p95": 23.9
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 25,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1205
+      }
+    },
+    "mixed-threats-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 19,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1222
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 19,
+        "peak_oam_per_line": 8,
+        "stack_cache_margin": 1222
+      }
+    },
+    "natural-wave-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 16,
+          "median": 16,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1312
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 16,
+          "median": 16,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1312
+      }
+    },
+    "natural-wave-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 16,
+          "median": 16.0,
+          "max": 17,
+          "p95": 16.85
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 5,
+          "p95": 4.5
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1314
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 16,
+          "median": 16.0,
+          "max": 17,
+          "p95": 16.85
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 5,
+          "p95": 4.5
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1314
+      }
+    },
+    "natural-wave-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 22,
+          "median": 22,
+          "max": 22,
+          "p95": 22.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 13,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "p95": 19.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 13,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1199
+      }
+    },
+    "natural-wave-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 22,
+          "median": 22.0,
+          "max": 25,
+          "p95": 24.55
+        },
+        "ticks_over_24_frames": 1,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 13,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 19,
+          "median": 22,
+          "max": 22,
+          "p95": 22.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 13,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1207
+      }
+    },
+    "natural-wave-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 5,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1226
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 5,
+        "peak_oam_per_line": 5,
+        "stack_cache_margin": 1190
+      }
+    },
+    "aquifer-cavern-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 15,
+          "median": 15,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1422
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 15,
+          "median": 15,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1422
+      }
+    },
+    "aquifer-cavern-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 15,
+          "median": 15.0,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1331
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 15,
+          "median": 15.0,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1331
+      }
+    },
+    "aquifer-cavern-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 20,
+          "median": 20,
+          "max": 20,
+          "p95": 20.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 17,
+          "median": 17,
+          "max": 17,
+          "p95": 17.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1207
+      }
+    },
+    "aquifer-cavern-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 3,
+          "min": 21,
+          "median": 24,
+          "max": 24,
+          "p95": 24.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 17,
+          "median": 17.0,
+          "max": 20,
+          "p95": 19.55
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1207
+      }
+    },
+    "aquifer-cavern-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1226
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1198
+      }
+    },
+    "deep-foxfire-1x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 15,
+          "median": 15,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1422
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 15,
+          "median": 15,
+          "max": 15,
+          "p95": 15.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1422
+      }
+    },
+    "deep-foxfire-1x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 15,
+          "median": 15.0,
+          "max": 17,
+          "p95": 16.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1329
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 15,
+          "median": 15.0,
+          "max": 17,
+          "p95": 16.7
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 4,
+          "p95": 4.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 1,
+        "peak_oam_per_line": 1,
+        "stack_cache_margin": 1329
+      }
+    },
+    "deep-foxfire-3x-steady": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "p95": 19.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 23,
+          "min": 16,
+          "median": 16,
+          "max": 16,
+          "p95": 16.0
+        },
+        "ticks_over_24_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1207
+      }
+    },
+    "deep-foxfire-3x-camera": {
+      "control": {
+        "tick_interval_frames": {
+          "count": 5,
+          "min": 19,
+          "median": 19,
+          "max": 19,
+          "p95": 19.0
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1208
+      },
+      "optimized": {
+        "tick_interval_frames": {
+          "count": 4,
+          "min": 17,
+          "median": 17.0,
+          "max": 20,
+          "p95": 19.55
+        },
+        "ticks_over_24_frames": 0,
+        "first_change_frames": {
+          "count": 6,
+          "min": 3,
+          "median": 3.0,
+          "max": 3,
+          "p95": 3.0
+        },
+        "response_over_6_frames": 0,
+        "peak_oam": 4,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1207
+      }
+    },
+    "deep-foxfire-lens-chord": {
+      "control": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1226
+      },
+      "optimized": {
+        "tick_interval_frames": null,
+        "ticks_over_24_frames": 0,
+        "peak_oam": 2,
+        "peak_oam_per_line": 2,
+        "stack_cache_margin": 1221
+      }
+    }
+  },
+  "identical_registry_frames": {
+    "all-machine-cells-3x-00-04.png": "78061f7d859ac0ce6e1e0377b33ffb73f0f0f00cd7c96e71ea6c01a43bac4782",
+    "all-machine-cells-3x-12-04.png": "f78f52368c91760b2c2d440cf72f219e272cbd171635967711754f2a0714b87d",
+    "all-machine-cells-3x-07-08.png": "22745414dc03cd795580cc137af4b14ea1a5f72778d4ccd12a24b22ec5e6ee24",
+    "all-machine-cells-3x-06-04.png": "95d99e9ca28966a2d0189904c44b481a27c9886f47eb3aad901a2d9c5adc5a4b",
+    "all-machine-cells-3x-04-08.png": "fcb59a529ea349680a8c8e569034ec61fc9cc7046ced5c55c2583de0fa66a016",
+    "all-machine-cells-3x-03-04.png": "171308a3e25ede27366f7ec4389dbcb15d2dca806aa4694454ea676f6a7fa53c",
+    "all-machine-cells-3x-02-09.png": "05df11814a23912de741c5588401f904c2e0b2b66ed9f622aaf0d8a238f1cf7c",
+    "all-machine-cells-3x-19-04.png": "bddf89670f772f50e2f91afe3dfdee8ae0d0b5e2c5149c756500daad1ecbfb21",
+    "all-machine-cells-3x-15-04.png": "391ef1c127b791b61d4f464d1c4f6b0b548c541c2c4c7cdf0b56b1673e5a09ce",
+    "all-machine-cells-1x.png": "7c7b71625210414ba5e6d48ff44530456d41eaebf3220f9b291741d75e8f109d",
+    "all-machine-cells-3x-09-04.png": "e29b4990d16d2e063588aa894ca291018feff7d682ac8133c1e95c01d96861a6"
+  },
+  "matching_pattern_projections": {
+    "full-registry-1x-steady": {
+      "field": "machine_patterns",
+      "matching_ticks": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    "full-registry-3x-steady": {
+      "field": "machine_patterns",
+      "matching_ticks": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    "mixed-threats-1x-steady": {
+      "field": "machine_patterns",
+      "matching_ticks": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    "mixed-threats-3x-steady": {
+      "field": "machine_patterns",
+      "matching_ticks": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    "aquifer-cavern-1x-steady": {
+      "field": "terrain_patterns",
+      "matching_ticks": [
+        68,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    "aquifer-cavern-3x-steady": {
+      "field": "terrain_patterns",
+      "matching_ticks": [
+        68,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    "deep-foxfire-3x-steady": {
+      "field": "terrain_patterns",
+      "matching_ticks": [
+        77,
+        78,
+        79,
+        85,
+        86,
+        87,
+        93,
+        94,
+        95
+      ]
+    }
+  },
+  "first_control_timing_exception": {
+    "from_frame": 11738,
+    "to_frame": 11763,
+    "interval_frames": 25,
+    "interval_cycles": 3511140,
+    "image": "mixed-threats-3x-camera-first-tick-over-24.png"
+  }
+}

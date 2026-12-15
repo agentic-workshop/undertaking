@@ -50,3 +50,20 @@ acceptance/undertaking-trials/release/*.gbc -text
 acceptance/undertaking-trials/release/*.noi -text
 acceptance/undertaking-trials/release/*.zip -text
 acceptance/undertaking-trials/release/*.html -text
+
+# The journal graph, cartridge and playtest files are verified byte for byte.
+acceptance/undertaking-hours/**/*.sav -text
+acceptance/undertaking-hours/**/*.csv -text whitespace=cr-at-eol
+acceptance/undertaking-hours/**/*.zip -text
+acceptance/undertaking-hours/**/*.gz -text
+acceptance/undertaking-hours/release/*.gbc -text
+acceptance/undertaking-hours/release/*.noi -text
+acceptance/undertaking-hours/release/*.html -text
+# Generated text retains the composited row, transcript separator and
+# indentation before embedded HTML fragments in the verified offline kit.
+acceptance/undertaking-hours/flow/layout.txt -text whitespace=-blank-at-eol
+acceptance/undertaking-hours/petitions/model.txt -text whitespace=-blank-at-eof
+acceptance/undertaking-hours/release/START-HERE.html whitespace=-blank-at-eol
+acceptance/undertaking-hours/release/PLAY.html whitespace=-blank-at-eol
+acceptance/undertaking-hours/release/JOURNAL.html whitespace=-blank-at-eol
+acceptance/undertaking-hours/release/JOURNAL-SHA256SUMS -text

@@ -5,6 +5,9 @@
 #include "tenders.h"
 #include "rail.h"
 #include "reach.h"
+#ifdef MINE_HOURS
+#include "hours/regional.h"
+#endif
 
 static void address(uint8_t y,uint8_t station)
 {
@@ -134,7 +137,13 @@ static void waybill(void)
     if (q.distant && R.site[DISTRICT+w].owned) {
         hint(9,"Last report   Shift ");
         num(9,R.site[DISTRICT+w].known.tick);
-    } else hint(9,"Right   Terms and bonuses");
+    } else {
+#ifdef MINE_HOURS
+        if (!ahead) option(9,PG_PORT,w,"Larger freight lots");
+        else
+#endif
+            hint(9,"Right   Terms and bonuses");
+    }
     instruction(&q);
     if (q.cash_result==OKAY) {
         review(11,ACT_INVOICE,w,"Invoice     +"); money(11,q.fee);
@@ -183,6 +192,11 @@ static void confirm(void)
     }
     if (R.crisis && R.clock<=1u) gold(12,"Your last shift!");
     else gold(12,"One shift. Bill closes.");
+#ifdef MINE_HOURS
+    uint8_t demand=hours_freight_demand(q.good);
+    uint8_t order=sponsor ? 2u : 1u;
+    row(13,"Freight demand +"); money(13,demand>order+1u ? demand-1u : order);
+#endif
     option(14,OP_ACCEPT,0,"Sign the waybill");
     option(15,OP_BACK,0,"Leave unsigned");
     footer("A Choose    B Cancel");
@@ -203,6 +217,9 @@ static void receipt(void)
         else if (R.votes[w]<U.mark) row(12,"The ward turned on you.");
         else row(12,"Your gain did not hold.");
     } else row(11,"Invoice settled in full.");
+#ifdef MINE_HOURS
+    row(13,"Freight demand +"); money(13,hours_freight_demand(GLASS+w));
+#endif
     if (!(R.turn%6u)) gold(14,"New tenders are in.");
     else hint(14,"One bill per family.");
     footer("B   Back to the waybill");

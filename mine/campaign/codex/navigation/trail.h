@@ -31,4 +31,12 @@ void codex_trail_open(CodexTrail *t) MINE_BANKED;
 uint8_t codex_trail_key(CodexTrail *t,uint8_t pad,uint8_t leaves,
     uint8_t choices,const uint8_t *targets,uint8_t count) MINE_BANKED;
 
+#ifdef MINE_HOURS
+/* Resolve the previous leaf's bottom position once its choices are loaded. */
+static inline void codex_trail_arrive(CodexTrail *t,uint8_t choices)
+{
+    if (t->cursor>=choices) t->cursor=choices ? choices-1u : 0u;
+}
+#endif
+
 #endif

@@ -2,12 +2,18 @@
 #include "rail.h"
 #include "reach.h"
 #include <string.h>
+#ifdef MINE_HOURS
+#include "hours/regional.h"
+#endif
 
 /* Each family has one stamp above the four advance-renewal bits.
  * Both kinds of shipment use the same stamp, even on the last shift. */
 void tender_bell(void) MINE_BANKED
 {
     if (!(R.turn%6u)) R.loan_terms&=0x0fu;
+#ifdef MINE_HOURS
+    hours_region();
+#endif
 }
 
 static uint8_t remaining(uint16_t turn)
@@ -88,6 +94,9 @@ uint8_t tender_order(uint8_t code,uint8_t ward) MINE_BANKED
         ++R.votes[ward];
         campaign_record(EV_VOTE,ward,R.votes[ward]);
     }
+#ifdef MINE_HOURS
+    hours_freight_signal(q.good,sponsor ? 2u : 1u);
+#endif
     campaign_next();
     R.act_value=reward;
     R.act_good=q.good;

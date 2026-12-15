@@ -1,5 +1,13 @@
 # UNDERTAKING
 
+**[Play House of Hours](acceptance/undertaking-hours/release/PLAY.html)** · [Download the offline kit](acceptance/undertaking-hours/release/Undertaking-Hours-Journal-86c5c497.zip?raw=1) · [Get the GBC cartridge](acceptance/undertaking-hours/release/undertaking.gbc?raw=1) · [Read the guide](acceptance/undertaking-hours/README.md)
+
+This branch adds the House, a shared Patent Book, paid crews, 24 investigations and a frontier that responds to your decisions. Visit [the copper cavern](acceptance/undertaking-hours/journeys/depths/README.md), [compare two Glass orders](acceptance/undertaking-hours/journeys/market/README.md) or [put a steward in charge of Red Abbey](acceptance/undertaking-hours/journeys/protection/README.md). The local playtest includes 16 saved visits, an offline player and the same 2 MiB cartridge. [Emulator and build evidence](acceptance/undertaking-hours/coverage/README.md)
+
+The [playtest journal](acceptance/undertaking-hours/release/JOURNAL.html) contains spoilers. Select a screen, choose **Play this screen** and wait for **Take over**. You can try another answer and export your own save. [The first decision](acceptance/undertaking-hours/release/JOURNAL.html#choice/0) compares the same two panes of Glass at the Exchange and on the Express. [Journal guide and checks](acceptance/undertaking-hours/companion/README.md)
+
+## Earlier campaign · The Surveyors
+
 **[Download the Chromatic campaign · ce9aaf07](acceptance/undertaking-survey/release/ce9aaf07/undertaking.gbc?raw=1)** · **[Offline game, cartridge and illustrated guides](acceptance/undertaking-survey/release/ce9aaf07/Undertaking-Chromatic-ce9aaf07.zip?raw=1)** · [Checksums](acceptance/undertaking-survey/release/ce9aaf07/SHA256SUMS) · [Controls](mine/campaign/README.md)
 
 Ten years' wages bought a mine above Saint Orra. The first lift fails before the first sale. Ride into town for credit, sign a costly agreement and bring the pit back to life. By the time a messenger catches you at the Exchange, the pit may have been silent for days.

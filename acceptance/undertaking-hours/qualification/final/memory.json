@@ -1,0 +1,2804 @@
+{
+  "verdict": "pass",
+  "pyboy": "2.9.0",
+  "rom_sha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3",
+  "symbols_sha256": "d073c58af85f8276d857a5c9848a425b97632624bff12cb28d80d47eefebe3e5",
+  "map_sha256": "94b735f8628ed4d5f5f1cb05e44febfce69a0d956d2a824012afd5cb719f056a",
+  "layout": {
+    "addresses": {
+      "__RAMBANK": "0xd000",
+      "_mine_zoom_cache": "0xd000",
+      "_mine_zoom_oam_roles": "0xd9d8",
+      "_mine_zoom_cache_ceiling": "0xda00",
+      "_realm": "0xd000",
+      "_album": "0xd540",
+      "_dormant": "0xd540",
+      "_house_video": "0xda40",
+      "_house": "0xdc10",
+      "_guide_open": "0xdc3c",
+      "_reading": "0xdc40",
+      ".STACK": "0xe000",
+      "_shadow_OAM": "0xc000"
+    },
+    "native_sizes_and_offsets": {
+      "realm": 1340,
+      "hours": 285,
+      "hours_offset": 1055,
+      "house_copy_offset": 910,
+      "album": 1280,
+      "cache_rows": 10,
+      "cache_bytes": 400,
+      "claim": 1721,
+      "claim_terrain_offset": 383,
+      "claim_surface_offset": 1663,
+      "omitted_bedrock_bytes": 120,
+      "house_video": 457,
+      "house": 44,
+      "reading": 57,
+      "machine": 11,
+      "machine_offset": 36,
+      "machine_count": 24,
+      "mine_seed_offset": 16,
+      "lift_offset": 328,
+      "lift_hp_offset": 6,
+      "lift_max_hp_offset": 7
+    },
+    "camera": {
+      "bank": 1,
+      "start": 53248,
+      "size": 2517,
+      "end": 55765,
+      "oam_roles_start": 55768,
+      "oam_roles_bytes": 40,
+      "reserved_end": 55808,
+      "stack_reservation_bytes": 1536
+    },
+    "fixed_rom_free": 560,
+    "fixed_wram_free": 28,
+    "banked_rom_routines": {
+      "campaign_bank": 15,
+      "campaign_buffer": 1,
+      "campaign_archive": 15,
+      "campaign_fetch": 15,
+      "campaign_act": 19,
+      "campaign_industry": 16,
+      "campaign_save": 121,
+      "campaign_restore": 121,
+      "campaign_play": 21,
+      "page_render": 20,
+      "codex_visit": 19,
+      "codex_journal": 19
+    },
+    "stack_floor": "0xdc80",
+    "stack_reserved_bytes": 896,
+    "checkpoint_bytes_worst_case": 6143,
+    "checkpoint_capacity": 6176,
+    "free_bytes": {
+      "account": 4,
+      "album": 0,
+      "claim": 23,
+      "video": 7,
+      "reader": 7
+    }
+  },
+  "battery": {
+    "frames": 4843,
+    "min_sp": "0xde9d",
+    "sampled_stack_margin": 541,
+    "sampled_sprites": 18,
+    "sampled_sprites_per_line": 5,
+    "pages": [
+      "CODEX",
+      "CONFIRM",
+      "DESK",
+      "FILE",
+      "GUIDE",
+      "INTRO",
+      "LAND",
+      "MINE",
+      "ORIGIN",
+      "RESTORE",
+      "RIDE",
+      "SHIFT",
+      "WORLD"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        232,
+        "select"
+      ],
+      [
+        242,
+        "a"
+      ],
+      [
+        271,
+        "a"
+      ],
+      [
+        938,
+        "a"
+      ],
+      [
+        959,
+        "up"
+      ],
+      [
+        980,
+        "a"
+      ],
+      [
+        1001,
+        "down"
+      ],
+      [
+        1022,
+        "a"
+      ],
+      [
+        1043,
+        "a"
+      ],
+      [
+        1064,
+        "a"
+      ],
+      [
+        1132,
+        "a"
+      ],
+      [
+        1157,
+        "a"
+      ],
+      [
+        1175,
+        "a"
+      ],
+      [
+        1207,
+        "b"
+      ],
+      [
+        1234,
+        "a"
+      ],
+      [
+        1258,
+        "select"
+      ],
+      [
+        1284,
+        "down"
+      ],
+      [
+        1292,
+        "down"
+      ],
+      [
+        1300,
+        "down"
+      ],
+      [
+        1308,
+        "down"
+      ],
+      [
+        1316,
+        "down"
+      ],
+      [
+        1324,
+        "down"
+      ],
+      [
+        1347,
+        "right"
+      ],
+      [
+        1370,
+        "right"
+      ],
+      [
+        1392,
+        "down"
+      ],
+      [
+        1400,
+        "down"
+      ],
+      [
+        1408,
+        "down"
+      ],
+      [
+        1416,
+        "down"
+      ],
+      [
+        1424,
+        "down"
+      ],
+      [
+        1432,
+        "down"
+      ],
+      [
+        1440,
+        "down"
+      ],
+      [
+        1448,
+        "down"
+      ],
+      [
+        1471,
+        "down"
+      ],
+      [
+        1479,
+        "down"
+      ],
+      [
+        1487,
+        "down"
+      ],
+      [
+        1495,
+        "down"
+      ],
+      [
+        1503,
+        "down"
+      ],
+      [
+        1511,
+        "down"
+      ],
+      [
+        1519,
+        "down"
+      ],
+      [
+        1527,
+        "down"
+      ],
+      [
+        1548,
+        "a"
+      ],
+      [
+        1574,
+        "left"
+      ],
+      [
+        1586,
+        "up"
+      ],
+      [
+        1597,
+        "up"
+      ],
+      [
+        1612,
+        "a"
+      ],
+      [
+        1636,
+        "a"
+      ],
+      [
+        1663,
+        "select"
+      ],
+      [
+        1689,
+        "down"
+      ],
+      [
+        1697,
+        "down"
+      ],
+      [
+        1705,
+        "down"
+      ],
+      [
+        1713,
+        "down"
+      ],
+      [
+        1721,
+        "down"
+      ],
+      [
+        1729,
+        "down"
+      ],
+      [
+        1752,
+        "right"
+      ],
+      [
+        1775,
+        "right"
+      ],
+      [
+        1797,
+        "a"
+      ],
+      [
+        1818,
+        "down"
+      ],
+      [
+        1826,
+        "down"
+      ],
+      [
+        1834,
+        "a"
+      ],
+      [
+        1846,
+        "a"
+      ],
+      [
+        1857,
+        "a"
+      ],
+      [
+        1868,
+        "b"
+      ],
+      [
+        1890,
+        "b"
+      ],
+      [
+        1912,
+        "a"
+      ],
+      [
+        1930,
+        "a"
+      ],
+      [
+        1959,
+        "select"
+      ],
+      [
+        1985,
+        "down"
+      ],
+      [
+        1993,
+        "down"
+      ],
+      [
+        2001,
+        "down"
+      ],
+      [
+        2009,
+        "down"
+      ],
+      [
+        2017,
+        "down"
+      ],
+      [
+        2025,
+        "down"
+      ],
+      [
+        2048,
+        "right"
+      ],
+      [
+        2071,
+        "right"
+      ],
+      [
+        2093,
+        "down"
+      ],
+      [
+        2101,
+        "down"
+      ],
+      [
+        2109,
+        "down"
+      ],
+      [
+        2117,
+        "down"
+      ],
+      [
+        2125,
+        "down"
+      ],
+      [
+        2133,
+        "down"
+      ],
+      [
+        2141,
+        "down"
+      ],
+      [
+        2149,
+        "down"
+      ],
+      [
+        2172,
+        "down"
+      ],
+      [
+        2180,
+        "down"
+      ],
+      [
+        2188,
+        "down"
+      ],
+      [
+        2196,
+        "down"
+      ],
+      [
+        2204,
+        "down"
+      ],
+      [
+        2212,
+        "down"
+      ],
+      [
+        2220,
+        "down"
+      ],
+      [
+        2228,
+        "down"
+      ],
+      [
+        2249,
+        "a"
+      ],
+      [
+        2275,
+        "right"
+      ],
+      [
+        2287,
+        "right"
+      ],
+      [
+        2298,
+        "right"
+      ],
+      [
+        2312,
+        "right"
+      ],
+      [
+        2328,
+        "a"
+      ],
+      [
+        2352,
+        "a"
+      ],
+      [
+        2385,
+        "select"
+      ],
+      [
+        2411,
+        "down"
+      ],
+      [
+        2419,
+        "down"
+      ],
+      [
+        2427,
+        "down"
+      ],
+      [
+        2435,
+        "down"
+      ],
+      [
+        2443,
+        "down"
+      ],
+      [
+        2451,
+        "down"
+      ],
+      [
+        2474,
+        "right"
+      ],
+      [
+        2497,
+        "right"
+      ],
+      [
+        2519,
+        "a"
+      ],
+      [
+        2540,
+        "down"
+      ],
+      [
+        2548,
+        "down"
+      ],
+      [
+        2556,
+        "a"
+      ],
+      [
+        2570,
+        "a"
+      ],
+      [
+        2584,
+        "a"
+      ],
+      [
+        2597,
+        "b"
+      ],
+      [
+        2619,
+        "b"
+      ],
+      [
+        2641,
+        "a"
+      ],
+      [
+        2659,
+        "a"
+      ],
+      [
+        2688,
+        "select"
+      ],
+      [
+        2714,
+        "down"
+      ],
+      [
+        2722,
+        "down"
+      ],
+      [
+        2730,
+        "down"
+      ],
+      [
+        2738,
+        "down"
+      ],
+      [
+        2746,
+        "down"
+      ],
+      [
+        2754,
+        "down"
+      ],
+      [
+        2777,
+        "right"
+      ],
+      [
+        2800,
+        "right"
+      ],
+      [
+        2823,
+        "down"
+      ],
+      [
+        2831,
+        "down"
+      ],
+      [
+        2839,
+        "down"
+      ],
+      [
+        2847,
+        "down"
+      ],
+      [
+        2855,
+        "down"
+      ],
+      [
+        2863,
+        "down"
+      ],
+      [
+        2871,
+        "down"
+      ],
+      [
+        2879,
+        "down"
+      ],
+      [
+        2901,
+        "down"
+      ],
+      [
+        2909,
+        "down"
+      ],
+      [
+        2917,
+        "down"
+      ],
+      [
+        2925,
+        "down"
+      ],
+      [
+        2933,
+        "down"
+      ],
+      [
+        2941,
+        "down"
+      ],
+      [
+        2949,
+        "down"
+      ],
+      [
+        2957,
+        "down"
+      ],
+      [
+        2978,
+        "a"
+      ],
+      [
+        3004,
+        "left"
+      ],
+      [
+        3016,
+        "left"
+      ],
+      [
+        3027,
+        "left"
+      ],
+      [
+        3042,
+        "left"
+      ],
+      [
+        3056,
+        "a"
+      ],
+      [
+        3080,
+        "a"
+      ],
+      [
+        3122,
+        "down"
+      ],
+      [
+        3130,
+        "down"
+      ],
+      [
+        3138,
+        "a"
+      ],
+      [
+        3207,
+        "b"
+      ],
+      [
+        3238,
+        "select"
+      ],
+      [
+        3264,
+        "down"
+      ],
+      [
+        3272,
+        "down"
+      ],
+      [
+        3280,
+        "down"
+      ],
+      [
+        3288,
+        "down"
+      ],
+      [
+        3296,
+        "down"
+      ],
+      [
+        3304,
+        "down"
+      ],
+      [
+        3327,
+        "right"
+      ],
+      [
+        3350,
+        "right"
+      ],
+      [
+        3372,
+        "a"
+      ],
+      [
+        3395,
+        "down"
+      ],
+      [
+        3403,
+        "a"
+      ],
+      [
+        3432,
+        "b"
+      ],
+      [
+        3454,
+        "b"
+      ],
+      [
+        3478,
+        "select"
+      ],
+      [
+        3504,
+        "a"
+      ],
+      [
+        3528,
+        "start"
+      ],
+      [
+        3548,
+        "a"
+      ],
+      [
+        3679,
+        "b"
+      ],
+      [
+        3700,
+        "b"
+      ],
+      [
+        3724,
+        "select"
+      ],
+      [
+        3750,
+        "down"
+      ],
+      [
+        3758,
+        "down"
+      ],
+      [
+        3766,
+        "down"
+      ],
+      [
+        3774,
+        "down"
+      ],
+      [
+        3782,
+        "down"
+      ],
+      [
+        3790,
+        "down"
+      ],
+      [
+        3813,
+        "right"
+      ],
+      [
+        3836,
+        "right"
+      ],
+      [
+        3858,
+        "down"
+      ],
+      [
+        3866,
+        "down"
+      ],
+      [
+        3874,
+        "down"
+      ],
+      [
+        3882,
+        "down"
+      ],
+      [
+        3890,
+        "down"
+      ],
+      [
+        3898,
+        "down"
+      ],
+      [
+        3906,
+        "down"
+      ],
+      [
+        3914,
+        "down"
+      ],
+      [
+        3936,
+        "down"
+      ],
+      [
+        3944,
+        "down"
+      ],
+      [
+        3952,
+        "down"
+      ],
+      [
+        3960,
+        "down"
+      ],
+      [
+        3968,
+        "down"
+      ],
+      [
+        3976,
+        "down"
+      ],
+      [
+        3984,
+        "down"
+      ],
+      [
+        3992,
+        "down"
+      ],
+      [
+        4013,
+        "a"
+      ],
+      [
+        4039,
+        "right"
+      ],
+      [
+        4051,
+        "down"
+      ],
+      [
+        4062,
+        "down"
+      ],
+      [
+        4072,
+        "a"
+      ],
+      [
+        4096,
+        "a"
+      ],
+      [
+        4133,
+        "down"
+      ],
+      [
+        4141,
+        "down"
+      ],
+      [
+        4149,
+        "a"
+      ],
+      [
+        4218,
+        "b"
+      ],
+      [
+        4250,
+        "select"
+      ],
+      [
+        4276,
+        "down"
+      ],
+      [
+        4284,
+        "down"
+      ],
+      [
+        4292,
+        "down"
+      ],
+      [
+        4300,
+        "down"
+      ],
+      [
+        4308,
+        "down"
+      ],
+      [
+        4316,
+        "down"
+      ],
+      [
+        4339,
+        "right"
+      ],
+      [
+        4362,
+        "right"
+      ],
+      [
+        4384,
+        "a"
+      ],
+      [
+        4407,
+        "a"
+      ],
+      [
+        4426,
+        "b"
+      ],
+      [
+        4447,
+        "b"
+      ],
+      [
+        4471,
+        "start"
+      ],
+      [
+        4492,
+        "down"
+      ],
+      [
+        4500,
+        "down"
+      ],
+      [
+        4508,
+        "down"
+      ],
+      [
+        4516,
+        "down"
+      ],
+      [
+        4524,
+        "down"
+      ],
+      [
+        4532,
+        "down"
+      ],
+      [
+        4540,
+        "a"
+      ],
+      [
+        4561,
+        "down"
+      ],
+      [
+        4569,
+        "start"
+      ],
+      [
+        4590,
+        "right"
+      ],
+      [
+        4608,
+        "down"
+      ],
+      [
+        4616,
+        "a"
+      ],
+      [
+        4633,
+        "down"
+      ],
+      [
+        4641,
+        "a"
+      ],
+      [
+        4737,
+        "down"
+      ],
+      [
+        4745,
+        "down"
+      ],
+      [
+        4753,
+        "a"
+      ],
+      [
+        4822,
+        "a+b, one-frame skew"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [
+      [
+        1663,
+        "TRAVEL",
+        8,
+        1,
+        0
+      ],
+      [
+        1846,
+        "WORK",
+        0,
+        2,
+        46
+      ],
+      [
+        1857,
+        "WORK",
+        0,
+        3,
+        52
+      ],
+      [
+        1868,
+        "WORK",
+        0,
+        4,
+        64
+      ],
+      [
+        1959,
+        "BUY",
+        1,
+        4,
+        11
+      ],
+      [
+        2385,
+        "TRAVEL",
+        12,
+        6,
+        36
+      ],
+      [
+        2570,
+        "WORK",
+        0,
+        7,
+        50
+      ],
+      [
+        2584,
+        "WORK",
+        0,
+        8,
+        68
+      ],
+      [
+        2597,
+        "WORK",
+        0,
+        9,
+        74
+      ],
+      [
+        2688,
+        "BUY",
+        2,
+        9,
+        5
+      ],
+      [
+        3122,
+        "TRAVEL",
+        8,
+        11,
+        66
+      ],
+      [
+        3432,
+        "WAIT",
+        3,
+        14,
+        77
+      ],
+      [
+        4133,
+        "TRAVEL",
+        23,
+        15,
+        85
+      ],
+      [
+        4426,
+        "WAIT",
+        1,
+        16,
+        85
+      ]
+    ],
+    "captures": {
+      "title": {
+        "frame": 200,
+        "sha256": "7fbc1ec417be89f77c6e30ffb92d97ab5e46499d9ee8d7f907742e2bac15099a",
+        "page": "opening-0",
+        "seed": "0000",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "deed": {
+        "frame": 242,
+        "sha256": "bec861abbf97e2a79f0c60a123dd4df222fa52e0411fc4aa53fbe81e9216f3e2",
+        "page": "ORIGIN",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "inez": {
+        "frame": 271,
+        "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+        "page": "opening-2",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "saint-orra": {
+        "frame": 292,
+        "sha256": "9c8de0fae751946d6f3d2274d83d26c749e432bd19442e4ea996f539fa430ec5",
+        "page": "opening-1",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "accident": {
+        "frame": 938,
+        "sha256": "0a8b919652ada0b6b0e3b8d1d7c085c5260834b62b8c03b21aa97732fe1dc276",
+        "page": "opening-3",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "creditor": {
+        "frame": 1001,
+        "sha256": "c58b5b7e70cdaddf486332c3db98926ecd05c128d56182445137e30bdcd9c917",
+        "page": "opening-4",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "offer": {
+        "frame": 1043,
+        "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+        "page": "opening-7",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "fitting": {
+        "frame": 1175,
+        "sha256": "1abcd5bcb4111ef6aacf90a7756aa16a18835e28041e8a9a637e60cbb64af0de",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 88
+      },
+      "overview": {
+        "frame": 1207,
+        "sha256": "4919fa93c50c7e2070191471c89e15a4f2dff150f8109e395ab50bec1c2c80df",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "welcome": {
+        "frame": 1234,
+        "sha256": "f539be62f16d38445a5bae4fbd759dcd2287a3bb7f4224b6a9e1e32c90527e0c",
+        "page": "INTRO",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "red-pit-saved": {
+        "frame": 3679,
+        "sha256": "91d41e735b9f0c62de00a013cbf5264334e9d7a866dc184911bb8d7ed720aa52",
+        "page": "FILE",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 3,
+        "sold": 16,
+        "due": 112
+      },
+      "atlas-from-red-pit": {
+        "frame": 4072,
+        "sha256": "ca89586128ea9bceaa596eb6e121786bb2db022c77a1b0017ff44948255c7d24",
+        "page": "WORLD",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 3,
+        "sold": 16,
+        "due": 112
+      },
+      "codex-away-from-red-pit": {
+        "frame": 4569,
+        "sha256": "6b2a221d23f292a85a5bb52beb80172ebb84c10166b38a607b338c7da8c57e86",
+        "page": "CODEX",
+        "seed": "51A7",
+        "turn": 16,
+        "cash": 85,
+        "where": 0,
+        "tick": 46,
+        "sold": 16,
+        "due": 112
+      },
+      "restored-overview": {
+        "frame": 4822,
+        "sha256": "4d3782c19f019d877a478fa2cd0e4cd6cc6be6e3757e5bd066e1c6ab96fda2c0",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 6,
+        "sold": 16,
+        "due": 112
+      },
+      "restored-detail": {
+        "frame": 4843,
+        "sha256": "3499413c70c7ed4a02cb0c171bc346080cd8b2515ffdcc3428d39deb01c6f7f6",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 6,
+        "sold": 16,
+        "due": 112
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 56,
+        "median": 26.0,
+        "worst": 131
+      },
+      "cursor": {
+        "count": 164,
+        "median": 8.0,
+        "worst": 23
+      },
+      "action": {
+        "count": 8,
+        "median": 13.5,
+        "worst": 29
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 14,
+        "size": 3372,
+        "sha256": "272902564862ad050db7ba208328c6f3876c8ecbc6c13ce0c6f07a141645484e",
+        "version": 7
+      }
+    ],
+    "edition": "Hours battery",
+    "rom_sha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3",
+    "red_pit_machine_identity": {
+      "seed": 9276,
+      "machines_xy_kind_hp_max_hp": [
+        [
+          8,
+          4,
+          3,
+          16,
+          16
+        ],
+        [
+          11,
+          4,
+          5,
+          14,
+          14
+        ],
+        [
+          7,
+          8,
+          1,
+          12,
+          12
+        ]
+      ],
+      "lift_hp_and_max": [
+        20,
+        20
+      ]
+    },
+    "saved_and_restored_turn": 14,
+    "transfers": {
+      "hooks": [
+        "0f:45c3",
+        "0f:4604"
+      ],
+      "transfers": 118,
+      "directions": {
+        "1->2 \u00b7 mirror 0": 19,
+        "2->1 \u00b7 mirror 0": 19,
+        "2->3 \u00b7 mirror 0": 5,
+        "2->3 \u00b7 mirror 1": 11,
+        "2->4 \u00b7 mirror 0": 9,
+        "2->4 \u00b7 mirror 1": 3,
+        "2->5 \u00b7 mirror 0": 5,
+        "2->5 \u00b7 mirror 1": 5,
+        "2->6 \u00b7 mirror 0": 2,
+        "3->2 \u00b7 mirror 0": 5,
+        "3->2 \u00b7 mirror 1": 11,
+        "4->2 \u00b7 mirror 0": 9,
+        "4->2 \u00b7 mirror 1": 3,
+        "5->2 \u00b7 mirror 0": 5,
+        "5->2 \u00b7 mirror 1": 5,
+        "6->2 \u00b7 mirror 0": 2
+      },
+      "changed_hours_destination_prefix": 30,
+      "minimum_entry_sp": "0xdf78",
+      "minimum_entry_sp_margin": 760,
+      "minimum_at_frame_src_dst_mirror": [
+        2356,
+        2,
+        3,
+        1
+      ]
+    }
+  },
+  "volatile": {
+    "frames": 4694,
+    "min_sp": "0xde9d",
+    "sampled_stack_margin": 541,
+    "sampled_sprites": 18,
+    "sampled_sprites_per_line": 5,
+    "pages": [
+      "CODEX",
+      "CONFIRM",
+      "DESK",
+      "FILE",
+      "GUIDE",
+      "INTRO",
+      "LAND",
+      "MINE",
+      "ORIGIN",
+      "RESTORE",
+      "RIDE",
+      "SHIFT",
+      "WORLD"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        232,
+        "select"
+      ],
+      [
+        242,
+        "a"
+      ],
+      [
+        271,
+        "a"
+      ],
+      [
+        938,
+        "a"
+      ],
+      [
+        959,
+        "up"
+      ],
+      [
+        980,
+        "a"
+      ],
+      [
+        1001,
+        "down"
+      ],
+      [
+        1022,
+        "a"
+      ],
+      [
+        1043,
+        "a"
+      ],
+      [
+        1064,
+        "a"
+      ],
+      [
+        1132,
+        "a"
+      ],
+      [
+        1157,
+        "a"
+      ],
+      [
+        1175,
+        "a"
+      ],
+      [
+        1207,
+        "b"
+      ],
+      [
+        1234,
+        "a"
+      ],
+      [
+        1258,
+        "select"
+      ],
+      [
+        1284,
+        "down"
+      ],
+      [
+        1292,
+        "down"
+      ],
+      [
+        1300,
+        "down"
+      ],
+      [
+        1308,
+        "down"
+      ],
+      [
+        1316,
+        "down"
+      ],
+      [
+        1324,
+        "down"
+      ],
+      [
+        1347,
+        "right"
+      ],
+      [
+        1370,
+        "right"
+      ],
+      [
+        1392,
+        "down"
+      ],
+      [
+        1400,
+        "down"
+      ],
+      [
+        1408,
+        "down"
+      ],
+      [
+        1416,
+        "down"
+      ],
+      [
+        1424,
+        "down"
+      ],
+      [
+        1432,
+        "down"
+      ],
+      [
+        1440,
+        "down"
+      ],
+      [
+        1448,
+        "down"
+      ],
+      [
+        1471,
+        "down"
+      ],
+      [
+        1479,
+        "down"
+      ],
+      [
+        1487,
+        "down"
+      ],
+      [
+        1495,
+        "down"
+      ],
+      [
+        1503,
+        "down"
+      ],
+      [
+        1511,
+        "down"
+      ],
+      [
+        1519,
+        "down"
+      ],
+      [
+        1527,
+        "down"
+      ],
+      [
+        1548,
+        "a"
+      ],
+      [
+        1574,
+        "left"
+      ],
+      [
+        1586,
+        "up"
+      ],
+      [
+        1597,
+        "up"
+      ],
+      [
+        1612,
+        "a"
+      ],
+      [
+        1636,
+        "a"
+      ],
+      [
+        1663,
+        "select"
+      ],
+      [
+        1689,
+        "down"
+      ],
+      [
+        1697,
+        "down"
+      ],
+      [
+        1705,
+        "down"
+      ],
+      [
+        1713,
+        "down"
+      ],
+      [
+        1721,
+        "down"
+      ],
+      [
+        1729,
+        "down"
+      ],
+      [
+        1752,
+        "right"
+      ],
+      [
+        1775,
+        "right"
+      ],
+      [
+        1797,
+        "a"
+      ],
+      [
+        1818,
+        "down"
+      ],
+      [
+        1826,
+        "down"
+      ],
+      [
+        1834,
+        "a"
+      ],
+      [
+        1846,
+        "a"
+      ],
+      [
+        1857,
+        "a"
+      ],
+      [
+        1868,
+        "b"
+      ],
+      [
+        1890,
+        "b"
+      ],
+      [
+        1912,
+        "a"
+      ],
+      [
+        1930,
+        "a"
+      ],
+      [
+        1959,
+        "select"
+      ],
+      [
+        1985,
+        "down"
+      ],
+      [
+        1993,
+        "down"
+      ],
+      [
+        2001,
+        "down"
+      ],
+      [
+        2009,
+        "down"
+      ],
+      [
+        2017,
+        "down"
+      ],
+      [
+        2025,
+        "down"
+      ],
+      [
+        2048,
+        "right"
+      ],
+      [
+        2071,
+        "right"
+      ],
+      [
+        2093,
+        "down"
+      ],
+      [
+        2101,
+        "down"
+      ],
+      [
+        2109,
+        "down"
+      ],
+      [
+        2117,
+        "down"
+      ],
+      [
+        2125,
+        "down"
+      ],
+      [
+        2133,
+        "down"
+      ],
+      [
+        2141,
+        "down"
+      ],
+      [
+        2149,
+        "down"
+      ],
+      [
+        2172,
+        "down"
+      ],
+      [
+        2180,
+        "down"
+      ],
+      [
+        2188,
+        "down"
+      ],
+      [
+        2196,
+        "down"
+      ],
+      [
+        2204,
+        "down"
+      ],
+      [
+        2212,
+        "down"
+      ],
+      [
+        2220,
+        "down"
+      ],
+      [
+        2228,
+        "down"
+      ],
+      [
+        2249,
+        "a"
+      ],
+      [
+        2275,
+        "right"
+      ],
+      [
+        2287,
+        "right"
+      ],
+      [
+        2298,
+        "right"
+      ],
+      [
+        2312,
+        "right"
+      ],
+      [
+        2328,
+        "a"
+      ],
+      [
+        2352,
+        "a"
+      ],
+      [
+        2385,
+        "select"
+      ],
+      [
+        2411,
+        "down"
+      ],
+      [
+        2419,
+        "down"
+      ],
+      [
+        2427,
+        "down"
+      ],
+      [
+        2435,
+        "down"
+      ],
+      [
+        2443,
+        "down"
+      ],
+      [
+        2451,
+        "down"
+      ],
+      [
+        2474,
+        "right"
+      ],
+      [
+        2497,
+        "right"
+      ],
+      [
+        2519,
+        "a"
+      ],
+      [
+        2540,
+        "down"
+      ],
+      [
+        2548,
+        "down"
+      ],
+      [
+        2556,
+        "a"
+      ],
+      [
+        2570,
+        "a"
+      ],
+      [
+        2584,
+        "a"
+      ],
+      [
+        2597,
+        "b"
+      ],
+      [
+        2619,
+        "b"
+      ],
+      [
+        2641,
+        "a"
+      ],
+      [
+        2659,
+        "a"
+      ],
+      [
+        2688,
+        "select"
+      ],
+      [
+        2714,
+        "down"
+      ],
+      [
+        2722,
+        "down"
+      ],
+      [
+        2730,
+        "down"
+      ],
+      [
+        2738,
+        "down"
+      ],
+      [
+        2746,
+        "down"
+      ],
+      [
+        2754,
+        "down"
+      ],
+      [
+        2777,
+        "right"
+      ],
+      [
+        2800,
+        "right"
+      ],
+      [
+        2823,
+        "down"
+      ],
+      [
+        2831,
+        "down"
+      ],
+      [
+        2839,
+        "down"
+      ],
+      [
+        2847,
+        "down"
+      ],
+      [
+        2855,
+        "down"
+      ],
+      [
+        2863,
+        "down"
+      ],
+      [
+        2871,
+        "down"
+      ],
+      [
+        2879,
+        "down"
+      ],
+      [
+        2901,
+        "down"
+      ],
+      [
+        2909,
+        "down"
+      ],
+      [
+        2917,
+        "down"
+      ],
+      [
+        2925,
+        "down"
+      ],
+      [
+        2933,
+        "down"
+      ],
+      [
+        2941,
+        "down"
+      ],
+      [
+        2949,
+        "down"
+      ],
+      [
+        2957,
+        "down"
+      ],
+      [
+        2978,
+        "a"
+      ],
+      [
+        3004,
+        "left"
+      ],
+      [
+        3016,
+        "left"
+      ],
+      [
+        3027,
+        "left"
+      ],
+      [
+        3042,
+        "left"
+      ],
+      [
+        3056,
+        "a"
+      ],
+      [
+        3080,
+        "a"
+      ],
+      [
+        3122,
+        "down"
+      ],
+      [
+        3130,
+        "down"
+      ],
+      [
+        3138,
+        "a"
+      ],
+      [
+        3207,
+        "b"
+      ],
+      [
+        3238,
+        "select"
+      ],
+      [
+        3264,
+        "down"
+      ],
+      [
+        3272,
+        "down"
+      ],
+      [
+        3280,
+        "down"
+      ],
+      [
+        3288,
+        "down"
+      ],
+      [
+        3296,
+        "down"
+      ],
+      [
+        3304,
+        "down"
+      ],
+      [
+        3327,
+        "right"
+      ],
+      [
+        3350,
+        "right"
+      ],
+      [
+        3372,
+        "a"
+      ],
+      [
+        3395,
+        "down"
+      ],
+      [
+        3403,
+        "a"
+      ],
+      [
+        3432,
+        "b"
+      ],
+      [
+        3454,
+        "b"
+      ],
+      [
+        3478,
+        "select"
+      ],
+      [
+        3504,
+        "a"
+      ],
+      [
+        3528,
+        "start"
+      ],
+      [
+        3548,
+        "a"
+      ],
+      [
+        3581,
+        "b"
+      ],
+      [
+        3603,
+        "b"
+      ],
+      [
+        3627,
+        "select"
+      ],
+      [
+        3653,
+        "down"
+      ],
+      [
+        3661,
+        "down"
+      ],
+      [
+        3669,
+        "down"
+      ],
+      [
+        3677,
+        "down"
+      ],
+      [
+        3685,
+        "down"
+      ],
+      [
+        3693,
+        "down"
+      ],
+      [
+        3716,
+        "right"
+      ],
+      [
+        3739,
+        "right"
+      ],
+      [
+        3761,
+        "down"
+      ],
+      [
+        3769,
+        "down"
+      ],
+      [
+        3777,
+        "down"
+      ],
+      [
+        3785,
+        "down"
+      ],
+      [
+        3793,
+        "down"
+      ],
+      [
+        3801,
+        "down"
+      ],
+      [
+        3809,
+        "down"
+      ],
+      [
+        3817,
+        "down"
+      ],
+      [
+        3839,
+        "down"
+      ],
+      [
+        3847,
+        "down"
+      ],
+      [
+        3855,
+        "down"
+      ],
+      [
+        3863,
+        "down"
+      ],
+      [
+        3871,
+        "down"
+      ],
+      [
+        3879,
+        "down"
+      ],
+      [
+        3887,
+        "down"
+      ],
+      [
+        3895,
+        "down"
+      ],
+      [
+        3916,
+        "a"
+      ],
+      [
+        3942,
+        "right"
+      ],
+      [
+        3954,
+        "down"
+      ],
+      [
+        3965,
+        "down"
+      ],
+      [
+        3975,
+        "a"
+      ],
+      [
+        3999,
+        "a"
+      ],
+      [
+        4036,
+        "down"
+      ],
+      [
+        4044,
+        "down"
+      ],
+      [
+        4052,
+        "a"
+      ],
+      [
+        4121,
+        "b"
+      ],
+      [
+        4153,
+        "select"
+      ],
+      [
+        4179,
+        "down"
+      ],
+      [
+        4187,
+        "down"
+      ],
+      [
+        4195,
+        "down"
+      ],
+      [
+        4203,
+        "down"
+      ],
+      [
+        4211,
+        "down"
+      ],
+      [
+        4219,
+        "down"
+      ],
+      [
+        4242,
+        "right"
+      ],
+      [
+        4265,
+        "right"
+      ],
+      [
+        4287,
+        "a"
+      ],
+      [
+        4310,
+        "a"
+      ],
+      [
+        4329,
+        "b"
+      ],
+      [
+        4350,
+        "b"
+      ],
+      [
+        4374,
+        "start"
+      ],
+      [
+        4396,
+        "down"
+      ],
+      [
+        4404,
+        "down"
+      ],
+      [
+        4412,
+        "down"
+      ],
+      [
+        4420,
+        "down"
+      ],
+      [
+        4428,
+        "down"
+      ],
+      [
+        4436,
+        "down"
+      ],
+      [
+        4444,
+        "a"
+      ],
+      [
+        4465,
+        "down"
+      ],
+      [
+        4473,
+        "start"
+      ],
+      [
+        4495,
+        "right"
+      ],
+      [
+        4513,
+        "down"
+      ],
+      [
+        4521,
+        "a"
+      ],
+      [
+        4538,
+        "down"
+      ],
+      [
+        4546,
+        "a"
+      ],
+      [
+        4588,
+        "down"
+      ],
+      [
+        4596,
+        "down"
+      ],
+      [
+        4604,
+        "a"
+      ],
+      [
+        4673,
+        "a+b, one-frame skew"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [
+      [
+        1663,
+        "TRAVEL",
+        8,
+        1,
+        0
+      ],
+      [
+        1846,
+        "WORK",
+        0,
+        2,
+        46
+      ],
+      [
+        1857,
+        "WORK",
+        0,
+        3,
+        52
+      ],
+      [
+        1868,
+        "WORK",
+        0,
+        4,
+        64
+      ],
+      [
+        1959,
+        "BUY",
+        1,
+        4,
+        11
+      ],
+      [
+        2385,
+        "TRAVEL",
+        12,
+        6,
+        36
+      ],
+      [
+        2570,
+        "WORK",
+        0,
+        7,
+        50
+      ],
+      [
+        2584,
+        "WORK",
+        0,
+        8,
+        68
+      ],
+      [
+        2597,
+        "WORK",
+        0,
+        9,
+        74
+      ],
+      [
+        2688,
+        "BUY",
+        2,
+        9,
+        5
+      ],
+      [
+        3122,
+        "TRAVEL",
+        8,
+        11,
+        66
+      ],
+      [
+        3432,
+        "WAIT",
+        3,
+        14,
+        77
+      ],
+      [
+        4036,
+        "TRAVEL",
+        23,
+        15,
+        85
+      ],
+      [
+        4329,
+        "WAIT",
+        1,
+        16,
+        85
+      ]
+    ],
+    "captures": {
+      "title": {
+        "frame": 200,
+        "sha256": "7fbc1ec417be89f77c6e30ffb92d97ab5e46499d9ee8d7f907742e2bac15099a",
+        "page": "opening-0",
+        "seed": "0000",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "deed": {
+        "frame": 242,
+        "sha256": "bec861abbf97e2a79f0c60a123dd4df222fa52e0411fc4aa53fbe81e9216f3e2",
+        "page": "ORIGIN",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "inez": {
+        "frame": 271,
+        "sha256": "5f93e0f2dcd1cbca11bfc96a365428dfda8872880b0d5bf4468ed71dc2ec8970",
+        "page": "opening-2",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "saint-orra": {
+        "frame": 292,
+        "sha256": "9c8de0fae751946d6f3d2274d83d26c749e432bd19442e4ea996f539fa430ec5",
+        "page": "opening-1",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "accident": {
+        "frame": 938,
+        "sha256": "0a8b919652ada0b6b0e3b8d1d7c085c5260834b62b8c03b21aa97732fe1dc276",
+        "page": "opening-3",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "creditor": {
+        "frame": 1001,
+        "sha256": "c58b5b7e70cdaddf486332c3db98926ecd05c128d56182445137e30bdcd9c917",
+        "page": "opening-4",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "offer": {
+        "frame": 1043,
+        "sha256": "e9ae00d847623d2faf7bce3d711a524d8fd6b9f81db3387a3b4c30f7c8cfabfe",
+        "page": "opening-7",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 0
+      },
+      "fitting": {
+        "frame": 1175,
+        "sha256": "1abcd5bcb4111ef6aacf90a7756aa16a18835e28041e8a9a637e60cbb64af0de",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 42,
+        "sold": 0,
+        "due": 88
+      },
+      "overview": {
+        "frame": 1207,
+        "sha256": "4919fa93c50c7e2070191471c89e15a4f2dff150f8109e395ab50bec1c2c80df",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "welcome": {
+        "frame": 1234,
+        "sha256": "f539be62f16d38445a5bae4fbd759dcd2287a3bb7f4224b6a9e1e32c90527e0c",
+        "page": "INTRO",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "red-pit-saved": {
+        "frame": 3581,
+        "sha256": "65ad6fa897d40cbcc6ca3b431d1b46f1094177e1e246e54f46c214dea6ea87ee",
+        "page": "FILE",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 3,
+        "sold": 16,
+        "due": 112
+      },
+      "atlas-from-red-pit": {
+        "frame": 3975,
+        "sha256": "ca89586128ea9bceaa596eb6e121786bb2db022c77a1b0017ff44948255c7d24",
+        "page": "WORLD",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 3,
+        "sold": 16,
+        "due": 112
+      },
+      "codex-away-from-red-pit": {
+        "frame": 4473,
+        "sha256": "6b2a221d23f292a85a5bb52beb80172ebb84c10166b38a607b338c7da8c57e86",
+        "page": "CODEX",
+        "seed": "51A7",
+        "turn": 16,
+        "cash": 85,
+        "where": 0,
+        "tick": 46,
+        "sold": 16,
+        "due": 112
+      },
+      "restored-overview": {
+        "frame": 4673,
+        "sha256": "4d3782c19f019d877a478fa2cd0e4cd6cc6be6e3757e5bd066e1c6ab96fda2c0",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 6,
+        "sold": 16,
+        "due": 112
+      },
+      "restored-detail": {
+        "frame": 4694,
+        "sha256": "3499413c70c7ed4a02cb0c171bc346080cd8b2515ffdcc3428d39deb01c6f7f6",
+        "page": "opening-0",
+        "seed": "51A7",
+        "turn": 14,
+        "cash": 77,
+        "where": 1,
+        "tick": 6,
+        "sold": 16,
+        "due": 112
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 56,
+        "median": 26.0,
+        "worst": 69
+      },
+      "cursor": {
+        "count": 164,
+        "median": 8.0,
+        "worst": 23
+      },
+      "action": {
+        "count": 8,
+        "median": 13.5,
+        "worst": 29
+      }
+    },
+    "journal_records": [],
+    "edition": "Hours volatile",
+    "rom_sha256": "653f9fe5b3618817cbba936c2ec54068d63898909315633196636a5ba9743f96",
+    "red_pit_machine_identity": {
+      "seed": 9276,
+      "machines_xy_kind_hp_max_hp": [
+        [
+          8,
+          4,
+          3,
+          16,
+          16
+        ],
+        [
+          11,
+          4,
+          5,
+          14,
+          14
+        ],
+        [
+          7,
+          8,
+          1,
+          12,
+          12
+        ]
+      ],
+      "lift_hp_and_max": [
+        20,
+        20
+      ]
+    },
+    "saved_and_restored_turn": 14,
+    "transfers": {
+      "hooks": [
+        "0f:45c3",
+        "0f:4604"
+      ],
+      "transfers": 234,
+      "directions": {
+        "1->2 \u00b7 mirror 0": 19,
+        "2->1 \u00b7 mirror 0": 19,
+        "2->3 \u00b7 mirror 0": 5,
+        "2->3 \u00b7 mirror 1": 11,
+        "2->4 \u00b7 mirror 0": 9,
+        "2->4 \u00b7 mirror 1": 3,
+        "2->5 \u00b7 mirror 0": 5,
+        "2->5 \u00b7 mirror 1": 5,
+        "2->6 \u00b7 mirror 0": 12,
+        "3->2 \u00b7 mirror 0": 5,
+        "3->2 \u00b7 mirror 1": 11,
+        "3->6 \u00b7 mirror 0": 16,
+        "4->2 \u00b7 mirror 0": 9,
+        "4->2 \u00b7 mirror 1": 3,
+        "4->6 \u00b7 mirror 0": 2,
+        "4->7 \u00b7 mirror 0": 14,
+        "5->2 \u00b7 mirror 0": 5,
+        "5->2 \u00b7 mirror 1": 5,
+        "5->7 \u00b7 mirror 0": 16,
+        "6->2 \u00b7 mirror 0": 12,
+        "6->3 \u00b7 mirror 0": 16,
+        "6->4 \u00b7 mirror 0": 2,
+        "7->4 \u00b7 mirror 0": 14,
+        "7->5 \u00b7 mirror 0": 16
+      },
+      "changed_hours_destination_prefix": 30,
+      "minimum_entry_sp": "0xdf78",
+      "minimum_entry_sp_margin": 760,
+      "minimum_at_frame_src_dst_mirror": [
+        2356,
+        2,
+        3,
+        1
+      ]
+    }
+  }
+}

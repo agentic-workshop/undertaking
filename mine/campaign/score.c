@@ -5,6 +5,9 @@
 #include <gb/gb.h>
 #include "album.h"
 #include "score.h"
+#ifdef MINE_HOURS
+#include "hours/cases.h"
+#endif
 
 enum {
     REST,
@@ -153,14 +156,29 @@ static const Bar empty[]={
  * run with the book bank unmapped. The top bit of position marks
  * a second, quieter pass through the tune. */
 static uint8_t song, position, wait_frames;
-enum { OFF, TITLE, ROAD, STREET, PIT, DEBT, POST, ALARM, DEEP, WIN, LOSS, MUTED=255 };
+enum {
+    OFF, TITLE, ROAD, STREET, PIT, DEBT, POST, ALARM, DEEP, WIN, LOSS,
+#ifdef MINE_HOURS
+    HOUSE, WORKSHOPS, METROPOLIS, INQUEST, BELL, STAG, MOTH,
+#endif
+    MUTED=255
+};
 typedef struct { const Bar *bars; uint8_t steps, tempo, duty; } Part;
 #define PART(a,t,d) {a,sizeof(a)/sizeof(Bar)*8u,t,d}
+#ifdef MINE_HOURS
+#include "hours/score.inc"
+#endif
 static const Part parts[]={
     {0,0,0,0}, PART(winding,12,0x40), PART(road,14,0x80),
     PART(streets,10,0x40), PART(pit,15,0x00), PART(debt,16,0x00),
     PART(post,17,0x80), PART(alarm,8,0x40), PART(beneath,19,0x80),
     PART(crown,11,0x40), PART(empty,21,0x80)
+#ifdef MINE_HOURS
+    , PART(house_hours,13,0x40), PART(workshops,10,0x40),
+    PART(metropolis,9,0x80), PART(inquest,15,0x00),
+    PART(bell_below,18,0x80), PART(hollow_stag,11,0x40),
+    PART(moth_queen,14,0x00)
+#endif
 };
 
 static void power(void)
@@ -203,19 +221,41 @@ static void tap(uint8_t kind)
 
 static void play(uint8_t part,uint8_t field,uint8_t occupied)
 {
+#ifdef MINE_HOURS
+    uint8_t carry=city_score(part) && city_score(song);
+    if (part!=song && !carry) {
+        if (!song) power();
+        position=0;
+    } else if (!field && (wait_frames&FRAME_WAIT) && (--wait_frames&FRAME_WAIT)) {
+        song=part;
+        return;
+    }
+    song=part;
+#else
     if (part!=song) {
         if (!song) power();
         song=part;
         position=0;
     }
     else if (!field && wait_frames && --wait_frames) return;
+#endif
     const Part *track=parts+part;
     uint8_t echo=position&128u;
     /* Both endings close on a single cadence. Leave the score page quiet. */
     if (echo && (part==WIN || part==LOSS)) return;
-    const Bar *bar=track->bars+((position&127u)>>3);
+    const Bar *bars=track->bars;
+#ifdef MINE_HOURS
+    if (part==PIT && field==UNDERGROUND) bars=gallery;
+#endif
+    const Bar *bar=bars+((position&127u)>>3);
     uint8_t at=position&7u;
+#ifdef MINE_HOURS
+    wait_frames=(wait_frames&AWAKE_MASK)|track->tempo;
+    uint8_t bass_level=(part==MOTH || (part==PIT && field==ABOVE_GROUND)) ? 0x60 : 0x40;
+    if ((NR32_REG&0x60u)!=bass_level) NR32_REG=bass_level;
+#else
     wait_frames=track->tempo;
+#endif
     if ((++position&127u)==track->steps) position=echo^128u;
 
     uint8_t n=bar->bass[at];
@@ -243,6 +283,9 @@ static void play(uint8_t part,uint8_t field,uint8_t occupied)
 
 void score_title(uint8_t moved) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    wait_frames&=FRAME_WAIT;
+#endif
     if (song==MUTED) return;
     play(TITLE,0,moved);
     if (moved) answer(A5,0x31,50);
@@ -265,10 +308,18 @@ void score_opening(void) MINE_BANKED
 void score_field(void) MINE_BANKED
 {
     if (song==MUTED || house.page) return;
+#ifndef MINE_HOURS
     if (song==DEEP) { play(DEEP,1,0); return; }
+#endif
     uint8_t threat=!mine_sim.lift.hp || mine_sim.debt;
     for (uint8_t i=0;i<SIM_ENEMY_CAPACITY;++i) threat|=mine_sim.enemies[i].kind;
+#ifdef MINE_HOURS
+    uint8_t awake=wait_frames>>AWAKE_SHIFT;
+    uint8_t part=threat ? ALARM : awake ? power_score(awake-1u) : PIT;
+    play(part,ui.y>WORLD_SURFACE_Y ? UNDERGROUND : ABOVE_GROUND,0);
+#else
     play(threat ? ALARM : PIT,1,0);
+#endif
 }
 
 static void silence(void)
@@ -287,6 +338,10 @@ void page_beep(uint8_t sound) MINE_BANKED
 {
     static const uint8_t keys[]={A5,D5,A4,D5,Eb4,D4,A4};
     if (R.muted) { silence(); return; }
+#ifdef MINE_HOURS
+    /* Let a signed order or refusal finish over a subsequent cursor move. */
+    if (sound<3u && U.sound>=3u && U.sound_step>=7u) return;
+#endif
     if (song==MUTED || !song) {
         power();
         song=POST;
@@ -295,12 +350,20 @@ void page_beep(uint8_t sound) MINE_BANKED
     }
     U.sound=sound;
     U.sound_step=sound>=3u ? 18u : 5u;
+#ifdef MINE_HOURS
+    answer(keys[sound],sound==0u ? 0x21 : sound<3u ? 0x32 : 0x42,
+           sound==0u ? 54u : sound<3u ? 45u : 36u);
+#else
     answer(keys[sound],sound ? 0x42 : 0x21,sound ? 36u : 54u);
+#endif
 }
 
 static uint8_t book_part(void)
 {
     if (R.ending) return R.ending==DEVOURED ? LOSS : WIN;
+#ifdef MINE_HOURS
+    return hours_book_part();
+#else
     if (R.crisis || U.page==PG_CHAPEL || U.page==PG_OATH || U.page==PG_MOUNT) return DEEP;
     if (U.page==PG_CONFIRM || U.page==PG_BAD || U.page==PG_NEWS)
         return song ? song : POST;
@@ -313,12 +376,19 @@ static uint8_t book_part(void)
     if (U.page==PG_DESK || (U.page>=PG_REPORT && U.page<=PG_LETTERS) ||
         U.page==PG_GUIDE || U.page==PG_FILE || U.page==PG_RESUME) return POST;
     return ROAD;
+#endif
 }
 
 void page_music(void) MINE_BANKED
 {
     if (R.muted) { silence(); return; }
     if (song==MUTED) song=OFF;
+#ifdef MINE_HOURS
+    /* Cache the revealed power while the book is mapped. The field
+     * only reads fixed WRAM and the active mine. */
+    uint8_t awake=R.crisis && R.sleeper<SPIRITS ? R.sleeper+1u : 0;
+    wait_frames=(wait_frames&FRAME_WAIT)|(awake<<AWAKE_SHIFT);
+#endif
     if (U.sound_step && --U.sound_step==12u) {
         static const uint8_t replies[]={A5,D4,Fs4,D5};
         answer(U.sound==5u && R.ending==DEVOURED ? Ab3 : replies[U.sound-3u],0x43,10);

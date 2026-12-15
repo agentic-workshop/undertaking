@@ -109,7 +109,7 @@ function checkBounds(runs, markers, art) {
  * not identifiers. The compiler resolves destinations, icons and disclosure. */
 export function layout({template: name, title, parent, page, pages,
                         lines = [], links = [], items = [], captions = [],
-                        compact = true, aside = false}) {
+                        compact = true, aside = false, vertical = false}) {
   if (!Object.hasOwn(templates, name)) fail('unknown template ' + name);
   const grid = templates[name];
   if (!Number.isInteger(page) || !Number.isInteger(pages) || page < 1 || page > pages || pages > 99)
@@ -126,7 +126,8 @@ export function layout({template: name, title, parent, page, pages,
   run('title', title, grid.title, null, 144, 3);
   fit(parent, 90, 'parent');
   if (parent.length > 27) fail('parent exceeds the 27 byte pager allowance');
-  run('parent', parent + '   L/R ' + page + '/' + pages, grid.parent, 5, 150, 2);
+  const turn = vertical ? (pages>1 ? '   Up/Dn ' : '   ') : '   L/R ';
+  run('parent', parent + turn + page + '/' + pages, grid.parent, 5, 150, 2);
 
   if (!Array.isArray(captions)) fail('captions must be an array');
   if (name === 'specimen') {

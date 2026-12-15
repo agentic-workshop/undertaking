@@ -450,6 +450,10 @@ static void quote(uint8_t cell,StreetQuote *q)
         q->cost+=t->variant;
         if (q->sides>1u) q->cost-=3u;
         else if (t->contested) q->cost+=4u;
+#ifdef MINE_HOURS
+        uint8_t saving=hours_level(HX_FRANCHISE);
+        q->cost=q->cost>saving ? q->cost-saving : 1u;
+#endif
     }
     q->support=!t->held && support<5u && (n==1u || n==4u);
     q->rent=q->after=0;

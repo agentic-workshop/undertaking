@@ -1,5 +1,28 @@
-# MBC5 campaign. Stock and first-journey links retain their own outputs.
+# MBC5 campaign. Each edition keeps its link, objects and generated data together.
 NODE ?= node
+CART_BANKS := 64
+CART_TITLE := UNDERTAKING
+ifeq ($(HOURS),1)
+ifeq ($(TRIAL),1)
+$(error Select HOURS=1 or TRIAL=1)
+endif
+COUT := build/campaign-hours
+ifneq ($(abspath $(COUT)),$(abspath build/campaign-hours))
+$(error HOURS=1 uses build/campaign-hours to keep the editions separate)
+endif
+override COUT := build/campaign-hours
+ifneq ($(filter campaign-host campaign-qualify codex-host codex-qualify,$(MAKECMDGOALS)),)
+$(error Run campaign-hours-check for the Hours cartridge)
+endif
+CART_BANKS := 128
+CART_TITLE := UNDERTAKINGHRS
+C_TRIAL_FLAGS := -DMINE_TRIAL -DMINE_HOURS
+C_CODEX_FLAGS := --hours
+C_PLAYER_FLAGS := --hours --input $(COUT)/undertaking.gbc --output $(COUT)/Undertaking.html
+else
+ifeq ($(abspath $(COUT)),$(abspath build/campaign-hours))
+$(error Set HOURS=1 to build the Hours cartridge)
+endif
 ifeq ($(TRIAL),1)
 COUT := build/campaign-trial
 ifneq ($(abspath $(COUT)),$(abspath build/campaign-trial))
@@ -17,19 +40,23 @@ ifeq ($(abspath $(COUT)),$(abspath build/campaign-trial))
 $(error Set TRIAL=1 to build the trial cartridge)
 endif
 endif
+endif
 CROM := $(COUT)/undertaking.gbc
+CART_LINK_FLAGS := -Wl-m -Wl-j -Wm-yC -Wm-yn$(CART_TITLE) -Wm-yt0x1B -Wm-yo$(CART_BANKS) -Wm-ya1
 CFLAGS_GAME := -DMINE_BANKED_ROM -DMINE_HOUSE -DMINE_CAMPAIGN -Isrc -Ihouse -Icampaign -I$(COUT)
-CART_BANKS := 64
 C_CORE := $(addprefix src/,fsm.c world.c world_ore.c world_sites.c placement.c sim.c sim_freight.c sim_combat.c sim_research.c)
 C_MODEL := vault journal survey letters shifts estates trade council sleeper country socket reach frontier streets rail tenders
 C_FOLIOS := illustrations folio8 folio9 folio10 folio11 folio12 folio13 folio14 folio15 folio16 folio17
 C_BOOK_BANKS := 5 9 12 13 14 17
+ifeq ($(HOURS),1)
+C_BOOK_BANKS += 124
+endif
 C_BOOK := reader trail codex_pages specimens engraving $(addprefix codex_bank,$(C_BOOK_BANKS))
 C_REACH_PAGES := blocks lines range tutorial tutor_pages exchange waybill itinerary approach
 C_APP := $(C_REACH_PAGES) atlas atlas_plates cityscape cityplates $(C_BOOK) $(C_MODEL) cover score actors transfer display navigation desk land borough finance conclusion directory primer works
 C_FIRST := orra foundry rider master veil director broker
 C_HEADERS := $(HEADERS) house/house.h house/letterpress.h campaign/campaign.h campaign/reach.h campaign/streets.h campaign/rail.h campaign/tenders.h campaign/tutorial.h campaign/album.h
-ifeq ($(TRIAL),1)
+ifneq ($(filter 1,$(TRIAL) $(HOURS)),)
 CFLAGS_GAME += $(C_TRIAL_FLAGS)
 C_HEADERS += campaign/trial.h
 $(COUT)/trade.o: campaign/trial/market.inc
@@ -58,15 +85,9 @@ campaign-trial-check: campaign-trial
 campaign: model-check $(CROM) $(COUT)/undertaking-volatile.gbc
 
 $(COUT)/undertaking-volatile.gbc: $(CROM) campaign/cartridge.mjs
-	$(NODE) campaign/cartridge.mjs $< $@
-
-$(CROM): $(C_OBJECTS)
-	"$(LCC)" -Wl-m -Wl-j -Wm-yC -Wm-ynUNDERTAKING -Wm-yt0x1B -Wm-yo$(CART_BANKS) -Wm-ya1 -o "$@" $^
+	$(NODE) campaign/cartridge.mjs $< $@ $(C_HOURS_CART_FLAGS)
 
 $(foreach n,1 2 3 4 5 6 7,$(eval $(patsubst build/obj/%,$(COUT)/obj/%,$(BANK$(n)_OBJECTS)): BANK_FLAGS := -Wf-bo$(n)))
-$(COUT)/obj/%.o: src/%.c $(C_HEADERS) $(C_TRACK)
-	@mkdir -p $(@D)
-	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
 
 C_PIT := art_assets settlement_art zoom_patterns_a zoom_patterns_b zoom_patterns_c zoom_assets elevation weather
 C_INK := $(addprefix $(COUT)/obj/,$(addsuffix .c,$(C_PIT)))
@@ -87,9 +108,6 @@ $(COUT)/obj/zoom_patterns_b.o: BANK_FLAGS := -Wf-bo40
 $(COUT)/obj/zoom_patterns_c.o: BANK_FLAGS := -Wf-bo41
 $(COUT)/obj/elevation.o: BANK_FLAGS := -Wf-bo42
 $(COUT)/obj/weather.o: BANK_FLAGS := -Wf-bo58
-$(C_INK:.c=.o): $(COUT)/obj/%.o: $(COUT)/obj/%.c $(C_HEADERS) $(C_TRACK)
-	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
-
 C_BANK_4 := cover score
 C_BANK_8 := screen
 C_BANK_9 := story
@@ -148,11 +166,29 @@ $(foreach n,$(C_NUMBERS),$(eval $(addprefix $(COUT)/,$(addsuffix .o,$(C_BANK_$(n
 # Its six text banks fit in the gaps next to the campaign illustrations.
 $(foreach n,$(C_BOOK_BANKS),$(eval $(COUT)/codex_bank$(n).o: BANK_FLAGS := -Wf-bo$(n)))
 $(COUT)/engraving.o: BANK_FLAGS := -Wf-bo41
+
+include campaign/hours/build.mk
+
+$(COUT)/obj/%.o: src/%.c $(C_HEADERS) $(C_TRACK)
+	@mkdir -p $(@D)
+	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
+
+$(C_INK:.c=.o): $(COUT)/obj/%.o: $(COUT)/obj/%.c $(C_HEADERS) $(C_TRACK)
+	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
+
+ifneq ($(HOURS),1)
+$(CROM): $(C_OBJECTS)
+	"$(LCC)" $(CART_LINK_FLAGS) -o "$@" $^
+endif
+
 CB := campaign/codex
 CB_HEADERS := $(wildcard $(CB)/*/*.h)
 CB_SOURCES := $(wildcard $(CB)/entries/*/*.mjs $(CB)/catalogue/*.mjs $(CB)/compiler/*.mjs $(CB)/pages/*.mjs)
-ifeq ($(TRIAL),1)
+ifneq ($(filter 1,$(TRIAL) $(HOURS)),)
 CB_SOURCES += campaign/trial/codex.mjs $(filter-out %_test.inc,$(wildcard campaign/trial/*.inc))
+endif
+ifeq ($(HOURS),1)
+CB_SOURCES += campaign/hours/codex.mjs
 endif
 CB_GENERATED := $(addprefix $(COUT)/,codex.json codex_audit.h codex_pages.h codex_pages.c $(addsuffix .c,$(addprefix codex_bank,$(C_BOOK_BANKS))))
 ifneq ($(words $(wildcard $(CB_GENERATED))),$(words $(CB_GENERATED)))

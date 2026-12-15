@@ -1,0 +1,2677 @@
+{
+  "rom_sha256": "9487d05719bdc4507b28d5454038946b17f1530cd2d9bacd1de8292b1ff398a4",
+  "symbols_sha256": "1b1961620994d5afe103358a5c7fbb918313fbc076d40ee9349b10c4c34cc17d",
+  "method": "Cold-boot pad route, three setup records, native simulation and LCD thereafter",
+  "cases": {
+    "fungus-1x": {
+      "before": {
+        "tick": 48,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 48,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 4,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            76,
+            56,
+            92,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 2,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 9,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 63,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              72,
+              64,
+              80,
+              72
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "62": 21,
+          "61": 21
+        },
+        "oam": 12,
+        "peak_scanline": 4,
+        "image": "fungus-before-1x.png",
+        "image_sha256": "09624c3f85f32e3d1279fdff08e93db9500ea81bae9e4d671331fc45658d9eba"
+      },
+      "windup": {
+        "tick": 50,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 50,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 2,
+          "pieces": 4,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            76,
+            56,
+            92,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 8,
+          "phase": 3,
+          "target": 247
+        },
+        "victim": {
+          "x": 9,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 61,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              72,
+              64,
+              80,
+              72
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "70": 24,
+          "69": 22
+        },
+        "oam": 12,
+        "peak_scanline": 4,
+        "image": "fungus-windup-1x.png",
+        "image_sha256": "0af99e5cf1cc68b69064bf435b176588122af53fd10f9ab2d67f0e30556eb5f4"
+      },
+      "after": {
+        "tick": 58,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 58,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 4,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            76,
+            56,
+            92,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 5,
+          "phase": 2,
+          "target": 254
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 53,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              64,
+              64,
+              72,
+              72
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "61": 21,
+          "62": 21
+        },
+        "oam": 10,
+        "peak_scanline": 4,
+        "image": "fungus-after-1x.png",
+        "image_sha256": "cc5fb4c541e61f22b2c00e86ac1df1920cdada6cfa9e755889e3772570689ab2"
+      },
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          242,
+          "a"
+        ],
+        [
+          271,
+          "a"
+        ],
+        [
+          937,
+          "a"
+        ],
+        [
+          958,
+          "up"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          1000,
+          "down"
+        ],
+        [
+          1021,
+          "a"
+        ],
+        [
+          1042,
+          "a"
+        ],
+        [
+          1063,
+          "a"
+        ],
+        [
+          1131,
+          "a"
+        ],
+        [
+          1156,
+          "a"
+        ],
+        [
+          1174,
+          "a"
+        ],
+        [
+          1206,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "down"
+        ],
+        [
+          1265,
+          "down"
+        ],
+        [
+          1273,
+          "a"
+        ],
+        [
+          1342,
+          "left"
+        ],
+        [
+          1347,
+          "down"
+        ],
+        [
+          1352,
+          "down"
+        ],
+        [
+          1359,
+          "down"
+        ],
+        [
+          1364,
+          "down"
+        ]
+      ],
+      "fixture": [
+        [
+          10,
+          8,
+          6,
+          13,
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          8,
+          5,
+          9,
+          64,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          254
+        ]
+      ],
+      "step": {
+        "tick": 63,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 63,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 4,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            68,
+            56,
+            84,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 9,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 5,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 48,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              64,
+              64,
+              72,
+              72
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "24": 24,
+          "62": 15,
+          "61": 14
+        },
+        "oam": 10,
+        "peak_scanline": 4,
+        "image": "fungus-step-1x.png",
+        "image_sha256": "bab261d37d48f9dad18b22ef9ca8a83e24e5955be6421c496d228035f5d08b79"
+      }
+    },
+    "fungus-3x": {
+      "before": {
+        "tick": 48,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 48,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 13,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            92,
+            48,
+            124,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 2,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 9,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 63,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 4,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              76,
+              56,
+              92,
+              80
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "57": 395
+        },
+        "oam": 21,
+        "peak_scanline": 7,
+        "image": "fungus-before-3x.png",
+        "image_sha256": "c72f93277c95546075269d176cfe765fc95c3b6929a84f693e79d1de27df8409"
+      },
+      "windup": {
+        "tick": 50,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 50,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 2,
+          "pieces": 13,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            92,
+            48,
+            124,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 8,
+          "phase": 3,
+          "target": 247
+        },
+        "victim": {
+          "x": 9,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 61,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 4,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              76,
+              56,
+              92,
+              80
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "57": 407
+        },
+        "oam": 21,
+        "peak_scanline": 7,
+        "image": "fungus-windup-3x.png",
+        "image_sha256": "1ab00fa40274af341f7de1a1f33cf06f6e7cd20c4ee7afd19b26821a3f0aab0f"
+      },
+      "after": {
+        "tick": 58,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 58,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 13,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            92,
+            48,
+            124,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 10,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 5,
+          "phase": 2,
+          "target": 254
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 53,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              52,
+              56,
+              68,
+              80
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "57": 395
+        },
+        "oam": 22,
+        "peak_scanline": 7,
+        "image": "fungus-after-3x.png",
+        "image_sha256": "004d72b6f1144ec1e4bb202fcdafe51e123272df56eeb1dbed5fcc9108df1e7e"
+      },
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          242,
+          "a"
+        ],
+        [
+          271,
+          "a"
+        ],
+        [
+          937,
+          "a"
+        ],
+        [
+          958,
+          "up"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          1000,
+          "down"
+        ],
+        [
+          1021,
+          "a"
+        ],
+        [
+          1042,
+          "a"
+        ],
+        [
+          1063,
+          "a"
+        ],
+        [
+          1131,
+          "a"
+        ],
+        [
+          1156,
+          "a"
+        ],
+        [
+          1174,
+          "a"
+        ],
+        [
+          1206,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "down"
+        ],
+        [
+          1265,
+          "down"
+        ],
+        [
+          1273,
+          "a"
+        ],
+        [
+          1342,
+          "left"
+        ],
+        [
+          1347,
+          "down"
+        ],
+        [
+          1352,
+          "down"
+        ],
+        [
+          1359,
+          "down"
+        ],
+        [
+          1364,
+          "down"
+        ],
+        [
+          1369,
+          "select"
+        ],
+        [
+          1381,
+          "down"
+        ],
+        [
+          1386,
+          "down"
+        ],
+        [
+          1391,
+          "down"
+        ],
+        [
+          1396,
+          "down"
+        ],
+        [
+          1403,
+          "down"
+        ],
+        [
+          1410,
+          "down"
+        ],
+        [
+          1417,
+          "down"
+        ],
+        [
+          1425,
+          "a"
+        ],
+        [
+          1742,
+          "right"
+        ],
+        [
+          1747,
+          "right"
+        ],
+        [
+          1752,
+          "right"
+        ],
+        [
+          1757,
+          "right"
+        ],
+        [
+          1766,
+          "right"
+        ],
+        [
+          1771,
+          "right"
+        ],
+        [
+          1777,
+          "select"
+        ],
+        [
+          1787,
+          "down"
+        ],
+        [
+          1792,
+          "down"
+        ],
+        [
+          1797,
+          "down"
+        ],
+        [
+          1802,
+          "down"
+        ],
+        [
+          1808,
+          "down"
+        ],
+        [
+          1814,
+          "down"
+        ],
+        [
+          1820,
+          "down"
+        ],
+        [
+          1827,
+          "a"
+        ]
+      ],
+      "fixture": [
+        [
+          10,
+          8,
+          6,
+          13,
+          3,
+          2,
+          2
+        ],
+        [
+          9,
+          8,
+          5,
+          9,
+          64,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          254
+        ]
+      ],
+      "step": {
+        "tick": 63,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 63,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 0,
+          "pieces": 13,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            68,
+            48,
+            100,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 9,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 5,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 48,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 1,
+            "pieces": 4,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              52,
+              56,
+              68,
+              80
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "57": 327,
+          "24": 112
+        },
+        "oam": 21,
+        "peak_scanline": 7,
+        "image": "fungus-step-3x.png",
+        "image_sha256": "42e58715d2a779a10f7e6d0bfc18d48c30586f2d34ef6ec1b4fdfb19b4675572"
+      },
+      "edge": {
+        "tick": 64,
+        "view": {
+          "scale": 3,
+          "x": 224,
+          "y": 136,
+          "scx": 224,
+          "scy": 136,
+          "reticle": [
+            15,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 64,
+          "generation": 6,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 9,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            -12,
+            48,
+            20,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 9,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 4,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 47,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {},
+        "carts": [
+          {
+            "x": 10,
+            "y": 8,
+            "load": 0,
+            "tier": 0,
+            "phase": 1,
+            "timer": 128,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          15,
+          8
+        ],
+        "cell_actor_pixels": {
+          "57": 12
+        },
+        "oam": 13,
+        "peak_scanline": 5,
+        "image": "fungus-edge-3x.png",
+        "image_sha256": "b7c32076770046caf5c89a32d0e48f7b69d28d8e720cb30e178744236a8e309e"
+      },
+      "zoom_back": {
+        "tick": 64,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            15,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 64,
+          "generation": 7,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 4,
+          "facing": "left",
+          "narrow": false,
+          "box": [
+            68,
+            56,
+            84,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 9,
+          "y": 8,
+          "kind": 6,
+          "hp": 13,
+          "timer": 4,
+          "phase": 2,
+          "target": 2
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 47,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              64,
+              64,
+              72,
+              72
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 8,
+            "load": 0,
+            "tier": 0,
+            "phase": 1,
+            "timer": 128,
+            "target": 2
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          15,
+          8
+        ],
+        "cell_actor_pixels": {
+          "66": 18,
+          "65": 23
+        },
+        "oam": 11,
+        "peak_scanline": 5,
+        "image": "fungus-zoom-back-1x.png",
+        "image_sha256": "d810f3851c8dd181559a80faf52c0150e66f6df78b9f8f219d44e7b216b92522"
+      }
+    },
+    "ooze-1x": {
+      "before": {
+        "tick": 48,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 48,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 4,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            52,
+            56,
+            68,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 2,
+          "phase": 2,
+          "target": 255
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 63,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              64,
+              64,
+              72,
+              72
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              56,
+              88,
+              64
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "77": 28,
+          "78": 28
+        },
+        "oam": 13,
+        "peak_scanline": 4,
+        "image": "ooze-before-1x.png",
+        "image_sha256": "c13d9b6ac37366be28c3df963e82c23958a1e22dc30f89cee02415604a25620b"
+      },
+      "windup": {
+        "tick": 50,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 50,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 2,
+          "pieces": 4,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            52,
+            56,
+            68,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 8,
+          "phase": 3,
+          "target": 245
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 61,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              64,
+              64,
+              72,
+              72
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              56,
+              88,
+              64
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "81": 28,
+          "82": 28
+        },
+        "oam": 13,
+        "peak_scanline": 4,
+        "image": "ooze-windup-1x.png",
+        "image_sha256": "4e99a1511a854437f10692d8cf6c36e01cf74be63bceb77cc9526fd06d0a6032"
+      },
+      "after": {
+        "tick": 58,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 58,
+          "generation": 1,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 4,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            52,
+            56,
+            68,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 7,
+          "phase": 2,
+          "target": 254
+        },
+        "victim": {
+          "x": 10,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 53,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              64,
+              88,
+              72
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              56,
+              88,
+              64
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "77": 28,
+          "78": 28
+        },
+        "oam": 11,
+        "peak_scanline": 4,
+        "image": "ooze-after-1x.png",
+        "image_sha256": "12c13997972cda4624b7bacd3045e37bba16aeee1c2c0703d38a6a544ae81e81"
+      },
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          242,
+          "a"
+        ],
+        [
+          271,
+          "a"
+        ],
+        [
+          937,
+          "a"
+        ],
+        [
+          958,
+          "up"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          1000,
+          "down"
+        ],
+        [
+          1021,
+          "a"
+        ],
+        [
+          1042,
+          "a"
+        ],
+        [
+          1063,
+          "a"
+        ],
+        [
+          1131,
+          "a"
+        ],
+        [
+          1156,
+          "a"
+        ],
+        [
+          1174,
+          "a"
+        ],
+        [
+          1206,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "down"
+        ],
+        [
+          1265,
+          "down"
+        ],
+        [
+          1273,
+          "a"
+        ],
+        [
+          1342,
+          "left"
+        ],
+        [
+          1347,
+          "down"
+        ],
+        [
+          1352,
+          "down"
+        ],
+        [
+          1359,
+          "down"
+        ],
+        [
+          1364,
+          "down"
+        ]
+      ],
+      "fixture": [
+        [
+          7,
+          8,
+          7,
+          19,
+          3,
+          2,
+          255
+        ],
+        [
+          8,
+          8,
+          5,
+          9,
+          64,
+          1,
+          2
+        ],
+        [
+          10,
+          7,
+          4,
+          4,
+          64,
+          1,
+          2
+        ]
+      ]
+    },
+    "ooze-3x": {
+      "before": {
+        "tick": 48,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 48,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 7,
+          "facing": "right",
+          "narrow": true,
+          "box": [
+            28,
+            48,
+            44,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 2,
+          "phase": 2,
+          "target": 255
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 63,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              52,
+              56,
+              68,
+              80
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              100,
+              32,
+              116,
+              56
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "58": 263
+        },
+        "oam": 21,
+        "peak_scanline": 6,
+        "image": "ooze-before-3x.png",
+        "image_sha256": "c8ce0fc0de2f66fe3dbab73f495c95bb67621fdc0a96b12e96acb469e5cfbef6"
+      },
+      "windup": {
+        "tick": 50,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 50,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 2,
+          "pieces": 8,
+          "facing": "right",
+          "narrow": true,
+          "box": [
+            28,
+            48,
+            44,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 8,
+          "phase": 3,
+          "target": 245
+        },
+        "victim": {
+          "x": 8,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 61,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              52,
+              56,
+              68,
+              80
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              100,
+              32,
+              116,
+              56
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "58": 282
+        },
+        "oam": 22,
+        "peak_scanline": 6,
+        "image": "ooze-windup-3x.png",
+        "image_sha256": "3de2642c8d8bbbf07d3f975edc994ed99ca75bd4456a549cf8b6e05fd2e48808"
+      },
+      "after": {
+        "tick": 58,
+        "view": {
+          "scale": 3,
+          "x": 144,
+          "y": 136,
+          "scx": 144,
+          "scy": 136,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 58,
+          "generation": 2,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 7,
+          "facing": "right",
+          "narrow": true,
+          "box": [
+            28,
+            48,
+            44,
+            80
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 7,
+          "phase": 2,
+          "target": 254
+        },
+        "victim": {
+          "x": 10,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 53,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              100,
+              56,
+              116,
+              80
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 5,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              100,
+              32,
+              116,
+              56
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "58": 263
+        },
+        "oam": 21,
+        "peak_scanline": 6,
+        "image": "ooze-after-3x.png",
+        "image_sha256": "4e884e3b89bbe1ffa3e313950d00267033a395da5c5d05773be14bdf9b60b8e0"
+      },
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          242,
+          "a"
+        ],
+        [
+          271,
+          "a"
+        ],
+        [
+          937,
+          "a"
+        ],
+        [
+          958,
+          "up"
+        ],
+        [
+          979,
+          "a"
+        ],
+        [
+          1000,
+          "down"
+        ],
+        [
+          1021,
+          "a"
+        ],
+        [
+          1042,
+          "a"
+        ],
+        [
+          1063,
+          "a"
+        ],
+        [
+          1131,
+          "a"
+        ],
+        [
+          1156,
+          "a"
+        ],
+        [
+          1174,
+          "a"
+        ],
+        [
+          1206,
+          "b"
+        ],
+        [
+          1233,
+          "a"
+        ],
+        [
+          1257,
+          "down"
+        ],
+        [
+          1265,
+          "down"
+        ],
+        [
+          1273,
+          "a"
+        ],
+        [
+          1342,
+          "left"
+        ],
+        [
+          1347,
+          "down"
+        ],
+        [
+          1352,
+          "down"
+        ],
+        [
+          1359,
+          "down"
+        ],
+        [
+          1364,
+          "down"
+        ],
+        [
+          1369,
+          "select"
+        ],
+        [
+          1381,
+          "down"
+        ],
+        [
+          1386,
+          "down"
+        ],
+        [
+          1391,
+          "down"
+        ],
+        [
+          1396,
+          "down"
+        ],
+        [
+          1403,
+          "down"
+        ],
+        [
+          1410,
+          "down"
+        ],
+        [
+          1417,
+          "down"
+        ],
+        [
+          1425,
+          "a"
+        ],
+        [
+          1647,
+          "select"
+        ],
+        [
+          1658,
+          "down"
+        ],
+        [
+          1663,
+          "down"
+        ],
+        [
+          1668,
+          "down"
+        ],
+        [
+          1673,
+          "down"
+        ],
+        [
+          1679,
+          "down"
+        ],
+        [
+          1685,
+          "down"
+        ],
+        [
+          1691,
+          "down"
+        ],
+        [
+          1698,
+          "a"
+        ]
+      ],
+      "fixture": [
+        [
+          7,
+          8,
+          7,
+          19,
+          3,
+          2,
+          255
+        ],
+        [
+          8,
+          8,
+          5,
+          9,
+          64,
+          1,
+          2
+        ],
+        [
+          10,
+          7,
+          4,
+          4,
+          64,
+          1,
+          2
+        ]
+      ],
+      "zoom_back": {
+        "tick": 58,
+        "view": {
+          "scale": 1,
+          "x": 0,
+          "y": 0,
+          "scx": 0,
+          "scy": 0,
+          "reticle": [
+            9,
+            8
+          ],
+          "hud": 128,
+          "panel": 0,
+          "tick": 58,
+          "generation": 3,
+          "fallback_reason": 0
+        },
+        "body": {
+          "pose": 1,
+          "pieces": 4,
+          "facing": "right",
+          "narrow": false,
+          "box": [
+            52,
+            56,
+            68,
+            72
+          ]
+        },
+        "enemy": {
+          "x": 7,
+          "y": 8,
+          "kind": 7,
+          "hp": 19,
+          "timer": 7,
+          "phase": 2,
+          "target": 254
+        },
+        "victim": {
+          "x": 10,
+          "y": 8,
+          "kind": 5,
+          "hp": 9,
+          "timer": 53,
+          "phase": 1,
+          "target": 2
+        },
+        "other_bodies": {
+          "5": {
+            "pose": 0,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              64,
+              88,
+              72
+            ]
+          },
+          "4": {
+            "pose": 1,
+            "pieces": 1,
+            "facing": "right",
+            "narrow": false,
+            "box": [
+              80,
+              56,
+              88,
+              64
+            ]
+          }
+        },
+        "carts": [
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          },
+          {
+            "x": 10,
+            "y": 64,
+            "load": 0,
+            "tier": 0,
+            "phase": 0,
+            "timer": 0,
+            "target": 0
+          }
+        ],
+        "reticle": [
+          9,
+          8
+        ],
+        "cell_actor_pixels": {
+          "77": 28,
+          "78": 28
+        },
+        "oam": 11,
+        "peak_scanline": 4,
+        "image": "ooze-zoom-back-1x.png",
+        "image_sha256": "12c13997972cda4624b7bacd3045e37bba16aeee1c2c0703d38a6a544ae81e81"
+      }
+    }
+  }
+}

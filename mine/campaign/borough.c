@@ -2,6 +2,10 @@
 #include "primer.h"
 #include "socket.h"
 #include "streets.h"
+#ifdef MINE_HOURS
+#include "hours/clock.h"
+#include "hours/standing.h"
+#endif
 
 static void ward(void)
 {
@@ -28,7 +32,7 @@ static void ward(void)
                 add(10,"  1 shift");
                 if (street_privilege(ST_COUNCIL)) add(10," Save $4");
             }
-            order(11,ACT_MERCY,w,"Spend 1 leverage  +"); num(11,R.votes[w]==4 ? 1 : 2);
+            timed_order(11,ACT_MERCY,w,"Spend 1 leverage  +"); num(11,R.votes[w]==4 ? 1 : 2);
             add(11,"   Held "); num(11,R.leverage);
         } else hint(10,"Full support");
         option(12,PG_NOTEBOOK,w,"Lend to "); add(12,families[R.dynasty[w]]);
@@ -56,7 +60,7 @@ static void mill(void)
         status_line(11);
         if (h->owned) {
             row(12,"Steward   "); add(12,person(h->officer));
-            order(13,ACT_AUTOMATE,w,h->autonomous ? "Stop standing order" :
+            timed_order(13,ACT_AUTOMATE,w,h->autonomous ? "Stop standing order" :
                 socket_quiet(w) ? "Order each shift    Free" : "Order each shift    $1");
             option(14,PG_POST,w+DISTRICT,"Appoint steward");
         } else {
@@ -77,10 +81,15 @@ static void mill(void)
     add(13," "); add(13,wares[good]); add(13,"   Held "); num(13,R.inventory[good]);
     if (U.mark && R.act_value) { add(13,"   +"); money(13,R.act_value); }
     if (R.research<campaign_need(good)) {
+#ifdef MINE_HOURS
+        option(14,PG_TECHNIQUE,good==SEAL ? HX_BINDING : HX_METALLURGY,
+            good==SEAL ? "Need Binding I" : "Need Metallurgy I");
+#else
         option(14,PG_LAB,0,"Need College    Rank "); num(14,campaign_need(good));
+#endif
     } else if (h->fault) option(14,PG_UPKEEP,w+DISTRICT,"Restore service");
     else {
-        order(14,ACT_MAKE,w,yield==2u ? "Make 2" : "Make one");
+        timed_order(14,ACT_MAKE,w,yield==2u ? "Make 2" : "Make one");
         if (!h->owned) add(14,"   $4");
         add(14,"    House "); money(14,R.cash);
     }
@@ -91,10 +100,59 @@ static void mill(void)
 
 static void council(void)
 {
+#ifdef MINE_HOURS
+    uint8_t city=R.where==CITY && !R.travelling;
+    art(I_CROWN,5,0);
+    headline(6,"THE COUNCIL");
+    if (U.tab) {
+        option(8,PG_MANUAL,HI_POST,"[i] City regent "); add(8,person(R.regent));
+        option(9,PG_POST,CITY_COUNCIL,"Appoint city regent");
+        option(10,PG_LOANS,0,"Debts & advances");
+        option(11,PG_LAB,0,"Go to College");
+        option(12,PG_PATHS,0,"Plan the ascent");
+        option(13,PG_FINANCE,0,"Seek financing");
+        option(14,PG_TITLES,0,"Read mine titles");
+        option(16,OP_TOWN,0,"Town map");
+        return;
+    }
+
+    uint8_t time=hours_time(ACT_STAND,0);
+    uint8_t shift_ends=HRS.quarter+time>=HOURS_QUARTERS_PER_SHIFT;
+    if (R.victory) {
+        gold(7,"You are Lord Provost.");
+        option(8,OP_ATLAS,PEAK,"Ascend Mount Orra");
+    } else {
+        uint8_t bond=campaign_surety();
+        if (city) review(7,ACT_STAND,0,"Stand for Lord Provost");
+        else option(7,OP_TOWN,0,"Visit Saint Orra to stand");
+        option(8,PG_MANUAL,HI_TITLES,"[i] Mine leases "); num(8,campaign_count(N_PITS));
+        add(8,"  Need 2");
+        option(9,PG_MANUAL,HI_VOTES,city ? "[i] Live votes " : "[i] Filed votes ");
+        num(9,campaign_count(city ? N_VOTES : N_KNOWN_VOTES)); add(9,"  Need 3");
+        option(10,PG_MANUAL,(uint8_t)(HI_GOOD_BASE+SEAL),"[i] " WARE_SEAL " held ");
+        num(10,R.inventory[SEAL]); add(10,"  Need 1");
+        option(11,PG_MANUAL,HI_SURETY,"[i] Surety by post "); money(11,bond);
+        option(12,PG_MANUAL,HI_CASH,"[i] House cash "); money(12,R.cash);
+        if (R.cash<bond) add(12,"  Short");
+        option(13,PG_MANUAL,HI_TIME,"[i] Time to sign ");
+        num(13,time); add(13,"/4");
+        add(13,shift_ends && !(R.crisis && R.clock==1u) ? "  Ends shift" : " shift");
+    }
+    if (!R.ending) {
+        if (!R.crisis) option(14,PG_MANUAL,HI_CRISIS,"[i] Signing wakes the Sleeper");
+        else if (R.clock==1u && shift_ends && !R.victory)
+            option(14,PG_MANUAL,HI_CRISIS,"[i] Signing ends last shift");
+        else {
+            option(14,PG_MANUAL,HI_CRISIS,"[i] Crisis time left "); num(14,R.clock);
+            add(14,R.clock==1u ? " shift" : " shifts");
+        }
+    }
+    option(16,PG_VOTES,0,"Compare ward support");
+#else
     art(I_CROWN,5,"THE COUNCIL");
     status_line(6);
     caption(7,"Mines ",campaign_count(N_PITS)); add(7,"/2  Votes "); num(7,campaign_count(N_VOTES));
-    add(7,"/3  Seal "); num(7,R.inventory[SEAL]);
+    add(7,"/3  " WARE_SEAL " "); num(7,R.inventory[SEAL]);
     row(8,"Regent   "); add(8,person(R.regent));
     if (R.victory) option(9,OP_ATLAS,PEAK,"Ascend Mount Orra");
     else review(9,ACT_STAND,0,"Stand for Lord Provost");
@@ -105,10 +163,65 @@ static void council(void)
     option(14,PG_PATHS,0,"Plan the ascent");
     option(15,PG_FINANCE,0,"Seek financing");
     option(16,OP_TOWN,0,"Town map");
+#endif
 }
 
 static void votes(void)
 {
+#ifdef MINE_HOURS
+    uint8_t city=R.where==CITY && !R.travelling;
+    headline(1,"THE FOUR VOTES");
+    if (U.tab==2u) {
+        gold(2,"Family notes");
+        for (uint8_t i=0;i<WARDS;++i) {
+            uint8_t y=4u+2u*i;
+            if (city) option(y,PG_NOTEBOOK,i,wards[i]);
+            else row(y,wards[i]);
+            add(y,"  "); add(y,families[R.dynasty[i]]);
+            option(y+1u,PG_MANUAL,HI_LOANS,R.maturity[i] ? "[i] Due " : "[i] No advance due");
+            if (R.maturity[i]) {
+                money(y+1u,R.claim[i]); add(y+1u," in "); num(y+1u,R.maturity[i]);
+                add(y+1u,R.maturity[i]==1u ? " shift" : " shifts");
+            }
+        }
+        option(15,PG_LETTERS,0,"Read dispatches");
+        option(16,OP_TOWN,0,"Town map");
+    } else if (U.tab) {
+        gold(2,city ? "Live guard and stewards" : "Last filed stewards");
+        for (uint8_t i=0;i<WARDS;++i) {
+            uint8_t y=3u+3u*i;
+            const Holding *h=&R.site[DISTRICT+i];
+            row(y,wards[i]);
+            if (!h->owned) option(y+1u,PG_MANUAL,HI_LEASE,"[i] Lease available");
+            else {
+                if (city) {
+                    option(y+1u,PG_MANUAL,HI_VOTE_GUARD,"[i] Guard "); num(y+1u,hours_ward_guard(i));
+                    if (R.city_data[i]) { add(y+1u,"  Frontage +"); num(y+1u,street_guard(i)); }
+                } else option(y+1u,PG_MANUAL,HI_VOTE_GUARD,"[i] Check guard in town");
+                option(y+2u,PG_MANUAL,HI_POST,"[i] Steward ");
+                add(y+2u,person(city ? h->officer : h->known.officer));
+            }
+        }
+        option(15,PG_MANUAL,HI_LEVERAGE,"[i] Leverage "); num(15,R.leverage);
+        option(16,PG_MANUAL,HI_HEAT,"[i] Heat "); num(16,R.heat);
+    } else {
+        gold(2,city ? "Live city register" : "Last filed ward reports");
+        for (uint8_t i=0;i<WARDS;++i) {
+            uint8_t y=4u+3u*i;
+            const Holding *h=&R.site[DISTRICT+i];
+            option(y,PG_SHEET,SHEET_WARD+i,wards[i]); add(y," sheet");
+            if (h->owned) {
+                uint8_t support=city ? R.votes[i] : h->known.sway;
+                uint8_t fault=city ? h->fault : h->known.fault;
+                option(y+1u,PG_MANUAL,HI_SUPPORT,"[i] Support "); num(y+1u,support);
+                add(y+1u,"/5  ");
+                add(y+1u,fault ? faults[fault] : support>=3u ? "Vote held" : "Needs 3");
+            } else option(y+1u,PG_MANUAL,HI_LEASE,"[i] Lease available");
+            if (city) option(y+2u,PG_WARD,i,h->owned ? "Manage support" : "View lease terms");
+        }
+        if (!city) option(16,OP_TOWN,0,"Visit Saint Orra");
+    }
+#else
     headline(0,"THE FOUR VOTES");
     row(1,"Lease a ward and hold it at");
     row(2,"3 support to win a vote.");
@@ -132,10 +245,22 @@ static void votes(void)
     option(14,PG_PRIMER,PR_LEVERAGE,"Leverage   "); num(14,R.leverage); add(14,"     Heat   "); num(14,R.heat);
     option(15,PG_LETTERS,0,"Read dispatches");
     option(16,OP_TOWN,0,"Town map");
+#endif
 }
 
 static void laboratory(void)
 {
+#ifdef MINE_HOURS
+    art(I_LAB,5,"ORRA COLLEGE");
+    status_line(6);
+    option(7,PG_SCIENCE,0,"House Patent Book");
+    option(8,PG_MANUAL,HI_RESEARCH,"[i] How research works");
+    gold(9,"Workshop licences");
+    option(10,PG_TECHNIQUE,HX_METALLURGY,"Coil    Metallurgy I");
+    add(10,R.research ? "   Held" : "   Needed");
+    option(11,PG_TECHNIQUE,HX_BINDING,"Seal    Binding I");
+    add(11,R.research==2u ? "   Held" : "   Needed");
+#else
     uint8_t cost=R.research ? 35 : 20;
     if (R.markets>R.research) cost-=6;
     if (R.insight) cost-=4;
@@ -149,6 +274,7 @@ static void laboratory(void)
         money(10,cost);
         if (R.insight) hint(11,"Includes $4 survey saving.");
     } else gold(10,"All recipes unlocked.");
+#endif
     option(12,PG_RECIPES,GLASS,"Recipe map & workshops");
     option(13,PG_MARKET,0,"Visit Exchange");
     option(14,PG_SHIFT,0,"Run the works");
@@ -162,9 +288,14 @@ static void recipes(void)
     /* The display lights exactly these materials on the same copper pipes.
      * Show quantities here so neither colour nor memorisation is needed. */
     art(I_PIPES,10,wares[g]);
-    caption(11,"Held   ",R.inventory[g]); add(11,"    Study "); num(11,R.research); add(11,"/2");
+    caption(11,"Held   ",R.inventory[g]);
+#ifdef MINE_HOURS
+    add(11,"    Licences "); num(11,R.research); add(11,"/2");
+#else
+    add(11,"    Study "); num(11,R.research); add(11,"/2");
+#endif
     if (g<RAW) {
-        static const char *const uses[]={"Glass and Coil","Glass and Tonic","Tonic"};
+        static const char *const uses[]={WARE_GLASS " and " WARE_COIL,WARE_GLASS " and " WARE_TONIC,WARE_TONIC};
         row(12,"Makes    "); add(12,uses[g]);
         row(13,"Source    ");
         for (uint8_t i=0;i<PITS;++i) if (R.mineral[i]==g) add(13,site(i));
@@ -178,7 +309,11 @@ static void recipes(void)
         }
         uint8_t w=g-GLASS;
         if (R.research<campaign_need(g)) {
+#ifdef MINE_HOURS
+            gold(14,g==SEAL ? "Needs Binding I" : "Needs Metallurgy I");
+#else
             gold(14,"Locked    College rank "); num(14,campaign_need(g));
+#endif
         } else if (R.site[DISTRICT+w].fault && R.where==CITY) gold(14,"Workshop closed");
         else if (R.site[DISTRICT+w].owned) {
             caption(14,"Yield   ",socket_output(w)); add(14,"    No guest fee");
@@ -201,7 +336,11 @@ static void market(void)
         add(y,"    Held "); num(y,R.inventory[i]);
     }
     option(14,PG_DEMAND,0,"Commission    "); add(14,wares[GLASS+R.deal]);
+#ifdef MINE_HOURS
+    option(15,PG_HOURS_MARKET,R.industry,"Prices and forecast");
+#else
     option(15,PG_SHIFT,0,"Run the works");
+#endif
     option(16,PG_ADDRESSES,0,"Street directory");
 }
 

@@ -7,14 +7,24 @@
 #ifdef MINE_HOUSE
 #include "house.h"
 #endif
+#ifdef MINE_HOURS
+#include "hours/workers.h"
+#include "hours/fuel.h"
+#include "hours/engineering.h"
+#endif
 
 #define DRILL_BUFFER 8u
 #define FUEL_PRICE 2u
 #define FUEL_TICKS 32u
 #define SURFACE_BOILER_POWER 8u
 #define GALLERY_BOILER_POWER 10u
+#ifdef MINE_HOURS
+#define WAGE_PRICE hours_field_pay
+#define WAGE_TICKS HOURS_CREW_PAY_TICKS
+#else
 #define WAGE_PRICE 4u
 #define WAGE_TICKS 96u
+#endif
 #define CREDIT_LIMIT 48u
 
 #define ASK_DRILL 2u
@@ -313,6 +323,9 @@ uint8_t sim_retire_drill(uint8_t x, uint8_t y)
     world_remove_drill(x, y);
     sim_freight_remove_drill(slot);
     sim_combat_remove_machine(slot);
+#ifdef MINE_HOURS
+    hours_crew_remove(slot);
+#endif
     last = --mine_sim.machine_count;
     for (; slot < last; ++slot) {
         mine_sim.machines[slot] = mine_sim.machines[slot + 1u];
@@ -442,15 +455,27 @@ static void fire_boilers(uint8_t surface, uint8_t essential)
 {
     uint8_t i;
     SimMachine *machine = mine_sim.machines;
+#ifdef MINE_HOURS
+    uint8_t use_bunker = house.condition == WORKING;
+    if (use_bunker && !mine_sim.steam_service) return;
+#endif
 
     for (i = 0; i != mine_sim.machine_count && mine_sim.power < mine_sim.demand; ++i, ++machine) {
         if (machine->kind != B_BOILER || !machine->hp ||
             (machine->y == WORLD_SURFACE_Y) != surface) continue;
         if (!machine->timer) {
-            uint8_t credit = essential && !mine_sim.power;
-            if (!credit && mine_sim.cash < FUEL_PRICE + SIM_CASH_RESERVE) continue;
-            if (!charge(FUEL_PRICE, &fuel_owed, &mine_sim.fuel_paid)) continue;
-            machine->timer = FUEL_TICKS;
+#ifdef MINE_HOURS
+            if (use_bunker) {
+                machine->timer = hours_fuel_ignite();
+                if (!machine->timer) continue;
+            } else
+#endif
+            {
+                uint8_t credit = essential && !mine_sim.power;
+                if (!credit && mine_sim.cash < FUEL_PRICE + SIM_CASH_RESERVE) continue;
+                if (!charge(FUEL_PRICE, &fuel_owed, &mine_sim.fuel_paid)) continue;
+                machine->timer = FUEL_TICKS;
+            }
         }
         --machine->timer;
         machine->powered = 1;
@@ -480,7 +505,13 @@ static void allocate_power(void)
     }
     machine = mine_sim.machines;
     for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
+#ifdef MINE_HOURS
+        uint8_t request = 0;
+        if (machine->kind == B_CRANE || (mine_sim.labour_service && hours_worker(i)))
+            request = machine_request(machine, crane);
+#else
         uint8_t request = machine_request(machine, crane);
+#endif
         requests[i] = request;
         if (request && !drill_floor && is_drill(machine->kind)) drill_floor = request;
         mine_sim.demand += request;
@@ -519,13 +550,26 @@ static void tick_drills(void)
     for (i = 0; i != mine_sim.machine_count; ++i, ++machine) {
         Terrain ore;
         if (!is_drill(machine->kind)) continue;
+#ifdef MINE_HOURS
+        if (machine->hp && !hours_worker(i)) {
+            machine->phase = MINE_DRILL_BLOCKED;
+            continue;
+        }
+#endif
         machine->phase = mine_fsm_next(MINE_FSM_DRILL, machine->phase, drill_event(machine));
         if (machine->phase != MINE_DRILL_RUNNING) continue;
         ore = machine->tier > 1u ? world_ore_kind(machine->x, machine->y) : TERRAIN_ORE1;
+#ifdef MINE_HOURS
+        rate = 18u;
+#else
         rate = mine_sim.tech & TECH_HEAVY_DRILL ? 14u : 18u;
+#endif
         if (ore == TERRAIN_ORE_FOXFIRE) rate += MINE_FOXFIRE_EXTRA_TICKS;
 #ifdef MINE_TRIAL
         if (trial_slow_field) rate += rate >> 1;
+#endif
+#ifdef MINE_HOURS
+        rate = hours_drill_ticks(rate);
 #endif
         if (++machine->timer < rate) continue;
         machine->timer = 0;
@@ -536,13 +580,20 @@ static void tick_drills(void)
         if (quantity > DRILL_BUFFER - machine->ore) quantity = DRILL_BUFFER - machine->ore;
         quantity = world_ore_take(machine->x, machine->y, quantity);
         machine->ore += quantity;
+#ifdef MINE_HOURS
+        if (!hours_fuel_is_coal(machine->x,machine->y))
+#endif
         mine_sim.extracted += quantity;
     }
 }
 
 static void tick_wages(void)
 {
+#ifdef MINE_HOURS
+    if (!mine_sim.labour_service) return;
+#else
     if (!crew_work) return;
+#endif
     if (payroll_timer) --payroll_timer;
     if (!payroll_timer && charge(WAGE_PRICE, &wages_owed, &mine_sim.wages_paid)) {
         payroll_timer = WAGE_TICKS;
@@ -578,6 +629,9 @@ void sim_init(uint16_t seed)
     install_machine(WORLD_START_CRANE_X, WORLD_SURFACE_Y, B_CRANE, 0);
     /* The preinstalled drill carries the standard base value without a cash debit. */
     install_machine(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y, B_DRILL, sim_build_cost(B_DRILL));
+#ifdef MINE_HOURS
+    hours_crew_bootstrap();
+#endif
     refresh_routes();
     sim_freight_init();
     sim_combat_init(seed);
@@ -589,6 +643,9 @@ void sim_tick_with_services(uint8_t steam_available, uint8_t freight_available,
     mine_sim.steam_service = steam_available;
     mine_sim.freight_service = freight_available;
     mine_sim.labour_service = labour_available && (payroll_timer || can_charge(WAGE_PRICE));
+#ifdef MINE_HOURS
+    if (!WAGE_PRICE) mine_sim.labour_service = 0;
+#endif
     ++mine_sim.tick;
 #define MINE_STAGE(function, description) function();
 #include "fsm.def"

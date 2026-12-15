@@ -1,5 +1,10 @@
 #include "campaign.h"
 #include <string.h>
+#ifdef MINE_HOURS
+#include "hours/leaders.h"
+#include "hours/risk.h"
+#include "hours/fuel.h"
+#endif
 
 /* A receipt, a physical cargo and its money travel together. Only the
  * report actually received by the House is public in a remote ledger. */
@@ -27,6 +32,11 @@ static uint16_t ore(uint8_t id)
         const SimMachine *m=&s->machines[i];
         if (m->kind!=B_DRILL && m->kind!=B_HEAVY_DRILL) continue;
         if (m->hp && m->connected) {
+#ifdef MINE_HOURS
+            /* The mine statement is a saleable ore reserve. A coal face
+             * heats this pit and never produces its named warehouse good. */
+            if (hours_coal(s->seed,m->x,m->y)) continue;
+#endif
             uint8_t amount=id==R.active ? world_terrain_cells[m->y+1u][m->x] :
                                           PIT(id).terrain[m->y+1u][m->x];
             if (amount<0x80u) count+=amount;
@@ -37,13 +47,22 @@ static uint16_t ore(uint8_t id)
 
 static void seal(uint8_t id,Ledger *l)
 {
+#ifdef MINE_HOURS
+    hours_mail_risk(id);
+#endif
     Holding *h=&R.site[id];
     l->tick=R.turn;
     if (id>=DISTRICT) l->sway=R.votes[id-DISTRICT];
     l->till=id<PITS ? engine(id)->cash : h->earned;
     l->stock=id<PITS ? ore(id) : h->spent;
     l->fault=h->fault;
+#ifdef MINE_HOURS
+    /* A successor may have reported for duty while the previous dispatch
+     * was in transit. The casualty and the signatory then differ. */
+    l->officer=h->last==EV_KILLED && h->charge==h->officer ? 0 : h->officer;
+#else
     l->officer=h->last==EV_KILLED ? 0 : h->officer;
+#endif
     l->strength=h->strength;
     l->incident=h->last;
     l->charge=h->charge;
@@ -65,6 +84,9 @@ static void seal(uint8_t id,Ledger *l)
 
 static void receive(uint8_t id,Ledger *l,uint16_t money)
 {
+#ifdef MINE_HOURS
+    hours_deliver_risk(id);
+#endif
     Holding *h=&R.site[id];
     if (l->incident) {
         campaign_record(l->incident,id,l->charge);
@@ -75,18 +97,25 @@ static void receive(uint8_t id,Ledger *l,uint16_t money)
             R.officer[lost-1u].dead=DEAD;
             if (R.regent==lost) R.regent=0;
             for (uint8_t i=0;i<TITLES;++i) {
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
                 if (i<PITS && R.trial_permit[i]==lost) R.trial_permit[i]=PERMIT_REVIEW;
 #endif
                 if (R.site[i].officer==lost) R.site[i].officer=0;
                 if (R.site[i].known.officer==lost) R.site[i].known.officer=0;
             }
+#ifdef MINE_HOURS
+            hours_leader_lost(lost-1u);
+            house.foreman=hours_is_shaw(R.site[0].officer);
+#else
             house.foreman=R.site[0].officer==1;
+#endif
         }
+#ifndef MINE_HOURS
         if (l->incident==EV_FIX && l->charge && l->officer) {
             Officer *o=&R.officer[l->officer-1u];
             if (o->victories<255) ++o->victories;
         }
+#endif
     }
     if (money) campaign_gain(money);
     if (l->cargo && h->product<GOODS) {
@@ -134,6 +163,9 @@ void campaign_dispatch(uint8_t id,uint8_t message,uint8_t charge) MINE_BANKED
 {
     Holding *h=&R.site[id];
     if (h->last==EV_KILLED || (message==EV_GUARD && h->last)) return;
+#ifdef MINE_HOURS
+    hours_clear_risk(id);
+#endif
     h->last=message;
     h->charge=charge;
 }
@@ -192,7 +224,11 @@ void campaign_accounts(uint8_t post) MINE_BANKED
             h->gross=gross;
             h->cost=cost;
             h->units=units>255 ? 255 : (uint8_t)units;
+#ifdef MINE_HOURS
+            R.extracted=campaign_total(R.extracted,units);
+#else
             R.extracted+=units;
+#endif
         }
     }
     R.field_sales=s->sold;
@@ -206,6 +242,10 @@ void campaign_tick(void) MINE_BANKED
     if (R.ready && R.looking && ++R.field_timer==FIELD_TICKS) {
         uint8_t awake=R.crisis;
         R.field_timer=0;
+#ifdef MINE_HOURS
+        hours_fuel_archive(R.active);
+        hours_crew_archive(R.active);
+#endif
         campaign_next();
         if (R.ending || (R.crisis && !awake)) {
             R.shown=2;

@@ -1,0 +1,204 @@
+#sourceReader {
+  width: min(92vw, 950px);
+  max-width: none;
+  max-height: min(90vh, 1080px);
+  max-height: min(90dvh, 1080px);
+  border: 1px solid #977449;
+  box-shadow: 0 22px 70px #100b18a6;
+}
+#sourceReader[open] {
+  display: flex;
+  flex-direction: column;
+}
+#sourceReader .sourceReaderToolbar {
+  flex: none;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 15px clamp(17px, 3vw, 35px);
+  border-bottom: 3px double #c09768;
+  background: var(--dark);
+  color: var(--paper);
+}
+#sourceReader .sourceReaderInfo {
+  min-width: 0;
+}
+#sourceReader .sourceReaderLabel {
+  color: var(--gold);
+  font: 600 19px/1.2 var(--serif);
+}
+#sourceReader .sourceReaderFile {
+  margin-top: 4px;
+  color: #eed3ae;
+  font: 500 11px/1.35 var(--mono);
+  overflow-wrap: anywhere;
+}
+#sourceReader .sourceReaderControls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+#sourceReader .sourceReaderControls button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #bd9769;
+  color: #fff5dc;
+  font-size: 13px;
+}
+#sourceReader .sourceReaderControls button:hover {
+  background: #57343a;
+}
+#sourceReader .sourceReaderControls button:focus-visible {
+  outline-color: var(--gold);
+}
+#sourceReader .sourceReaderViewport {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b29c7d transparent;
+  scroll-padding-block: 18px;
+}
+#sourceReader .sourceReaderDocument {
+  max-width: 80ch;
+  margin-inline: auto;
+  padding: clamp(21px, 3.7vw, 42px) clamp(17px, 4.1vw, 52px) 46px;
+  font-size: 15px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+#sourceReader .sourceReaderDocument > :first-child {
+  margin-top: 0;
+}
+#sourceReader .sourceReaderDocument > :last-child {
+  margin-bottom: 0;
+}
+#sourceReader .sourceReaderDocument h1 {
+  margin: 0 0 22px;
+  font-size: clamp(28px, 4.7vw, 47px);
+  text-wrap: pretty;
+}
+#sourceReader .sourceReaderDocument :is(h2, h3, h4, h5, h6) {
+  margin: 27px 0 9px;
+  font-family: var(--serif);
+  line-height: 1.2;
+}
+#sourceReader .sourceReaderDocument h2 {
+  font-size: clamp(22px, 3vw, 29px);
+}
+#sourceReader .sourceReaderDocument :is(p, ul, ol, blockquote, details, pre, .sourceReaderTable) {
+  margin-block: 0 14px;
+}
+#sourceReader .sourceReaderDocument :is(ul, ol) {
+  padding-inline-start: 1.55em;
+}
+#sourceReader .sourceReaderDocument li + li {
+  margin-top: 3px;
+}
+#sourceReader .sourceReaderMetadata {
+  padding: 11px 14px;
+  border-left: 2px solid #b29063;
+  background: var(--rail);
+  color: #533d3b;
+  font: 500 12px/1.7 var(--mono);
+  white-space: pre-line;
+}
+#sourceReader .sourceReaderReference {
+  color: #634d48;
+}
+#sourceReader .sourceReaderLink {
+  font-weight: 600;
+}
+#sourceReader .sourceReaderDocument code {
+  font: .88em/1.55 var(--mono);
+  color: #5b2933;
+}
+#sourceReader .sourceReaderDocument :not(pre) > code {
+  padding: 1px 3px;
+  background: var(--rail);
+}
+#sourceReader .sourceReaderDocument pre {
+  overflow-x: auto;
+  padding: 12px 15px;
+  border: 1px solid #d2be9d;
+  background: #f3e7ce;
+  font: 14px/1.5 var(--mono);
+}
+#sourceReader .sourceReaderDocument blockquote {
+  margin-inline: 0;
+  padding: 3px 14px;
+  border-left: 2px solid #b29063;
+}
+#sourceReader .sourceReaderDocument details {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+}
+#sourceReader .sourceReaderDocument details[open] summary {
+  margin-bottom: 8px;
+}
+#sourceReader .sourceReaderTable {
+  overflow-x: auto;
+  border: 1px solid #cfb991;
+}
+#sourceReader table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#sourceReader :is(th, td) {
+  min-width: 8ch;
+  padding: 9px 12px;
+  text-align: start;
+  vertical-align: top;
+}
+#sourceReader th {
+  background: #ecd9b3;
+  color: #432a2a;
+  font-weight: 650;
+}
+#sourceReader td {
+  border-top: 1px solid #dac9a8;
+}
+#sourceReader td + td,
+#sourceReader th + th {
+  border-left: 1px solid #dac9a8;
+}
+#sourceReader tr:nth-child(even) td {
+  background: #f4ebd6;
+}
+@media (max-width: 600px) {
+  #sourceReader {
+    width: calc(100vw - 18px);
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+  #sourceReader .sourceReaderToolbar {
+    padding: 11px 14px;
+  }
+  #sourceReader .sourceReaderControls {
+    gap: 7px;
+  }
+  #sourceReader .sourceReaderControls button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  #sourceReader .sourceReaderDocument {
+    padding-block: 23px 29px;
+  }
+  #sourceReader :is(th, td) {
+    padding: 8px;
+  }
+}
+@media (max-width: 435px) {
+  #sourceReader .sourceReaderToolbar {
+    align-items: flex-start;
+  }
+  #sourceReader .sourceReaderControls {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+  }
+  #sourceReader .sourceReaderControls button {
+    text-align: center;
+  }
+}

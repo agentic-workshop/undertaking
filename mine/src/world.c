@@ -2,6 +2,10 @@
 
 #include <string.h>
 
+#ifdef MINE_HOURS
+#include "hours/geology.h"
+#endif
+
 /* Linker-visible world state for read-only cartridge observations. */
 uint8_t world_terrain_cells[WORLD_H][WORLD_W];
 uint8_t world_shaft_depth;
@@ -108,6 +112,9 @@ PlacementReason world_tunnel_reason(uint8_t x, uint8_t y)
     if (!rock(world_terrain_cells[y - 1u][x])) {
         return P_SPACE;
     }
+#ifdef MINE_HOURS
+    if (y >= HOURS_FIRST_CAVERN_LEVEL - 1u) return hours_cut_reason(world_geology_seed, x, y);
+#endif
     return P_OK;
 }
 
@@ -159,6 +166,13 @@ void world_init(uint16_t seed)
 
 static Terrain decode_cell(uint8_t x, uint8_t y, uint8_t cell)
 {
+#ifdef MINE_HOURS
+    if ((cell == 0u || cell == WORLD_CELL_HEADROOM) && hours_rock_row(y)) {
+        Terrain feature = hours_rock(world_geology_seed, x, y);
+        if (cell == 0u && feature != TERRAIN_CAVERN) return feature;
+        if (cell == WORLD_CELL_HEADROOM && feature == TERRAIN_CAVERN) return feature;
+    }
+#endif
     if (cell == 0u) return TERRAIN_ROCK;
     if (cell < WORLD_CELL_FLOOR) return world_solid_terrain(x, y);
     if (cell == WORLD_CELL_SHAFT) return TERRAIN_SHAFT;
@@ -188,6 +202,9 @@ static void sink_shaft(void)
     for (y = previous + 1u; y <= world_shaft_depth; ++y) {
         world_terrain_cells[y][SHAFT_X] = WORLD_CELL_SHAFT;
     }
+#ifdef MINE_HOURS
+    hours_open_cavern(world_geology_seed, world_shaft_depth);
+#endif
     world_revise_rows(previous, world_shaft_depth + 1u);
 }
 

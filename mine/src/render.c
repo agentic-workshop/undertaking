@@ -25,6 +25,12 @@
 #ifdef MINE_HOUSE
 #include "house.h"
 #endif
+#ifdef MINE_HOURS
+#include "hours/fuel.h"
+#include "hours/giants.h"
+#include "hours/machinery.h"
+#include "hours/stone.h"
+#endif
 
 enum {
     TILE_PIXELS = 8,
@@ -259,6 +265,9 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
         tiles[x] = tile;
         attrs[x] = attr == ART_BG_PALETTE_COUNT ? mine_bg_default_palettes[tile] : attr;
     }
+#ifdef MINE_HOURS
+    hours_stone_row(y, tiles, attrs);
+#endif
 }
 
 void render_zoom_roles(uint8_t y, uint8_t lift_y, uint8_t *tiles, uint8_t *attrs) MINE_BANKED
@@ -294,16 +303,38 @@ static uint8_t draw_revision(uint8_t y)
            0u : world_row_revision(y);
 }
 
+#ifdef MINE_HOURS
+static void overview_plant(uint8_t y, const uint8_t **tiles, const uint8_t **attrs)
+{
+    if (*tiles != row_tiles) {
+        memcpy(row_tiles, *tiles, WORLD_W);
+        memcpy(row_attrs, *attrs, WORLD_W);
+        *tiles = row_tiles;
+        *attrs = row_attrs;
+    }
+    hours_machine_overview(y, row_tiles, row_attrs);
+}
+#endif
+
 static void draw_world(const PanelBounds *panel)
 {
     uint8_t y, slot, revision;
     uint8_t panel_top = ui.scroll + panel->y;
     uint8_t end = ui.scroll + UI_VIEW_ROWS;
+#ifdef MINE_HOURS
+    uint16_t plants = hours_machine_rows(ui.scroll);
+#endif
     if (end > WORLD_H) end = WORLD_H;
     for (y = ui.scroll; y < end; ++y) {
         slot = y & (RING_ROWS - 1u);
         revision = draw_revision(y);
+#ifdef MINE_HOURS
+        uint8_t plant = plants & 1u;
+        plants >>= 1u;
+        if (!plant && bg_world_rows[slot] == y && bg_revisions[slot] == revision) {
+#else
         if (bg_world_rows[slot] == y && bg_revisions[slot] == revision) {
+#endif
             continue;
         }
         const uint8_t *tiles = row_tiles, *attrs = row_attrs;
@@ -319,6 +350,9 @@ static void draw_world(const PanelBounds *panel)
         } else {
             fill_world_row(y, row_tiles, row_attrs);
         }
+#ifdef MINE_HOURS
+        if (plant) overview_plant(y, &tiles, &attrs);
+#endif
         if ((uint8_t)(y - panel_top) < panel->height) {
             uint8_t right = panel->x + panel->width;
             hal_bg_row(0, slot, panel->x, tiles, attrs);
@@ -524,6 +558,9 @@ static void restore_panel_rows(const PanelBounds *previous)
             } else {
                 fill_world_row(y, row_tiles, row_attrs);
             }
+#ifdef MINE_HOURS
+            overview_plant(y, &tiles, &attrs);
+#endif
             hal_panel_row(x, slot, previous->width, &tiles[x], &attrs[x]);
         }
     }
@@ -598,6 +635,7 @@ static void sprite(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr)
     hal_sprite(sprite_count++, (x + 1u) * TILE_PIXELS, (row + 2u) * TILE_PIXELS, tile, attr);
 }
 
+#ifndef MINE_HOURS
 static uint8_t threat_sprites(const SimState *sim, uint8_t animation)
 {
     uint8_t i, count = 0;
@@ -626,6 +664,7 @@ static uint8_t threat_sprites(const SimState *sim, uint8_t animation)
     }
     return count;
 }
+#endif
 
 static void freight_sprites(const SimState *sim)
 {
@@ -640,7 +679,13 @@ static void freight_sprites(const SimState *sim)
         tile = ART_S_LIFT_CARGO;
     }
     if (lift->y <= world_shaft_bottom()) {
+#ifdef MINE_HOURS
+        palette = lift->hp ? ART_O_BRASS : ART_O_CORAL;
+        if (lift->hp && lift->load && lift->tier == HH_COAL_TIER) palette = ART_O_SOOT;
+        sprite(SHAFT_X, lift->y, tile, palette);
+#else
         sprite(SHAFT_X, lift->y, tile, lift->hp ? ART_O_BRASS : ART_O_CORAL);
+#endif
     }
 
     for (i = 0; i < SIM_CART_COUNT; ++i) {
@@ -654,17 +699,29 @@ static void freight_sprites(const SimState *sim)
             tile = cart->tier > 1u ? ART_S_CART_LOAD_HIGH : ART_S_CART_LOAD_LOW;
         }
         palette = cart->tier > 1u ? ART_O_ICE : ART_O_BRASS;
+#ifdef MINE_HOURS
+        if (cart->load && cart->tier == HH_COAL_TIER) palette = ART_O_SOOT;
+        uint8_t building = world_building(cart->x, cart->y);
+        if (building != B_NONE && building != B_RAIL && building != B_FAST_CART)
+            palette |= BEHIND_TERRAIN;
+#endif
         sprite(cart->x, cart->y, tile, palette);
     }
 
     if (sim->crane_load) {
-        sprite(CRANE_HOOK_X, WORLD_SURFACE_Y, ART_S_CRANE_LOAD, ART_O_BRASS);
+        palette = ART_O_BRASS;
+#ifdef MINE_HOURS
+        if (world_building(CRANE_HOOK_X, WORLD_SURFACE_Y) != B_NONE)
+            palette |= BEHIND_TERRAIN;
+#endif
+        sprite(CRANE_HOOK_X, WORLD_SURFACE_Y, ART_S_CRANE_LOAD, palette);
     }
     if (sim->truck_away == MINE_TRUCK_DOCKED) {
         sprite(WORLD_TRUCK_X, WORLD_SURFACE_Y, ART_S_TRUCK, ART_O_BRASS);
     }
 }
 
+#ifndef MINE_HOURS
 static const uint8_t detail_drill_roles[2][MINE_DRILL_DISABLED + 1u] = {
     {
         [MINE_DRILL_IDLE] = ZOOM_OBJ_PLANT_DRILL_EXHAUSTED_OBJ,
@@ -739,6 +796,7 @@ static void machine_sprites(const SimState *sim, uint8_t animation)
         sprite(machine->x, machine->y, tile, machine->hp ? palette : ART_O_CORAL);
     }
 }
+#endif
 
 static void defence_effects(const SimState *sim, uint8_t animation)
 {
@@ -815,6 +873,41 @@ hide:
     hal_sprite(index, 0, 0, 0, 0);
 }
 
+#ifdef MINE_HOURS
+uint8_t hours_overview_stamp(int16_t x, int16_t y, const uint8_t *tiles,
+                             const uint8_t *attrs, uint8_t count) MINE_BANKED
+{
+    const PanelBounds *panel = &mine_panel_bounds[panel_phase];
+    uint8_t lines[UI_VIEW_ROWS], px[4] = {0}, py[4], shown = 0u;
+    if (count != 1u && count != 4u) return 0u;
+    memcpy(lines, sprite_lines, sizeof lines);
+    y -= (int16_t)(ui.scroll * TILE_PIXELS);
+    for (uint8_t i = 0; i < count; ++i) {
+        int16_t left = x + (i & 1u) * TILE_PIXELS;
+        int16_t top = y + (i >> 1u) * TILE_PIXELS;
+        if (left <= -8 || left >= (int16_t)(WORLD_W * 8u) || top <= -8 ||
+            top > (int16_t)((UI_VIEW_ROWS - 1u) * 8u)) continue;
+        if (panel->width && left < (panel->x + panel->width) * 8 &&
+            left + 8 > panel->x * 8 && top < (panel->y + panel->height) * 8 &&
+            top + 8 > panel->y * 8) return 0u;
+        uint8_t start = top < 0 ? 0u : (uint8_t)top >> 3u;
+        uint8_t end = (uint8_t)(top + 7) >> 3u;
+        if (lines[start] == SPRITES_PER_LINE || lines[end] == SPRITES_PER_LINE ||
+            sprite_count + shown == SPRITES) return 0u;
+        ++lines[start];
+        if (start != end) ++lines[end];
+        px[i] = (uint8_t)(left + 8);
+        py[i] = (uint8_t)(top + 16);
+        ++shown;
+    }
+    if (!shown) return 0u;
+    memcpy(sprite_lines, lines, sizeof lines);
+    for (uint8_t i = 0; i < count; ++i)
+        if (px[i]) hal_sprite(sprite_count++, px[i], py[i], tiles[i], attrs[i]);
+    return shown;
+}
+#endif
+
 static void draw_atmosphere(const SimState *sim)
 {
     SettlementDisc disc;
@@ -841,9 +934,14 @@ static uint8_t draw_sprites(const SimState *sim)
     memset(sprite_lines, 0, sizeof sprite_lines);
 
     sprite(ui.x, ui.y, ART_S_CURSOR, ART_O_ICE);
+#ifdef MINE_HOURS
+    freight_sprites(sim);
+    threats = hours_overview_objects(sim);
+#else
     threats = threat_sprites(sim, animation);
     freight_sprites(sim);
     machine_sprites(sim, animation);
+#endif
     defence_effects(sim, animation);
     smoke_sprites(sim);
     for (i = sprite_count; i < previous_sprites; ++i) hal_sprite(i, 0, 0, 0, 0);
@@ -852,12 +950,14 @@ static uint8_t draw_sprites(const SimState *sim)
     return threats;
 }
 
+#ifndef MINE_HOURS
 static void upload_foxfire(uint8_t glint)
 {
     uint8_t tile = glint ? ART_ORE_FOXFIRE_GLINT : ART_ORE_FOXFIRE;
     hal_panel_tiles(MINE_FOXFIRE_BG_TILE, 1u, &mine_bg_tiles[(uint16_t)tile * 16u]);
     foxfire_phase = glint;
 }
+#endif
 
 static void load_cable(void)
 {
@@ -918,13 +1018,23 @@ static void init_mine(uint8_t reset_hud)
 {
     uint8_t i;
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
+#ifdef MINE_HOURS
+    foxfire_phase = sim_state()->tick & 7u;
+    hours_stone_load(foxfire_phase);
+    hours_machine_load();
+#endif
     /* Detail stores its objects in bank 1 and starts its bank-1 terrain at
      * tile 160. Reuse the overview objects, panel, foxfire and cable on return. */
     if (reset_hud) {
         hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
+#ifndef MINE_HOURS
         upload_foxfire(0u);
+#endif
         load_cable();
         hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
+#ifdef MINE_HOURS
+        hours_overview_actor_load();
+#endif
         hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
     }
     hal_bg_palettes(ART_BG_PALETTE_COUNT, mine_bg_palettes);
@@ -997,14 +1107,21 @@ static void render_update(uint8_t redraw)
         return;
     }
     if (redraw) {
+#ifndef MINE_HOURS
         uint8_t glint = (sim->tick & 7u) == 1u;
+#endif
         prepared_lines = 0;
         prepare_landscape(sim, restarted);
         draw_world(prior_panel);
+#ifdef MINE_HOURS
+        hours_stone_animate(foxfire_phase, sim->tick & 7u);
+        foxfire_phase = sim->tick & 7u;
+#else
         if (ui.scroll + UI_VIEW_ROWS > WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET &&
             glint != foxfire_phase) {
             upload_foxfire(glint);
         }
+#endif
     }
     if (!menu_rows && !camera_changed) restore_panel_rows(prior_panel);
     if (panel_phase != previous || camera_changed) dirty_rows = 0xff;
@@ -1079,7 +1196,11 @@ static void render_detail(void)
     if (!reuse) {
         request.lift_y = sim->lift.y;
         request.settlement = settlement_stage_for(sim);
+#ifdef MINE_HOURS
+        request.foxfire = sim->tick & 7u;
+#else
         request.foxfire = (sim->tick & 7u) == 1u;
+#endif
         request.night = ((uint8_t)sim->tick >> 6u) == 2u;
         art_seed = sim->seed;
 #ifdef MINE_CAMPAIGN

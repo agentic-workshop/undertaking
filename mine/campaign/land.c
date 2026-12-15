@@ -3,6 +3,10 @@
 #include "country.h"
 #include "reach.h"
 #include "rail.h"
+#ifdef MINE_HOURS
+#include "hours/leaders.h"
+#include "hours/condition.h"
+#endif
 
 static void charter(uint8_t y,uint8_t p)
 {
@@ -13,7 +17,11 @@ static void charter(uint8_t y,uint8_t p)
         else { add(y,"    Lease "); money(y,campaign_price(p)); }
     } else if (p==CITY) row(y,"Market, workshops & council");
     else if (p==CHAPEL) row(y,"A refuge for broken oaths");
+#ifdef MINE_HOURS
+    else if (p==PEAK) row(y,R.victory ? "Survey House and summit" : "Survey House open. Peak shut.");
+#else
     else if (p==PEAK) row(y,R.crisis ? "It can hear you." : "The old road is barred.");
+#endif
     else country_label(y,U.page==PG_RIDE ? U.ref : R.focus);
 }
 
@@ -95,16 +103,30 @@ static void mine(void)
     art(I_PIT,5,site(id));
     status_line(6);
     pit_stock(7,h);
-    gold(8,faults[h->fault]); add(8,"    "); add(8,person(h->officer));
+#ifdef MINE_HOURS
+    uint8_t station=NONE;
+    gold(8,rig_caption(hours_rig_check(id,&station)));
+#else
+    gold(8,faults[h->fault]);
+#endif
+    add(8,"    "); add(8,person(h->officer));
     option(9,PG_WORKS,id,"Mine works    Pit till "); money(9,mine_sim.cash);
     order(10,ACT_WAIT,1,"Run one shift");
     option(11,OP_ENTER,0,"Take command");
     option(12,PG_UPKEEP,id,"Service & patrols");
+#ifdef MINE_HOURS
+    option(13,PG_CREWS,id,"Hands, rigs and coal");
+#else
     option(13,PG_POST,id,"Appoint a steward");
+#endif
     option(14,PG_REPORT,id,"Pit statement");
     if (U.has_bill && id==R.active) pit_receipt(14,h,1);
     option(15,PG_WORLD,0,"Regional map");
+#ifdef MINE_HOURS
+    option(16,PG_SHEET,SHEET_SITE+id,"Mine sheet");
+#else
     option(16,OP_DESK,0,"House desk");
+#endif
     footer("B Mine    Sel House    Start Save");
 }
 
@@ -116,7 +138,9 @@ static void works(void)
     row(7,"Pit   "); money(7,mine_sim.cash);
     add(7,"   Arrears   "); money(7,mine_sim.debt);
     hint(8,"The crew keep at least $24.");
-#ifdef MINE_TRIAL
+#ifdef MINE_HOURS
+    option(9,PG_PLANS,id,"Survey and work orders");
+#elif defined(MINE_TRIAL)
     if (TRIAL_ON(T_STEWARD) && id<PITS) {
         uint8_t permit=R.trial_permit[id];
         if (permit==PERMIT_DONE) hint(9,"East permit completed");
@@ -134,16 +158,74 @@ static void works(void)
         else review(9,ACT_WARRANT,id,"Survey East permit   $23");
     }
 #endif
-    order(10,ACT_WITHDRAW,id,"Draw surplus    "); money(10,sim_investment_cash());
-    order(11,ACT_DEPOSIT,id,"Send to pit    $24");
+    timed_order(10,ACT_WITHDRAW,id,"Draw surplus    "); money(10,sim_investment_cash());
+    timed_order(11,ACT_DEPOSIT,id,"Send to pit    $24");
+#ifdef MINE_HOURS
+    option(12,PG_CREWS,id,"Crew and fuel");
+#else
     if (campaign_east_drill()) hint(12,"East drill installed");
     else review(12,ACT_LOCAL_BUILD,id,"East gallery    $23");
+#endif
     option(13,PG_UPKEEP,id,"Service & patrols");
     if (!id) option(14,PG_NOTE,0,"Opening agreement");
     option(15,PG_SHIFT,0,"Run the works");
     option(16,OP_ENTER,0,"Take command");
 }
 
+#ifdef MINE_HOURS
+static void care(void)
+{
+    uint8_t id=U.ref;
+    const Holding *h=&R.site[id];
+    art(id<PITS ? I_CAVE : I_RAIL,5,0);
+    headline(6,site(id));
+    if (U.tab) {
+        option(7,PG_MANUAL,HI_GRADE,"[i] Holding grade "); num(7,h->rank);
+        add(7,"/3");
+        option(8,PG_MANUAL,HI_PATROL,"[i] Patrols left "); num(8,h->patrol);
+        option(9,PG_MANUAL,HI_CASH,"[i] House cash "); money(9,R.cash);
+        option(10,PG_RISK,id,"Compare risks and cover");
+        if (h->rank<3u) {
+            option(11,PG_MANUAL,HI_GRADE,"[i] Next grade "); money(11,campaign_cost(id));
+            review(12,ACT_UPGRADE,id,"Review investment");
+        } else hint(12,"At full grade.");
+        if (!h->patrol) {
+            option(13,PG_MANUAL,HI_PATROL,"[i] Two patrols   $12");
+            review(14,ACT_GUARD,id,"Review patrol order");
+        } else hint(14,"Patrols on duty.");
+        option(15,PG_SECURITY,id,"Fit permanent works");
+        option(16,PG_SHEET,SHEET_SITE+id,"Holding sheet");
+        return;
+    }
+    uint8_t station=NONE;
+    uint8_t state=id<PITS ? hours_rig_check(id,&station) : h->fault;
+    option(7,PG_MANUAL,HI_REPAIR,"[i] Condition ");
+    add(7,rig_caption(state));
+    if (h->fault && h->fault!=DRY) {
+        option(8,PG_MANUAL,HI_HAZARD,"[i] Severity "); num(8,h->strength);
+        option(9,PG_MANUAL,HI_BILL,"[i] Service bill ");
+        money(9,id<PITS && h->fault==STRIKE ? mine_sim.debt : campaign_bill(id));
+        review(10,ACT_REPAIR,id,"Review repair bill");
+        if (id<PITS && h->fault==STRIKE && mine_sim.debt) {
+            review(11,ACT_RELIEVE,id,"Settle and add $24");
+        }
+    } else {
+        if (state==HP_BROKEN) option(9,OP_ENTER,station+1u,"Take command to repair");
+        else if (state==HP_CUT) option(9,OP_ENTER,station+1u,"Reconnect the rig");
+        else if (state==HP_VACANT) option(9,PG_CREWS,id,"Post a hand to a rig");
+        else if (state==HP_COLD) option(9,PG_SUPPLY,id,"Replenish the bunker");
+        else if (state>=HP_NO_RIG) option(9,PG_WORKS,id,"Open new ground");
+        else hint(9,"No repairs due.");
+        option(10,PG_SHEET,SHEET_SITE+id,"Inspect the holding");
+    }
+    option(12,PG_MANUAL,HI_AUTHORITY,"[i] Repair authority ");
+    num(12,h->officer ? hours_leader_filed(h->officer-1u,id) : 0);
+    option(13,PG_POST,id,"Steward   "); add(13,person(h->officer));
+    option(14,PG_RISK,id,"Risks and protection");
+    option(15,PG_SHIFT,0,"Run the works");
+    option(16,PG_REPORT,id,"Latest ledger");
+}
+#else
 static void care(void)
 {
     uint8_t id=U.ref;
@@ -172,6 +254,7 @@ static void care(void)
     option(15,PG_SHIFT,0,"Run the works");
     option(16,PG_REPORT,id,"Latest ledger");
 }
+#endif
 
 static void land(void)
 {
@@ -225,7 +308,7 @@ static void note(void)
     }
     if (R.where!=HOME_PIT) option(13,OP_ATLAS,HOME_PIT,"Visit first pit");
     else if (l->balance && house.loan!=TITHES) {
-        order(13,ACT_RETIRE,0,"Settle now   "); money(13,l->balance);
+        timed_order(13,ACT_RETIRE,0,"Settle now   "); money(13,l->balance);
     } else hint(13,l->balance ? "Payable in kind" : "Paid in full");
     status_line(15);
     option(16,OP_BACK,0,"File this note");

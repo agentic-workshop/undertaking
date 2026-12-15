@@ -9,6 +9,9 @@
 #include "controls.h"
 #include "hal.h"
 #include "game.h"
+#ifdef MINE_HOURS
+#include "hours/field.h"
+#endif
 #ifdef MINE_BANKED_ROM
 #include <gb/gb.h>
 #include "codex/reader/reader.h"
@@ -16,14 +19,26 @@
 #include <string.h>
 
 #ifdef MINE_BANKED_ROM
+#ifdef MINE_HOURS
+__at (0xd540) Album album;
+#else
 __at (0xd400) Album album;
+#endif
 #else
 Album album;
 #endif
+#ifdef MINE_HOURS
+typedef char AlbumFits[sizeof(Album)<=0x500u ? 1 : -1];
+typedef char HoursOrdersFit[OP_REVIEW+ACT_RETIRE_STAFF<=255 ? 1 : -1];
+#include "hours/navigation.inc"
+#else
 typedef char AlbumFits[sizeof(Album)<=0x640u ? 1 : -1];
+#endif
 
-/* Only the open card is materialised. The return stack is three bytes
- * per visit and retains the selected row even across a confirmation. */
+enum { BOOKMARKS=sizeof U.back/sizeof U.back[0] };
+
+/* Only the open card is materialised. Back restores the selected row
+ * and reading position even across a confirmation. */
 static void jump(uint8_t page,uint8_t ref)
 {
     U.mark=U.has_bill=0;
@@ -35,6 +50,9 @@ static void jump(uint8_t page,uint8_t ref)
     }
     U.cursor=U.leaf=0;
     U.leaves=1;
+#ifdef MINE_HOURS
+    U.tab=0;
+#endif
 }
 
 static void back(void);
@@ -43,10 +61,14 @@ static void push(uint8_t page,uint8_t ref)
 {
     /* A lead replaces its receipt or refusal. Bookmark the original
      * selection so B returns to the order that opened it. */
-    if ((U.page==PG_NEWS || U.page==PG_BAD || U.page==PG_CONFIRM) && U.depth) back();
+    if ((U.page==PG_NEWS || U.page==PG_BAD || U.page==PG_CONFIRM) && U.depth
+#ifdef MINE_HOURS
+        && page!=PG_MANUAL
+#endif
+        ) back();
     if (U.page==page && U.ref==ref) return;
-    if (U.depth==16) {
-        memmove(U.back,U.back+1,15u*sizeof(Bookmark));
+    if (U.depth==BOOKMARKS) {
+        memmove(U.back,U.back+1,(BOOKMARKS-1u)*sizeof(Bookmark));
         --U.depth;
     }
     Bookmark *b=U.back+U.depth++;
@@ -60,12 +82,18 @@ static void push(uint8_t page,uint8_t ref)
      * so the upper nibble is available for the leaf of a ledger. */
     b->cursor=U.page==PG_WORLD ? R.focus : U.page==PG_TOWN ? U.city :
               (U.leaf<<4)|U.cursor;
+#ifdef MINE_HOURS
+    b->tab=U.tab;
+#endif
     jump(page,ref);
 }
 
 static void root(uint8_t page,uint8_t ref)
 {
     U.depth=0;
+#ifdef MINE_HOURS
+    U.flags=0;
+#endif
     jump(page,ref);
 }
 
@@ -80,11 +108,23 @@ static void here(void)
     else root(PG_LAND,p);
 }
 
+#ifdef MINE_HOURS
+static uint8_t desk_is_open(void)
+{
+    return U.page==PG_CABINET || U.page==PG_DESK;
+}
+#else
+#define desk_is_open() (U.page==PG_DESK)
+#endif
+
 static void back(void)
 {
     if (U.depth) {
         const Bookmark *b=&U.back[--U.depth];
         jump(b->page,b->ref);
+#ifdef MINE_HOURS
+        U.tab=b->tab;
+#endif
         if (U.page==PG_WORLD || U.page==PG_TOWN) {
             U.ref=0;
             U.overlay=b->ref>>7;
@@ -99,9 +139,16 @@ static void back(void)
         push(PG_ORIGIN,0);
     } else if (U.page==PG_END || U.page==PG_CLASH) {
         return;
+#ifdef MINE_HOURS
+    } else if (U.flags) {
+        campaign_detail(U.flags-1u);
+#endif
     } else if (U.page==PG_MINE) {
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        ui_find_lift();
+#endif
         campaign_detail(R.where);
-    } else if (U.page==PG_WORLD || U.page==PG_DESK || U.page==PG_INTRO ||
+    } else if (U.page==PG_WORLD || desk_is_open() || U.page==PG_INTRO ||
                U.page==PG_WOKE) here();
     else {
         R.focus=R.home;
@@ -109,6 +156,7 @@ static void back(void)
     }
 }
 
+#ifndef MINE_HOURS
 /* Page counts depend only on public information. An intervening shift
  * can change the number of letters, or make a previous order disappear. */
 static uint8_t page_count(void)
@@ -122,16 +170,28 @@ static uint8_t page_count(void)
     default: return 1;
     }
 }
+#endif
 
 void page_build(void) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    uint8_t expanded=hours_expanded_card();
+    hours_scroll_begin(expanded);
+#else
     U.leaves=page_count();
     if (U.leaf>=U.leaves) U.leaf=U.cursor=0;
+#endif
     U.choices=U.art=U.start=0;
     memset(U.style,0,sizeof U.style);
     for (uint8_t i=0;i<18;++i) U.line[i][0]=0;
     strcpy(U.line[17],"A Choose    B Back    Sel House");
     U.style[17]=2;
+#ifdef MINE_HOURS
+    if (expanded) hours_build_card();
+    else {
+        uint8_t leaf=U.leaf;
+        U.leaf=hours_legacy_index();
+#endif
     switch (U.page) {
     case PG_WORLD: case PG_RIDE: case PG_WILD: case PG_LAND:
     case PG_MINE: case PG_WORKS: case PG_UPKEEP: case PG_NOTE:
@@ -174,6 +234,13 @@ void page_build(void) MINE_BANKED
         break;
     default: page_desk(); break;
     }
+#ifdef MINE_HOURS
+        U.leaf=leaf;
+    }
+    hours_scroll_finish(expanded);
+    if (U.cursor==HOURS_LAST && U.choices) U.cursor=U.choices-1u;
+    if (U.cursor>=U.choices) U.cursor=0;
+#else
     if (U.cursor>=U.choices) U.cursor=0;
     if (U.leaves>1) {
         strcpy(U.line[17],"L/R  1/2    A Pick    B Back");
@@ -182,6 +249,7 @@ void page_build(void) MINE_BANKED
         U.line[17][7]='0'+U.leaves;
         U.style[17]=2;
     }
+#endif
 }
 
 static void fail(uint8_t why)
@@ -209,15 +277,44 @@ static void apply(uint8_t code,uint8_t arg)
             U.arg=R.inventory[R.site[R.where].product];
         }
     }
-    uint8_t before=code==ACT_MAKE ? R.inventory[GLASS+arg] :
+    uint8_t before=code==ACT_MAKE ?
+#ifdef MINE_HOURS
+        socket_output(arg) :
+#else
+        R.inventory[GLASS+arg] :
+#endif
         (code==ACT_CANVASS || code==ACT_SPONSOR) && arg<WARDS ? R.votes[arg] : 0;
+#ifdef MINE_HOURS
+    uint8_t closing=R.crisis && R.clock==1u && hours_closing_order(code);
+    uint16_t opening=R.cash;
+    uint16_t detail=closing ? hours_closing_detail(code,arg) : 0;
+#endif
     uint8_t result=campaign_act(code,arg);
     if (result!=OKAY) {
         fail(result);
         return;
     }
-    if (R.ending) { root(PG_END,0); page_beep(5); return; }
+    if (R.ending) {
+#ifdef MINE_HOURS
+        if (closing && R.ending==DEVOURED) {
+            root(PG_NEWS,code);
+            U.arg=arg;
+            U.mark=1;
+            U.open_cash=opening;
+            U.draft=detail;
+        } else
+#endif
+        root(PG_END,0);
+        page_beep(5);
+        return;
+    }
     page_beep(3);
+#ifdef MINE_HOURS
+    if (hours_order_card(code)) {
+        U.arg=arg;
+        push(PG_NEWS,code);
+    } else
+#endif
     switch (code) {
     case ACT_TRAVEL:
         if (R.where==CITY) U.city=street_address(4);
@@ -254,13 +351,21 @@ static void apply(uint8_t code,uint8_t arg)
         if (U.page==PG_WARD) U.mark=0;
         break;
     case ACT_MAKE:
+#ifdef MINE_HOURS
+        /* A closing shift can deliver or consume this ware after the
+         * batch. Report this mould's yield, independent of mail. */
+        U.mark=before;
+#else
         U.mark=R.inventory[GLASS+arg]-before;
+#endif
         U.tint=0;
         break;
     case ACT_BUY:
         if (arg<PITS) here();
         break;
+#ifndef MINE_HOURS
     case ACT_ASSIGN: back(); break;
+#endif
     case ACT_STAND: root(PG_WOKE,0); break;
     case ACT_RITE: root(PG_CLASH,0); break;
     case ACT_ADVANCE: jump(PG_CLASH,0); break;
@@ -281,6 +386,15 @@ static void apply(uint8_t code,uint8_t arg)
 static void select_item(uint8_t op,uint8_t ref)
 {
     if (op<PG_TOTAL) {
+#ifdef MINE_HOURS
+        /* Local hearings at Mount Orra share the register with city gaols.
+         * Resolve the arrival tab only on entry. Back restores its own tab. */
+        if (op==PG_APPEAL && U.page==PG_MOUNT && ref==NONE) {
+            push(op,ref);
+            U.tab=1;
+            return;
+        }
+#endif
         if (op==PG_LETTERS) R.unread=R.letters=0;
         if (op==PG_ORIGIN) U.intro=R.tutor[0];
         uint8_t recover=op==PG_WARD && (U.page==PG_BLOCK || U.page==PG_PRECINCT) &&
@@ -328,8 +442,20 @@ static void select_item(uint8_t op,uint8_t ref)
         U.anchor=ref;
         R.focus=reach_hex(ref);
         break;
-    case OP_ENTER: campaign_detail(R.where); break;
-    case OP_DESK: root(PG_DESK,0); break;
+    case OP_ENTER:
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        if (ref && R.active==R.where) ui_find_station(ref-1u);
+        else ui_find_lift();
+#endif
+        campaign_detail(R.where);
+        break;
+    case OP_DESK:
+#ifdef MINE_HOURS
+        push(PG_DESK,0);
+#else
+        root(PG_DESK,0);
+#endif
+        break;
     case OP_HERE: here(); break;
     case OP_ATLAS:
         push(PG_WORLD,0);
@@ -357,7 +483,7 @@ static void select_item(uint8_t op,uint8_t ref)
         else {
             U.city=street_address(4);
             U.wake=R.crisis;
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
             if (trial_imported()) {
                 root(PG_TERMS,TERMS_IMPORT);
                 U.mark=T_ALL;
@@ -370,7 +496,7 @@ static void select_item(uint8_t op,uint8_t ref)
         }
         break;
     case OP_LEAVE: push(PG_ORIGIN,0); U.intro=ref; break;
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     case OP_NEW:
         push(PG_TERMS,ref==1 ? TERMS_REPLAY : TERMS_NEW);
         U.mark=ref==1 ? R.trial_rules : T_ALL;
@@ -503,8 +629,23 @@ void page_key(uint8_t key) MINE_BANKED
 {
     uint8_t map=U.page==PG_WORLD || U.page==PG_TOWN || U.page==PG_RECIPES;
     U.ready=0;
+#ifdef MINE_HOURS
+    if (hours_closing_open()) {
+        if (key==UI_A || key==UI_B) {
+            root(PG_END,0);
+            U.first=1;
+            page_beep(2);
+        }
+        return;
+    }
+    if ((key&UI_A) && (U.page==PG_ORIGIN || U.page==PG_RESTART || U.page==PG_CONFIRM ||
+                      U.page==PG_HOURS_REVIEW || (U.page==PG_LINK && !U.tab))) {
+        if (key&UI_B) key=UI_B;
+        else if (key!=UI_A) return;
+    }
+#endif
     if (U.page==PG_ORIGIN) { survey_key(key); return; }
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
     if (U.page==PG_CLAUSE) {
         if (key&(UI_B|UI_LEFT) || key==UI_A) {
             uint8_t terms=U.ref&T_ALL;
@@ -544,8 +685,23 @@ void page_key(uint8_t key) MINE_BANKED
     if (U.page==PG_GOOD && (U.mark || U.cursor<2u)) {
         /* Signing is always its own press, including on a D-pad repeat. */
         if ((key&UI_A) && key!=UI_A && !(key&UI_B)) return;
+#ifdef MINE_HOURS
+        if (U.mark || key==UI_A) {
+#else
         if (U.mark || key==UI_A || key==UI_LEFT || key==UI_RIGHT) {
+#endif
             exchange_key(key);
+#ifdef MINE_HOURS
+            /* Show the settled lot before handing over to the reckoning. */
+            if (!U.mark && R.ending) {
+                root(PG_END,0);
+                U.first=1;
+            } else if (!U.mark && R.crisis && !U.wake) {
+                U.wake=1;
+                push(PG_WOKE,0);
+                U.first=1;
+            }
+#endif
             return;
         }
     }
@@ -588,14 +744,18 @@ void page_key(uint8_t key) MINE_BANKED
         else if (key&UI_A) {
             if (map) select_map();
             else if (U.choices) select_item(U.opcode[U.cursor],U.param[U.cursor]);
-        } else if (R.ready && !R.ending && !R.route && U.page!=PG_CONFIRM) {
+        } else if (R.ready && !R.ending && !R.route && U.page!=PG_CONFIRM
+#ifdef MINE_HOURS
+                   && U.page!=PG_HOURS_REVIEW
+#endif
+                   ) {
             /* A receipt is ephemeral. A later order can change all three
              * result fields, so never leave one on the return stack. */
             if (U.page==PG_NEWS || U.page==PG_FREIGHT) back();
             if (key&UI_START) {
                 if (U.page==PG_GUIDE) back();
                 else push(PG_GUIDE,0);
-            } else if (U.page==PG_DESK) back();
+            } else if (desk_is_open()) back();
             else push(PG_DESK,0);
         }
         U.first=1;
@@ -605,7 +765,11 @@ void page_key(uint8_t key) MINE_BANKED
         else U.city=steer(U.city,1,key);
         U.first=2;
         page_beep(0);
-    } else if (U.leaves>1 && (key&(UI_LEFT|UI_RIGHT))) {
+    }
+#ifdef MINE_HOURS
+    else if (hours_scroll_key(key)) page_beep(0);
+#else
+    else if (U.leaves>1 && (key&(UI_LEFT|UI_RIGHT))) {
         if (key&UI_LEFT) U.leaf=U.leaf ? U.leaf-1u : U.leaves-1u;
         else U.leaf=U.leaf+1u<U.leaves ? U.leaf+1u : 0;
         U.mark=U.cursor=0;
@@ -616,6 +780,7 @@ void page_key(uint8_t key) MINE_BANKED
         else U.cursor=U.cursor ? U.cursor-1u : U.choices-1u;
         page_beep(0);
     }
+#endif
 }
 
 void campaign_play(void) MINE_BANKED
@@ -626,13 +791,25 @@ void campaign_play(void) MINE_BANKED
     U.anchor=NONE;
     U.wake=R.crisis;
     draw_lots();
+#ifdef MINE_HOURS
+    uint8_t ref=0, excursion=hours_field_route(&ref);
+#endif
     if (!R.ready) root(campaign_slot() ? PG_RESUME : PG_ORIGIN,0);
     else if (R.ending) root(PG_END,0);
     else if (R.shown==2) { R.shown=1; root(PG_WOKE,0); }
+#ifdef MINE_HOURS
+    else if (excursion!=PG_NONE && R.where<PITS && R.site[R.where].owned) {
+        root(excursion,ref);
+        U.flags=R.where+1u;
+    }
+#endif
     else if (!R.shown) { R.shown=1; root(PG_INTRO,0); }
     else here();
     if (house.return_page==H_CAMPAIGN && !R.ending) {
         house.return_page=H_FIELD;
+#ifdef MINE_HOURS
+        if (!U.flags)
+#endif
         push(PG_GUIDE,0);
     }
     U.first=1;

@@ -1,4 +1,11 @@
 #include "sim_internal.h"
+#ifdef MINE_HOURS
+#include "house.h"
+#include "hours/engineering.h"
+#endif
+#ifdef MINE_HOURS
+#include "hours/fuel.h"
+#endif
 
 #define BASE_CART_TICKS 4u
 #define BASE_LIFT_TICKS 2u
@@ -85,6 +92,7 @@ static uint8_t drill_dock(const SimMachine *machine)
     return machine->x < SHAFT_X ? machine->x + 1u : machine->x - 1u;
 }
 
+#ifndef MINE_HOURS
 static uint8_t cart_move_ticks(const SimCart *cart)
 {
     const SimMachine *drill;
@@ -99,6 +107,69 @@ static uint8_t cart_move_ticks(const SimCart *cart)
     }
     return BASE_CART_TICKS - 1u;
 }
+#endif
+
+#ifdef MINE_HOURS
+enum {
+    CART_EDGE_LENGTH = 40, CART_EDGE_CLOCK = 0x80, CART_FAST_EDGE = 0x40,
+    CART_EDGE_CREDIT = 0x3f, CART_BRAKE = 0x20, CART_BRAKE_TICKS = 0x1f,
+    CART_LOADING_TICKS = 7, CART_LOADING_CREDIT_SHIFT = 3
+};
+
+void hours_freight_pause(SimCart *cart, uint8_t ticks) MINE_BANKED
+{
+    if (!ticks || (cart->phase != MINE_FREIGHT_OUTBOUND &&
+                   cart->phase != MINE_FREIGHT_RETURNING)) return;
+    if (ticks > CART_BRAKE_TICKS) ticks = CART_BRAKE_TICKS;
+    if ((cart->timer & (CART_EDGE_CLOCK | CART_BRAKE)) != CART_BRAKE ||
+        (cart->timer & CART_BRAKE_TICKS) < ticks) {
+        cart->timer = CART_BRAKE | ticks;
+    }
+}
+
+static void cart_start_edge(SimCart *cart, uint8_t destination, uint8_t credit)
+{
+    if (house.condition == WORKING) {
+        uint8_t rail_x = cart->x;
+        if (destination != SHAFT_X) move_one(&rail_x, destination);
+        /* Both directions use the rail at the edge's end away from the shaft. */
+        cart->timer = CART_EDGE_CLOCK | credit;
+        if (world_rail_kind(rail_x, cart->y) == B_FAST_CART) cart->timer |= CART_FAST_EDGE;
+        return;
+    }
+    cart->timer = BASE_CART_TICKS;
+}
+
+static uint8_t cart_wait(SimCart *cart, uint8_t destination, uint8_t *credit)
+{
+    uint8_t timer = cart->timer;
+    if (cart->phase == MINE_FREIGHT_LOADING) {
+        /* Keep the partial edge across loading, so it counts on the return trip. */
+        if (timer & CART_LOADING_TICKS) --cart->timer;
+        *credit = timer >> CART_LOADING_CREDIT_SHIFT;
+        return cart->timer & CART_LOADING_TICKS;
+    }
+    if (cart->phase == MINE_FREIGHT_OUTBOUND || cart->phase == MINE_FREIGHT_RETURNING) {
+        if (timer & CART_EDGE_CLOCK) {
+            uint8_t speed = 10u + hours_field_level(HX_HAULAGE);
+            if (timer & CART_FAST_EDGE) speed <<= 1u;
+            *credit = (timer & CART_EDGE_CREDIT) + speed;
+            if (*credit < CART_EDGE_LENGTH) {
+                cart->timer = (timer & (CART_EDGE_CLOCK | CART_FAST_EDGE)) | *credit;
+                return 1;
+            }
+            *credit -= CART_EDGE_LENGTH;
+            return 0;
+        }
+        if (timer & CART_BRAKE) {
+            if (--cart->timer == CART_BRAKE) cart_start_edge(cart, destination, 0);
+            return 1;
+        }
+        /* A cart from an older journal finishes its current edge at the old pace. */
+    }
+    return wait_ticks(&cart->timer);
+}
+#endif
 
 static uint8_t available_row(uint8_t row, const uint8_t *occupied, uint8_t count)
 {
@@ -128,8 +199,13 @@ static void dispatch_carts(const uint8_t *idle, uint8_t idle_count,
             cart->y = machine->y;
             occupied[occupied_count++] = cart->y;
             cart->target = target;
+#ifdef MINE_HOURS
+            freight_event(&cart->phase, MINE_FREIGHT_DISPATCH);
+            cart_start_edge(cart, drill_dock(machine), 0);
+#else
             cart->timer = cart_move_ticks(cart);
             freight_event(&cart->phase, MINE_FREIGHT_DISPATCH);
+#endif
 
             /* A dispatched machine goes to the back so waiting drills get the next opening. */
             for (next = index + 1u; next != mine_sim.machine_count; ++next) {
@@ -145,16 +221,34 @@ static void dispatch_carts(const uint8_t *idle, uint8_t idle_count,
 static void cart_tick(SimCart *cart)
 {
     SimMachine *drill;
+#ifdef MINE_HOURS
+    uint8_t credit = 0;
+    uint8_t destination = SHAFT_X;
+    if (cart->phase == MINE_FREIGHT_OUTBOUND) destination = drill_dock(&mine_sim.machines[cart->target]);
+    if (cart_wait(cart, destination, &credit)) return;
+#else
     if (wait_ticks(&cart->timer)) return;
+#endif
 
     switch (cart->phase) {
     case MINE_FREIGHT_OUTBOUND:
+#ifdef MINE_HOURS
+        if (move_one(&cart->x, destination)) {
+#else
         drill = &mine_sim.machines[cart->target];
         if (move_one(&cart->x, drill_dock(drill))) {
+#endif
             freight_event(&cart->phase, MINE_FREIGHT_ARRIVE);
             cart->timer = CART_LOAD_TICKS;
+#ifdef MINE_HOURS
+            cart->timer |= credit << CART_LOADING_CREDIT_SHIFT;
+#endif
         } else {
+#ifdef MINE_HOURS
+            cart_start_edge(cart, destination, credit);
+#else
             cart->timer = cart_move_ticks(cart);
+#endif
         }
         break;
     case MINE_FREIGHT_LOADING:
@@ -162,16 +256,26 @@ static void cart_tick(SimCart *cart)
         cart->load = drill->ore;
         if (cart->load > SIM_CART_CAPACITY) cart->load = SIM_CART_CAPACITY;
         drill->ore -= cart->load;
+#ifdef MINE_HOURS
+        cart->tier = hours_fuel_is_coal(drill->x, drill->y) ? HH_COAL_TIER : drill->tier;
+        freight_event(&cart->phase, MINE_FREIGHT_LOAD);
+        cart_start_edge(cart, SHAFT_X, credit);
+#else
         cart->tier = drill->tier;
         cart->timer = cart_move_ticks(cart);
         freight_event(&cart->phase, MINE_FREIGHT_LOAD);
+#endif
         break;
     case MINE_FREIGHT_RETURNING:
         if (move_one(&cart->x, SHAFT_X)) {
             freight_event(&cart->phase, MINE_FREIGHT_ARRIVE);
             cart->timer = CART_UNLOAD_TICKS;
         } else {
+#ifdef MINE_HOURS
+            cart_start_edge(cart, SHAFT_X, credit);
+#else
             cart->timer = cart_move_ticks(cart);
+#endif
         }
         break;
     default:
@@ -196,6 +300,9 @@ uint8_t sim_freight_wants_lift(void) MINE_BANKED
 
 uint8_t sim_freight_wants_crane(void) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    if (mine_sim.lift.load && mine_sim.lift.tier == HH_COAL_TIER) return mine_sim.crane_load != 0;
+#endif
     return mine_sim.crane_load != 0 || mine_sim.lift.phase == MINE_FREIGHT_UNLOADING;
 }
 
@@ -249,6 +356,13 @@ static void lift_pick_up(SimLift *lift)
 
 static void lift_drop_off(SimLift *lift)
 {
+#ifdef MINE_HOURS
+    if (lift->load && lift->tier == HH_COAL_TIER) {
+        lift->load -= hours_fuel_unload(lift->load);
+        if (!lift->load) freight_event(&lift->phase, MINE_FREIGHT_UNLOAD);
+        return;
+    }
+#endif
     if (!(mine_sim.powered & SIM_POWER_CRANE)) return;
     if (mine_sim.crane_load != 0 && mine_sim.crane_tier != lift->tier) return;
     if (lift->load > CRANE_BUFFER - mine_sim.crane_load) return;

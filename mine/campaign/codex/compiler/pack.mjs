@@ -11,7 +11,7 @@ import {footer} from '../pages/layout.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const read = name => readFileSync(join(root,name));
-const banks=[5,9,12,13,14,17];
+const sharedBanks=[5,9,12,13,14,17];
 const plates=Object.keys(specimens);
 const art=Object.fromEntries(read('campaign/album.h').toString().split('enum Illus {')[1]
     .split('}')[0].trim().split(/,\s*/).map((name,i)=>[name.slice(2),i]));
@@ -70,14 +70,20 @@ function section(k,part) {
     lookup:2*offsets.length,stream_sha256:sha(Buffer.from(stream)),c_sha256:sha(c)}};
 }
 
-export async function edition(trial) {
+export async function edition(flag) {
   const source=await articles();
-  if (!trial) return {source,inputs:[]};
+  if (!flag) return {source,inputs:[],catalogue:undefined};
   const {trialArticles,inputs}=await import('../../trial/codex.mjs');
-  return {source:trialArticles(source,read('campaign/trial.h').toString()),inputs};
+  const trial=trialArticles(source,read('campaign/trial.h').toString());
+  if (flag==='--trial') return {source:trial,inputs,catalogue:undefined};
+  if (flag==='--hours') {
+    const {hoursArticles,hoursShelves,hoursInputs}=await import('../../hours/codex.mjs');
+    return {source:hoursArticles(trial),inputs:[...inputs,...hoursInputs],catalogue:hoursShelves};
+  }
+  throw new Error('Unknown Codex edition: '+flag);
 }
 
-export function emit(records,dest,extraInputs=[]) {
+export function emit(records,dest,extraInputs=[],hours=false) {
   mkdirSync(dest,{recursive:true});
   const write=(name,content)=>writeFileSync(join(dest,name),content);
   const pages=[],extra=[],start=[0];
@@ -93,6 +99,7 @@ export function emit(records,dest,extraInputs=[]) {
   if (pages.length>65535) throw new Error('too many leaves');
   // Balance by actual byte size while keeping each group contiguous. An
   // entry may straddle two banks but an individual page may never do so.
+  const banks=hours ? [...sharedBanks,124] : sharedBanks;
   let left=pages.reduce((total,p)=>total+p.data.length+2,0),first=0;
   const summary=[],dispatch=[];
   for (const [i,k] of banks.entries()) {
@@ -168,8 +175,10 @@ export function emit(records,dest,extraInputs=[]) {
 }
 
 if (process.argv[1]===fileURLToPath(import.meta.url)) {
-  const {source,inputs}=await edition(process.argv[3]==='--trial');
-  const m=emit(link(source),process.argv[2],inputs);
+  const flag=process.argv[3];
+  const {source,inputs,catalogue}=await edition(flag);
+  const hours=flag==='--hours';
+  const m=emit(link(source,catalogue,undefined,hours),process.argv[2],inputs,hours);
   console.log('Codex',m.records.length,'records,',m.leaves,'leaves and',m.variants,
       'alternates in',m.banks.reduce((sum,b)=>sum+b.text_and_metadata+b.lookup,0),'bytes');
 }

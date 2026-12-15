@@ -348,7 +348,7 @@ static void terms(uint8_t offer)
     switch (offer) {
     case SELL: hint(13,"   +$26    Heat +3"); break;
     case BORE: case WIRE:
-        hint(13,offer==BORE ? "   +$22" : "   +1 Coil");
+        hint(13,offer==BORE ? "   +$22" : "   +1 " WARE_COIL);
         add(13,R.crisis ? "    Clock -2 more" : "    Tremors +12");
         break;
     case BRIBE: hint(13,"   $10 for 1 leverage"); break;
@@ -358,7 +358,7 @@ static void terms(uint8_t offer)
         } else hint(13,"   Needs a city loan");
         break;
     case WATCH: hint(13,"   $8 for 2 first pit patrols"); break;
-    case TONIC_CASE: hint(13,"   $5 for 1 Tonic"); break;
+    case TONIC_CASE: hint(13,"   $5 for 1 " WARE_TONIC); break;
     case STILL:
         hint(13,R.crisis ? "   $7 for 3 shifts on clock" : "   $7   Calm up to 18 tremors");
         break;
@@ -407,8 +407,8 @@ static void outcome(const Trail *t,uint8_t receipt)
         switch (t->here->offer) {
         case WRITE_OFF: row(10,"City debt   "); money(10,R.debt); break;
         case WATCH: caption(10,"First pit patrols   ",R.site[HOME_PIT].patrol); break;
-        case TONIC_CASE: caption(10,"Tonic held   ",R.inventory[TONIC]); break;
-        case WIRE: caption(10,"Coils held   ",R.inventory[COIL]); break;
+        case TONIC_CASE: caption(10,WARE_TONIC " held   ",R.inventory[TONIC]); break;
+        case WIRE: caption(10,WARE_COIL "s held   ",R.inventory[COIL]); break;
         default: caption(10,"Tremors   ",R.agitation); break;
         }
     }

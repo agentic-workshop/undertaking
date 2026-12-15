@@ -1,6 +1,9 @@
 #include "campaign.h"
 #include "reach.h"
 #include "rail.h"
+#ifdef MINE_HOURS
+#include "hours/talents.h"
+#endif
 #include <string.h>
 
 /* Odd rows are half a hex to the right. A place has an address on the
@@ -86,7 +89,8 @@ void campaign_start(uint16_t seed) MINE_BANKED
         R.site[DISTRICT+i].product=GLASS+i;
     }
     uint8_t start=campaign_random(12);
-    for (uint8_t i=0;i<STAFF;++i) {
+    /* Consume the six original offers before the first market draw. */
+    for (uint8_t i=0;i<6u;++i) {
         Officer *o=&R.officer[i];
         o->name=i ? 1u+(start+i*5u)%12u : 0u;
         o->trade=i ? (i+R.special)%3u : 0u;
@@ -94,6 +98,9 @@ void campaign_start(uint16_t seed) MINE_BANKED
         o->cost=i ? o->grade*4u+campaign_random(5) : H_FEE;
     }
     for (uint8_t i=0;i<GOODS;++i) R.supply[i]=i<RAW ? 4u+campaign_random(4) : 0;
+#ifdef MINE_HOURS
+    hours_init(0);
+#endif
     campaign_market();
 }
 
@@ -215,7 +222,11 @@ uint8_t campaign_price(uint8_t id) MINE_BANKED
 
 uint8_t campaign_cost(uint8_t id) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    return 12u+R.site[id].rank*8u-(hours_office(HO_PURSE)!=0);
+#else
     return 12u+R.site[id].rank*8u;
+#endif
 }
 
 uint8_t campaign_bill(uint8_t id) MINE_BANKED
@@ -223,14 +234,24 @@ uint8_t campaign_bill(uint8_t id) MINE_BANKED
     Holding *h=&R.site[id];
     if (h->fault==DRY) return 23;
     if (!h->fault) return 0;
+#ifdef MINE_HOURS
+    uint8_t bill=h->strength*2u+3u;
+    uint8_t discount=hours_level(HX_ACCOUNTING)+hours_office_talent(HO_PURSE,HS_WAGE_BOOK);
+    return bill>discount ? bill-discount : 1u;
+#else
     return h->strength*2u+3u;
+#endif
 }
 
 uint8_t campaign_ability(uint8_t i,uint8_t id) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    return hours_leader_bonus(i,id);
+#else
     const Officer *o=&R.officer[i];
     uint8_t area=id<PITS ? 0 : id<DISTRICT ? 1 : 2;
     return o->grade+(o->trade==area)+(o->victories>=4u);
+#endif
 }
 
 uint8_t campaign_grade(uint8_t id) MINE_BANKED

@@ -1,5 +1,14 @@
 #include "campaign.h"
 #include "streets.h"
+#ifdef MINE_HOURS
+#include "hours/standing.h"
+
+static void credit_standing(int8_t delta,uint8_t cause)
+{
+    if (R.creditor==1u) hours_repute_for(HF_BANK,delta,cause);
+    else if (R.creditor==2u) hours_repute_for(HF_CLUB,delta,cause);
+}
+#endif
 
 static void collect(void)
 {
@@ -14,6 +23,9 @@ static void collect(void)
             if (R.votes[i] && (best==NONE || R.votes[i]>R.votes[best])) best=i;
         if (best!=NONE) {
             R.votes[best]=0;
+#ifdef MINE_HOURS
+            hours_repute_for(best,-8,HF_CAUSE_NOTE);
+#endif
             R.debt=R.creditor=0;
             campaign_record(EV_FAVOUR,best,0);
             return;
@@ -25,6 +37,9 @@ static void collect(void)
             if (R.debt<=250u) R.debt+=5u;
             if (R.heat<18u) ++R.heat;
             R.deadline=3;
+#ifdef MINE_HOURS
+            credit_standing(-5,HF_CAUSE_NOTE);
+#endif
             campaign_record(EV_BREACH,R.creditor,R.debt);
         }
         return;
@@ -32,6 +47,9 @@ static void collect(void)
     R.debt-=amount;
     campaign_pay(amount);
     if (!R.debt) {
+#ifdef MINE_HOURS
+        credit_standing(6,HF_CAUSE_NOTE);
+#endif
         campaign_record(EV_REPAID,R.creditor,0);
         R.creditor=0;
     }
@@ -43,14 +61,23 @@ static void intrigue(void)
     uint8_t ward=campaign_random(WARDS);
     for (uint8_t i=0;i<WARDS && !R.votes[ward];++i) ward=(ward+1u)&3u;
     if (!R.votes[ward]) return;
+#ifndef MINE_HOURS
     Holding *h=&R.site[DISTRICT+ward];
+#endif
     uint8_t severity=2u+campaign_random(4)+(R.heat>=4u);
+#ifdef MINE_HOURS
+    uint8_t guard=hours_ward_guard(ward);
+#else
     uint8_t guard=campaign_grade(DISTRICT+ward)+street_guard(ward);
     if (R.where==CITY && !R.travelling) guard+=3;
     else if (R.regent && !R.officer[R.regent-1u].dead) guard+=campaign_ability(R.regent-1u,CITY_COUNCIL);
     if (h->patrol) ++guard;
+#endif
     if (guard<severity) {
         --R.votes[ward];
+#ifdef MINE_HOURS
+        hours_repute_for(ward,-3,HF_CAUSE_INTRIGUE);
+#endif
         campaign_dispatch(DISTRICT+ward,EV_LOST,1);
     } else campaign_dispatch(DISTRICT+ward,EV_GUARD,0);
 }
@@ -65,6 +92,10 @@ static void customs(void)
         uint16_t bill=R.heat*3u+20u*(R.strikes-1u);
         if (bill>255u-R.fine) bill=255u-R.fine;
         R.fine+=bill;
+#ifdef MINE_HOURS
+        hours_repute_for(HF_BANK,-8,HF_CAUSE_AUDIT);
+        hours_repute_for(HF_CLUB,-4,HF_CAUSE_AUDIT);
+#endif
         campaign_record(EV_WRIT,CITY,bill);
     }
     if (R.fine) {
@@ -77,6 +108,9 @@ static void customs(void)
 
 void campaign_politics(void) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    hours_audience_bell();
+#endif
     collect();
     customs();
     for (uint8_t i=0;i<WARDS;++i) {
@@ -84,6 +118,9 @@ void campaign_politics(void) MINE_BANKED
             R.loan_terms|=1u<<i;
             campaign_gain(R.claim[i]);
             if (R.leverage<99) ++R.leverage;
+#ifdef MINE_HOURS
+            hours_repute_for(i,2,HF_CAUSE_NOTE);
+#endif
             campaign_record(EV_REPAID,DISTRICT+i,R.claim[i]);
             R.claim[i]=0;
         }
@@ -111,6 +148,9 @@ uint8_t campaign_finance(uint8_t code,uint8_t arg) MINE_BANKED
         if (!campaign_enough(R.debt)) return SHORT_CASH;
         R.act_cost=R.debt;
         campaign_pay(R.debt);
+#ifdef MINE_HOURS
+        credit_standing(6,HF_CAUSE_NOTE);
+#endif
         campaign_record(EV_REPAID,R.creditor,R.debt);
         R.creditor=R.deadline=R.debt=0;
         return OKAY;
@@ -118,8 +158,18 @@ uint8_t campaign_finance(uint8_t code,uint8_t arg) MINE_BANKED
     if (code==ACT_CONTRACT) {
         uint8_t good=GLASS+R.deal;
         if (!R.inventory[good]) return NEED_GOODS;
+#ifdef MINE_HOURS
+        uint8_t stamp=hours_commission_stamp();
+        if (R.loan_terms&stamp) return ALREADY;
+        uint8_t reward=hours_commission_quote();
+        if (reward>65535u-R.cash) return FULL;
+        R.loan_terms|=stamp;
+        R.act_value=reward;
+        --R.inventory[good];
+#else
         --R.inventory[good];
         R.act_value=R.price[good]+12u;
+#endif
         campaign_gain(R.act_value);
         if (R.leverage<99u) ++R.leverage;
         R.deal=(R.deal+1u+campaign_random(3))&3u;

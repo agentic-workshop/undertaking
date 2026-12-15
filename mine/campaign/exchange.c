@@ -1,10 +1,13 @@
 #include "type.h"
 #include "primer.h"
 #include "streets.h"
+#ifdef MINE_HOURS
+#include "hours/clock.h"
+#include "hours/market.h"
+#endif
 
-/* The normal order page keeps A for one unit. Left or Right on those
- * rows opens a quote in the same book slot. No pointers or new fields
- * in the journal. The high bit marks a signed lot, zero units a refusal. */
+/* A quote opens in the same book slot. The Hours list uses A to enter.
+ * The high bit marks a signed lot, zero units a refusal. */
 enum { RECEIPT = 0x80u };
 
 static void returned(uint8_t good,uint8_t buy)
@@ -56,6 +59,27 @@ static void ticket(void)
     if (!n) { returned(i,buy); return; }
     uint8_t unit;
     uint16_t total;
+#ifdef MINE_HOURS
+    uint8_t last, held;
+    uint16_t cash;
+    if (signed_lot) {
+        unit=U.has_bill;
+        last=U.result;
+        total=U.draft;
+        held=U.arg;
+        cash=U.open_cash;
+    } else {
+        HoursLot lot;
+        hours_lot_quote(U.code,i,n,&lot);
+        unit=lot.first;
+        last=lot.last;
+        total=lot.total;
+        held=R.inventory[i];
+        cash=R.cash;
+    }
+    uint8_t next=buy ? held+n : held-n;
+    uint16_t after=buy ? cash-total : cash+total;
+#else
 #ifdef MINE_TRIAL
     uint8_t depth=!buy && TRIAL_ON(T_MARKET),last=0;
     if (depth) {
@@ -78,9 +102,18 @@ static void ticket(void)
         next=buy ? held+n : held-n;
         after=buy ? cash-total : cash+total;
     }
+#endif
     art(I_DOCK,5,signed_lot ? (buy ? "BOUGHT   " : "SOLD   ") :
                              (buy ? "BUY   " : "SELL   "));
     add(5,wares[i]);
+#ifdef MINE_HOURS
+    row(6,"First   "); money(6,unit);
+    add(6,"   Last   "); money(6,last);
+    if (signed_lot) hint(13,"Purse at signature.");
+    else if (HRS.quarter+HOURS_LOT_QUARTERS>=HOURS_QUARTERS_PER_SHIFT)
+        gold(13,R.crisis && R.clock<=1u ? "1/4 ends the last shift!" : "1/4 closes this shift.");
+    else { hint(13,"Time   1/4     Used   "); num(13,HRS.quarter); add(13,"/4"); }
+#else
 #ifdef MINE_TRIAL
     if (depth) {
         row(6,"First   "); money(6,unit);
@@ -96,6 +129,7 @@ static void ticket(void)
         if (!buy && i>=GLASS && street_privilege(ST_EXCHANGE)) add(6,"   Bonus $1 incl.");
         else if (!buy && R.heat>=6u) add(6,"   High Heat");
     }
+#endif
     if (signed_lot) {
         gold(8,"Units traded    "); num(8,n);
         hint(14,"Entered in the ledger.");
@@ -126,6 +160,16 @@ void page_exchange(void) MINE_BANKED
     };
     hint(7,use[i]);
     caption(8,"For sale   ",R.supply[i]); add(8,"    Held   "); num(8,R.inventory[i]);
+#ifdef MINE_HOURS
+    hint(9,"A to review a quantity.");
+    order(10,ACT_BUY_GOOD,i,"First to buy   "); money(10,hours_market_ask(i));
+    order(11,ACT_SELL_GOOD,i,"First to sell   "); money(11,campaign_offer(i));
+    if (i>=RAW) { option(12,PG_MILL,i-GLASS,"Refine in "); add(12,wards[i-GLASS]); }
+    order(13,ACT_WORK,0,"Work the quay   +$9");
+    option(14,PG_HOURS_MARKET,i,"Prices and forecast");
+    option(15,PG_RECIPES,i,"Recipe map");
+    option(16,PG_MANUAL,HI_GOOD_BASE+i,"[i] About "); add(16,wares[i]);
+#else
     hint(9,"Lots    Left max    Right pick");
     order(10,ACT_BUY_GOOD,i,"Buy one    "); money(10,R.price[i]);
     order(11,ACT_SELL_GOOD,i,"Sell one    "); money(11,campaign_offer(i));
@@ -142,6 +186,7 @@ void page_exchange(void) MINE_BANKED
     option(15,PG_PRIMER,PR_CINDER+i,"About "); add(15,wares[i]);
     if (R.turn>=6u && i==R.shock) gold(16,"Shortage. Prices high.");
     else if (R.industry==i) gold(16,"A local speciality.");
+#endif
 }
 
 /* Never advance from a receipt by pressing A. The normal error cards
@@ -158,12 +203,14 @@ void exchange_key(uint8_t key) MINE_BANKED
     U.first=1;
     if (!U.mark) {
         U.code=U.cursor ? ACT_SELL_GOOD : ACT_BUY_GOOD;
+#ifndef MINE_HOURS
         if (key&UI_A) {
             uint8_t result=campaign_act(U.code,U.ref);
             if (result!=OKAY) refuse(result);
             else page_beep(3);
             return;
         }
+#endif
         uint8_t limit=campaign_lot_limit(U.code,U.ref);
         if (!limit) { refuse(campaign_lot_check(U.code,U.ref,1)); return; }
         U.mark=key&UI_LEFT ? limit : 1;
@@ -173,11 +220,26 @@ void exchange_key(uint8_t key) MINE_BANKED
     if (key&UI_B) {
         U.cursor=U.code==ACT_SELL_GOOD;
         U.mark=0;
+#ifdef MINE_HOURS
+        U.has_bill=0;
+#endif
         page_beep(2);
         return;
     }
     if ((U.mark&RECEIPT) || (key&(UI_SELECT|UI_START))) { U.first=0; return; }
     if (key&UI_A) {
+#ifdef MINE_HOURS
+        /* Retain the signed quote in the open album. The fourth quarter
+         * can reprice the shelf, deliver a letter or settle a bill. */
+        HoursLot lot;
+        uint8_t why=hours_lot_quote(U.code,U.ref,U.mark,&lot);
+        if (why!=OKAY) { refuse(why); return; }
+        U.draft=lot.total;
+        U.open_cash=R.cash;
+        U.arg=R.inventory[U.ref];
+        U.has_bill=lot.first;
+        U.result=lot.last;
+#endif
         uint8_t result=campaign_lot(U.code,U.ref,U.mark);
         if (result!=OKAY) { refuse(result); return; }
         U.mark|=RECEIPT;

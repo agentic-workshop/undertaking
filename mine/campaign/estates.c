@@ -1,7 +1,11 @@
 #include "country.h"
 
-#ifdef MINE_TRIAL
+#if defined(MINE_TRIAL) && !defined(MINE_HOURS)
 static void steward_recall(void);
+#endif
+#ifdef MINE_HOURS
+#include "hours/orders.h"
+#include "hours/leaders.h"
 #endif
 
 /* A job is an appointment at a lease. Office is portable, authority is
@@ -18,13 +22,19 @@ static uint8_t appoint(uint8_t id,uint8_t officer)
     }
     if (id==CITY_COUNCIL) R.regent=officer;
     else R.site[id].officer=officer;
-#ifdef MINE_TRIAL
+#ifdef MINE_HOURS
+    hours_plan_recall();
+#elif defined(MINE_TRIAL)
     if (TRIAL_ON(T_STEWARD)) steward_recall();
 #endif
     for (uint8_t i=0;i<TITLES;++i) {
         if ((i>=DISTRICT ? CITY : i)==R.where) R.site[i].known.officer=R.site[i].officer;
     }
+#ifdef MINE_HOURS
+    house.foreman=hours_is_shaw(R.site[0].officer);
+#else
     house.foreman=R.site[0].officer==1;
+#endif
     campaign_record(EV_OFFICER,id,officer);
     return OKAY;
 }
@@ -108,6 +118,7 @@ static uint8_t upkeep(uint8_t id)
     return OKAY;
 }
 
+#ifndef MINE_HOURS
 /* The selected pit is live on both the local order and its review page.
  * Inspect the actual installation so removal in command reopens the offer. */
 uint8_t campaign_east_drill(void) MINE_BANKED
@@ -159,14 +170,21 @@ static uint8_t gallery(uint8_t id
 #ifdef MINE_TRIAL
 #include "trial/steward.inc"
 #endif
+#endif
 
 uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
 {
     if (code==ACT_TRAVEL) return visit(arg);
     if (code==ACT_SURVEY) return country_search(arg);
+#ifdef MINE_HOURS
+    if (code==ACT_ASSIGN) return appoint(arg>>4,arg&15u);
+    if (code==ACT_PLAN || code==ACT_LOCAL_BUILD) return hours_plan_order(code,arg);
+    if (code==ACT_WARRANT) return CLOSED;
+#else
     if (code==ACT_ASSIGN) return appoint(arg>>3,arg&7u);
 #ifdef MINE_TRIAL
     if (code==ACT_WARRANT) return warrant(arg);
+#endif
 #endif
     if (code==ACT_HIRE) {
         if (arg>=STAFF) return NO_OFFICER;
@@ -202,6 +220,22 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
     if (arg<PITS) load(arg);
     uint8_t result=OKAY;
     if (code==ACT_REPAIR) result=upkeep(arg);
+#ifdef MINE_HOURS
+    else if (code==ACT_RELIEVE) {
+        /* Resume on the next bell with operating cash. Check the whole
+         * amount before settling the first dollar or changing the mine. */
+        if (arg>=PITS || h->fault!=STRIKE || !mine_sim.debt) return NOT_READY;
+        uint8_t arrears=mine_sim.debt;
+        if (arrears>231u || mine_sim.cash>65511u-arrears) return FULL;
+        if (!campaign_enough(24u+arrears)) return SHORT_CASH;
+        result=upkeep(arg);
+        if (result==OKAY) {
+            campaign_pay(24);
+            mine_sim.cash+=24u;
+            R.act_cost=24u+arrears;
+        }
+    }
+#endif
     else if (code==ACT_UPGRADE) {
         uint8_t cost=campaign_cost(arg);
         if (h->rank>=3u) return FULL;
@@ -216,11 +250,13 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
         campaign_pay(12);
         R.act_cost=12;
     } else if (arg>=PITS) return BAD_SITE;
+#ifndef MINE_HOURS
     else if (code==ACT_LOCAL_BUILD) result=gallery(arg
 #ifdef MINE_TRIAL
         ,0
 #endif
     );
+#endif
     else if (code==ACT_WITHDRAW) {
         uint16_t amount=sim_investment_cash();
         if (!amount) return NO_TRANSFER;

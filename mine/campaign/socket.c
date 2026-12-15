@@ -101,7 +101,11 @@ static void review_plate(uint8_t index)
         footer("A or B   Return");
         return;
     case OKAY:
+#ifdef MINE_HOURS
+        gold(13,p->part==SEAL && R.inventory[SEAL]==1 ? "Uses your last Seal." : "Cannot be removed.");
+#else
         gold(13,p->part==SEAL && R.inventory[SEAL]==1 ? "Uses your last Seal." : "Permanent. No shift spent.");
+#endif
         break;
     case NEED_TITLES: gold(13,"Lease this workshop first."); break;
     case NEED_TECH: gold(13,"Study at Orra College first."); break;

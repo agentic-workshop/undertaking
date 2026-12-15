@@ -45,6 +45,20 @@ static void present(uint8_t known)
     memset(U.style,0,sizeof U.style);
     for (uint8_t i=0;i<18u;++i) U.line[i][0]=0;
     read_leaf(U.ref,U.leaf,known);
+#ifdef MINE_HOURS
+    U.bar=U.leaves>1u;
+    U.first_row=U.scroll=U.marker=0;
+    if (U.bar) {
+        /* Start under the heading and folio. A specimen's captions are
+         * part of its plate and can reach the right edge of the text. */
+        U.first_row=8u*(U.style[11]==CAPTION_ROW ? 12u : U.start+2u);
+        uint8_t track=17u*8u-U.first_row;
+        U.scroll=U.first_row+(uint16_t)track*U.leaf/U.leaves;
+        U.marker=U.first_row+(uint16_t)track*(U.leaf+1u)/U.leaves;
+    }
+    codex_trail_arrive(&reading.trail,U.choices);
+    U.cursor=reading.trail.cursor;
+#endif
     page_render(0);
     hal_vsync();
     uint8_t back=back_latch;

@@ -79,8 +79,15 @@ void campaign_actors(ZoomMapRoles *r) MINE_BANKED
 
 #include "art_assets.h"
 #include "zoom_assets.h"
+#ifdef MINE_HOURS
+#include "hours/giants.h"
+#endif
 
-static void apparition(const SimState *s,uint8_t i)
+static void apparition(const SimState *s,uint8_t i
+#ifdef MINE_HOURS
+                       ,uint8_t crowded
+#endif
+)
 {
     const SimEnemy *e=&s->enemies[i];
     uint8_t turn=e->x>SHAFT_X ? MIRROR : 0u;
@@ -114,7 +121,11 @@ static void apparition(const SimState *s,uint8_t i)
         if (prior) { x+=6; y-=4; }
         else x-=6;
     }
-    if (together==3u && i==2u)
+    if (
+#ifdef MINE_HOURS
+        crowded ||
+#endif
+        (together==3u && i==2u))
         zoom_sprite_add_role(x,y,tile,side,turn);
     else zoom_sprite_add(x,y,tile,tile>=ART_S_VINE0 ? turn : 0u);
 }
@@ -122,10 +133,20 @@ static void apparition(const SimState *s,uint8_t i)
 uint8_t campaign_objects(const SimState *s) MINE_BANKED
 {
     uint8_t count=0;
+#ifdef MINE_HOURS
+    uint8_t crowded;
+    for (uint8_t i=0;i<SIM_ENEMY_CAPACITY;++i) count += s->enemies[i].kind != SIM_THREAT_NONE;
+    crowded = count == SIM_ENEMY_CAPACITY;
+#endif
     for (uint8_t i=0;i<SIM_ENEMY_CAPACITY;++i) {
         if (!s->enemies[i].kind) continue;
+#ifdef MINE_HOURS
+        if (s->enemies[i].kind >= SIM_THREAT_BELL_MITE) hours_detail_beast(s,i,crowded);
+        else apparition(s,i,crowded);
+#else
         apparition(s,i);
         ++count;
+#endif
     }
     /* The foreground enamel stays cyan when the background sky turns
      * gold. These pieces are highlights only. The full haul stays on

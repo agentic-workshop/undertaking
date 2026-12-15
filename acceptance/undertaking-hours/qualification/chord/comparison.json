@@ -1,0 +1,77 @@
+{
+  "method": "Run replay.py on each preserved Hours cartridge. Compare observations relative to each input.",
+  "pyboy": "2.9.0",
+  "probe_sha256": "3b81d8cb6136e627a586478a27b793861cbf5e4ec848a273260c924dd0c4f639",
+  "candidate09": {
+    "passed": true,
+    "rom_sha256": "2aee0694c6c21b2b1744412b5a5b05eceda72eddf9f735134c61f5a8d5c8d704",
+    "symbols_sha256": "f3eac159e1c2c3d9e05f68202c23d448b755218324a9446100e0a56278163770",
+    "overview_release_sampler": false,
+    "frames": 3682,
+    "min_sp": "0xde9e",
+    "sampled_stack_margin": 542,
+    "sampled_sprites_per_line": 6
+  },
+  "candidate10": {
+    "passed": true,
+    "rom_sha256": "1ae0bf3dbeaec4002843e4179d8427dbf75aa72125532336432124e3b307905f",
+    "symbols_sha256": "3f5efe16783f6008868e93f4a26b3a7260c7d195b2da73b28a8e45b297ad8a73",
+    "overview_release_sampler": true,
+    "frames": 3683,
+    "min_sp": "0xde9d",
+    "sampled_stack_margin": 541,
+    "sampled_sprites_per_line": 6
+  },
+  "comparisons": [
+    {
+      "group": "mine_switches",
+      "cases": 13,
+      "identical_fields": [
+        "from_scale",
+        "to_scale",
+        "site",
+        "mode",
+        "interaction",
+        "selection",
+        "panel",
+        "focus",
+        "settled_frames",
+        "shutter_frames",
+        "uniform_frames"
+      ]
+    },
+    {
+      "group": "command_transitions",
+      "cases": 2,
+      "identical_fields": [
+        "phases",
+        "reticles"
+      ]
+    },
+    {
+      "group": "mixed_switches",
+      "cases": 4,
+      "identical_fields": [
+        "reticles",
+        "requests",
+        "shutter_frames"
+      ]
+    },
+    {
+      "group": "map_switches",
+      "cases": 4,
+      "identical_fields": [
+        "changes",
+        "window"
+      ]
+    },
+    {
+      "group": "command_reveal_switch",
+      "cases": 1,
+      "identical_fields": [
+        "phase_at_press",
+        "requests"
+      ]
+    }
+  ]
+}
