@@ -1,0 +1,97 @@
+{
+  "feature": "ONO-245",
+  "source": "1ae353b3f2e207c821ce4bbd9726cd9e2060083a",
+  "qualified_file": "acceptance/undertaking-hours/release/undertaking.gbc",
+  "discovery_operation": "ddf3fccd868a14047fa95c2ff502bdb93f1ebab3fa28e544190be126d731b14b",
+  "write": {
+    "requestId": "house-hours-86c5c497-player01-20261215-052836",
+    "operationId": "976afadbe2b8cb0d577243a9cace849d99af577457422bfe7f9237372b1ce1f3",
+    "state": "succeeded",
+    "createdAt": "2026-12-15T05:29:08.991Z",
+    "finishedAt": "2026-12-15T05:31:07.535Z",
+    "cartridgeWrite": "vendor-reported-success",
+    "automaticRetry": false
+  },
+  "device": {
+    "gwu2x": {
+      "product": "GWU2X",
+      "product_id": 288,
+      "vendor_id": 13226
+    },
+    "location": {
+      "bus_id": "02",
+      "port_chain": [
+        1
+      ]
+    },
+    "player": 1,
+    "player_function": {
+      "product": "Chromatic - Player 01",
+      "product_id": 257,
+      "vendor_id": 14158
+    }
+  },
+  "diagnostics": [],
+  "inspection": {
+    "sizeBytes": 2097152,
+    "sha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3",
+    "title": "UNDERTAKINGHRS",
+    "colorMode": "gbc-only",
+    "colorFlag": 192,
+    "cartridgeType": 27,
+    "cartridgeTypeName": "MBC5+RAM+BATTERY",
+    "mapper": "MBC5",
+    "romSizeCode": 6,
+    "declaredRomSizeBytes": 2097152,
+    "ramSizeCode": 2,
+    "declaredRamSizeBytes": 8192,
+    "nintendoLogoValid": true,
+    "headerChecksum": 71,
+    "computedHeaderChecksum": 71,
+    "headerChecksumValid": true,
+    "valid": true
+  },
+  "vendor": {
+    "elapsedMs": 117835,
+    "player": 1,
+    "rom": "undertaking.gbc",
+    "romSha256": "86c5c497f01b946d5b39ee0e35de7b0fed2066b6bded3c5b54560a8a0689aae3"
+  },
+  "process_close": [
+    {
+      "command": "list-devices",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-15T05:29:09.328Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-15T05:29:09.335Z"
+      }
+    },
+    {
+      "command": "write-homebrew",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-15T05:31:07.513Z"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "at": "2026-12-15T05:31:07.519Z"
+      }
+    }
+  ],
+  "erase": {
+    "observed_utc": "2026-12-15T05:32:22Z",
+    "application": "Chromatic Firmware Updater v1.7.5+1f2acd3",
+    "control": "Cart Clinic / Save Data / Erase",
+    "result": "Your game save has been erased!",
+    "backup_made": false
+  },
+  "physical_play_observed": false,
+  "rom_readback": false
+}

@@ -114,14 +114,23 @@ static void titles(void)
 {
     headline(0,U.leaf ? "LEASES   CITY" : "LEASES   REGION");
     status_line(1);
+#ifdef MINE_HOURS
+    hint(2,"Each date is the report shift.");
+#else
     hint(2,"Age of report in shifts");
+#endif
     uint8_t first=U.leaf ? DISTRICT : 0;
     for (uint8_t id=first;id<(U.leaf ? TITLES : DISTRICT);++id) {
         const Holding *h=R.site+id;
         uint8_t y=4u+2u*(id-first);
         if (h->owned) {
             option(y,PG_REPORT,id,site(id)); add(y,"   "); add(y,faults[h->known.fault]);
+#ifdef MINE_HOURS
+            if (R.turn==h->known.tick) add(y,"   Now");
+            else { add(y,"   Shift "); num(y,h->known.tick); }
+#else
             add(y,"   "); num(y,R.turn-h->known.tick);
+#endif
         } else {
             if (id>=DISTRICT) option(y,OP_STREET,id-DISTRICT,site(id));
             else option(y,OP_ATLAS,id,site(id));

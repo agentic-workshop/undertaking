@@ -1,0 +1,374 @@
+{
+  "verdict": "pass",
+  "archive": {
+    "bytes": 1137331,
+    "sha256": "5b5105cfe6b68ad9644892c592b32aa147907c0d118906f5457f0d303f8f5f7f",
+    "name": "Undertaking-Build-001-7ff2f4da-source.zip",
+    "regular_files": 381,
+    "uncompressed_bytes": 3462669,
+    "input_checksums_verified": 380
+  },
+  "tools": {
+    "gbdk": "4.5.0",
+    "sdcc": "SDCC : z80/sm83/mos6502/mos65c02 TD- 4.5.1 #15267 (Mac OS X ppc)",
+    "python": "3.13.3",
+    "make": "GNU Make 3.81",
+    "node": {
+      "node": "25.9.0",
+      "acorn": "8.16.0",
+      "ada": "3.4.4",
+      "amaro": "1.1.8",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "lief": "0.17.0",
+      "llhttp": "9.3.1",
+      "merve": "1.2.2",
+      "modules": "141",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.1",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.6.1",
+      "simdjson": "4.6.0",
+      "simdutf": "7.3.3",
+      "sqlite": "3.51.3",
+      "tz": "2026a",
+      "undici": "7.24.4",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "14.1.146.11-node.25",
+      "zlib": "1.2.12",
+      "zstd": "1.5.7"
+    },
+    "zip_zlib": "1.2.12"
+  },
+  "outputs": {
+    "undertaking.gbc": {
+      "bytes": 2097152,
+      "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+      "byte_identical_to_release": true
+    },
+    "undertaking.noi": {
+      "bytes": 62974,
+      "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+      "byte_identical_to_release": true
+    },
+    "link.json": {
+      "bytes": 3140,
+      "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+      "byte_identical_to_release": true
+    },
+    "Undertaking.html": {
+      "bytes": 3001768,
+      "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+      "byte_identical_to_release": true
+    }
+  },
+  "build": {
+    "target": "HOURS=1 campaign-hours-check",
+    "fresh_extraction": true,
+    "pythonpath_unset": true,
+    "sdcc_warnings": [
+      "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "campaign/land.c:34: warning 126: unreachable code",
+      "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+      "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+    ],
+    "objects_checked": 206,
+    "cross_bank_call_sites": 2008
+  },
+  "incremental": [
+    {
+      "source": "campaign/hours/build-number.mjs",
+      "changed_generated_files": [
+        "cover.h"
+      ],
+      "single_make_rebuilt": [
+        "cover.o",
+        "atlas.stamp",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restore_sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    },
+    {
+      "source": "campaign/menu/entries/controls.json",
+      "changed_generated_files": [
+        "menu/reader.json"
+      ],
+      "single_make_rebuilt": [
+        "menu/keywords.o",
+        "menu/link_0.o",
+        "hours/glossary.o",
+        "menu/text.stamp",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [],
+      "restore_sdcc_warnings": [],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    },
+    {
+      "source": "campaign/menu/bestiary/reliquary.json",
+      "changed_generated_files": [
+        "menu/bestiary.inc"
+      ],
+      "single_make_rebuilt": [
+        "hours/glossary_studies.o",
+        "menu/bestiary.inc",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [],
+      "restore_sdcc_warnings": [],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    },
+    {
+      "source": "campaign/menu/voices-lines.mjs",
+      "changed_generated_files": [
+        "menu/speech.inc"
+      ],
+      "single_make_rebuilt": [
+        "menu/voices.o",
+        "menu/speech.o",
+        "menu/voices_gen.h",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [],
+      "restore_sdcc_warnings": [],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    },
+    {
+      "source": "campaign/hours/portrait-sitters.mjs",
+      "changed_generated_files": [
+        "hours/portraits_local.inc"
+      ],
+      "single_make_rebuilt": [
+        "hours/portraits.o",
+        "hours/portraits_reach.o",
+        "hours/portraits.stamp",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restore_sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    },
+    {
+      "source": "campaign/hours/machines.mjs",
+      "changed_generated_files": [
+        "obj/zoom_patterns_b.c"
+      ],
+      "single_make_rebuilt": [
+        "obj/zoom_patterns_a.o",
+        "obj/zoom_patterns_b.o",
+        "hours/machinery.o",
+        "pit.stamp",
+        "undertaking.gbc",
+        "link.json"
+      ],
+      "sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restore_sdcc_warnings": [
+        "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/land.c:34: warning 126: unreachable code",
+        "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+        "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+      ],
+      "restored_outputs": {
+        "undertaking.gbc": {
+          "bytes": 2097152,
+          "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+          "byte_identical_to_release": true
+        },
+        "undertaking.noi": {
+          "bytes": 62974,
+          "sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+          "byte_identical_to_release": true
+        },
+        "link.json": {
+          "bytes": 3140,
+          "sha256": "b7a9219511fb668032df0c6fe4a189fa386ca2ad36cccb53cbbdc1c7b22f4605",
+          "byte_identical_to_release": true
+        },
+        "Undertaking.html": {
+          "bytes": 3001768,
+          "sha256": "982f386eb43579ee1b88c2552c2d12d77567517739ac3749c57eb8012d771e97",
+          "byte_identical_to_release": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "action": "complete",
+  "evidence": [
+    "acceptance/undertaking-navigation/warnings/README.md",
+    "acceptance/undertaking-navigation/qualification/README.md",
+    "acceptance/undertaking-navigation/release/summary.json",
+    "acceptance/undertaking-navigation/cash/flows.py",
+    "acceptance/undertaking-navigation/cash/crew_guard.py"
+  ],
+  "evidence_artifacts": [
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-navigation/warnings/README.md",
+      "sha256": "33bf79c613c3c893156eb8f06604be74e09e77c20d5217a9809de9e5d65fc181",
+      "size_bytes": 3546
+    },
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-navigation/qualification/README.md",
+      "sha256": "02262937698c213ef58ec0ffa012bd2f4335d37c0ccadeda943a1756da13d66d",
+      "size_bytes": 10698
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-navigation/release/summary.json",
+      "sha256": "2c6393611f4850cf4adef7dbc417901c464a8cc642f7f1a80632941980f207f2",
+      "size_bytes": 5927
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-navigation/cash/flows.py",
+      "sha256": "776abc11e3517b99abc218be16967081e07de91a6e0fceece4fb68bb9d7cbc4c",
+      "size_bytes": 14776
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-navigation/cash/crew_guard.py",
+      "sha256": "fb5382a5eb96b8b3b0a8c490e834fb8a95751b847c1e896e6c8fcc51f8d15254",
+      "size_bytes": 6758
+    }
+  ],
+  "feature_id": "ONO-276",
+  "gates": [],
+  "recorded_at": "2026-12-16T07:48:18.982507Z",
+  "reviewer": "Codex, integrated cartridge and controller review on 49d1a0f7",
+  "title": "Warn before spending into payroll or emptying the mine",
+  "verdict": "accepted"
+}

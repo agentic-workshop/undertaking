@@ -13,6 +13,9 @@ typedef struct {
     Railway before, after;
     uint8_t distance, works, price, salvage;
     uint8_t old_train, new_train, via, old_orders, new_orders;
+#ifdef MINE_HOURS
+    uint8_t terminal_discount;
+#endif
 } RailQuote;
 
 uint8_t rail_pair(uint8_t a,uint8_t b) MINE_BANKED;

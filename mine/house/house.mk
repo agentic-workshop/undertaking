@@ -20,13 +20,14 @@ $(HOUSE_OUT)/obj/%.o: src/%.c $(HEADERS) house/house.h Makefile house/house.mk
 	"$(LCC)" $(HOUSE_FLAGS) $(BANK_FLAGS) -c -o "$@" "$<"
 
 $(HOUSE_OUT)/screen.o: BANK_FLAGS := -Wf-bo8
+$(HOUSE_OUT)/screen.o: house/dialogue.inc
 $(HOUSE_OUT)/story.o: BANK_FLAGS := -Wf-bo9
 $(HOUSE_OUT)/orra.o $(HOUSE_OUT)/foundry.o: BANK_FLAGS := -Wf-bo10
 $(HOUSE_OUT)/rider.o $(HOUSE_OUT)/master.o: BANK_FLAGS := -Wf-bo11
 $(HOUSE_OUT)/director.o: BANK_FLAGS := -Wf-bo12
 $(HOUSE_OUT)/broker.o: BANK_FLAGS := -Wf-bo13
 $(HOUSE_OUT)/veil.o: BANK_FLAGS := -Wf-bo14
-$(HOUSE_OUT)/%.o: house/%.c $(HEADERS) house/house.h house/letterpress.h house/house.mk $(HOUSE_OUT)/face.h
+$(HOUSE_OUT)/%.o: house/%.c $(HEADERS) house/house.h house/letterpress.h house/station_street.h house/house.mk $(HOUSE_OUT)/face.h
 	"$(LCC)" $(HOUSE_FLAGS) $(BANK_FLAGS) -c -o "$@" "$<"
 $(HOUSE_OUT)/%.o: $(HOUSE_OUT)/%.c src/hal.h house/house.h house/house.mk
 	"$(LCC)" $(HOUSE_FLAGS) $(BANK_FLAGS) -c -o "$@" "$<"

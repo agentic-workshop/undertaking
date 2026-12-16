@@ -22,6 +22,19 @@ static void point(uint8_t i,uint8_t active)
     pointer(y,i ? 14 : 12,32u,active);
 }
 
+#ifdef MINE_HOURS
+void title_acknowledge(void) MINE_BANKED
+{
+    /* The ticket check can keep the title on screen for several frames.
+     * Light the selected pointers as soon as Enter is accepted. */
+    static const uint8_t lit[]={
+        0,0, 0x20,0x20, 0x30,0x30, 0x7c,0x7c,
+        0x30,0x30, 0x20,0x20, 0,0, 0,0
+    };
+    hal_zoom_bg_pattern(1,255,1,lit);
+}
+#endif
+
 void title_render(uint8_t first) MINE_BANKED
 {
     score_title(!first && selection!=ui.title_selection);

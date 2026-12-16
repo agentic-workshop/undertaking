@@ -5,6 +5,12 @@
 #ifdef MINE_HOURS
 #include "hours/beasts.h"
 #include "hours/engineering.h"
+#include "hours/response.h"
+#ifdef MINE_BANKED_ROM
+#include "campaign.h"
+#include "hours/machinery.h"
+#include <gb/gb.h>
+#endif
 #include "hours/state.h"
 #include "hours/workers.h"
 #endif
@@ -96,9 +102,19 @@ static void set_enemy_state(SimEnemy *enemy, uint8_t event, uint8_t ticks)
     enemy->timer = ticks;
 }
 
+#ifdef MINE_HOURS
+static void response_remove(uint8_t slot);
+#endif
+
 void sim_combat_remove_machine(uint8_t slot) MINE_BANKED
 {
     uint8_t i;
+#ifdef MINE_HOURS
+    response_remove(slot);
+#endif
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    hours_plant_remove(slot);
+#endif
     for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) {
         SimEnemy *enemy = &mine_sim.enemies[i];
 
@@ -142,6 +158,213 @@ static void release_defence_targets(uint8_t lock)
         if (machine->connected == lock) abort_defence(machine);
     }
 }
+
+static void kill_enemy(SimEnemy *enemy)
+{
+    enemy->hp = 0;
+    enemy->target = TARGET_NONE;
+    /* The threat stage also consumes a timer tick on the killing frame. */
+    set_enemy_state(enemy, MINE_THREAT_KILLED, THREAT_RETIRE_TICKS + 1);
+    release_defence_targets((uint8_t)(enemy - mine_sim.enemies) + 1u);
+}
+
+#ifdef MINE_HOURS
+enum {
+    RESPONSE_RANGE = 3,
+    RESPONSE_MOVE = 2,
+    RESPONSE_AGE_MASK = 15,
+    RESPONSE_SHIFT = 4,
+    RESPONSE_CLOCK_MASK = 0x7f,
+    RESPONSE_RETURN_LAST = 4,
+    RESPONSE_DUE
+};
+
+/* One live field byte per post: phase, facing and ticks to act. Journals and
+ * dormant pits retain the actual drill progress and enemy HP, not these poses. */
+#ifdef MINE_BANKED_ROM
+__at (0xdc50) static uint8_t response[SIM_MACHINE_CAPACITY];
+__at (0xdc68) static uint8_t response_due;
+__at (0xdc69) uint8_t response_hits;
+typedef char ResponseFits[sizeof response <= 0x18u ? 1 : -1];
+#else
+static uint8_t response[SIM_MACHINE_CAPACITY];
+static uint8_t response_due;
+static uint8_t response_hits;
+#endif
+
+static uint8_t response_in_field(void)
+{
+#ifdef MINE_BANKED_ROM
+    return (SVBK_REG & 6u) == 0u; /* CGB banks zero and one both map the field. */
+#else
+    return 1u;
+#endif
+}
+
+static void response_reset(void)
+{
+    uint8_t i;
+#ifdef MINE_BANKED_ROM
+    /* Restoring a saved pit calls sim_init with its dormant bank mapped. */
+    uint8_t old = campaign_bank(FIELD_BANK, 0);
+#endif
+    for (i = 0; i < SIM_MACHINE_CAPACITY; ++i) response[i] = 0;
+    response_due = response_hits = 0;
+#ifdef MINE_BANKED_ROM
+    campaign_bank(old, 0);
+#endif
+}
+
+static uint8_t response_phase(uint8_t state)
+{
+    return (state & RESPONSE_CLOCK_MASK) >> RESPONSE_SHIFT;
+}
+
+static uint8_t response_state(uint8_t facing, uint8_t phase, uint8_t age)
+{
+    return facing | (phase << RESPONSE_SHIFT) | age;
+}
+
+static uint8_t response_path(const SimMachine *m, uint8_t target_x)
+{
+    uint8_t x = m->x;
+    while (x != target_x) {
+        if (x < target_x) ++x;
+        else --x;
+        if (x == SHAFT_X) {
+            if (world_terrain(x, m->y) != TERRAIN_SHAFT) return 0;
+        } else if (!world_is_gallery_pad(x, m->y)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static SimEnemy *response_target(const SimMachine *m)
+{
+    uint8_t i, closest = RESPONSE_RANGE + 1u;
+    SimEnemy *target = NULL;
+
+    for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) {
+        SimEnemy *enemy = &mine_sim.enemies[i];
+        uint8_t gap;
+        if (!enemy->hp || enemy->y != m->y ||
+            (enemy->phase != MINE_THREAT_ADVANCING &&
+             enemy->phase != MINE_THREAT_ATTACKING)) continue;
+        gap = distance(enemy->x, m->x);
+        if (gap >= closest || !response_path(m, enemy->x)) continue;
+        closest = gap;
+        target = enemy;
+    }
+    return target;
+}
+
+uint8_t hours_response_pose(uint8_t station) MINE_BANKED
+{
+    uint8_t state, phase;
+    if (station >= mine_sim.machine_count || !response_in_field()) return HOURS_RESPONSE_WORK;
+    state = response[station];
+    if (!state || !mine_sim.labour_service || !mine_sim.machines[station].hp ||
+        !hours_worker(station)) return HOURS_RESPONSE_WORK;
+    phase = response_phase(state);
+    if (phase == HOURS_RESPONSE_WORK) return HOURS_RESPONSE_WORK;
+    if (phase == RESPONSE_DUE) phase = HOURS_RESPONSE_READY;
+    if (phase == RESPONSE_RETURN_LAST) phase = HOURS_RESPONSE_RETURN;
+    return (state & HOURS_RESPONSE_LEFT) | phase;
+}
+
+uint8_t hours_response_hit(uint8_t enemy) MINE_BANKED
+{
+    return enemy < SIM_ENEMY_CAPACITY && response_in_field() &&
+           (response_hits & (1u << enemy));
+}
+
+uint8_t hours_response_work(uint8_t station) MINE_BANKED
+{
+    SimMachine *m = &mine_sim.machines[station];
+    SimEnemy *enemy;
+    uint8_t state, phase, age, facing;
+    uint8_t posted = hours_worker(station);
+    /* Unstaffed drills use the normal blocked state. Broken drills still
+     * reach the drill stage so it can set their disabled state. */
+    uint8_t can_work = posted || !m->hp;
+
+    if (!response_in_field()) return can_work;
+    state = response[station];
+    phase = response_phase(state);
+    age = state & RESPONSE_AGE_MASK;
+    if (age) --age;
+    if (!posted || !m->hp || !mine_sim.labour_service) {
+        response[station] = age;
+        return can_work;
+    }
+
+    facing = state & HOURS_RESPONSE_LEFT;
+    enemy = response_target(m);
+    if (!enemy) {
+        if (phase == HOURS_RESPONSE_WORK || phase == RESPONSE_RETURN_LAST) {
+            response[station] = age;
+            return 1;
+        }
+        phase = phase == HOURS_RESPONSE_RETURN ? RESPONSE_RETURN_LAST : HOURS_RESPONSE_RETURN;
+        response[station] = response_state(facing, phase, age);
+        return 0;
+    }
+
+    if (enemy->x != m->x) facing = enemy->x < m->x ? HOURS_RESPONSE_LEFT : 0;
+    if (phase == HOURS_RESPONSE_WORK || phase == HOURS_RESPONSE_RETURN ||
+        phase == RESPONSE_RETURN_LAST) {
+        if (age < RESPONSE_MOVE) age = RESPONSE_MOVE;
+    }
+    phase = age ? HOURS_RESPONSE_READY : RESPONSE_DUE;
+    if (!age) response_due = 1;
+    response[station] = response_state(facing, phase, age);
+    return 0;
+}
+
+static void response_fire(void)
+{
+    uint8_t i;
+    if (!response_in_field()) return;
+    response_hits = 0;
+    if (!response_due) return;
+    response_due = 0;
+    for (i = 0; i < mine_sim.machine_count; ++i) {
+        SimMachine *m;
+        SimEnemy *enemy;
+        uint8_t facing, interval;
+        if (response_phase(response[i]) != RESPONSE_DUE) continue;
+        m = &mine_sim.machines[i];
+        if (!m->hp) {
+            response[i] = 0;
+            continue;
+        }
+        facing = response[i] & HOURS_RESPONSE_LEFT;
+        enemy = response_target(m);
+        if (!enemy) {
+            response[i] = response_state(facing, HOURS_RESPONSE_RETURN, 0u);
+            continue;
+        }
+        if (enemy->x != m->x) facing = enemy->x < m->x ? HOURS_RESPONSE_LEFT : 0;
+        response_hits |= 1u << (enemy - mine_sim.enemies);
+        /* A hand's hit leaves the creature's target and windup intact. */
+        if (enemy->hp > 1u) --enemy->hp;
+        else {
+            kill_enemy(enemy);
+            --enemy->timer; /* The threat stage has already aged other kills. */
+        }
+        interval = HOURS_CREW_STRIKE_TICKS(hours_field_level(HX_DISCIPLINE));
+        response[i] = response_state(facing, HOURS_RESPONSE_FLASH, interval);
+    }
+}
+
+static void response_remove(uint8_t slot)
+{
+    if (!response_in_field()) return;
+    for (; slot + 1u < mine_sim.machine_count; ++slot) response[slot] = response[slot + 1u];
+    response[slot] = 0;
+}
+#endif
 
 static uint8_t nearby_firing_boiler(const SimEnemy *enemy)
 {
@@ -346,6 +569,9 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
             set_enemy_state(enemy, MINE_THREAT_LOST_TARGET, profile->step_ticks);
         } else if (timer_elapsed(&enemy->timer)) {
             hours_cart_brake(enemy->target);
+#ifdef MINE_BANKED_ROM
+            hours_plant_strike(enemy - mine_sim.enemies, HOURS_PLANT_CART + enemy->target - BEAST_CART_TARGET);
+#endif
             enemy->target = TARGET_NONE;
             set_enemy_state(enemy, MINE_THREAT_DISABLED_TARGET, profile->step_ticks);
         }
@@ -368,6 +594,10 @@ static void attack_enemy(SimEnemy *enemy, const ThreatProfile *profile)
         --damage;
     }
 
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    hours_plant_strike(enemy - mine_sim.enemies,
+                      enemy->target == TARGET_LIFT ? HOURS_PLANT_LIFT : enemy->target);
+#endif
     if (*hp > damage) {
         *hp -= damage;
 #ifdef MINE_HOURS
@@ -531,6 +761,12 @@ void sim_combat_init(uint16_t seed) MINE_BANKED
 {
     uint8_t i;
 
+#ifdef MINE_HOURS
+    response_reset();
+#endif
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    hours_plant_reset();
+#endif
     wave_rng = seed ? seed : 1;
     wave_countdown = FIRST_WAVE_TICKS;
     wave_gap = FIRST_WAVE_GAP;
@@ -553,7 +789,15 @@ void sim_threat_tick(void) MINE_BANKED
 {
     uint8_t i;
 
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    hours_plant_age();
+#endif
     for (i = 0; i < SIM_ENEMY_CAPACITY; ++i) update_enemy(&mine_sim.enemies[i]);
+#ifdef MINE_HOURS
+    /* A working turret or a creature can settle the encounter before a hand
+     * acts. Recheck the post and local target against that new state. */
+    response_fire();
+#endif
     if (!timer_elapsed(&wave_countdown)) return;
     /* Give the starter route time to pay out while the mine stays shallow. */
     if (!mine_sim.wave && mine_sim.tick < STARTER_WAVE_TICKS &&
@@ -583,7 +827,6 @@ void sim_defence_reset(SimMachine *machine) MINE_BANKED
 
 static void hit_enemy(SimMachine *machine, SimEnemy *enemy, const DefenceProfile *profile)
 {
-    uint8_t lock = machine->connected;
     uint8_t damage = profile->damage;
 
     /* Save the point of contact before the threat can move or retire. */
@@ -605,11 +848,7 @@ static void hit_enemy(SimMachine *machine, SimEnemy *enemy, const DefenceProfile
         }
 #endif
     } else {
-        enemy->hp = 0;
-        enemy->target = TARGET_NONE;
-        /* The threat stage also consumes a timer tick on the killing frame. */
-        set_enemy_state(enemy, MINE_THREAT_KILLED, THREAT_RETIRE_TICKS + 1);
-        release_defence_targets(lock);
+        kill_enemy(enemy);
     }
 }
 

@@ -1,7 +1,42 @@
 #include "type.h"
+#include "ascent.h"
 #include "cases.h"
 #include "clock.h"
+#include "reach.h"
 #include "relics.h"
+
+void hours_last_provision(uint8_t y,uint8_t good,uint8_t spent) MINE_BANKED
+{
+    if (good>=GOODS || R.inventory[good]!=spent) return;
+    switch (good) {
+    case GLASS: gold(y,"Last Glass for Warden"); break;
+    case COIL: gold(y,"Last Coil for Warden"); break;
+    case TONIC: gold(y,R.pact ? "Last Tonic for the rite" : "Last Tonic for the pact"); break;
+    case SEAL: gold(y,R.victory ? "Last Seal for the rites" : "Last Seal for Council"); break;
+    }
+}
+
+static uint8_t workshop_claim(uint8_t good)
+{
+    uint8_t city=R.where==CITY && !R.travelling;
+    for (uint8_t w=0;w<WARDS;++w) {
+        const Holding *h=&R.site[DISTRICT+w];
+        if (h->owned && h->autonomous && (city ? h->officer : h->known.officer) &&
+            R.research>=campaign_need(GLASS+w) &&
+            (campaign_supplies(GLASS+w,0)==good || campaign_supplies(GLASS+w,1)==good))
+            return 1;
+    }
+    return 0;
+}
+
+static uint8_t rail_claim(uint8_t good)
+{
+    if (good!=TONIC && good!=COIL) return 0;
+    uint8_t first=good==TONIC ? 11u : 17u;
+    for (uint8_t n=first;n<first+3u;++n)
+        if (reach_running(n) && reach_frequency(n)) return 1;
+    return 0;
+}
 
 static void measure_stat(uint8_t y,uint8_t topic,const char *label,uint8_t value)
 {
@@ -19,57 +54,66 @@ static void reserve(uint8_t y,uint8_t good,uint8_t need,uint8_t trial)
     add(y,"  Held "); num(y,R.inventory[good]);
 }
 
+static void provision(uint8_t y,uint8_t good,uint8_t need,uint8_t trial)
+{
+    reserve(y,good,need,trial);
+    if (workshop_claim(good) || rail_claim(good)) {
+        add(y," !");
+        gold(14,"! Orders may use stock en route.");
+    }
+}
+
 static void ore_choices(uint8_t y,uint8_t rival)
 {
     for (uint8_t ore=0;ore<SPIRITS;++ore) {
         if (rival && R.crisis && ore==R.sleeper) continue;
-        reserve(y++,ore,0,0);
+        provision(y++,ore,0,0);
     }
 }
 
 static void provisions(uint8_t route,uint8_t pact)
 {
     static const char *const titles[]={"SEAL THE MOUNTAIN","CROWN A RIVAL","OPEN THE GATE"};
-    static const char *const outcomes[]={"Keep the mountain sealed.","Give the mountain to your ally.",
-        "Take the vacant seat yourself."};
+    static const char *const outcomes[]={"Keep the mountain sealed.","Crown your ally.",
+        "Take the vacant seat."};
     headline(1,titles[route-SEALED]);
     row(2,outcomes[route-SEALED]);
     if (R.pact && route!=USURPED) gold(3,"This breaks your Chapel oath.");
     if (route==USURPED) {
-        reserve(5,TONIC,1u+pact,R.crisis && !pact);
+        provision(5,TONIC,1u+pact,R.crisis && !pact);
         if (pact) row(6,"One for oath, one for trial.");
         else row(6,"Oath sworn. One for trial.");
         if (pact) {
             row(7,"Reserve 1 of your ally's ore.");
             ore_choices(8,1);
-            reserve(11,SEAL,1,R.crisis ? 3u : 0u);
+            provision(11,SEAL,1,R.crisis ? 3u : 0u);
         } else {
-            reserve(8,R.patron,1,R.crisis ? 2u : 0u);
-            reserve(9,SEAL,1,R.crisis ? 3u : 0u);
+            provision(8,R.patron,1,R.crisis ? 2u : 0u);
+            provision(9,SEAL,1,R.crisis ? 3u : 0u);
         }
     } else if (R.crisis) {
         uint8_t first=campaign_toll(route,0),second=campaign_toll(route,1);
         if (first==second) {
-            reserve(5,first,2,0);
+            provision(5,first,2,0);
             row(6,"One for each opening trial.");
         } else {
-            reserve(5,first,1,1);
-            reserve(6,second,1,2);
+            provision(5,first,1,1);
+            provision(6,second,1,2);
         }
-        reserve(7,campaign_toll(route,2),1,3);
+        provision(7,campaign_toll(route,2),1,3);
     } else if (route==SEALED) {
-        reserve(5,GLASS,1,0);
-        reserve(6,COIL,1,0);
-        reserve(7,SEAL,1,0);
+        provision(5,GLASS,1,0);
+        provision(6,COIL,1,0);
+        provision(7,SEAL,1,0);
     } else {
         row(4,"One of these ores plus one Ichor.");
         ore_choices(5,0);
-        reserve(8,SEAL,1,0);
+        provision(8,SEAL,1,0);
         row(9,"Keep two Ichor if it serves twice.");
     }
     if (!R.crisis) hint(12,"The order is revealed at waking.");
     if (!R.victory) hint(13,"The Council checks the same Seal.");
-    row(14,"Tribute cuts two points of harm.");
+    if (!U.line[14][0]) row(14,"Tribute cuts two points of harm.");
     option(15,PG_BAG,0,"Check the provisions ledger");
     option(16,PG_MANUAL,HI_LEVERAGE,"[i] Leverage for tribute");
 }
@@ -106,7 +150,7 @@ static void route_time(uint8_t route,uint8_t pact)
     uint8_t sign_bells=signed_quarters/HOURS_QUARTERS_PER_SHIFT;
     headline(1,"ROAD TO MOUNT ORRA");
     if (R.crisis) measure_stat(2,HI_CRISIS,"Crisis shifts left ",R.clock);
-    else option(2,PG_MANUAL,HI_CRISIS,"[i] Clock dormant until waking");
+    else option(2,PG_MANUAL,HI_CRISIS,"[i] Crisis clock dormant");
     if (election) hint(3,"Via the Council first.");
 
     if (election) {

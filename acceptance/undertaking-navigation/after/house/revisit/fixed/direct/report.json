@@ -1,0 +1,252 @@
+{
+  "rom_sha256": "49d1a0f7c05f2cb5da0dceb700c09ce6f79b9df1a07854e83335e97f4e901b24",
+  "noi_sha256": "f88c7eeb1449f382e8c5a2245d6ee3788c36c04975e8c13937524632a5aed517",
+  "pyboy": "2.9.0",
+  "press_frames": 5,
+  "frames_per_button": 105,
+  "routes": {
+    "direct_lease": {
+      "checkpoint": "a-second-mine",
+      "checkpoint_sha256": "e358e69b0d0881297b5c97ad21aebac1965bf651d76e303ed6b890118bdff18d",
+      "boot_frames": 200,
+      "steps": {
+        "resume-nine-bells": {
+          "pad": "a a",
+          "frame": 410,
+          "page": "MINE",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Nine Bells",
+            "House $51"
+          ],
+          "selected": "Mine works    Pit till $28"
+        },
+        "objective": {
+          "pad": "select a down down a",
+          "frame": 935,
+          "page": "GOAL",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Lease a second mine"
+          ],
+          "selected": "[i] How to reach this goal"
+        },
+        "find-red-abbey": {
+          "pad": "down a",
+          "frame": 1145,
+          "page": "WORLD",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Red Abbey",
+            "Lease $53"
+          ],
+          "map_cell_id": 8
+        },
+        "first-journey": {
+          "pad": "a",
+          "frame": 1250,
+          "page": "RIDE",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Trip   1 shift    Arrive 10",
+            "No fare"
+          ],
+          "selected": "Set out",
+          "lcd": "first-journey.png",
+          "png_sha256": "1f27e13c119a7321ea0ef00afaf5a74f1628b8a06bfc9cc4684317204147006b"
+        },
+        "arrival-note": {
+          "pad": "a",
+          "frame": 1355,
+          "page": "HOURS_REVIEW",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Another holding",
+            "A Read B Back"
+          ],
+          "selected": "Choose a site in \ufffdHoldings or on"
+        },
+        "lease-row": {
+          "pad": "b",
+          "frame": 1460,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53",
+            "House $51"
+          ],
+          "selected": "Take the lease    $53"
+        },
+        "lease-review": {
+          "pad": "a",
+          "frame": 1565,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $51",
+            "Lease price $53",
+            "House needs $2 more.",
+            "Find work   $6 a shift"
+          ],
+          "selected": "Find work   $6 a shift"
+        },
+        "find-work": {
+          "pad": "a",
+          "frame": 1670,
+          "page": "SHIFT",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Work a gang   +$6"
+          ],
+          "selected": "Run one shift"
+        },
+        "paid-job-review": {
+          "pad": "down down a",
+          "frame": 1985,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Your job pays $6",
+            "Time    1 shift"
+          ],
+          "selected": "Take the job",
+          "lcd": "paid-job-review.png",
+          "png_sha256": "ad94ddd19c9705950cafc335f3a6527edcc83672343e13b125c351cd92b3397e"
+        },
+        "work-paid": {
+          "pad": "a",
+          "frame": 2090,
+          "page": "SHIFT",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House $83",
+            "House cash change    +$32"
+          ],
+          "selected": "Run three shifts",
+          "lcd": "work-paid.png",
+          "png_sha256": "1ba6ffb7e6dd65f6cdf011841b6be5faef51cb7aa22e841c827cd278c93ba85d"
+        },
+        "return-to-lease": {
+          "pad": "b",
+          "frame": 2195,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53",
+            "House $83"
+          ],
+          "selected": "Take the lease    $53"
+        },
+        "funded-review": {
+          "pad": "a",
+          "frame": 2300,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $83",
+            "Lease price $53",
+            "House after payment $30",
+            "A Sign"
+          ],
+          "selected": "Sign",
+          "lcd": "funded-review.png",
+          "png_sha256": "3a3317d5122a444f024a6bf2958b97ea6b950e3a42c8250451935f45005defea"
+        },
+        "signed-lease": {
+          "pad": "a",
+          "frame": 2405,
+          "page": "MINE",
+          "location": "Red Abbey",
+          "cash": 30,
+          "shift": 11,
+          "quarter": 1,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "House $30"
+          ],
+          "selected": "Mine works    Pit till $28",
+          "lcd": "signed-lease.png",
+          "png_sha256": "11375e1cb904701745e28ded983b4dd835742d7c240e431e6401d903ec23153c"
+        }
+      },
+      "accounting": {
+        "before_job": {
+          "house_receipts": 161,
+          "house_outlay": 110,
+          "nine_bells_filed_shift": 9,
+          "nine_bells_dispatched_shift": 10,
+          "nine_bells_cash_in_transit": 26,
+          "nine_bells_delivery_in_shifts": 1
+        },
+        "after_job": {
+          "house_receipts": 193,
+          "house_outlay": 110,
+          "nine_bells_filed_shift": 10,
+          "nine_bells_dispatched_shift": 11,
+          "nine_bells_cash_in_transit": 12,
+          "nine_bells_delivery_in_shifts": 2
+        },
+        "job_wage": 6,
+        "nine_bells_remittance_delivered": 26,
+        "lease_price": 53,
+        "after_lease": {
+          "house_receipts": 193,
+          "house_outlay": 163,
+          "nine_bells_filed_shift": 10,
+          "nine_bells_dispatched_shift": 11,
+          "nine_bells_cash_in_transit": 12,
+          "nine_bells_delivery_in_shifts": 2
+        }
+      }
+    }
+  }
+}

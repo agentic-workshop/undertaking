@@ -1,6 +1,10 @@
 #include <string.h>
 #include "minerals.h"
 #include "sim_internal.h"
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+#include "hours/machinery.h"
+#include "ui.h"
+#endif
 #ifdef MINE_CAMPAIGN
 #include "campaign.h"
 #endif
@@ -11,9 +15,9 @@
 #include "hours/workers.h"
 #include "hours/fuel.h"
 #include "hours/engineering.h"
+#include "hours/response.h"
 #endif
 
-#define DRILL_BUFFER 8u
 #define FUEL_PRICE 2u
 #define FUEL_TICKS 32u
 #define SURFACE_BOILER_POWER 8u
@@ -127,12 +131,21 @@ static void refresh_routes(void)
 
 uint8_t sim_can_spend(uint8_t cost)
 {
+#ifdef MINE_HOURS
+    /* The order screen warns before a purchase would use payroll. */
+    return mine_sim.cash>=cost;
+#else
     return mine_sim.debt == 0 && mine_sim.cash >= cost + SIM_CASH_RESERVE;
+#endif
 }
 
 uint16_t sim_investment_cash(void)
 {
+#ifdef MINE_HOURS
+    return mine_sim.cash;
+#else
     return sim_can_spend(0) ? mine_sim.cash - SIM_CASH_RESERVE : 0;
+#endif
 }
 
 void sim_spend(uint8_t cost)
@@ -194,12 +207,19 @@ static void settle_debt(void)
 void sim_record_sale(uint8_t load, uint8_t tier)
 {
     uint8_t sales = load * sim_ore_price(tier);
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    uint16_t paid = house.paid;
+#endif
 
     mine_sim.sold += load;
     mine_sim.cash += sales;
     mine_sim.revenue += sales;
 #ifdef MINE_HOUSE
     house_collect(sales);
+#endif
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    if (mine_sim.sold == load && house.condition == WORKING)
+        ui_first_load(load, sales, (uint8_t)(house.paid - paid));
 #endif
     settle_debt();
 }
@@ -233,6 +253,11 @@ uint8_t sim_build_price(uint8_t x, uint8_t y, uint8_t kind)
 
 uint8_t sim_build_uses_recovery_cash(uint8_t x, uint8_t y, uint8_t kind)
 {
+#ifdef MINE_HOURS
+    /* All cash-funded jobs now use the same payroll warning. */
+    (void)x; (void)y; (void)kind;
+    return 0;
+#else
     /* Pay for one complete recovery route from the reserve once the starter seam runs out. */
     if (y != world_recovery_y() ||
         world_ore_remaining(WORLD_START_DRILL_X, WORLD_FIRST_LEVEL_Y) ||
@@ -244,6 +269,7 @@ uint8_t sim_build_uses_recovery_cash(uint8_t x, uint8_t y, uint8_t kind)
     }
     if (kind == B_RAIL) return x == SHAFT_X + 1u;
     return kind == B_DRILL && x == WORLD_BACKUP_DRILL_X;
+#endif
 }
 
 uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
@@ -259,8 +285,12 @@ uint8_t sim_build_reason(uint8_t x, uint8_t y, uint8_t kind)
     if (machine_health(kind) && mine_sim.machine_count == SIM_MACHINE_CAPACITY
         && !find_machine(x, y)) return P_LIMIT;
     cost = sim_build_price(x, y, kind);
+#ifdef MINE_HOURS
+    if (!sim_can_spend(cost)) return P_FUNDS;
+#else
     if (!sim_can_spend(cost) &&
         !(sim_build_uses_recovery_cash(x, y, kind) && mine_sim.cash >= cost)) return P_FUNDS;
+#endif
     return P_OK;
 }
 
@@ -398,12 +428,18 @@ uint8_t sim_repair(uint8_t x, uint8_t y)
     charge(cost, &repairs_owed, &mine_sim.spent);
     if (is_lift(x, y)) {
         mine_sim.lift.hp = mine_sim.lift.max_hp;
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        hours_plant_repaired(HOURS_PLANT_LIFT);
+#endif
 #ifdef MINE_HOUSE
         house_repaired();
 #endif
     } else {
         machine = find_machine(x, y);
         machine->hp = machine->max_hp;
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        hours_plant_repaired(machine - mine_sim.machines);
+#endif
     }
     return P_OK;
 }
@@ -411,7 +447,7 @@ uint8_t sim_repair(uint8_t x, uint8_t y)
 static uint8_t drill_event(const SimMachine *machine)
 {
     if (!machine->hp) return MINE_DRILL_TO_DISABLED;
-    if (!mine_sim.labour_service || machine->ore >= DRILL_BUFFER
+    if (!mine_sim.labour_service || machine->ore >= SIM_DRILL_BUFFER
         || !mine_sim.lift.hp) return MINE_DRILL_TO_BLOCKED;
     if (!world_ore_remaining(machine->x, machine->y)) return MINE_DRILL_TO_IDLE;
     if (!machine->powered) return MINE_DRILL_TO_NO_POWER;
@@ -551,7 +587,7 @@ static void tick_drills(void)
         Terrain ore;
         if (!is_drill(machine->kind)) continue;
 #ifdef MINE_HOURS
-        if (machine->hp && !hours_worker(i)) {
+        if (!hours_response_work(i)) {
             machine->phase = MINE_DRILL_BLOCKED;
             continue;
         }
@@ -577,7 +613,7 @@ static void tick_drills(void)
         if (machine->kind == B_HEAVY_DRILL) {
             quantity = ore == TERRAIN_ORE_CLEAVABLE ? MINE_CLEAVABLE_HEAVY_QUANTITY : 3u;
         }
-        if (quantity > DRILL_BUFFER - machine->ore) quantity = DRILL_BUFFER - machine->ore;
+        if (quantity > SIM_DRILL_BUFFER - machine->ore) quantity = SIM_DRILL_BUFFER - machine->ore;
         quantity = world_ore_take(machine->x, machine->y, quantity);
         machine->ore += quantity;
 #ifdef MINE_HOURS

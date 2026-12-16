@@ -204,7 +204,7 @@ static void forecast(uint8_t ware)
     if (tables<R.markets) tables=R.markets;
     uint8_t arriving=next_shelf(ware,next,tables,bidder,civic);
     uint8_t base=market_base(ware,bidder,civic,freight ? freight-1u : 0u);
-    headline(1,"The Exchange forecast");
+    headline(1,"Exchange price forecast");
     option(2,PG_GOOD,ware,wares[ware]); add(2," counter");
     option(3,PG_MANUAL,HI_PRICE,"[i] Ask now "); money(3,hours_market_ask(ware));
     add(3,"   Next "); money(3,marginal(ware,base,arriving ? arriving-1u : 0u,SPREAD));
@@ -235,7 +235,7 @@ void hours_page_market(void) MINE_BANKED
         forecast(U.ref<GOODS ? U.ref : R.industry);
         return;
     }
-    headline(1,"Rates at the bell");
+    headline(1,"Current Exchange rates");
     hint(3,"Ask   Bid   Shelf");
     for (uint8_t i=0;i<GOODS;++i) {
         uint8_t y=5u+i;

@@ -143,6 +143,13 @@ void hours_forecast(uint8_t site,const HoursCover *cover,uint8_t chances[HZ_COUN
     else memset(chances,0,HZ_COUNT);
 }
 
+uint8_t hours_quiet(const uint8_t chances[HZ_COUNT]) MINE_BANKED
+{
+    uint8_t quiet=HOURS_CHANCES;
+    for (uint8_t h=0;h<HZ_COUNT;++h) quiet-=chances[h];
+    return quiet;
+}
+
 /* Isolate the article's direct effect without moving a patron's standing
  * or exposing information the House has not yet received. */
 void hours_article_forecast(uint8_t site,uint8_t article,uint8_t chances[HZ_COUNT]) MINE_BANKED
@@ -261,9 +268,12 @@ uint8_t hours_incident(uint8_t site,uint8_t defended) MINE_BANKED
 
     uint8_t severity=1u+campaign_random(6u)+(hours_pressure(site,hazard)>=24u);
     uint8_t protection=0;
-    if (hazard==HZ_WILDS || hazard==HZ_CRIME) protection=limit(defended,2u);
-    if (hours_post_talent(site,HS_HIRED_GUARD)) ++protection;
     severity=limit(severity,6u);
+    if (hazard==HZ_WILDS || hazard==HZ_CRIME)
+        protection=limit(defended&~HOURS_POSTED_GUARD,2u);
+    if (hazard==HZ_WILDS && (defended&HOURS_POSTED_GUARD) &&
+        severity<=1u+hours_level(HX_DISCIPLINE)) ++protection;
+    if (hours_post_talent(site,HS_HIRED_GUARD)) ++protection;
     severity=severity>protection ? severity-protection : 0;
     if (severity || !R.site[site].last) mark(site,hazard+1u);
     return severity;

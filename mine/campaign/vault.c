@@ -11,6 +11,9 @@
 #endif
 #ifdef MINE_BANKED_ROM
 #include "tutorial.h"
+#ifdef MINE_HOURS
+#include "hours/shift_dial.h"
+#endif
 #include <gb/gb.h>
 
 __at (0xd000) Realm realm;
@@ -157,6 +160,12 @@ void campaign_reset(void) MINE_BANKED
 #endif
 #endif
     campaign_start(mine_sim.seed);
+#ifdef MINE_HOURS
+    campaign_new_deed();
+#ifdef MINE_BANKED_ROM
+    shift_dial_dirty=0u;
+#endif
+#endif
 #ifdef MINE_TRIAL
 #if defined(MINE_BANKED_ROM) && !defined(MINE_HOURS)
     R.trial_rules=terms;

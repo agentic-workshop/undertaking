@@ -1,4 +1,7 @@
 #include "country.h"
+#ifdef MINE_HOURS
+#include "menu/cash.h"
+#endif
 
 #if defined(MINE_TRIAL) && !defined(MINE_HOURS)
 static void steward_recall(void);
@@ -13,6 +16,9 @@ static void steward_recall(void);
 static uint8_t appoint(uint8_t id,uint8_t officer)
 {
     if (id>CITY_COUNCIL || (id<TITLES && !R.site[id].owned)) return BAD_SITE;
+#ifdef MINE_HOURS
+    if (officer==(id==CITY_COUNCIL ? R.regent : R.site[id].officer)) return ALREADY;
+#endif
     if (officer) {
         if (officer>STAFF || !R.officer[officer-1u].hired || R.officer[officer-1u].dead==DEAD)
             return NO_OFFICER;
@@ -88,14 +94,71 @@ static uint8_t purchase(uint8_t id)
     return OKAY;
 }
 
+#ifdef MINE_HOURS
+static uint8_t repair_bill(uint8_t id)
+{
+    return id<PITS && R.site[id].fault==STRIKE ? mine_sim.debt : campaign_bill(id);
+}
+
+static uint8_t repair_terms(uint8_t id)
+{
+    uint8_t fault=R.site[id].fault;
+    if (!fault) return ALREADY;
+    if (fault==DRY) return NO_DRILL;
+    return campaign_enough(repair_bill(id)) ? OKAY : SHORT_CASH;
+}
+
+static uint8_t retire_terms(void)
+{
+    if (R.where!=HOME_PIT) return BAD_SITE;
+    if (!house.balance || house.loan==TITHES) return CLOSED;
+    return campaign_enough(house.balance) ? OKAY : SHORT_CASH;
+}
+
+static uint8_t investment_terms(uint8_t id,uint8_t code)
+{
+    const Holding *h=&R.site[id];
+    if (code==ACT_UPGRADE) {
+        if (h->rank>=3u) return FULL;
+        return campaign_enough(campaign_cost(id)) ? OKAY : SHORT_CASH;
+    }
+    if (h->patrol) return ALREADY;
+    return campaign_enough(12u) ? OKAY : SHORT_CASH;
+}
+
+static uint8_t relief_terms(uint8_t id)
+{
+    if (id>=PITS || R.site[id].fault!=STRIKE || !mine_sim.debt) return NOT_READY;
+    uint8_t arrears=mine_sim.debt;
+    if (arrears>231u || mine_sim.cash>65511u-arrears) return FULL;
+    return campaign_enough(24u+arrears) ? OKAY : SHORT_CASH;
+}
+
+uint8_t campaign_estate_check(uint8_t code,uint8_t id) MINE_BANKED
+{
+    if (code==ACT_RETIRE) return retire_terms();
+    if (id>=TITLES || R.where!=(id<DISTRICT ? id : CITY)) return BAD_SITE;
+    if (!R.site[id].owned) return NEED_TITLES;
+    if (code==ACT_REPAIR) return repair_terms(id);
+    if (code==ACT_RELIEVE) return relief_terms(id);
+    return investment_terms(id,code);
+}
+#endif
+
 static uint8_t upkeep(uint8_t id)
 {
     Holding *h=&R.site[id];
+#ifdef MINE_HOURS
+    uint8_t result=repair_terms(id);
+    if (result!=OKAY) return result;
+    uint8_t bill=repair_bill(id);
+#else
     if (!h->fault) return ALREADY;
     if (h->fault==DRY) return NO_DRILL;
     uint8_t bill=campaign_bill(id);
     if (id<PITS && h->fault==STRIKE) bill=mine_sim.debt;
     if (!campaign_enough(bill)) return SHORT_CASH;
+#endif
     campaign_pay(bill);
     if (id<PITS) {
         if (h->fault==STRIKE) {
@@ -174,6 +237,10 @@ static uint8_t gallery(uint8_t id
 
 uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    uint8_t sweep=code==ACT_WITHDRAW && (arg&PIT_ALL);
+    if (sweep) arg&=127u;
+#endif
     if (code==ACT_TRAVEL) return visit(arg);
     if (code==ACT_SURVEY) return country_search(arg);
 #ifdef MINE_HOURS
@@ -203,9 +270,14 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
         return campaign_next();
     }
     if (code==ACT_RETIRE) {
+#ifdef MINE_HOURS
+        uint8_t result=retire_terms();
+        if (result!=OKAY) return result;
+#else
         if (R.where!=HOME_PIT) return BAD_SITE;
         if (!house.balance || house.loan==TITHES) return CLOSED;
         if (!campaign_enough(house.balance)) return SHORT_CASH;
+#endif
         campaign_pay(house.balance);
         R.act_cost=house.balance;
         house.paid+=house.balance;
@@ -224,10 +296,9 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
     else if (code==ACT_RELIEVE) {
         /* Resume on the next bell with operating cash. Check the whole
          * amount before settling the first dollar or changing the mine. */
-        if (arg>=PITS || h->fault!=STRIKE || !mine_sim.debt) return NOT_READY;
+        result=relief_terms(arg);
+        if (result!=OKAY) return result;
         uint8_t arrears=mine_sim.debt;
-        if (arrears>231u || mine_sim.cash>65511u-arrears) return FULL;
-        if (!campaign_enough(24u+arrears)) return SHORT_CASH;
         result=upkeep(arg);
         if (result==OKAY) {
             campaign_pay(24);
@@ -237,15 +308,26 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
     }
 #endif
     else if (code==ACT_UPGRADE) {
+#ifdef MINE_HOURS
+        result=investment_terms(arg,code);
+        if (result!=OKAY) return result;
+#endif
         uint8_t cost=campaign_cost(arg);
+#ifndef MINE_HOURS
         if (h->rank>=3u) return FULL;
         if (!campaign_enough(cost)) return SHORT_CASH;
+#endif
         ++h->rank;
         campaign_pay(cost);
         R.act_cost=cost;
     } else if (code==ACT_GUARD) {
+#ifdef MINE_HOURS
+        result=investment_terms(arg,code);
+        if (result!=OKAY) return result;
+#else
         if (h->patrol) return ALREADY;
         if (!campaign_enough(12)) return SHORT_CASH;
+#endif
         h->patrol=2;
         campaign_pay(12);
         R.act_cost=12;
@@ -258,7 +340,11 @@ uint8_t campaign_manage(uint8_t code,uint8_t arg) MINE_BANKED
     );
 #endif
     else if (code==ACT_WITHDRAW) {
+#ifdef MINE_HOURS
+        uint16_t amount=pit_transfer(sweep);
+#else
         uint16_t amount=sim_investment_cash();
+#endif
         if (!amount) return NO_TRANSFER;
         if (amount>65535u-R.cash) return FULL;
         mine_sim.cash-=amount;

@@ -41,6 +41,10 @@ typedef struct {
     uint8_t count, frame, focus, choices, art, invalid, mask;
     uint8_t alternate, ready;
     char text[8];
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    const char *button[3];
+    uint8_t ledger_visit;
+#endif
 } HouseVideo;
 
 #if defined(MINE_BANKED_ROM)
@@ -79,4 +83,8 @@ void load_director(void) MINE_BANKED;
 void load_broker(void) MINE_BANKED;
 void load_master(void) MINE_BANKED;
 void load_veil(void) MINE_BANKED;
+#ifdef MINE_HOURS
+/* Paint one compact command from a RAM caption into the shared line buffer. */
+void house_button(const char *label, uint8_t selected) MINE_BANKED;
+#endif
 #endif

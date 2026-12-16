@@ -9,6 +9,12 @@
 #include "rail.h"
 #include "hal.h"
 #include "atlas_ink.inc"
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+#include "hours/shift_dial.h"
+#define CHART_DIAL
+static uint8_t map_x(uint8_t x,uint8_t y);
+static uint8_t map_y(uint8_t y);
+#endif
 
 enum {
     NW=1, NE=2, WEST=4, EAST=8, SW=16, SE=32, TRACK=63,
@@ -26,6 +32,9 @@ typedef struct {
     uint8_t length,reverse,step,frame,phase;
     uint8_t station[STATIONS],rails[ATLAS_SIZE],ground[(ATLAS_SIZE+1)/2],train[RAIL_PATH];
     uint8_t stops[(STATIONS+7)/8],lens;
+#ifdef CHART_DIAL
+    uint8_t dial;
+#endif
 } Chart;
 #define C (*(Chart *)(void *)U.printed)
 #define draft (house_video.line)
@@ -33,6 +42,13 @@ typedef char StampFits[sizeof(Chart)<=10u*sizeof U.printed[0] &&
     sizeof U.line[0]==40u && sizeof house_video.line>=ATLAS_SIZE &&
     ATLAS_COLS==17 && ATLAS_ROWS==13 && STATIONS==20 &&
     2*RAIL_PATH<=87 ? 1 : -1];
+#ifdef CHART_DIAL
+typedef char ChartDialFits[2*RAIL_PATH<=DIAL_TILE && AT_CAMEO<=256u+DIAL_TILE ? 1 : -1];
+static uint8_t behind_clock(uint8_t x,uint8_t y)
+{
+    return y<28u && (C.dial ? x>132u : x<28u);
+}
+#endif
 
 /* Record marks in row order, independently of the historic addresses
  * in the old survey. The actual terrain is always the same one used
@@ -161,9 +177,17 @@ static void rule(void)
         r[i]=AT_TOOLS+fig[i];
         r[i+20u]=0;
     }
+#ifdef CHART_DIAL
+    /* Keep the address, track total and A+B legend between both corners. */
+    r[1]=r[2]=AT_TOOLS+1u;
+    r[3]=10u+C.y;
+    r[4]=(C.x+1u)/10u;
+    r[5]=(C.x+1u)%10u;
+#else
     r[1]=10u+C.y;
     r[2]=(C.x+1u)/10u;
     r[3]=(C.x+1u)%10u;
+#endif
     uint8_t at=C.total>=100u ? 8u : 9u;
     r[at-2u]=AT_TOOLS+2u;
     r[at-1u]=AT_TOOLS+3u;
@@ -178,9 +202,17 @@ static void rule(void)
     if (C.total>=10u) r[at++]=C.total/10u%10u;
     r[at++]=C.total%10u;
     r[at]=AT_TOOLS+2u;
+#ifdef CHART_DIAL
+    r[13]=10;
+    r[14]=AT_TOOLS+5u;
+    r[15]=11;
+    r[16]=AT_TOOLS+7u+U.overlay;
+    r[17]=r[18]=AT_TOOLS+1u;
+#else
     r[15]=10;
     r[17]=11;
     if (U.overlay) ++r[18];
+#endif
 }
 
 /* A single vertical meander. For the lower and upper bend we need
@@ -279,6 +311,9 @@ static void slopes(uint8_t *a,uint8_t *b,uint8_t x,uint8_t kind,uint8_t rise,
 
 static void flag(uint8_t cx,uint8_t cy,uint8_t pos,uint8_t stop)
 {
+#ifdef CHART_DIAL
+    if (behind_clock(cx+7u,cy+5u)) return;
+#endif
     uint8_t id,pal,stop_here=halt(stop);
     if (owned(stop)) {
         if (stop<DISTRICT && R.site[stop].known.fault) { id=stop_here ? HALT+2u : ALARM; pal=5; }
@@ -321,7 +356,11 @@ static void panorama(uint8_t pos,uint8_t x,uint8_t y)
         uint16_t first=AT_LAND+16u*kind+4u*variant;
         if (!(v&28u) && kind!=RIVER && kind!=HAMLET) {
             static const uint8_t cameo[]={0,4,8,0,12,16,0,20};
+#ifdef MINE_HOURS
+            first=SURVEY_CAMEOS+cameo[kind];
+#else
             first=AT_CAMEO+cameo[kind];
+#endif
         }
         uint8_t ink=tone[kind];
         if (kind==HAMLET) ink=3;
@@ -461,6 +500,10 @@ void atlas_draw(uint8_t partial) MINE_BANKED
     if (U.anchor!=C.anchor || target!=C.target) paint=1;
     C.target=target;
     C.anchor=U.anchor;
+#ifdef CHART_DIAL
+    uint8_t dial=map_x(C.x,C.y)>=124u && map_y(C.y)<36u ? 0u : DIAL_COLUMN;
+    if (C.dial!=dial) { paint=1; C.dial=dial; }
+#endif
     rule();
     if (partial) hal_hold_sprites();
     if (paint) {
@@ -468,6 +511,9 @@ void atlas_draw(uint8_t partial) MINE_BANKED
         if (target!=NONE) trace(C.anchor,target,1,0);
         if (U.overlay) fold();
         else unfurl();
+#ifdef CHART_DIAL
+        shift_dial_map(C.dial);
+#endif
     }
     if (partial) {
         /* Even a cursor-only move changes the first LCD row. Latch
@@ -482,7 +528,11 @@ void atlas_draw(uint8_t partial) MINE_BANKED
     if (paint) {
         map_window_paint();
     } else {
+#ifdef CHART_DIAL
+        hal_window_row(3,0,3,strip(0)+3u,0);
+#else
         hal_window_row(1,0,3,strip(0)+1u,0);
+#endif
         U.line[0][0]=0;
     }
 }
@@ -500,6 +550,12 @@ static uint8_t map_y(uint8_t y)
 static void pointer(uint8_t pos,uint8_t index,uint8_t id,uint8_t pal)
 {
     uint8_t x=pos%17u,y=pos/17u;
+#ifdef CHART_DIAL
+    if (behind_clock(map_x(x,y),map_y(y)-(U.overlay ? 0u : 10u))) {
+        hal_hide_sprite(index);
+        return;
+    }
+#endif
     if (!U.overlay && !shown(x,y)) hal_hide_sprite(index);
     else if (U.overlay) hal_sprite(index,map_x(x,y)+4u,map_y(y)+12u,BEAD,pal);
     else hal_sprite(index,map_x(x,y)+4u,map_y(y)+2u,id,pal);
@@ -529,6 +585,9 @@ static void express(void)
     cx+=((int16_t)dx*C.phase)>>4;
     cy+=((int16_t)dy*C.phase)>>4;
     if (cx>=160u || cy<12u || cy>108u) { hal_hide_sprite(6); return; }
+#ifdef CHART_DIAL
+    if (behind_clock(cx,cy)) { hal_hide_sprite(6); return; }
+#endif
     uint8_t tile=U.overlay || surveyor ? BEAD+1u : ENGINE+((U.frame>>3)&1u);
     hal_sprite(6,cx+4u,cy+12u,tile,(dx<0 ? FLIP_X : 0u)|3u);
 }

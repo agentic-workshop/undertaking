@@ -32,7 +32,18 @@ def verify_header(data, *, volatile):
         raise ValueError("Incorrect Hours global checksum")
 
 
+def fixed_ram_end(symbols):
+    # A data symbol that crosses D000 aliases a different object on every
+    # WRAM switch. Count the initializer copy as well as zeroed storage.
+    end = max(symbols["s__" + area] + symbols["l__" + area]
+              for area in ("DATA", "BSS", "INITIALIZED"))
+    if symbols["s__DATA"] < 0xC0A0 or end > 0xD000:
+        raise ValueError(f"Hours fixed WRAM must fit C0A0..CFFF (end 0x{end:04X} exclusive)")
+    return end
+
+
 def verify_layout(symbols):
+    fixed_ram_end(symbols)
     fixed_end = max(symbols[f"s__{section}"] + symbols[f"l__{section}"] for section in FIXED_SECTIONS)
     usage = [fixed_end] + [0] * (BANKS - 1)
     for name, length in symbols.items():
@@ -106,6 +117,7 @@ def main():
         rom_sha256=sha256(primary).hexdigest(), volatile_sha256=sha256(alternate).hexdigest(),
         symbols_sha256=sha256(noi.read_bytes()).hexdigest(), volatile_header_changes=changes,
         bank_bytes=usage, hours_object_banks=assignments, objects_checked=len(args.objects),
+        fixed_ram_end=fixed_ram_end(symbols), fixed_ram_free=0xD000 - fixed_ram_end(symbols),
         cross_bank_call_sites=sites,
     )
     args.out.write_text(json.dumps(record, indent=2) + "\n")

@@ -4,6 +4,8 @@
 #include "sim.h"
 #include "fsm.h"
 
+#define SIM_DRILL_BUFFER 8u
+
 extern SimState mine_sim;
 
 /* A campaign moves these otherwise local timers with the matching pit. */
@@ -24,6 +26,9 @@ uint8_t sim_freight_wants_crane(void) MINE_BANKED;
 uint8_t sim_freight_wants_crew(void) MINE_BANKED;
 uint8_t sim_freight_drill_busy(uint8_t slot) MINE_BANKED;
 void sim_freight_remove_drill(uint8_t slot) MINE_BANKED;
+#ifdef MINE_HOURS
+uint8_t sim_freight_braked(const SimCart *cart) MINE_BANKED;
+#endif
 
 void sim_combat_init(uint16_t seed) MINE_BANKED;
 void sim_combat_remove_machine(uint8_t slot) MINE_BANKED;

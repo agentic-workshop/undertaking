@@ -7,6 +7,8 @@
 #include "score.h"
 #ifdef MINE_HOURS
 #include "hours/cases.h"
+#include "hours/machinery.h"
+#include "hours/response.h"
 #endif
 
 enum {
@@ -32,7 +34,11 @@ static const uint16_t periods[]={
 typedef struct { uint8_t tune[8], reply[8], bass[8], brush[8]; } Bar;
 #define SOFT(n) (128u+(n))
 #define LONG(n) (64u+(n))
-enum { HUSH, SAND, CHAIN, RIM, THUD };
+enum { HUSH, SAND, CHAIN, RIM, THUD
+#ifdef MINE_HOURS
+    , HAND_CONTACT, PLANT_CONTACT
+#endif
+};
 
 static const Bar winding[]={
     {{D5,0,F5,E5,0,A4,0,C5},{0,A3,0,0,F4},{LONG(D2)}},
@@ -167,6 +173,27 @@ typedef struct { const Bar *bars; uint8_t steps, tempo, duty; } Part;
 #define PART(a,t,d) {a,sizeof(a)/sizeof(Bar)*8u,t,d}
 #ifdef MINE_HOURS
 #include "hours/score.inc"
+enum { SHIFT_PENDING=32u, SCORE_FLAGS=AWAKE_MASK|SHIFT_PENDING };
+
+void score_shift(void) MINE_BANKED
+{
+    /* Travel and batches can close several shifts before the next frame. */
+    if (!R.muted && !R.ending) wait_frames|=SHIFT_PENDING;
+    else wait_frames&=(uint8_t)~SHIFT_PENDING;
+}
+
+static void shift_bell(void)
+{
+    if (!(wait_frames&SHIFT_PENDING) || (NR52_REG&2u)) return;
+    wait_frames&=(uint8_t)~SHIFT_PENDING;
+    /* The narrow pulse gives one D6 strike bright upper partials.
+     * The falling envelope and 26 length ticks release it within 102 ms. */
+    uint16_t pitch=periods[D6];
+    NR21_REG=38u;
+    NR22_REG=0x51u;
+    NR23_REG=pitch;
+    NR24_REG=0xc0u|(pitch>>8);
+}
 #endif
 static const Part parts[]={
     {0,0,0,0}, PART(winding,12,0x40), PART(road,14,0x80),
@@ -211,10 +238,24 @@ static void answer(uint8_t key,uint8_t envelope,uint8_t length)
 
 static void tap(uint8_t kind)
 {
-    static const uint8_t colour[]={0,0x35,0x4c,0x29,0x65};
-    static const uint8_t duration[]={0,54,48,56,37};
+    static const uint8_t colour[]={0,0x35,0x4c,0x29,0x65
+#ifdef MINE_HOURS
+        ,0x2d,0x63
+#endif
+    };
+    static const uint8_t duration[]={0,54,48,56,37
+#ifdef MINE_HOURS
+        ,57,49
+#endif
+    };
     NR41_REG=duration[kind];
+#ifdef MINE_HOURS
+    /* A brief, pitched crack for a hand. A lower, wider knock for plant. */
+    static const uint8_t envelope[]={0,0x21,0x21,0x21,0x32,0x41,0x42};
+    NR42_REG=envelope[kind];
+#else
     NR42_REG=kind==THUD ? 0x32 : 0x21;
+#endif
     NR43_REG=colour[kind];
     NR44_REG=0xc0;
 }
@@ -250,7 +291,7 @@ static void play(uint8_t part,uint8_t field,uint8_t occupied)
     const Bar *bar=bars+((position&127u)>>3);
     uint8_t at=position&7u;
 #ifdef MINE_HOURS
-    wait_frames=(wait_frames&AWAKE_MASK)|track->tempo;
+    wait_frames=(wait_frames&SCORE_FLAGS)|track->tempo;
     uint8_t bass_level=(part==MOTH || (part==PIT && field==ABOVE_GROUND)) ? 0x60 : 0x40;
     if ((NR32_REG&0x60u)!=bass_level) NR32_REG=bass_level;
 #else
@@ -277,6 +318,15 @@ static void play(uint8_t part,uint8_t field,uint8_t occupied)
     }
     n=bar->reply[at];
     if (n && !occupied) answer(n&63u,n&128u ? 0x22 : 0x33,8);
+#ifdef MINE_HOURS
+    if (field && house.condition==WORKING && (SVBK_REG&6u)==0u) {
+        uint8_t strikes=0;
+        for (uint8_t i=0;i<SIM_ENEMY_CAPACITY;++i) strikes|=hours_plant_strikes[i];
+        /* Give a shared tick one voice. Plant takes the heavier accent. */
+        if (strikes&HOURS_PLANT_FRESH) { tap(PLANT_CONTACT); return; }
+        if (response_hits) { tap(HAND_CONTACT); return; }
+    }
+#endif
     n=bar->brush[at];
     if (n && (!echo || n==THUD)) tap(n);
 }
@@ -317,6 +367,7 @@ void score_field(void) MINE_BANKED
     uint8_t awake=wait_frames>>AWAKE_SHIFT;
     uint8_t part=threat ? ALARM : awake ? power_score(awake-1u) : PIT;
     play(part,ui.y>WORLD_SURFACE_Y ? UNDERGROUND : ABOVE_GROUND,0);
+    shift_bell();
 #else
     play(threat ? ALARM : PIT,1,0);
 #endif
@@ -330,6 +381,9 @@ static void silence(void)
         song=MUTED;
     }
     U.sound_step=0;
+#ifdef MINE_HOURS
+    wait_frames&=(uint8_t)~SHIFT_PENDING;
+#endif
 }
 
 /* Cursor, forward, back, contract, refusal, resolution, sound on.
@@ -346,7 +400,11 @@ void page_beep(uint8_t sound) MINE_BANKED
         power();
         song=POST;
         position=0;
+#ifdef MINE_HOURS
+        wait_frames=(wait_frames&SHIFT_PENDING)|9u;
+#else
         wait_frames=9;
+#endif
     }
     U.sound=sound;
     U.sound_step=sound>=3u ? 18u : 5u;
@@ -387,11 +445,18 @@ void page_music(void) MINE_BANKED
     /* Cache the revealed power while the book is mapped. The field
      * only reads fixed WRAM and the active mine. */
     uint8_t awake=R.crisis && R.sleeper<SPIRITS ? R.sleeper+1u : 0;
-    wait_frames=(wait_frames&FRAME_WAIT)|(awake<<AWAKE_SHIFT);
+    wait_frames=(wait_frames&(SHIFT_PENDING|FRAME_WAIT))|(awake<<AWAKE_SHIFT);
+    if (R.ending || U.page==PG_ORIGIN || U.page==PG_RESUME || U.page==PG_RESTORE)
+        wait_frames&=(uint8_t)~SHIFT_PENDING;
 #endif
     if (U.sound_step && --U.sound_step==12u) {
         static const uint8_t replies[]={A5,D4,Fs4,D5};
         answer(U.sound==5u && R.ending==DEVOURED ? Ab3 : replies[U.sound-3u],0x43,10);
     }
     play(book_part(),0,U.sound_step);
+#ifdef MINE_HOURS
+    /* Leave the receipt and answering pulse intact. Start only in a
+     * rest with enough time before the next score step. */
+    if (!U.sound_step && (wait_frames&FRAME_WAIT)>=7u) shift_bell();
+#endif
 }

@@ -1,4 +1,5 @@
 #include "hours/glossary.h"
+#include "hours/fuel.h"
 #include "hours/risk.h"
 
 static void statement_number(uint8_t y,uint8_t topic,const char *label,uint16_t n)
@@ -18,6 +19,12 @@ static void statement_stock(uint8_t y,uint8_t topic,const char *label,uint8_t n,
     statement_number(y,topic,label,n);
     add(y," ");
     add(y,wares[good]);
+}
+
+static void statement_bunker(uint8_t y,uint8_t id)
+{
+    option(y,PG_SUPPLY,id,"Coal bunker    "); num(y,HRS.crew[id].bunker);
+    add(y,"/"); num(y,HH_BUNKER_MAX);
 }
 
 static void statement_heading(uint8_t id,const Holding *h)
@@ -65,6 +72,7 @@ static void statement_accounts(uint8_t id,const Ledger *file)
     if (file->gross>=file->cost)
         statement_money(y,HI_PROFITS,"[i] Net gain ",file->gross-file->cost);
     else statement_money(y,HI_PROFITS,"[i] Net loss ",file->cost-file->gross);
+    if (id<PITS && U.choices<sizeof U.row) statement_bunker(16,id);
 }
 
 static void statement_steward(uint8_t id,const Holding *h)
@@ -83,6 +91,10 @@ static void statement_steward(uint8_t id,const Holding *h)
     if (p!=R.where || R.travelling) option(14,OP_ATLAS,p,"Find on map");
     else if (p==CITY) option(14,PG_WARD,id-DISTRICT,"Visit the ward");
     else option(14,OP_HERE,0,"Visit in person");
+    if (id<PITS) {
+        if (U.choices+1u<sizeof U.row) option(15,PG_RISK,id,"Compare risks and cover");
+        statement_bunker(16,id);
+    }
 }
 
 static void statement_mail(uint8_t id,const Holding *h)
@@ -105,7 +117,8 @@ static void statement_mail(uint8_t id,const Holding *h)
         option(12,PG_LETTERS,0,"Dispatches");
     } else if (id==HOME_PIT) option(11,PG_NOTE,0,"Opening agreement");
     option(14,PG_PRIMER,PR_REPORT,"How reports travel");
-    option(16,PG_TITLES,0,"All holdings");
+    option(id<PITS ? 15u : 16u,PG_TITLES,0,"All holdings");
+    if (id<PITS) statement_bunker(16,id);
 }
 
 static void report(void)

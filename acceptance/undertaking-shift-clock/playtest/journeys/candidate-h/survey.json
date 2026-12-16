@@ -1,0 +1,607 @@
+{
+  "site": 16,
+  "quote": [
+    "Vesna    Baths",
+    "House $0",
+    "File for the public inquiry",
+    "Fee to House   $9",
+    "Samples   2 Ichor   1 note",
+    "The private offer will close.",
+    "Time    1 shift",
+    "Sign",
+    "A Sign  B Cancel"
+  ],
+  "before": {
+    "turn": 1,
+    "cash": 0,
+    "insight": 0,
+    "receipts": 0,
+    "goods": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after": {
+    "turn": 2,
+    "cash": 49,
+    "insight": 1,
+    "receipts": 49,
+    "goods": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "selected_row_restored": [
+    0,
+    16,
+    0
+  ],
+  "fee": 9,
+  "good": 2,
+  "samples": 2,
+  "source_sha256": "590a1ce4c95fb246b7f311c76bdbc808bf7016f5aa208fef712d51cf477fa718",
+  "rom_sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+  "symbols_sha256": "7c90221bd25b8c8afda48e0a3d6f4341ccd46cc87372b8492bcf2192b73dc61d",
+  "signed_slots_unchanged": true,
+  "trace": {
+    "frames": 895,
+    "min_sp": "0xdf5a",
+    "sampled_stack_margin": 730,
+    "sampled_sprites": 6,
+    "sampled_sprites_per_line": 3,
+    "pages": [
+      "CONFIRM",
+      "DESK",
+      "MINE",
+      "NEWS",
+      "RESUME",
+      "RIDE",
+      "WILD",
+      "WORLD"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        258,
+        "a"
+      ],
+      [
+        322,
+        "select"
+      ],
+      [
+        347,
+        "down"
+      ],
+      [
+        356,
+        "down"
+      ],
+      [
+        364,
+        "down"
+      ],
+      [
+        372,
+        "down"
+      ],
+      [
+        380,
+        "down"
+      ],
+      [
+        388,
+        "down"
+      ],
+      [
+        412,
+        "right"
+      ],
+      [
+        435,
+        "right"
+      ],
+      [
+        458,
+        "down"
+      ],
+      [
+        466,
+        "down"
+      ],
+      [
+        474,
+        "down"
+      ],
+      [
+        482,
+        "down"
+      ],
+      [
+        490,
+        "down"
+      ],
+      [
+        498,
+        "down"
+      ],
+      [
+        506,
+        "down"
+      ],
+      [
+        514,
+        "down"
+      ],
+      [
+        537,
+        "down"
+      ],
+      [
+        545,
+        "down"
+      ],
+      [
+        553,
+        "down"
+      ],
+      [
+        561,
+        "down"
+      ],
+      [
+        569,
+        "down"
+      ],
+      [
+        577,
+        "down"
+      ],
+      [
+        585,
+        "down"
+      ],
+      [
+        593,
+        "down"
+      ],
+      [
+        615,
+        "a"
+      ],
+      [
+        641,
+        "up"
+      ],
+      [
+        653,
+        "a"
+      ],
+      [
+        676,
+        "a"
+      ],
+      [
+        706,
+        "a",
+        96
+      ],
+      [
+        806,
+        "b"
+      ],
+      [
+        831,
+        "a"
+      ],
+      [
+        852,
+        "a"
+      ],
+      [
+        878,
+        "b"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [
+      [
+        706,
+        "TRAVEL",
+        16,
+        1,
+        0
+      ]
+    ],
+    "captures": {
+      "ticket": {
+        "frame": 258,
+        "sha256": "88e53b216d88ad829d2ee4720fdc411acf7bf6d868b74d9d96a18ed596b207fe",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "restored": {
+        "frame": 322,
+        "sha256": "c2f8c378e29fa111a86e99537518bf4fec64fe5b7b825047c69dbc0b43fb60e6",
+        "page": "MINE",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "survey-offers": {
+        "frame": 706,
+        "sha256": "698622937b2e69a4dba67ecee9c42967a9a6467291e5784461f2caf49c9614d2",
+        "page": "WILD",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 255,
+        "tick": 43,
+        "sold": 3,
+        "due": 85
+      },
+      "survey-held-a": {
+        "frame": 802,
+        "sha256": "3378cd60c8d0aa6d33f84c2018fe006cb66267497ec222417c9ef620080ae682",
+        "page": "CONFIRM",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 255,
+        "tick": 43,
+        "sold": 3,
+        "due": 85
+      },
+      "survey-cancelled": {
+        "frame": 831,
+        "sha256": "698622937b2e69a4dba67ecee9c42967a9a6467291e5784461f2caf49c9614d2",
+        "page": "WILD",
+        "seed": "51A7",
+        "turn": 1,
+        "cash": 0,
+        "where": 255,
+        "tick": 43,
+        "sold": 3,
+        "due": 85
+      },
+      "survey-filed": {
+        "frame": 878,
+        "sha256": "9b6fcccd56cdf4266fd84b3caf05039ae8c96a43aead5c5cdcbcfcf9dd9e6bc7",
+        "page": "NEWS",
+        "seed": "51A7",
+        "turn": 2,
+        "cash": 49,
+        "where": 255,
+        "tick": 43,
+        "sold": 5,
+        "due": 123
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 10,
+        "median": 25.5,
+        "worst": 64
+      },
+      "cursor": {
+        "count": 25,
+        "median": 8,
+        "worst": 24
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 0,
+        "size": 2016,
+        "sha256": "9d79d0ffae30c19468d9fbe33de539561e1d45c3e5d41bc4816fc07bf337f7fc",
+        "version": 7
+      }
+    ]
+  },
+  "wait_control": {
+    "turn": 2,
+    "cash": 40,
+    "insight": 0,
+    "receipts": 40,
+    "goods": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "control_trace": {
+    "frames": 874,
+    "min_sp": "0xdf63",
+    "sampled_stack_margin": 739,
+    "sampled_sprites": 6,
+    "sampled_sprites_per_line": 3,
+    "pages": [
+      "DESK",
+      "MINE",
+      "RESUME",
+      "RIDE",
+      "SHIFT",
+      "WILD",
+      "WORLD"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        258,
+        "a"
+      ],
+      [
+        322,
+        "select"
+      ],
+      [
+        347,
+        "down"
+      ],
+      [
+        356,
+        "down"
+      ],
+      [
+        364,
+        "down"
+      ],
+      [
+        372,
+        "down"
+      ],
+      [
+        380,
+        "down"
+      ],
+      [
+        388,
+        "down"
+      ],
+      [
+        412,
+        "right"
+      ],
+      [
+        435,
+        "right"
+      ],
+      [
+        458,
+        "down"
+      ],
+      [
+        466,
+        "down"
+      ],
+      [
+        474,
+        "down"
+      ],
+      [
+        482,
+        "down"
+      ],
+      [
+        490,
+        "down"
+      ],
+      [
+        498,
+        "down"
+      ],
+      [
+        506,
+        "down"
+      ],
+      [
+        514,
+        "down"
+      ],
+      [
+        537,
+        "down"
+      ],
+      [
+        545,
+        "down"
+      ],
+      [
+        553,
+        "down"
+      ],
+      [
+        561,
+        "down"
+      ],
+      [
+        569,
+        "down"
+      ],
+      [
+        577,
+        "down"
+      ],
+      [
+        585,
+        "down"
+      ],
+      [
+        593,
+        "down"
+      ],
+      [
+        615,
+        "a"
+      ],
+      [
+        641,
+        "up"
+      ],
+      [
+        653,
+        "a"
+      ],
+      [
+        676,
+        "a"
+      ],
+      [
+        706,
+        "select"
+      ],
+      [
+        731,
+        "down"
+      ],
+      [
+        740,
+        "down"
+      ],
+      [
+        748,
+        "down"
+      ],
+      [
+        756,
+        "down"
+      ],
+      [
+        764,
+        "down"
+      ],
+      [
+        772,
+        "down"
+      ],
+      [
+        796,
+        "right"
+      ],
+      [
+        819,
+        "right"
+      ],
+      [
+        842,
+        "a"
+      ],
+      [
+        863,
+        "a"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [
+      [
+        706,
+        "TRAVEL",
+        16,
+        1,
+        0
+      ],
+      [
+        874,
+        "WAIT",
+        1,
+        2,
+        40
+      ]
+    ],
+    "captures": {
+      "ticket": {
+        "frame": 258,
+        "sha256": "88e53b216d88ad829d2ee4720fdc411acf7bf6d868b74d9d96a18ed596b207fe",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "restored": {
+        "frame": 322,
+        "sha256": "c2f8c378e29fa111a86e99537518bf4fec64fe5b7b825047c69dbc0b43fb60e6",
+        "page": "MINE",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 43,
+        "sold": 0,
+        "due": 88
+      },
+      "survey-control-bell": {
+        "frame": 874,
+        "sha256": "be0c4ebd1ca199ebf327e927ef341d5b701ac1399b5d5e60e9bb8cbdb4e0e5ad",
+        "page": "SHIFT",
+        "seed": "51A7",
+        "turn": 2,
+        "cash": 40,
+        "where": 255,
+        "tick": 43,
+        "sold": 5,
+        "due": 123
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 8,
+        "median": 25.5,
+        "worst": 64
+      },
+      "cursor": {
+        "count": 33,
+        "median": 8,
+        "worst": 24
+      },
+      "action": {
+        "count": 1,
+        "median": 11,
+        "worst": 11
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 0,
+        "size": 2016,
+        "sha256": "9d79d0ffae30c19468d9fbe33de539561e1d45c3e5d41bc4816fc07bf337f7fc",
+        "version": 7
+      }
+    ]
+  }
+}

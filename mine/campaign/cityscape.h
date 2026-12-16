@@ -8,6 +8,11 @@
 void cityscape_draw(uint8_t partial) MINE_BANKED;
 void cityscape_point(void) MINE_BANKED;
 void cityscape_load(uint8_t plan) MINE_BANKED;
+#ifdef MINE_HOURS
+/* Opening map: paint the surveyed cells at Window tile (3,1), with
+ * blank gutters and no dial. The caller owns the Window and OAM. */
+void cityscape_opening(void) MINE_BANKED;
+#endif
 
 /* Publish the 14 rows of staged U.line map data just after VBlank.
  * Each row carries 20 tile indices followed by 20 CGB attributes. */

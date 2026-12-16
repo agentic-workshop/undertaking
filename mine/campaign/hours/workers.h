@@ -21,6 +21,8 @@ typedef struct {
 } HoursStation;
 
 /* Four bytes in fixed WRAM. The field never looks up a post in the book. */
+/* Read only outside crews.c. Empty bytes skip eight idle slots at a time. */
+extern uint8_t hours_field_posts[3];
 extern uint8_t hours_field_pay;
 void hours_crew_bootstrap(void) MINE_BANKED;
 uint8_t hours_worker(uint8_t index) MINE_BANKED;

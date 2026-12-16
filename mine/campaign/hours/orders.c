@@ -13,7 +13,7 @@ static const char *const reports[]={
     "Bunker empty", "House reserve holds", "Mandate cap reached",
     "Machine register full", "No new seam found", "Patent needed",
     "Water needs drainage", "Hard seam blocks cut", "No sound route",
-    "Pit too exposed", "Pit till below $28"
+    "Pit too exposed", "Mine cannot pay its crew"
 };
 
 static const char *const work_names[]={
@@ -165,5 +165,5 @@ void hours_plan_review(uint8_t code,uint8_t arg) MINE_BANKED
         if (q.drainage&(local ? HPD_WET_JOB : HPD_WET_PLAN))
             drainage_quote(y,q.drainage,local);
     } else row(y++,"Survey at the next shift.");
-    row(13,"Keep $12 House, $28 pit.");
+    row(13,"House keeps $12. Mine pays crew.");
 }

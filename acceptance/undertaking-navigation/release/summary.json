@@ -1,0 +1,271 @@
+{
+  "build": "undertaking-navigation",
+  "revision": 4,
+  "cartridge": "49d1a0f7c05f2cb5da0dceb700c09ce6f79b9df1a07854e83335e97f4e901b24",
+  "verdict": "pass",
+  "scope": "Emulator, browser, build and host tests. No physical console qualification.",
+  "suites": 65,
+  "checks": [
+    "actors",
+    "after-civic",
+    "after-house",
+    "after-mine",
+    "after-trade",
+    "audio",
+    "away",
+    "beasts-host",
+    "bestiary",
+    "camera",
+    "cash-host",
+    "clock",
+    "combined",
+    "crew",
+    "cross",
+    "detours",
+    "discipline",
+    "early",
+    "economy",
+    "encounter",
+    "field",
+    "film",
+    "first-intrusion",
+    "first-training",
+    "input-full",
+    "input-half",
+    "input-quarter",
+    "journal",
+    "layout-full",
+    "layout-half",
+    "layout-quarter",
+    "lease",
+    "lending",
+    "live",
+    "meter",
+    "natural",
+    "opening",
+    "pacing",
+    "pair-1x",
+    "pair-3x",
+    "pictures",
+    "plant",
+    "player",
+    "poses",
+    "practice",
+    "quay",
+    "raster",
+    "reader",
+    "response",
+    "response-host",
+    "second-mine",
+    "shift-1x",
+    "shift-3x",
+    "sign-full",
+    "sign-half",
+    "sign-quarter",
+    "speech",
+    "status",
+    "sweep-full",
+    "sweep-half",
+    "sweep-quarter",
+    "tech",
+    "warnings",
+    "witness",
+    "zoom-host"
+  ],
+  "navigation": {
+    "quarter": {
+      "states": 561,
+      "edges": 1717,
+      "forms": 214,
+      "faults": 0
+    },
+    "half": {
+      "states": 687,
+      "edges": 2126,
+      "forms": 242,
+      "faults": 0
+    },
+    "full": {
+      "states": 631,
+      "edges": 1934,
+      "forms": 226,
+      "faults": 0
+    }
+  },
+  "totals": {
+    "states": 1879,
+    "edges": 5777,
+    "forms": 682,
+    "faults": 0
+  },
+  "reader": {
+    "term_records": 222,
+    "term_panels": 314,
+    "links": 3149,
+    "linkless_panels": 16,
+    "book_records": 116,
+    "book_panels": 260,
+    "revealed_records": 5,
+    "revealed_panels": 9,
+    "lesson_records": 40,
+    "lesson_panels": 78,
+    "maximum_laid_out_width": 146,
+    "public_index": 198,
+    "generated_panels": 661
+  },
+  "timing": {
+    "scenarios": 35,
+    "steady_or_moving": 28,
+    "max_tick_frames": 24,
+    "max_directional_frames": 6,
+    "peak_oam": 34,
+    "peak_per_line": 10,
+    "matched_camera_ticks": 124
+  },
+  "lcd_pairs": 57,
+  "cards": 28,
+  "actor_scenes": 76,
+  "live_advances": 14,
+  "staged_encounters": 17,
+  "trial_ticks_from_contact_setup": {
+    "quiet-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 0,
+      "ore": 12,
+      "wages": 16
+    },
+    "vacant-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 12,
+      "ore": 0,
+      "wages": 16
+    },
+    "tower-1x": {
+      "died_at": 28,
+      "blocked_ticks": 0,
+      "drill_damage": 4,
+      "ore": 0,
+      "wages": 16
+    },
+    "rank-0-1x": {
+      "died_at": 63,
+      "blocked_ticks": 65,
+      "drill_damage": 10,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-5-1x": {
+      "died_at": 38,
+      "blocked_ticks": 40,
+      "drill_damage": 6,
+      "ore": 6,
+      "wages": 16
+    },
+    "busy-1x": {
+      "died_at": 23,
+      "blocked_ticks": 58,
+      "drill_damage": 4,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-1-1x": {
+      "died_at": 58,
+      "blocked_ticks": 60,
+      "drill_damage": 10,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-2-1x": {
+      "died_at": 53,
+      "blocked_ticks": 55,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "rank-3-1x": {
+      "died_at": 48,
+      "blocked_ticks": 50,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "rank-4-1x": {
+      "died_at": 43,
+      "blocked_ticks": 45,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "unpaid-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 12,
+      "ore": 0,
+      "wages": 0
+    }
+  },
+  "away_cases": 29,
+  "practice_06_hits": [
+    {
+      "frame": 295,
+      "game_frame": 1063,
+      "tick": 459,
+      "first_apu_sample": 237076,
+      "fungus_hp": 5
+    },
+    {
+      "frame": 511,
+      "game_frame": 1279,
+      "tick": 471,
+      "first_apu_sample": 410665,
+      "fungus_hp": 4
+    },
+    {
+      "frame": 728,
+      "game_frame": 1496,
+      "tick": 483,
+      "first_apu_sample": 585057,
+      "fungus_hp": 3
+    },
+    {
+      "frame": 942,
+      "game_frame": 1710,
+      "tick": 495,
+      "first_apu_sample": 757038,
+      "fungus_hp": 2
+    },
+    {
+      "frame": 1152,
+      "game_frame": 1920,
+      "tick": 507,
+      "first_apu_sample": 925804,
+      "fungus_hp": 1
+    },
+    {
+      "frame": 1361,
+      "game_frame": 2129,
+      "tick": 519,
+      "first_apu_sample": 1093767,
+      "fungus_hp": 0
+    }
+  ],
+  "practice_06_frames": 1868,
+  "player_screens": 24,
+  "practice_saves": 8,
+  "guide_pages": 22,
+  "guide_lcd_images": 63,
+  "source_inputs": 366,
+  "compiler_warnings": [
+    "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/land.c:34: warning 126: unreachable code",
+    "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/navigation.c:481: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+  ]
+}

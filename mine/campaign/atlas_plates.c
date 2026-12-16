@@ -18,7 +18,13 @@ void atlas_load(uint8_t fold) MINE_BANKED
     hal_zoom_bg_pattern(0,0,128u,ink);
     hal_zoom_bg_pattern(0,128u,fold ? sizeof survey_fold/TILE_BYTES-128u : 128u,ink+128u*TILE_BYTES);
     if (!fold) {
+#ifdef MINE_HOURS
+        hal_zoom_bg_pattern(1,0,AT_CAMEO-256u,survey_face+256u*TILE_BYTES);
+        hal_zoom_bg_pattern(1,SURVEY_CAMEOS-256u,sizeof survey_face/TILE_BYTES-AT_CAMEO,
+                            survey_face+AT_CAMEO*TILE_BYTES);
+#else
         hal_zoom_bg_pattern(1,0,sizeof survey_face/TILE_BYTES-256u,survey_face+256u*TILE_BYTES);
+#endif
     }
 }
 

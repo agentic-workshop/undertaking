@@ -137,6 +137,15 @@ void campaign_politics(void) MINE_BANKED
     }
 }
 
+#ifdef MINE_HOURS
+uint8_t campaign_city_note_check(void) MINE_BANKED
+{
+    if (R.where!=CITY) return BAD_SITE;
+    if (!R.debt) return ALREADY;
+    return campaign_enough(R.debt) ? OKAY : SHORT_CASH;
+}
+#endif
+
 uint8_t campaign_finance(uint8_t code,uint8_t arg) MINE_BANKED
 {
     static const uint8_t principal[]={0,48,90,70};
@@ -144,8 +153,13 @@ uint8_t campaign_finance(uint8_t code,uint8_t arg) MINE_BANKED
     static const uint8_t duration[]={0,16,19,12};
     if (R.where!=CITY) return BAD_SITE;
     if (code==ACT_SETTLE) {
+#ifdef MINE_HOURS
+        uint8_t result=campaign_city_note_check();
+        if (result!=OKAY) return result;
+#else
         if (!R.debt) return ALREADY;
         if (!campaign_enough(R.debt)) return SHORT_CASH;
+#endif
         R.act_cost=R.debt;
         campaign_pay(R.debt);
 #ifdef MINE_HOURS

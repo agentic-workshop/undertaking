@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undertaking · Clock Edition · Start here</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f9f1df;
+    --book: #ebddc3;
+    --ink: #2e242b;
+    --muted: #594842;
+    --wine: #542738;
+    --wine-dark: #3b1b2b;
+    --rule: #bea17a;
+    --brass: #946035;
+    --line: #d7c4a5;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: clamp(0rem, 3.6vw, 3rem);
+    background: #211823;
+    background-image: radial-gradient(ellipse at top, #47303d, #211823 78%);
+    color: var(--ink);
+    font: 1rem/1.55 var(--sans);
+  }
+
+  main {
+    max-width: 69rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.35rem, 5.5vw, 4.65rem);
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    background-image: linear-gradient(90deg, #e8dac0 0, #f9f1df 2.3rem, #f9f1df calc(100% - 2.3rem), #ebdfc7);
+    box-shadow: 0 0 0 5px var(--wine-dark), 0 0 0 6px #ac8057, 0 1.5rem 4rem #170f1caa;
+  }
+
+  h1, h2, p, figure, dl { margin: 0; }
+
+  h1, h2 { font-family: var(--serif); color: var(--wine); }
+  h2 { font-size: clamp(1.4rem, 2.1vw, 1.8rem); line-height: 1.18; }
+  strong { font-weight: 700; }
+
+  a {
+    color: var(--wine-dark);
+    text-decoration-thickness: .075em;
+    text-underline-offset: .2em;
+  }
+
+  a:hover { color: #8c3b44; }
+  a:focus-visible { outline: .18rem solid #225c68; outline-offset: .24rem; }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    align-items: center;
+    padding-block: 1.3rem .85rem;
+    border-bottom: 4px double var(--brass);
+    color: var(--wine);
+    font-family: var(--serif);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .masthead p:first-child::before {
+    display: inline-block;
+    width: .42em;
+    height: .42em;
+    margin: 0 .8em .17em .12em;
+    border: 1px solid var(--brass);
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.3rem);
+    align-items: center;
+    padding: clamp(1.7rem, 4vw, 3rem) 0 2rem;
+  }
+
+  .opening h1 {
+    font-size: clamp(2.4rem, 8.4vw, 5.25rem);
+    font-weight: 700;
+    line-height: .99;
+    letter-spacing: -.072em;
+  }
+
+  .subtitle {
+    margin-top: .52rem;
+    color: var(--brass);
+    font: italic clamp(1.35rem, 2.5vw, 2rem)/1.15 var(--serif);
+  }
+
+  .intro { max-width: 39ch; margin-top: 1.15rem; font-size: 1.1rem; }
+
+  .opening-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-block: 1.4rem 1rem;
+  }
+
+  .opening-links a {
+    display: inline-flex;
+    min-height: 2.85rem;
+    padding: .57rem .9rem;
+    align-items: center;
+    justify-content: center;
+    gap: .47rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: .91rem;
+    font-weight: 700;
+  }
+
+  .opening-links .play {
+    border-color: var(--wine);
+    background: var(--wine);
+    box-shadow: inset 0 0 0 2px var(--wine), inset 0 0 0 3px #ae7b66;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .opening-links .play:hover { border-color: var(--wine-dark); background: var(--wine-dark); }
+  .opening-links .guide { background: #fdf7eb; }
+  .opening-links .guide:hover { background: #f0e2cd; }
+
+  .first-steps {
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .plate { width: 100%; min-width: 0; }
+
+  .plate-frame {
+    position: relative;
+    display: block;
+    padding: .32rem;
+    border: 1px solid var(--brass);
+    background: var(--wine-dark);
+    box-shadow: 0 .4rem 1.1rem #47303d28;
+  }
+
+  .plate-frame::after {
+    position: absolute;
+    inset: .67rem;
+    border: 1px solid #e0ac71bc;
+    content: "";
+    pointer-events: none;
+  }
+
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 10 / 11;
+    object-fit: cover;
+    object-position: center 56%;
+    background: #26192b;
+  }
+
+  figcaption {
+    margin-top: .46rem;
+    text-align: center;
+    color: var(--muted);
+    font: italic .91rem/1.35 var(--serif);
+  }
+
+  .essentials {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding-block: 1.55rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .essentials::before {
+    position: absolute;
+    top: -.28rem;
+    left: calc(50% - .24rem);
+    width: .48rem;
+    height: .48rem;
+    border: 1px solid var(--brass);
+    background: var(--paper);
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .essentials p { margin-top: .48rem; }
+
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem .85rem;
+    margin-top: .8rem;
+    font-size: .9rem;
+  }
+
+  .keys div { display: flex; align-items: baseline; gap: .3rem; }
+  .keys dd { margin: 0; color: var(--muted); }
+
+  kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 .28em;
+    border: 1px solid #ab8b70;
+    border-radius: 3px;
+    background: #fff8e9;
+    color: var(--ink);
+    font: 700 .88em/1.65 var(--sans);
+    text-align: center;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(1.15rem, 3.2vw, 2.25rem);
+    align-items: start;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .clock figure {
+    margin-top: .28rem;
+    padding: .55rem;
+    border: 1px solid var(--brass);
+    background: #10091d;
+  }
+
+  .clock img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .clock p { margin-top: .55rem; font-size: .95rem; }
+
+  .contents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 1.7rem 0 1.5rem;
+  }
+
+  .contents p {
+    min-block-size: 3.1em;
+    margin-top: .48rem;
+    font-size: .95rem;
+  }
+
+  .contents ul {
+    display: grid;
+    padding: 0;
+    margin: .62rem 0 0;
+    list-style: none;
+  }
+
+  .contents a {
+    display: grid;
+    min-height: 2.9rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .45em 1em;
+    padding: .55rem 0;
+    border-top: 1px solid var(--line);
+    font-weight: 650;
+  }
+
+  .contents a > span:last-child {
+    text-align: right;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: .84rem;
+  }
+
+  .link-note { color: var(--muted); }
+  .link-note strong { color: var(--wine); }
+
+  footer {
+    padding-block: .8rem 1.1rem;
+    border-top: 4px double var(--brass);
+    color: var(--muted);
+    font-size: .86rem;
+  }
+
+  @media (max-width: 58rem) {
+    .opening h1 { font-size: clamp(2.4rem, 7.7vw, 4.5rem); }
+  }
+
+  @media (max-width: 45rem) {
+    body { padding: .5rem; }
+    main {
+      padding-inline: clamp(1rem, 5vw, 2rem);
+      box-shadow: none;
+    }
+    .opening { grid-template-columns: 1fr; gap: 1.4rem; }
+    .opening h1 { font-size: clamp(2.4rem, 12.3vw, 4.2rem); }
+    .plate { max-width: 25rem; justify-self: center; }
+    .plate img { aspect-ratio: 5 / 4; object-position: center 48%; }
+    .essentials, .clock, .contents { grid-template-columns: 1fr; gap: 1.25rem; }
+    .clock figure { grid-row: 2; max-width: 27rem; }
+    .contents p { min-block-size: 0; }
+  }
+
+  @media (max-width: 28rem) {
+    .masthead { font-size: .72rem; gap: .25rem .55rem; }
+  }
+
+  @media (max-width: 23rem) {
+    .opening-links a { width: 100%; }
+    .plate img { aspect-ratio: 6 / 5; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p>House of Hours</p>
+    <p>Offline game kit</p>
+  </header>
+
+  <section class="opening" aria-labelledby="title">
+    <div>
+      <h1 id="title">Undertaking</h1>
+      <p class="subtitle">Clock Edition</p>
+      <p class="intro">You own a mine with a broken lift. Get it running and build up your mining business, called a House.</p>
+      <nav class="opening-links" aria-label="Start here">
+        <a class="play" href="Undertaking.html">Start your House <span aria-hidden="true">→</span></a>
+        <a class="guide" href="guide/Undertaking-Your-First-Shift.pdf">Open the illustrated guide <span aria-hidden="true">→</span></a>
+      </nav>
+      <p class="first-steps">Read page 4 of the guide to find your way to Nine Bells. Click the game and press <kbd>Z</kbd> to choose <strong>Enter</strong>. On <strong>A New Deed</strong>, press <kbd>Shift</kbd> for seed <strong>51A7</strong>. If the tutorial is off, press <kbd>X</kbd> once. Press <kbd>Z</kbd> to sign. To keep playing a saved game, choose <strong>Resume the House</strong>.</p>
+    </div>
+    <figure class="plate">
+      <div class="plate-frame">
+        <img src="@INEZ_ART@" width="704" height="939" alt="Inez, in a work cap and goggles, stands above a lantern with the mine and Mount Orra behind her.">
+      </div>
+      <figcaption>Inez Shaw at Saint Orra</figcaption>
+    </figure>
+  </section>
+
+  <div class="essentials">
+    <section aria-labelledby="controls">
+      <h2 id="controls">At the keyboard</h2>
+      <dl class="keys">
+        <div><dt><kbd>Arrows</kbd></dt><dd>Move</dd></div>
+        <div><dt><kbd>Z</kbd></dt><dd>A</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>B</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Select</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>Start</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="saves">
+      <h2 id="saves">Keep your progress</h2>
+      <p>In the House books, press <kbd>Enter</kbd> and choose <strong>Save to cartridge</strong>. If asked to replace a saved House, the game starts on <strong>Cancel</strong>. To export a backup, click the book icon above the game and choose <strong>Export .sav</strong>.</p>
+    </section>
+  </div>
+
+  <section class="clock" aria-labelledby="clock-title">
+    <figure>
+      <img src="@SHIFT_DIALS@" width="576" height="96" alt="Shift 1 shows zero, one, two and three lit quarters. When the fourth quarter passes, the dial clears and the number below changes to 2.">
+    </figure>
+    <div>
+      <h2 id="clock-title">Read the shift clock</h2>
+      <p>Look at the upper right. The number is the current shift. The gold sections show how many quarters have passed. The fourth quarter starts the next shift.</p>
+      <p>For an inquiry or a Council canvass, press <kbd>Z</kbd> to review the offer. Press <kbd>X</kbd> to cancel or release <kbd>Z</kbd> and press it again to sign.</p>
+      <p>For a look at the founders, open <strong>Portraits</strong> at the <strong>Hiring Hall</strong>. The seven founding paintings move.</p>
+    </div>
+  </section>
+
+  <div class="contents">
+    <section aria-labelledby="practice">
+      <h2 id="practice">Try a practice game</h2>
+      <p>Lessons and visits use practice saves. Each copy resets when you reopen it.</p>
+      <ul>
+        <li><a href="LESSONS.html"><span>Practice lessons</span><span>10 lessons&nbsp; <span aria-hidden="true">→</span></span></a></li>
+        <li><a href="PLAY.html"><span>Saved visits</span><span>16 visits&nbsp; <span aria-hidden="true">→</span></span></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="further">
+      <h2 id="further">Read ahead</h2>
+      <p class="link-note" id="spoilers"><strong>Spoilers.</strong> Both show later choices and endings.</p>
+      <ul>
+        <li><a href="JOURNAL.html" aria-describedby="spoilers"><span>Playtest journal</span><span>100 entries&nbsp; <span aria-hidden="true">→</span></span></a></li>
+        <li><a href="guide/Undertaking-Playthrough-Atlas-Expanded.pdf" aria-describedby="spoilers"><span>Expanded Playthrough Atlas</span><span>PDF&nbsp; <span aria-hidden="true">→</span></span></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>Extract the whole ZIP before you play. Keep the game files and guide folder together. Clock Edition @ROM_SHORT@.</footer>
+</main>
+</body>
+</html>

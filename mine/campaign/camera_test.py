@@ -14,8 +14,10 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from .playtest import Run, BUILD, intro
+    from .speech_check import SpeechCheck
 else:
     from playtest import Run, BUILD, intro
+    from speech_check import SpeechCheck
 
 
 ROM = BUILD / "undertaking.gbc"
@@ -34,7 +36,8 @@ HUD = [149,61,128,129,130,150,61,131,132,133,151,61,61,134,135,152,61,61,136,137
 def pattern_tables():
     """Regenerate reference bytes privately, without relying on linker scratch files."""
     with TemporaryDirectory() as dest:
-        subprocess.run(["node", "campaign/mine/export.mjs", dest], cwd=Path(__file__).resolve().parents[1],
+        flags = ["--hours"] if BUILD.name == "campaign-hours" else []
+        subprocess.run(["node", "campaign/mine/export.mjs", dest, *flags], cwd=Path(__file__).resolve().parents[1],
                        stdout=subprocess.DEVNULL, check=True)
         tables = []
         for letter in "abc":
@@ -123,6 +126,9 @@ class Camera(Run):
         self.z = self.s["_mine_zoom_telemetry"]
         self.request = self.s["_mine_zoom_request"]
         self.settle = self.s["_mine_frame_settled"]
+        self.has_dial = "_shift_dial_draw" in self.s or "_shift_dial_pit_update" in self.s
+        self.has_meter = "_hud_cash_lens" in self.s
+        self.hud_map = 0x9c00 + (3 * 32 if self.has_dial else 0)
         rom = ROM.read_bytes()
 
         def read(name, n):
@@ -131,6 +137,8 @@ class Camera(Run):
             return rom[offset:offset+n]
 
         self.bg, self.obj = patterns(rom, self.s)
+        self.speech = (SpeechCheck(self.s, rom, Path(__file__).resolve().parents[1])
+                       if "_speech_draw" in self.s else None)
         self.actors = json.loads((BUILD/"atlas.json").read_text()).get("actors", [])
         self.cache = self.s["_mine_zoom_cache"]
         self.size, self.slots, self.offset = [int.from_bytes(read("_mine_zoom_"+name, 2), "little")
@@ -169,7 +177,7 @@ class Camera(Run):
         """Check the actual bottom 16 scanlines against the cartridge's tile and palette data."""
         image = self.p.screen.image
         for i in range(40):
-            pos = 0x9c00 + 32*(i//20) + i%20
+            pos = self.hud_origin() + 32*(i//20) + i%20
             tile, attr = self.m[0,pos], self.m[1,pos]
             addr = 0x8800 + (tile^128)*16
             data = self.m[(attr>>3)&1,addr:addr+16]
@@ -181,27 +189,48 @@ class Camera(Run):
                     assert image.getpixel(point)[:3]==self.bg_palette[(attr&7)*4+shade], (self.frame,point)
         self.frame_totals["window_pixel_checks"] += 160*16
 
+    def hud_origin(self):
+        detail_meter = self.has_meter and self.m[self.z+1] == 3
+        return self.hud_map + (128 if detail_meter else 0)
+
     def hud(self):
         """Decode the eight live gauges, including alerts, independently of the HUD's RAM cache."""
         m = self.m
         threats = sum(bool(m[self.sim+LIFT+8+7*i+2]) for i in range(3))
         tiles = HUD.copy()
-        if m[self.sim+18]:
+        cash = self.state(intro.CASH)
+        debt = m[self.sim+18]
+        has_meter = self.has_meter
+        due = debt + m[self.s["_hours_field_pay"]] if has_meter else 0
+        if has_meter:
+            tiles[1] = 114
+        elif debt:
             tiles[1] = 62
         if threats:
             tiles[16] = 62
         attrs = [15 if tile>=128 else 5 if tile==62 else 7 for tile in tiles]
+        if has_meter:
+            attrs[1] = 15
+            if cash < due + 6:
+                attrs[2:5] = [13] * 3
         for bank, values in enumerate([tiles, attrs]):
-            assert m[bank,0x9c00:0x9c14]+m[bank,0x9c20:0x9c34] == values, (self.frame, bank)
-        # Each tile from 128 to 148 contains two 4x6 glyphs in shade three.
+            pos = self.hud_origin()
+            meters = m[bank,pos:pos+20] + m[bank,pos+32:pos+52]
+            assert meters == values, (self.frame, bank)
+        # Each tile from 128 to 148 contains two 4x6 glyphs. The red till
+        # uses copper shade two. Its unused last nibble holds the bevel.
         data = m[1,0x8800:0x8950]
         letters = []
         for i in range(0,len(data),16):
-            ink = [data[k] & data[k+1] for k in range(i+2,i+14,2)]
+            if has_meter and cash < due and i < 48:
+                ink = [~data[k] & data[k+1] & (0xf0 if i == 32 else 0xff)
+                       for k in range(i+2,i+14,2)]
+            else:
+                ink = [data[k] & data[k+1] for k in range(i+2,i+14,2)]
             letters.extend(self.glyphs[bytes((b>>n)&15 for b in ink)] for n in (4,0))
         text = "".join(letters)
         gauges = [text[i:j].strip() for i,j in zip([0,6,12,16,20,28,32,36],[6,12,16,20,28,32,36,42])]
-        expected = [self.state(intro.CASH), self.state(intro.EXTRACTED), m[self.sim+29], threats,
+        expected = [cash, self.state(intro.EXTRACTED), m[self.sim+29], threats,
                     f"{m[self.sim+19]}/{m[self.sim+20]}", m[self.sim+22], self.site[1], f"{m[self.sim+30]}/8"]
         assert gauges == list(map(str,expected)), (self.frame, gauges, expected)
         self.frame_totals["hud_decoded"] += 1
@@ -279,9 +308,20 @@ class Camera(Run):
         assert lcd in (0xe3,0xe9) and m[0xff4a:0xff4c]==[128,7], (self.frame,hex(lcd))
         self.banks[m[0xff70]&7] += 1
         raster = self.p.screen.tilemap_position_list
-        split = any(pos!=raster[0] for pos in raster)
+        split = any(pos[:2] != raster[0][:2] for pos in raster)
         self.frame_totals["split_scroll_frames"] += int(split)
         assert raster[0][2:]==[0,128] and not split, (self.frame,raster[:3])
+        if self.has_dial:
+            for y, (_, _, x, top) in enumerate(raster[:128]):
+                if x == 136:
+                    assert top in (4, 104, 72) and top <= y < top + 24, (self.frame, x, top, y)
+                elif x == 152:
+                    assert self.has_meter and top in (48, 96) and top <= y < top + 32, (self.frame, x, top, y)
+                else:
+                    assert x == 160 or (x, top) == (0, 128), (self.frame, x, top, y)
+            assert all(pos[2:] == [0, 128] for pos in raster[128:]), self.frame
+        else:
+            assert all(pos[2:] == raster[0][2:] for pos in raster), self.frame
         # PyBoy exposes newly latched OAM at VBlank. Verify those cursor pixels and
         # the scroll on the following scanout.
         if self.pending is not None:
@@ -317,7 +357,13 @@ class Camera(Run):
         self.high["sprites"] = max(self.high["sprites"],len(objects))
         self.high["sprites_per_line"] = max(self.high["sprites_per_line"],max(lines))
         assert len(objects)<=40 and max(lines)<=10, (self.frame,len(objects),max(lines))
-        if not m[self.settle]:
+        settled = m[self.settle]
+        if self.speech and lcd&2:
+            speech = self.speech.check(m,oam,m[self.z+1],self.frame,settled=settled)
+            if speech:
+                objects = [oam[i:i+4] for i in range(0,160,4) if 8<oam[i]<160 and i//4 not in speech]
+                self.frame_totals.update(speech_frames=1,speech_checks=len(speech))
+        if not settled:
             return
         ver,scale,x,y,sx,sy,col,row,wy,panel,tick,gen,fault,state = unpack("<BBHH6BH3B",bytes(m[self.z:self.z+17]))
         req,tx,ty,serial = m[self.request:self.request+4]
@@ -386,12 +432,19 @@ class Camera(Run):
 
     def zoom(self):
         old, site = self.m[self.z+1], self.site
-        self.tap("select", duration=24)
-        assert self.m[self.ui+3:self.ui+6]==[3,1,9]
+        if not self.hours:
+            self.tap("select", duration=24)
+            assert self.m[self.ui+3:self.ui+6]==[3,1,9]
         start = self.frame
         blanks = self.frame_totals["transition_uniform"]
         self.transition = True
-        self.tap("a",duration=5)
+        if self.hours:
+            for button in ("a", "b"):
+                self.buttons.append((start, button))
+                self.p.button(button, delay=4)
+            self.advance(5)
+        else:
+            self.tap("a",duration=5)
         self.wait(lambda: self.ready() and self.m[self.z+1]==4-old, 64)
         self.transition = False
         assert self.site==site
@@ -404,13 +457,24 @@ class Camera(Run):
         self.tap("right")
         self.wait(lambda: self.ready() and self.state(intro.CLOCK)==ORDER_TICK,420)
         assert self.site==[12,4]
+        if "_menu_region" in self.s:
+            self.journal_detour()
         start = self.canonical()
         before = self.state(intro.CASH), self.state(intro.ORDERS)
-        self.tap("start",duration=48)
-        assert self.m[self.ui+4]==2 and self.canonical()==start
-        self.capture("pause")
-        self.tap("start",duration=10)
-        for key,menu in [("a",1),("a",2),("a",6),("b",2),("a",6)]:
+        route = [("a",1),("a",2),("a",6),("b",2),("a",6)]
+        if "_menu_region" in self.s:
+            field = self.m[self.z+1:self.z+10]
+            self.tap("a",duration=48)
+            assert self.m[self.ui+4:self.ui+6]==[1,1] and self.m[self.z+11]==4
+            assert self.m[self.z+1:self.z+10]==field and self.canonical()==start
+            self.capture("pause")
+            route = route[1:]
+        else:
+            self.tap("start",duration=48)
+            assert self.m[self.ui+4]==2 and self.canonical()==start
+            self.capture("pause")
+            self.tap("start",duration=10)
+        for key,menu in route:
             self.tap(key,duration=22)
             assert self.m[self.ui+5]==menu and self.canonical()==start
         self.capture("quote")
@@ -420,6 +484,25 @@ class Camera(Run):
         assert self.state(intro.ORDERS)==before[1]+22 and self.state(intro.CASH)==before[0]-22
         self.capture("boiler")
         return start
+
+    def journal_detour(self):
+        world = self.s["_world_terrain_cells"]
+        world_end = self.s["_world_surface_buildings"]+20
+        model = self.m[self.sim:self.ui], self.m[world:world_end]
+        view = self.m[self.z+1:self.z+10]
+        accounts = tuple(self.r(field) for field in ("turn", "field_timer", "cash", "receipts", "expenses"))
+        self.watch = False
+        self.pending = None
+        self.key("start","GUIDE")
+        super().capture("journal")
+        self.advance(48)
+        assert accounts==tuple(self.r(field) for field in ("turn", "field_timer", "cash", "receipts", "expenses"))
+        self.tap("b",duration=8)
+        self.wait(self.ready, 180)
+        assert self.m[self.z+1:self.z+10]==view
+        assert (self.m[self.sim:self.ui], self.m[world:world_end])==model
+        assert accounts==tuple(self.r(field) for field in ("turn", "field_timer", "cash", "receipts", "expenses"))
+        self.watch = True
 
     def hold(self, keys, target):
         self.wait(self.ready)
@@ -490,13 +573,35 @@ class Camera(Run):
             self.step(direction)
         self.hold(["right","down"],[19,63])
         self.moving = False
+        # Releasing the pad can leave a tick partway through sim_tick:
+        # SimState.tick increments before campaign_tick updates the dial.
+        # Start from a newly completed tick and its first complete scanout.
+        # Require both the accounts and the actual pixels to survive A+B.
+        if self.has_meter:
+            old_tick = self.state(intro.CLOCK)
+            stable = None
+            for _ in range(80):
+                self.advance(1)
+                if self.ready() and self.state(intro.CLOCK) != old_tick:
+                    now = self.canonical()
+                    if stable == now:
+                        break
+                    stable = now
+                else:
+                    stable = None
+            else:
+                raise AssertionError("no complete stable scanout at the bottom of the mine")
         self.capture("bottom-east")
         before = self.p.screen.image.crop((0,0,160,128)).tobytes()
         self.zoom()
         self.advance(2)
+        if self.has_meter:
+            assert self.canonical() == stable, "bottom lens change altered simulation"
         self.capture("bottom-switched")
         self.zoom()
         self.advance(1)
+        if self.has_meter:
+            assert self.canonical() == stable, "bottom round trip altered simulation"
         assert before==self.p.screen.image.crop((0,0,160,128)).tobytes(), "bottom round trip"
         self.moving = True
         self.hold(["left"],[0,63])
@@ -504,13 +609,17 @@ class Camera(Run):
         self.hold(["up"],[0,0])
         self.moving = False
         self.capture("west-returned")
+        # The working-pit menu preserves the square where it was opened.
+        # Earlier controller revisions moved back to the surface lift.
+        expected = list(self.site) if "_menu_poll" in self.s else [10,4]
+        assert self.site == [0,0]
         self.watch = False
         self.pending = None
         self.key("b","MINE")
         self.pick("OP_ENTER",target="field")
         self.watch = True
         self.wait(self.ready)
-        assert self.site==[10,4] and self.m[self.z+1]==scale
+        assert self.site==expected and self.m[self.z+1]==scale, (expected,self.site,scale,self.m[self.z+1])
         assert self.m[self.s["_world_surface_buildings"]+12]==3
         self.advance(2)
         self.capture("return")

@@ -23,6 +23,10 @@ uint8_t tutorial_seen(uint8_t id) MINE_BANKED
 #include "score.h"
 #include "transfer.h"
 #include "tutor_ink.h"
+#ifdef MINE_HOURS
+#include "hours/shift_dial.h"
+#include "menu/layout.h"
+#endif
 #define v house_video
 #include "letterpress.h"
 
@@ -66,6 +70,9 @@ static void motion(uint8_t frame)
     if (changed&7u) {
         for (uint8_t i=0;i<v.count;++i) {
             const HousePatch *p=&v.patch[i];
+#ifdef MINE_HOURS
+            if (p->x>=DIAL_COLUMN && p->y<3u) continue;
+#endif
             if (p->x>=5u && (changed&p->group))
                 hal_window_row(p->x,p->y,1,(mask&p->group) ? &p->alt : &p->base,0);
         }
@@ -81,6 +88,18 @@ static void motion(uint8_t frame)
     v.mask=mask;
 }
 
+#ifdef MINE_HOURS
+void menu_tutor_plate(void) MINE_BANKED
+{
+    v.mask=0;
+    portrait();
+}
+
+void menu_tutor(uint8_t frame) MINE_BANKED
+{
+    motion(frame);
+}
+#else
 static void mirror(uint8_t x,uint8_t y,uint8_t hue)
 {
     ink(x,y,hue);
@@ -137,6 +156,9 @@ static void present(uint8_t id,uint8_t review)
     paint_scene(tutorial_lesson(id,review));
     portrait();
     for (uint8_t y=5;y<18u;++y) panel(y);
+#ifdef MINE_HOURS
+    shift_dial_book(DIAL_CURTAIN);
+#endif
     hal_view(0,0,0);
     hal_vsync();
     U.quiet=id;
@@ -164,11 +186,18 @@ static void present(uint8_t id,uint8_t review)
     U.last_page=U.last_art=U.initialized=0;
 }
 
+#endif
+
 static uint8_t offer(uint8_t id)
 {
     if (!id || !R.tutor[0] || tutorial_seen(id)) return 0;
     R.tutor[1u+((id-1u)>>3)]|=bit(id);
+#ifdef MINE_HOURS
+    if (house.page==H_CAMPAIGN) return id;
+    menu_opening(id);
+#else
     present(id,0);
+#endif
     return 1;
 }
 
@@ -232,7 +261,7 @@ uint8_t tutorial_house(void) MINE_BANKED
     case PG_UPKEEP: return offer(TIP_UPKEEP);
     case PG_WORLD: return offer(TIP_WORLD);
     case PG_RIDE: return offer(TIP_RIDE);
-    case PG_LAND: return U.ref<DISTRICT && !R.site[U.ref].owned && offer(TIP_CLAIM);
+    case PG_LAND: return U.ref<DISTRICT && !R.site[U.ref].owned ? offer(TIP_CLAIM) : 0;
     case PG_RANGE: return offer(TIP_RANGE);
     case PG_ROLL: case PG_SERVICE: return offer(TIP_CHARTER);
     case PG_LINES: return offer(TIP_LINES);
@@ -249,8 +278,8 @@ uint8_t tutorial_house(void) MINE_BANKED
     case PG_MILL: return offer(TIP_MILL);
     case PG_SOCKET: return offer(TIP_SOCKET);
     case PG_LAB: return offer(TIP_STUDY);
-    case PG_CHAPEL: return !R.pact && offer(TIP_CHAPEL);
-    case PG_MOUNT: return R.victory && offer(TIP_MOUNT);
+    case PG_CHAPEL: return !R.pact ? offer(TIP_CHAPEL) : 0;
+    case PG_MOUNT: return R.victory ? offer(TIP_MOUNT) : 0;
     case PG_CLASH: return offer(TIP_CLASH);
     default: return 0;
     }
@@ -260,7 +289,7 @@ uint8_t tutorial_house(void) MINE_BANKED
 void tutorial_option(uint8_t id) MINE_BANKED
 {
     if (!id) R.tutor[0]^=1u;
-#ifdef MINE_BANKED_ROM
+#if defined(MINE_BANKED_ROM) && !defined(MINE_HOURS)
     else if (id<TIP_COUNT) present(id,1);
 #endif
 }

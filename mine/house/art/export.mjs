@@ -13,6 +13,11 @@ const target=process.argv[2] || 'build/house';
 mkdirSync(target,{recursive:true});
 const bytes=(list,n=16)=>list.map((v,i)=>(i%n?' ':'\n    ')+v+',').join('');
 const drawings={orra,foundry:()=>orra(true),rider,director,broker,master,veil};
+if (process.argv.includes('--hours')) {
+  const {restored}=await import('../../campaign/art/restored/restored.mjs');
+  for (const name of ['rider','director','broker','master']) drawings[name]=()=>restored(name);
+  drawings.veil=()=>veil(true);
+}
 let brass;
 for(const [name,draw] of Object.entries(drawings)){
   const {palette,rows,tiles,patches,map,attributes}=draw();

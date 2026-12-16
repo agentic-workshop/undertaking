@@ -1,0 +1,2454 @@
+{
+  "rom_sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+  "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/back-from-town.sav",
+  "journal_sha256": "f90444e77861146c5fc613ae0f7f2d221b1095ae44209b9f7a771514f9fd8a2a",
+  "pyboy": "2.9.0",
+  "assertions": {
+    "01-dove-no-fare-or-evidence-on-travel": {
+      "before": {
+        "where": 0,
+        "travelling": 0,
+        "shift": 7,
+        "quarter": 1,
+        "quarters_elapsed": 29,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      },
+      "after": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 1,
+        "quarters_elapsed": 33,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      }
+    },
+    "dove-back-to-arrival-unchanged": {
+      "where": 4,
+      "travelling": 0,
+      "shift": 8,
+      "quarter": 1,
+      "quarters_elapsed": 33,
+      "cash": 39,
+      "expenses": 78,
+      "receipts": 117,
+      "salt": 0,
+      "salt_stock": 11,
+      "case_progress": 0
+    },
+    "03-corda-signed-once": {
+      "before": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 1,
+        "quarters_elapsed": 33,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      },
+      "after": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 2,
+        "quarters_elapsed": 34,
+        "cash": 37,
+        "expenses": 80,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "05-iron-first-no-fare-or-evidence-on-travel": {
+      "before": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 2,
+        "quarters_elapsed": 34,
+        "cash": 37,
+        "expenses": 80,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      },
+      "after": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "salt-shortcut-and-back-unchanged": {
+      "where": 3,
+      "travelling": 0,
+      "shift": 10,
+      "quarter": 2,
+      "quarters_elapsed": 42,
+      "cash": 63,
+      "expenses": 80,
+      "receipts": 143,
+      "salt": 0,
+      "salt_stock": 11,
+      "case_progress": 1
+    },
+    "saint-orra-no-fare-or-evidence-on-travel": {
+      "before": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      },
+      "after": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 2,
+        "quarters_elapsed": 46,
+        "cash": 75,
+        "expenses": 80,
+        "receipts": 155,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "one-salt-lot-signed-once": {
+      "before": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 2,
+        "quarters_elapsed": 46,
+        "cash": 75,
+        "expenses": 80,
+        "receipts": 155,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      },
+      "after": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 3,
+        "quarters_elapsed": 47,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 10,
+        "case_progress": 1
+      }
+    },
+    "12-iron-return-no-fare-or-evidence-on-travel": {
+      "before": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 3,
+        "quarters_elapsed": 47,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 10,
+        "case_progress": 1
+      },
+      "after": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 12,
+        "quarter": 3,
+        "quarters_elapsed": 51,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "13-stubs-signed-once": {
+      "before": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 12,
+        "quarter": 3,
+        "quarters_elapsed": 51,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 11,
+        "case_progress": 1
+      },
+      "after": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 13,
+        "quarter": 0,
+        "quarters_elapsed": 52,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "15-ash-no-fare-or-evidence-on-travel": {
+      "before": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 13,
+        "quarter": 0,
+        "quarters_elapsed": 52,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      },
+      "after": {
+        "where": 6,
+        "travelling": 0,
+        "shift": 15,
+        "quarter": 0,
+        "quarters_elapsed": 60,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "ash-back-to-arrival-unchanged": {
+      "where": 6,
+      "travelling": 0,
+      "shift": 15,
+      "quarter": 0,
+      "quarters_elapsed": 60,
+      "cash": 67,
+      "expenses": 93,
+      "receipts": 160,
+      "salt": 0,
+      "salt_stock": 11,
+      "case_progress": 2
+    },
+    "route-totals": {
+      "before": {
+        "where": 0,
+        "travelling": 0,
+        "shift": 7,
+        "quarter": 1,
+        "quarters_elapsed": 29,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      },
+      "after": {
+        "where": 6,
+        "travelling": 0,
+        "shift": 15,
+        "quarter": 0,
+        "quarters_elapsed": 60,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    }
+  },
+  "witnesses": {
+    "01-dove-quote": {
+      "file": "01-dove-quote.png",
+      "frame": 577,
+      "sha256": "6b12f9c06fc0317cce173f42a150fdb95c4f9e6183a2d594efbf275238734088",
+      "page": "RIDE",
+      "seed": "51A7",
+      "turn": 7,
+      "cash": 39,
+      "where": 0,
+      "tick": 184,
+      "sold": 30,
+      "due": 40,
+      "screen": {
+        "page": "RIDE",
+        "cursor": 0,
+        "choices": 3,
+        "art": 37,
+        "painted_art": 37,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 23,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": 14,
+        "top": 14,
+        "title": "Dove Relay",
+        "subtitle": null,
+        "visible": 3,
+        "tab_labels": [
+          "Journey",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "ACTION",
+            "ACT_TRAVEL",
+            15,
+            "Set out"
+          ],
+          [
+            "OP_PLAN",
+            4,
+            4,
+            "Plot a line from here"
+          ],
+          [
+            "LINES",
+            4,
+            4,
+            "Railway network"
+          ]
+        ],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Dove Relay",
+          "House $39",
+          "Telegraph    Lease $32",
+          "Road   2 hexes   No fare",
+          "Trip   1 shift    Arrive 8",
+          "Mines can earn and pay wages.",
+          "",
+          "Set out",
+          "Plot a line from here",
+          "Railway network",
+          "",
+          "",
+          "A Depart  B Cancel  L/R Tabs"
+        ],
+        "ref": 15,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 0,
+        "travelling": 0,
+        "shift": 7,
+        "quarter": 1,
+        "quarters_elapsed": 29,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      }
+    },
+    "01-dove-arrived-file": {
+      "file": "01-dove-arrived-file.png",
+      "frame": 609,
+      "sha256": "78b58e61d63a6ab2c02b5e89bfaebb03ae7f06a898d21b8e10b2be6281e8b967",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 8,
+      "cash": 39,
+      "where": 4,
+      "tick": 184,
+      "sold": 34,
+      "due": 35,
+      "screen": {
+        "page": "CASE",
+        "cursor": 0,
+        "choices": 2,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 15,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 7,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "Here   Dove Relay",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            0,
+            "Take Corda's crossing"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "Here   Dove Relay",
+          "",
+          "Take Corda's crossing",
+          "Rumour",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Take Corda's crossing",
+          "",
+          "How cases work",
+          "A Read   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 1,
+        "quarters_elapsed": 33,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      }
+    },
+    "02-dove-back-at-destination": {
+      "file": "02-dove-back-at-destination.png",
+      "frame": 642,
+      "sha256": "9b2de2515fd853ee54a68ae14576aa9c41f4b960a837a432c51a7319eae31510",
+      "page": "LAND",
+      "seed": "51A7",
+      "turn": 8,
+      "cash": 39,
+      "where": 4,
+      "tick": 184,
+      "sold": 34,
+      "due": 35,
+      "screen": {
+        "page": "LAND",
+        "cursor": 0,
+        "choices": 6,
+        "art": 13,
+        "painted_art": 13,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 15,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 7,
+        "top": 7,
+        "title": "Dove Relay",
+        "subtitle": "House $39",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "REVIEW",
+            "ACT_BUY",
+            4,
+            "Take the lease    $32"
+          ],
+          [
+            "OP_TOWN",
+            0,
+            0,
+            "Ride to Saint Orra"
+          ],
+          [
+            "SHIFT",
+            0,
+            0,
+            "Run the works"
+          ],
+          [
+            "WORLD",
+            0,
+            0,
+            "Regional map"
+          ],
+          [
+            "OP_DESK",
+            0,
+            0,
+            "House desk"
+          ],
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read details"
+          ]
+        ],
+        "lines": [
+          "[i] Read details",
+          "",
+          "",
+          "",
+          "",
+          "Dove Relay",
+          "House $39",
+          "Telegraph    Lease $32",
+          "Mail is a shift faster.",
+          "One shift at grade two.",
+          "",
+          "Take the lease    $32",
+          "Ride to Saint Orra",
+          "",
+          "Run the works",
+          "Regional map",
+          "House desk",
+          "A Review   B Back   U/D More"
+        ],
+        "ref": 4,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 1,
+        "quarters_elapsed": 33,
+        "cash": 39,
+        "expenses": 78,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 0
+      }
+    },
+    "03-corda-receipt": {
+      "file": "03-corda-receipt.png",
+      "frame": 863,
+      "sha256": "a0b7788925af5937ea01d45c0b3ba47b06f59ee566be65264a138fc61c03cf7d",
+      "page": "NEWS",
+      "seed": "51A7",
+      "turn": 8,
+      "cash": 37,
+      "where": 4,
+      "tick": 184,
+      "sold": 34,
+      "due": 35,
+      "screen": {
+        "page": "NEWS",
+        "cursor": 0,
+        "choices": 2,
+        "art": 0,
+        "painted_art": 0,
+        "paint": 0,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 15,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 0,
+        "painted_first_row": 0,
+        "scroll": false,
+        "focus": null,
+        "top": null,
+        "title": null,
+        "subtitle": null,
+        "visible": null,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "CASE",
+            0,
+            0,
+            "Return to the file"
+          ],
+          [
+            "OP_BACK",
+            0,
+            0,
+            "Close record"
+          ]
+        ],
+        "lines": [
+          "HOUSE RECORD",
+          "House $37",
+          "",
+          "",
+          "Take Corda's crossing",
+          "",
+          "First testimony",
+          "Return to the file",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Close record",
+          "A Open  B Close  U/D Move"
+        ],
+        "ref": 52,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 2,
+        "quarters_elapsed": 34,
+        "cash": 37,
+        "expenses": 80,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "03-corda-next-lead": {
+      "file": "03-corda-next-lead.png",
+      "frame": 893,
+      "sha256": "8d19c2c4b948592190636673b02f3da9cc89eac3dda9e5cd56d62c5a40f59567",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 8,
+      "cash": 37,
+      "where": 4,
+      "tick": 184,
+      "sold": 34,
+      "due": 35,
+      "screen": {
+        "page": "CASE",
+        "cursor": 1,
+        "choices": 3,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 15,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 9,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "First testimony",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "RIDE",
+            25,
+            25,
+            "Route to Iron Depot"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            32,
+            "Salt the ticket stubs"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "First testimony",
+          "",
+          "Salt the ticket stubs",
+          "At Iron Depot",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Salt the ticket stubs",
+          "Route to Iron Depot",
+          "How cases work",
+          "A Review   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 2,
+        "quarters_elapsed": 34,
+        "cash": 37,
+        "expenses": 80,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "05-iron-first-quote": {
+      "file": "05-iron-first-quote.png",
+      "frame": 924,
+      "sha256": "e72eeabe6a135727d36057cfe51da4bebcd1f596aac96facf432bd85b946b446",
+      "page": "RIDE",
+      "seed": "51A7",
+      "turn": 8,
+      "cash": 37,
+      "where": 4,
+      "tick": 184,
+      "sold": 34,
+      "due": 35,
+      "screen": {
+        "page": "RIDE",
+        "cursor": 0,
+        "choices": 3,
+        "art": 37,
+        "painted_art": 37,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 15,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": 14,
+        "top": 14,
+        "title": "Iron Depot",
+        "subtitle": null,
+        "visible": 3,
+        "tab_labels": [
+          "Journey",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "ACTION",
+            "ACT_TRAVEL",
+            25,
+            "Set out"
+          ],
+          [
+            "OP_PLAN",
+            3,
+            3,
+            "Plot a line from here"
+          ],
+          [
+            "LINES",
+            3,
+            3,
+            "Railway network"
+          ]
+        ],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Iron Depot",
+          "House $37",
+          "Freight    Lease $33",
+          "Road   4 hexes   No fare",
+          "Trip   2 shifts    Arrive 10",
+          "Mines can earn and pay wages.",
+          "",
+          "Set out",
+          "Plot a line from here",
+          "Railway network",
+          "",
+          "",
+          "A Depart  B Cancel  L/R Tabs"
+        ],
+        "ref": 25,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 4,
+        "travelling": 0,
+        "shift": 8,
+        "quarter": 2,
+        "quarters_elapsed": 34,
+        "cash": 37,
+        "expenses": 80,
+        "receipts": 117,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "05-iron-first-arrived-file": {
+      "file": "05-iron-first-arrived-file.png",
+      "frame": 958,
+      "sha256": "d4274af3ba868b736ec26c5eeee9c8cda5f8611e755b4214288ce11ec8a7e706",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 10,
+      "cash": 63,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CASE",
+        "cursor": 0,
+        "choices": 2,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 7,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "Here   Iron Depot",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            32,
+            "Salt the ticket stubs"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "Here   Iron Depot",
+          "",
+          "Salt the ticket stubs",
+          "First testimony",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Salt the ticket stubs",
+          "",
+          "How cases work",
+          "A Read   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 0,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "07-iron-salt-required": {
+      "file": "07-iron-salt-required.png",
+      "frame": 999,
+      "sha256": "aa8442b280e5dfe5f2625f7a547d4821618070cd2dee819e08a72fba0f4ba672",
+      "page": "CONFIRM",
+      "seed": "51A7",
+      "turn": 10,
+      "cash": 63,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CONFIRM",
+        "cursor": 0,
+        "choices": 2,
+        "art": 0,
+        "painted_art": 0,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 0,
+        "painted_first_row": 0,
+        "scroll": false,
+        "focus": 13,
+        "top": 13,
+        "title": "Review order",
+        "subtitle": null,
+        "visible": 2,
+        "tab_labels": [
+          "Review",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "GOOD",
+            1,
+            1,
+            "Find \ufffdSalt at Exchange"
+          ],
+          [
+            "OP_BACK",
+            0,
+            0,
+            "Return to the book"
+          ]
+        ],
+        "lines": [
+          "Review order",
+          "House $63",
+          "Salt the ticket stubs",
+          "",
+          "Salt raises six names. The clerk",
+          "charged them a return fare after",
+          "they drowned.",
+          "At  Iron Depot",
+          "Due  $3  and 1 \ufffdSalt",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Find \ufffdSalt at Exchange",
+          "Missing from your stores",
+          "Return to the book",
+          "A Open  B Cancel  L/R Tabs"
+        ],
+        "ref": 32,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 32,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "08-remote-salt-counter": {
+      "file": "08-remote-salt-counter.png",
+      "frame": 1029,
+      "sha256": "a5e37e2d449dda359c6011c6a957d294a64aa934a7eb2bd087d3b5400cc578e9",
+      "page": "GOOD",
+      "seed": "51A7",
+      "turn": 10,
+      "cash": 63,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "GOOD",
+        "cursor": 0,
+        "choices": 4,
+        "art": 0,
+        "painted_art": 0,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 0,
+        "painted_first_row": 0,
+        "scroll": false,
+        "focus": 3,
+        "top": 3,
+        "title": "\ufffdSalt",
+        "subtitle": "For sale   11    Held   0",
+        "visible": 7,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_TOWN",
+            0,
+            0,
+            "Review ride to Saint Orra"
+          ],
+          [
+            "RECIPES",
+            1,
+            1,
+            "Recipe map"
+          ],
+          [
+            "HOURS_MARKET",
+            1,
+            1,
+            "Prices and forecast"
+          ],
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Stock and uses"
+          ]
+        ],
+        "lines": [
+          "[i] Stock and uses",
+          "",
+          "",
+          "",
+          "",
+          "\ufffdSalt",
+          "House $63",
+          "Crystals for Glass or Tonic.",
+          "For sale   11    Held   0",
+          "",
+          "Trade at Saint Orra.",
+          "Review ride to Saint Orra",
+          "",
+          "Recipe map",
+          "",
+          "Prices and forecast",
+          "About \ufffdSalt",
+          "A Route   B Back   Hold B Exit"
+        ],
+        "ref": 1,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 32,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "09-back-to-salt-review": {
+      "file": "09-back-to-salt-review.png",
+      "frame": 1067,
+      "sha256": "aa8442b280e5dfe5f2625f7a547d4821618070cd2dee819e08a72fba0f4ba672",
+      "page": "CONFIRM",
+      "seed": "51A7",
+      "turn": 10,
+      "cash": 63,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CONFIRM",
+        "cursor": 0,
+        "choices": 2,
+        "art": 0,
+        "painted_art": 0,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 0,
+        "painted_first_row": 0,
+        "scroll": false,
+        "focus": 13,
+        "top": 13,
+        "title": "Review order",
+        "subtitle": null,
+        "visible": 2,
+        "tab_labels": [
+          "Review",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "GOOD",
+            1,
+            1,
+            "Find \ufffdSalt at Exchange"
+          ],
+          [
+            "OP_BACK",
+            0,
+            0,
+            "Return to the book"
+          ]
+        ],
+        "lines": [
+          "Review order",
+          "House $63",
+          "Salt the ticket stubs",
+          "",
+          "Salt raises six names. The clerk",
+          "charged them a return fare after",
+          "they drowned.",
+          "At  Iron Depot",
+          "Due  $3  and 1 \ufffdSalt",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Find \ufffdSalt at Exchange",
+          "Missing from your stores",
+          "Return to the book",
+          "A Open  B Cancel  L/R Tabs"
+        ],
+        "ref": 32,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 52,
+        "arg": 32,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 10,
+        "quarter": 2,
+        "quarters_elapsed": 42,
+        "cash": 63,
+        "expenses": 80,
+        "receipts": 143,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "10-local-salt-quote": {
+      "file": "10-local-salt-quote.png",
+      "frame": 1279,
+      "sha256": "14a8fe9d812c447ed510dffeef97ef34800b54ee0ba1816c26180ae180a2ac11",
+      "page": "GOOD",
+      "seed": "51A7",
+      "turn": 11,
+      "cash": 75,
+      "where": 5,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "GOOD",
+        "cursor": 0,
+        "choices": 0,
+        "art": 19,
+        "painted_art": 19,
+        "paint": 0,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 71,
+        "region_focus": 17,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": null,
+        "top": null,
+        "title": null,
+        "subtitle": null,
+        "visible": null,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "BUY   \ufffdSalt",
+          "First   $10   Last   $10",
+          "",
+          "Quantity    < 1 >    of 6",
+          "",
+          "House pays    $10",
+          "Held     0   >   1",
+          "Cash    $75   >   $65",
+          "Time  1/4 shift   Used 2/4",
+          "Left / Right     by 1",
+          "Up / Down     by 10",
+          "",
+          "A Sign  B Cancel"
+        ],
+        "ref": 1,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 1,
+        "code": 12,
+        "arg": 32,
+        "result": 0,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 2,
+        "quarters_elapsed": 46,
+        "cash": 75,
+        "expenses": 80,
+        "receipts": 155,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "11-local-salt-receipt": {
+      "file": "11-local-salt-receipt.png",
+      "frame": 1372,
+      "sha256": "a38cdca0897eaa2a7ec0b5aefed762485124ec7217d02e7bee6387a95d03475d",
+      "page": "GOOD",
+      "seed": "51A7",
+      "turn": 11,
+      "cash": 65,
+      "where": 5,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "GOOD",
+        "cursor": 0,
+        "choices": 0,
+        "art": 19,
+        "painted_art": 19,
+        "paint": 0,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 71,
+        "region_focus": 17,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": null,
+        "top": null,
+        "title": null,
+        "subtitle": null,
+        "visible": null,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "BOUGHT   \ufffdSalt",
+          "First   $10   Last   $10",
+          "",
+          "Units traded    1",
+          "",
+          "House pays    $10",
+          "Held     0   >   1",
+          "Cash    $75   >   $65",
+          "Purse at signature.",
+          "House now    $65",
+          "",
+          "",
+          "B Close"
+        ],
+        "ref": 1,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 129,
+        "code": 12,
+        "arg": 0,
+        "result": 10,
+        "has_bill": 10
+      },
+      "account": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 3,
+        "quarters_elapsed": 47,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 10,
+        "case_progress": 1
+      }
+    },
+    "12-iron-return-quote": {
+      "file": "12-iron-return-quote.png",
+      "frame": 1598,
+      "sha256": "abda4c39daa6f6422ee7feb33ad0a84023fa02952eecae06f28b6c782d2ed694",
+      "page": "RIDE",
+      "seed": "51A7",
+      "turn": 11,
+      "cash": 65,
+      "where": 5,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "RIDE",
+        "cursor": 0,
+        "choices": 3,
+        "art": 37,
+        "painted_art": 37,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 17,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": 14,
+        "top": 14,
+        "title": "Iron Depot",
+        "subtitle": null,
+        "visible": 3,
+        "tab_labels": [
+          "Journey",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "ACTION",
+            "ACT_TRAVEL",
+            25,
+            "Set out"
+          ],
+          [
+            "OP_PLAN",
+            3,
+            3,
+            "Plot a line from here"
+          ],
+          [
+            "LINES",
+            3,
+            3,
+            "Railway network"
+          ]
+        ],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Iron Depot",
+          "House $65",
+          "Freight    Lease $33",
+          "Road   2 hexes   No fare",
+          "Trip   1 shift    Arrive 12",
+          "Mines can earn and pay wages.",
+          "",
+          "Set out",
+          "Plot a line from here",
+          "Railway network",
+          "",
+          "",
+          "A Depart  B Cancel  L/R Tabs"
+        ],
+        "ref": 25,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 0,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 5,
+        "travelling": 0,
+        "shift": 11,
+        "quarter": 3,
+        "quarters_elapsed": 47,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 10,
+        "case_progress": 1
+      }
+    },
+    "12-iron-return-arrived-file": {
+      "file": "12-iron-return-arrived-file.png",
+      "frame": 1629,
+      "sha256": "6de07303365184839c8fabd3dc825511802e955e4a1425dd18dec74786cdf587",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 12,
+      "cash": 65,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CASE",
+        "cursor": 0,
+        "choices": 2,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 7,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "Here   Iron Depot",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            32,
+            "Salt the ticket stubs"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "Here   Iron Depot",
+          "",
+          "Salt the ticket stubs",
+          "First testimony",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Salt the ticket stubs",
+          "",
+          "How cases work",
+          "A Read   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 0,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 12,
+        "quarter": 3,
+        "quarters_elapsed": 51,
+        "cash": 65,
+        "expenses": 90,
+        "receipts": 155,
+        "salt": 1,
+        "salt_stock": 11,
+        "case_progress": 1
+      }
+    },
+    "13-stubs-receipt": {
+      "file": "13-stubs-receipt.png",
+      "frame": 1697,
+      "sha256": "0060eed6f48e1dcc2ce23d4e1afb29bc34ebbe04f5738a5898b4437646dad9f9",
+      "page": "NEWS",
+      "seed": "51A7",
+      "turn": 13,
+      "cash": 67,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "NEWS",
+        "cursor": 0,
+        "choices": 2,
+        "art": 0,
+        "painted_art": 0,
+        "paint": 0,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 0,
+        "painted_first_row": 0,
+        "scroll": false,
+        "focus": null,
+        "top": null,
+        "title": null,
+        "subtitle": null,
+        "visible": null,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "CASE",
+            0,
+            0,
+            "Return to the file"
+          ],
+          [
+            "OP_BACK",
+            0,
+            0,
+            "Close record"
+          ]
+        ],
+        "lines": [
+          "HOUSE RECORD",
+          "House $67",
+          "",
+          "",
+          "Salt the ticket stubs",
+          "",
+          "Evidence taken",
+          "Return to the file",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Close record",
+          "A Open  B Close  U/D Move"
+        ],
+        "ref": 52,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 32,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 13,
+        "quarter": 0,
+        "quarters_elapsed": 52,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "13-stubs-next-lead": {
+      "file": "13-stubs-next-lead.png",
+      "frame": 1733,
+      "sha256": "2c3fc1f4eb712a9d10df1e2310a979e0a4d360ec97ccb404a826a22330290761",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 13,
+      "cash": 67,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CASE",
+        "cursor": 1,
+        "choices": 3,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 9,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "Evidence taken",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "RIDE",
+            30,
+            30,
+            "Route to Ash Chapel"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            64,
+            "Hear the six widows"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "Evidence taken",
+          "",
+          "Hear the six widows",
+          "At Ash Chapel",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Hear the six widows",
+          "Route to Ash Chapel",
+          "How cases work",
+          "A Review   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 32,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 13,
+        "quarter": 0,
+        "quarters_elapsed": 52,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "15-ash-quote": {
+      "file": "15-ash-quote.png",
+      "frame": 1765,
+      "sha256": "2c8c9893815baa0f06d894656b586c004616195e97104f4b6eb8b02890152038",
+      "page": "RIDE",
+      "seed": "51A7",
+      "turn": 13,
+      "cash": 67,
+      "where": 3,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "RIDE",
+        "cursor": 0,
+        "choices": 3,
+        "art": 37,
+        "painted_art": 37,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 2,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 25,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": false,
+        "focus": 14,
+        "top": 14,
+        "title": "Ash Chapel",
+        "subtitle": null,
+        "visible": 3,
+        "tab_labels": [
+          "Journey",
+          "\ufffdTerms"
+        ],
+        "reading_more": false,
+        "options": [
+          [
+            "ACTION",
+            "ACT_TRAVEL",
+            30,
+            "Set out"
+          ],
+          [
+            "OP_PLAN",
+            6,
+            6,
+            "Plot a line from here"
+          ],
+          [
+            "LINES",
+            6,
+            6,
+            "Railway network"
+          ]
+        ],
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Ash Chapel",
+          "House $67",
+          "A refuge for broken oaths",
+          "Road   3 hexes   No fare",
+          "Trip   2 shifts    Arrive 15",
+          "Mines can earn and pay wages.",
+          "",
+          "Set out",
+          "Plot a line from here",
+          "Railway network",
+          "",
+          "",
+          "A Depart  B Cancel  L/R Tabs"
+        ],
+        "ref": 30,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 32,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 3,
+        "travelling": 0,
+        "shift": 13,
+        "quarter": 0,
+        "quarters_elapsed": 52,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "15-ash-arrived-file": {
+      "file": "15-ash-arrived-file.png",
+      "frame": 1797,
+      "sha256": "4fb5df9db1182d30362ce5cf3e1fc81ecd2b3c29e0d90f50de7c1a77c76590b3",
+      "page": "CASE",
+      "seed": "51A7",
+      "turn": 15,
+      "cash": 67,
+      "where": 6,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CASE",
+        "cursor": 0,
+        "choices": 2,
+        "art": 115,
+        "painted_art": 115,
+        "paint": 1,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 2,
+        "city": 58,
+        "region_focus": 30,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 5,
+        "painted_first_row": 5,
+        "scroll": true,
+        "focus": 7,
+        "top": 7,
+        "title": "The Six Coats",
+        "subtitle": "Here   Ash Chapel",
+        "visible": 5,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read the case"
+          ],
+          [
+            "REVIEW",
+            "ACT_CASE",
+            64,
+            "Hear the six widows"
+          ]
+        ],
+        "lines": [
+          "[i] Read the case",
+          "Here   Ash Chapel",
+          "",
+          "Hear the six widows",
+          "Evidence taken",
+          "",
+          "",
+          "",
+          "Corda takes six empty coats",
+          "across the Orra every Friday.",
+          "",
+          "Party The pay clerk",
+          "[i] Heirloom",
+          "Ferry Sixpence",
+          "Hear the six widows",
+          "",
+          "How cases work",
+          "A Read   B Back   U/D More"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 32,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 6,
+        "travelling": 0,
+        "shift": 15,
+        "quarter": 0,
+        "quarters_elapsed": 60,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    },
+    "16-ash-back-at-destination": {
+      "file": "16-ash-back-at-destination.png",
+      "frame": 1834,
+      "sha256": "7f9d02a9400cbbfcabdae3174c0c8d7be8555511831b6ccd10d8092956b20ce4",
+      "page": "CHAPEL",
+      "seed": "51A7",
+      "turn": 15,
+      "cash": 67,
+      "where": 6,
+      "tick": 184,
+      "sold": 40,
+      "due": 28,
+      "screen": {
+        "page": "CHAPEL",
+        "cursor": 0,
+        "choices": 4,
+        "art": 6,
+        "painted_art": 6,
+        "paint": 5,
+        "offset": 0,
+        "details": 0,
+        "invalid": 0,
+        "tabs": 1,
+        "leaves": 1,
+        "city": 58,
+        "region_focus": 30,
+        "lens": 0,
+        "anchor": 255,
+        "first_row": 10,
+        "painted_first_row": 10,
+        "scroll": false,
+        "focus": 12,
+        "top": 12,
+        "title": "ASH CHAPEL",
+        "subtitle": null,
+        "visible": 4,
+        "tab_labels": [],
+        "reading_more": false,
+        "options": [
+          [
+            "OATH",
+            0,
+            0,
+            "Offer 1 \ufffdTonic    Held 0"
+          ],
+          [
+            "WORLD",
+            0,
+            0,
+            "Regional map"
+          ],
+          [
+            "OP_TOWN",
+            0,
+            0,
+            "Return to town"
+          ],
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Read details"
+          ]
+        ],
+        "lines": [
+          "[i] Read details",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "ASH CHAPEL",
+          "Two outcasts want the chair",
+          "beneath the mountain.",
+          "Offer 1 \ufffdTonic    Held 0",
+          "",
+          "Regional map",
+          "Return to town",
+          "A Open  B Back  U/D Move"
+        ],
+        "ref": 0,
+        "tab": 0,
+        "leaf": 0,
+        "mark": 0,
+        "code": 12,
+        "arg": 32,
+        "result": 10,
+        "has_bill": 0
+      },
+      "account": {
+        "where": 6,
+        "travelling": 0,
+        "shift": 15,
+        "quarter": 0,
+        "quarters_elapsed": 60,
+        "cash": 67,
+        "expenses": 93,
+        "receipts": 160,
+        "salt": 0,
+        "salt_stock": 11,
+        "case_progress": 2
+      }
+    }
+  },
+  "verdict": "pass",
+  "passed": true,
+  "pad": [
+    [
+      200,
+      "start"
+    ],
+    [
+      266,
+      "a"
+    ],
+    [
+      332,
+      "select"
+    ],
+    [
+      350,
+      "down"
+    ],
+    [
+      358,
+      "down"
+    ],
+    [
+      366,
+      "a"
+    ],
+    [
+      388,
+      "up"
+    ],
+    [
+      402,
+      "a"
+    ],
+    [
+      429,
+      "down"
+    ],
+    [
+      437,
+      "a"
+    ],
+    [
+      465,
+      "down"
+    ],
+    [
+      473,
+      "a"
+    ],
+    [
+      500,
+      "down"
+    ],
+    [
+      509,
+      "down"
+    ],
+    [
+      517,
+      "a"
+    ],
+    [
+      544,
+      "a"
+    ],
+    [
+      577,
+      "a"
+    ],
+    [
+      609,
+      "b"
+    ],
+    [
+      642,
+      "select"
+    ],
+    [
+      661,
+      "down"
+    ],
+    [
+      669,
+      "down"
+    ],
+    [
+      677,
+      "a"
+    ],
+    [
+      699,
+      "a"
+    ],
+    [
+      726,
+      "down"
+    ],
+    [
+      734,
+      "a"
+    ],
+    [
+      762,
+      "down"
+    ],
+    [
+      770,
+      "a"
+    ],
+    [
+      797,
+      "down"
+    ],
+    [
+      806,
+      "a"
+    ],
+    [
+      833,
+      "a"
+    ],
+    [
+      863,
+      "a"
+    ],
+    [
+      893,
+      "a"
+    ],
+    [
+      924,
+      "a"
+    ],
+    [
+      958,
+      "down"
+    ],
+    [
+      967,
+      "a"
+    ],
+    [
+      999,
+      "a"
+    ],
+    [
+      1029,
+      "b"
+    ],
+    [
+      1067,
+      "a"
+    ],
+    [
+      1094,
+      "a"
+    ],
+    [
+      1124,
+      "a"
+    ],
+    [
+      1157,
+      "a"
+    ],
+    [
+      1184,
+      "a"
+    ],
+    [
+      1212,
+      "down"
+    ],
+    [
+      1220,
+      "a"
+    ],
+    [
+      1247,
+      "a"
+    ],
+    [
+      1279,
+      "b"
+    ],
+    [
+      1313,
+      "a"
+    ],
+    [
+      1342,
+      "a"
+    ],
+    [
+      1372,
+      "b"
+    ],
+    [
+      1406,
+      "select"
+    ],
+    [
+      1424,
+      "down"
+    ],
+    [
+      1432,
+      "down"
+    ],
+    [
+      1440,
+      "a"
+    ],
+    [
+      1462,
+      "up"
+    ],
+    [
+      1476,
+      "a"
+    ],
+    [
+      1503,
+      "a"
+    ],
+    [
+      1530,
+      "a"
+    ],
+    [
+      1557,
+      "down"
+    ],
+    [
+      1566,
+      "a"
+    ],
+    [
+      1598,
+      "a"
+    ],
+    [
+      1629,
+      "down"
+    ],
+    [
+      1638,
+      "a"
+    ],
+    [
+      1667,
+      "a"
+    ],
+    [
+      1697,
+      "b"
+    ],
+    [
+      1733,
+      "a"
+    ],
+    [
+      1765,
+      "a"
+    ],
+    [
+      1797,
+      "b"
+    ]
+  ]
+}

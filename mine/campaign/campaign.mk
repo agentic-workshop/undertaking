@@ -224,9 +224,10 @@ $(addprefix $(COUT)/,$(addsuffix .o,display navigation desk land borough finance
 $(addprefix $(COUT)/,$(addsuffix .o,desk land borough finance conclusion directory)): campaign/type.h
 $(COUT)/desk.o $(COUT)/land.o $(COUT)/layout: campaign/pit_stock.h
 $(COUT)/display.o $(COUT)/screen.o: house/letterpress.h
+$(COUT)/screen.o: house/station_street.h house/dialogue.inc
 $(COUT)/works.c: campaign/art/works.mjs house/art/ink.mjs campaign/mine/press.mjs
 	@mkdir -p $(@D)
-	$(NODE) $< $(COUT)
+	$(NODE) $< $(COUT) $(C_HOURS_CART_FLAGS)
 $(COUT)/works.o: campaign/album.h
 $(COUT)/primer.o $(COUT)/socket.o: campaign/album.h campaign/type.h
 $(COUT)/primer.o $(COUT)/desk.o $(COUT)/directory.o $(COUT)/finance.o $(COUT)/borough.o $(COUT)/navigation.o $(COUT)/land.o $(COUT)/layout: campaign/primer.h
@@ -243,7 +244,7 @@ ifneq ($(words $(wildcard $(COUT)/cityplates.c $(COUT)/cityplates.h)),2)
 endif
 $(COUT)/cityplates.stamp: campaign/scenery/city.mjs campaign/crossing.inc house/art/ink.mjs campaign/mine/press.mjs
 	@mkdir -p $(@D)
-	$(NODE) $< $(COUT)
+	$(NODE) $< $(COUT) $(C_HOURS_CART_FLAGS)
 	@touch $@
 $(COUT)/cityplates.c $(COUT)/cityplates.h: $(COUT)/cityplates.stamp
 	@test -f "$@"
@@ -264,8 +265,10 @@ C_DRAWN := $(COUT)/cover.h $(addprefix $(COUT)/,$(addsuffix .c,$(C_FOLIOS)))
 ifneq ($(words $(wildcard $(C_DRAWN))),$(words $(C_DRAWN)))
 .PHONY: $(COUT)/atlas.stamp
 endif
-$(COUT)/atlas.stamp: $(filter-out campaign/art/works.mjs,$(wildcard campaign/art/*.mjs)) campaign/album.h campaign/survey.c campaign/navigation.c house/art/ink.mjs assets/glyphs.txt
-	$(NODE) campaign/art/export.mjs $(COUT)
+C_RESTORED := $(if $(filter 1,$(HOURS)),$(wildcard campaign/art/restored/*.mjs))
+C_TITLE_INPUTS := $(if $(filter 1,$(HOURS)),campaign/hours/build-number.mjs)
+$(COUT)/atlas.stamp: $(filter-out campaign/art/works.mjs,$(wildcard campaign/art/*.mjs)) campaign/album.h campaign/survey.c campaign/navigation.c house/art/ink.mjs assets/glyphs.txt $(C_RESTORED) $(C_TITLE_INPUTS)
+	$(NODE) campaign/art/export.mjs $(COUT) $(C_HOURS_CART_FLAGS)
 	@touch $@
 $(C_DRAWN): $(COUT)/atlas.stamp
 	@test -f "$@"
@@ -274,8 +277,8 @@ C_GENERATED := $(COUT)/face.h $(addprefix $(COUT)/,$(addsuffix .c,$(C_FIRST)))
 ifneq ($(words $(wildcard $(C_GENERATED))),$(words $(C_GENERATED)))
 .PHONY: $(COUT)/first.stamp
 endif
-$(COUT)/first.stamp: $(wildcard house/art/*.mjs) assets/glyphs.txt
-	$(NODE) house/art/export.mjs $(COUT)
+$(COUT)/first.stamp: $(wildcard house/art/*.mjs) assets/glyphs.txt $(C_RESTORED)
+	$(NODE) house/art/export.mjs $(COUT) $(C_HOURS_CART_FLAGS)
 	@touch $@
 $(C_GENERATED): $(COUT)/first.stamp
 	@test -f "$@"

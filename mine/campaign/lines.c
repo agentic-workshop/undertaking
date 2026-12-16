@@ -32,10 +32,22 @@ static void quote(void)
     caption(5,"Rail   ",q.distance);
     add(5,q.distance==1 ? " hex   " : " hexes   ");
     money(5,q.distance*3u);
-    row(6,"Stations  $10  Terrain  "); money(6,q.works);
+    row(6,"Stations  $10");
+#ifdef MINE_HOURS
+    if (q.terminal_discount) {
+        add(6,"-"); money(6,q.terminal_discount);
+    }
+#endif
+    add(6,"  Terrain  "); money(6,q.works);
     gold(7,lift ? "One third back   +" : "New track   ");
     money(7,lift ? q.salvage : q.price);
     add(7,"    1 shift");
+#ifdef MINE_HOURS
+    if (U.tab==2u && q.terminal_discount) {
+        row(8,"Logistics takes "); money(8,q.terminal_discount);
+        add(8," off the price.");
+    }
+#endif
     row(9,"Train   ");
     if (q.old_train) num(9,q.old_train); else add(9,"none");
     add(9," to ");
@@ -62,8 +74,20 @@ static void quote(void)
     else if (!lift && R.cash<q.price) {
         gold(13,"House short   "); money(13,q.price-R.cash);
     } else if (lift && q.salvage>65535u-R.cash) gold(13,"No room for the refund.");
+#ifdef MINE_HOURS
+    /* Inspecting a working connection should never put removal under
+     * the same button that opened it. Require a deliberate move down. */
+    if (lift) {
+        option(14,OP_BACK,0,"Keep track");
+        order(15,ACT_LIFT_LINE,U.ref,"Lift track");
+    } else {
+        order(14,ACT_CONNECT,U.ref,"Commission this line");
+        option(15,OP_BACK,0,"Leave unsigned");
+    }
+#else
     order(14,lift ? ACT_LIFT_LINE : ACT_CONNECT,U.ref,lift ? "Lift track" : "Commission this line");
     option(15,OP_BACK,0,"Leave unsigned");
+#endif
     /* An estimate reached through the rate sheet can point to the
      * quoted station without charging the House or signing the line. */
     if (U.depth && U.back[U.depth-1u].page==PG_LINES) {

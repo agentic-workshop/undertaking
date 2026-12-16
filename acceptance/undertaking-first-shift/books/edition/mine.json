@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "mine-command",
+    "title": "Take command underground",
+    "deck": "Open the pit in person when you need to survey a face, place machinery or follow a load through the workings.",
+    "route": "Take command > MINE COMMAND",
+    "pictures": [
+      [
+        "deed/overview",
+        "The shaft divides the founding workings, with the boiler to its left and the crane to its right."
+      ],
+      [
+        "mine-current/scrolled-command",
+        "The list scrolls. RETURN TO LIFT and the lens choice sit below the registers and help pages."
+      ]
+    ],
+    "blocks": [
+      [
+        "Enter at the lift",
+        "Choose Take command from the pit page. The reticle starts at column 10, depth 4, above the shaft. Move with the D-pad. Depth follows the reticle, so it tells you which row you are pointing at even when the cage is elsewhere."
+      ],
+      [
+        "Review a site",
+        "Press A at the reticle, select INFO or an available order with Up and Down, then press A. A construction or repair presents its terms before the final A. Read the coordinate and cash rules in the quote. B cancels it or backs out one panel."
+      ],
+      [
+        "Find the right desk",
+        "Select opens MINE COMMAND. Scroll to the House PATENT BOOK or this pit’s CREW REGISTER and BUNKER REGISTER. The two [i] entries explain order costs and field controls. B returns from these links to your selected row. RETURN TO LIFT centres your reticle at the surface."
+      ],
+      [
+        "Control the clock",
+        "Press A and B together to switch between the 1× overview and 3× detail, then release both. The chord keeps an open quote intact. Start pauses and Start or B resumes. Site, command and inspection panels stop field ticks while open. B from the open field returns to the pit book."
+      ]
+    ],
+    "tip": "Pan long distances at 1×, then switch to 3× to check the loaded wagon, lamp or vacant station.",
+    "sources": [
+      "mine/src/ui.c:382",
+      "mine/src/ui.c:652",
+      "mine/src/ui.c:766",
+      "mine/campaign/hours/field.c:7",
+      "acceptance/undertaking-hours/field/README.md"
+    ]
+  },
+  {
+    "id": "mine-readings",
+    "title": "Read the field at a glance",
+    "deck": "Compare the ore counters, steam, labour and freight. Use the first reading that shows work has stopped to locate the fault.",
+    "route": "MINE COMMAND > MINE STATUS",
+    "pictures": [
+      [
+        "mine-current/command-first-page",
+        "Open MINE STATUS above the Patent Book. The field underneath stays still while you read."
+      ],
+      [
+        "mine-current/fuel-readings",
+        "Fifteen sacks in reserve can coexist with zero firing ticks when the boiler is resting."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read across the gauges",
+        "The top row shows pit cash, ore extracted, crew activity and hostiles. The crew gauge reads 1 when the crew is active and 0 when idle. The bottom row compares steam made with steam requested, then shows firing ticks, reticle depth and the truck load out of eight."
+      ],
+      [
+        "Turn three pages",
+        "In MINE STATUS, check labour service, staffed and vacant stations and bunker stock. Press Right for ACCOUNTS. Read units sold, sales, salvage, wages, coal payments, orders, debt and spendable cash. Press Right again for MINE READINGS. Read cage and truck loads and the wave number."
+      ],
+      [
+        "Separate the stocks",
+        "Ore extracted counts every saleable unit cut. Subtract Ore sold in ACCOUNTS to find how much remains in freight. Ore at drills in the pit book measures reachable saleable stock in the rock. The bunker counts coal in sacks, and Ichor held counts the House’s mineral goods."
+      ],
+      [
+        "Interpret an idle gauge",
+        "At 8/2, the boiler supplies eight steam and machines request two. At 0/0, no machine may be requesting steam. At 0/2, inspect the boiler with A, then open INFO. Check COAL TICKS and boiler condition."
+      ]
+    ],
+    "tip": "An exclamation mark by the till means arrears. One by the creature gauge means danger in the workings.",
+    "sources": [
+      "mine/src/hud.c:148",
+      "mine/src/ui.c:1244",
+      "mine/src/ui.c:1419",
+      "mine/campaign/land.c:99",
+      "acceptance/undertaking-hours/README.md"
+    ]
+  },
+  {
+    "id": "mine-geology",
+    "title": "Survey before you cut",
+    "deck": "The deed sets the chambers and seams. Confirm the working row, then count the cuts between the shaft and your chosen floor.",
+    "route": "INFO",
+    "pictures": [
+      [
+        "mine-current/wet-drift",
+        "The aquifer’s moving horizontal reflection crosses solid cells to the left of the shaft."
+      ],
+      [
+        "mine-current/hard-rock-refusal",
+        "The quoted dig face sits at depth 20. HARD ROCK closes this route before any payment."
+      ]
+    ],
+    "blocks": [
+      [
+        "Put the drill above ore",
+        "Move onto a visible seam or the cell immediately above and press A, then choose INFO. ORE SURVEY gives the DRILL ROW, stock, grade and unit price. Make the gallery on the drill row, leaving the seam below its floor. Note both column and depth before moving the reticle."
+      ],
+      [
+        "Look for three chambers",
+        "Each deed opens one natural chamber when the shaft reaches its level in each pair, depths 20 or 24, 36 or 40, and 52 or 56. Side and width vary. Look three or four cells from the shaft for the first of two to four already open pads."
+      ],
+      [
+        "Read the rock",
+        "Hard rock has compressed bands and stays closed even at Drainage V. On the cavern level the opposite branch starts with water. Drainage I permits that cut. Its moving reflection gives it away at either lens. At the alternate chamber elevation look for hard rock on the cavern side."
+      ],
+      [
+        "Pick another elevation",
+        "If water or a hard band blocks entry, survey a different row. Nearby galleries need rock between their floors and roofs. Start a fresh heading from the shaft and check how many cuts it needs. Keep the current freight route open while you verify the new one."
+      ]
+    ],
+    "tip": "On deed 51A7, inspect the east cut at depth 20 and then the cavern at depth 24 before budgeting rails.",
+    "sources": [
+      "mine/src/ui.c:1269",
+      "mine/campaign/hours/geology.c:18",
+      "mine/campaign/hours/geology.c:89",
+      "mine/src/world.c:89",
+      "acceptance/undertaking-hours/geology/README.md",
+      "acceptance/undertaking-hours/strata/README.md"
+    ]
+  },
+  {
+    "id": "mine-minerals",
+    "title": "Choose the seam to work",
+    "deck": "Ore grade sets the truck price. Check seam stock, drill speed and haul distance before paying for a route.",
+    "pictures": [
+      [
+        "depths-check/copper-face",
+        "The copper fracture is visible below the heavy drill at the lit mouth of the cavern."
+      ],
+      [
+        "mine-current/foxfire-glint",
+        "The bright green crown on the lower seam is a Foxfire glint."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Seam",
+        "Value at the pit",
+        "Working rule"
+      ],
+      "widths": [
+        0.24,
+        0.24,
+        0.52
+      ],
+      "rows": [
+        [
+          "Ironstone",
+          "Grade 1 · $5",
+          "Ordinary or heavy drill. The first western seam holds 48 at deed signing. Survey again after the repair."
+        ],
+        [
+          "Copper ore",
+          "Grade 2 · $8",
+          "Heavy drill. Typically three units per completed cut."
+        ],
+        [
+          "Cleavable Copper",
+          "Grade 2 · $8",
+          "Heavy drill. Four units per cut. The first chamber’s inner pad starts with 60."
+        ],
+        [
+          "Violet ore",
+          "Grade 3 · $12",
+          "Heavy drill. Survey deep seams for the working row and stock."
+        ],
+        [
+          "Foxfire",
+          "Grade 3 · $12",
+          "Heavy drill. Two extra ticks per cut. The deepest chamber starts with 104."
+        ],
+        [
+          "Coal seam",
+          "Bunker fuel",
+          "Ordinary or heavy drill. Inspect COAL LEFT for sacks still in the face."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Glints and guarantees",
+        "Cleavable Copper flashes along its fracture and Foxfire across its crown until stock runs out. Ordinary seams vary by deed. The first coal pocket is always column 8 at depth 12. The next two are two cells from the shaft at depths 28 and 44."
+      ]
+    ],
+    "tip": "Count stock and use the drill row from INFO to align a road. The bright ore itself lies one cell below that row.",
+    "sources": [
+      "mine/src/world_ore.c:100",
+      "mine/campaign/hours/geology.c:59",
+      "mine/src/sim.c:180",
+      "mine/src/sim.c:546",
+      "mine/src/minerals.h:6",
+      "acceptance/undertaking-hours/strata/README.md"
+    ]
+  },
+  {
+    "id": "mine-cut-and-light",
+    "title": "Cut, light and rail a gallery",
+    "deck": "Work outward from the shaft. Cut the passage, light the floor and lay a continuous rail route before fitting the drill.",
+    "route": "TUNNEL > LAMP > RAIL > DRILL",
+    "pictures": [
+      [
+        "mine-current/shallow-tunnel-quote",
+        "The first shallow cut quotes $2 and shows both the full till and the smaller spendable balance."
+      ],
+      [
+        "depths-check/west-cut",
+        "The reticle sits in a newly opened wet cut. Ripples still show the aquifer farther west."
+      ]
+    ],
+    "blocks": [
+      [
+        "Sink in four-row steps",
+        "Follow column 10 to the shaft tip. Press A, review SINK and confirm it. Each order adds four rows, from depth 8 to 12 and onward to the final landing at 56. Order at the existing tip for the standard price. The lip just below also offers SINK."
+      ],
+      [
+        "Cut a two-high passage",
+        "Aim at the next rock beside the shaft or gallery. Use the row where the drill will stand. Choose TUNNEL. The cut opens the pad and its headroom. NEEDS ROCK ABOVE or NEEDS ROCK BELOW means another passage is too close. Choose another row or use the existing passage."
+      ],
+      [
+        "Light the track bed",
+        "On the lower of the two open rows, choose LAMP. A lamp lights its pad and up to two cells either way along that side of the same row. Light stops at the shaft. A well-placed lamp can light a pad two columns nearer the shaft before you lay its rail."
+      ],
+      [
+        "Work out from the shaft",
+        "Lay RAIL from the shaft to the pad just before the drill. Put the drill on the row above the seam. Choose DRILL. Open Stations to post a hand. Lay rail under the drill if the gallery continues."
+      ]
+    ],
+    "tip": "At depth 8 a lamp at column 11 or 12 can light both east recovery pads. One lamp suffices.",
+    "sources": [
+      "mine/src/world.c:60",
+      "mine/src/world.c:89",
+      "mine/src/world.c:198",
+      "mine/src/world_sites.c:52",
+      "mine/src/placement.c:124",
+      "mine/src/ui.c:382"
+    ]
+  },
+  {
+    "id": "mine-orders",
+    "title": "Price the works before signing",
+    "deck": "Budget the full route before cutting. Check for blocked rock and include the $24 reserve for ordinary field orders.",
+    "pictures": [
+      [
+        "commission/pit-works",
+        "A $58 till leaves $34 above the field reserve. Transfers move money between that till and the House."
+      ],
+      [
+        "mine-current/unlit-cavern",
+        "A natural chamber saves cuts already open. Budget for the link back to the shaft and the lamps."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Field order",
+        "Base cost",
+        "What the quote buys"
+      ],
+      "widths": [
+        0.23,
+        0.18,
+        0.59
+      ],
+      "rows": [
+        [
+          "SINK",
+          "$8",
+          "Four rows. Each step from the existing tip adds $1 to the next price."
+        ],
+        [
+          "TUNNEL",
+          "$2",
+          "One two-high cut. Pay for depth and every two whole cells beyond the first from the shaft."
+        ],
+        [
+          "LAMP",
+          "$3",
+          "One bracket on a gallery floor. Add the depth charge."
+        ],
+        [
+          "RAIL",
+          "$4",
+          "One continuous track pad. Add the depth charge."
+        ],
+        [
+          "DRILL",
+          "$12",
+          "One supported, lit and connected pad above a grade 1 seam or coal."
+        ],
+        [
+          "HEAVY DRILL",
+          "$24",
+          "One pad above any seam. Deduct $10 when replacing a drill."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Calculate a depth charge",
+        "Through depth 8 the charge is zero. Add $1 for every eight whole rows below depth 8 to lamps, rails, machines and cuts. For TUNNEL add another $1 per two whole cells beyond the first from the shaft. SINK uses its own four-row rate."
+      ]
+    ],
+    "tip": "Ordinary field orders require zero pit debt and $24 left in the till. At $50, a $27 order is $1 short.",
+    "sources": [
+      "mine/src/sim.c:128",
+      "mine/src/sim.c:207",
+      "mine/src/sim.c:249",
+      "mine/campaign/hours/glossary_estate.c:38",
+      "mine/src/world.h:15"
+    ]
+  },
+  {
+    "id": "mine-fittings",
+    "title": "Make room for machinery",
+    "deck": "Choose a pad for each fitting and leave space for its rails, its working hand and any later upgrade.",
+    "pictures": [
+      [
+        "mine-current/crowded-towers",
+        "These tower bodies share the lower rail lane. The spot for each posted hand is above it."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Field order",
+        "Base",
+        "Placement rule"
+      ],
+      "widths": [
+        0.29,
+        0.14,
+        0.57
+      ],
+      "rows": [
+        [
+          "BOILER",
+          "$22",
+          "Supported clear surface or lit gallery pad. Supplies 8 steam above or 10 below."
+        ],
+        [
+          "CRANE",
+          "$12",
+          "Surface only, one column either side of the lift. The east crane is already fitted."
+        ],
+        [
+          "TURRET",
+          "$16",
+          "Supported surface or lit gallery pad. A posted hand works the gun."
+        ],
+        [
+          "ARC TURRET",
+          "$18",
+          "Gunnery I. Upgrade a gallery turret and leave a lit pad outward for its capacitor."
+        ],
+        [
+          "FAST CART",
+          "$10",
+          "Haulage I. Upgrades one existing rail pad. Place directly on that rail."
+        ],
+        [
+          "ARMOUR LIFT",
+          "$22",
+          "Armour I. Fit at the shaft mouth. Get the founding drum fixed first."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Count the machines",
+        "The register holds 24 machines per pit, including drills, boilers, cranes and towers. The cage, rails and lamps fit separately. Upgrading a drill or tower uses its original station. Leave the capacitor’s pad free of machines. Rails and a lamp can share it."
+      ]
+    ],
+    "tip": "Keep the protected east recovery pads clear for rails and a drill. A tower, boiler or capacitor needs another pad.",
+    "sources": [
+      "mine/src/placement.c:9",
+      "mine/src/placement.c:61",
+      "mine/src/sim.c:207",
+      "mine/src/sim.h:9",
+      "acceptance/undertaking-hours/machines/README.md"
+    ]
+  },
+  {
+    "id": "mine-freight",
+    "title": "Follow a load to market",
+    "deck": "A cart carries ore along the gallery. The cage raises it to the crane. The crane loads the truck, which pays the pit on delivery.",
+    "pictures": [
+      [
+        "mine-current/passing-wagon",
+        "A wagon uses the lower lane past the drill body. The machine and track share a pad."
+      ],
+      [
+        "mine-current/loaded-cage",
+        "The shaft cable and cage are easy to follow at 3×, even beside an upper working gallery."
+      ]
+    ],
+    "blocks": [
+      [
+        "Let the cart fill",
+        "An ordinary drill cuts two units at a time and holds eight. A heavy drill usually cuts three. A cart normally goes out for six units, or takes a partial load from a wrecked drill or spent seam. The cart docks on the inward pad beside the drill."
+      ],
+      [
+        "Share the shaft",
+        "Four carts serve the pit, with one cart assigned to a depth at a time. They stay on horizontal rail and wait at the shaft for one common cage. Branching to both sides gives more faces to work. At the same depth, both faces queue for the same cart slot."
+      ],
+      [
+        "Hand the load upward",
+        "The cage carries six units and moves at two ticks per row. ARMOUR LIFT reduces this to one tick per row. At the top, coal drops into the bunker. Ore transfers into the eight-unit crane buffer if the entire cage load fits. The buffer must be empty or hold the same grade."
+      ],
+      [
+        "Watch the truck leave",
+        "The crane moves up to two units at a time into the truck. A load carries one grade only. The truck sells when full at eight or when its 12-tick loading wait runs out, then returns after 22 ticks. Six copper sold is $48 gross before any creditor share or arrears."
+      ]
+    ],
+    "tip": "Lift load at the top with an empty truck points to the crane, its steam or labour service. Check those before adding rail.",
+    "sources": [
+      "mine/src/sim_freight.c:10",
+      "mine/src/sim_freight.c:174",
+      "mine/src/sim_freight.c:319",
+      "mine/src/sim_freight.c:357",
+      "mine/src/sim_freight.c:404",
+      "mine/src/sim.c:546"
+    ]
+  },
+  {
+    "id": "mine-throughput",
+    "title": "Speed up the busy part",
+    "deck": "Time a complete delivery first. Upgrade rail where cart travel delays the next delivery.",
+    "route": "MINE COMMAND > PATENT BOOK",
+    "pictures": [
+      [
+        "mine-current/haulage-patent",
+        "The study records the speed gain and unlock separately. A fast rail pad still needs a field order."
+      ],
+      [
+        "gallery/working-gallery",
+        "The depth-8 drills share one row of dispatches. The coal rig below can call a second cart."
+      ]
+    ],
+    "blocks": [
+      [
+        "Measure the delay",
+        "Start at the drill’s INFO. An ordinary rig cuts two units per 18 firing ticks before Extraction. A bin stuck at L8 suggests the face cuts faster than freight can clear it. If loaded carts wait at the shaft, compare their wait with the cage’s climb before pricing upgrades."
+      ],
+      [
+        "Fit individual lengths",
+        "Haulage adds ten per cent of basic speed per rank to ordinary track. FAST CART doubles the current speed over each fitted length. The same upgraded pad speeds the edge between it and its neighbour towards the shaft in both directions. Fit the edges that receive the most trips first."
+      ],
+      [
+        "Compare real distances",
+        "On basic rail at rank zero, a loaded cart takes 24 ticks to return over six edges. At Haulage V, the same trip takes 16 ticks on basic rail. Three fitted edges reduce it to 12 ticks. Six fitted edges reduce it to eight. Add time for loading, the lift and truck service."
+      ],
+      [
+        "Shorten the cage run",
+        "A cage reaching depth 24 travels 20 rows to return to the surface. A plain cage needs 40 travel ticks for that climb. ARMOUR LIFT halves that travel while raising maximum health from 20 to 32. It continues to carry six, so a full bunker or blocked crane can still hold it."
+      ]
+    ],
+    "tip": "A second drill on a different depth can use an idle cart. Check first that a single cage and crane can handle both loads.",
+    "sources": [
+      "mine/src/sim_freight.c:130",
+      "mine/src/sim_freight.c:319",
+      "mine/src/sim.c:281",
+      "mine/src/ui.c:1284",
+      "acceptance/undertaking-hours/engineering/README.md",
+      "mine/src/sim.c:546",
+      "mine/campaign/hours/engineering.c:22"
+    ]
+  },
+  {
+    "id": "mine-steam",
+    "title": "Balance the steam",
+    "deck": "Check the steam needed by the cage, crane, drills and sentries while they work.",
+    "route": "MINE COMMAND > MINE STATUS",
+    "pictures": [
+      [
+        "depths/pre-giant",
+        "A single surface boiler reads 8/3 as the copper drill works before the sentry has a target."
+      ],
+      [
+        "mine-current/surface-boiler",
+        "The sheltered surface boiler sits beside the shaft, well above the underground approach."
+      ]
+    ],
+    "blocks": [
+      [
+        "Know the calls",
+        "The lift, crane, ordinary drill and turret each take two steam when working. A heavy drill or arc turret takes three. The lift and crane draw first. Towers take their share where enough is left for one working drill, then any remaining capacity goes to the other drills."
+      ],
+      [
+        "Do the peak sums",
+        "A working cage, crane and one heavy drill ask for seven steam. A turret in action raises the same moment’s total to nine. One sheltered boiler supplies eight. With the freight and heavy drill active together, the turret can have to wait for steam even with a hand on its post."
+      ],
+      [
+        "Surface or gallery",
+        "A surface boiler supplies eight steam and a gallery boiler supplies ten. A firing underground boiler can draw creatures on its row from up to six columns away. The pit prefers the sheltered boiler when demand is eight or less and seeks gallery capacity first when demand is higher."
+      ],
+      [
+        "Check a boiler",
+        "At a boiler choose A, then INFO. Check HP, rating, COAL TICKS and whether it is FIRING, STANDBY, NO COAL, STEAM CUT or DISABLED. Each lit sack gives 32 firing ticks plus eight per Boilers rank. At rank II that is 48 ticks. Standby saves remaining burn."
+      ]
+    ],
+    "tip": "Watch the steam fraction while the cage and sentry are both working. An idle reading can conceal the busiest demand.",
+    "sources": [
+      "mine/src/sim.c:16",
+      "mine/src/sim.c:449",
+      "mine/src/sim.c:487",
+      "mine/src/sim_combat.c:146",
+      "mine/src/ui.c:1244"
+    ]
+  },
+  {
+    "id": "mine-coal",
+    "title": "Keep a working bunker",
+    "deck": "Buy or hew coal to keep the fire lit, and set a standing bid to cover low supplies while away.",
+    "route": "Hands, rigs and coal > Fuel locker",
+    "pictures": [
+      [
+        "mine-current/bid-record",
+        "The bid records its ceiling, current price, fills and the price last paid."
+      ],
+      [
+        "mine-current/hew-coal-quote",
+        "The crew can put four sacks straight in the bunker for $0, in two quarters."
+      ]
+    ],
+    "blocks": [
+      [
+        "Watch the bunker",
+        "A new pit starts with 16 sacks and can store 48. Check Coal reserve and COAL TICKS separately. Mined coal needs the cart and cage. If the bunker fills, the remainder stays aboard. If the cage holds coal when the fire dies, buy or hew a small delivery to restart it."
+      ],
+      [
+        "Buy the next delivery",
+        "On Bunker, choose Buy coal x4 or the larger order, normally x12. Both are limited by free capacity. The House purse pays the quoted unit price times the load. At $3 a sack, a four-sack order takes $12 and one quarter. The receipt records the signed price."
+      ],
+      [
+        "Hew a little by hand",
+        "Hew coal by hand moves up to four sacks straight from the seam into the bunker for $0 and two quarters. You need a connected, sound and staffed coal rig, remaining stock and free bunker space. The option works with a cold boiler, so it can get the cage moving again."
+      ],
+      [
+        "Set a standing bid",
+        "On Standing bid, choose $1 to $4 per sack. Before an office shift the clerk can buy four when two sacks or fewer remain, within your ceiling. Keep $12 in the House after the bill. The pit needs a sound staffed rig over stock, connected rail, working plant, payroll and no debt or fault."
+      ]
+    ],
+    "tip": "Setting or changing the bid costs one quarter. Withdraw standing bid takes no time and keeps the coal already held.",
+    "sources": [
+      "mine/campaign/hours/fuel.c:41",
+      "mine/campaign/hours/fuel.c:103",
+      "mine/campaign/hours/fuel.c:198",
+      "mine/campaign/hours/clock.c:11",
+      "mine/src/sim_freight.c:357",
+      "acceptance/undertaking-hours/operation/README.md",
+      "mine/campaign/hours/coal.inc:18",
+      "mine/campaign/hours/coal.inc:30",
+      "mine/campaign/hours/coal.inc:59"
+    ]
+  },
+  {
+    "id": "mine-payroll",
+    "title": "Put the hand on the post",
+    "deck": "Hire the people the pit can keep paying, then assign each drill and tower you intend to run.",
+    "route": "Hands, rigs and coal > Stations",
+    "pictures": [
+      [
+        "gallery-check/cold-posts",
+        "Four posted hands keep two ore rigs, the coal drill and the watch ready at Nine Bells."
+      ],
+      [
+        "mine-current/hire-a-hand",
+        "The $3 fee employs one idle hand. The wage lines show what the two-hand roster will cost."
+      ]
+    ],
+    "blocks": [
+      [
+        "Hire, then post",
+        "Open Hands, rigs and coal. On Crew, choose Hire a hand and sign the $3 House fee. Press Right for Stations. Find the machine by column and depth, choose Post an idle hand and sign. The boiler, cage and crane operate without individual station posts."
+      ],
+      [
+        "Move a worker",
+        "Relieve this hand in Stations, then post the idle worker to the next rig or tower. Both orders cost $0 and a quarter each. Relieving a drill holds its progress and waiting ore. A tower needs its own hand on that post to fire. The steward manages the pit separately."
+      ],
+      [
+        "Read both wage lines",
+        "Under command each employee costs $4 per 96 field ticks while labour is available. Away payroll is $1 per employee plus $1 for the gang, or $0 with an empty roster. Four hands cost $16 at a field payday or $5 per away shift. Idle hands draw these wages too."
+      ],
+      [
+        "Reduce a standing bill",
+        "Use Discharge an idle hand from Crew for $0 and one quarter. First relieve the post if every hand is assigned. If a spent drill is sold, its hand becomes idle and stays on the payroll. Keeping that hand makes sense when a new post is almost ready."
+      ]
+    ],
+    "tip": "After hiring, read the Stations tab for Posted on the machine you intend to use. A sound rig with a vacant post sits idle.",
+    "sources": [
+      "mine/campaign/hours/roster_pit.c:22",
+      "mine/campaign/hours/roster_pit.c:59",
+      "mine/campaign/hours/crews.c:151",
+      "mine/campaign/hours/crews.c:229",
+      "mine/src/sim.c:590",
+      "acceptance/undertaking-hours/crews/README.md"
+    ]
+  },
+  {
+    "id": "mine-away-work",
+    "title": "Choose how the pit works",
+    "deck": "Personal command lets you follow every load, while the office shift covers several holdings with one instruction.",
+    "route": "Run one shift",
+    "pictures": [
+      [
+        "depths-check/restored",
+        "From this pit book, Run one shift sends the gang below while Take command opens the live workings."
+      ],
+      [
+        "protection-exhausted/crew-till-funded",
+        "A $24 transfer puts spendable money in the pit. The House purse and the arrears line are separate."
+      ]
+    ],
+    "blocks": [
+      [
+        "Work in person",
+        "Carts move, creatures advance and payroll comes due on the live field clock. Each 64 field ticks moves the House forward one shift and lets other holdings work. Enter when you need to place, repair or inspect equipment, or when accrued freight needs to finish its trip."
+      ],
+      [
+        "Send the gang",
+        "Run one shift works the same coal and ore seams as the field. The gang needs its full payroll and a staffed, sound and connected face. The fire for that shift can use remaining heat and up to 64 ticks of fuel. Coal is stocked first, within the shared daily output limit."
+      ],
+      [
+        "Estimate away output",
+        "The output allowance starts at three units plus holding grade. A second working face adds two. Rail access to the city, a working Depot Yard and some fittings or talents can increase it. An established ordinary rig generally supplies two units per full shift, and a heavy one four, within that allowance."
+      ],
+      [
+        "Account for remittance",
+        "Field cargo already in carts or the cage waits for personal command. In an away shift the gang sells its own output and remits net cash above $28 after running costs. A payroll shortfall stops production and books arrears. In Service & patrols, Settle and add $24 clears the debt and funds wages."
+      ]
+    ],
+    "tip": "Before funding a construction session, read the quarter. A producing office shift can remit the extra cash before you take command.",
+    "sources": [
+      "mine/campaign/letters.c:239",
+      "mine/campaign/hours/fuel.c:76",
+      "mine/campaign/hours/shift.inc:28",
+      "mine/campaign/shifts.c:15",
+      "mine/campaign/shifts.c:305",
+      "acceptance/undertaking-hours/operation/README.md",
+      "mine/campaign/estates.c:222",
+      "mine/campaign/land.c:200"
+    ]
+  },
+  {
+    "id": "mine-breakage",
+    "title": "Get a stopped pit working",
+    "deck": "Read the live State sheet before paying. Stock can remain in the ground while cash, steam or a broken machine stops work.",
+    "route": "Mine sheet > State",
+    "pictures": [
+      [
+        "mine-current/rig-diagnosis",
+        "The sheet still records 29 ore below the wrecked rig. Its shortcut opens the field beside that drill."
+      ],
+      [
+        "mine-current/rig-repair",
+        "The damaged starter drill offers an $8 repair. The site panel shows the credit available."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Reading",
+        "Look here",
+        "Action"
+      ],
+      "widths": [
+        0.25,
+        0.26,
+        0.49
+      ],
+      "rows": [
+        [
+          "No drill / Seam dry",
+          "Ore survey",
+          "Find a new face. Clear the old rig’s ore through the lift before selling."
+        ],
+        [
+          "Rig wrecked",
+          "Take command to repair",
+          "Press A at the rig and choose REPAIR. Check its HP after signing."
+        ],
+        [
+          "Route cut",
+          "Reconnect the rig",
+          "Fill missing rail from the shaft out. Light any dark pads."
+        ],
+        [
+          "No hand",
+          "Crew Register",
+          "Post an idle hand, or hire and then post one."
+        ],
+        [
+          "Boiler cold",
+          "Bunker Register",
+          "Buy or hew coal. Check boiler HP and steam service."
+        ],
+        [
+          "Coal only / Bunker full",
+          "Ore at drills",
+          "A coal rig supplies the bunker. Develop a saleable face for income."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Repair or restore",
+        "Field REPAIR restores all lost HP for $2 plus half the loss rounded down. Essential plant can use available pit credit, with a $48 limit on total debt. Towers follow ordinary spending rules. A holding fault has its own quote under Service & patrols."
+      ]
+    ],
+    "tip": "SELL DRILL frees the station and its hand once its bin and carts are clear. It returns half installed cost rounded down, $6 for the starter.",
+    "sources": [
+      "mine/campaign/hours/condition.h:8",
+      "mine/campaign/hours/sheets.c:67",
+      "mine/campaign/land.c:200",
+      "mine/campaign/estates.c:222",
+      "mine/src/sim.c:347",
+      "mine/src/sim.c:364",
+      "mine/src/sim.c:294",
+      "mine/src/ui.c:1360"
+    ]
+  },
+  {
+    "id": "mine-watch",
+    "title": "Set the watch before sinking",
+    "deck": "A deeper shaft can trigger the first wave sooner. Staff a sentry and check its steam supply before sinking the shaft.",
+    "route": "MINE COMMAND > MINE STATUS > MINE READINGS",
+    "pictures": [
+      [
+        "depths/first-natural-wave",
+        "West of the copper workings, the watch faces the shaft where the first creature appears."
+      ],
+      [
+        "depths/sentry-repair-quote",
+        "This tower lost nine of its fourteen HP. The $6 repair restores it in full."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the approach",
+        "Waves enter at the foot of the shaft. The first can arrive at tick 240 once the pit reaches depth 24, or at tick 450 in a shallower mine. Arrivals get closer together and wait if the entrance is occupied by a creature or cart. Up to three threats can be active."
+      ],
+      [
+        "Cover inward to the cage",
+        "A turret targets the nearest creature within five cells of combined horizontal and vertical distance. It deals two HP plus Gunnery rank per hit, with a 12-tick firing cycle. Put the watch near the shaft end of a working row, where it can cover the first approach to the drill."
+      ],
+      [
+        "Fit the stronger watch",
+        "ARC TURRET extends reach to eight cells and delivers four HP plus Gunnery rank, on an eight-tick cycle. It takes three steam and has 20 HP. The ordinary tower takes two steam and has 14 HP. Leave a clear, lit pad farther from the shaft for the arc capacitor."
+      ],
+      [
+        "Keep the pit serviceable",
+        "Check the watch’s hand, steam and HP before waiting for a wave. Armour adds two ticks per rank to the wait before each strike against equipment. The armoured cage loses one less HP per hit when damage exceeds one. Away checks use the hazard forecast and cover listed in the House books."
+      ]
+    ],
+    "tip": "A paid, staffed and powered watch can also lessen the severity of a Wilds or Crime incident while you are away.",
+    "sources": [
+      "mine/src/sim_combat.c:41",
+      "mine/src/sim_combat.c:270",
+      "mine/src/sim_combat.c:475",
+      "mine/src/sim_combat.c:552",
+      "mine/src/placement.c:31",
+      "mine/campaign/shifts.c:23",
+      "mine/campaign/hours/risk.c:262"
+    ]
+  },
+  {
+    "id": "mine-creatures",
+    "title": "Know the creatures below",
+    "deck": "Read a creature’s shape and approach to see which freight or equipment is at risk when the wave arrives.",
+    "pictures": [
+      [
+        "mine-current/mixed-creatures",
+        "Three creatures share a working gallery. Keep the watch powered when the threats overlap."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Creature",
+        "HP · hit",
+        "Priority and response"
+      ],
+      "widths": [
+        0.25,
+        0.15,
+        0.6
+      ],
+      "rows": [
+        [
+          "Fungus",
+          "6 · 2",
+          "First arrival. Place the watch where it can reach the shaft entry."
+        ],
+        [
+          "Vine",
+          "5 · 1",
+          "Quick and lightly built. Give the watch distance to land its early hits."
+        ],
+        [
+          "Ooze",
+          "12 · 4",
+          "Slow and heavy hitting. Keep the range and repair before it closes."
+        ],
+        [
+          "Bell mite",
+          "4 · 1",
+          "Hunts moving carts in reach. A successful brake costs 12 ticks."
+        ],
+        [
+          "Flintback",
+          "9 · 3",
+          "Seeks the nearest intact tower. Keep that tower posted and powered."
+        ],
+        [
+          "Giant fungus",
+          "13 · 3",
+          "Braces, then pushes one cell. A hit during the brace interrupts it."
+        ],
+        [
+          "Giant ooze",
+          "19 · 5",
+          "Braces, then pushes up to two cells. Keep it in the watch’s reach."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read the first cycle",
+        "Fungus arrives first. Vine and Ooze follow in either order. Then come Giant Fungus, Bell Mite, Giant Ooze and Flintback. Creatures normally target the deepest drill or tower, favouring the one nearer the shaft. A firing gallery boiler can divert them."
+      ]
+    ],
+    "tip": "A Bell mite’s brake leaves the cargo aboard. Trace the delayed wagon before concluding a load is lost.",
+    "sources": [
+      "mine/src/sim_combat.c:41",
+      "mine/src/sim_combat.c:169",
+      "mine/src/sim_combat.c:449",
+      "mine/campaign/hours/beasts.c:172",
+      "acceptance/undertaking-hours/beasts/README.md"
+    ]
+  },
+  {
+    "id": "mine-giants",
+    "title": "Read a giant’s brace",
+    "deck": "Watch the giant’s pose and keep its approach covered so the sentry can interrupt a shove before it lands.",
+    "route": "Take command > MINE COMMAND > ZOOM TO 3X",
+    "pictures": [
+      [
+        "mine-current/fungus-brace",
+        "At the foot of the shaft the giant leans into its brace beside a smaller creature."
+      ],
+      [
+        "depths-check/cavern-watch",
+        "At Nine Bells the first giant crosses into the posted sentry’s reach while copper freight climbs."
+      ]
+    ],
+    "blocks": [
+      [
+        "Recognise the wind-up",
+        "A giant braces for eight ticks when a smaller creature or a moving cart blocks its path. A turret hit during that pose interrupts the shove. The Giant Fungus pushes a single cell and the Giant Ooze can push twice as far. Both can still strike adjacent machinery."
+      ],
+      [
+        "Check the landing",
+        "Each shove step requires a free, walkable landing. A wall, machine, cage or occupied cell can stop it. Wagons can only be shoved sideways along their own connected track while in motion. An unloading cart keeps its berth. A displaced cart holds its cargo and pauses for eight ticks."
+      ],
+      [
+        "Visit the next wave",
+        "Open The cavern watch and resume Nine Bells. Choose Take command, tap Right once at the lift, then hold Down to depth 24. Choose ZOOM TO 3X and let the field run. The prepared sentry stands west of the shaft while the copper gallery runs east."
+      ],
+      [
+        "Inspect the watch",
+        "In this visit the first Giant Fungus arrived at wave four. The repaired sentry repelled it and kept five of 14 HP. The lift stayed at 20 HP. Inspect the tower after the fight. Three cells left from the watch position, a $4 TUNNEL is ready if you wish to extend the west cut."
+      ]
+    ],
+    "tip": "If you want time to identify the attack pose, press Start during the approach and resume when you are ready to watch.",
+    "sources": [
+      "mine/src/sim_combat.c:281",
+      "mine/src/sim_combat.c:584",
+      "mine/campaign/hours/beasts.c:92",
+      "mine/campaign/hours/beasts.c:126",
+      "acceptance/undertaking-hours/journeys/depths/README.md"
+    ]
+  },
+  {
+    "id": "mine-plan-choice",
+    "title": "Choose a mine plan",
+    "deck": "Give your appointed steward a clear objective and use the survey to see the whole cost before work starts.",
+    "route": "Mine works > Survey and work orders",
+    "pictures": [
+      [
+        "commission/plan",
+        "The appointed steward appears above four policies. Order one job yourself is available while you are on site."
+      ],
+      [
+        "mine-current/thrift-mandate-quote",
+        "Read First job and Whole survey together. The first $2 cut is part of a $23 plan."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Policy",
+        "Base cap",
+        "What the survey pursues"
+      ],
+      "widths": [
+        0.25,
+        0.17,
+        0.58
+      ],
+      "rows": [
+        [
+          "Thrift",
+          "$48",
+          "Favours low route cost, with a smaller weight for the amount of ore."
+        ],
+        [
+          "Yield",
+          "$100",
+          "High stock value less twice the route cost."
+        ],
+        [
+          "Protection",
+          "$56",
+          "Shallower lit working routes, or a staffed watch under high exposure."
+        ],
+        [
+          "Fuel",
+          "$80",
+          "Reach an actual coal pocket. Weigh stock against route cost."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read the mandate",
+        "At the pit, compare the first job, its coordinate and price with Whole survey. From elsewhere, the review gives the cap and sends the survey to the next shift. Each Survey rank raises the cap by $2. The House pays for signed work as it is done."
+      ]
+    ],
+    "tip": "Survey ranks and Second Survey reduce the price of digging on a work order. The local field quotes use their own prices.",
+    "sources": [
+      "mine/campaign/hours/plans.c:14",
+      "mine/campaign/hours/plans.c:173",
+      "mine/campaign/hours/plans.c:210",
+      "mine/campaign/hours/orders.c:96",
+      "mine/campaign/hours/orders.c:126"
+    ]
+  },
+  {
+    "id": "mine-plan-operation",
+    "title": "Read a steward’s work order",
+    "deck": "Each office shift can complete one job, then the next survey reads the changed pit before it spends again.",
+    "route": "Survey and work orders > Read work order",
+    "pictures": [
+      [
+        "mine-current/thrift-work-filed",
+        "The filed order names the last job and the intended face. House spent is cumulative against the cap."
+      ],
+      [
+        "mine-current/revoke-mandate-quote",
+        "Revoke instruction ends further spending immediately. The $5 of works already paid for stays usable."
+      ]
+    ],
+    "blocks": [
+      [
+        "What the survey counts",
+        "The survey considers faces to eight rows below the shaft tip, prices the whole route and checks it fits the remaining cap. It can post an idle hand or transfer one from a spent drill after haulage clears. The survey reads the pit again next shift, so the target can change."
+      ],
+      [
+        "Compare a pair of routes",
+        "Suppose a $23 route reaches 35 ironstone and a $45 route reaches 60 copper. Thrift subtracts seven times the route cost from half the stock, so the $23 route wins. Yield subtracts twice the cost from stock value. It scores $129 against $390, favouring copper when Extraction I permits it."
+      ],
+      [
+        "Read why work stopped",
+        "Keep $12 in the House after the next payment and at least $28 in the pit. Arrears, absent workers, cold boilers and failed plant can stop work. Fuel can survey a cold pit. When Darkness and Wilds total at least 24 in 64 without a staffed watch, Protection looks for a watch site."
+      ],
+      [
+        "Close or commission",
+        "Read work order shows the last job, target and amount spent. A mandate ends when its rig or watch is ready, or when its steward loses the post. Revoke instruction stops further work without a charge. On site, Order one job yourself commissions one Thrift job from the House purse and takes two quarters."
+      ]
+    ],
+    "tip": "Compare a wet quote’s Next Drainage line before studying another rank. It shows what that same work list would save.",
+    "sources": [
+      "mine/campaign/hours/plans.c:21",
+      "mine/campaign/hours/plans.c:127",
+      "mine/campaign/hours/plans.c:316",
+      "mine/campaign/hours/plans.c:357",
+      "mine/campaign/hours/orders.c:71",
+      "mine/campaign/hours/orders.c:126",
+      "mine/campaign/hours/clock.c:11",
+      "acceptance/undertaking-hours/flow/wet/README.md"
+    ]
+  },
+  {
+    "id": "mine-working-gallery",
+    "title": "Build the Nine Bells gallery",
+    "deck": "Follow the first expansion on deed 51A7 to acquire a coal supply, a recovery seam and a shaft watch.",
+    "route": "Survey and work orders > Fuel  /  find coal",
+    "pictures": [
+      [
+        "gallery/shaw-fuel-order",
+        "Shaw completed the coal road for $31 of its $80 mandate at column 8, depth 12."
+      ],
+      [
+        "gallery-check/cold-gallery",
+        "Stand at column 9, depth 10 in 3× to compare the two ore faces and the lower coal level."
+      ]
+    ],
+    "blocks": [
+      [
+        "Order the coal road",
+        "Post Inez Shaw as steward, hire a second hand and keep the $28 pit float and House funds for the survey. Sign Fuel. At Survey rank zero on 51A7, sinking costs $8. Two $2 west cuts, a $3 lamp, $4 inward rail and a $12 drill complete the $31 road."
+      ],
+      [
+        "Open the east seam",
+        "The founding drill starts with 48 ironstone at column 7, depth 8. The recovery seams are at column 12, depths 8 through 10. At depth 8, cut columns 11 and 12 for $2 each. Hang a $3 lamp, lay $4 rail at column 11 and fit a $12 drill at column 12."
+      ],
+      [
+        "Post a lower watch",
+        "At column 9, depth 12, place the $16 turret on the lit rail pad and give it a hand. The worked gallery also fitted a $3 lamp and $4 rail at column 8. That brings manual work to $46. The coal drill already connects without this extra rail."
+      ],
+      [
+        "Check the roster",
+        "Four staffed posts cost $16 per field payroll or $5 away. Read Stations for the two ore drills, coal drill and tower, then look in the bunker. The signed working example at shift 31 held $76 in its till and 31 sacks. These are results of work and transfers on this deed."
+      ]
+    ],
+    "tip": "The $23 depth-8 recovery route can use the usual $24 field reserve once the starter runs dry. Each order must still be paid.",
+    "sources": [
+      "mine/campaign/hours/plans.c:357",
+      "mine/src/sim.c:207",
+      "mine/src/world_sites.c:79",
+      "acceptance/undertaking-hours/journeys/gallery/README.md",
+      "acceptance/undertaking-hours/journeys/gallery/play_gallery.py:130",
+      "mine/src/sim.c:234",
+      "mine/src/world_ore.c:117"
+    ]
+  },
+  {
+    "id": "mine-deep-works",
+    "title": "Open the copper cavern",
+    "deck": "The deep Nine Bells cavern needs pit and House cash, three patents and a sentry that covers the approach.",
+    "route": "Take command",
+    "pictures": [
+      [
+        "depths-check/cold-workings",
+        "From column 11, the western watch and the lit approach to the copper cavern are both visible."
+      ],
+      [
+        "depths/restored-roster",
+        "The staffed deep posts share a row. The heavy drill is sound but the sentry needs repair."
+      ]
+    ],
+    "blocks": [
+      [
+        "Fund both books",
+        "For the deep Nine Bells works, Extraction I cost $24, Gunnery I $28 and Drainage I $15 from the House. From depth 12 the three SINK orders at depths 12, 16 and 20 cost $9, $10 and $11. The eastern cavern opens when the shaft reaches depth 24 on deed 51A7."
+      ],
+      [
+        "Connect the cavern",
+        "Cut east at columns 11, 12 and 13 for $4, $4 and $5. A $5 lamp at column 13 lights the three $6 rail pads and the heavy drill at column 14, which costs $26. Fit another $5 lamp at column 16 to light farther into the chamber."
+      ],
+      [
+        "Prepare the watch",
+        "At column 9 on the same row, drain the first western pad with a $4 TUNNEL. Hang a $5 lamp and place the $18 turret. The complete 15-order job costs $124 from the pit, so start with at least $148 before wages. Send to pit $24 transfers funds from the House."
+      ],
+      [
+        "Post and provision",
+        "Give both deep machines hands and check the layer above for idle posts you can reuse. At depth 24 a first wave can arrive earlier, so review orders in paused panels and watch the bunker. The seam starts with 60 Cleavable Copper, worth $480 gross if every unit reaches market."
+      ]
+    ],
+    "tip": "The cavern saves several cuts, but the shaft-to-drill route still needs three rail pads. Verify their light before placing the rig.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/src/sim.c:207",
+      "mine/src/world_ore.c:121",
+      "acceptance/undertaking-hours/journeys/depths/play_depths.py:103",
+      "acceptance/undertaking-hours/journeys/depths/README.md"
+    ]
+  }
+]

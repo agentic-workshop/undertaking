@@ -8,5 +8,8 @@ uint8_t country_search(uint8_t offer) MINE_BANKED;
 void country_label(uint8_t y,uint8_t hex) MINE_BANKED;
 void country_page(void) MINE_BANKED;
 void country_news(void) MINE_BANKED;
+#ifdef MINE_HOURS
+void country_review(void) MINE_BANKED;
+#endif
 
 #endif

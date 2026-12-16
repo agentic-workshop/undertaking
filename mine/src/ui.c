@@ -13,6 +13,10 @@
 #ifdef MINE_HOURS
 #include "hours/field.h"
 #include "hours/fuel.h"
+#include "menu/cash.h"
+#include "menu/warning.h"
+#include "sim_internal.h"
+#include "title.h"
 #endif
 #ifdef MINE_HOUSE
 #include "house.h"
@@ -26,7 +30,12 @@
 #define VISIBLE_OPTIONS (UI_MENU_MAX_ROWS - 2u)
 #define DETAIL_COLUMN 17u
 
-enum { ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL, ORDER_HOUSE };
+enum {
+    ORDER_INFO = 32, ORDER_BUILD, ORDER_REPAIR, ORDER_SELL_DRILL, ORDER_HOUSE,
+#ifdef MINE_HOURS
+    ORDER_STAFF, ORDER_RELIEVE, ORDER_COAL, ORDER_INSPECT, ORDER_STUDY
+#endif
+};
 enum { DISPATCH_STATUS, DISPATCH_TECH,
 #ifdef MINE_HOURS
        DISPATCH_CREWS, DISPATCH_COSTS, DISPATCH_BUNKER, DISPATCH_KEYS,
@@ -79,7 +88,15 @@ static const char *const dispatch_labels[] = {
 static const uint8_t opening_dispatch[] = {
     DISPATCH_STATUS, DISPATCH_SURFACE, DISPATCH_ZOOM, DISPATCH_HOUSE
 };
-enum { OPENING_ZOOM = 2u, STATUS_PAGES = 3u };
+enum { OPENING_ZOOM = 2u, STATUS_PAGES = 3u, BUILD_NOTICE_TICKS = 6u, SALE_GLINT_TICKS = 8u };
+enum { INSPECT_GROUND = 0xffu };
+static const char vacant_build[] = "BUILT    NEEDS A HAND";
+uint8_t ui_cash_warning;
+static struct {
+    uint16_t tick;
+    uint8_t units, gross, paid, glint;
+} first_load;
+static uint16_t field_notice_tick;
 #else
 static const char *const dispatch_labels[] = { "ECONOMY", "RESEARCH", "SURFACE" };
 #endif
@@ -90,7 +107,19 @@ static char text[UI_MENU_WIDTH + 1u];
 static uint8_t text_length;
 static uint8_t context_selection, pause_selection, seed_digit, recovery_notice;
 static uint16_t draft_seed, seed_sequence;
-static Order site_orders[6], build_orders[6];
+#ifdef MINE_HOURS
+/* Keep only identities until the player reviews an order. No field tick
+ * runs under the palette, and the quote rechecks the price when signed. */
+static uint8_t site_orders[10];
+static Order site_quote;
+#define site_id(index) site_orders[index]
+#define site_review(index) (&site_quote)
+#else
+static Order site_orders[6];
+#define site_id(index) site_orders[index].id
+#define site_review(index) (&site_orders[index])
+#endif
+static Order build_orders[6];
 static uint8_t site_count, build_count;
 
 static void interaction(uint8_t event)
@@ -102,6 +131,24 @@ static void mode(uint8_t event)
 {
     ui.mode = mine_fsm_next(MINE_FSM_MODE, ui.mode, event);
 }
+
+#ifdef MINE_HOURS
+void ui_live_return(void) MINE_BANKED
+{
+    if (ui.mode == MINE_MODE_PAUSED) mode(MINE_MODE_RESUME);
+    if (ui.mode != MINE_MODE_ACTIVE) return;
+    ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
+    ui.selection = ui_cash_warning = 0u;
+    ui.last_reason = P_OK;
+    notice = "";
+}
+
+void ui_mine_command(void) MINE_BANKED
+{
+    ui_live_return();
+    if (ui.mode == MINE_MODE_ACTIVE) interaction(MINE_INTERACTION_OPEN_DISPATCH);
+}
+#endif
 
 static void update_scroll(uint8_t scroll)
 {
@@ -127,11 +174,13 @@ static void focus_surface(void)
 void ui_find_lift(void) MINE_BANKED
 {
 #ifdef MINE_HOURS
+    ui_cash_warning = PIT_WARNING_NONE;
     ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
     ui.selection = 0;
     ui.last_reason = P_OK;
     recovery_notice = 0;
     notice = "";
+    first_load.glint = 0;
 #endif
     focus_surface();
 }
@@ -164,6 +213,10 @@ void ui_title_init(void) MINE_BANKED
     ui.mode = mine_fsm_initial(MINE_FSM_MODE);
     notice = "";
     recovery_notice = 0;
+#ifdef MINE_HOURS
+    ui_cash_warning = PIT_WARNING_NONE;
+    first_load.units = first_load.glint = 0;
+#endif
     zoom_title();
     mode(MINE_MODE_SHOW_TITLE);
 }
@@ -179,6 +232,10 @@ static void start_shift(void)
     ++ui.session;
     notice = "";
     recovery_notice = 0;
+#ifdef MINE_HOURS
+    ui_cash_warning = PIT_WARNING_NONE;
+    first_load.units = first_load.glint = 0;
+#endif
     zoom_reset();
     focus_surface();
 #ifdef MINE_HOUSE
@@ -230,11 +287,25 @@ static uint8_t move_selection(uint8_t selection, uint8_t pressed, uint8_t count)
     return selection;
 }
 
+#ifdef MINE_HOURS
+static uint8_t menu_selection(uint8_t selection, uint8_t pressed, uint8_t count)
+{
+    if (pressed == UI_UP && selection) return selection - 1u;
+    if (pressed == UI_DOWN && selection + 1u < count) return selection + 1u;
+    return selection;
+}
+#else
+#define menu_selection move_selection
+#endif
+
 static void title_input(uint8_t pressed)
 {
     if (!(pressed & (UI_A | UI_START))) {
         ui.title_selection = move_selection(ui.title_selection, pressed, UI_TITLE_OPTIONS);
     } else if (ui.title_selection == UI_TITLE_NEW_GAME) {
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        title_acknowledge();
+#endif
         sim_init(MINE_DEFAULT_SEED);
         start_shift();
     } else {
@@ -261,6 +332,9 @@ static void pause_input(uint8_t pressed)
     } else if ((pressed & UI_A) && pause_selection == PAUSE_NEW_SHIFT) {
 #ifdef MINE_CAMPAIGN
         if (house.condition == WORKING) {
+#ifdef MINE_HOURS
+            if (hours_field_open(FIELD_GUIDE)) return;
+#endif
             mode(MINE_MODE_RESUME);
             ui.interaction = mine_fsm_initial(MINE_FSM_INTERACTION);
             focus_surface();
@@ -278,6 +352,9 @@ static void pause_input(uint8_t pressed)
         seed_digit = 0;
         mode(MINE_MODE_EDIT_SEED);
     } else if (pressed & UI_A) {
+#ifdef MINE_HOURS
+        if (hours_field_open(FIELD_LIBRARY)) return;
+#endif
 #ifndef MINE_CAMPAIGN
         book_open();
 #endif
@@ -379,6 +456,64 @@ static void build_palette(bool gallery, bool unlit, BuildingKind rail)
     }
 }
 
+static const Order *site_option(uint8_t index)
+{
+#ifdef MINE_HOURS
+    add_order(&site_quote, site_orders[index]);
+#endif
+    return site_review(index);
+}
+
+static void append_site_order(uint8_t kind)
+{
+#ifdef MINE_HOURS
+    site_orders[site_count++] = kind;
+#else
+    add_order(&site_orders[site_count++], kind);
+#endif
+}
+
+static void site_order(uint8_t kind)
+{
+    /* Reserve the last slot for Info even if a site gains another action. */
+    if (site_count < sizeof site_orders / sizeof site_orders[0] - 1u)
+        append_site_order(kind);
+}
+
+#ifdef MINE_HOURS
+static const SimMachine *selected_station(void)
+{
+    if (world_building(ui.x, ui.y) == B_ARC_CAPACITOR)
+        return sim_machine_at(ui.x < SHAFT_X ? ui.x + 1u : ui.x - 1u, ui.y);
+    return sim_machine_at(ui.x, ui.y);
+}
+
+static void site_services(const SimMachine *machine, bool plant)
+{
+    uint8_t staff = hours_field_station(machine);
+    if (staff) site_order(staff == FIELD_STAFFED ? ORDER_RELIEVE : ORDER_STAFF);
+
+    uint8_t kind = machine ? machine->kind : B_NONE;
+    if (is_lift() || kind == B_BOILER || kind == B_DRILL || kind == B_HEAVY_DRILL ||
+        world_terrain(ui.x, ui.y) == TERRAIN_ORE_COAL ||
+        world_ore_kind(ui.x, ui.y) == TERRAIN_ORE_COAL)
+        site_order(ORDER_COAL);
+    if (plant) site_order(ORDER_INSPECT);
+    if (is_lift()) site_order(ORDER_HOUSE);
+}
+
+static void site_studies(BuildingKind kind, BuildingKind rail)
+{
+    uint8_t link = FIELD_LINK_COUNT;
+    if (is_lift()) link = FIELD_ARMOUR;
+    else if (kind == B_DRILL || kind == B_HEAVY_DRILL) link = FIELD_EXTRACTION;
+    else if (kind == B_TURRET || kind == B_ARC || kind == B_ARC_CAPACITOR) link = FIELD_GUNNERY;
+    else if (kind == B_BOILER) link = FIELD_BOILERS;
+    if (link != FIELD_LINK_COUNT) site_order(ORDER_STUDY + link - FIELD_HAULAGE);
+    if (rail) site_order(ORDER_STUDY);
+}
+#endif
+
 static void site_palette(void)
 {
     BuildingKind kind = world_building(ui.x, ui.y);
@@ -389,27 +524,43 @@ static void site_palette(void)
 
     site_count = 0;
     build_count = 0;
+#ifdef MINE_HOURS
+    bool working = house.condition == WORKING;
+    bool plant = machine || is_lift() || kind == B_ARC_CAPACITOR;
+    if (working) site_services(kind == B_ARC_CAPACITOR ? selected_station() : machine, plant);
+#endif
     if (world_shaft_frontier(ui.x, ui.y)) {
-        add_order(&site_orders[site_count++], B_SINK);
+        site_order(B_SINK);
     } else if (world_tunnel_face(ui.x, ui.y)) {
-        add_order(&site_orders[site_count++], B_TUNNEL);
+        site_order(B_TUNNEL);
     } else {
         if ((machine && machine->hp < machine->max_hp) ||
             (is_lift() && sim_state()->lift.hp < sim_state()->lift.max_hp))
-            add_order(&site_orders[site_count++], ORDER_REPAIR);
+            site_order(ORDER_REPAIR);
+#ifdef MINE_HOURS
+        if (working) site_studies(kind, rail);
+#endif
 #ifdef MINE_HOUSE
-        if (is_lift()) add_order(&site_orders[site_count++], ORDER_HOUSE);
+#ifdef MINE_HOURS
+        if (is_lift() && !working) site_order(ORDER_HOUSE);
+#else
+        if (is_lift()) site_order(ORDER_HOUSE);
+#endif
 #endif
         if (unlit)
-            add_order(&site_orders[site_count++], B_LAMP);
+            site_order(B_LAMP);
         switch (kind) {
-        case B_DRILL: add_order(&site_orders[site_count++], B_HEAVY_DRILL); break;
-        case B_TURRET: add_order(&site_orders[site_count++], B_ARC); break;
+        case B_DRILL:
+#ifdef MINE_HOURS
+            if (working && !world_ore_remaining(ui.x, ui.y)) break;
+#endif
+            site_order(B_HEAVY_DRILL); break;
+        case B_TURRET: site_order(B_ARC); break;
         case B_RAIL:
         case B_FAST_CART:
         case B_NONE:
             if (is_lift()) {
-                add_order(&site_orders[site_count++], B_ARMOURED_LIFT);
+                site_order(B_ARMOURED_LIFT);
             } else {
                 build_palette(gallery, unlit, rail);
             }
@@ -417,15 +568,57 @@ static void site_palette(void)
         default: break;
         }
         if (gallery && (rail == B_RAIL || (!rail && kind != B_NONE)))
-            add_order(&site_orders[site_count++], rail == B_RAIL ? B_FAST_CART : B_RAIL);
+            site_order(rail == B_RAIL ? B_FAST_CART : B_RAIL);
         if (gallery && kind != B_NONE && !unlit && !world_has_lamp(ui.x, ui.y))
-            add_order(&site_orders[site_count++], B_LAMP);
+            site_order(B_LAMP);
         if ((kind == B_DRILL || kind == B_HEAVY_DRILL) && !world_ore_remaining(ui.x, ui.y))
-            add_order(&site_orders[site_count++], ORDER_SELL_DRILL);
-        if (build_count) add_order(&site_orders[site_count++], ORDER_BUILD);
+            site_order(ORDER_SELL_DRILL);
+        if (build_count) site_order(ORDER_BUILD);
     }
-    add_order(&site_orders[site_count++], ORDER_INFO);
+#ifdef MINE_HOURS
+    if (working && plant && !hours_creatures_at(ui.x, ui.y)) return;
+#endif
+    append_site_order(ORDER_INFO);
 }
+
+#ifdef MINE_HOURS
+void ui_refresh_context(void) MINE_BANKED
+{
+    bool building = ui.interaction == MINE_INTERACTION_BUILD;
+    if (ui.mode != MINE_MODE_ACTIVE || (!building && ui.interaction != MINE_INTERACTION_CONTEXT)) {
+        ui_live_return();
+        return;
+    }
+
+    uint8_t kind = building ? build_orders[ui.selection].id : B_NONE;
+    uint8_t target = building ? context_selection : ui.selection;
+    uint8_t before = site_id(target);
+    if (before == ORDER_RELIEVE) before = ORDER_STAFF;
+    site_palette();
+    for (uint8_t i = 0u; i < site_count; ++i) {
+        uint8_t id = site_id(i);
+        if (id == before || (before == ORDER_STAFF && id == ORDER_RELIEVE)) {
+            target = i;
+            break;
+        }
+    }
+    if (target >= site_count) target = site_count - 1u;
+    if (building && build_count) {
+        context_selection = target;
+        for (uint8_t i = 0u; i < build_count; ++i) {
+            if (build_orders[i].id == kind) {
+                ui.selection = i;
+                break;
+            }
+        }
+        if (ui.selection >= build_count) ui.selection = build_count - 1u;
+    } else {
+        if (building) interaction(MINE_INTERACTION_BACK);
+        ui.selection = target;
+    }
+    ui.last_reason = P_OK;
+}
+#endif
 
 static void request_confirmation(uint8_t event, uint8_t reason)
 {
@@ -433,29 +626,143 @@ static void request_confirmation(uint8_t event, uint8_t reason)
     interaction(reason == P_OK ? event : MINE_INTERACTION_REFUSE);
 }
 
+#ifdef MINE_HOURS
+static void open_field_register(uint8_t link);
+
+static bool locked_fitting(const Order *order)
+{
+    return order->reason == P_LOCKED && house.condition == WORKING &&
+           order->id >= B_HEAVY_DRILL && order->id <= B_ARMOURED_LIFT;
+}
+
+static bool denied_order(const Order *order)
+{
+    return order->reason != P_OK && !locked_fitting(order);
+}
+
+static void review_order(uint8_t event, Order *order)
+{
+    add_order(order,order->id);
+    if (locked_fitting(order)) {
+        open_field_register(hours_field_study_link(order->id));
+        return;
+    }
+    request_confirmation(event,order->reason);
+    ui_cash_warning = order->reason == P_OK && order->id != ORDER_SELL_DRILL &&
+        pit_warning_needed(order->cost) ? PIT_WARNING_CANCEL : PIT_WARNING_NONE;
+}
+
+static uint8_t target_at(uint8_t targets, uint8_t target)
+{
+    for (uint8_t slot = 0u; slot < SIM_ENEMY_CAPACITY; ++slot) {
+        if ((targets & (1u << slot)) && --target == 0u) return slot;
+    }
+    return NONE;
+}
+
+static uint8_t picker_size(uint8_t targets)
+{
+    uint8_t count = 1u;
+    while (targets) {
+        ++count;
+        targets &= targets - 1u;
+    }
+    return count;
+}
+
+static uint8_t inspect_targets(void)
+{
+    return house.condition == WORKING ? hours_creatures_at(ui.x, ui.y) : 0u;
+}
+
+static uint8_t open_creature(uint8_t slot)
+{
+    if (mine_zoom_switching) return 0u;
+    if (hours_field_creature(slot)) return 1u;
+    ui.last_reason = P_LOCKED;
+    return 0u;
+}
+
+static bool single_creature(uint8_t targets)
+{
+    return picker_size(targets) == 2u && !sim_machine_at(ui.x, ui.y) &&
+        !is_lift() && !is_truck() && world_building(ui.x, ui.y) == B_NONE;
+}
+
+static void open_inspection(void)
+{
+    uint8_t targets = inspect_targets();
+    if (targets && single_creature(targets) && open_creature(target_at(targets, 1u))) return;
+    interaction(MINE_INTERACTION_OPEN_INSPECT);
+    if (house.condition != WORKING) return;
+    ui.selection = targets ? 0u : INSPECT_GROUND;
+}
+
+#else
+#define denied_order(order) ((order)->reason != P_OK)
+
+static void review_order(uint8_t event, Order *order)
+{
+    request_confirmation(event,order->reason);
+}
+#endif
+
 static void activate_context(void)
 {
-    const Order *order = &site_orders[ui.selection];
+    Order *order = site_review(ui.selection);
+#ifdef MINE_HOURS
+    order->id = site_id(ui.selection);
+#endif
     context_selection = ui.selection;
+#ifdef MINE_HOURS
+    if (order->id >= ORDER_STUDY) {
+        open_field_register(FIELD_HAULAGE + order->id - ORDER_STUDY);
+        return;
+    }
+#endif
     switch (order->id) {
 #ifdef MINE_HOUSE
     case ORDER_HOUSE:
+#ifdef MINE_HOURS
+        if (house.condition == WORKING) {
+            open_field_register(FIELD_CITY);
+            break;
+        }
+#endif
         interaction(MINE_INTERACTION_BACK);
         house_enter();
         break;
 #endif
-    case ORDER_INFO:
+#ifdef MINE_HOURS
+    case ORDER_STAFF:
+    case ORDER_RELIEVE:
+        if (mine_zoom_switching || hours_field_post(selected_station())) break;
+        ui.last_reason = P_LOCKED;
+        break;
+    case ORDER_COAL:
+        open_field_register(FIELD_BUNKER);
+        break;
+    case ORDER_INSPECT:
         interaction(MINE_INTERACTION_OPEN_INSPECT);
+        ui.selection = INSPECT_GROUND;
+        break;
+#endif
+    case ORDER_INFO:
+#ifdef MINE_HOURS
+        open_inspection();
+#else
+        interaction(MINE_INTERACTION_OPEN_INSPECT);
+#endif
         break;
     case ORDER_BUILD:
         interaction(MINE_INTERACTION_OPEN_BUILD);
         ui.selection = 0;
         break;
     case ORDER_REPAIR:
-        request_confirmation(MINE_INTERACTION_OPEN_REPAIR, order->reason);
+        review_order(MINE_INTERACTION_OPEN_REPAIR, order);
         break;
     default:
-        request_confirmation(MINE_INTERACTION_OPEN_SITE_ORDER, order->reason);
+        review_order(MINE_INTERACTION_OPEN_SITE_ORDER, order);
         break;
     }
 }
@@ -505,6 +812,35 @@ static void open_field_register(uint8_t link)
 {
     if (mine_zoom_switching) return;
     if (!hours_field_open(link)) ui.last_reason = P_LOCKED;
+}
+
+void ui_first_load(uint8_t units, uint8_t gross, uint8_t paid) MINE_BANKED
+{
+    if (!hours_field_home()) return;
+    first_load.units = units;
+    first_load.gross = gross;
+    first_load.paid = paid;
+    first_load.tick = mine_sim.tick;
+    first_load.glint = 1;
+}
+
+uint8_t ui_first_load_recent(void) MINE_BANKED
+{
+    if (first_load.glint && (uint16_t)(mine_sim.tick - first_load.tick) >= SALE_GLINT_TICKS)
+        first_load.glint = 0;
+    return first_load.glint;
+}
+
+static uint8_t has_first_load(void)
+{
+    return first_load.units && mine_sim.sold >= first_load.units && hours_field_home();
+}
+
+static uint8_t field_notice(void)
+{
+    if (ui.mode != MINE_MODE_ACTIVE || ui.interaction != MINE_INTERACTION_FIELD) return 0;
+    return notice == vacant_build &&
+           (uint16_t)(mine_sim.tick - field_notice_tick) < BUILD_NOTICE_TICKS;
 }
 
 static uint8_t field_note(const SimMachine *machine)
@@ -581,8 +917,16 @@ static void back(void)
 {
     switch (ui.interaction) {
     case MINE_INTERACTION_FIELD: return;
-    case MINE_INTERACTION_BUILD:
     case MINE_INTERACTION_INSPECT:
+#ifdef MINE_HOURS
+        if (ui.selection == INSPECT_GROUND &&
+            site_id(context_selection) == ORDER_INFO && inspect_targets()) {
+            ui.selection = 0u;
+            return;
+        }
+#endif
+        /* Return focus to the Info choice in the site palette. */
+    case MINE_INTERACTION_BUILD:
         ui.selection = context_selection;
         break;
     case MINE_INTERACTION_STATUS:
@@ -603,8 +947,8 @@ uint8_t ui_build_kind(void) MINE_BANKED
     if (ui.interaction == MINE_INTERACTION_BUILD || ui.interaction == MINE_INTERACTION_CONFIRM_BUILD)
         return build_orders[ui.selection].id;
     if ((ui.interaction == MINE_INTERACTION_CONTEXT || ui.interaction == MINE_INTERACTION_CONFIRM_SITE) &&
-        site_orders[ui.selection].id < B_COUNT)
-        return site_orders[ui.selection].id;
+        site_id(ui.selection) < B_COUNT)
+        return site_id(ui.selection);
     return B_NONE;
 }
 
@@ -613,9 +957,30 @@ static void commit(void)
     const char *success;
     uint8_t reason, kind;
 
+#ifdef MINE_HOURS
+    Order *order = ui.interaction == MINE_INTERACTION_CONFIRM_BUILD ?
+        &build_orders[ui.selection] : site_review(ui.selection);
+    if (order->id != ORDER_SELL_DRILL) {
+        uint8_t price = order->cost;
+        add_order(order,order->id);
+        if (order->reason != P_OK) {
+            ui_cash_warning = PIT_WARNING_NONE;
+            ui.last_reason = order->reason;
+            interaction(MINE_INTERACTION_REFUSE);
+            return;
+        }
+        uint8_t risk = pit_warning_needed(order->cost);
+        if (price != order->cost || (risk && ui_cash_warning != PIT_WARNING_SPEND)) {
+            ui_cash_warning = risk ? PIT_WARNING_CANCEL : PIT_WARNING_NONE;
+            return;
+        }
+    }
+    ui_cash_warning = PIT_WARNING_NONE;
+#endif
+
     switch (ui.interaction) {
     case MINE_INTERACTION_CONFIRM_SITE:
-        if (site_orders[ui.selection].id == ORDER_SELL_DRILL) {
+        if (site_id(ui.selection) == ORDER_SELL_DRILL) {
             reason = sim_retire_drill(ui.x, ui.y);
             success = "DRILL SOLD";
             break;
@@ -628,6 +993,14 @@ static void commit(void)
         else if (kind == B_TUNNEL) success = "TUNNEL OPEN";
         else if (kind == B_LAMP) success = "LAMP LIT";
         else success = "BUILT";
+#ifdef MINE_HOURS
+        if (reason == P_OK && house.condition == WORKING &&
+            (kind == B_DRILL || kind == B_HEAVY_DRILL || kind == B_TURRET || kind == B_ARC) &&
+            hours_field_station(sim_machine_at(ui.x, ui.y)) == FIELD_MISSING) {
+            success = vacant_build;
+            field_notice_tick = mine_sim.tick;
+        }
+#endif
         break;
 #ifndef MINE_HOURS
     case MINE_INTERACTION_CONFIRM_RESEARCH:
@@ -649,6 +1022,42 @@ static void commit(void)
     if (reason == P_OK) notice = success;
 }
 
+#ifdef MINE_HOURS
+static uint8_t single_order_button(uint8_t pressed)
+{
+#ifdef MINE_BANKED_ROM
+    return pressed == mine_pad_sample ? pressed : 0u;
+#else
+    return pressed;
+#endif
+}
+
+static uint8_t warning_input(uint8_t pressed)
+{
+    if (pressed & (UI_B | UI_START | UI_SELECT)) {
+        ui_cash_warning = PIT_WARNING_NONE;
+        back();
+        return pressed & UI_B;
+    }
+    switch (single_order_button(pressed)) {
+    case UI_UP:
+        ui_cash_warning = PIT_WARNING_CANCEL;
+        break;
+    case UI_DOWN:
+        ui_cash_warning = PIT_WARNING_SPEND;
+        break;
+    case UI_A:
+        if (ui_cash_warning == PIT_WARNING_SPEND) commit();
+        else {
+            ui_cash_warning = PIT_WARNING_NONE;
+            back();
+        }
+        break;
+    }
+    return 1u;
+}
+#endif
+
 static void active_input(uint8_t pressed)
 {
     if (pressed & UI_START) {
@@ -659,6 +1068,9 @@ static void active_input(uint8_t pressed)
     if (pressed & UI_B) {
 #ifdef MINE_CAMPAIGN
         if (ui.interaction == MINE_INTERACTION_FIELD && !mine_zoom_switching) {
+#ifdef MINE_HOURS
+            if (hours_field_open(FIELD_BOOKS)) return;
+#endif
             focus_surface();
             house_enter();
             return;
@@ -706,7 +1118,7 @@ static void active_input(uint8_t pressed)
         break;
     case MINE_INTERACTION_CONTEXT:
         if (pressed & UI_A) activate_context();
-        else ui.selection = move_selection(ui.selection, pressed, site_count);
+        else ui.selection = menu_selection(ui.selection, pressed, site_count);
         break;
     case MINE_INTERACTION_DISPATCH:
         if (pressed & UI_A) activate_dispatch();
@@ -714,12 +1126,12 @@ static void active_input(uint8_t pressed)
 #ifndef MINE_CAMPAIGN
         else if (ui.selection == DISPATCH_STATUS && (pressed & UI_UP)) ui.selection = DISPATCH_SURFACE;
 #endif
-        else ui.selection = move_selection(ui.selection, pressed, dispatch_count());
+        else ui.selection = menu_selection(ui.selection, pressed, dispatch_count());
         break;
     case MINE_INTERACTION_BUILD:
         if (pressed & UI_A)
-            request_confirmation(MINE_INTERACTION_OPEN_CONFIRM, build_orders[ui.selection].reason);
-        else ui.selection = move_selection(ui.selection, pressed, build_count);
+            review_order(MINE_INTERACTION_OPEN_CONFIRM, &build_orders[ui.selection]);
+        else ui.selection = menu_selection(ui.selection, pressed, build_count);
         break;
 #ifndef MINE_HOURS
     case MINE_INTERACTION_RESEARCH:
@@ -729,20 +1141,35 @@ static void active_input(uint8_t pressed)
         break;
 #else
     case MINE_INTERACTION_INSPECT:
-        if (house.condition == WORKING && (pressed & UI_A)) {
-            uint8_t link = field_note(sim_machine_at(ui.x, ui.y));
-            if (link < FIELD_LINK_COUNT) open_field_register(link);
+    {
+        uint8_t targets = ui.selection == INSPECT_GROUND ? 0u : inspect_targets();
+        if (targets) {
+            if (!(pressed & UI_A))
+                ui.selection = menu_selection(ui.selection, pressed, picker_size(targets));
+            else if (ui.selection)
+                open_creature(target_at(targets, ui.selection));
+            else ui.selection = INSPECT_GROUND;
+        } else if (house.condition == WORKING && (pressed & UI_A)) {
+            const SimMachine *machine = sim_machine_at(ui.x, ui.y);
+            if (hours_field_station(machine) == FIELD_MISSING) {
+                if (!mine_zoom_switching && !hours_field_post(machine))
+                    ui.last_reason = P_LOCKED;
+            } else {
+                uint8_t link = field_note(machine);
+                if (link < FIELD_LINK_COUNT) open_field_register(link);
+            }
         }
         break;
+    }
 #endif
     case MINE_INTERACTION_STATUS:
 #ifdef MINE_HOURS
         if ((pressed & UI_A) && house.condition == WORKING) {
             static const uint8_t notes[] = {FIELD_STAFFER, FIELD_ORDER_COST, FIELD_FUEL_INFO};
-            open_field_register(notes[ui.selection]);
+            if (ui.selection < STATUS_PAGES) open_field_register(notes[ui.selection]);
         } else if ((pressed & UI_LEFT) && ui.selection) {
             --ui.selection;
-        } else if ((pressed & UI_RIGHT) && ui.selection + 1u < STATUS_PAGES) {
+        } else if ((pressed & UI_RIGHT) && ui.selection + 1u < STATUS_PAGES + has_first_load()) {
             ++ui.selection;
         }
 #else
@@ -756,7 +1183,11 @@ static void active_input(uint8_t pressed)
     case MINE_INTERACTION_CONFIRM_RESEARCH:
 #endif
     case MINE_INTERACTION_CONFIRM_REPAIR:
+#ifdef MINE_HOURS
+        if (single_order_button(pressed) == UI_A) commit();
+#else
         if (pressed & UI_A) commit();
+#endif
         break;
     default:
         break;
@@ -768,6 +1199,9 @@ void ui_input(uint8_t pressed) MINE_BANKED
     if (!pressed) return;
 #ifdef MINE_CAMPAIGN
     if ((pressed & LENS_KEYS) == LENS_KEYS && ui.mode < MINE_MODE_CODEX) {
+#ifdef MINE_HOURS
+        if (ui_cash_warning) ui_cash_warning = PIT_WARNING_CANCEL;
+#endif
         /* Keep any open quote, cursor or pause choice. Only the lens
          * changes. In particular neither face button reaches commit(). */
         if (!mine_zoom_switching && switch_lens()) recovery_notice = 0;
@@ -777,6 +1211,31 @@ void ui_input(uint8_t pressed) MINE_BANKED
     if (showing_zoom_recovery() && mine_zoom_state == MINE_ZOOM_OVERVIEW)
         recovery_notice = 0;
     notice = "";
+#ifdef MINE_HOURS
+    if ((pressed & (UI_SELECT | UI_START)) &&
+        (ui.mode == MINE_MODE_ACTIVE || ui.mode == MINE_MODE_PAUSED)) {
+        if (mine_zoom_switching) return;
+        uint8_t key = single_order_button(pressed);
+        if (key != UI_SELECT && key != UI_START) return;
+        if (house.condition == WORKING) {
+            if (hours_field_open(key == UI_SELECT ? FIELD_CORE : FIELD_GUIDE)) {
+                if (ui_cash_warning) ui_cash_warning = PIT_WARNING_CANCEL;
+                return;
+            }
+        } else if (house.page == H_FIELD) {
+            uint8_t opened = hours_opening_shortcut(key);
+            if (opened) {
+                if (ui_cash_warning) ui_cash_warning = PIT_WARNING_CANCEL;
+                if (opened == 2u) {
+                    house_enter();
+                    house.page = H_BOOK;
+                }
+                return;
+            }
+        }
+    }
+    if (ui.mode == MINE_MODE_ACTIVE && ui_cash_warning && warning_input(pressed)) return;
+#endif
     if (ui.mode == MINE_MODE_TITLE) title_input(pressed);
     else if (ui.mode == MINE_MODE_PAUSED) pause_input(pressed);
     else if (ui.mode == MINE_MODE_CODEX || ui.mode == MINE_MODE_TITLE_CODEX) codex_input(pressed);
@@ -850,13 +1309,21 @@ static void session_line(uint8_t row)
 #else
         case 2: put("NEW SHIFT"); break;
 #endif
-        case 3: put("INFO / CODEX"); break;
+        case 3:
+#ifdef MINE_HOURS
+            if (house.condition == WORKING) { put("ILLUSTRATED CODEX"); break; }
+#endif
+            put("INFO / CODEX"); break;
 #ifdef MINE_CAMPAIGN
         case 4: seed_line(house.condition == WORKING ? draft_seed : sim_state()->seed); break;
 #else
         case 4: seed_line(sim_state()->seed); break;
 #endif
-        case 5: put("A CHOOSE    B RESUME"); break;
+        case 5:
+#ifdef MINE_HOURS
+            if (house.condition == WORKING) { put("A CHOOSE B RESUME SELECT CORE"); break; }
+#endif
+            put("A CHOOSE    B RESUME"); break;
         }
     } else if (ui.mode == MINE_MODE_SEED_EDITOR) {
         switch (row) {
@@ -918,6 +1385,32 @@ static const char *denial(uint8_t id, uint8_t reason)
     return world_reason_text(reason);
 }
 
+#ifdef MINE_HOURS
+static void cash_denial(uint8_t id, bool research, uint8_t cost)
+{
+    uint8_t flags = PIT_ORDER_DENIED;
+    if (id == ORDER_REPAIR && sim_repair_uses_credit(ui.x, ui.y))
+        flags |= PIT_ORDER_CREDIT;
+    if (house.drum && (id == B_ARMOURED_LIFT || (id == ORDER_REPAIR && is_lift())))
+        flags |= PIT_ORDER_DRUM;
+    pit_order_cash_line(text,cost,flags);
+    (void)research;
+}
+
+static void cash_review(uint8_t id, bool research, uint8_t cost)
+{
+    put("A REVIEW PRICE    B BACK");
+    (void)id;
+    (void)research;
+    (void)cost;
+}
+
+static void cash_quote(uint8_t id, uint8_t cost)
+{
+    pit_order_cash_line(text,cost,0u);
+    (void)id;
+}
+#else
 static uint8_t cash_rule(uint8_t id, bool research, uint8_t cost)
 {
     if (!research) {
@@ -998,16 +1491,29 @@ static void cash_quote(uint8_t id, uint8_t cost)
         }
     }
 }
+#endif
 
 static const char *order_label(uint8_t id)
 {
+#ifdef MINE_HOURS
+    static const char *const services[] = {
+        "STAFF THIS POST", "RELIEVE THIS POST", "MINE COAL ORDERS", "INSPECT",
+        "STUDY HAULAGE", "STUDY EXTRACTION", "STUDY ARMOUR", "STUDY GUNNERY",
+        "STUDY BOILERS"
+    };
+    if (id >= ORDER_STAFF) return services[id - ORDER_STAFF];
+#endif
     switch (id) {
     case ORDER_INFO: return "INFO";
     case ORDER_BUILD: return "BUILD";
     case ORDER_REPAIR: return "REPAIR";
     case ORDER_SELL_DRILL: return "SELL DRILL";
 #ifdef MINE_HOUSE
-    case ORDER_HOUSE: return "HOUSE AND TOWN";
+    case ORDER_HOUSE:
+#ifdef MINE_HOURS
+        if (house.condition == WORKING) return "CITY MAP";
+#endif
+        return "HOUSE AND TOWN";
 #endif
     default: return building_labels[id];
     }
@@ -1039,6 +1545,14 @@ static uint8_t option_count(void)
     case MINE_INTERACTION_CONTEXT: return site_count;
     case MINE_INTERACTION_BUILD: return build_count;
     case MINE_INTERACTION_DISPATCH: return dispatch_count();
+#ifdef MINE_HOURS
+    case MINE_INTERACTION_INSPECT:
+        if (ui.selection != INSPECT_GROUND) {
+            uint8_t targets = inspect_targets();
+            if (targets) return picker_size(targets);
+        }
+        return 0u;
+#endif
 #ifndef MINE_HOURS
     case MINE_INTERACTION_RESEARCH: return SIM_RESEARCH_COUNT;
 #endif
@@ -1057,7 +1571,7 @@ static uint8_t option_index(uint8_t row, uint8_t count)
 static const Order *option_order(uint8_t index)
 {
     static const Order dispatch = {0, 0, P_OK};
-    if (ui.interaction == MINE_INTERACTION_CONTEXT) return &site_orders[index];
+    if (ui.interaction == MINE_INTERACTION_CONTEXT) return site_option(index);
     if (ui.interaction == MINE_INTERACTION_BUILD) return &build_orders[index];
 #ifndef MINE_HOURS
     if (ui.interaction == MINE_INTERACTION_RESEARCH) {
@@ -1070,6 +1584,10 @@ static const Order *option_order(uint8_t index)
 #endif
     return &dispatch;
 }
+
+#ifdef MINE_HOURS
+static const char *station_work(const SimMachine *machine);
+#endif
 
 static void option_line(uint8_t row, uint8_t count)
 {
@@ -1086,6 +1604,7 @@ static void option_line(uint8_t row, uint8_t count)
             site_position();
             break;
 #ifdef MINE_HOURS
+        case MINE_INTERACTION_INSPECT: put("INSPECT TARGET"); break;
         default: put("MINE COMMAND"); break;
 #else
         case MINE_INTERACTION_DISPATCH: put("MINE OFFICE"); break;
@@ -1097,9 +1616,20 @@ static void option_line(uint8_t row, uint8_t count)
 #ifdef MINE_HOURS
         if (ui.interaction == MINE_INTERACTION_DISPATCH) {
             if (ui.last_reason != P_OK) put("AVAILABLE AT A WORKING MINE");
-            else if (dispatch_item(ui.selection) == DISPATCH_ZOOM)
-                put("U/D PICK  A SWITCH  B BACK");
+            else if (house.condition == WORKING)
+                put(dispatch_item(ui.selection) == DISPATCH_ZOOM ?
+                    "A SWITCH B BACK SELECT CORE" : "A OPEN B BACK SELECT CORE");
+            else if (dispatch_item(ui.selection) == DISPATCH_ZOOM) put("U/D PICK  A SWITCH  B BACK");
             else put("U/D PICK  A OPEN  B BACK");
+        } else if (ui.interaction == MINE_INTERACTION_INSPECT) {
+            put(ui.selection ? "A READ CARD  B BACK" : "A OPEN B BACK SELECT CORE");
+        } else if (locked_fitting(order)) {
+            metric("A PATENT  FIT +$", order->cost);
+            put("  B BACK");
+        } else if (ui.interaction == MINE_INTERACTION_CONTEXT && order->id == ORDER_INFO) {
+            uint8_t targets = inspect_targets();
+            put(!targets ? "A INSPECT  B BACK" : single_creature(targets) ?
+                "A READ CARD  B BACK" : "A CHOOSE SUBJECT  B BACK");
         }
 #else
         if (ui.interaction == MINE_INTERACTION_DISPATCH && dispatch_item(ui.selection) == DISPATCH_ZOOM)
@@ -1113,6 +1643,21 @@ static void option_line(uint8_t row, uint8_t count)
         else put(order->cost ? "A REVIEW ORDER    B BACK" : "A OPEN    B BACK");
     } else {
         index = option_index(row, count);
+#ifdef MINE_HOURS
+        if (ui.interaction == MINE_INTERACTION_INSPECT) {
+            if (!index) put("GROUND AND PLANT");
+            else {
+                uint8_t targets = inspect_targets();
+                uint8_t slot = target_at(targets, index);
+                if (slot < SIM_ENEMY_CAPACITY) {
+                    hours_creature_name(slot, targets, text);
+                    text_length = strlen(text);
+                    metric("  HP ", mine_sim.enemies[slot].hp);
+                }
+            }
+            return;
+        }
+#endif
         order = option_order(index);
         if (ui.interaction == MINE_INTERACTION_DISPATCH) {
             index = dispatch_item(index);
@@ -1134,6 +1679,29 @@ static void option_line(uint8_t row, uint8_t count)
                 put("DONE");
                 return;
             }
+        }
+#endif
+#ifdef MINE_HOURS
+        else if (order->id == ORDER_INSPECT) {
+            const SimMachine *machine = selected_station();
+            put("INSPECT");
+            if (hours_field_station(machine)) {
+                put("  ");
+                put(station_work(machine));
+            }
+            return;
+        }
+        else if (order->id == ORDER_INFO) {
+            uint8_t targets = inspect_targets();
+            put("INFO");
+            if (targets) {
+                if (single_creature(targets)) {
+                    put("  ");
+                    hours_creature_name(target_at(targets, 1u), targets, text + text_length);
+                    text_length = strlen(text);
+                } else put("  GROUND OR CREATURE");
+            }
+            return;
         }
 #endif
         else label = order_label(order->id);
@@ -1162,7 +1730,7 @@ static void confirm_line(uint8_t row)
 #endif
     {
         const Order *order = ui.interaction == MINE_INTERACTION_CONFIRM_BUILD ?
-                             &build_orders[ui.selection] : &site_orders[ui.selection];
+                             &build_orders[ui.selection] : site_review(ui.selection);
         id = order->id;
         cost = order->cost;
         label = order_label(id);
@@ -1194,7 +1762,11 @@ static void confirm_line(uint8_t row)
     }
 #ifdef MINE_CAMPAIGN
     if (!row && id == ORDER_REPAIR && is_lift() && house.condition == NEWS_RECEIVED) {
+#ifdef MINE_HOURS
+        put("FIX LIFT? A FIT   B CANCEL");
+#else
         put("FIX LIFT? THEN B OPENS HOUSE");
+#endif
         return;
     }
 #endif
@@ -1258,7 +1830,7 @@ static void boiler_info(const SimMachine *machine, uint8_t row)
         else if (!mine->steam_service) put("STEAM CUT");
         else if (machine->powered) put("FIRING");
 #ifdef MINE_HOURS
-        else if (!machine->timer && !hours_fuel_stock()) put("NO COAL");
+        else if (!machine->timer && mine->demand > mine->power && !hours_fuel_stock()) put("NO COAL");
 #else
         else if (!machine->timer && mine->demand > mine->power) put("NO COAL");
 #endif
@@ -1279,6 +1851,47 @@ static void staff_label(const SimMachine *machine)
     if (station == FIELD_STAFFED) put(" STAFFED");
     else if (station == FIELD_MISSING) put(" MISSING");
 }
+
+static const char *station_work(const SimMachine *machine)
+{
+    const SimState *mine = sim_state();
+    if (!machine->hp) return "NEEDS REPAIR";
+    if (hours_field_station(machine) == FIELD_MISSING) return "NEEDS A HAND";
+    if (!mine->labour_service) return "LABOUR STOPPED";
+    if (machine->kind == B_TURRET || machine->kind == B_ARC) {
+        if (machine->phase == MINE_DEFENCE_FIRING || machine->phase == MINE_DEFENCE_IMPACT)
+            return "SHOT AWAY";
+        if (!sim_defence_wants_power(machine)) return "ON WATCH";
+        if (machine->powered) return "READY ON WATCH";
+    } else {
+        if (!mine->lift.hp) return "LIFT STOPPED";
+        if (machine->phase == MINE_DRILL_RUNNING && machine->powered) return "CUTTING";
+        if (machine->phase == MINE_DRILL_BLOCKED && machine->ore) return "WAITING FOR HAULAGE";
+        if (!machine->connected) return "NEEDS A RAIL ROUTE";
+    }
+    if (!mine->steam_service) return "STEAM CUT";
+    if (mine->demand > mine->power) return "STEAM SHORT";
+    return "WAITING FOR WORK";
+}
+
+static void first_load_line(uint8_t row)
+{
+    switch (row) {
+    case 1:
+        metric("ORE ", first_load.units);
+        metric("   GROSS $", first_load.gross);
+        break;
+    case 2:
+        metric("LENDER $", first_load.paid);
+        metric("   TO PIT $", first_load.gross - first_load.paid);
+        break;
+    case 3:
+        metric("PIT TILL NOW $", mine_sim.cash);
+        break;
+    case 4: put("SITE ORDERS USE PIT TILL"); break;
+    }
+}
+
 #endif
 
 static void mineral_line(uint8_t row, uint8_t floor, Terrain kind, const SimMachine *machine)
@@ -1315,6 +1928,12 @@ static void mineral_line(uint8_t row, uint8_t floor, Terrain kind, const SimMach
         break;
     }
     case 4:
+#ifdef MINE_HOURS
+        if (machine) {
+            put(station_work(machine));
+            break;
+        }
+#endif
         if (kind == TERRAIN_ORE_CLEAVABLE) {
             metric("HEAVY: ", MINE_CLEAVABLE_HEAVY_QUANTITY);
             put(" ORE PER CUT");
@@ -1349,7 +1968,8 @@ static void inspect_line(uint8_t row)
                 return;
             }
             if (link == FIELD_STAFFER) {
-                put("A [i] CREWS   B BACK");
+                put(hours_field_station(machine) == FIELD_MISSING ?
+                    "A CREW BOOK   B BACK" : "A [i] CREWS   B BACK");
                 return;
             }
         }
@@ -1397,6 +2017,12 @@ static void inspect_line(uint8_t row)
         break;
     case 4:
         if (machine) {
+#ifdef MINE_HOURS
+            if (hours_field_station(machine) != FIELD_NO_STATION) {
+                put(station_work(machine));
+                break;
+            }
+#endif
             metric("LOAD ", machine->ore);
             pad_to(DETAIL_COLUMN);
             put(machine->powered ? "STEAM ON" : "STEAM OFF");
@@ -1412,7 +2038,11 @@ static uint8_t hostile_count(const SimState *mine)
     uint8_t live = 0;
     uint8_t i;
     for (i = 0; i < SIM_ENEMY_CAPACITY; ++i)
+#ifdef MINE_HOURS
+        if (mine->enemies[i].hp) ++live;
+#else
         if (mine->enemies[i].kind != SIM_THREAT_NONE) ++live;
+#endif
     return live;
 }
 
@@ -1421,11 +2051,11 @@ static void status_line(uint8_t row)
     const SimState *mine = sim_state();
     if (!row) {
 #ifdef MINE_HOURS
-        static const char *const titles[] = {"MINE STATUS", "ACCOUNTS", "MINE READINGS"};
+        static const char *const titles[] = {"MINE STATUS", "ACCOUNTS", "MINE READINGS", "FIRST LOAD"};
         put(titles[ui.selection]);
         pad_to(UI_MENU_WIDTH - 3u);
         metric("", ui.selection + 1u);
-        put("/3");
+        put(has_first_load() ? "/4" : "/3");
 #else
         put(ui.selection ? "ACCOUNTS" : "MINE STATUS");
         if (ui.selection) metric("  TILL $", mine->cash);
@@ -1438,7 +2068,10 @@ static void status_line(uint8_t row)
             "L/R PAGE A [i] CREWS B BACK", "L/R PAGE A [i] COST B BACK",
             "L/R PAGE A [i] FUEL B BACK"
         };
-        put(house.condition == WORKING ? notes[ui.selection] : "L/R PAGE    B BACK");
+        put(house.condition == WORKING && ui.selection < STATUS_PAGES ?
+            notes[ui.selection] : "L/R PAGE    B BACK");
+    } else if (ui.selection == 3u) {
+        first_load_line(row);
     } else if (ui.selection == 2u) {
         switch (row) {
         case 1:
@@ -1446,18 +2079,27 @@ static void status_line(uint8_t row)
             pad_to(DETAIL_COLUMN);
             metric("BUNKER ", hours_fuel_stock());
             break;
-        case 2:
-            metric("WAVE ", mine->wave);
-            pad_to(DETAIL_COLUMN);
-            metric("HOSTILES ", hostile_count(mine));
+        case 2: {
+            uint8_t live = hostile_count(mine);
+            if (!mine->wave) put("WATCH  NO WAVES YET");
+            else {
+                metric("WAVE ", mine->wave);
+                if (mine->wave == UINT8_MAX) put("+");
+                if (live) metric("   HOSTILES ", live);
+                else put("   PASSED");
+            }
             break;
+        }
         case 3:
             metric("LIFT LOAD ", mine->lift.load);
             pad_to(DETAIL_COLUMN);
             metric("TRUCK LOAD ", mine->truck_load);
             break;
         case 4:
-            put("A+B LENS  START PAUSE");
+            if (!mine->freight_service) put("FREIGHT STOPPED");
+            else if (mine->truck_away == MINE_TRUCK_AWAY) put("TRUCK OUT ON DELIVERY");
+            else if (mine->truck_load) put("TRUCK LOADING");
+            else put("TRUCK WAITING FOR ORE");
             break;
         }
 #else
@@ -1490,7 +2132,9 @@ static void status_line(uint8_t row)
             break;
         }
         case 4:
-            put("AT FACE  A ORDERS  B HOUSE");
+            metric("ORE CUT ", mine->extracted);
+            pad_to(DETAIL_COLUMN);
+            metric("SOLD ", mine->sold);
             break;
 #else
             put(mine->crew ? "CREW ON" : "CREW OFF");
@@ -1525,9 +2169,15 @@ static void status_line(uint8_t row)
             metric("ORDERS $", mine->spent);
             break;
         case 4:
+#ifdef MINE_HOURS
+            metric("BILLS $", mine->debt);
+            metric(" PAYROLL $", hours_field_pay);
+            metric(" DUE $", pit_expense());
+#else
             metric("DEBT $", mine->debt);
             metric(" KEEP $", SIM_CASH_RESERVE);
             metric(" SPEND $", sim_investment_cash());
+#endif
             break;
         }
     }
@@ -1543,6 +2193,10 @@ uint8_t ui_menu_rows(void) MINE_BANKED
     if (ui.mode == MINE_MODE_SEED_EDITOR) return UI_MENU_MAX_ROWS;
     if (ui.mode == MINE_MODE_RESTART_CONFIRM) return 4u;
     if (showing_zoom_recovery()) return RECOVERY_ROWS;
+#ifdef MINE_HOURS
+    if (ui_cash_warning) return UI_MENU_MAX_ROWS;
+    if (field_notice()) return 2u;
+#endif
     count = option_count();
     if (count) return count > VISIBLE_OPTIONS ? UI_MENU_MAX_ROWS : count + 2u;
     switch (ui.interaction) {
@@ -1576,7 +2230,7 @@ uint8_t ui_menu_style(uint8_t row) MINE_BANKED
     if (row == rows - 1u) {
         count = option_count();
         if (ui.mode == MINE_MODE_ACTIVE &&
-            (ui.last_reason != P_OK || (count && option_order(ui.selection)->reason != P_OK)))
+            (ui.last_reason != P_OK || (count && denied_order(option_order(ui.selection)))))
             return UI_ROW_GUIDE | UI_ROW_DENIED;
         return UI_ROW_GUIDE;
     }
@@ -1585,11 +2239,15 @@ uint8_t ui_menu_style(uint8_t row) MINE_BANKED
     if (ui.mode == MINE_MODE_SEED_EDITOR) return row == 1u ? UI_ROW_FOCUS : 0;
     if (ui.mode != MINE_MODE_ACTIVE) return 0;
 
+#ifdef MINE_HOURS
+    if (ui_cash_warning)
+        return row == (ui_cash_warning == PIT_WARNING_CANCEL ? 3u : 4u) ? UI_ROW_FOCUS : 0u;
+#endif
     count = option_count();
     if (count) {
         uint8_t index = option_index(row, count);
         if (ui.selection == index) style |= UI_ROW_FOCUS;
-        if (option_order(index)->reason != P_OK) style |= UI_ROW_DENIED;
+        if (denied_order(option_order(index))) style |= UI_ROW_DENIED;
         if (count > VISIBLE_OPTIONS) {
             style |= UI_ROW_SCROLL;
             if (row == 1u + ui.selection * (VISIBLE_OPTIONS - 1u) / (count - 1u))
@@ -1613,7 +2271,16 @@ const char *ui_menu_line(uint8_t row) MINE_BANKED
         else if (row == 1u) put(mine_zoom_failure == MINE_ZOOM_FAILURE_TIMEOUT ?
                                "DETAIL STREAM TIMED OUT" : "DETAIL UNAVAILABLE");
         else put("1X AT THE SAME SITE");
-    } else if (count) option_line(row, count);
+    }
+#ifdef MINE_HOURS
+    else if (ui_cash_warning) {
+        const Order *order = ui.interaction == MINE_INTERACTION_CONFIRM_BUILD ?
+            &build_orders[ui.selection] : site_review(ui.selection);
+        pit_warning_line(text,row,order->cost);
+    }
+    else if (field_notice()) put(row ? "A AT THE POST TO STAFF" : vacant_build);
+#endif
+    else if (count) option_line(row, count);
     else if (ui.interaction == MINE_INTERACTION_STATUS) status_line(row);
     else if (ui.interaction == MINE_INTERACTION_INSPECT) inspect_line(row);
     else confirm_line(row);

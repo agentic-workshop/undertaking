@@ -1,5 +1,84 @@
 # Project Ono Sendai feature decomposition
 
+## Build 001
+
+The [Build 001 release](acceptance/undertaking-edition/README.md), `undertaking-001@r3`, replaces player layout settings with compositions chosen for each page. The release includes the navigation audit, one Core, contextual map and machine actions, a four-door introduction on the actual city plan, permanent locations for the Well and Central Station, and repeated blind controller tests. It retains the campaign, combat, portraits and journal payload. Qualify the exact release, commit it on the working branch and flash the same bytes on Player 01. The table below the next heading describes the prior release.
+
+| Packet | Work | Requires ONO |
+| --- | --- | --- |
+| [ONO-291](FEATURES/ONO-291-choose-a-fixed-composition-for-each-menu-and-preserve-working-diagrams.md) | Choose a fixed composition for each menu and preserve working diagrams | 273 |
+| [ONO-292](FEATURES/ONO-292-retire-the-layout-selector-and-preserve-old-journals.md) | Retire the layout selector and preserve old journals | 273 |
+| [ONO-293](FEATURES/ONO-293-show-the-build-number-on-the-cartridge-title-screen.md) | Show the build number on the cartridge title screen | 273 |
+| [ONO-294](FEATURES/ONO-294-play-and-audit-menu-routes-after-automatic-sizing.md) | Play and audit menu routes after automatic sizing | 291, 292, 293 |
+| [ONO-295](FEATURES/ONO-295-match-player-controls-and-field-guide-to-the-numbered-cartridge.md) | Match player controls and field guide to the numbered cartridge | 291, 292, 293 |
+| [ONO-296](FEATURES/ONO-296-qualify-and-commit-undertaking-build-001.md) | Qualify and commit Undertaking Build 001 | 294, 295, 311 |
+| [ONO-297](FEATURES/ONO-297-flash-and-identify-build-001-on-player-01.md) | Flash and identify Build 001 on Player 01 | 296 |
+| [ONO-298](FEATURES/ONO-298-trace-the-active-views-and-the-last-change-to-each-surface.md) | Trace the active views and the last change to each surface | 291 |
+| [ONO-299](FEATURES/ONO-299-play-the-existing-menus-without-a-route-sheet.md) | Play the existing menus without a route sheet | 291 |
+| [ONO-300](FEATURES/ONO-300-define-a-single-controller-and-master-menu-contract.md) | Define a single controller and master menu contract | 298, 299 |
+| [ONO-301](FEATURES/ONO-301-keep-the-same-core-tabs-and-destinations-from-every-live-screen.md) | Keep the same Core tabs and destinations from every live screen | 300 |
+| [ONO-302](FEATURES/ONO-302-act-on-the-selected-machine-in-either-mine-lens.md) | Act on the selected machine in either mine lens | 300 |
+| [ONO-303](FEATURES/ONO-303-turn-every-city-square-into-a-safe-contextual-menu.md) | Turn every city square into a safe contextual menu | 300 |
+| [ONO-304](FEATURES/ONO-304-route-regional-selections-by-station-and-landscape.md) | Route regional selections by station and landscape | 300 |
+| [ONO-305](FEATURES/ONO-305-bring-the-first-deed-and-loan-into-the-controller-contract.md) | Bring the first deed and loan into the controller contract | 300 |
+| [ONO-306](FEATURES/ONO-306-unify-visual-selection-and-navigation-cues-across-old-and-new-menus.md) | Unify visual selection and navigation cues across old and new menus | 300 |
+| [ONO-307](FEATURES/ONO-307-restore-the-right-subject-cursor-and-tab-on-every-detour.md) | Restore the right subject cursor and tab on every detour | 300 |
+| [ONO-308](FEATURES/ONO-308-unify-names-and-explanatory-copy-with-the-actual-controls.md) | Unify names and explanatory copy with the actual controls | 300 |
+| [ONO-309](FEATURES/ONO-309-prove-the-stable-core-and-map-selection-matrix.md) | Prove the stable Core and map selection matrix | 301, 302, 303, 304, 305, 306, 307, 308, 312, 313, 314, 315, 316 |
+| [ONO-310](FEATURES/ONO-310-repeat-independent-controller-playtests-and-fix-the-findings.md) | Repeat independent controller playtests and fix the findings | 309 |
+| [ONO-311](FEATURES/ONO-311-requalify-the-full-game-and-player-after-changing-routes.md) | Requalify the full game and player after changing routes | 309, 310 |
+| [ONO-312](FEATURES/ONO-312-mark-saint-s-well-and-central-station-on-the-saint-orra-map.md) | Mark Saint's Well and Central Station on the Saint Orra map | 300 |
+| [ONO-313](FEATURES/ONO-313-use-the-real-city-and-four-landmark-tiles-on-the-first-journey.md) | Use the real city and four landmark tiles on the first journey | 305, 312 |
+| [ONO-314](FEATURES/ONO-314-make-the-keeper-at-saint-s-well-guide-the-three-investigations.md) | Make the keeper at Saint's Well guide the three investigations | 312, 303 |
+| [ONO-315](FEATURES/ONO-315-make-central-station-the-home-of-rail-management-and-technology.md) | Make Central Station the home of rail management and technology | 312, 303, 304 |
+| [ONO-316](FEATURES/ONO-316-bring-inez-and-remaining-special-screens-up-to-the-shared-interaction-standard.md) | Bring Inez and remaining special screens up to the shared interaction standard | 305, 306 |
+
+## Power Menu
+
+The menu release `undertaking-navigation@r4` covers the controller, the information architecture, the three visual settings, the live mine clock and the language of orders and help. The [controller study](acceptance/undertaking-navigation/before/README.md) supplies the original journeys. The [route contract](acceptance/undertaking-navigation/design/README.md) sets their targets. Recheck the same journeys after integration, then qualify the exact local player and cartridge. The second revision includes the requested mine spending decisions, live expense gauge, equipment state and creature cards. The third revision adds two creature studies, native forms, workplace speech, automatic resistance, Discipline ranks and an encounter replay that measures the cost to the drill. The fourth revision carries the same paid hands into away-shift incident checks. Publication and hardware writes are outside this release.
+
+| Packet | Work | Requires ONO |
+| --- | --- | --- |
+| [ONO-252](FEATURES/ONO-252-trace-four-controller-journeys-before-changing-menus.md) | Trace four controller journeys before changing menus | 250 |
+| [ONO-253](FEATURES/ONO-253-set-one-controller-contract-for-all-campaign-menus.md) | Set one controller contract for all campaign menus | 252 |
+| [ONO-254](FEATURES/ONO-254-show-elapsed-quarters-in-both-live-mine-lenses.md) | Show elapsed quarters in both live mine lenses | 253 |
+| [ONO-255](FEATURES/ONO-255-budget-the-menu-overlay-and-preserve-journal-compatibility.md) | Budget the menu overlay and preserve journal compatibility | 253 |
+| [ONO-256](FEATURES/ONO-256-reach-house-holdings-city-and-region-from-core.md) | Reach House Holdings City and Region from Core | 255 |
+| [ONO-257](FEATURES/ONO-257-return-one-step-or-hold-b-for-the-last-live-view.md) | Return one step or hold B for the last live view | 255 |
+| [ONO-258](FEATURES/ONO-258-connect-the-paused-and-working-pit-to-the-same-menu.md) | Connect the paused and working pit to the same menu | 257 |
+| [ONO-259](FEATURES/ONO-259-draw-readable-buttons-with-a-steady-focus-and-scrollbar.md) | Draw readable buttons with a steady focus and scrollbar | 255 |
+| [ONO-260](FEATURES/ONO-260-frame-menus-in-half-quarter-and-full-layouts.md) | Frame menus in half quarter and full layouts | 259 |
+| [ONO-261](FEATURES/ONO-261-animate-filled-curved-tabs-on-context-changes.md) | Animate filled curved tabs on context changes | 259 |
+| [ONO-262](FEATURES/ONO-262-separate-actions-from-information-on-shared-sheets.md) | Separate actions from information on shared sheets | 260, 261 |
+| [ONO-263](FEATURES/ONO-263-read-paragraphs-and-follow-inline-definitions-with-the-reticle.md) | Read paragraphs and follow inline definitions with the reticle | 255, 257 |
+| [ONO-264](FEATURES/ONO-264-explain-mine-prices-transfers-and-accounts-with-worked-sums.md) | Explain mine prices transfers and accounts with worked sums | 253 |
+| [ONO-265](FEATURES/ONO-265-teach-staff-risks-trade-and-time-in-plain-language.md) | Teach staff risks trade and time in plain language | 253 |
+| [ONO-266](FEATURES/ONO-266-explain-studies-skills-goods-and-equipment-by-effect.md) | Explain studies skills goods and equipment by effect | 253 |
+| [ONO-267](FEATURES/ONO-267-carry-the-reading-controls-through-the-illustrated-codex.md) | Carry the reading controls through the illustrated Codex | 263 |
+| [ONO-268](FEATURES/ONO-268-clarify-mine-works-and-give-each-mine-action-one-route.md) | Clarify Mine Works and give each mine action one route | 253 |
+| [ONO-269](FEATURES/ONO-269-distinguish-staff-qualifications-from-hiring-and-posting.md) | Distinguish staff qualifications from hiring and posting | 253 |
+| [ONO-270](FEATURES/ONO-270-clarify-civic-trade-and-travel-decisions.md) | Clarify civic trade and travel decisions | 253 |
+| [ONO-271](FEATURES/ONO-271-audit-navigation-reachability-and-explanatory-copy.md) | Audit navigation reachability and explanatory copy | 256, 258, 262, 263, 264, 265, 266, 267, 268, 269, 270 |
+| [ONO-272](FEATURES/ONO-272-repeat-the-four-journeys-on-the-menu-release.md) | Repeat the four journeys on the menu release | 254, 271 |
+| [ONO-273](FEATURES/ONO-273-qualify-the-menu-cartridge-and-matching-offline-player.md) | Qualify the menu cartridge and matching offline player | 272, 279, 289 |
+| [ONO-274](FEATURES/ONO-274-tie-the-mine-expense-line-to-its-actual-crew-and-debt.md) | Tie the mine expense line to its actual crew and debt | 253 |
+| [ONO-275](FEATURES/ONO-275-show-cash-and-the-expense-mark-at-the-edge-of-the-mine.md) | Show cash and the expense mark at the edge of the mine | 254, 274 |
+| [ONO-276](FEATURES/ONO-276-warn-before-spending-into-payroll-or-emptying-the-mine.md) | Warn before spending into payroll or emptying the mine | 274, 257 |
+| [ONO-277](FEATURES/ONO-277-animate-equipment-hits-and-mark-stopped-plant-in-both-lenses.md) | Animate equipment hits and mark stopped plant in both lenses | 253 |
+| [ONO-278](FEATURES/ONO-278-inspect-living-creatures-from-the-field-reticle.md) | Inspect living creatures from the field reticle | 253 |
+| [ONO-279](FEATURES/ONO-279-exercise-risk-warnings-creature-cards-and-offline-signals-together.md) | Exercise risk warnings creature cards and offline signals together | 275, 276, 277, 278, 271 |
+| [ONO-280](FEATURES/ONO-280-explore-creature-concepts-from-the-old-gods-and-the-well.md) | Explore creature concepts from the Old Gods and the Well | 278 |
+| [ONO-281](FEATURES/ONO-281-cut-the-bestiary-into-native-portrait-tiles.md) | Cut the bestiary into native portrait tiles | 280 |
+| [ONO-282](FEATURES/ONO-282-rebuild-moving-creatures-at-both-mine-scales.md) | Rebuild moving creatures at both mine scales | 280 |
+| [ONO-283](FEATURES/ONO-283-give-intrusions-visible-scale-and-individual-character.md) | Give intrusions visible scale and individual character | 281, 282 |
+| [ONO-284](FEATURES/ONO-284-write-and-fit-the-voices-of-assigned-mine-hands.md) | Write and fit the voices of assigned mine hands | 253 |
+| [ONO-285](FEATURES/ONO-285-show-anchored-speech-bubbles-in-working-mines.md) | Show anchored speech bubbles in working mines | 284 |
+| [ONO-286](FEATURES/ONO-286-make-posted-hands-defend-their-gallery-automatically.md) | Make posted hands defend their gallery automatically | 274, 277 |
+| [ONO-287](FEATURES/ONO-287-teach-hands-to-defend-through-house-research.md) | Teach hands to defend through House research | 286 |
+| [ONO-288](FEATURES/ONO-288-animate-hands-stepping-away-from-equipment.md) | Animate hands stepping away from equipment | 282, 286 |
+| [ONO-289](FEATURES/ONO-289-qualify-the-full-mine-encounter-and-crew-economy.md) | Qualify the full mine encounter and crew economy | 283, 285, 287, 288, 279, 290 |
+| [ONO-290](FEATURES/ONO-290-let-posted-hands-protect-the-mine-on-away-shifts.md) | Let posted hands protect the mine on away shifts | 286, 287 |
+
 `mine-v1@r1` is the named cohort for the emulator-qualified mine prototype. Its 11 members are ONO-003 through ONO-011, ONO-013 and ONO-014. The only external prerequisite is the completed screen study [ONO-002](FEATURES/ONO-002-explore-underground-mining-screen-concepts.md). [ONO-012](FEATURES/ONO-012-qualify-the-exact-mine-rom-on-chromatic.md) follows the candidate as a separate physical Chromatic qualification.
 
 ## The House of Hours
@@ -103,6 +182,30 @@ The [operating study](acceptance/undertaking-hours/balance/) and matched late si
 | [ONO-239](FEATURES/ONO-239-keep-touch-controls-aligned-inside-a-saved-visit.md) | Correct single taps in embedded visits | Open and close the save book, export a copy and retain two-button play |
 | [ONO-240](FEATURES/ONO-240-let-a-tester-play-from-any-recorded-screen.md) | Recreate a chosen screen from its journal and controller history | Match all 1,017 displays, stop before the next choice and give the player control |
 | [ONO-241](FEATURES/ONO-241-verify-and-bind-the-playable-journal-to-the-offline-kit.md) | Combine the campaign, field book and journal | Rebuild and test the extracted kit, including an alternate receipt read back in a second emulator |
+
+### Your First Shift
+
+Start the player's guide on the road to Saint Orra. Give the exhaustive material its own volume. Keep the traveller's cartridge and the subsequent illustrated edition identifiable by their individual hashes.
+
+| Packet | Work | Test |
+| --- | --- | --- |
+| [ONO-242](FEATURES/ONO-242-keep-every-hiring-portrait-whole.md) | Complete faces with a stable identity | Inspect 49 printed cards, exercise the native tile banks and compare the original seven and seal |
+| [ONO-243](FEATURES/ONO-243-teach-the-campaign-through-a-first-shift.md) | Write the progressive guide and move the detailed reference to the Playthrough Atlas | Replay the lessons and commission repeated fresh reads of every chapter, then check both complete PDFs |
+| [ONO-244](FEATURES/ONO-244-qualify-the-illustrated-playtest.md) | Check the new cartridge, its visits and saves | Link from source, verify both cores, timing and player handovers, then check the extracted kit |
+| [ONO-245](FEATURES/ONO-245-start-player-01-on-a-clean-house-of-hours-cartridge.md) | Deliver the earlier qualified release on Player 01 | Verify the original write receipt and record the separate Cart Clinic confirmation |
+
+### Clock Edition
+
+`undertaking-clock@r1` covers ONO-246 through ONO-250. The first four tasks run independently. ONO-250 combines their tests, playthroughs and teaching examples. `undertaking-portrait-player01@r1` records the preceding device operation separately. [Release and review](acceptance/undertaking-shift-clock/README.md)
+
+| Packet | Work | Test |
+| --- | --- | --- |
+| [ONO-246](FEATURES/ONO-246-carry-the-shift-dial-through-the-house.md) | Visible shift clock | Check the quarter, date, placement and two pit lenses. |
+| [ONO-247](FEATURES/ONO-247-repaint-the-founding-cast-and-the-well.md) | Founding portraits and the Well | Compare whole portraits, masks, animation and every returned hire. |
+| [ONO-248](FEATURES/ONO-248-make-actions-and-consequences-easier-to-read.md) | Decision screens | Check quotes, direct actions, back navigation, odds and deadlines. |
+| [ONO-249](FEATURES/ONO-249-explain-the-cash-that-changes-at-the-bell.md) | Cash at the bell | Reconcile the first sale, transfer, bid and later receipt. |
+| [ONO-250](FEATURES/ONO-250-verify-and-deliver-the-clock-edition.md) | Clock Edition playtest | Verify all four changes together, bind the books and deliver the offline kit. |
+| [ONO-251](FEATURES/ONO-251-reflash-the-illustrated-roster-on-player-01.md) | Player 01 portrait write | Record the earlier 185fe5a6 write separately from the Clock Edition. |
 
 ## Balance trials
 

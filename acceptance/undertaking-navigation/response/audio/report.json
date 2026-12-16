@@ -1,0 +1,161 @@
+{
+  "verdict": "pass",
+  "rom_sha256": "49d1a0f7c05f2cb5da0dceb700c09ce6f79b9df1a07854e83335e97f4e901b24",
+  "sample_rate": 48000,
+  "pyboy": "2.9.0",
+  "observations": {
+    "overview": {
+      "ready_to_ready_lcd_frames": [
+        16,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        16,
+        17,
+        17,
+        17,
+        17
+      ],
+      "hand": {
+        "frame": 3914,
+        "tick": 189,
+        "envelope": 65,
+        "noise": 45,
+        "pcm_peak_to_peak": 7,
+        "wav": "hand-contact.wav",
+        "wav_sha256": "9ed6fc00286a02e53cbd385adee5e1a91c53d4bf74114a374a023e30e7af2609"
+      },
+      "plant": {
+        "frame": 4067,
+        "tick": 198,
+        "envelope": 66,
+        "noise": 99,
+        "pcm_peak_to_peak": 4,
+        "wav": "plant-contact.wav",
+        "wav_sha256": "de9e949f9d2979aae764421353b68851c596e1f89136125dab0b1cc583b781df"
+      },
+      "all_contact_ticks": [
+        189,
+        198,
+        201,
+        210,
+        213
+      ]
+    },
+    "detail": {
+      "ready_to_ready_lcd_frames": [
+        18,
+        18,
+        18,
+        18,
+        17,
+        20,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        17,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        17,
+        18,
+        17,
+        18,
+        18,
+        18,
+        18
+      ],
+      "hand": {
+        "frame": 4002,
+        "tick": 189,
+        "envelope": 65,
+        "noise": 45,
+        "pcm_peak_to_peak": 7,
+        "wav": "hand-contact.wav",
+        "wav_sha256": "55b697095d85a7f48c8cb23670f55dc4010b939ebe47d6e59e1f878588253892"
+      },
+      "plant": {
+        "frame": 4165,
+        "tick": 198,
+        "envelope": 66,
+        "noise": 99,
+        "pcm_peak_to_peak": 4,
+        "wav": "plant-contact.wav",
+        "wav_sha256": "a800b4364ecf300d26240c26394ce9d9e7d8d5d34ebed087592baba9ecc8ec3d"
+      },
+      "all_contact_ticks": [
+        189,
+        198,
+        201,
+        210,
+        213
+      ]
+    },
+    "shared-contact": {
+      "frame": 3676,
+      "tick": 170,
+      "envelope": 66,
+      "noise": 99,
+      "pcm_peak_to_peak": 7,
+      "wav": "shared-contact.wav",
+      "wav_sha256": "01eb36d656a2aac4241434816735d943b6e28251139b10503dbc87e5af8812ed",
+      "simultaneous_plant_hits": 3,
+      "simultaneous_hand_hits": 1,
+      "inspection_hold_frames": 90,
+      "bell_frames": [
+        3760,
+        3761,
+        3762,
+        3763,
+        3764,
+        3765
+      ]
+    },
+    "muted": {
+      "silent_lcd_frames": 99,
+      "plant_hits": 1,
+      "hand_hits": 1
+    },
+    "pause": {
+      "silent_lcd_frames": 90,
+      "frozen_tick": 186
+    }
+  }
+}

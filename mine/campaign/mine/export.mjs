@@ -49,7 +49,8 @@ lookup.forEach(([start,count],i)=>{
   const name=names[i],art=stamp(name);
   // Full-size hardware objects for the cursor, airborne actors and
   // effects. Do not export a compact fallback or duplicate the BG bodies.
-  const retained=!inScene(name)&&!name.endsWith('_COMPACT');
+  const retained=!inScene(name)&&!name.endsWith('_COMPACT')&&
+    !(hours&&/^(FUNGUS|VINE|OOZE)_/.test(name));
   stamps.push([sprites.length+'u',(retained?count:0)+'u','255u']);
   if(!retained)return;
   if(art)report.objects.push(name);
@@ -76,6 +77,11 @@ for (const [name,ids,palette] of [
   ['FUNGUS_0',[18,20],3],['FUNGUS_1',[19,21],3],
   ['VINE_0',[37],2],['VINE_1',[38],2],['OOZE_0',[39],5],['OOZE_1',[40],5],['HIT',[30],3]
 ]){
+  if(hours&&name!=='HIT') {
+    // The fixed role slots remain addressable by older editions.
+    stamps.push([sprites.length+'u','0u','255u']);
+    continue;
+  }
   const art=profile(name),pieces=[];
   for(let y=0;y<24;y+=8)for(const x of [4,12])pieces.push({x,y,pixels:art.read(x,y)});
   const role=extra('PROFILE_'+name,pieces,palette);
@@ -84,8 +90,8 @@ for (const [name,ids,palette] of [
 for(const name of ['CAGE','CRANE','TRUCK'])extra('GLINT_'+name,glint(name),2);
 if(hours){
   const {hoursActorStamps,hoursActorHeader}=await import('../hours/actors.mjs');
-  const packed=Object.fromEntries(hoursActorStamps.map(({name,parts,palette})=>
-    [name,parts.map(({x,y,pixels})=>({x,y,packed:obj.add(pixels,palette)}))]));
+  const packed=Object.fromEntries(hoursActorStamps.map(({name,parts})=>
+    [name,parts.map(({x,y,pixels,palette})=>({x,y,packed:obj.add(pixels,palette)}))]));
   writeFileSync(join(target,'hours_actors.h'),hoursActorHeader(packed));
 }
 report.spritePieces=sprites.length;

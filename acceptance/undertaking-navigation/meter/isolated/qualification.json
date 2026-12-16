@@ -1,0 +1,925 @@
+{
+  "scope": "Private Hours link with the revised dial and meter and the pre-integration campaign menus",
+  "verdict": "pass",
+  "rom_sha256": "b7a361a93bc92cfde23a50b4f45fd6c7db53b0cdbe834e82853500809d12e274",
+  "link_bank_bytes": {
+    "0": 16222,
+    "1": 16262,
+    "2": 15078,
+    "7": 16117,
+    "79": 1132
+  },
+  "switch_frames": [
+    20,
+    15
+  ],
+  "native_fixtures": {
+    "overview": {
+      "empty": {
+        "cash": 0,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "short": {
+        "cash": 23,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "even": {
+        "cash": 24,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "five-over": {
+        "cash": 29,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "six-over": {
+        "cash": 30,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "same-till-higher-bill": {
+        "cash": 30,
+        "expense": 31,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 45,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 7,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 17
+      },
+      "overflow": {
+        "cash": 65535,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "large-payroll": {
+        "cash": 200,
+        "expense": 202,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "objects": 8,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      }
+    },
+    "detail": {
+      "empty": {
+        "cash": 0,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 0,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "short": {
+        "cash": 23,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "even": {
+        "cash": 24,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "five-over": {
+        "cash": 29,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "six-over": {
+        "cash": 30,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "same-till-higher-bill": {
+        "cash": 30,
+        "expense": 31,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 15,
+        "expense_lcd_row": 15,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 18
+      },
+      "overflow": {
+        "cash": 65535,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 29,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      },
+      "large-payroll": {
+        "cash": 200,
+        "expense": 202,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 44,
+        "reticle": [
+          10,
+          4
+        ],
+        "fill_visible": 12,
+        "expense_lcd_row": 18,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 19
+      }
+    },
+    "detail_pan": {
+      "empty": {
+        "cash": 0,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 0,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "short": {
+        "cash": 23,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "even": {
+        "cash": 24,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "five-over": {
+        "cash": 29,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "six-over": {
+        "cash": 30,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "same-till-higher-bill": {
+        "cash": 30,
+        "expense": 31,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 15,
+        "expense_lcd_row": 15,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 17
+      },
+      "overflow": {
+        "cash": 65535,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 29,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      },
+      "large-payroll": {
+        "cash": 200,
+        "expense": 202,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          48
+        ],
+        "field_timer": 45,
+        "reticle": [
+          17,
+          4
+        ],
+        "fill_visible": 12,
+        "expense_lcd_row": 18,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 12
+      }
+    },
+    "detail_low": {
+      "empty": {
+        "cash": 0,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 0,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "short": {
+        "cash": 23,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "even": {
+        "cash": 24,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 11,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "five-over": {
+        "cash": 29,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "six-over": {
+        "cash": 30,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 14,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "same-till-higher-bill": {
+        "cash": 30,
+        "expense": 31,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 47,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 15,
+        "expense_lcd_row": 15,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 17
+      },
+      "overflow": {
+        "cash": 65535,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 29,
+        "expense_lcd_row": 19,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      },
+      "large-payroll": {
+        "cash": 200,
+        "expense": 202,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [
+          96
+        ],
+        "field_timer": 46,
+        "reticle": [
+          17,
+          1
+        ],
+        "fill_visible": 12,
+        "expense_lcd_row": 18,
+        "objects": 4,
+        "peak_objects_per_line": 2,
+        "frames_to_hud": 14
+      }
+    },
+    "overview_return": {
+      "empty": {
+        "cash": 0,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "short": {
+        "cash": 23,
+        "expense": 24,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "even": {
+        "cash": 24,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "five-over": {
+        "cash": 29,
+        "expense": 24,
+        "color": [
+          248,
+          144,
+          96
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "six-over": {
+        "cash": 30,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "same-till-higher-bill": {
+        "cash": 30,
+        "expense": 31,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 51,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 17
+      },
+      "overflow": {
+        "cash": 65535,
+        "expense": 24,
+        "color": [
+          248,
+          216,
+          136
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      },
+      "large-payroll": {
+        "cash": 200,
+        "expense": 202,
+        "color": [
+          176,
+          48,
+          80
+        ],
+        "meter_lcd_start": [],
+        "field_timer": 50,
+        "reticle": [
+          17,
+          18
+        ],
+        "objects": 3,
+        "peak_objects_per_line": 1,
+        "frames_to_hud": 8
+      }
+    }
+  },
+  "camera_comparison": {
+    "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+    "pause_and_cancel_unchanged": true,
+    "order": "Boiler at (12,4), $22",
+    "order_tick": 60,
+    "before_order_sha256": "6aa09e3d80c020d4adef3c4abdde088241464b6633beb3c8528086ee93fb34fb",
+    "matched_ticks": 124,
+    "first": 61,
+    "last": 184,
+    "trace_sha256": "f9078fb982dc1931e92690e332d73d444ebceb44e31791317c7be75ecb6c1d16"
+  },
+  "camera": {
+    "1x": {
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 16,
+        "worst": 18
+      },
+      "directional_response_frames": {
+        "count": 76,
+        "p95": 4,
+        "worst": 5
+      },
+      "pan_completion_frames": {
+        "count": 8,
+        "p95": 5,
+        "worst": 5
+      },
+      "peak": {
+        "sprites": 8,
+        "sprites_per_line": 4,
+        "visible_bg_slots": 95,
+        "pinned_bg_slots": 95,
+        "resident_bg_slots": 95,
+        "visible_obj_slots": 1
+      }
+    },
+    "3x": {
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 21,
+        "worst": 21
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 4
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 7,
+        "worst": 7
+      },
+      "peak": {
+        "sprites": 17,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 259,
+        "pinned_bg_slots": 287,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 13
+      }
+    },
+    "mixed": {
+      "peak": {
+        "sprites": 12,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 174,
+        "pinned_bg_slots": 186,
+        "resident_bg_slots": 198,
+        "visible_obj_slots": 9
+      }
+    }
+  },
+  "screenshots": {
+    "overview-short.png": "1b2fec33e8d56abc308a78b9e03048388d3aa2796ab9af44571d714be9c07bff",
+    "overview-even.png": "830278ae2580473e8b9a1748595b6bd2e26ddfb31e1fa055d8d8bf8da9921126",
+    "overview-six-over.png": "c050932488ea4d23206be40d96f061960b0c2945a8de5eb6e50ebc10d1a56ddd",
+    "detail-short.png": "29b3ee6c5e5a9a69d55af8263eff4ff5a7e44dd1e2445d1d6d780d13935bb54f",
+    "detail-overflow.png": "0e3a955a938ed2d0e94beb824a23f5f370dace22aecf8d8a78b3aa7d37c2ef7c",
+    "detail-low-six-over.png": "47c5cc748aa6d30a50cd0cf6404ead541f94e5c5d4957a199a473877eaa0c388"
+  }
+}

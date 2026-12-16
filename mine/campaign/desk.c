@@ -1,4 +1,7 @@
 #include "pit_stock.h"
+#ifdef MINE_HOURS
+#include "menu/layout.h"
+#endif
 #include "primer.h"
 #include "reach.h"
 #ifdef MINE_TRIAL
@@ -98,17 +101,34 @@ static void run(void)
         option(14,PG_REPORT,danger,"At risk   "); add(14,site(danger));
     }
 #endif
+#ifndef MINE_HOURS
     option(15,PG_GOAL,0,"What's next?");
+#endif
     hint(16,"Left   Trains    Right   Post");
 }
 
 static void goal(void)
 {
     uint8_t g=campaign_goal();
+#ifdef MINE_HOURS
+    uint8_t at_city=R.where==CITY && !R.travelling;
+    uint8_t ward=0;
+    for (uint8_t n=U.depth;n>0;--n) {
+        const Bookmark *where=&U.back[n-1u];
+        if ((where->page==PG_WARD || where->page==PG_MILL) && where->ref<WARDS) {
+            ward=where->ref+1u;
+            break;
+        }
+    }
+#endif
     art(R.crisis ? I_PEAK : I_CROWN,5,"THE AMBITION");
     gold(6,next_goal[g]);
     if (g<=G_SECOND) {
+#ifdef MINE_HOURS
+        row(7,"Send spare cash from a mine.");
+#else
         row(7,"Draw surplus at Mine works.");
+#endif
         if (house.loan==GROWTH_NOTE && R.site[0].known.balance && !R.site[0].known.audit) {
             gold(8,"Sale 2 may test your claim.");
 #ifdef MINE_HOURS
@@ -124,12 +144,22 @@ static void goal(void)
         row(11,"paid work or the city Bank.");
         option(13,OP_ATLAS,RED_PIT,"Find  "); add(13,site(RED_PIT));
     } else if (g<=G_COUNCIL) {
+#ifdef MINE_HOURS
+        row(7,"Hold three working city wards.");
+        row(8,"Each needs 3 support to vote.");
+        row(9,"Canvass or spend leverage.");
+        option(11,PG_VOTES,ward,at_city ? "Ward votes " : "Filed ward votes ");
+        num(11,campaign_count(at_city ? N_VOTES : N_KNOWN_VOTES));
+        add(11,"/3");
+        option(13,at_city ? PG_COUNCIL : OP_TOWN,0,at_city ? "Open Council" : "Review ride to Saint Orra");
+#else
         row(7,"Lease three city workshops.");
         row(8,"Each open ward at 3 support");
         row(9,"has a vote. Canvass or lend");
         row(10,"$26 to a rival. Four shifts");
         row(11,"later, call in the debt.");
         option(13,OP_TOWN,0,"Visit Saint Orra");
+#endif
     } else if (g<=G_SEAL) {
 #ifdef MINE_HOURS
         row(7,"Metallurgy, then Binding.");
@@ -148,11 +178,15 @@ static void goal(void)
         row(9,"Bond by last signed report");
         row(10,"2+ pits working    No bond");
 #ifdef MINE_HOURS
-        row(11,"Today's surety    "); money(11,campaign_surety());
+        option(11,PG_VOTES,ward,at_city ? "Ward votes " : "Filed ward votes ");
+        num(11,campaign_count(at_city ? N_VOTES : N_KNOWN_VOTES));
+        add(11,"/3");
+        row(12,"Surety today "); money(12,campaign_surety());
+        option(13,at_city ? PG_COUNCIL : OP_TOWN,0,at_city ? "Open Council" : "Review ride to Saint Orra");
 #else
         row(11,campaign_surety_rate()==12u ? "One    $12      None    $24" : "One    $18      None    $36");
-#endif
         option(13,OP_TOWN,0,"Visit Saint Orra");
+#endif
     } else {
         row(7,"Three demands in the dark.");
         row(8,"Pay in goods, influence or");
@@ -225,8 +259,9 @@ static void help(void)
 #ifdef MINE_HOURS
         row(3,"Up or Down    Scroll");
         row(4,"Left or Right    Change tab");
-        row(5,"A    Choose    B    Go back");
-        row(6,"[i]  Read about a value");
+        row(5,"A    Use the action shown below");
+        row(6,"B    Go back or cancel");
+        row(7,"[i]  Read about a value");
 #else
         row(3,"Up or Down    Move the quill");
         row(4,"Left or Right    Turn page");
@@ -248,11 +283,12 @@ static void help(void)
         row(4,"B on bare view opens House.");
         row(5,"A+B switches 1x and 3x.");
         row(6,"Start pauses the pit.");
-        gold(8,"Select opens Mine Office");
 #ifdef MINE_HOURS
+        gold(8,"Select opens Core");
         row(9,"Read patents, hire hands");
         row(10,"or order coal for the pit.");
 #else
+        gold(8,"Select opens Mine Office");
         row(9,"See accounts, research new");
         row(10,"gear or return to the lift.");
 #endif
@@ -263,9 +299,10 @@ static void help(void)
         headline(0,"GUIDE   WHILE AWAY");
         gold(2,"Time");
 #ifdef MINE_HOURS
-        row(3,"Signing uses quarters.");
-        row(4,"Four close a whole shift.");
-        row(5,"Reading leaves time still.");
+        row(3,"Gold counts quarters spent.");
+        row(4,"The number shows your shift.");
+        row(5,"Four quarters start the next.");
+        row(6,"Reading a quote is free.");
 #else
         row(3,"Travel, work and College");
         row(4,"study advance all holdings.");
@@ -310,8 +347,13 @@ static void journal(void)
         option(12,PG_TERMS,TERMS_BOOK,"Review trial terms");
 #endif
         option(13,PG_TUTOR,0,R.tutor[0] ? "Tutorial   On" : "Tutorial   Off");
+#ifdef MINE_HOURS
+        hint(15,"A new deed keeps the old save.");
+        hint(16,campaign_volatile() ? "A new bookmark replaces it." : "Save to cartridge replaces it.");
+#else
         hint(15,"A new deed leaves your last");
         hint(16,"save intact until you sign.");
+#endif
     }
 }
 
@@ -341,13 +383,18 @@ void page_desk(void) MINE_BANKED
 #endif
     case PG_INTRO:
         art(I_RIDER,10,"INEZ SHAW");
+#ifdef MINE_HOURS
+        row(11,"Use Mine works to send cash");
+        row(12,"to the House. Hire me for $8.");
+#else
         row(11,"Draw surplus at Mine works.");
         row(12,"Hire me for $8, then post me.");
+#endif
         option(13,OP_HERE,0,"Open the pit books");
         option(14,PG_GOAL,0,"Plan the next lease");
-        option(15,PG_GUIDE,0,"Save & field guide");
+        option(15,PG_GUIDE,0,"Journal and options");
         option(16,OP_TOWN,0,"Visit Saint Orra");
-        footer("B Mine    Select House");
+        footer("B Mine    Select Core");
         break;
     case PG_ORIGIN: {
         art(I_SHORE,5,"A NEW DEED");
@@ -387,11 +434,29 @@ void page_desk(void) MINE_BANKED
     case PG_DESK: desk(); break;
     case PG_GOAL: goal(); break;
     case PG_SHIFT: run(); break;
+#ifdef MINE_HOURS
+    case PG_GUIDE: menu_guide(); break;
+#else
     case PG_GUIDE: journal(); break;
+#endif
     case PG_HELP: help(); break;
     case PG_BAG: warehouse(); break;
     case PG_BOOK: books(); break;
     case PG_RESTORE:
+#ifdef MINE_HOURS
+        if (U.ref==1u) {
+            art(I_PAPER,5,"REPLACE SAVED HOUSE?");
+            caption(7,"Old House    Shift ",campaign_saved_turn());
+            caption(8,"New House   Shift ",R.turn);
+            row(9,"New deed     "); seed_text(9);
+            gold(11,"You have one save.");
+            row(12,"Replace it to keep this House.");
+            option(14,OP_BACK,0,"Cancel");
+            option(15,OP_SAVE,0,campaign_volatile() ? "Replace bookmark" : "Replace saved House");
+            footer("A Choose    B Cancel");
+            break;
+        }
+#endif
         art(I_PAPER,5,"BREAK THE SEAL");
         caption(8,"Restore shift ",campaign_saved_turn());
         gold(10,"Unsaved play will be lost.");
@@ -406,12 +471,12 @@ void page_desk(void) MINE_BANKED
         if (campaign_volatile()) {
             gold(11,"Lost when power goes off.");
             row(12,"Start opens the journal.");
-            row(13,"Choose Return to saved shift.");
+            row(13,"Choose Load saved shift.");
         } else {
             row(11,"Next time, choose Enter");
             row(12,"then Resume the House.");
         }
-        option(15,OP_BACK,0,"Close the journal");
+        option(15,OP_BACK,0,"Return to Journal");
         footer("A or B   Return");
         break;
     default: U.invalid=255; break;

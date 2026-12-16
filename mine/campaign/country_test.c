@@ -63,7 +63,11 @@ static void choose(uint8_t offer)
     uint8_t h=R.home;
     uint16_t turn=R.turn;
     card(0);
+#ifdef MINE_HOURS
+    assert(U.opcode[offer]==OP_REVIEW+ACT_SURVEY && U.param[offer]==offer);
+#else
     assert(U.opcode[offer]==OP_ACTION+ACT_SURVEY && U.param[offer]==offer);
+#endif
     assert(campaign_act(ACT_SURVEY,offer)==OKAY);
     assert(R.turn==turn+1 && known(R.found,h) && known(R.bargain,h)==offer);
     card(1);
@@ -72,6 +76,7 @@ static void choose(uint8_t offer)
     card(0);
     assert(!strcmp(line,U.line[7]));
     for (uint8_t i=0;i<U.choices;++i) {
+        assert(U.opcode[i]!=OP_REVIEW+ACT_SURVEY);
         assert(U.opcode[i]!=OP_ACTION+ACT_SURVEY);
         if (U.opcode[i]==PG_RIDE) {
             assert(campaign_at(U.param[i])==NONE && !known(R.found,U.param[i]));

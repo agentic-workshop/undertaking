@@ -3,7 +3,7 @@
 import {page,random} from './pens.mjs';
 import {readFileSync} from 'node:fs';
 
-export function cover(){
+export function cover(buildLabel){
   const a=page(18,[
     '110d20 302040 582c51 9a465c',
     '160f21 6d3254 c65b57 ff9871',
@@ -135,14 +135,14 @@ export function cover(){
   l(J,22,19,20,11);d(F,21,12);d(F,18,15);d(E,26,38);d(C,15,32);
   b(C,6,43,10,43);b(C,26,47,33,47);b(D,142,55,144,55);d(H,152,27);
   for(const x of [105,121,145,155]){d(F,x,63);d(E,x+1,62);d(C,x+2,64)}
-  letter(a);
+  letter(a,buildLabel);
   cel(1,()=>{b(K,74,25,86,29);l(W,74,26,78,28,83,28,86,26);d(Y,80,29)});
   cel(2,()=>{d(F,6,52);b(F,28,59,29,61);d(H,56,53);d(F,112,55);b(E,150,56,151,57);d(H,119,25)});
   cel(4,()=>{l(G,80,50,79,54,81,58,79,63,82,66);d(G,83,52);d(T,80,46)});
   return a.finish();
 }
 
-function letter(a) {
+function letter(a,buildLabel) {
   const {dot:d,box:b,line:l,lock}=a;
   // A condensed display face drawn for a single logotype. Individual
   // letters interlock, gathering into a long fine point on the initial U.
@@ -212,23 +212,29 @@ function letter(a) {
     for(let i=0;i<3;++i){
       dot(A,35+i,116-i);dot(A,35+i,116+i);dot(A,40-i,116-i);dot(A,40-i,116+i);
     }
-    for(let i=0;i<14;++i)dot(i%4?D:A,60+i,136);
-    dot(A,75,136);dot(A,77,135);dot(A,77,137);dot(F,79,136);
+    if(buildLabel){
+      for(let i=0;i<15;++i)dot(i%4?D:A,32+i,136);
+      dot(A,48,136);dot(A,49,135);dot(A,49,137);dot(F,50,136);
+    } else {
+      for(let i=0;i<14;++i)dot(i%4?D:A,60+i,136);
+      dot(A,75,136);dot(A,77,135);dot(A,77,137);dot(F,79,136);
+    }
     dot(A,79,100);dot(F,79,99);dot(A,79,98);
   });
   const glyphs=new Map(readFileSync(new URL('../../assets/glyphs.txt',import.meta.url),'utf8')
     .trim().split(/\r?\n/).map(s=>s.split(' ')).map(([c,...lines])=>[c,lines]));
-  function label(text,y){
+  function label(text,y,ink){
     const width=Array.from(text).reduce((n,c)=>n+(c===' '?5:glyphs.get(c)[0].length+1),-1);
     let ox=80-(width>>1);
     for(const c of text){
       if(c===' '){ox+=5;continue}
       let glyph=glyphs.get(c);
       glyph.forEach((line,k)=>Array.from(line).forEach((bit,i)=>{
-        if(bit==='1')d(k<3?F:A,ox+i,y+k);
+        if(bit==='1')d(ink ?? (k<3?F:A),ox+i,y+k);
       }));
       ox+=glyph[0].length+1;
     }
   }
   label('ENTER',104);label('READ CODEX',120);
+  if(buildLabel)label(buildLabel.toUpperCase(),133,F);
 }

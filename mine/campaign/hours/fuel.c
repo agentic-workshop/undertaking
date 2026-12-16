@@ -198,11 +198,11 @@ static uint8_t fire_lit(uint8_t pit)
 void hours_page_supply(void) MINE_BANKED
 {
     uint8_t pit=U.ref;
-    headline(1,"Bunker register");
     if (pit>=PITS || !R.site[pit].owned) return;
+    headline(1,site(pit));
     if (U.tab) { bid_book(pit); return; }
     const HoursCrew *crew=&HRS.crew[pit];
-    row(3,site(pit));
+    row(3,"Bunker register");
     option(5,PG_MANUAL,HI_BUNKER,"[i] Coal reserve "); num(5,crew->bunker);
     add(5,"/"); num(5,HH_BUNKER_MAX);
     option(6,PG_MANUAL,HI_FUEL,"[i] Coal burned "); num(6,crew->usage);
@@ -250,7 +250,7 @@ uint8_t hours_fuel_review(uint8_t code,uint8_t arg) MINE_BANKED
         return result;
     }
     caption(6,"Coal to deliver ",q.amount);
-    caption(7,"Delivery brings stock to ",HRS.crew[pit].bunker+q.amount);
+    caption(7,"Bunker at delivery ",HRS.crew[pit].bunker+q.amount);
     if (kind==HH_FUEL_HAND) {
         row(9,"House pays $0.");
         row(10,"Crew carry coal by hand.");

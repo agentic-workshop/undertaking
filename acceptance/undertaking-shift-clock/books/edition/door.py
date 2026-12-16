@@ -1,0 +1,132 @@
+from first_shift import *
+
+def jacket(b,p):
+ # Kettle-black type shadows and a warm brass keyline over the painted plate.
+ b.c.drawImage(ImageReader(str(picpath('@frontispiece'))),0,0,W,T)
+ b.border(14,'ca9858',second=False)
+ front.corner4(b,23,23,W-46,T-46,43,'e9b870')
+ b.cap('House of Hours',M,57,11.4,GOLD,'c',390,5,'Demi')
+ for s in (-1,1):
+  b.diamond(M+115*s,52,3,BRASS)
+  b.line(M+124*s,52,M+188*s,52,BRASS,.6)
+ for off,col in ((2.1,'703043'),(0,'ffe2a0')):
+  b.text('UNDERTAKING',M,129+off,'Mast',80,col,'c',W-76,.5,True,track=not off)
+ b.cap('A player’s guide',M,165,12.9,CHALK,'c',390,3.1,'Demi')
+ for off,col in ((1.9,'351325'),(0,'fff1ca')):
+  b.text('Your First Shift',M,787+off,'FaceI',55,col,'c',W-115,.3,True,track=not off)
+ front.stamp_edges(b,815,166,22,GOLD)
+ b.eye(M,815,11.3,CREAM,DEEP)
+ b.link(22,22,W-44,T-44,'letter')
+def letter(b,p):
+ b.header('From the desk of Mr Quill')
+ b.text('Your first job at Nine Bells',L,90,'Black',31.6,INK,maxw=U,fit=True)
+ front.panel_art(b,'@mail',L+3,117,U-6)
+ b.text('Dear proprietor,',L,302,'It',20.1,b.acc)
+ y=326
+ for s in [
+  'You own Nine Bells. We have six units of ironstone to sell. First we have to fix the lift.',
+  'Ride to Saint Orra. Inez Shaw will bring the bill to Pit Station. Borrow the money and fit the new drum. When the truck sells the ore, I’ll show you how to hire Inez.',
+  'The lift brings ore to the surface. The last seven owners called it the cage. They’re all dead. One still writes on Thursdays about his missing boots.',
+  'When the lift is running, ask about The Six Coats. Someone keeps paying the fares of six dead passengers.']:
+  y=b.para(s,L,y,U,'Rom',15.65,20.6,TYPE)+12.0
+ b.text('Quill',R-11,y+13,'FaceI',30.5,WINE,'r')
+ b.cap('Clerk to the House',R-11,y+32,9.05,MUTED,'r',242,.91)
+ if y+32>624:b.fail('letter',y)
+ b.line(L,641,R,641,BRASS,.6)
+ b.text('On a handheld',L,669,'Ser',16.6,PINE)
+ b.text('On a computer',L+227,669,'Ser',16.6,PINE)
+ b.line(L+208,653,L+208,801,FAINT,.57)
+ en=b.para('The cartridge holds one saved House. Start the game. Turn to page 4. Use the D-pad to move. Press A to choose. Press B to go back.',L,681,193,'Text',14.35,17.6,TYPE)
+ b.link(L,650,199,154,'deed')
+ ep=b.para('Unpack Undertaking-Clock-Edition-'+ROM[:8]+'.zip. Open Undertaking.html. Click the game. Move with the arrow keys. Z is A. X is B. Shift is Select. Enter is Start. On the title screen, press Z to choose Enter. Turn to page 4.',L+227,681,U-227,'Text',14.35,17.6,TYPE)
+ b.link(L+223,650,U-223,125,'deed')
+ b.text(ref(b,'Controls   ›   {buttons}'),L+227,794,'TextB',13.7,PINE)
+ b.link(L+223,776,112,32,'buttons')
+ b.text(ref(b,'Practice   ›   LESSONS.html   ›   {practice}'),R,794,'TextB',13.7,PINE,'r',208,fit=True)
+ b.link(R-216,776,216,32,'practice')
+ if en>806 or ep>775:b.fail('start handoff',en,ep)
+ foot(b)
+def openingcontents(b,p):
+ b.header('A first look at the country')
+ b.text('How to use this manual',L,89,'Black',33.8,INK)
+ lead='On pages 4 to 15, fix the lift, sell ore and hire Inez. Click the title at the foot of a page to follow the lesson. The arrows turn one page.'
+ y=b.para(lead,L,104,U,'It',16.6,21.5,MUTED)
+ for i,(pic,name,words) in enumerate([
+  ('@cave','Below ground','Use the D-pad or arrow keys to move the white corners. Press A on rock to dig or on a machine to give orders. The crew moves the ore.'),
+  ('@desk','Above ground','Your House is your business. It pays for supplies, staff and new mines. Each mine has its own account for equipment, repairs and wages.'),
+  ('@peak','Beyond Saint Orra','To become Lord Provost, the city’s leader, win votes from three districts called wards. Your decisions help determine what happens when the Old God under Mount Orra wakes.')]):
+  top=166+i*98
+  b.frame(pic,L+3,top+21,159,3)
+  b.text(name,L+186,top+14,'Ser',16.2,b.acc)
+  z=b.para(words,L+186,top+23,U-186,'Text',14.3,17.2,TYPE)
+  if z>top+97:b.fail('overview',name,z)
+ b.line(L,463,R,463,BRASS,.65)
+ b.cap('Follow the title at the foot of each page to continue',L,488,9.9,PINE,sp=1.33)
+ y=503
+ labels=[(q['chap'],q['section'],q['rn']) for q in SECTIONS]
+ labels.extend([('buttons','Buttons & saving',''),('practice','Practice on a computer',''),('index','If you’re stuck','')])
+ rows=(len(labels)+1)//2
+ h=min(40,229/rows)
+ for j,(target,title,num) in enumerate(labels):
+  xx=L+(j//rows)*293;ty=y+(j%rows)*h
+  b.line(xx,ty,xx+267,ty,FAINT,.52)
+  if num:b.text(num,xx,ty+22,'Ser',12.6,b.acc)
+  else:b.diamond(xx+6,ty+17,3,BRASS)
+  b.text(title,xx+30,ty+22,'Ser',14.4,INK,maxw=205,fit=True)
+  b.text(str(b.num(target)),xx+267,ty+22,'Demi',12.1,PINE,'r')
+  b.link(xx,ty,267,h,target)
+ for i,(s,k) in enumerate([('Start your campaign on a handheld or computer','deed'),('After Chapter IV, choose the next job for your House','own-house'),('Try a separate practice game on a computer','practice')]):
+  dy=736+25*i
+  b.text(s,L,dy+15,'Text',14.15,TYPE)
+  b.text('Page '+str(b.num(k)),R,dy+15,'Demi',11.5,PINE,'r')
+  b.link(L,dy,U,24.6,k)
+ foot(b)
+def sale(b,p):
+ t=mast(b,p)
+ w=283;g=U-w-26;xx=L+w+26
+ y=figure(b,('training/first/captures/first-sale','The green box marks the pit till. The coin lights up when you sell the first load. The till now holds $61.'),L,t+5,w)
+ scale=(w-8)/160
+ xx0=L+4
+ b.rect(xx0-1,t+5+127.2*scale,40*scale+2,9.4*scale,None,DEEP,3.6)
+ b.rect(xx0-1,t+5+127.2*scale,40*scale+2,9.4*scale,None,MINT,1.7)
+ bodyfit(b,['1|Press *A (Z)* to close *Follow the freight*. Let the mine run. A cart takes ore to the lift. A crane loads the truck.',
+  '2|Find the two rows at the bottom. Cash is on the left in the upper row. Wages reduce it to *$38*. After about 21 seconds the truck sells its load. Cash rises to *$61*.',
+  '3|When the coin flashes or cash rises, press *B (X)* once. The mine stops. Look for *Your House*.'],xx,t+1,g,y,15.55,14.1)
+ q=y+21
+ b.line(L,q,R,q,BRASS,.66)
+ b.text('The truck sold six units at $5 each',L,q+32,'Ser',18.7,b.acc)
+ b.para('The Bank takes a quarter of $30. It rounds $7.50 down to $7. The mine receives $23.',L,q+42,U,'Text',15.1,19.1)
+ for i,(name,cell) in enumerate([('Left in the pit after fitting','$42'),('Six ore sold','+ $30'),('Wages already paid','− $4'),('Lady Vale’s share of the sale','− $7'),('Cash left in the pit','$61')]):
+  top=q+89+26*i
+  if i==4:b.rect(L,top,U,28,PINE)
+  else:b.line(L,top,R,top,FAINT,.48)
+  col=CHALK if i==4 else INK
+  b.text(name,L+10,top+18,'TextB' if i==4 else 'Text',14.7,col)
+  b.text(cell.replace('−','-'),R-10,top+18,'Demi',13.1,col,'r')
+ if top+25>725:b.fail('receipt',top)
+ b.para('Optional check before step 3. When the truck sells, press Select in the mine. Choose MINE STATUS. Press Right three times for FIRST LOAD. Press B twice to return to the mine. Continue with step 3.',L,741,U,'Text',14.55,18.3,TYPE)
+ foot(b)
+def clockface(b,p):
+ t=mast(b,p)
+ xs=[L+66+143*i for i in range(4)]
+ items=[('Draw surplus','1/4'),('Hire Inez','2/4'),('Appoint her','3/4'),('Hire a hand','New shift')]
+ for k,((label,num),x) in enumerate(zip(items,xs)):
+  crop=('draw-signed','inez-hired','inez-posted','hand-signed')[k]
+  b.rect(x-46,t+8,92,92,DEEP,BRASS,.9)
+  b.pic('training/dial/'+crop+'-dial',x-42,t+12,84)
+  b.text(label,x,t+124,'Ser',14.3,INK,'c')
+  b.text(num,x,t+144,'Demi',11.9,b.acc,'c')
+  if k<3:b.diamond(x+71,t+54,3.7,BRASS)
+ b.rule(L,t+164,R)
+ y=t+189
+ fig=figure(b,('training/first/captures/hand-signed','The dial is empty again. The 2 below it means you have started Shift 2. One of your two workers has a post.'),L,y,229)
+ bodyfit(b,['*Read the dial in the corner.* Each order here adds one gold quarter. The fourth starts a new shift. The dial clears and the number goes up by one.','At the bell, the crew sold two units of ore for $10. Wages cost $3. The Bank took $2. That left *$5* for the mine.'],L+250,y-4,U-250,fig,16)
+ yy=fig+17
+ end=bodyfit(b,['!Why did the House receive just $1?|The pit kept *$24* when you drew cash. Its $5 profit took it to $29. At the bell, the pit keeps *$28* and sends the extra *$1* to the House. The House had $29. It paid $3 for the worker and received $1. You now have *$27* to spend.'],L,yy,U,798,16.3)
+ foot(b)
+types.update(jacket=jacket,letter=letter,contents=openingcontents,sale=sale,quarters=clockface)
+
+def frontmatter():
+ leaf('cover','Undertaking • Your First Shift',kind='jacket')
+ leaf('letter','A letter from Quill',kind='letter')
+ leaf('contents','How to use this manual',kind='contents')

@@ -1,0 +1,998 @@
+[
+  {
+    "id": "region-atlas",
+    "title": "Find your way across the Reach",
+    "deck": "The regional map lets you read leases, road times and the railway plan while the House stays where it is.",
+    "pictures": [
+      [
+        "supplemental/regional-atlas-city",
+        "Use the crosshair and place name together. Moving the cursor leaves your House at its present location."
+      ],
+      [
+        "supplemental/regional-folded-atlas",
+        "Fold the Atlas to see the full Reach. The small station marks give you bearings across the river."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open and fold the map",
+        "Press Select to open the Cabinet, go to Works and read down to Regional map. You can also open it directly from a mine. The cursor starts at your location. Move it with the D-pad. Press A and B together to fold or unfold the survey, releasing both between presses."
+      ],
+      [
+        "Read the caption",
+        "The full Reach has seventeen columns and thirteen rows. A place name identifies a station. The next line may give a mine’s ore and lease price, a charter’s business or a filed inquiry. Signs and flags indicate which stations are held, linked or in trouble. Read the caption for the actual condition."
+      ],
+      [
+        "Set out when ready",
+        "Move to a destination and press A for the travel sheet. Distance and Trip tell you how far and how long. Arrive shows the shift due. Set out moves the House and advances the clock. If already there, choose Enter. Press B on the unsigned trip to go back."
+      ],
+      [
+        "Read the map by deed",
+        "On 51A7 Saint Orra is G09, Iron Depot H10 and White Stair K14. Other deeds shift the stations, terrain, leases and ore. To find a named station quickly, use the Railway ledger, choose Stations, select its row and use the Find link on the quote."
+      ]
+    ],
+    "tip": "Choose Travel to Saint Orra from the Cabinet’s rail and roads page whenever you want the city without searching the map.",
+    "sources": [
+      "mine/campaign/land.c:47",
+      "mine/campaign/navigation.c:561",
+      "mine/campaign/reach.c:31",
+      "mine/campaign/lines.c:65",
+      "mine/campaign/hours/cabinet.c:193"
+    ],
+    "route": "Works > Regional map"
+  },
+  {
+    "id": "region-journey",
+    "title": "Put travel on the calendar",
+    "deck": "A journey advances the whole estate. Read the route alongside your deliveries, due dates and the condition of the holdings.",
+    "pictures": [
+      [
+        "leases/roads",
+        "The $53 is for the Red Abbey lease. This road needs one shift and has no fare to pay."
+      ],
+      [
+        "court-boundary/journey-to-venue",
+        "Three hexes take two road shifts here. The quote prints an arrival of shift 67 from 65."
+      ]
+    ],
+    "blocks": [
+      [
+        "Compare road and rail",
+        "Road travel takes one shift for each pair of hexes, rounding up. With Iron Depot leased and open, journeys over two hexes are priced as two hexes shorter. A direct line takes one shift, one change takes two, and a connected longer route uses a three-shift night sleeper."
+      ],
+      [
+        "Let the route choose",
+        "The trip uses whichever service gives the quickest time between those points. The Atlas may display a train when the two times tie. At a station, A opens the journey terms and offers a line survey. Railway lines can cross on the map. Only a station connects them."
+      ],
+      [
+        "Watch the next bills",
+        "Every travel shift runs the holdings, wages, threats, market and debt collection. Travel carries your current quarter. The House takes delivery of remote cash and wares according to its post. A working Dove Relay cuts mail by a shift and gives next-shift post from grade two."
+      ],
+      [
+        "Refresh the reports",
+        "On returning to Saint Orra, the ward reports are refreshed. Visiting an owned regional holding also refreshes its statement. Away from a ward, consult the age of the report before relying on its figures. Inspect urgent repairs before a long errand or an election journey."
+      ]
+    ],
+    "tip": "Read Night post after arrival. Money or supplies expected when you set out can have arrived, fallen due or moved on.",
+    "sources": [
+      "mine/campaign/survey.c:163",
+      "mine/campaign/rail.c:147",
+      "mine/campaign/estates.c:49",
+      "mine/campaign/land.c:66"
+    ],
+    "route": "Regional map > Set out"
+  },
+  {
+    "id": "region-railway",
+    "title": "Commission a railway line",
+    "deck": "A line can repay itself in fares, speed the post or open a charter. Read the petition before you commit.",
+    "pictures": [
+      [
+        "market-visit/white-stair-track",
+        "White Stair costs $47 to link. The quote splits track, station charges and intervening terrain."
+      ],
+      [
+        "supplemental/railway-timetable",
+        "The timetable shows stops and fares for the Saint Orra network, including other lines you already own."
+      ]
+    ],
+    "blocks": [
+      [
+        "Pick the two stations",
+        "On the travel sheet choose Plot a line from here, then place the cursor on another station and press A. Or use the Railway ledger and choose the destination under Stations. The Petition tab quotes cost and what changes. The Routes tab compares connected journeys. B leaves the offer unsigned."
+      ],
+      [
+        "Work the price out",
+        "A new line costs $10 for stations plus $3 per hex of track. Terrain between the two stops adds $2 for wood or fen, or $4 for crag, river or rift. White Stair on 51A7 was seven hexes and $16 in terrain charges, giving a $47 total."
+      ],
+      [
+        "Read the wider network",
+        "Each started group of three stops connected to Saint Orra brings $1 per shift, as does each of its first two loops. An express is valuable if it turns a long route into a one-shift trip, brings cargo in more often or meets a buyer’s direct-line terms."
+      ],
+      [
+        "Lift with care",
+        "Select a line you hold to see its scrap value, one third of the cost rounded down. A build or lift takes one shift. The quote tells you if the change will pause freight orders or cut stops off from Saint Orra. Compare old and new service before signing."
+      ]
+    ],
+    "tip": "An existing two-shift road can make an expensive direct line a small time saving. Compare fares, freight and mail before signing.",
+    "sources": [
+      "mine/campaign/lines.c:18",
+      "mine/campaign/rail.c:108",
+      "mine/campaign/rail.c:207",
+      "mine/campaign/navigation.c:438"
+    ],
+    "route": "Works > Railway ledger"
+  },
+  {
+    "id": "region-charters",
+    "title": "Survey and take a charter",
+    "deck": "File a survey for the one-time grant. Sign a charter and connect the station to receive regular stock or rent.",
+    "pictures": [
+      [
+        "supplemental/charter-register-freight",
+        "The register gives three freight sidings and their addresses. Use Right to browse Baths, Timber and Glass."
+      ],
+      [
+        "market-visit/express-offer",
+        "The freight quote shows what the buyer pays for a route to a station, even before you own a charter."
+      ]
+    ],
+    "blocks": [
+      [
+        "Find and file the survey",
+        "Open Charter register and pick a station. When you are away, Visit to take a charter opens a travel quote. Set out and inspect the site. File report takes one shift and pays the quoted survey grant and any sample. You can also file once at outlying open hexes."
+      ],
+      [
+        "Sign the local charter",
+        "After filing, choose Review the terms or open the station’s trade and choose Take charter. Pay its quoted price and use one shift. Connect the station to Saint Orra for continuing business. Material deliveries and timber rents start with the charter. A spa or observatory needs a standing order signed separately."
+      ],
+      [
+        "Match cadence to need",
+        "A direct line services a charter every three shifts. One change gives four, and a night route five. Next on its card counts the shifts to the next load. Put your early track where it gives regular supplies or rent and also shortens a trip you make often."
+      ],
+      [
+        "Keep provisions in hand",
+        "Spas draw a Tonic and observatories draw a Coil on shipment. A shipment is skipped when you lack stock. From Run the works choose Freight to see Next train loads. Compare Need and Held, then use Suspend this order if the ware is needed for another promise."
+      ]
+    ],
+    "tip": "Charter rights survive a suspension or a cut line. Restore the link or authorise service when you want the order active.",
+    "sources": [
+      "mine/campaign/range.c:85",
+      "mine/campaign/range.c:241",
+      "mine/campaign/range.c:289",
+      "mine/campaign/frontier.c:26",
+      "mine/campaign/frontier.c:82"
+    ],
+    "route": "Works > Charter register"
+  },
+  {
+    "id": "region-station-directory",
+    "title": "Where the Reach does business",
+    "deck": "Plan a circuit around mine reports, river freight and what the outlying stations can bring to your warehouse.",
+    "pictures": [],
+    "blocks": [
+      [
+        "The price of a right",
+        "Charter costs vary by deed. Expect $18–25 for a freight siding, $24–31 for a spa, $21–28 for timber and $32–39 for an observatory. Track is separate. Check its quote against the charter’s earnings before spending your reserve."
+      ]
+    ],
+    "tip": "If you are only supplying a buyer by rail, confirm whether a charter is a bonus or a condition of that quote.",
+    "sources": [
+      "mine/campaign/frontier.c:8",
+      "mine/campaign/frontier.c:32",
+      "mine/campaign/range.c:85",
+      "mine/campaign/land.c:259",
+      "mine/campaign/hours/regional.c:69",
+      "mine/campaign/hours/shift.inc:51",
+      "mine/campaign/shifts.c:278"
+    ],
+    "route": "Works > Charter register",
+    "table": {
+      "head": [
+        "Stop",
+        "Business"
+      ],
+      "widths": [
+        0.38,
+        0.62
+      ],
+      "rows": [
+        [
+          "Three mine seats",
+          "Mine leases and live statements. Each deed gives one pit to each raw ore."
+        ],
+        [
+          "Iron Depot",
+          "A working Depot shortens long roads and adds one freight slot to away pit shifts."
+        ],
+        [
+          "Dove Relay",
+          "An operating telegraph lease speeds the post. A line through the Relay serves relay consignments."
+        ],
+        [
+          "Saint Orra",
+          "Exchange, industry, city credit, Council and gaol hearings."
+        ],
+        [
+          "Ash Chapel",
+          "Chapel petitions, offerings and oaths."
+        ],
+        [
+          "Mount Orra",
+          "Upper Survey House hearings and the summit."
+        ],
+        [
+          "Coal Hospice, White Stair, Vein Abbey",
+          "Freight charters send one Cinder, Salt or Ichor respectively at each due date."
+        ],
+        [
+          "Linden Baths, Soft Waters, Mercy Spa",
+          "Spa charters sell one Tonic at the Exchange price plus $10."
+        ],
+        [
+          "Fir Cross, Black Bough, Orra Timber",
+          "Timber charters pay $4 at each due date. No input required."
+        ],
+        [
+          "Lacuna, The Oratory, Blind Zenith",
+          "Observatories sell one Coil at the Exchange price plus $13, giving a note and one Tremor."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-inquiry",
+    "title": "Follow a country inquiry",
+    "deck": "Nine country inquiries wait in the central survey. Follow three linked witnesses to complete any one file.",
+    "pictures": [
+      [
+        "supplemental/country-inquiry-public-review",
+        "The unsigned public quote at Vesna Baths offers $9, two Ichor and one note. Signing closes the private offer."
+      ],
+      [
+        "supplemental/country-inquiry-filed",
+        "The receipt names the two remaining stops. Choose a Follow line for its unsigned journey quote."
+      ]
+    ],
+    "blocks": [
+      [
+        "Find a named witness",
+        "In the central survey, look past the eight ordinary stations for Open ground whose caption names an inquiry and a stop. The names and their stories are fixed. Their hexes depend on your deed. A wider outlying survey pays a grant but has its own business and sample rules."
+      ],
+      [
+        "File the public version",
+        "On File, press A to review the fee, samples, notes and time. Press B to return to both offers, or release A and press it again on Sign. The House gets up to two ore and one note, subject to stock limits. File all three findings for one leverage."
+      ],
+      [
+        "Read the private offer",
+        "Press A on the other offer to review the private terms. Sign only if you want that outcome. A private finding closes the public offer at this stop and removes the leverage bonus for the full inquiry. Later public filings still pay their own fees."
+      ],
+      [
+        "Read the follow-up",
+        "The receipt links to the other stops. Choose Follow for a journey quote. Allow one shift for each signature as well as travel. In crisis, read shifts left after signing. The witness may also reveal a clue about the Sleeper."
+      ]
+    ],
+    "tip": "Reviewing or cancelling a quote leaves both offers open and uses no time. A signed result is permanent.",
+    "sources": [
+      "mine/campaign/country.c:38",
+      "mine/campaign/country.c:213",
+      "mine/campaign/country.c:301",
+      "mine/campaign/country.c:368",
+      "mine/campaign/country.c:394"
+    ],
+    "route": "Regional map > Set out"
+  },
+  {
+    "id": "region-inquiry-register",
+    "title": "Register of the nine inquiries",
+    "deck": "Match the subject on your map to its other two stops. Every inquiry can start at any of its three witnesses.",
+    "pictures": [],
+    "blocks": [
+      [
+        "Compare public payments",
+        "The House receives $6–9 per filing, depending on the deed and stop. Add $2 for each public filing in the same inquiry. The quote shows any officer bonus. Ward officers help at river stops. Rail officers help at railway stops. Mine officers help at outlying stops."
+      ],
+      [
+        "Plan stock and notes",
+        "File for up to two units of ore from each witness. Ore varies by stop and subject. The map and filing line print the sample that is available. Spend the survey notes in the Patent Book if you want room to collect more."
+      ]
+    ],
+    "tip": "The three stops can be handled in any order. When cash is tight, compare travel and take the most useful nearby sample first.",
+    "sources": [
+      "mine/campaign/country.c:38",
+      "mine/campaign/country.c:182",
+      "mine/campaign/country.c:213",
+      "mine/campaign/country.c:231"
+    ],
+    "table": {
+      "head": [
+        "Inquiry",
+        "River",
+        "Railway",
+        "Outlying"
+      ],
+      "widths": [
+        0.19,
+        0.26,
+        0.26,
+        0.29
+      ],
+      "rows": [
+        [
+          "Corda",
+          "Ferry",
+          "Hearse",
+          "Cairn"
+        ],
+        [
+          "Vesna",
+          "Baths",
+          "Bellows",
+          "Orchard"
+        ],
+        [
+          "Reuss",
+          "Auction",
+          "Writ",
+          "Terrace"
+        ],
+        [
+          "Strix",
+          "Lock",
+          "Dial",
+          "Belfry"
+        ],
+        [
+          "Claret",
+          "Barge",
+          "Dye vat",
+          "Camp"
+        ],
+        [
+          "Liv",
+          "Font",
+          "Gate",
+          "Crypt"
+        ],
+        [
+          "Droz",
+          "Winch",
+          "Viaduct",
+          "Ropeway"
+        ],
+        [
+          "Vey",
+          "Plates",
+          "Studio",
+          "Mirror"
+        ],
+        [
+          "Finch",
+          "Reeds",
+          "Cages",
+          "Aerie"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-field-bargains",
+    "title": "Private deals in the country",
+    "deck": "Price the private arrangement against a public filing and any time or favour you forgo by taking the deal.",
+    "pictures": [
+      [
+        "supplemental/country-inquiry-private-review",
+        "Vesna asks $5 for one Tonic. Sign takes one shift and gives up the public fee, samples and inquiry bonus."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read time and refusals",
+        "A private signature runs one shift. During crisis, boring or taking a Coil by wire uses three in all. At three shifts left or fewer, those offers give a reason and Return to both offers. Stilling adds three before the bell, for a net gain of two. It requires Tremors before waking or 30 shifts left or fewer during crisis."
+      ]
+    ],
+    "tip": "In crisis, check the number left after signing. An ordinary order on the last shift ends the House. A stilling deal can buy time even then.",
+    "sources": [
+      "mine/campaign/country.c:243",
+      "mine/campaign/country.c:301",
+      "mine/campaign/country.c:346",
+      "mine/campaign/country.c:419"
+    ],
+    "table": {
+      "head": [
+        "Deal",
+        "Effect",
+        "Example"
+      ],
+      "widths": [
+        0.23,
+        0.51,
+        0.26
+      ],
+      "rows": [
+        [
+          "Sell",
+          "Gain $26 and add 3 Heat.",
+          "Claret Camp"
+        ],
+        [
+          "Bore",
+          "Gain $22. Before the crisis add up to 12 Tremors. During it lose 2 extra shifts.",
+          "Corda Cairn"
+        ],
+        [
+          "Bribe",
+          "Pay $10 for 1 leverage.",
+          "Corda Ferry"
+        ],
+        [
+          "Write off",
+          "Clear up to $24 of city debt and add 4 Heat. Needs a city loan.",
+          "Reuss Writ"
+        ],
+        [
+          "Watch",
+          "Pay $8 for two patrols at your first pit.",
+          "Vesna Bellows"
+        ],
+        [
+          "Buy Tonic",
+          "Pay $5 for one Tonic.",
+          "Vesna Baths"
+        ],
+        [
+          "Wire",
+          "Gain one Coil. Before the crisis add up to 12 Tremors. During it lose 2 extra shifts.",
+          "Strix Dial"
+        ],
+        [
+          "Still the clock",
+          "Pay $7 to cut up to 18 Tremors before waking or gain 3 crisis shifts.",
+          "Strix Belfry"
+        ]
+      ]
+    },
+    "route": "Regional map > Witness > Review private offer"
+  },
+  {
+    "id": "region-streets",
+    "title": "Enter the streets of Saint Orra",
+    "deck": "Start at the Exchange and use the Street directory to find the right door without spending a shift.",
+    "pictures": [
+      [
+        "supplemental/saint-orra-streets",
+        "The address and caption below the streets identify the selected building. Here the cursor is on the Exchange."
+      ],
+      [
+        "supplemental/saint-orra-plan",
+        "The folded plan shows all four industrial neighbourhoods and the canal across the whole town."
+      ]
+    ],
+    "blocks": [
+      [
+        "Start at the Exchange",
+        "Travel into Saint Orra and the town map places the cursor at F7, the Exchange. Press A to enter. Down through the list, Street directory finds the four workshops and five public doors. You can also reach it by scrolling down through Works in the Cabinet to Rail and roads."
+      ],
+      [
+        "Jump to a door",
+        "Select a building in the directory with A to centre the map on its address. Press A again to enter. Each address gives a row letter followed by a column number. Walk with the D-pad to inspect a neighbouring lot. Press A and B together to fold or unfold the plan."
+      ],
+      [
+        "Read the city around you",
+        "The covered Exchange and two bridges span the canal. The four workshops anchor their industrial districts. The other civic buildings and workshops have deed-specific addresses. Use the folded plan’s key to distinguish your blocks, bids, stalled leases and funded work. Inspecting a lot or moving the cursor is free."
+      ],
+      [
+        "Check when the banks open",
+        "At the shift bell, the first bank opens if you have two new holding leases or have made one good. Both banks open at five new leases or six goods made. Inspect a marsh tile for current progress before using Plan approach."
+      ]
+    ],
+    "tip": "Choose Town map when you leave a building. Use the directory to land on a named door, even when its street is unfamiliar.",
+    "sources": [
+      "mine/campaign/blocks.c:25",
+      "mine/campaign/blocks.c:130",
+      "mine/campaign/blocks.c:385",
+      "mine/campaign/streets.c:41",
+      "mine/campaign/council.c:129",
+      "mine/campaign/navigation.c:561"
+    ],
+    "route": "Exchange > Street directory"
+  },
+  {
+    "id": "region-city-directory",
+    "title": "The nine doors of Saint Orra",
+    "deck": "Find the town’s five civic doors and four industrial workshops. The directory will locate each one for your deed.",
+    "pictures": [],
+    "blocks": [
+      [
+        "Other city services",
+        "Work the quay is in Run the works. Cases, gaol hearings and standing have entries under Deed. The Consignment Office, Freight tenders and Charter register sit under Works at Rail and roads. The Marquis appears under Letters of credit in Trade, alongside the Bank and Club."
+      ]
+    ],
+    "tip": "The 51A7 addresses illustrate the layout. Use Street directory to locate entrances on your own deed.",
+    "sources": [
+      "mine/campaign/blocks.c:130",
+      "mine/campaign/borough.c:251",
+      "mine/campaign/borough.c:327",
+      "mine/campaign/hours/finance.inc:321",
+      "mine/campaign/trade.c:12",
+      "mine/campaign/hours/cabinet.c:193"
+    ],
+    "route": "Exchange > Street directory",
+    "table": {
+      "head": [
+        "Door",
+        "51A7",
+        "Business at the counter"
+      ],
+      "widths": [
+        0.22,
+        0.12,
+        0.66
+      ],
+      "rows": [
+        [
+          "Exchange",
+          "F7",
+          "Buy and sell numbered lots. Open Prices and forecast, the commission or Street directory."
+        ],
+        [
+          "Council",
+          "B5",
+          "Compare ward support, stand for Lord Provost, appoint a city regent and read the ascent planner."
+        ],
+        [
+          "College",
+          "F12",
+          "Orra College opens the Patent Book and traces the licences for Coils and Seals."
+        ],
+        [
+          "Bank",
+          "J9",
+          "Lady Vale quotes the Exchange Bank note. Other arrangements leads to the other lenders."
+        ],
+        [
+          "Cinder Club",
+          "E2",
+          "Mr Bell quotes the Club note. The bonded warehouse and its risks are on his page."
+        ],
+        [
+          "Glassworks",
+          "C4",
+          "Refine Cinder and Salt into Glass. Guests pay $4 per batch."
+        ],
+        [
+          "Physic Row",
+          "I4",
+          "Refine Salt and Ichor into Tonic. Guests pay $4 per batch."
+        ],
+        [
+          "Engine Hall",
+          "C11",
+          "Refine Glass and Cinder into Coil after Metallurgy I. Guests pay $4 per batch."
+        ],
+        [
+          "Seal Court",
+          "I10",
+          "Refine Coil and Tonic into Seal after Binding I. Guests pay $4 per batch."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-frontage",
+    "title": "Grow out from a workshop",
+    "deck": "A well-placed block can bring rent, strengthen a vote or open a privilege beside a public door.",
+    "pictures": [
+      [
+        "supplemental/street-directory",
+        "The directory groups workshops and public doors. Sides held helps you spot a promising privilege."
+      ],
+      [
+        "supplemental/civic-privilege-college",
+        "Choose a side to find the exact lot. Water, closed wards and unfunded service can each halt a plan."
+      ]
+    ],
+    "blocks": [
+      [
+        "Lease the anchor",
+        "First lease the workshop in the ward where you mean to buy. It must be open and have support above zero for rents, purchases and services. Select a lot that touches any House holding by a side. Diagonals give no frontage. Plan around the canal and any undeveloped marsh."
+      ],
+      [
+        "Follow an approach",
+        "On a lot too far from your holdings, choose Plan approach. It shows the order of deeds and the first quote. Buy one block at a time. One block costs one shift. A rival bid adds $4, and a second held face beats it and saves $3 off the base price."
+      ],
+      [
+        "Build for the vote",
+        "Buying the second and fifth blocks can each add one support up to the ward cap. Two blocks also add one vote guard. The second block is often the more efficient milestone. If an election is near, compare the extra shifts for the fifth block with calling in one leverage."
+      ],
+      [
+        "Watch what rent carries",
+        "Base rent pays $1 per two blocks, rounded up, capped at twice current support. A large estate can pay up to $2 upkeep on an idle shift, deducted from block rent. A working concession changes the total. Read Idle net and the quoted upkeep before you buy beyond three blocks."
+      ]
+    ],
+    "tip": "Plan approach is free. Read the ordered addresses again after each purchase because the next viable lot and bids can change.",
+    "sources": [
+      "mine/campaign/blocks.c:279",
+      "mine/campaign/streets.c:269",
+      "mine/campaign/streets.c:381",
+      "mine/campaign/streets.c:438",
+      "mine/campaign/streets.c:524",
+      "mine/campaign/approach.c:50"
+    ],
+    "route": "Town map > Plan approach"
+  },
+  {
+    "id": "region-services",
+    "title": "Choose a ward service",
+    "deck": "A concession changes a ward’s income, defence or freight terms. Choose the lot by the effect you need.",
+    "pictures": [],
+    "blocks": [
+      [
+        "Read the buyer too",
+        "An active service can improve a Dove Relay consignment. Buyer requests follow the ward. Signal Office seeks Gas lamps, Quarantine Board seeks Public baths, Rail Works seeks Night tram and Land Registry seeks Letterpress. Check the Conditions tab before founding or moving the service."
+      ],
+      [
+        "Fund the right lot",
+        "Select an owned lot in an open ward and choose Sponsor service for its offered service. Funding costs $6 and the ware shown. The signature takes one quarter. A ward supports one service. Moving it closes the old one and can change a public privilege on the same signature."
+      ]
+    ],
+    "tip": "Check the terms before moving a concession. It can improve a freight quote and take away a civic privilege in the same order.",
+    "sources": [
+      "mine/campaign/blocks.c:6",
+      "mine/campaign/streets.c:279",
+      "mine/campaign/streets.c:438",
+      "mine/campaign/streets.c:489",
+      "mine/campaign/hours/regional.c:43"
+    ],
+    "route": "Town map > Sponsor service",
+    "table": {
+      "head": [
+        "Service",
+        "Lot and ware",
+        "Working benefit"
+      ],
+      "widths": [
+        0.27,
+        0.3,
+        0.43
+      ],
+      "rows": [
+        [
+          "Night tram",
+          "Bridge or quay, 1 Coil",
+          "+$1 rent, or +$3 if the home pit has rail to Orra."
+        ],
+        [
+          "Gas lamps",
+          "Avenue, 1 Cinder",
+          "+$1 rent, or +$2 with at least three blocks."
+        ],
+        [
+          "Arcade",
+          "Market, 1 Glass",
+          "+$1 rent, or +$2 with at least three support."
+        ],
+        [
+          "Public baths",
+          "Other eligible lots, 1 Salt",
+          "+$1 rent and +1 vote guard."
+        ],
+        [
+          "Letterpress",
+          "Guildhall, 1 Glass",
+          "+$4 for a completed standing batch."
+        ],
+        [
+          "Bell watch",
+          "Watch lot, 1 Tonic",
+          "+2 vote guard."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-privileges",
+    "title": "Earn privileges beside the doors",
+    "deck": "Hold two rent-earning lots next to a civic door and fund one of them to earn the office’s privilege.",
+    "pictures": [
+      [
+        "supplemental/civic-privileges",
+        "Active and funded marks tell you which offices reward your current frontage and where a second side is due."
+      ]
+    ],
+    "blocks": [
+      [
+        "Inspect all four sides",
+        "Choose an office in Civic privileges to read its north, east, south and west lots. Hold two that earn rent, and fund one of those. A raid or zero support can suspend rent and the resulting privilege. A concession transfer can also disable it."
+      ]
+    ],
+    "tip": "Compare live support before budgeting around a discount. A privilege can disappear before the next purchase or signature.",
+    "sources": [
+      "mine/campaign/blocks.c:17",
+      "mine/campaign/blocks.c:178",
+      "mine/campaign/streets.c:327",
+      "mine/campaign/council.c:129",
+      "mine/campaign/hours/market.c"
+    ],
+    "route": "Exchange > Street directory > Civic privileges",
+    "table": {
+      "head": [
+        "Office",
+        "Privilege while active"
+      ],
+      "widths": [
+        0.3,
+        0.7
+      ],
+      "rows": [
+        [
+          "Exchange",
+          "Earn $1 more per finished good sold."
+        ],
+        [
+          "Council",
+          "Canvassing costs $4 less per signature."
+        ],
+        [
+          "College",
+          "Machine socket fittings cost $3 less."
+        ],
+        [
+          "Bank",
+          "Base election surety falls from $18 to $12 for each missing working pit."
+        ],
+        [
+          "Cinder Club",
+          "Loses one extra Heat at shifts 4, 11, 18 and every seventh shift thereafter."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-factions",
+    "title": "Read the Book of Standing",
+    "deck": "Each family or institution has its own standing with the House, and the number changes what it will do.",
+    "pictures": [
+      [
+        "petition/families",
+        "Each family sits beside its ward. Press Right to see the four institutions and their separate relationships."
+      ],
+      [
+        "petition/terms",
+        "The family sheet gives the rival and the audience gift. Record explains the last change in standing."
+      ]
+    ],
+    "blocks": [
+      [
+        "Know your families",
+        "The Families page names the four seed-specific rivals and their wards. Institutions lists Pit Union, Exchange Bank, Cinder Club and Ash Chapel. All begin at 50. A score below 35 is Hostile, 35–49 is Wary, 50–64 is Open and 65–100 is Allied. Terms shows the effect of the current relationship."
+      ],
+      [
+        "Watch the pairs",
+        "Glassworks rivals Engine Hall, and Physic Row rivals Seal Court. The Union rivals the Bank, and the Club rivals the Chapel. A paid audience normally lowers its rival by four. Diplomacy softens that loss by one for every two ranks. Routine work and testimony have their own stated effects."
+      ],
+      [
+        "Find the next point",
+        "A ward lease adds four family standing. A block adds two, a service five, and a ward repair or patrol three. A canvass adds two. A sponsored tender earns six plus Patronage rank. Repeated support loss can set back both the ward and its family relationship."
+      ],
+      [
+        "Open the other ledger",
+        "Use Right for Record to see the cause of the last change. When you own the ward and are in town, its family sheet links to Ward and works and shows support, current guard and the canvass fee. An alliance improves the price and defence. The ward needs three support for its vote."
+      ]
+    ],
+    "tip": "If two of your target wards are run by rival families, read both projected scores before paying for an audience.",
+    "sources": [
+      "mine/campaign/hours/standing.c:13",
+      "mine/campaign/hours/standing.c:161",
+      "mine/campaign/hours/factions.c:18",
+      "mine/campaign/hours/factions.c:122"
+    ],
+    "route": "Deed > Reputation & patrons"
+  },
+  {
+    "id": "region-audiences",
+    "title": "Gifts, audiences and amends",
+    "deck": "Choose the right gift for a faction, or give time to restore trust when it closes its door.",
+    "pictures": [],
+    "blocks": [
+      [
+        "Before you sign",
+        "Choose Review audience. Compare both standings and look for Ally gained or Ally lost. A result of 65 or more earns leverage if there is room. Patronage adds one standing per rank. A House Envoy with Petition Docket can add one. Check for a warning if the gift uses your last ware."
+      ],
+      [
+        "Repair a hostile score",
+        "Below 35, Review amends gives eight standing for one quarter, with no gift or rival loss. A paid audience also costs a quarter. The next audience opens after three bells. If the signing bell has already rung, its refusal can show two bells left. B returns to the faction."
+      ]
+    ],
+    "tip": "A blocked audience shows its reason and offers no Sign. A missing gift links to the Warehouse. Return once the wait or shortage is cleared.",
+    "sources": [
+      "mine/campaign/hours/standing.c:44",
+      "mine/campaign/hours/standing.c:60",
+      "mine/campaign/hours/factions.c:106",
+      "mine/campaign/hours/factions.c:168"
+    ],
+    "route": "Deed > Reputation & patrons",
+    "table": {
+      "head": [
+        "Faction",
+        "Paid gift",
+        "Base rise"
+      ],
+      "widths": [
+        0.42,
+        0.34,
+        0.24
+      ],
+      "rows": [
+        [
+          "Glassworks family",
+          "1 Glass",
+          "12 standing"
+        ],
+        [
+          "Physic Row family",
+          "1 Tonic",
+          "12 standing"
+        ],
+        [
+          "Engine Hall family",
+          "1 Coil",
+          "12 standing"
+        ],
+        [
+          "Seal Court family",
+          "1 Seal",
+          "12 standing"
+        ],
+        [
+          "Pit Union",
+          "$8",
+          "14 standing"
+        ],
+        [
+          "Exchange Bank",
+          "$12",
+          "12 standing"
+        ],
+        [
+          "Cinder Club",
+          "$10",
+          "12 standing"
+        ],
+        [
+          "Ash Chapel",
+          "1 Tonic",
+          "14 standing"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "region-patronage",
+    "title": "Turn standing into leverage",
+    "deck": "Check how family standing changes quotes and favours. Spend leverage when it brings a ward to the vote threshold.",
+    "pictures": [
+      [
+        "public/altered",
+        "The Eberl score has slipped below Open. It is still above the threshold that raises its canvass price."
+      ],
+      [
+        "supplemental/family-advance-quote",
+        "A family advance shows the $26 outlay, the return and the leverage due after four bells."
+      ]
+    ],
+    "blocks": [
+      [
+        "Price the ward",
+        "Family alliance gives $3 off each canvass and two extra vote guard in that ward. Hostility adds $3 and takes away two guard. For a ward on three support without the Council privilege, the neutral fee is $16, the allied fee $13 and the hostile fee $19."
+      ],
+      [
+        "Choose your institution",
+        "Allied Pit Union gives every ward one vote guard. Bank alliance cuts surety by $3 per missing working mine, hostility adds $3. The Club’s commission bid shifts by the same $3 with standing, in the other direction. Recent matching production can add $3 more, within its resale ceiling."
+      ],
+      [
+        "Place an advance",
+        "On a ward page choose Lend to its family, then Issue the note. Advance $26 for four shifts and receive one leverage and the displayed sum at term. The first return is $34–41 by family. Renew with filed output from a working pit or that ward. Unbacked renewals pay $22."
+      ],
+      [
+        "Spend the favour well",
+        "A leverage can buy two ward support, offset a summit loss or help stop a customs hearing. To gain one without a four-shift wait, an allied audience can earn it. A Club commission also grants one on settlement, takes one shift and uses that ward’s shared tender stamp."
+      ]
+    ],
+    "tip": "Banking improves backed repeat notes. For a vote today, use leverage already held or earn it on an allied audience.",
+    "sources": [
+      "mine/campaign/hours/standing.c:113",
+      "mine/campaign/hours/standing.c:132",
+      "mine/campaign/trade.c:347",
+      "mine/campaign/trade.c:376",
+      "mine/campaign/council.c:109",
+      "mine/campaign/hours/finance.inc:300"
+    ],
+    "route": "Deed > Reputation & patrons"
+  },
+  {
+    "id": "region-guard",
+    "title": "Hold three ward votes",
+    "deck": "The Council counts one vote per open ward at three support or higher. Buy the support you can keep.",
+    "pictures": [
+      [
+        "public-council/majority",
+        "Three separate wards reach three support. Each workable majority is a single vote for the Council."
+      ],
+      [
+        "private-council/repair",
+        "A Raid suspends the Physic Row vote until service is restored, even when the support remains on the books."
+      ]
+    ],
+    "blocks": [
+      [
+        "Start at the workshop",
+        "A lease starts at one support. Choose Canvass +1 to review the price, one shift and support before the bell. Press B to cancel or choose Sign. Watch for Sleeper may wake at the bell. Spend 1 leverage adds up to two support for one quarter."
+      ],
+      [
+        "Watch what takes support",
+        "A rival can remove support at the same bell. Open Guard on The Four Votes to see the total and reach the ward’s Terms. Read Union and Family under Vote guard. The Pit Union adds one in every ward when allied at 65 or higher. Use Read Pit Union terms to check it."
+      ],
+      [
+        "Strengthen the line",
+        "Your presence adds three Guard. Away, a living city regent supplies their authority. A House Envoy adds one, or two at Captain. Two blocks add one and a working Bell watch adds two. Heat of four or more gives rival intrigue one extra point of severity."
+      ],
+      [
+        "Restore and verify",
+        "If a ward is raided, use Service & patrols to review the repair. At zero support, rents and services halt. Recover support with leverage or canvass when the ward is open. Keep the Marquis’s debt covered when due. A missed payment can take every support point from your strongest ward."
+      ]
+    ],
+    "tip": "Open at 2/5 needs support. Raid at 3/5 needs repair. Both can cost a vote. Check the live register again after any bell.",
+    "sources": [
+      "mine/campaign/borough.c:10",
+      "mine/campaign/borough.c:169",
+      "mine/campaign/council.c:19",
+      "mine/campaign/council.c:58",
+      "mine/campaign/hours/standing.c:146",
+      "mine/campaign/trade.c:347"
+    ],
+    "route": "City Council > Compare ward support"
+  },
+  {
+    "id": "region-election",
+    "title": "Stand for Lord Provost",
+    "deck": "Read the live vote register and the filed mine reports before committing the House to an election.",
+    "pictures": [
+      [
+        "public-council/council",
+        "This played House has two mines and three votes but needs a $36 surety against its filed pit conditions."
+      ],
+      [
+        "bell-rolls/council",
+        "The same ward majority can arrive at a different bond. Verify the posted figure against House cash."
+      ]
+    ],
+    "blocks": [
+      [
+        "Meet the four conditions",
+        "Stand in Saint Orra. Check for two mine leases, three live votes from open leased wards, and one Seal. Keep enough House cash for Surety by post. Open Compare ward support when a vote is missing. The courts and workshops are available before election."
+      ],
+      [
+        "Understand the surety",
+        "The bond covers each missing working mine among the two required. An open condition in a pit’s latest filed report is what counts. Two such reports give $0 due. With neutral Bank standing, no privilege and no Banking ranks, one missing costs $18 and two cost $36."
+      ],
+      [
+        "Improve the actual quote",
+        "Visit or wait for a fresh statement after restoring a mine, then compare. A Bank civic privilege lowers the base to $12. Bank standing adjusts $3 either way and Banking saves $1 per rank. An unused Dead Stamp may reduce the total. Check the final quote after each change."
+      ],
+      [
+        "Sign with reserves",
+        "Choose Stand for Lord Provost when you meet the conditions. Read the unsigned paper. Signing takes one quarter and leaves the Seal in stock. If the Sleeper is dormant, the election starts the crisis. Check the summit provisions and allow time to obtain any missing goods."
+      ]
+    ],
+    "tip": "Save in town before election if you want to compare strategies from the same position with the Seal and votes intact.",
+    "sources": [
+      "mine/campaign/borough.c:101",
+      "mine/campaign/sleeper.c:57",
+      "mine/campaign/hours/relics.c:89",
+      "mine/campaign/hours/finance.inc:178",
+      "acceptance/undertaking-hours/flow/council/README.md"
+    ],
+    "route": "Deed > City Council > Stand for Lord Provost"
+  }
+]

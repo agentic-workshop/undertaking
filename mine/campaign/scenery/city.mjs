@@ -8,6 +8,7 @@ import {brass} from '../../house/art/ink.mjs';
 import {bgr} from '../mine/press.mjs';
 
 const out=process.argv[2] || 'build/campaign';
+const hours=process.argv.includes('--hours');
 mkdirSync(out,{recursive:true});
 const palette=[
   brass,
@@ -278,6 +279,53 @@ function water(a,mask,n) {
   }
 }
 for(const [i,mask] of [N|S,E|W,N|E,E|S,S|W,W|N].entries())lot('CANAL'+i,'5555',a=>water(a,mask,i));
+
+// The Well and Station stand on the inner bends beside the Exchange.
+// Keep the original canal pixels at the perimeter to meet its alleys.
+const shore=[];
+if (hours) {
+  const well=[
+    '    .333.   ',
+    '   .33222.  ',
+    '  .33332221.',
+    '  .11111111.',
+    '    .3..2.  ',
+    '    .3.12.  ',
+    '    .3.12.  ',
+    '   .232223. ',
+    '  .23333322.',
+    '  .33.22.32.',
+    '  .32211232.',
+    '  .33222222.',
+    '  .23132322.',
+    '   .122221. ',
+  ];
+  const terminal=[
+    '     .32.     ',
+    '    .3221.    ',
+    '    .3331.    ',
+    '    .3131.    ',
+    '   ..2221..   ',
+    ' .22222222221.',
+    '.333333333333.',
+    '.1.31.31.31.1.',
+    '.1.21.21.21.1.',
+    '.1.32.12.32.1.',
+    '.2.32.11.32.2.',
+    '.2222.11.2222.',
+    '.33322..22333.',
+    ' .1111111111. ',
+  ];
+  for (const [name,mask,variant,x,rows] of [
+    ['WELL_E',E|S,3,2,well], ['WELL_W',S|W,4,2,well],
+    ['CENTRAL_E',N|E,2,1,terminal], ['CENTRAL_W',W|N,5,1,terminal],
+  ]) {
+    const s=sheet(16,16);
+    water(s,mask,variant);
+    s.stamp(x,1,rows);
+    shore.push({name,s,ramps:'5555'});
+  }
+}
 
 function road(a,vertical) {
   const {w,h,dot}=a;
@@ -981,6 +1029,32 @@ for(const kind of ['HELD','BASE','SERVICE','STALLED'])for(let mask=0;mask<16;mas
     if(mask===15 && kind==='HELD')d(3,3,3);
   });
 
+// A roof and ring for the Well, and a clock and platforms for the station.
+// Reuse each bend at the edge of the symbol so the river stays legible.
+if (hours) {
+  const well=[' ..33.. ', ' .3332. ', ' ..23.. ', ' .3223. ', ' .3113. ', ' .2222. '];
+  const station=['  .23.  ', '  .32.  ', ' .3333. ', ' .2121. ', ' .2121. ', ' .3333. '];
+  for (const [name,bend,rows] of [
+    ['WELL_E',3,well], ['WELL_W',4,well],
+    ['CENTRAL_E',2,station], ['CENTRAL_W',5,station],
+  ]) {
+    const under=symbols.find(s=>s.name==='BEND'+bend).s.pixels;
+    sign(name,5,a=>{
+      a.pixels.set(under);
+      a.stamp(0,1,rows);
+    });
+  }
+  const bank=['..2332..','.233332.','.111111.','.231132.',
+              '.231132.','.231132.','.233332.','........'];
+  const club=['........','..23.3..','..3333..','.322223.',
+              '.233332.','..2332..','...33...','..2332..'];
+  sign('BANK',6,...bank);
+  sign('BANK_LIT',7,...bank);
+  sign('CLUB',2,...club);
+  sign('CLUB_LIT',7,...club);
+  sign('BLANK',0,()=>{});
+}
+
 const small={
   '1':'26227','2':'61747','3':'61616','4':'55711','5':'74616',
   '6':'34752','7':'71222','8':'25252','9':'25716','0':'25552',
@@ -1031,17 +1105,33 @@ function legend(){
   for(const y of [6,96])for(const x of [6,113]){
     d(x,y,3);d(x+1,y,2);d(x-1,y,2);d(x,y-1,2);d(x,y+1,2);
   }
-  lettering(a,123,2,'ST ORRA',2);
-  b(122,9,156,9,1);d(139,9,3);
+  if (!hours) {
+    lettering(a,123,2,'ST ORRA',2);
+    b(122,9,156,9,1);d(139,9,3);
+  } else {
+    lettering(a,122,6,'ST',2);
+    lettering(a,119,14,'ORRA',3);
+  }
   for(const [row,icon,word] of [[2,'HELD15','HOUSE'],[3,'SERVICE15','SERVICE'],
       [4,'STALLED15','STALLED'],[5,'BID','BID'],[7,'WORKS','WORKS'],
       [8,'CIVIC','CIVIC'],[9,'MART','MARKET'],[10,'PRIVILEGE','PRIVILEGE'],
       [12,'CANAL','CANAL'],[13,'ROAD10','ROAD']]){
-    pin(15,row,icon);
+    const y=hours && row<6 ? row+1 : row;
+    pin(15,y,icon);
     const tight=word.length>7;
-    lettering(a,tight?128:130,row*8+1,word,3,tight);
+    lettering(a,tight?128:130,y*8+1,word,3,tight);
   }
-  for(const y of [51,91])b(122,y,156,y,1);
+  if (hours) {
+    pin(15,11,'WELL_E');
+    lettering(a,130,89,'WELL',3);
+    const icon=symbols.find(s=>s.name==='CENTRAL_E').s;
+    for (let y=1;y<7;y++)for (let x=1;x<7;x++) {
+      const pen=icon.pixels[x+y*8];
+      if (pen) d(67+x,97+y,pen);
+    }
+    lettering(a,78,98,'STATION',3);
+    b(122,55,156,55,1);
+  } else for(const y of [51,91])b(122,y,156,y,1);
   // A production key doubles as the four ward colours. The product
   // and sign remain visible even if the entire district belongs to you.
   for(const [col,ramp,word] of [[0,6,'GLASS'],[4,4,'TONIC'],[8,3,'COIL'],[11,2,'SEAL']]){
@@ -1064,7 +1154,7 @@ function pool() {
       tiles.push(...t);
     }
     const index=archive.get(key);
-    assert(index<343 && ink>=0 && ink<8);
+    assert(index<(hours?334:343) && ink>=0 && ink<8);
     return [index&255,(index>=256?8:0)|ink];
   }
   return {add,tiles};
@@ -1089,6 +1179,7 @@ function index(prefix,list,bank) {
 index('LOT',lots,large);
 index('LANE',gaps,large);
 index('CROSS',junctions,large);
+if (hours) index('SHORE',shore,large);
 index('PLAN',symbols,smallView);
 // Keep 63 free: in ward three it would alias the unsurveyed value $FF.
 assert(lots.length<=63 && objects.length<=48);

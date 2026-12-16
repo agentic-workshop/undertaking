@@ -21,6 +21,9 @@ typedef struct {
 
 uint8_t hours_rival(uint8_t faction) MINE_BANKED;
 uint8_t hours_relation_after(uint8_t faction,int8_t delta) MINE_BANKED;
+void hours_snapshot_standing(void) MINE_BANKED;
+uint8_t hours_alliance_before(uint8_t faction) MINE_BANKED;
+int8_t hours_family_guard(uint8_t ward) MINE_BANKED;
 void hours_repute_for(uint8_t faction,int8_t delta,uint8_t reason) MINE_BANKED;
 void hours_favour_quote(uint8_t faction,HoursFavour *quote) MINE_BANKED;
 void hours_audience_bell(void) MINE_BANKED;
@@ -29,7 +32,7 @@ uint8_t hours_canvass_quote(uint8_t base,uint8_t ward) MINE_BANKED;
 uint8_t hours_bank_surety(uint8_t base) MINE_BANKED;
 uint8_t hours_commission_quote(void) MINE_BANKED;
 uint8_t hours_commission_stamp(void) MINE_BANKED;
-void hours_favour_review(uint8_t code,uint8_t faction) MINE_BANKED;
+uint8_t hours_favour_review(uint8_t code,uint8_t faction) MINE_BANKED;
 void hours_favour_receipt(uint8_t faction) MINE_BANKED;
 
 #endif

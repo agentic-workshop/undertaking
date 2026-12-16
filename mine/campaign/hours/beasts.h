@@ -3,6 +3,10 @@
 
 #include "sim.h"
 
+/* Pigment alone. A stable field slot keeps the same form on both lenses
+ * and in the reader. Never ask the campaign which patron is asleep. */
+#define HOURS_CHASM(seed,slot) ((((uint8_t)(seed) >> 3) ^ (uint8_t)(slot)) & 1u)
+
 enum {
     BEAST_UP = 1, BEAST_RIGHT, BEAST_DOWN, BEAST_LEFT,
     BEAST_CART_TARGET = 240,

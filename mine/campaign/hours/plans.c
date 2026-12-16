@@ -319,7 +319,7 @@ void hours_plan_quote(uint8_t id,uint8_t mode,uint8_t budget,HoursPlanQuote *q) 
     if (id>=PITS || id!=R.active || !R.site[id].owned || !mode || mode>=HP_COUNT) return;
     if (mine_sim.debt || R.site[id].fault==STRIKE) { q->result=HPO_DEBT; return; }
     if (R.site[id].fault==FALLEN || R.site[id].fault==RUIN) { q->result=HPO_PLANT; return; }
-    if (mine_sim.cash<SHIFT_RESERVE) { q->result=HPO_RESERVE; return; }
+    if (mine_sim.cash<hours_crew_pay(id)) { q->result=HPO_RESERVE; return; }
     Survey s={0};
     s.mode=mode;
     s.floor=world_shaft_bottom();
@@ -363,7 +363,7 @@ static uint8_t execute(uint8_t id,const HoursPlanQuote *q)
     /* Supply just this order's credit to the existing mine works, then post
      * the actual House debit once. The pit's till and spending meter remain
      * unchanged, even if the original balance was at the journal's limit. */
-    mine_sim.cash=SIM_CASH_RESERVE+price;
+    mine_sim.cash=price;
     uint8_t reason=q->work==HOURS_PLAN_REPAIR ? sim_repair(q->x,q->y) :
         sim_build(q->x,q->y,q->work);
     mine_sim.cash=old_cash;

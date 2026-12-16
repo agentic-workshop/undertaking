@@ -5,9 +5,26 @@
 #include "market.h"
 #include <string.h>
 
+/* The running receipt compares with the House before the signature.
+ * Standing can also move at the bell, so it cannot be reconstructed from
+ * the verdict or audience alone. This byte never enters the journal. */
+static uint8_t opening_allies;
+
 uint8_t hours_standing(uint8_t faction) MINE_BANKED
 {
     return faction<HOURS_FACTIONS ? HRS.standing[faction] : 50u;
+}
+
+void hours_snapshot_standing(void) MINE_BANKED
+{
+    opening_allies=0;
+    for (uint8_t f=0;f<HOURS_FACTIONS;++f)
+        if (HRS.standing[f]>=HF_ALLIED_AT) opening_allies|=1u<<f;
+}
+
+uint8_t hours_alliance_before(uint8_t faction) MINE_BANKED
+{
+    return (opening_allies>>faction)&1u;
 }
 
 uint8_t hours_rival(uint8_t faction) MINE_BANKED
@@ -143,6 +160,11 @@ uint8_t hours_commission_stamp(void) MINE_BANKED
     return 0x10u<<R.deal;
 }
 
+int8_t hours_family_guard(uint8_t ward) MINE_BANKED
+{
+    return -terms(ward,2);
+}
+
 uint8_t hours_ward_guard(uint8_t ward) MINE_BANKED
 {
     if (ward>=WARDS) return 0;
@@ -154,7 +176,7 @@ uint8_t hours_ward_guard(uint8_t ward) MINE_BANKED
     uint8_t voice=hours_office(HO_VOICE);
     if (voice) guard+=1u+(HRS.leader[voice-1u].rank>=2u);
     if (hours_standing(HF_UNION)>=HF_ALLIED_AT) ++guard;
-    guard+=diplomacy()-terms(ward,2);
+    guard+=diplomacy()+hours_family_guard(ward);
     return guard>0 ? (uint8_t)guard : 0;
 }
 

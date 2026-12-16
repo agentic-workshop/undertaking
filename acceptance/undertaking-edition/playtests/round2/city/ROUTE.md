@@ -1,0 +1,32 @@
+# Controller route
+
+Played as a new strategy player with the tutorial on, a fresh ROM copy, and seed **51A7** via Select on the deed screen. Used PyBoy headless with Game Boy controller input and visible LCD frames. No save was loaded. All bundled LCD captures are native 160 × 144 PNGs.
+
+| Step | Input and expected result | Observed result |
+| --- | --- | --- |
+| 1. Start | Press A on **Enter**. Enable the tutorial with B and choose the printed seed with Select. A signs the deed. | Tutorial began **Off**, then read **On**. Quill’s opening note appeared after signing. [LCD](01-tutorial-on.png) |
+| 2. First visit | B continues the note. Choose Inez’s **Ride to Saint Orra** with A. Read Quill’s **News travels by horse** pages, then B to continue. | Page two confirmed the town wait, three lenders and post-repair unlock. First map opened on Central with four doorway cards. [LCD](02-opening-map.png) |
+| 3. Inez’s post | Wait on the map as Inez and Quill instruct. A should start the lender assignment when the report lands. | **Wait here for post** had an animated envelope. Inez’s report opened automatically during the second wait. The map was still waiting at 500 frames and the report was open by 1,450 frames. It showed **Sent T32**, **Arrived T42**, **$52 drum + $12 fitting = $64**. A opened a loan tutorial. [LCD](03-inez-report.png) |
+| 4. Bank terms | Close Quill. From Central, Right selects **Exchange Bank**. A opens Lady Vale and A on **Replace a broken lift** opens terms. Use Down for **Reconsider**, A to select and B to return to the map. | **$64 advance**, **$76 total**, **one quarter** per sale, **$52 supplier now**, **$54 till left**. The first visit temporarily interposes a two-page Quill note. Reconsider returned to Lady Vale. [Marker](04-opening-bank-marker.png), [terms](05-bank-terms.png) |
+| 5. Well terms | From Bank, Up selects **Saint’s Well**. A enters, then A on **What will it cost?** B continues after the Quill note. B twice leaves the offer and the site. | **$80 advance**, **all proceeds from 3 whole loads**, **$52 supplier now**, **$70 till left**. Quill explains that the fourth sale can pay the mine again. [Marker](06-opening-well-marker.png) |
+| 6. Club terms | From the Well, Left selects **Cinder Club**. A enters, then A on **Name your price.** B twice returns to the map. | **$88 advance**, **$128 total**, **one half** per sale, **$52 supplier now**, **$78 till left**. [Marker](07-opening-club-marker.png) |
+| 7. Finance and return | From Club, Down then Right selects Bank. A visits, A picks lift repair, A signs the reviewed note, then A chooses **Return to the mine**. | **The drum is yours** confirmed supplier paid and **$54** till. Return triggered **Fit the drum** tutorial. [LCD](08-fit-the-drum.png) |
+| 8. Fit the drum | Read both pages with three Down taps and B. A opens the lift’s menu, A reviews the default **Repair** option, A fits. | Mine cursor was already on the lift. Header showed **X 10 DEPTH 4**. Review quoted **$54 → $42** at **$12**. A completed the repair and opened **Follow the freight**. [LCD](09-review-repair.png) |
+| 9. Find the city route | After the freight note, A reopens the lift. Scroll for town and choose the visible travel option. | **House and Town** moved below the first menu screen. Down four times found it. A first opened **Your House** notes, then Inez’s house menu. Down three times selected **Visit Saint Orra**. [LCD](10-repaired-lift-menu.png) |
+| 10. Travel | A on **Visit Saint Orra**. Read **A ticket or a line** and press B to reach the journey review. A on **Set out**. | Road quote showed **1 hex**, **no fare**, **1 shift**. Arrival advanced the counter to **1**, showed the **Streets of Saint Orra** tutorial, and opened full city at **F7 Exchange**, House **$0**. [Tutorial](11-city-tutorial.png), [arrival](12-full-city-arrival.png) |
+| 11. Find Central Station | Navigate to tutorial coordinate **G7** and press A for railway actions. | Right from F7 went to **F8 Orchid Quay**. Left then Down reached **G7 Central Station**. A opened **Railway** and **Research** tabs. Railway initially showed the timetable, plot, freight and fare actions. [LCD](13-central-station.png) |
+| 12. Find railway research | Press Right to switch tabs, then A on **Logistics**. | Rank I cost **$14**. The page showed **+$2** port freight receipts, **−$1** direct Orra links, **No study required**, and **Short of cash**. [LCD](14-logistics.png) |
+| 13. Price a line | B to station, Left to Railway, Down to **Plot a rail line**, A. Read **The Reach** and B. From Saint Orra **G09**, Down and Left reaches **H08**. A reviews that destination, then read and close the petition tutorial. | H09 was an empty target. H08 **Nine Bells** immediately previewed **$13** and **A Review**. Petition showed **$13**, **1 shift**, **1 rail hex**, **0 → 1 Orra stops**, and **$0 → $1 fares per shift**. The footer before finding a valid stop showed **D-pad Plot**. [Plot](18-rail-plot.png), [petition](15-rail-estimate.png) |
+| 14. Cancel and compare | B cancels the estimate. Back out to town. Visit the other landmarks or locate them via the directory. | B returned to plot with the endpoint still selected, then to Region, then to Central’s railway tab. Fares there were still **$0 per shift**. At full-city **E7 Saint’s Well**, A opened Bell, Stag and Moth investigations. At **F7 Exchange**, A opened market actions and the directory. **A Locate** jumped directly to **J9 Bank**. [Directory](16-street-directory.png) |
+| 15. Control probes | From a second fresh boot on the first map, press B from Bank and then A. From another fresh boot after repair, press A+B on full city, then A+B again, then B. | Early B selected Central. A opened Herr Kessel, who listed the lenders and offered **Return to the mine**. Full-city A+B showed the overview, a second chord restored the close map, and B opened the path to the regional map. [Overview](17-full-city-overview.png) |
+
+## Replay
+
+From the repository root, run with a Python environment that has PyBoy and Pillow. Supply the path to the tested ROM and a separate output directory. The script creates a fresh temporary copy for each route, writes the visible LCD captures and compares the 18 packaged evidence frames when given `--verify`.
+
+```sh
+python3 -B acceptance/undertaking-edition/playtests/round2/city/replay.py \
+  /path/to/undertaking.gbc --output /path/to/replay-output --verify
+```
+
+Tested ROM SHA-256 `5f47102372f434cef137ad89f17bbe90999c9275e16c61726f6369621095d0fb`.

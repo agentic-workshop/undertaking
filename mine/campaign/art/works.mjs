@@ -645,7 +645,12 @@ function attachment(n){
   return parts;
 }
 const fittings=Array.from({length:8},(_,n)=>attachment(n));
-const sights=[focus(24,36,20,19),focus(136,36,20,19)];
+// On Hours, the shift dial occupies the last three tiles of the top
+// three rows. Move both pairs of upper corners below it, keeping the
+// lower corners level and clear of the fitted parts.
+const dial=process.argv.includes('--hours');
+const sights=[24,136].map(x=>dial?focus(x,39,20,15):focus(x,36,20,19));
+if(dial) for(const [y,x] of sights.flat()) assert(x<=136 || y>=40,'socket cursor covers the dial');
 if(proof){
   contact('fitted',shops.flatMap((art,i)=>[
     compose(art,[...sights[0],...fittings[i*2]]),compose(art,[...sights[1],...fittings[i*2],...fittings[i*2+1]])

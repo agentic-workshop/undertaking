@@ -99,6 +99,10 @@ void hours_page_security(void) MINE_BANKED
             add(y,"  "); money(y,p->cost);
         }
     }
+    if (cover.filed) hint(12,"Remote patrol use can vary.");
+    else {
+        caption(12,"Quiet ",hours_quiet(chances)); add(12," in 64");
+    }
     hint(15,"One work per pair of dangers.");
     hint(16,"Works stay with the deed.");
 }
@@ -116,6 +120,11 @@ void hours_fit_forecast(uint8_t id,uint8_t proposed,uint8_t gear) MINE_BANKED
         uint8_t y=8u+hazard;
         row(y,dangers[hazard]); add(y,"  "); num(y,before[hazard]);
         add(y," > "); num(y,after[hazard]);
+    }
+    if (cover.filed) add(4,"   Remote forecast");
+    else {
+        add(4,"   Quiet "); num(4,hours_quiet(before)); add(4," to ");
+        num(4,hours_quiet(after)); add(4," /64");
     }
 }
 

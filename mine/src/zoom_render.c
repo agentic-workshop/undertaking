@@ -601,10 +601,11 @@ static uint8_t surface_tile_role(uint8_t tile)
 }
 
 #ifdef MINE_HOURS
-static const ZoomTile *detail_plant(uint8_t tile, uint8_t attr, uint8_t sub_y, ZoomTile *pieces)
+static const ZoomTile *detail_plant(uint8_t tile, uint8_t *attr, uint8_t sub_y, ZoomTile *pieces)
 {
     const ZoomTile *art = &zoom_bg_cells[zoom_bg_roles[tile]][sub_y];
-    if (!(attr & HOURS_MACHINE_INLAY)) return art;
+    uint8_t inlay = *attr;
+    if (!(inlay & HOURS_MACHINE_INLAY)) return art;
     pieces[0] = art[0]; pieces[1] = art[1]; pieces[2] = art[2];
     hours_machine_patterns(tile, attr, sub_y, pieces);
     return pieces;
@@ -625,7 +626,7 @@ static uint8_t fill_geology_span(ZoomMapRow *row, const ZoomMapRequest *request,
         uint8_t tile = role_tile(roles, world_x, request->foxfire);
         uint8_t attrs = roles->attrs[world_x++];
         ZoomTile decorated[3];
-        const ZoomTile *art = detail_plant(tile, attrs, sub_y, decorated);
+        const ZoomTile *art = detail_plant(tile, &attrs, sub_y, decorated);
 #else
         uint8_t tile = roles->tiles[world_x];
         uint8_t attrs = roles->attrs[world_x++];
@@ -666,7 +667,7 @@ static uint8_t fill_detail_span(ZoomMapRow *row, const ZoomMapRequest *request,
         uint8_t base_attr = roles->attrs[world_x];
 #ifdef MINE_HOURS
         ZoomTile decorated[3];
-        const ZoomTile *art = detail_plant(tile, base_attr, sub_y, decorated);
+        const ZoomTile *art = detail_plant(tile, &base_attr, sub_y, decorated);
 #else
         const uint16_t *art = &zoom_bg_cells[zoom_bg_roles[tile]][sub_y];
 #endif

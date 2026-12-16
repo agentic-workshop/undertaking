@@ -6,4 +6,7 @@
 void score_title(uint8_t moved) MINE_BANKED;
 void score_opening(void) MINE_BANKED;
 void score_field(void) MINE_BANKED;
+#ifdef MINE_HOURS
+void score_shift(void) MINE_BANKED;
+#endif
 #endif

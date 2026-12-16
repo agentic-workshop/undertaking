@@ -4,6 +4,7 @@
 #include "streets.h"
 #ifdef MINE_HOURS
 #include "hours/clock.h"
+#include "hours/market.h"
 #include "hours/standing.h"
 #endif
 
@@ -23,12 +24,17 @@ static void ward(void)
         gold(8,h->fault || R.votes[w] ? faults[h->fault] : "Rents halted");
         add(8,"    "); add(8,person(h->officer));
     }
-    option(9,PG_MILL,w,"Refine   "); add(9,wares[good]); add(9,"   Held "); num(9,R.inventory[good]);
+#ifdef MINE_HOURS
+    option(9,PG_MILL,w,"Make ");
+#else
+    option(9,PG_MILL,w,"Refine   ");
+#endif
+    add(9,wares[good]); add(9,"   Held "); num(9,R.inventory[good]);
     if (h->owned) {
         if (R.votes[w]<5) {
             if (h->fault) option(10,PG_UPKEEP,id,"Repair before canvassing");
             else {
-                order(10,ACT_CANVASS,w,"Canvass +1 "); money(10,campaign_canvass_price(w));
+                timed_order(10,ACT_CANVASS,w,"Canvass +1 "); money(10,campaign_canvass_price(w));
                 add(10,"  1 shift");
                 if (street_privilege(ST_COUNCIL)) add(10," Save $4");
             }
@@ -56,6 +62,14 @@ static void mill(void)
     const Holding *h=&R.site[w+DISTRICT];
     uint8_t plates=(R.press>>(w*2u))&3u;
     art(I_SOCKET,10,wards[w]);
+#ifdef MINE_HOURS
+    if (R.where!=CITY || R.travelling) {
+        hint(12,"Make goods in Saint Orra.");
+        option(14,OP_TOWN,0,"Review ride to Saint Orra");
+        option(15,PG_RECIPES,good,"Read the recipe map");
+        return;
+    }
+#endif
     if (U.leaf) {
         status_line(11);
         if (h->owned) {
@@ -77,21 +91,32 @@ static void mill(void)
         row(11u+i,"Use 1 "); add(11u+i,wares[a]); add(11u+i,"    Held   "); num(11u+i,R.inventory[a]);
     }
     uint8_t yield=socket_output(w);
+#ifdef MINE_HOURS
+    if (R.inventory[good]==98u) yield=1;
+#endif
     gold(13,U.mark ? "Made " : "Yield "); num(13,U.mark ? U.mark : yield);
     add(13," "); add(13,wares[good]); add(13,"   Held "); num(13,R.inventory[good]);
     if (U.mark && R.act_value) { add(13,"   +"); money(13,R.act_value); }
     if (R.research<campaign_need(good)) {
 #ifdef MINE_HOURS
         option(14,PG_TECHNIQUE,good==SEAL ? HX_BINDING : HX_METALLURGY,
-            good==SEAL ? "Need Binding I" : "Need Metallurgy I");
+            good==SEAL ? "Binding I required" : "Metallurgy I required");
 #else
         option(14,PG_LAB,0,"Need College    Rank "); num(14,campaign_need(good));
 #endif
     } else if (h->fault) option(14,PG_UPKEEP,w+DISTRICT,"Restore service");
     else {
+#ifdef MINE_HOURS
+        timed_order(14,ACT_MAKE,w,U.mark ? "Make another batch" : yield==2u ? "Make 2" : "Make one");
+        if (U.mark) { add(14,"   Yield "); num(14,yield); }
+#else
         timed_order(14,ACT_MAKE,w,yield==2u ? "Make 2" : "Make one");
+#endif
         if (!h->owned) add(14,"   $4");
-        add(14,"    House "); money(14,R.cash);
+#ifdef MINE_HOURS
+        if (!U.mark)
+#endif
+        { add(14,"    House "); money(14,R.cash); }
     }
     option(15,PG_SOCKET,w,"Machine sockets    ");
     num(15,(plates&1u)+(plates>>1)); add(15,"/2");
@@ -118,17 +143,21 @@ static void council(void)
 
     uint8_t time=hours_time(ACT_STAND,0);
     uint8_t shift_ends=HRS.quarter+time>=HOURS_QUARTERS_PER_SHIFT;
+    uint8_t tally=campaign_count(city ? N_VOTES : N_KNOWN_VOTES);
     if (R.victory) {
         gold(7,"You are Lord Provost.");
-        option(8,OP_ATLAS,PEAK,"Ascend Mount Orra");
+        option(8,OP_ATLAS,PEAK,"Show Mount Orra on map");
+        option(9,PG_VOTES,0,city ? "Ward votes " : "Filed ward votes ");
+        num(9,tally); add(9,"/3");
     } else {
         uint8_t bond=campaign_surety();
-        if (city) review(7,ACT_STAND,0,"Stand for Lord Provost");
-        else option(7,OP_TOWN,0,"Visit Saint Orra to stand");
+        option(7,PG_VOTES,0,city ? "Ward votes " : "Filed ward votes ");
+        num(7,tally); add(7,"/3");
+        if (tally<3u) { add(7,"  Need "); num(7,3u-tally); add(7," more"); }
         option(8,PG_MANUAL,HI_TITLES,"[i] Mine leases "); num(8,campaign_count(N_PITS));
         add(8,"  Need 2");
-        option(9,PG_MANUAL,HI_VOTES,city ? "[i] Live votes " : "[i] Filed votes ");
-        num(9,campaign_count(city ? N_VOTES : N_KNOWN_VOTES)); add(9,"  Need 3");
+        if (city) review(9,ACT_STAND,0,"Review election");
+        else option(9,OP_TOWN,0,"Review ride to Saint Orra");
         option(10,PG_MANUAL,(uint8_t)(HI_GOOD_BASE+SEAL),"[i] " WARE_SEAL " held ");
         num(10,R.inventory[SEAL]); add(10,"  Need 1");
         option(11,PG_MANUAL,HI_SURETY,"[i] Surety by post "); money(11,bond);
@@ -143,11 +172,11 @@ static void council(void)
         else if (R.clock==1u && shift_ends && !R.victory)
             option(14,PG_MANUAL,HI_CRISIS,"[i] Signing ends last shift");
         else {
-            option(14,PG_MANUAL,HI_CRISIS,"[i] Crisis time left "); num(14,R.clock);
-            add(14,R.clock==1u ? " shift" : " shifts");
+            option(14,PG_MANUAL,HI_CRISIS,"[i] Crisis  "); num(14,R.clock);
+            add(14,R.clock==1u ? " shift left" : " shifts left");
         }
     }
-    option(16,PG_VOTES,0,"Compare ward support");
+    option(16,PG_GOAL,0,"Campaign objective");
 #else
     art(I_CROWN,5,"THE COUNCIL");
     status_line(6);
@@ -187,7 +216,7 @@ static void votes(void)
         option(15,PG_LETTERS,0,"Read dispatches");
         option(16,OP_TOWN,0,"Town map");
     } else if (U.tab) {
-        gold(2,city ? "Live guard and stewards" : "Last filed stewards");
+        gold(2,city ? "Guard and stewards" : "Last filed stewards");
         for (uint8_t i=0;i<WARDS;++i) {
             uint8_t y=3u+3u*i;
             const Holding *h=&R.site[DISTRICT+i];
@@ -195,8 +224,9 @@ static void votes(void)
             if (!h->owned) option(y+1u,PG_MANUAL,HI_LEASE,"[i] Lease available");
             else {
                 if (city) {
-                    option(y+1u,PG_MANUAL,HI_VOTE_GUARD,"[i] Guard "); num(y+1u,hours_ward_guard(i));
-                    if (R.city_data[i]) { add(y+1u,"  Frontage +"); num(y+1u,street_guard(i)); }
+                    option(y+1u,PG_FACTION,i,"Guard "); num(y+1u,hours_ward_guard(i));
+                    add(y+1u,"  Union +"); num(y+1u,hours_standing(HF_UNION)>=HF_ALLIED_AT);
+                    if (R.city_data[i]) { add(y+1u,"  Front +"); num(y+1u,street_guard(i)); }
                 } else option(y+1u,PG_MANUAL,HI_VOTE_GUARD,"[i] Check guard in town");
                 option(y+2u,PG_MANUAL,HI_POST,"[i] Steward ");
                 add(y+2u,person(city ? h->officer : h->known.officer));
@@ -205,21 +235,28 @@ static void votes(void)
         option(15,PG_MANUAL,HI_LEVERAGE,"[i] Leverage "); num(15,R.leverage);
         option(16,PG_MANUAL,HI_HEAT,"[i] Heat "); num(16,R.heat);
     } else {
-        gold(2,city ? "Live city register" : "Last filed ward reports");
+        uint8_t tally=campaign_count(city ? N_VOTES : N_KNOWN_VOTES);
+        caption(2,city ? "Ward votes " : "Filed votes ",tally);
+        add(2,"/3");
+        if (tally<3u) { add(2,"  Need "); num(2,3u-tally); }
         for (uint8_t i=0;i<WARDS;++i) {
             uint8_t y=4u+3u*i;
-            const Holding *h=&R.site[DISTRICT+i];
-            option(y,PG_SHEET,SHEET_WARD+i,wards[i]); add(y," sheet");
+            uint8_t w=U.ref && U.ref<=WARDS ? (i+U.ref-1u)%WARDS : i;
+            const Holding *h=&R.site[DISTRICT+w];
+            option(y,PG_SHEET,SHEET_WARD+w,wards[w]); add(y," sheet");
             if (h->owned) {
-                uint8_t support=city ? R.votes[i] : h->known.sway;
+                uint8_t support=city ? R.votes[w] : h->known.sway;
                 uint8_t fault=city ? h->fault : h->known.fault;
                 option(y+1u,PG_MANUAL,HI_SUPPORT,"[i] Support "); num(y+1u,support);
                 add(y+1u,"/5  ");
-                add(y+1u,fault ? faults[fault] : support>=3u ? "Vote held" : "Needs 3");
+                add(y+1u,fault ? faults[fault] : support>=3u ? "Vote held" : "Open needs 3");
             } else option(y+1u,PG_MANUAL,HI_LEASE,"[i] Lease available");
-            if (city) option(y+2u,PG_WARD,i,h->owned ? "Manage support" : "View lease terms");
+            if (city) {
+                option(y+2u,PG_WARD,w,h->owned ? "Manage " : "Lease terms   ");
+                add(y+2u,wards[w]);
+            }
         }
-        if (!city) option(16,OP_TOWN,0,"Visit Saint Orra");
+        if (!city) option(16,OP_TOWN,0,"Review ride to Saint Orra");
     }
 #else
     headline(0,"THE FOUR VOTES");
@@ -332,7 +369,12 @@ static void market(void)
         uint8_t y=7u+i;
         option(y,PG_GOOD,i,wares[i]);
         add(y,"    ");
+#ifdef MINE_HOURS
+        if (R.supply[i]) { add(y,"Ask "); money(y,hours_market_ask(i)); }
+        else add(y,"Sold out");
+#else
         if (R.supply[i]) money(y,R.price[i]); else add(y,"Sold");
+#endif
         add(y,"    Held "); num(y,R.inventory[i]);
     }
     option(14,PG_DEMAND,0,"Commission    "); add(14,wares[GLASS+R.deal]);

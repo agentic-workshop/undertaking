@@ -26,7 +26,11 @@ static void returned(uint8_t good,uint8_t buy)
         break;
     case SHORT_CASH:
         gold(10,"The House is short.");
+#ifdef MINE_HOURS
+        hint(12,"Review quay work for cash.");
+#else
         hint(12,"Work the quay for $9.");
+#endif
         break;
     case FULL:
         if (buy) {
@@ -49,9 +53,8 @@ static void returned(uint8_t good,uint8_t buy)
     footer("B  Back to the counter");
 }
 
-/* Price, heat and frontage can only change on another order. The quote
- * cannot open the desk or advance time. Derive the before/after values
- * from one side of the settled trade without touching the actual stock. */
+/* Retain the agreed price and immediate balances on an Hours receipt.
+ * The live balances can also include settlements at the shift bell. */
 static void ticket(void)
 {
     uint8_t i=U.ref, n=U.mark&127u, signed_lot=U.mark&RECEIPT;
@@ -111,8 +114,8 @@ static void ticket(void)
     add(6,"   Last   "); money(6,last);
     if (signed_lot) hint(13,"Purse at signature.");
     else if (HRS.quarter+HOURS_LOT_QUARTERS>=HOURS_QUARTERS_PER_SHIFT)
-        gold(13,R.crisis && R.clock<=1u ? "1/4 ends the last shift!" : "1/4 closes this shift.");
-    else { hint(13,"Time   1/4     Used   "); num(13,HRS.quarter); add(13,"/4"); }
+        gold(13,R.crisis && R.clock<=1u ? "Signing ends the last shift." : "Signing rings the shift bell.");
+    else { hint(13,"Time  1/4 shift   Used "); num(13,HRS.quarter); add(13,"/4"); }
 #else
 #ifdef MINE_TRIAL
     if (depth) {
@@ -132,7 +135,16 @@ static void ticket(void)
 #endif
     if (signed_lot) {
         gold(8,"Units traded    "); num(8,n);
+#ifdef MINE_HOURS
+        gold(14,"House now    "); money(14,R.cash);
+        if (R.inventory[i]!=next) caption(15,"Held now    ",R.inventory[i]);
+        if (R.cash!=after) {
+            hint(16,R.cash>after ? "Bell change    +" : "Bell change    -");
+            money(16,R.cash>after ? R.cash-after : after-R.cash);
+        }
+#else
         hint(14,"Entered in the ledger.");
+#endif
         footer("B  Back to the counter");
     } else {
         gold(8,"Quantity    < "); num(8,n); add(8," >    of ");
@@ -159,16 +171,32 @@ void page_exchange(void) MINE_BANKED
         "Needed to stand at Council."
     };
     hint(7,use[i]);
+#ifdef MINE_HOURS
+    if (U.has_bill) {
+        gold(7,"Quay +$9   House "); money(7,R.cash);
+    }
+#endif
     caption(8,"For sale   ",R.supply[i]); add(8,"    Held   "); num(8,R.inventory[i]);
 #ifdef MINE_HOURS
-    hint(9,"A to review a quantity.");
-    order(10,ACT_BUY_GOOD,i,"First to buy   "); money(10,hours_market_ask(i));
-    order(11,ACT_SELL_GOOD,i,"First to sell   "); money(11,campaign_offer(i));
-    if (i>=RAW) { option(12,PG_MILL,i-GLASS,"Refine in "); add(12,wards[i-GLASS]); }
-    order(13,ACT_WORK,0,"Work the quay   +$9");
-    option(14,PG_HOURS_MARKET,i,"Prices and forecast");
-    option(15,PG_RECIPES,i,"Recipe map");
-    option(16,PG_MANUAL,HI_GOOD_BASE+i,"[i] About "); add(16,wares[i]);
+    if (R.where!=CITY || R.travelling) {
+        hint(10,"Trade at Saint Orra.");
+        option(11,OP_TOWN,0,"Review ride to Saint Orra");
+        option(13,PG_RECIPES,i,"Recipe map");
+    } else {
+        order(9,ACT_BUY_GOOD,i,"Buy lot. First unit "); money(9,hours_market_ask(i));
+        order(10,ACT_SELL_GOOD,i,"Sell lot. First unit "); money(10,campaign_offer(i));
+        if (i>=RAW) {
+            option(11,PG_MILL,i-GLASS,"Make "); add(11,wares[i]);
+        }
+        order(12,ACT_WORK,0,"Review quay work");
+        if (i>=RAW) {
+            option(13,PG_PORT,i-GLASS,"Compare freight for "); add(13,wares[i]);
+        }
+        if (i==GLASS) option(14,PG_MILL,COIL-GLASS,"Make Coil at Engine Hall");
+        else option(14,PG_RECIPES,i,"Recipe map");
+    }
+    option(15,PG_HOURS_MARKET,i,"Prices and forecast");
+    option(16,PG_MANUAL,HI_GOOD_BASE+i,"About "); add(16,wares[i]);
 #else
     hint(9,"Lots    Left max    Right pick");
     order(10,ACT_BUY_GOOD,i,"Buy one    "); money(10,R.price[i]);

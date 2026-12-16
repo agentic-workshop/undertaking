@@ -1,0 +1,342 @@
+{
+  "rom_sha256": "49d1a0f7c05f2cb5da0dceb700c09ce6f79b9df1a07854e83335e97f4e901b24",
+  "symbols_sha256": "f88c7eeb1449f382e8c5a2245d6ee3788c36c04975e8c13937524632a5aed517",
+  "source_save": "before-the-fungus.sav",
+  "source_save_sha256": "7dccd0abc5da0eb78b0728aef8281a9cb91145a2c5d95ef89157a957aed977f0",
+  "signed_slot": {
+    "number": 0,
+    "turn": 5,
+    "size": 2016,
+    "sha256": "6cc47e3ccca8d60acf56c94d4a46a913e67abed0c98c4b255374db5f14a0bce8",
+    "version": 7
+  },
+  "movie_sha256": "927f6f224f0b918f108b464782598d2918b3418ff991b8d70e2e102f079fe6e4",
+  "pyboy": "2.9.0",
+  "capture": {
+    "checkpoint": {
+      "shift": 5,
+      "quarter": 0,
+      "seed": "51A7",
+      "field_tick": 419,
+      "pit_cash": 157,
+      "hands": 1,
+      "assigned": 4,
+      "labour": 1,
+      "drill_hp": 12,
+      "ore_cut": 34,
+      "ore_sold": 30,
+      "wages_paid": 16
+    },
+    "initial": {
+      "tick": 442,
+      "phase": 0,
+      "response_hits": 0,
+      "drill_hp": 12,
+      "drill_phase": 1,
+      "drill_timer": 0,
+      "extracted": 36,
+      "species": 0,
+      "fungus_hp": 0,
+      "fungus_phase": 0,
+      "fungus_position": [
+        0,
+        0
+      ],
+      "fungus_target": 254,
+      "labour": 1,
+      "speech": {
+        "group": "routine_cut",
+        "words": "Cuts like chalk."
+      }
+    },
+    "final": {
+      "tick": 537,
+      "phase": 0,
+      "response_hits": 0,
+      "drill_hp": 4,
+      "drill_phase": 1,
+      "drill_timer": 3,
+      "extracted": 38,
+      "species": 0,
+      "fungus_hp": 0,
+      "fungus_phase": 0,
+      "fungus_position": [
+        8,
+        8
+      ],
+      "fungus_target": 254,
+      "labour": 1,
+      "speech": {
+        "group": "damage",
+        "words": "She won't last."
+      }
+    },
+    "field": {
+      "scale": 3,
+      "x": 96,
+      "y": 136,
+      "scx": 96,
+      "scy": 136,
+      "reticle": [
+        7,
+        8
+      ],
+      "hud": 128,
+      "panel": 0,
+      "tick": 442,
+      "generation": 2,
+      "fallback_reason": 0
+    },
+    "events": {
+      "speech_routine_cut": {
+        "frame": 0,
+        "game_frame": 768,
+        "tick": 442,
+        "first_apu_sample": 0,
+        "words": "Cuts like chalk."
+      },
+      "fungus_arrives": {
+        "frame": 132,
+        "game_frame": 900,
+        "tick": 450,
+        "first_apu_sample": 106081,
+        "extracted": 36
+      },
+      "speech_fungus": {
+        "frame": 137,
+        "game_frame": 905,
+        "tick": 450,
+        "first_apu_sample": 110100,
+        "words": "A walking cap."
+      },
+      "speech_threat_near": {
+        "frame": 242,
+        "game_frame": 1010,
+        "tick": 456,
+        "first_apu_sample": 194483,
+        "words": "I heard it."
+      },
+      "hand_aims": {
+        "frame": 259,
+        "game_frame": 1027,
+        "tick": 457,
+        "first_apu_sample": 208145,
+        "extracted": 36
+      },
+      "speech_strike": {
+        "frame": 296,
+        "game_frame": 1064,
+        "tick": 459,
+        "first_apu_sample": 237880,
+        "words": "I strike back!"
+      },
+      "speech_panic": {
+        "frame": 402,
+        "game_frame": 1170,
+        "tick": 465,
+        "first_apu_sample": 323067,
+        "words": "Out of my head!"
+      },
+      "close_sidearm_flash": {
+        "frame": 511,
+        "game_frame": 1279,
+        "tick": 471,
+        "first_apu_sample": 410665,
+        "extracted": 36
+      },
+      "drill_hit": {
+        "frame": 674,
+        "game_frame": 1442,
+        "tick": 480,
+        "first_apu_sample": 541660,
+        "extracted": 36
+      },
+      "fungus_falls": {
+        "frame": 1361,
+        "game_frame": 2129,
+        "tick": 519,
+        "first_apu_sample": 1093767,
+        "extracted": 36
+      },
+      "speech_after_fight": {
+        "frame": 1362,
+        "game_frame": 2130,
+        "tick": 519,
+        "first_apu_sample": 1094571,
+        "words": "Let me sit."
+      },
+      "hand_returns": {
+        "frame": 1378,
+        "game_frame": 2146,
+        "tick": 520,
+        "first_apu_sample": 1107429,
+        "extracted": 36
+      },
+      "drill_resumes": {
+        "frame": 1412,
+        "game_frame": 2180,
+        "tick": 522,
+        "first_apu_sample": 1134753,
+        "extracted": 36
+      },
+      "new_ore": {
+        "frame": 1617,
+        "game_frame": 2385,
+        "tick": 534,
+        "first_apu_sample": 1299502,
+        "extracted": 38
+      },
+      "speech_damage": {
+        "frame": 1621,
+        "game_frame": 2389,
+        "tick": 534,
+        "first_apu_sample": 1302716,
+        "words": "She won't last."
+      },
+      "drill_info": {
+        "frame": 1723,
+        "game_frame": 2491
+      }
+    },
+    "hits": [
+      {
+        "frame": 295,
+        "game_frame": 1063,
+        "tick": 459,
+        "first_apu_sample": 237076,
+        "fungus_hp": 5
+      },
+      {
+        "frame": 511,
+        "game_frame": 1279,
+        "tick": 471,
+        "first_apu_sample": 410665,
+        "fungus_hp": 4
+      },
+      {
+        "frame": 728,
+        "game_frame": 1496,
+        "tick": 483,
+        "first_apu_sample": 585057,
+        "fungus_hp": 3
+      },
+      {
+        "frame": 942,
+        "game_frame": 1710,
+        "tick": 495,
+        "first_apu_sample": 757038,
+        "fungus_hp": 2
+      },
+      {
+        "frame": 1152,
+        "game_frame": 1920,
+        "tick": 507,
+        "first_apu_sample": 925804,
+        "fungus_hp": 1
+      },
+      {
+        "frame": 1361,
+        "game_frame": 2129,
+        "tick": 519,
+        "first_apu_sample": 1093767,
+        "fungus_hp": 0
+      }
+    ],
+    "controller": [
+      [
+        200,
+        "a"
+      ],
+      [
+        258,
+        "a"
+      ],
+      [
+        316,
+        "down"
+      ],
+      [
+        324,
+        "down"
+      ],
+      [
+        332,
+        "a"
+      ],
+      [
+        401,
+        "left"
+      ],
+      [
+        406,
+        "left"
+      ],
+      [
+        411,
+        "left"
+      ],
+      [
+        416,
+        "down"
+      ],
+      [
+        421,
+        "down"
+      ],
+      [
+        426,
+        "down"
+      ],
+      [
+        431,
+        "down"
+      ],
+      [
+        438,
+        "a+b"
+      ],
+      [
+        2442,
+        "a"
+      ],
+      [
+        2458,
+        "down"
+      ],
+      [
+        2464,
+        "down"
+      ],
+      [
+        2469,
+        "down"
+      ],
+      [
+        2474,
+        "down"
+      ],
+      [
+        2480,
+        "a"
+      ]
+    ],
+    "first_game_frame": 768,
+    "frames": 1868,
+    "apu_sample_frames": 1501218,
+    "max_apu_clock_error_samples": 0.85009765625
+  },
+  "media": {
+    "size": [
+      960,
+      864
+    ],
+    "frame_rate": "262144/4389",
+    "video_duration_seconds": 31.275375,
+    "audio_duration_seconds": 31.275,
+    "apu_format": "stereo s8, 48000 Hz",
+    "apu_pcm_sha256": "5bf54ad1354b7b6af8ebc5cf5a65cd7ad54de5b39916ea06c0a8d3873c8ce7c9",
+    "nonzero_apu_samples": 826686,
+    "apu_peak": 15,
+    "decoded_aac_correlation": 0.999143488063029
+  }
+}

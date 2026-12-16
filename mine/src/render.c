@@ -30,6 +30,12 @@
 #include "hours/giants.h"
 #include "hours/machinery.h"
 #include "hours/stone.h"
+#include "menu/panel.h"
+#include "menu/speech.h"
+#include "menu/voices.h"
+#ifndef MINE_HOST
+#include <gb/gb.h>
+#endif
 #endif
 
 enum {
@@ -183,12 +189,25 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
         if (!world_tunnel_frontier(left_face, y)) left_face = SHAFT_X;
         if (!world_tunnel_frontier(right_face, y)) right_face = SHAFT_X;
     }
+#ifdef MINE_HOURS
+    /* Keep four running addresses. Rebuilding all four offsets per tile
+     * costs another LCD frame when the overview scrolls under the dial. */
+    uint8_t *ink = tiles;
+    uint8_t *palette = attrs;
+    for (x = 0; x < WORLD_W; ++x, phase += 13u, ++terrain, ++above, ++ink, ++palette) {
+        uint8_t pattern = (phase ^ (phase >> 3u) ^ (x >> 1u) ^ depth_pattern) & 15u;
+        uint8_t tile, attr = ART_BG_PALETTE_COUNT;
+        uint8_t cell = *terrain;
+        bool gallery = (cell & WORLD_CELL_TAG) == WORLD_CELL_FLOOR;
+        uint8_t top = *above;
+#else
     for (x = 0; x < WORLD_W; ++x, phase += 13u) {
         uint8_t pattern = (phase ^ (phase >> 3u) ^ (x >> 1u) ^ depth_pattern) & 15u;
         uint8_t tile, attr = ART_BG_PALETTE_COUNT;
         uint8_t cell = terrain[x];
         bool gallery = (cell & WORLD_CELL_TAG) == WORLD_CELL_FLOOR;
         uint8_t top = above[x];
+#endif
         bool open_above = (top & WORLD_CELL_TAG) == WORLD_CELL_FLOOR ||
                           top == WORLD_CELL_HEADROOM;
         uint8_t building;
@@ -216,8 +235,13 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
                 }
                 if (pattern & 8u) attr |= FLIP_X;
             }
+#ifdef MINE_HOURS
+            *ink = tile;
+            *palette = attr;
+#else
             tiles[x] = tile;
             attrs[x] = attr;
+#endif
             continue;
         }
         building = gallery ? world_building(x, y) : B_NONE;
@@ -262,8 +286,13 @@ static void fill_world_row(uint8_t y, uint8_t *tiles, uint8_t *attrs)
             }
             if (!open_above) attr = (attr & (FLIP_X | BG_BANK_1)) | stratum;
         }
+#ifdef MINE_HOURS
+        *ink = tile;
+        *palette = attr == ART_BG_PALETTE_COUNT ? mine_bg_default_palettes[tile] : attr;
+#else
         tiles[x] = tile;
         attrs[x] = attr == ART_BG_PALETTE_COUNT ? mine_bg_default_palettes[tile] : attr;
+#endif
     }
 #ifdef MINE_HOURS
     hours_stone_row(y, tiles, attrs);
@@ -422,23 +451,45 @@ void render_pack_text(const uint8_t *characters, uint8_t count, uint8_t *packed)
     }
 }
 
-static void upload_panel_pairs(uint8_t row, uint8_t first, uint8_t count)
+static void upload_panel_pairs(uint8_t row, uint8_t first, uint8_t count
+#ifdef MINE_HOURS
+                               , uint8_t style
+#endif
+                               )
 {
     render_pack_text(&panel_text[row][first * 2u], count, packed_text);
+#ifdef MINE_HOURS
+    if (style & UI_ROW_FOCUS) {
+        field_panel_focus_text(ART_PANEL_TEXT_FIRST + row * PANEL_TEXT_TILES + first,
+                               count, packed_text);
+        return;
+    }
+#endif
     hal_panel_text_tiles(ART_PANEL_TEXT_FIRST + row * PANEL_TEXT_TILES + first,
                          count, packed_text);
 }
 
 /* Update consecutive changed pairs, leaving inter-column padding in ROM. */
-static uint8_t update_panel_text(uint8_t row, const char *text)
+static uint8_t update_panel_text(uint8_t row, const char *text
+#ifdef MINE_HOURS
+                                 , uint8_t style
+#endif
+                                 )
 {
     uint8_t i, first = 0, count = 0, map_changed = 0;
     uint8_t *cached = panel_text[row];
+#ifdef MINE_HOURS
+    uint8_t focus_changed = (style ^ panel_styles[row]) & UI_ROW_FOCUS;
+#endif
     for (i = 0; i < PANEL_TEXT_TILES; ++i, cached += 2) {
         uint8_t left = *text ? (uint8_t)*text++ : ' ';
         uint8_t right = *text ? (uint8_t)*text++ : ' ';
         uint8_t empty = left == ' ' && right == ' ';
-        if (cached[0] != left || cached[1] != right) {
+        if (cached[0] != left || cached[1] != right
+#ifdef MINE_HOURS
+            || focus_changed
+#endif
+            ) {
             if (empty != (cached[0] == ' ' && cached[1] == ' ')) map_changed = 1;
             cached[0] = left;
             cached[1] = right;
@@ -449,11 +500,19 @@ static uint8_t update_panel_text(uint8_t row, const char *text)
             }
         }
         if (count) {
-            upload_panel_pairs(row, first, count);
+            upload_panel_pairs(row, first, count
+#ifdef MINE_HOURS
+                               , style
+#endif
+                               );
             count = 0;
         }
     }
-    if (count) upload_panel_pairs(row, first, count);
+    if (count) upload_panel_pairs(row, first, count
+#ifdef MINE_HOURS
+                                 , style
+#endif
+                                 );
     return map_changed;
 }
 
@@ -473,7 +532,11 @@ static uint8_t prepare_panel_text(uint8_t first, uint8_t count, uint8_t menu_row
         uint8_t bit = 1u << (line + 1u);
         if (prepared_lines & bit) continue;
         uint8_t style = line < menu_rows ? ui_menu_style(line) : 0;
-        if (update_panel_text(line, line < menu_rows ? ui_menu_line(line) : "") ||
+        if (update_panel_text(line, line < menu_rows ? ui_menu_line(line) : ""
+#ifdef MINE_HOURS
+                              , style
+#endif
+                              ) ||
             style != panel_styles[line]) {
             changed |= bit;
         }
@@ -483,6 +546,7 @@ static uint8_t prepare_panel_text(uint8_t first, uint8_t count, uint8_t menu_row
     return changed;
 }
 
+#ifndef MINE_HOURS
 static void frame_edge(uint8_t width, uint8_t bottom)
 {
     uint8_t attr = PANEL_ATTR | ART_P_PANEL | (bottom ? FLIP_Y : 0);
@@ -513,6 +577,7 @@ static uint8_t panel_palette(uint8_t style)
     if (style & UI_ROW_GUIDE) return ART_P_IRON;
     return ART_P_HUD;
 }
+#endif
 
 static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
 {
@@ -523,6 +588,19 @@ static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
     for (row = 0; row < panel->height; ++row, ++slot, row_bit <<= 1) {
         uint8_t width = panel->width;
         if (!(dirty_rows & row_bit)) continue;
+#ifdef MINE_HOURS
+        uint8_t style;
+        if (!row) style = FIELD_PANEL_TOP;
+        else if (row == last) style = FIELD_PANEL_BOTTOM;
+        else if (panel_phase == MINE_PANEL_OPEN) {
+            panel_line_tiles(row - 1u);
+            style = panel_styles[row - 1u];
+        } else {
+            memset(row_tiles, ART_PANEL_EMPTY, width);
+            style = 0;
+        }
+        field_panel_chrome(row_tiles, row_attrs, width, style);
+#else
         if (!row || row == last) {
             frame_edge(width, row == last);
         } else if (panel_phase == MINE_PANEL_OPEN) {
@@ -537,6 +615,7 @@ static void draw_panel(const PanelBounds *panel, uint8_t dirty_rows)
             memset(row_attrs, PANEL_ATTR | ART_P_HUD, width);
             frame_sides(width, 0);
         }
+#endif
         hal_panel_row(x & (RING_ROWS - 1u), slot & (RING_ROWS - 1u), width, row_tiles, row_attrs);
     }
 }
@@ -671,6 +750,12 @@ static void freight_sprites(const SimState *sim)
     const SimLift *lift = &sim->lift;
     uint8_t i, tile, palette;
 
+#ifdef MINE_HOURS
+    if (lift->y <= world_shaft_bottom()) {
+        uint16_t ink = hours_freight_ink(HOURS_PLANT_LIFT);
+        sprite(SHAFT_X, lift->y, (uint8_t)ink, ink >> 8u);
+    }
+#else
     tile = ART_S_LIFT_L;
     if (world_building(SHAFT_X, WORLD_SURFACE_Y) == B_ARMOURED_LIFT) {
         tile = ART_S_LIFT_ARMOURED;
@@ -679,14 +764,9 @@ static void freight_sprites(const SimState *sim)
         tile = ART_S_LIFT_CARGO;
     }
     if (lift->y <= world_shaft_bottom()) {
-#ifdef MINE_HOURS
-        palette = lift->hp ? ART_O_BRASS : ART_O_CORAL;
-        if (lift->hp && lift->load && lift->tier == HH_COAL_TIER) palette = ART_O_SOOT;
-        sprite(SHAFT_X, lift->y, tile, palette);
-#else
         sprite(SHAFT_X, lift->y, tile, lift->hp ? ART_O_BRASS : ART_O_CORAL);
-#endif
     }
+#endif
 
     for (i = 0; i < SIM_CART_COUNT; ++i) {
         const SimCart *cart = &sim->carts[i];
@@ -694,16 +774,16 @@ static void freight_sprites(const SimState *sim)
         if (cart->y >= WORLD_H) continue;
         terrain = world_terrain(cart->x, cart->y);
         if (terrain != TERRAIN_AIR && terrain != TERRAIN_SHAFT) continue;
+#ifdef MINE_HOURS
+        uint16_t ink = hours_freight_ink(HOURS_PLANT_CART + i);
+        tile = (uint8_t)ink;
+        palette = ink >> 8u;
+#else
         tile = ART_S_CART;
         if (cart->load) {
             tile = cart->tier > 1u ? ART_S_CART_LOAD_HIGH : ART_S_CART_LOAD_LOW;
         }
         palette = cart->tier > 1u ? ART_O_ICE : ART_O_BRASS;
-#ifdef MINE_HOURS
-        if (cart->load && cart->tier == HH_COAL_TIER) palette = ART_O_SOOT;
-        uint8_t building = world_building(cart->x, cart->y);
-        if (building != B_NONE && building != B_RAIL && building != B_FAST_CART)
-            palette |= BEHIND_TERRAIN;
 #endif
         sprite(cart->x, cart->y, tile, palette);
     }
@@ -947,6 +1027,10 @@ static uint8_t draw_sprites(const SimState *sim)
     for (i = sprite_count; i < previous_sprites; ++i) hal_sprite(i, 0, 0, 0, 0);
     previous_sprites = sprite_count;
     draw_atmosphere(sim);
+#ifdef MINE_HOURS
+    if (speech_shown || VOICE.line)
+        speech_draw(ui.mode == MINE_MODE_ACTIVE && !panel_phase, 0u, ui.scroll);
+#endif
     return threats;
 }
 
@@ -1020,20 +1104,25 @@ static void init_mine(uint8_t reset_hud)
     hal_load_bg(ART_BG_COUNT, mine_bg_tiles);
 #ifdef MINE_HOURS
     foxfire_phase = sim_state()->tick & 7u;
+    zoom_scene_tick = sim_state()->tick - 1u;
     hours_stone_load(foxfire_phase);
     hours_machine_load();
 #endif
     /* Detail stores its objects in bank 1 and starts its bank-1 terrain at
      * tile 160. Reuse the overview objects, panel, foxfire and cable on return. */
     if (reset_hud) {
+#ifdef MINE_HOURS
+        field_panel_load();
+#else
         hal_panel_tiles(0, ART_PANEL_FRAME_COUNT, mine_panel_tiles);
-#ifndef MINE_HOURS
         upload_foxfire(0u);
 #endif
         load_cable();
         hal_load_obj(ART_OBJ_COUNT, mine_obj_tiles);
 #ifdef MINE_HOURS
         hours_overview_actor_load();
+        speech_reset();
+        voices_resume();
 #endif
         hal_obj_palettes(ART_OBJ_PALETTE_COUNT, mine_obj_palettes);
     }
@@ -1107,16 +1196,34 @@ static void render_update(uint8_t redraw)
         return;
     }
     if (redraw) {
-#ifndef MINE_HOURS
-        uint8_t glint = (sim->tick & 7u) == 1u;
+#ifdef MINE_HOURS
+        uint8_t revision = world_render_revision();
+        uint8_t pad = mine_pad_sample;
+        uint8_t local_move = !previous && !panel_phase && !restarted && !camera_changed &&
+                             pad && pad < UI_A;
+        /* Direction input in an unchanged viewport only moves the reticle.
+         * Keep the plant overlays in VRAM and still compose objects and HUD. */
+        if (!local_move || zoom_scene_tick != sim->tick || zoom_scene_revision != revision) {
+#ifndef MINE_HOST
+            /* Publish only the reticle's X byte through the ordinary OAM DMA.
+             * The same row retains its sprite budget during the terrain draw. */
+            if (local_move && !speech_shown && !mine_view_pending &&
+                shadow_OAM[0].y == (uint8_t)((ui.y - ui.scroll + 2u) * TILE_PIXELS))
+                shadow_OAM[0].x = (ui.x + 1u) * TILE_PIXELS;
 #endif
+            prepare_landscape(sim, restarted);
+            draw_world(prior_panel);
+            hours_stone_animate(foxfire_phase, sim->tick & 7u);
+            foxfire_phase = sim->tick & 7u;
+            zoom_scene_tick = sim->tick;
+            zoom_scene_revision = revision;
+        }
+        prepared_lines = 0;
+#else
+        uint8_t glint = (sim->tick & 7u) == 1u;
         prepared_lines = 0;
         prepare_landscape(sim, restarted);
         draw_world(prior_panel);
-#ifdef MINE_HOURS
-        hours_stone_animate(foxfire_phase, sim->tick & 7u);
-        foxfire_phase = sim->tick & 7u;
-#else
         if (ui.scroll + UI_VIEW_ROWS > WORLD_LAST_LEVEL_Y + 1u - WORLD_SHALLOW_OFFSET &&
             glint != foxfire_phase) {
             upload_foxfire(glint);
@@ -1277,6 +1384,11 @@ static void render_detail(void)
         zoom_sprites_present();
         if (panel.height) zoom_sprites_reframe(&panel, 0, 0);
     }
+#ifdef MINE_HOURS
+    if (speech_shown || VOICE.line)
+        speech_draw(ui.mode == MINE_MODE_ACTIVE && !panel_phase ? FIELD_DETAIL : 0u,
+                    zoom_origin_x, zoom_origin_y);
+#endif
     zoom_site_x = ui.x;
     zoom_site_y = ui.y;
     hud_draw(sim, ui.y, zoom_threats);
@@ -1293,6 +1405,10 @@ uint8_t render_zoom_failure(void) MINE_BANKED
 
 static void render_field(void)
 {
+#ifdef MINE_HOURS
+    voices_tick(ui.mode == MINE_MODE_ACTIVE && ui.interaction == MINE_INTERACTION_FIELD &&
+                !mine_zoom_switching);
+#endif
     if (mine_zoom_request.scale == FIELD_DETAIL) {
         render_detail();
         return;
@@ -1381,8 +1497,8 @@ void house_resume_view(void) MINE_BANKED
     hal_vsync();
     hal_show_objects(0u);
     hal_panel_tiles(ART_PANEL_EMPTY,1u,mine_panel_tiles+ART_PANEL_EMPTY*16u);
-    hal_window_row(0u,0u,20u,row,pane);
-    hal_window_row(0u,1u,20u,row,pane);
+    hal_window_row(0u,HAL_PIT_HUD_MAP_ROW,20u,row,pane);
+    hal_window_row(0u,HAL_PIT_HUD_MAP_ROW+1u,20u,row,pane);
     hal_zoom_prepare_transition();
     hal_zoom_transition();
     hal_vsync();
@@ -1418,6 +1534,9 @@ void render_ambient(uint8_t subframe) MINE_BANKED
             smoke_sprites(sim);
             detail_atmosphere(sim);
             zoom_sprites_present();
+#ifdef MINE_HOURS
+            if (speech_shown) speech_ambient();
+#endif
             present_detail();
         } else {
             SettlementDisc disc;

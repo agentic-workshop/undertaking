@@ -1,0 +1,1678 @@
+{
+  "rom_sha256": "b792f8cd4b3dbd662dd3694af072310514d90570a0a627da962fa6daadd95de5",
+  "routes": {
+    "canvass": {
+      "result": {
+        "before": [
+          [
+            49,
+            125,
+            94,
+            0,
+            0,
+            565,
+            690
+          ],
+          [
+            2,
+            3,
+            3,
+            0
+          ],
+          0
+        ],
+        "after_cancel": [
+          [
+            49,
+            125,
+            94,
+            0,
+            0,
+            565,
+            690
+          ],
+          [
+            2,
+            3,
+            3,
+            0
+          ],
+          0
+        ],
+        "after_sign": [
+          [
+            50,
+            120,
+            95,
+            1,
+            28,
+            579,
+            699
+          ],
+          [
+            3,
+            3,
+            3,
+            0
+          ],
+          0
+        ]
+      },
+      "trace": {
+        "frames": 567,
+        "min_sp": "0xdf63",
+        "sampled_stack_margin": 739,
+        "sampled_sprites": 17,
+        "sampled_sprites_per_line": 6,
+        "pages": [
+          "CONFIRM",
+          "RESUME",
+          "TOWN",
+          "WARD",
+          "WOKE"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            348,
+            "left"
+          ],
+          [
+            362,
+            "left"
+          ],
+          [
+            376,
+            "left"
+          ],
+          [
+            390,
+            "up"
+          ],
+          [
+            404,
+            "up"
+          ],
+          [
+            418,
+            "up"
+          ],
+          [
+            432,
+            "a"
+          ],
+          [
+            458,
+            "down"
+          ],
+          [
+            467,
+            "a"
+          ],
+          [
+            492,
+            "b"
+          ],
+          [
+            517,
+            "a"
+          ],
+          [
+            543,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "bca2d654825d86442d6961b4dafaba4c81e70aa0edd89f97f51bf94afecc299f",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 348,
+            "sha256": "c750be0fd5f7c4214366b20a0b73108631b070e081db8b3947c4aeeb822b5b37",
+            "page": "TOWN",
+            "seed": "51A7",
+            "turn": 49,
+            "cash": 125,
+            "where": 5,
+            "tick": 43,
+            "sold": 37,
+            "due": 91
+          },
+          "canvass-quote": {
+            "frame": 492,
+            "sha256": "1957a265a3ede02113a3481a457cf77f75135b20bb1e0487eebe29b9a2d295a9",
+            "page": "CONFIRM",
+            "seed": "51A7",
+            "turn": 49,
+            "cash": 125,
+            "where": 5,
+            "tick": 43,
+            "sold": 37,
+            "due": 91
+          },
+          "canvass-wake": {
+            "frame": 567,
+            "sha256": "2ebff782ca2359461743e3f8d5b54b326134b127d795ffb0d993da103ba81490",
+            "page": "WOKE",
+            "seed": "51A7",
+            "turn": 50,
+            "cash": 120,
+            "where": 5,
+            "tick": 43,
+            "sold": 37,
+            "due": 91
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 7,
+            "median": 26,
+            "worst": 79
+          },
+          "cursor": {
+            "count": 7,
+            "median": 14,
+            "worst": 14
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 49,
+            "size": 2695,
+            "sha256": "588dedde2741ca88ba52422e7e24e9d5a50a49e90be9f6cc5192e244d1736af3",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 28,
+            "size": 2695,
+            "sha256": "a8759c120ffd6279973ba97ecffb915047abd792a45d0233e379a8218fe87a97",
+            "version": 7
+          }
+        ]
+      }
+    },
+    "trial": {
+      "result": [
+        {
+          "trial": 1,
+          "loss": 0,
+          "resolve": 8,
+          "time": true,
+          "clock": 26
+        },
+        {
+          "trial": 2,
+          "loss": 1,
+          "resolve": 7,
+          "time": true,
+          "clock": 25
+        },
+        {
+          "trial": 3,
+          "loss": 2,
+          "resolve": 5,
+          "time": false,
+          "clock": 25
+        }
+      ],
+      "trace": {
+        "frames": 532,
+        "min_sp": "0xdf63",
+        "sampled_stack_margin": 739,
+        "sampled_sprites": 1,
+        "sampled_sprites_per_line": 1,
+        "pages": [
+          "CLASH",
+          "END",
+          "MOUNT",
+          "RESUME"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            346,
+            "a"
+          ],
+          [
+            406,
+            "a"
+          ],
+          [
+            435,
+            "down"
+          ],
+          [
+            445,
+            "down"
+          ],
+          [
+            455,
+            "up"
+          ],
+          [
+            464,
+            "up"
+          ],
+          [
+            475,
+            "a"
+          ],
+          [
+            494,
+            "a"
+          ],
+          [
+            513,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "4183ff3a23047f887f7e48bdfcc726b8ddc624bccc48eef47bac7ed996576f1b",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 346,
+            "sha256": "c6bdac321a3c16262ef04b067134609db3514b1cc95c36d9f1b56b76b4d62570",
+            "page": "MOUNT",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 118,
+            "where": 7,
+            "tick": 188,
+            "sold": 125,
+            "due": 0
+          },
+          "trial-1-defy": {
+            "frame": 455,
+            "sha256": "1cbf796980585c97af8468b6f6755519ce0e78b678469f3c368e561ecc473b94",
+            "page": "CLASH",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 118,
+            "where": 7,
+            "tick": 188,
+            "sold": 125,
+            "due": 0
+          },
+          "trial-1-tribute": {
+            "frame": 475,
+            "sha256": "bc92340394f00c1c221ac51b50a0861f0b617d3aca466f56583055badab56b30",
+            "page": "CLASH",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 118,
+            "where": 7,
+            "tick": 188,
+            "sold": 125,
+            "due": 0
+          },
+          "trial-2-tribute": {
+            "frame": 494,
+            "sha256": "df8ebdd010f475926471520c48b939760dad2563dbb5990e25ad810a10757b3a",
+            "page": "CLASH",
+            "seed": "51A7",
+            "turn": 33,
+            "cash": 127,
+            "where": 7,
+            "tick": 188,
+            "sold": 127,
+            "due": 0
+          },
+          "trial-3-tribute": {
+            "frame": 513,
+            "sha256": "c8ff6bfcce5b5ee2cdafc4d4e47dee50b026bcdc9bcfbfafd420bf596e78f020",
+            "page": "CLASH",
+            "seed": "51A7",
+            "turn": 34,
+            "cash": 141,
+            "where": 7,
+            "tick": 188,
+            "sold": 128,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 3,
+            "median": 69,
+            "worst": 77
+          },
+          "action": {
+            "count": 3,
+            "median": 19,
+            "worst": 29
+          },
+          "cursor": {
+            "count": 4,
+            "median": 10.0,
+            "worst": 11
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 32,
+            "size": 2695,
+            "sha256": "4ed68b24f1439e5560419a772a2d8d772616494368d1ede1e9d911211ebaed9a",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 31,
+            "size": 2695,
+            "sha256": "da66ebd861704eac718a2648f145cda1d594be594f5e63a5e9dfe4bab834e89a",
+            "version": 7
+          }
+        ]
+      }
+    },
+    "deadline": {
+      "result": {
+        "clock": 0,
+        "resolve": 5,
+        "ending": "DEVOURED"
+      },
+      "trace": {
+        "frames": 906,
+        "min_sp": "0xdf5a",
+        "sampled_stack_margin": 730,
+        "sampled_sprites": 1,
+        "sampled_sprites_per_line": 1,
+        "pages": [
+          "CLASH",
+          "DESK",
+          "END",
+          "MOUNT",
+          "RESUME",
+          "SHIFT"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            346,
+            "select"
+          ],
+          [
+            374,
+            "down"
+          ],
+          [
+            383,
+            "down"
+          ],
+          [
+            391,
+            "down"
+          ],
+          [
+            399,
+            "down"
+          ],
+          [
+            407,
+            "down"
+          ],
+          [
+            416,
+            "down"
+          ],
+          [
+            424,
+            "down"
+          ],
+          [
+            448,
+            "right"
+          ],
+          [
+            471,
+            "right"
+          ],
+          [
+            494,
+            "a"
+          ],
+          [
+            516,
+            "down"
+          ],
+          [
+            524,
+            "a"
+          ],
+          [
+            548,
+            "a"
+          ],
+          [
+            570,
+            "a"
+          ],
+          [
+            593,
+            "a"
+          ],
+          [
+            615,
+            "a"
+          ],
+          [
+            638,
+            "a"
+          ],
+          [
+            660,
+            "a"
+          ],
+          [
+            683,
+            "a"
+          ],
+          [
+            707,
+            "up"
+          ],
+          [
+            715,
+            "a"
+          ],
+          [
+            731,
+            "a"
+          ],
+          [
+            747,
+            "select"
+          ],
+          [
+            774,
+            "a"
+          ],
+          [
+            794,
+            "a"
+          ],
+          [
+            854,
+            "a"
+          ],
+          [
+            882,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            548,
+            "WAIT",
+            3,
+            35,
+            142
+          ],
+          [
+            570,
+            "WAIT",
+            3,
+            38,
+            166
+          ],
+          [
+            593,
+            "WAIT",
+            3,
+            41,
+            211
+          ],
+          [
+            615,
+            "WAIT",
+            3,
+            44,
+            226
+          ],
+          [
+            638,
+            "WAIT",
+            3,
+            47,
+            250
+          ],
+          [
+            660,
+            "WAIT",
+            3,
+            50,
+            262
+          ],
+          [
+            683,
+            "WAIT",
+            3,
+            53,
+            283
+          ],
+          [
+            707,
+            "WAIT",
+            3,
+            56,
+            286
+          ],
+          [
+            731,
+            "WAIT",
+            1,
+            57,
+            286
+          ],
+          [
+            747,
+            "WAIT",
+            1,
+            58,
+            286
+          ]
+        ],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "4183ff3a23047f887f7e48bdfcc726b8ddc624bccc48eef47bac7ed996576f1b",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 346,
+            "sha256": "c6bdac321a3c16262ef04b067134609db3514b1cc95c36d9f1b56b76b4d62570",
+            "page": "MOUNT",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 118,
+            "where": 7,
+            "tick": 188,
+            "sold": 125,
+            "due": 0
+          },
+          "trial-at-deadline": {
+            "frame": 882,
+            "sha256": "4e58ae780a2732b9fc1b1d3aa3566e12b84c682bd892779d093672108c46e5e8",
+            "page": "CLASH",
+            "seed": "51A7",
+            "turn": 58,
+            "cash": 286,
+            "where": 7,
+            "tick": 188,
+            "sold": 132,
+            "due": 0
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 7,
+            "median": 27,
+            "worst": 77
+          },
+          "cursor": {
+            "count": 11,
+            "median": 8,
+            "worst": 24
+          },
+          "action": {
+            "count": 11,
+            "median": 23,
+            "worst": 28
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 32,
+            "size": 2695,
+            "sha256": "4ed68b24f1439e5560419a772a2d8d772616494368d1ede1e9d911211ebaed9a",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 31,
+            "size": 2695,
+            "sha256": "da66ebd861704eac718a2648f145cda1d594be594f5e63a5e9dfe4bab834e89a",
+            "version": 7
+          }
+        ]
+      }
+    },
+    "patrol": {
+      "result": {
+        "quiet": 52,
+        "patrol_quote": 62,
+        "recall_quote": 34
+      },
+      "trace": {
+        "frames": 1144,
+        "min_sp": "0xdf44",
+        "sampled_stack_margin": 708,
+        "sampled_sprites": 1,
+        "sampled_sprites_per_line": 1,
+        "pages": [
+          "CONFIRM",
+          "DESK",
+          "MINE",
+          "POST",
+          "RESUME",
+          "RISK",
+          "UPKEEP",
+          "WORKS"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            349,
+            "a"
+          ],
+          [
+            372,
+            "down"
+          ],
+          [
+            380,
+            "down"
+          ],
+          [
+            388,
+            "a"
+          ],
+          [
+            407,
+            "a"
+          ],
+          [
+            431,
+            "select"
+          ],
+          [
+            455,
+            "a"
+          ],
+          [
+            479,
+            "down"
+          ],
+          [
+            488,
+            "a"
+          ],
+          [
+            504,
+            "a"
+          ],
+          [
+            520,
+            "a"
+          ],
+          [
+            535,
+            "a"
+          ],
+          [
+            550,
+            "a"
+          ],
+          [
+            565,
+            "a"
+          ],
+          [
+            580,
+            "a"
+          ],
+          [
+            595,
+            "a"
+          ],
+          [
+            610,
+            "a"
+          ],
+          [
+            625,
+            "a"
+          ],
+          [
+            640,
+            "a"
+          ],
+          [
+            654,
+            "a"
+          ],
+          [
+            669,
+            "a"
+          ],
+          [
+            684,
+            "a"
+          ],
+          [
+            699,
+            "a"
+          ],
+          [
+            714,
+            "a"
+          ],
+          [
+            729,
+            "select"
+          ],
+          [
+            753,
+            "a"
+          ],
+          [
+            777,
+            "down"
+          ],
+          [
+            786,
+            "down"
+          ],
+          [
+            794,
+            "down"
+          ],
+          [
+            802,
+            "a"
+          ],
+          [
+            824,
+            "right"
+          ],
+          [
+            845,
+            "down"
+          ],
+          [
+            853,
+            "down"
+          ],
+          [
+            861,
+            "down"
+          ],
+          [
+            869,
+            "a"
+          ],
+          [
+            898,
+            "right"
+          ],
+          [
+            932,
+            "down"
+          ],
+          [
+            940,
+            "down"
+          ],
+          [
+            948,
+            "down"
+          ],
+          [
+            956,
+            "down"
+          ],
+          [
+            964,
+            "down"
+          ],
+          [
+            972,
+            "down"
+          ],
+          [
+            980,
+            "down"
+          ],
+          [
+            989,
+            "a"
+          ],
+          [
+            1014,
+            "b"
+          ],
+          [
+            1049,
+            "down"
+          ],
+          [
+            1058,
+            "a"
+          ],
+          [
+            1080,
+            "down"
+          ],
+          [
+            1088,
+            "down"
+          ],
+          [
+            1096,
+            "a"
+          ],
+          [
+            1122,
+            "b"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            431,
+            "DEPOSIT",
+            1,
+            16,
+            64
+          ],
+          [
+            504,
+            "WAIT",
+            1,
+            17,
+            64
+          ],
+          [
+            520,
+            "WAIT",
+            1,
+            18,
+            66
+          ],
+          [
+            535,
+            "WAIT",
+            1,
+            19,
+            66
+          ],
+          [
+            550,
+            "WAIT",
+            1,
+            20,
+            68
+          ],
+          [
+            565,
+            "WAIT",
+            1,
+            21,
+            68
+          ],
+          [
+            580,
+            "WAIT",
+            1,
+            22,
+            70
+          ],
+          [
+            595,
+            "WAIT",
+            1,
+            23,
+            70
+          ],
+          [
+            610,
+            "WAIT",
+            1,
+            24,
+            72
+          ],
+          [
+            625,
+            "WAIT",
+            1,
+            25,
+            72
+          ],
+          [
+            640,
+            "WAIT",
+            1,
+            26,
+            74
+          ],
+          [
+            654,
+            "WAIT",
+            1,
+            27,
+            74
+          ],
+          [
+            669,
+            "WAIT",
+            1,
+            28,
+            76
+          ],
+          [
+            684,
+            "WAIT",
+            1,
+            29,
+            76
+          ],
+          [
+            699,
+            "WAIT",
+            1,
+            30,
+            78
+          ],
+          [
+            714,
+            "WAIT",
+            1,
+            31,
+            78
+          ],
+          [
+            729,
+            "WAIT",
+            1,
+            32,
+            79
+          ]
+        ],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "4b660deed0089ca77335bfc68a076c21888720e4cb90e5ab96424bb75fd3cd92",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 349,
+            "sha256": "855b8dc20ef4dc785c2e6b6c00130291f8b8d9658e868f70407602587d7ee5c6",
+            "page": "MINE",
+            "seed": "51A7",
+            "turn": 16,
+            "cash": 88,
+            "where": 1,
+            "tick": 0,
+            "sold": 17,
+            "due": 104
+          },
+          "patrol-forecast": {
+            "frame": 898,
+            "sha256": "7a5045a88c1f76b7579960294ad6ee237124c257774d407120ad1a13676f5484",
+            "page": "RISK",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 79,
+            "where": 1,
+            "tick": 0,
+            "sold": 17,
+            "due": 91
+          },
+          "patrol-quote": {
+            "frame": 1014,
+            "sha256": "9195f3d5332dff3c005a19846209b52dc5e2ae4cccdae5e9b6efdf803486e4a3",
+            "page": "CONFIRM",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 79,
+            "where": 1,
+            "tick": 0,
+            "sold": 17,
+            "due": 91
+          },
+          "recall-quote": {
+            "frame": 1122,
+            "sha256": "82c90edcb3e01ba231a193d9b9ba0ae35285864784d91fffdaa9f711747c5b0b",
+            "page": "CONFIRM",
+            "seed": "51A7",
+            "turn": 32,
+            "cash": 79,
+            "where": 1,
+            "tick": 0,
+            "sold": 17,
+            "due": 91
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 16,
+            "median": 24.0,
+            "worst": 80
+          },
+          "cursor": {
+            "count": 21,
+            "median": 8,
+            "worst": 34
+          },
+          "action": {
+            "count": 16,
+            "median": 15.0,
+            "worst": 16
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 16,
+            "size": 2696,
+            "sha256": "52c587308fc85a369c407b1175632c11737225d00963b35dc0d83c5871d005d6",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 15,
+            "size": 2696,
+            "sha256": "deda843b6a6b0694f08b590a9dfee8c22bfa53dc38ee86a2ce7ad896948a781a",
+            "version": 7
+          }
+        ]
+      }
+    },
+    "remote": {
+      "result": {
+        "where": "Saint Orra",
+        "site": "Red Abbey",
+        "shift": 17,
+        "uncertainty_shown": true
+      },
+      "trace": {
+        "frames": 1101,
+        "min_sp": "0xdf63",
+        "sampled_stack_margin": 739,
+        "sampled_sprites": 15,
+        "sampled_sprites_per_line": 6,
+        "pages": [
+          "DESK",
+          "MINE",
+          "RESUME",
+          "RIDE",
+          "RISK",
+          "SHEET",
+          "TOWN",
+          "WORLD"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            349,
+            "select"
+          ],
+          [
+            373,
+            "down"
+          ],
+          [
+            382,
+            "down"
+          ],
+          [
+            390,
+            "down"
+          ],
+          [
+            398,
+            "down"
+          ],
+          [
+            406,
+            "down"
+          ],
+          [
+            430,
+            "right"
+          ],
+          [
+            453,
+            "right"
+          ],
+          [
+            476,
+            "down"
+          ],
+          [
+            484,
+            "down"
+          ],
+          [
+            492,
+            "down"
+          ],
+          [
+            500,
+            "down"
+          ],
+          [
+            508,
+            "down"
+          ],
+          [
+            516,
+            "down"
+          ],
+          [
+            524,
+            "down"
+          ],
+          [
+            532,
+            "down"
+          ],
+          [
+            555,
+            "down"
+          ],
+          [
+            563,
+            "down"
+          ],
+          [
+            571,
+            "down"
+          ],
+          [
+            579,
+            "down"
+          ],
+          [
+            587,
+            "down"
+          ],
+          [
+            595,
+            "down"
+          ],
+          [
+            603,
+            "down"
+          ],
+          [
+            611,
+            "down"
+          ],
+          [
+            633,
+            "a"
+          ],
+          [
+            659,
+            "right"
+          ],
+          [
+            671,
+            "right"
+          ],
+          [
+            682,
+            "down"
+          ],
+          [
+            692,
+            "a"
+          ],
+          [
+            717,
+            "a"
+          ],
+          [
+            746,
+            "select"
+          ],
+          [
+            772,
+            "down"
+          ],
+          [
+            781,
+            "down"
+          ],
+          [
+            789,
+            "down"
+          ],
+          [
+            797,
+            "down"
+          ],
+          [
+            805,
+            "down"
+          ],
+          [
+            828,
+            "right"
+          ],
+          [
+            851,
+            "right"
+          ],
+          [
+            874,
+            "down"
+          ],
+          [
+            882,
+            "down"
+          ],
+          [
+            890,
+            "down"
+          ],
+          [
+            898,
+            "down"
+          ],
+          [
+            906,
+            "down"
+          ],
+          [
+            914,
+            "down"
+          ],
+          [
+            922,
+            "down"
+          ],
+          [
+            930,
+            "down"
+          ],
+          [
+            953,
+            "down"
+          ],
+          [
+            961,
+            "down"
+          ],
+          [
+            969,
+            "a"
+          ],
+          [
+            991,
+            "right"
+          ],
+          [
+            1016,
+            "right"
+          ],
+          [
+            1040,
+            "down"
+          ],
+          [
+            1048,
+            "down"
+          ],
+          [
+            1056,
+            "down"
+          ],
+          [
+            1064,
+            "down"
+          ],
+          [
+            1073,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [
+          [
+            746,
+            "TRAVEL",
+            17,
+            17,
+            88
+          ]
+        ],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "4b660deed0089ca77335bfc68a076c21888720e4cb90e5ab96424bb75fd3cd92",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 349,
+            "sha256": "855b8dc20ef4dc785c2e6b6c00130291f8b8d9658e868f70407602587d7ee5c6",
+            "page": "MINE",
+            "seed": "51A7",
+            "turn": 16,
+            "cash": 88,
+            "where": 1,
+            "tick": 0,
+            "sold": 17,
+            "due": 104
+          },
+          "remote-forecast": {
+            "frame": 1101,
+            "sha256": "25ac4fc5caaed7ff658a797998aab69f9012682ca7fb4076682d179491139450",
+            "page": "RISK",
+            "seed": "51A7",
+            "turn": 17,
+            "cash": 88,
+            "where": 5,
+            "tick": 0,
+            "sold": 17,
+            "due": 103
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 9,
+            "median": 26,
+            "worst": 80
+          },
+          "cursor": {
+            "count": 49,
+            "median": 8,
+            "worst": 25
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 16,
+            "size": 2696,
+            "sha256": "52c587308fc85a369c407b1175632c11737225d00963b35dc0d83c5871d005d6",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 15,
+            "size": 2696,
+            "sha256": "deda843b6a6b0694f08b590a9dfee8c22bfa53dc38ee86a2ce7ad896948a781a",
+            "version": 7
+          }
+        ]
+      }
+    },
+    "mill": {
+      "result": {
+        "held": 3,
+        "final": 5,
+        "shift": 21,
+        "quarter": 1
+      },
+      "trace": {
+        "frames": 747,
+        "min_sp": "0xdf63",
+        "sampled_stack_margin": 739,
+        "sampled_sprites": 16,
+        "sampled_sprites_per_line": 6,
+        "pages": [
+          "CONFIRM",
+          "DESK",
+          "GOOD",
+          "MARKET",
+          "MILL",
+          "RESUME",
+          "TOWN",
+          "WARD"
+        ],
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            269,
+            "a"
+          ],
+          [
+            348,
+            "a"
+          ],
+          [
+            377,
+            "down"
+          ],
+          [
+            385,
+            "a"
+          ],
+          [
+            408,
+            "a"
+          ],
+          [
+            428,
+            "right"
+          ],
+          [
+            441,
+            "a"
+          ],
+          [
+            455,
+            "b"
+          ],
+          [
+            475,
+            "select"
+          ],
+          [
+            501,
+            "a"
+          ],
+          [
+            523,
+            "left"
+          ],
+          [
+            537,
+            "left"
+          ],
+          [
+            551,
+            "left"
+          ],
+          [
+            565,
+            "up"
+          ],
+          [
+            579,
+            "up"
+          ],
+          [
+            593,
+            "up"
+          ],
+          [
+            607,
+            "a"
+          ],
+          [
+            632,
+            "a"
+          ],
+          [
+            655,
+            "a"
+          ],
+          [
+            677,
+            "a"
+          ],
+          [
+            700,
+            "a"
+          ],
+          [
+            721,
+            "a"
+          ]
+        ],
+        "hold_frames": 4,
+        "actions": [],
+        "captures": {
+          "ticket": {
+            "frame": 269,
+            "sha256": "c16c52b4875e7292973a9aab6e2bf373dea63881b0a62db83385cf0833c8761e",
+            "page": "RESUME",
+            "seed": "51A7",
+            "turn": 0,
+            "cash": 0,
+            "where": 0,
+            "tick": 0,
+            "sold": 0,
+            "due": 0
+          },
+          "restored": {
+            "frame": 348,
+            "sha256": "638547ef40c9b2419eb2fe55fc887cdb86e934c99a8f1ecf6a6f64445e83a0f5",
+            "page": "TOWN",
+            "seed": "51A7",
+            "turn": 20,
+            "cash": 32,
+            "where": 5,
+            "tick": 0,
+            "sold": 17,
+            "due": 100
+          },
+          "mill-make-another": {
+            "frame": 700,
+            "sha256": "dcb5ea798c70ea1833aaf3b49f4ab293dbaac5d33e03b9204db86eff726fb180",
+            "page": "MILL",
+            "seed": "51A7",
+            "turn": 20,
+            "cash": 8,
+            "where": 5,
+            "tick": 0,
+            "sold": 17,
+            "due": 100
+          }
+        },
+        "timings": {
+          "navigate": {
+            "count": 12,
+            "median": 24.0,
+            "worst": 79
+          },
+          "cursor": {
+            "count": 8,
+            "median": 14.0,
+            "worst": 14
+          },
+          "action": {
+            "count": 3,
+            "median": 20,
+            "worst": 20
+          }
+        },
+        "journal_records": [
+          {
+            "number": 0,
+            "turn": 9,
+            "size": 2696,
+            "sha256": "4d2c37ecc592d91e46a2e50e6ac65c7ca19d68a753c8f1060541cb1388865e56",
+            "version": 7
+          },
+          {
+            "number": 1,
+            "turn": 20,
+            "size": 2696,
+            "sha256": "92b894d090d54153549d839cbdca43e9451ff8f1765ddf4675d8b676174031e3",
+            "version": 7
+          }
+        ]
+      }
+    }
+  }
+}

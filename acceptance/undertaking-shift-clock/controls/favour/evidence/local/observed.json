@@ -1,0 +1,78 @@
+{
+  "rom_sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+  "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+  "observations": [
+    {
+      "event": "Glass sold locally",
+      "frame": 1301,
+      "page": "GOOD",
+      "shift": 20,
+      "quarter": 1,
+      "cash": 60,
+      "revenue": 278,
+      "costs": 218,
+      "glass": 1,
+      "shelf": 4,
+      "ask": 21,
+      "demand": 0,
+      "standing": 50,
+      "seal_spent": false,
+      "link": true
+    }
+  ],
+  "captures": {
+    "express-offer": {
+      "frame": 746,
+      "sha256": "8dbf8b4ad81682f251e28b91d4fe82477077d32aad1983d9a00903c9adcd9e8d",
+      "page": "CONFIRM",
+      "seed": "51A7",
+      "turn": 20,
+      "cash": 32,
+      "where": 5,
+      "tick": 0,
+      "sold": 17,
+      "due": 100,
+      "lines": [
+        "UNDER YOUR HAND",
+        "House $32",
+        "Send by express",
+        "For the Signal Office",
+        "To  White Stair",
+        "Load 2 Glass   Held 3",
+        "Gross $38   Fee $3",
+        "Paid to House +$35",
+        "Standing  50 to 51",
+        "Freight demand +$2",
+        "Local bid for 2  $28 in 1/4",
+        "Spends shared family stamp.",
+        "Time  1 shift    Used  0/4",
+        "Closes this shift.",
+        "Sign",
+        "A Sign  B Cancel"
+      ]
+    },
+    "local-receipt": {
+      "frame": 1301,
+      "sha256": "154eb9fcdc037a2a7851076199f1de388d4da45aed7d5fcf689a3940b4bbfff1",
+      "page": "GOOD",
+      "seed": "51A7",
+      "turn": 20,
+      "cash": 60,
+      "where": 5,
+      "tick": 0,
+      "sold": 17,
+      "due": 100,
+      "lines": [
+        "SOLD   Glass",
+        "First   $14   Last   $14",
+        "Units traded    2",
+        "House earns    $28",
+        "Held     3   >   1",
+        "Cash    $32   >   $60",
+        "Purse at signature.",
+        "House now    $60",
+        "B Close"
+      ]
+    }
+  }
+}

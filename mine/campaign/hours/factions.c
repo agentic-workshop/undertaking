@@ -1,4 +1,5 @@
 #include "type.h"
+#include "ascent.h"
 #include "standing.h"
 
 static const char *const institutions[]={"Pit Union","Exchange Bank","Cinder Club","Ash Chapel"};
@@ -69,6 +70,10 @@ static void ward_terms(uint8_t w)
         if (local) {
             option(7,PG_MANUAL,HI_VOTE_GUARD,"[i] Vote guard   "); num(7,hours_ward_guard(w));
             option(8,PG_MANUAL,HI_CANVASS,"[i] Canvass fee   "); money(8,campaign_canvass_price(w));
+            int8_t family=hours_family_guard(w);
+            caption(9,"Union +",hours_standing(HF_UNION)>=HF_ALLIED_AT);
+            add(9,family<0 ? "   Family -" : "   Family +");
+            num(9,family<0 ? -family : family);
         } else hint(7,"Read guard and fee in town.");
     } else hint(6,"Lease the ward before canvassing.");
     option(10,PG_WARD,w,"Ward and works");
@@ -92,7 +97,7 @@ static void institution_terms(uint8_t f)
     case HF_CLUB:
         option(6,PG_MANUAL,HI_COMMISSION,"[i] Commission pays   ");
         money(6,hours_commission_quote());
-        hint(8,R.loan_terms&hours_commission_stamp() ? "This book's stamp is spent." : "A friendly Club pays more.");
+        hint(8,R.loan_terms&hours_commission_stamp() ? "Family stamp spent." : "A friendly Club pays more.");
         option(10,PG_DEMAND,0,"See the commission");
         break;
     case HF_CHAPEL:
@@ -116,6 +121,8 @@ static void terms_page(uint8_t f)
     if (q.wait) { row(14,"Reopens in "); num(14,q.wait); add(14,q.wait==1u ? " bell" : " bells"); }
     else if (q.result==BAD_SITE)
         option(14,OP_ATLAS,f==HF_CHAPEL ? CHAPEL : CITY,f==HF_CHAPEL ? "Find Ash Chapel" : "Find Saint Orra");
+    if (f<WARDS && R.where==CITY && !R.travelling && R.site[DISTRICT+f].owned)
+        option(15,PG_FACTION,HF_UNION,"Read Pit Union terms");
     option(16,PG_MANUAL,HI_FAVOUR,"[i] Audiences and amends");
 }
 
@@ -163,11 +170,13 @@ void hours_page_factions(void) MINE_BANKED
 static void move(uint8_t y,uint8_t before,uint8_t after)
 {
     add(y,"   "); num(y,before); add(y," to "); num(y,after);
+    if (before<HF_ALLIED_AT && after>=HF_ALLIED_AT) add(y,"  Ally gained");
+    else if (before>=HF_ALLIED_AT && after<HF_ALLIED_AT) add(y,"  Ally lost");
 }
 
-void hours_favour_review(uint8_t code,uint8_t f) MINE_BANKED
+uint8_t hours_favour_review(uint8_t code,uint8_t f) MINE_BANKED
 {
-    if (code!=ACT_FAVOUR || f>=HOURS_FACTIONS) return;
+    if (code!=ACT_FAVOUR || f>=HOURS_FACTIONS) return BAD_SITE;
     HoursFavour q;
     hours_favour_quote(f,&q);
     gold(4,faction_name(f));
@@ -178,8 +187,8 @@ void hours_favour_review(uint8_t code,uint8_t f) MINE_BANKED
         move(7,hours_standing(q.rival),q.rival_after);
     }
     if (q.leverage) row(8,"Receive 1 leverage.");
-    if (q.wait) { hint(10,"Reopens in "); num(10,q.wait); add(10,q.wait==1u ? " bell." : " bells."); }
-    else if (q.result==BAD_SITE) hint(10,f==HF_CHAPEL ? "Visit Ash Chapel first." : "Visit Saint Orra first.");
+    if (q.result==BAD_SITE) hint(10,f==HF_CHAPEL ? "Visit Ash Chapel first." : "Visit Saint Orra first.");
+    else if (q.result==NOT_READY) { hint(10,"Reopens in "); num(10,q.wait); add(10,q.wait==1u ? " bell." : " bells."); }
     else if (q.result==SHORT_CASH) hint(10,"The House purse is short.");
     else if (q.result==NEED_GOODS) hint(10,"The warehouse lacks the gift.");
     else if (q.result==FULL) hint(10,"Standing and leverage are full.");
@@ -189,6 +198,11 @@ void hours_favour_review(uint8_t code,uint8_t f) MINE_BANKED
         row(11,"Held   "); num(11,R.inventory[q.good]); add(11," "); add(11,wares[q.good]);
     }
     hint(12,"One audience every three bells.");
+    if (q.result==OKAY) hours_last_provision(13,q.good,1);
+    else if (q.result==BAD_SITE)
+        option(13,OP_ATLAS,f==HF_CHAPEL ? CHAPEL : CITY,f==HF_CHAPEL ? "Find Ash Chapel" : "Find Saint Orra");
+    else if (q.result==NEED_GOODS) option(13,PG_BAG,0,"See warehouse");
+    return q.result;
 }
 
 void hours_favour_receipt(uint8_t f) MINE_BANKED
@@ -196,9 +210,17 @@ void hours_favour_receipt(uint8_t f) MINE_BANKED
     if (f>=HOURS_FACTIONS) return;
     gold(5,faction_name(f));
     row(7,"Standing gained   "); num(7,R.act_value);
+    uint8_t allied=hours_standing(f)>=HF_ALLIED_AT;
     row(8,"Standing now   "); num(8,hours_standing(f));
+    if (allied!=hours_alliance_before(f)) add(8,allied ? "  Ally gained" : "  Ally lost");
     if (R.act_cost) { row(9,"Paid   "); money(9,R.act_cost); }
     else if (R.act_good<GOODS) { row(9,"Gave 1 "); add(9,wares[R.act_good]); }
     row(10,"Leverage held   "); num(10,R.leverage);
+    uint8_t rival=hours_rival(f);
+    allied=hours_standing(rival)>=HF_ALLIED_AT;
+    if (allied!=hours_alliance_before(rival)) {
+        row(11,faction_name(rival)); add(11,"  "); num(11,hours_standing(rival));
+        add(11,allied ? "  Ally gained" : "  Ally lost");
+    }
     option(13,PG_FACTION,f,"Read their new terms");
 }

@@ -1,3 +1,4 @@
+#include "menu/cash.h"
 /* A paid roster turns out even when its drill is idle. No new payroll
  * is signed during a full stoppage. Lack of coal never means dry rock. */
 extern uint8_t wages_owed;
@@ -102,9 +103,12 @@ static void gang(uint8_t id)
     h->units=units;
     R.extracted=campaign_total(R.extracted,units);
     if (note<gross && h->cargo<97u) h->cargo+=1u+(units>=4u);
-    if (till>SHIFT_RESERVE) {
+    /* Keep a full payroll for this crew plus the first yellow dollar.
+     * The active crew can have a different headcount. */
+    uint32_t spare=pit_surplus(till,(uint16_t)HRS.crew[id].hands*HOURS_CREW_RATE);
+    if (spare) {
         uint16_t remit=65535u-h->remitted;
-        if (till-SHIFT_RESERVE<remit) remit=(uint16_t)(till-SHIFT_RESERVE);
+        if (spare<remit) remit=(uint16_t)spare;
         h->remitted+=remit;
         till-=remit;
     }

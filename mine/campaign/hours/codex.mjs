@@ -9,190 +9,190 @@ const article = (key, title, aliases, icon, source, ...pages) =>
 const additions = [
   article('quarter_hours','The House clock',['Quarter shift','Read a quote'],'JOURNAL','clock',
     leaf('DESK',[
-      'Four quarters make a shift.',
-      'Cabinet shows the quarters',
-      'elapsed. Holdings, debts and',
-      'post move at the shift bell.',
+      'Each signed order shows time.',
+      'A market lot takes 1 quarter.',
+      'A workshop batch takes 2.',
       '',
-      'A lot at Exchange takes one',
-      'quarter. A hand batch takes',
-      'two. Check each order first.'
+      'Four paid quarters close a',
+      'shift. Holdings, debts and post',
+      'move at the shift bell. The',
+      'mine has its own live clock.'
     ],'command','travel_time'),
     leaf('PAPER',[
-      'A opens a quote. Look for',
-      'the purse, time and result.',
-      'A signs a valid order.',
-      'B leaves the quote unsigned.',
+      'Press A to open an order quote.',
+      'Check the cash, time and result.',
+      'Press A again to sign it.',
+      'Tap B to leave it unsigned.',
       '',
-      'Reading, inspecting a map',
-      'and backing out are free.'
+      'You can read and look at maps',
+      'without using time.'
     ],'accounts','journal')),
-  article('cabinets','House cabinet',['Desk tabs','House register'],'HOUSE','cabinet',
+  article('cabinets','Core menu',['House cabinet','House register'],'HOUSE','cabinet',
     leaf('DESK',[
-      'Select returns to Cabinet.',
-      'Use Left and Right for tabs.',
-      'Up and Down move and scroll.',
-      'A opens. B goes back.',
-      '',
-      'On the map the D-pad moves',
-      'in space. A inspects a site.',
-      'A+B folds the map.'
+      'Press Select to open Core.',
+      'Go, Staff, Work, Trade, Guide.',
+      'Left and Right switch tabs.',
+      'Up and Down move the selection.',
+      'A opens the selected row.',
+      'Tap B to go back one step.',
+      'Hold B for half a second to',
+      'return to the last mine or map.'
     ],'controls','journal'),
     leaf('PAPER',[
-      'Desk has the clock and post.',
-      'Staff has people and seats.',
-      'Works lists mines and travel.',
-      'Trade has money and goods.',
-      'Deed keeps your wider aims.',
+      'Go lists House, Holdings,',
+      'City, Region, Mine books',
+      'and the Street directory.',
       '',
-      'A on a boxed i opens a term.',
-      'B returns to that same row.'
+      'Up and Down scroll articles.',
+      'Press A on a marked word.',
+      'Tap B to return to that word',
+      'at the same reading position.'
     ],'quarter_hours','posting')),
   article('bunker','Coal bunker',['Buy sacks','Hew coal'],'FUEL','fuel',
     leaf('PIT',[
-      'Every pit has its own bunker.',
-      'Boilers draw from this stock.',
-      'The fuel gauge counts burn',
-      'time. The bunker counts sacks.',
+      'Every pit has a coal bunker.',
+      'Boilers burn 1 sack at a time.',
+      'Fuel counts the ticks left.',
+      'The bunker counts sacks.',
       '',
-      'Open Coal bunker at the pit,',
-      'or Bunker Register on Select.',
-      'Buy a lot using House cash.'
+      'At the mine, open Coal orders',
+      'on Core\'s Work tab. An order',
+      'uses House cash and 1 quarter.'
     ],'fuel','accounts'),
     leaf('CAVE',[
-      'Hew coal by hand when a rig',
-      'is connected and staffed.',
-      'A coal load adds to the stock.',
-      'Check room before mining.',
+      'A sound, connected and staffed',
+      'coal drill can work by hand.',
+      'Order it to cut and carry up',
+      'to 4 sacks into the bunker.',
       '',
-      'The Boilers patent extends',
-      'the burn. Account for fuel',
-      'before sending a shift gang.'
+      'Each Boilers rank adds 8 ticks',
+      'per sack. Check coal before',
+      'leaving the pit to the crew.'
     ],'crew','research')),
   article('geology','Difficult ground',['Aquifer','Hard rock','Cavern'],'DEPTH','geology',
     leaf('CAVE',[
-      'Inspect the face before work.',
-      'Drainage opens a wet cut.',
-      'Hard rock bars the heading.',
-      'Plan a different route.',
+      'Drainage I lets you cut wet',
+      'ground. Hard rock blocks the',
+      'heading. Choose another route.',
       '',
-      'Caverns open as you sink.',
-      'Check the floor and rail',
-      'before sending a cart.'
+      'A shaft can open a cavern as',
+      'you sink. Check the floor and',
+      'the rail before sending a cart.'
     ],'gallery','recovery'),
     leaf('CAVE',[
-      'High grades need Heavy drills.',
-      'A coal seam feeds the bunker.',
-      'Look for coloured veins and',
-      'read each seam at the reticle.',
+      'Grades 2 and 3 need a heavy',
+      'drill. A coal seam supplies',
+      'the local bunker when worked.',
       '',
-      'Deep workings face more',
-      'danger. Take a lamp and a',
-      'staffed sentry where needed.'
+      'Aim at the seam. Press A and',
+      'choose Info for grade and ore.',
+      'Check defence before extending',
+      'a deep working.'
     ],'ore_grades','hazards')),
   article('company','The company',['Hiring hall','Tactical kit','Loyalty'],'WORKER','leaders',
     leaf('DESK',[
-      'Search the hiring hall under',
-      'Staff. Choose a trade that',
-      'suits the work and compare',
-      'authority at the actual post.',
+      'In Core, open the Staff tab',
+      'and choose Hiring hall.',
+      'Compare candidates for the',
+      'post you want to fill.',
       '',
-      'Retain a leader. Then choose',
-      'one post or House office.',
-      'Hands for rigs hire elsewhere.'
+      'Hire an officer first, then',
+      'assign a post or House office.',
+      'Hire mine hands at their pit.'
     ],'crew','steward'),
     leaf('PAPER',[
-      'Work builds experience.',
-      'Review promotion and train',
-      'for the work the post needs.',
-      'Equip two skills in the kit.',
+      'An officer gains experience',
+      'at an open post that earns cash.',
+      'Promotion can open a skill.',
+      'Equip one Order and one Drill.',
       '',
-      'Loyalty and corruption affect',
-      'service. Check conduct before',
-      'leaving a busy holding.'
+      'Check loyalty and corruption',
+      'before posting an officer.',
+      'Both can change authority.'
     ],'posting','authority')),
   article('hazards','Danger forecast',['Darkness','Wilds','Politics','Crime'],'WARNING','risk',
     leaf('CAVE',[
-      'On a holding sheet open Risk.',
-      'Read Darkness and Wilds,',
-      'then Politics and Crime.',
-      'Open the boxed i for a remedy.',
+      'Open a holding and read its',
+      'hazard forecast. Each check',
+      'draws one ticket from 64.',
       '',
-      'Unheard of, Rare, Occasional,',
-      'Frequent and Constant compare',
-      'the chance of an incident.'
+      'Darkness, Wilds, Politics and',
+      'Crime share that draw. A quiet',
+      'ticket gives no incident.',
+      'Open a term for its effect.'
     ],'escalation','repairs'),
     leaf('PAPER',[
-      'Severity sets the bill and',
-      'the authority needed to act.',
-      'An officer needs both enough',
-      'authority and money.',
+      'Severity helps set the repair',
+      'bill. To pay it, a steward',
+      'needs enough authority and cash.',
       '',
-      'At severity 5 or more, act',
-      'before the post grows colder.',
-      'A far report may be old.'
+      'A severe fault can worsen',
+      'while a report is on its way.',
+      'Visit for a current reading',
+      'and restore service in person.'
     ],'authority','statements'),
     leaf('RAIL',[
-      'Review Defences & fittings.',
-      'A patrol is temporary. Works',
-      'can give lasting protection.',
-      'Check fit and hazard together.',
+      'A patrol lasts for a limited',
+      'number of checks. Defence',
+      'works stay. A holding can',
+      'have one fitting at a time.',
       '',
-      'A loading crane boosts output',
-      'and draws notice. Compare it',
-      'with lamps or locks.'
+      'A loading crane raises Crime',
+      'pressure. Check the forecast',
+      'before fitting lamps or locks.'
     ],'company','recovery')),
   article('standing','Public standing',['Guilds and patrons','Audience','Making amends'],'CITY','standing',
     leaf('DISTRICT',[
-      'Standing is goodwill with one',
-      'family or institution. It',
-      'affects terms and protection.',
-      'Ward support is counted apart.',
+      'Each faction rates your House',
+      'from 0 to 100. Its standing',
+      'can change loan terms, votes',
+      'and trade. Support is tracked',
+      'for each ward on its own.',
       '',
-      'Review a gift or audience.',
-      'The terms show what a rival',
-      'may think of your choice.'
+      'An audience quote shows the',
+      'gain and any rival loss.'
     ],'support','leverage'),
     leaf('PAPER',[
-      'If a patron turns hostile,',
-      'make amends at their door.',
-      'Rank and work can help.',
-      'Check the wait between visits.',
+      'A hostile patron first asks',
+      'you to make amends. Visit the',
+      'patron and read the terms.',
+      'Check when you may visit again.',
       '',
-      'The Chapel hears you at its',
-      'own steps. Others in town.'
+      'Meet the Chapel at Ash Chapel.',
+      'Meet the other factions in',
+      'Saint Orra.'
     ],'casework','patrons')),
   article('casework','Open a case',['Casebook','Testimony','Verdict'],'REGION','cases',
     leaf('PAPER',[
-      'Open Casebook from Cabinet.',
-      'Read the file and its lead.',
-      'It names the evidence and',
-      'where you can file it.',
+      'In House, open the Politics',
+      'tab and choose Casebook.',
+      'Read the lead and evidence.',
       '',
-      'One lead may depend on an',
-      'earlier file, patent or ally.',
-      'Read the quote before travel.'
+      'A step may need an earlier',
+      'file, a patent or standing.',
+      'Check its terms before you',
+      'travel or spend goods.'
     ],'survey','standing'),
     leaf('SHORE',[
-      'Review the accounts offered',
-      'by the witnesses. Testimony',
-      'can change the terms ahead.',
-      'A signed verdict closes a file.',
+      'Read the witnesses. Earlier',
+      'verdicts can change the cost',
+      'of a step. Sign a verdict to',
+      'close the case.',
       '',
-      'An earned heirloom goes to',
-      'the Treasury. Read its use',
-      'before you leave for Orra.'
+      'The Treasury then shows the',
+      'heirloom you earned. Open it',
+      'to read its one use.'
     ],'inheritance','ascent')),
   article('inheritance','Earned heirlooms',['Treasury','Relics','Closing account'],'TITLES','relics',
     leaf('DESK',[
-      'The Treasury keeps the relics',
-      'earned from signed verdicts.',
-      'Open a relic to see which',
-      'office or site can use it.',
+      'The Treasury holds heirlooms',
+      'from closed cases. Open one to',
+      'read where and when it works.',
       '',
-      'Check the cost and effect',
-      'before spending an heirloom.',
-      'Some can help in a crisis.'
+      'Some claims take a quarter.',
+      'Certain items apply when you',
+      'sign for election or begin a',
+      'rite. Each has one use.'
     ],'casework','resolve')),
 ];
 
@@ -219,23 +219,35 @@ export function hoursArticles(source) {
   }
 
   change('controls',0,[
-    'Title > Read Codex.',
-    'Pit > Start > Info / Codex.',
-    '',
-    'D-pad aims the reticle.',
-    'A opens local orders.',
-    'A reviews, A confirms.',
-    'B returns one step.'
-  ],['placement','cabinets']);
+    'Aim with the D-pad and press A',
+    'for orders on that square.',
+    'Staff a rig, order coal or fit',
+    'an upgrade where available.',
+    'Choose Info last to inspect.',
+    'On an order, A shows the quote',
+    'and A again signs it. B cancels.',
+    'On the mine, B opens its books.'
+  ],['placement','creatures']);
   change('controls',1,[
-    'A+B swaps 1x and 3x detail.',
-    'Release both to swap again.',
+    'Select opens Core.',
+    'Start opens the Journal.',
+    'Fit the first drum to save.',
+    'A+B switches the lens in a',
+    'working mine, city or region.',
+    'Tap B to go back one step.',
+    'Hold B for half a second to',
+    'return to the last mine or map.'
+  ],['cabinets','guided']);
+  change('drum',0,[
+    'On tick 32 the drum bursts.',
+    'Pit or town, the same clock',
+    'runs. Wages and sales stop.',
+    'A signed loan buys the drum.',
     '',
-    'Select opens the field panel.',
-    'Open Mine Status, Patent',
-    'Book, Crew or Bunker Register.',
-    'Return to Lift finds X10 D4.'
-  ],['accounts','research']);
+    'In town, compare the Bank,',
+    "the Club and Saint's Well.",
+    'A opens the marked place.'
+  ]);
   change('drum',1,[
     'The first drum has a quote.',
     'It uses the till when it broke.',
@@ -243,58 +255,63 @@ export function hoursArticles(source) {
     'sign. The fitter at the lift',
     'still needs $12 from the pit.',
     '',
-    'Back in town, press B for',
-    'Pit Station. Enter with A.',
-    'Choose Return to the mine.',
-    'At the lift pick Repair.',
-    '',
-    'After the first repair, go to',
-    'Mine Status for a later fault.'
+    'From Central Station, choose',
+    'the first action to ride home.',
+    'At the lift, press A and pick',
+    'Repair. Check the $12 and sign.'
   ],['return_house','pit_credit']);
   change('command',1,[
-    'Run one shift sends a gang.',
-    'Cargo in carts or the lift',
-    'waits for direct command.',
+    'Run shifts and paid jobs is',
+    'in Core under Work.',
+    'Ore in carts or the cage waits',
+    'for your return.',
     '',
-    'The gang needs hands, coal,',
-    'a live seam and a clear route.',
-    'Check Works for the plan',
-    'and the crew before signing.'
+    'The crew needs wages, coal,',
+    'and a staffed drill with ore.',
+    'Check the report for sales.'
   ],['crew','recovery']);
-  change('guided',1,[
-    'In the House press Start.',
-    'Find Tutorial in Options.',
-    'Resume tips or browse a',
-    'chapter at your leisure.',
+  change('guided',0,[
+    'On a fresh deed, press B to',
+    'turn Tutorial on. A signs.',
+    'With a saved House, choose',
+    'New deed with tutorial.',
     '',
-    'A + marks a note already',
-    'shown. Saving keeps those',
-    'marks and your preference.'
+    'Quill waits while you read.',
+    'Tap B to close the note.'
+  ]);
+  change('guided',1,[
+    'Browse the chapters in',
+    'Core, Guide, Tutorials.',
+    'Use Resume tips to turn on tips.',
+    '',
+    'A plus mark means you have',
+    'already read a note. Saving',
+    'keeps the marks and option.'
   ],['journal','cabinets']);
   change('crew',0,[
-    'Drills and sentries need',
-    'an assigned hand to work.',
-    'Hands draw pit wages.'
+    'Crew reads 1 at work, 0 idle.',
+    'The mine pays $4 per hand',
+    'every 96 field work ticks.'
   ],['pit_credit','bunker']);
   entries.get('crew').pages.push(leaf('PIT',[
-    'Select > Crew Register.',
-    'Hire a hand with House cash.',
-    'Post the hand to a station.',
-    'Building it leaves it vacant.',
+    'In Core, open Work, then Crew',
+    'and stations. The House pays',
+    '$3 to hire a hand. Assign them',
+    'to a drill or sentry.',
     '',
-    'Relieve before changing post.',
-    'Idle hands still draw wages.',
-    'Discharge a spare to cut cost.'
+    'Idle hands still earn wages.',
+    'Relieve a hand before you',
+    'move or discharge them.'
   ],'company','stalled_loads'));
   change('threats',0,[
-    'A lit ! means creatures',
-    'are active underground.',
-    'Read Hostiles for the count.'
+    'Threats counts live creatures.',
+    'A lit ! warns of danger below.',
+    'Read Cave creatures to inspect.'
   ],['creatures','alerts']);
   change('fuel',0,[
-    'Fuel counts the longest burn',
-    'left. Bunker counts sacks.',
-    'See Coal bunker to resupply.'
+    'Fuel shows the most burn ticks',
+    'left on any boiler. The bunker',
+    'counts sacks still in store.'
   ],['boiler','bunker']);
   change('lamp',1,[
     'On a dark gallery floor,',
@@ -316,14 +333,14 @@ export function hoursArticles(source) {
   ],['bunker','research']);
   replace('research','campaign/hours/research.c',
     leaf('LAB',[
-      'Open Patent Book from the',
-      'field panel or the Cabinet.',
-      'One purchase serves all mines.',
-      '24 studies in six branches.',
+      'The Patent Book has 24 studies.',
+      'Find it in Core under Work.',
       '',
-      'Use Left or Right for a branch.',
-      'A on a study shows its ranks,',
-      'prices and requirements.'
+      'Use Left or Right to choose',
+      'a branch. Open a study for',
+      'its effect, cost and required',
+      'rank. The House pays once for',
+      'each rank across all holdings.'
     ],'college','controls'),
     leaf('PAPER',[
       'From rank 0 to V. Advanced',
@@ -336,15 +353,25 @@ export function hoursArticles(source) {
       'gear separately at the mine.'
     ],'placement','geology'));
   change('repairs',1,[
-    'A fault in the post? Ride',
-    'there for a current account.',
-    'Restore service uses House',
-    'cash. It can pay pit arrears.',
+    'Visit the mine for a current',
+    'reading. Under Service and',
+    'patrols, Restore service uses',
+    'House cash to pay the bill.',
     '',
     'A dry seam needs fresh ore.',
     'A coal shortage needs sacks.',
     'An idle rig may need a hand.'
   ],['pit_credit','recovery']);
+  change('repairs',0,[
+    'Aim at the machine. Press A',
+    'and choose Info. If a picker',
+    'opens, pick Ground and plant.',
+    'At zero health, a machine stops.',
+    '',
+    'Tap B and choose Repair.',
+    'An ordinary repair with 6 HP',
+    'missing costs $2 + $3 = $5.'
+  ],['drum','pit_credit']);
   replace('recovery','campaign/hours/plans.c',
     {...leaf('PIT',[
       'At a spent seam, inspect',
@@ -352,7 +379,7 @@ export function hoursArticles(source) {
       'Quote a route before you dig.'
     ],'geology','repairs'),plate:'GALLERY'},
     leaf('DESK',[
-      'Cabinet > Works > Mine plan.',
+      'Open Plans and budget in Work.',
       'Choose Thrift, Yield,',
       'Protection or Fuel. Read',
       'the planned job and budget.',
@@ -362,123 +389,127 @@ export function hoursArticles(source) {
       'one job yourself.'
     ],'crew','company'),
     leaf('CAVE',[
-      'Keep $12 House and $28 pit',
-      'for a plan. Check authority,',
-      'hands, steam and coal when',
-      'a job stops. Read its reason.',
+      'The pit needs enough cash for',
+      'a shift of wages. The House',
+      'pays for work and keeps $12.',
       '',
-      'Cancel an open order to stop',
-      'spending. Finished work stays.'
+      'If work stops, check the',
+      'reason on the plan. Cancel',
+      'the plan to stop new jobs.'
     ],'house_cash','bunker'));
   change('stalled_loads',0,[
-    'Select > Mine Status.',
-    'Read Lift load and Truck load.',
+    'Open Mine Status for its loads.',
+    'If the cage is full, check for',
+    'room at the crane and truck.',
     '',
-    'Cage full? Check the crane.',
-    'An empty cage? Look below.',
-    'Check steam, fuel and the',
-    'hand assigned to the drill.',
-    'A cart waits for a load.'
+    'For an empty cage, follow a',
+    'cart. Check rail and steam,',
+    'then check the drill has ore',
+    'and an assigned hand.'
   ],['crew','bunker']);
   change('rail',1,[
-    'Haulage improves the cart',
-    'run. Rank I allows Fast cart.',
+    'At Haulage I, fit Fast cart',
+    'track on a connected rail.',
+    'The fast track doubles speed',
+    'on that stretch.',
     '',
-    'Fit one Fast cart along',
-    'a connected run. Compare',
-    'the quote and travel gain.'
+    'Each Haulage rank also adds',
+    '10% of base speed, even on',
+    'ordinary rail.'
   ],['cart','research']);
   change('lift',1,[
     'If the cage waits at the top,',
-    'look for room at the crane.',
+    'check room at the crane.',
     '',
-    'Armour rank I allows a lift',
-    'upgrade. Read the quote at',
-    'the lift. Armour can slow',
-    'wear from creature strikes.'
+    'Armour I unlocks the armoured',
+    'lift. Fit it at the shaft.',
+    'It shaves 1 damage from a hit',
+    'that would deal 2 or more.'
   ],['crane','research']);
   change('creatures',1,[
-    'Deeper ground can bring waves',
-    'earlier. Bigger creatures',
-    'can cover more than one cell.',
+    'If a list opens, use Up or Down',
+    'to choose the creature. Press A',
+    'to open its card. Ground and',
+    'plant shows the site instead.',
     '',
-    'Check Hostiles in Mine Status.',
-    'Power and staff your sentries.',
-    'Use the close view to check',
-    'where the damage occurred.'
+    'The mine pauses while you read',
+    'how it attacks and what helps.',
+    'Tap B to return to the reticle.'
   ],['crew','hazards']);
   change('accounts',0,[
-    'In the pit, press Select.',
-    'Open Mine Status with A.',
+    'From the mine, tap B for the',
+    'books. Open Mine Status, then',
+    'press Right for Accounts.',
     '',
-    'Left and Right change tabs.',
-    'Compare sales, wages, coal',
-    'and the pit reserve. A on a',
-    'note opens its explanation.'
+    'Compare sales and costs.',
+    'Due adds unpaid bills and the',
+    'next field payday.'
   ],['reserve','crew']);
   change('reserve',0,[
-    'Normal builds keep $24 back.',
-    'A $44 till leaves $20 to spend.',
-    'Pit debt can bar new builds.',
-    '',
-    'Check Keep and Spend in Mine',
-    'Status. An order quotes its',
-    'purse before confirmation.'
+    'The expense line marks unpaid',
+    'mine bills plus $4 per hand',
+    'for the next field payday.',
+    'Red below the line. Amber from',
+    'the line through $5 above.',
+    'Yellow at $6 or more above.',
+    'If an order leaves a shortfall,',
+    'the game asks you to confirm.'
   ],['recovery','pit_credit']);
   change('reserve',1,[
-    'Draw surplus moves spare',
-    'pit cash into House cash.',
+    'In Mine works, Send spare cash',
+    'leaves the next field payroll',
+    'plus $6 in the mine.',
     '',
-    'Send to pit moves $24 down.',
-    'Clear arrears first if work',
-    'has stopped. Restore service',
-    'draws from the House.'
+    'Send all to House leaves $0.',
+    'Clear unpaid mine bills before',
+    'either transfer. The quote shows',
+    'what stays in the mine.'
   ],['house_cash','repairs']);
   change('pit_credit',0,[
-    'Wages and vital repairs use',
-    'the pit float, then credit.',
-    'The limit is $48 in all.',
+    'Wages and vital repairs can',
+    'use the mine cash, then credit.',
+    'Arrears can reach $48 in all.',
     '',
-    'Turret repairs need ordinary',
-    'funds. Buy coal at the bunker',
-    'with House cash.'
+    'Turret repairs use mine cash.',
+    'The House pays for coal lots.'
   ],['drum','bunker']);
   change('pit_credit',1,[
-    'A wage stoppage leaves a bill.',
-    'In command, sales and salvage',
-    'pay arrears from the pit till.',
+    'Arrears are unpaid mine bills.',
+    'Live sales and salvage can',
+    'pay those arrears in the pit.',
     '',
-    'No sale? Visit the holding.',
-    'Open Service & patrols.',
-    'Restore service pays arrears',
-    'out of House cash.'
+    'At the mine, open Service and',
+    'patrols, then Restore service.',
+    'The House can pay the bill',
+    'from its own cash.'
   ],['accounts','crew']);
   change('house_cash',0,[
-    'Select opens the Cabinet.',
-    'House cash pays for leases,',
-    'patents, coal lots and hires.',
-    'Each pit pays its own wages.',
+    'The House pays for leases,',
+    'patents, hiring and coal orders.',
+    'The mine pays wages and field',
+    'orders from its own till.',
     '',
-    'Draw surplus in Mine works',
-    'sends all above $24 to the',
-    'House. Clear arrears first.'
+    'With 1 hand, $52 and no debt,',
+    'Send spare cash sends $42 to',
+    'the House and leaves $10.'
   ],['till','quarter_hours']);
   change('house_cash',1,[
-    'Send to pit puts $24 of',
-    'House cash in the local till.',
+    'In Mine works, House to mine',
+    'moves $24 to the mine till.',
     '',
-    'Short? Open Run the works.',
+    'Short? Open paid jobs in Work.',
     'One shift pays $9 at the quay',
     'or $6 with a gang elsewhere.'
   ],['recovery','city_credit']);
   change('dividends',1,[
-    'Check the wage bill and coal.',
-    'Allow for the opening note',
-    'and the operating reserve.',
+    'The crew needs wages and fuel',
+    'before it can sell ore. At the',
+    'first pit, allow for any share',
+    'owed under the opening note.',
     '',
     'No sale? Check arrears, fuel,',
-    'faults or a spent seam. Read',
-    'the age of the last report.'
+    'faults or a dry seam. Visit',
+    'if the last report is old.'
   ],['bunker','recovery']);
   change('statements',1,[
     'Example     Orphan Hill',
@@ -501,67 +532,67 @@ export function hoursArticles(source) {
     'post before you retain her.'
   ],['company','authority']);
   change('steward',1,[
-    'From Cabinet > Staff, open',
-    'the Company register for',
-    'already retained leaders.',
+    'Open Staff in House. Check the',
+    'officers you have hired.',
     '',
-    'In a vacant chair no one',
-    'can sign a repair bill.',
-    'Hire and appoint separately.'
+    'Hire and appoint in separate',
+    'orders. Read the current post',
+    'and how much authority the',
+    'officer has at that holding.'
   ],['posting','company']);
   change('authority',0,[
-    'Authority depends on trade,',
-    'rank, conduct and fitted skill.',
-    'Read the value at the post.',
+    'Vocation, rank, experience',
+    'and conduct affect authority.',
+    'Read the value for the post.',
     '',
-    'A pit hand staffs a machine.',
-    'A steward signs for repairs.',
-    'A House office serves the',
-    'estate across holdings.'
+    'A mine hand staffs a machine.',
+    'A steward serves a holding.',
+    'An officer in a House office',
+    'helps across the estate.'
   ],['company','posting']);
   change('authority',1,[
-    'Authority must meet severity',
-    'after protection. Read the',
-    'bill as well as the forecast.',
+    'The steward needs authority',
+    'at least as high as severity',
+    'and cash to pay for repair.',
     '',
-    'Pits pay from the local till.',
-    'Other holdings pay from',
-    'the House. Restore service',
-    'also uses House cash.'
+    'An automatic pit repair uses',
+    'mine cash. Elsewhere repairs',
+    'use House cash. So does',
+    'Restore service.'
   ],['escalation','hazards']);
   change('posting',1,[
-    'A working party still needs',
-    'hands, fuel and good plant.',
-    'A steward signs for recovery.',
+    'A pit steward can act on a',
+    'fault. The crew still needs',
+    'hands, fuel and working gear.',
     '',
-    'Workshops need a live steward',
-    'to make a standing batch.',
-    'Check authority and conduct',
-    'before signing the posting.'
+    'A workshop needs a living',
+    'steward to run standing',
+    'batches. Check their conduct',
+    'and authority before posting.'
   ],['standing_order','crew']);
   change('escalation',2,[
-    'A patrol guards the next',
-    'risk check. It helps most',
+    'A patrol gives temporary guard',
+    'at one holding. It helps most',
     'against Wilds and Crime.',
     '',
-    'A fitting or permanent works',
-    'can change the forecast.',
-    'Check the likely cause and',
-    'price before you sign.'
+    'A fitting or defence work',
+    'also changes the odds. Check',
+    'the new forecast and the fee',
+    'before you sign.'
   ],['hazards','authority']);
   change('regent',0,[
-    'Your presence in Saint Orra',
-    'helps defend ward support.',
-    'A Regent lends authority',
-    'while you are away.',
+    'In Saint Orra you add 3 guard',
+    'to a ward against rival bids.',
+    'While away, the regent adds',
+    'their authority instead.',
     '',
-    'Choose the post from Staff.',
-    'Check standing and Politics',
-    'as well as the appointment.'
+    'Choose a regent in Staff.',
+    'Check vote guard before you',
+    'leave town.'
   ],['posting','standing']);
   change('journal',2,[
-    'Options holds the tutorial',
-    'and Return to saved shift.',
+    'Loading a saved shift',
+    'takes you back to that record.',
     'Restoring gives up unsaved',
     'work once you confirm.',
     '',
@@ -599,14 +630,14 @@ export function hoursArticles(source) {
     'time for the journey.'
   ],['quarter_hours','casework']);
   change('travel_time',2,[
-    'After the drum repair, 64',
-    'ticks in command pass one',
-    'House shift. Pit menus pause.',
+    'After the drum repair, 16',
+    'live ticks fill a mine quarter.',
+    'At 64 ticks, a shift ends.',
     '',
-    'House maps and books pause.',
-    'A signed order can take a',
-    'quarter or more. Four quarters',
-    'ring the shift bell.'
+    'Signed orders use a separate',
+    'clock. Four paid quarters',
+    'close a shift. Reading the',
+    'books pauses the live mine.'
   ],['command','quarter_hours']);
   change('depot',0,[
     'Lease Iron Depot. Keep it',
@@ -678,24 +709,24 @@ export function hoursArticles(source) {
     'quarter from the House clock.'
   ],['quarter_hours','heat']);
   change('exchange',1,[
-    'A on First to buy or sell',
-    'opens a ticket at one unit.',
-    'Left and Right alter by one.',
-    'Up and Down alter by ten.',
+    'Open a buy or sell quote for',
+    'one unit. Left or Right changes',
+    'the lot by 1. Up or Down changes',
+    'it by 10.',
     '',
-    'Check first and last prices.',
-    'A signs the exact lot shown.',
-    'B backs out free.'
+    'Check the first and last price,',
+    'then the total. A signs the lot.',
+    'B leaves it unsigned.'
   ],['quarter_hours','recipe_map']);
   change('exchange',2,[
-    'Prices and forecast shows a',
-    'bidder, Council orders and',
-    'freight pressure. Look again',
-    'after the shift bell.',
+    'Read the forecast for the',
+    'bulletin, Council orders and',
+    'demand from recent freight.',
     '',
-    'A large lot moves the price.',
-    'Raw and finished goods fill',
-    'in different steps.'
+    'A sale lot fills the shelves',
+    'unit by unit. Later units can',
+    'bring less cash. A buy lot can',
+    'cost more per unit as stock falls.'
   ],['freight_orders','standing']);
   entries.get('exchange').pages.push(leaf('DOCK',[
     'The seven goods keep their',
@@ -708,9 +739,9 @@ export function hoursArticles(source) {
     'Coil and Seal.'
   ],'recipe_map','bunker'));
   change('cinder',0,[
-    'Clinker used in recipes.',
-    'Burn for Glass or a Coil.',
-    'Coal goes in the pit bunker.'
+    'Glass and Coil recipes use',
+    'Cinder. The boiler burns',
+    'coal from the mine bunker.'
   ],['glass','bunker']);
   change('coil',1,[
     'Engine Hall needs Metallurgy',
@@ -732,14 +763,14 @@ export function hoursArticles(source) {
     'each shift for $1. Store 99.'
   ]);
   change('commission',0,[
-    'At Exchange > Commission,',
-    'deliver the requested good',
-    'and collect the signed quote',
-    'and 1 leverage in one shift.',
+    'Open Commission in the city.',
+    'Deliver 1 of the named good.',
+    'The Club pays the quote and',
+    'adds 1 leverage, up to 99.',
     '',
-    'It uses the same ward stamp',
-    'as a tender. Wait for a new',
-    'book once the stamp is used.'
+    'The order takes 1 shift. It uses',
+    'the same stamp as freight.',
+    'A new book renews the stamp.'
   ],['house_tenders','quarter_hours']);
   change('recipe_map',1,[
     'One of each input per batch.',
@@ -830,24 +861,24 @@ export function hoursArticles(source) {
     'no recipe at your own bench.'
   ],['exchange','commission']);
   change('support',0,[
-    'An open ward votes for you',
-    'at 3 support. Hold up to 5.',
-    'Canvass adds 1 in a shift.',
+    'An open ward you lease gets',
+    'one vote at 3 support. It can',
+    'hold up to 5 support.',
     '',
-    'Compare the quote. Council,',
-    'standing and support all',
-    'matter. A rival can undo the',
-    'gain during that same shift.'
+    'Canvass buys 1 support in a',
+    'shift. Base fee is $10 plus $2',
+    'per point you hold. Check ward',
+    'standing and the quote first.'
   ],['standing','vote']);
   change('vote',1,[
-    'Rivals move about every six',
-    'shifts. Heat makes it worse.',
-    'Patrols and a regent help.',
-    'Your presence counts in town.',
+    'Every six shifts a rival tests',
+    'one ward with support. A bid',
+    'is 2 to 5, or 3 to 6 at Heat 4.',
     '',
-    'Street services, standing',
-    'and the Envoy can help',
-    'hold support while away.'
+    'Match the bid with vote guard',
+    'to keep the support point.',
+    'Patrols, frontage, standing',
+    'and the Envoy can help.'
   ],['standing','services']);
   change('surety',0,[
     'Council counts open pits by',
@@ -903,31 +934,32 @@ export function hoursArticles(source) {
     'standing before changing it.'
   ],['surety','standing']);
   change('clock',0,[
-    'Four quarters make a shift.',
-    'Check time before study,',
-    'travel or trade.',
+    'Check the crisis clock before',
+    'you study, trade or travel.',
     '',
-    'When the mountain wakes,',
-    'T at House cash shows',
-    'the shifts left.'
+    'The House counts paid quarters.',
+    'In live command the mine has',
+    'its own 64-tick shift clock.'
   ],['quarter_hours','chapel']);
   change('tremors',0,[
-    'Tea ripples in the cup long',
-    'after the train has gone.',
+    'Tremors rise as shifts pass.',
+    'Mining and workshop batches',
+    'can raise them faster.',
     '',
-    'Open Balance sheet in the',
-    'Cabinet counting room.',
-    'Find Tremors under Industry.'
+    'Check Tremors when planning',
+    'more work. The awakening',
+    'also needs new leases and',
+    'live Council votes.'
   ],['awakening','quarter_hours']);
   entries.get('chapel').pages[1].known=[
     'Known   Extra time',
     '',
-    'At T28 or below, an offering',
-    'buys 5 shifts. Later visits',
-    'can cost more Tonic.',
+    'At 28 shifts or fewer, an',
+    'offering buys 5 shifts plus',
+    '1 for each Chemistry rank.',
     '',
-    'Chemistry extends protection.',
-    'Your oath stays as it was.'
+    'Check the Tonic due on the',
+    'quote. An oath costs 1 Tonic.'
   ];
   change('ascent',0,[
     'Only a Lord Provost passes',
@@ -940,22 +972,32 @@ export function hoursArticles(source) {
     'before leaving Saint Orra.'
   ],['casework','election']);
   change('resolve',0,[
-    'Votes and a living Regent',
-    'lend resolve for the ascent.',
+    'A rite starts with 4 resolve.',
+    'Add your filed Council votes,',
+    'Binding rank and 1 for a living',
+    'regent. An heirloom may add more.',
     '',
-    'Binding, Warding and some',
-    'heirlooms can help. Review',
-    'the casebook before leaving.',
-    'Check the terms on arrival.'
+    'Warding can lower harm. Check',
+    'starting resolve and tolls',
+    'before you begin a rite.'
   ],['inheritance','leverage']);
   change('rail_fares',0,[
-    'Cabinet > Works > Rail and',
-    'roads opens the Rail ledger.',
-    'Compare rates to each stop.',
+    'Central Station (G7) has',
+    'the timetable and rail tools.',
     '',
     'Connect stops to Saint Orra.',
     'The first brings $1 a shift.',
-    'The fourth brings it to $2.'
+    'The fourth raises it to $2.'
+  ]);
+  change('rail_lift',0,[
+    'Plot between two stations',
+    'with a direct line. Check',
+    'the fares, the new route and',
+    'the orders you will lose.',
+    '',
+    'Lifting track takes one shift.',
+    'You get one third of its',
+    'current price, rounded down.'
   ]);
   change('freight_orders',2,[
     'Sales require your order.',
@@ -967,24 +1009,24 @@ export function hoursArticles(source) {
     'Tonic for a Seal or tender.'
   ],['house_tenders','recipe_map']);
   change('house_tenders',0,[
-    'Open Freight tenders from',
-    'Cabinet > Works, or from',
-    'Exchange > Commission.',
+    'Open Freight tenders. Each',
+    'ward offers a load of Glass,',
+    'Tonic, Coil or Seal.',
+    'A family has one stamp per book.',
     '',
-    'Glass, Tonic, Coil and Seal.',
-    'One load per family per book.',
-    'Check the stop, rail route',
-    'and closing shift.'
+    'Check the destination, route',
+    'and closing shift before you',
+    'buy goods or build a railway.'
   ],['charters','quarter_hours']);
   change('house_tenders',2,[
-    'Check the invoice for the',
-    'rail route and charter bonus.',
-    'A working street service can',
-    'improve the family terms.',
+    'A working ward service can',
+    'raise the pay for a port sale.',
+    'A service suited to the buyer',
+    'adds the most.',
     '',
-    'Read recent trade and the',
-    'consignment quote before',
-    'buying stock or laying rail.'
+    'Check the charter, fee and',
+    'current produce bonus before',
+    'you buy stock or lay rails.'
   ],['exchange','services']);
   change('house_tenders',3,[
     'Sponsor in the family ward',
@@ -996,5 +1038,280 @@ export function hoursArticles(source) {
     'rival may undo support in',
     'the same shift.'
   ],['standing','vote']);
+  change('command',0,[
+    'Enter the mine to work it.',
+    'The live dial advances one',
+    'quarter every 16 field ticks.',
+    'At 64 ticks, a shift ends.',
+    '',
+    'Menus pause the live mine.',
+    'Signed orders have their own',
+    'quarter clock in the books.'
+  ]);
+  change('till',0,[
+    'The cash bar shows the mine till.',
+    'Its line marks unpaid bills',
+    'plus $4 per hand for payday.'
+  ],['reserve','accounts']);
+  change('alerts',0,[
+    'A ! by cash means unpaid bills.',
+    'A ! at Threats means one or',
+    'more creatures are active.'
+  ]);
+  change('dividends',0,[
+    'Live truck sales pay the pit.',
+    'After a sale while you are away,',
+    'the mine keeps the next field',
+    'payroll plus $6 if it can.',
+    '',
+    'With 1 hand and $52 after costs,',
+    'the mine keeps $10. The House',
+    'gets $42 with the report.'
+  ]);
+  change('city_map',0,[
+    'Choose City in Core under Go.',
+    'Sign a visit if you need to',
+    'travel to Saint Orra.',
+    '',
+    'Move the map pointer with the',
+    'D-pad. A inspects a lot or',
+    'opens a door from the street.',
+    'Walking in town costs no time.'
+  ]);
+  change('city_map',1,[
+    'Go has the Street directory.',
+    'A+B switches the city lens.',
+    '',
+    'Central Station is at G7.',
+    'Find timetables and rail there.',
+    "Visit Saint's Well (E7) for",
+    'Bell, Stag and Moth cases.'
+  ]);
+  change('journal',0,[
+    'Start opens the Journal.',
+    'After fitting the drum, choose',
+    'Save to cartridge when ready.',
+    'Wait for the seal to turn off.',
+    '',
+    'Next time, choose Enter and',
+    'Resume the House to start',
+    'from the saved record.'
+  ]);
+  change('rail_petition',0,[
+    'Find Region in Core under Go.',
+    'Press A on a station for',
+    'its rail options.',
+    '',
+    'Choose Plot a line from here.',
+    'Move to a second station.',
+    'A opens the route quote.',
+    'A+B changes map scale.'
+  ]);
+  change('rail_petition',1,[
+    'Read the fare and route changes.',
+    'Pay $10 for both ends, $3 per',
+    'hex and any works on the route.',
+    '',
+    'Each Logistics rank saves $1',
+    'on a line to Saint Orra.',
+    'Building takes one shift.',
+    'B leaves the quote unsigned.'
+  ]);
+  change('charters',0,[
+    'Open the Charter register.',
+    'Compare the twelve ventures.',
+    '',
+    'Each entry gives a map address.',
+    'Open a stop to see its stock,',
+    'charter terms and the time',
+    'to get there.'
+  ]);
+  change('house_tenders',1,[
+    'Open an offer and check the',
+    'rail route. Direct tenders use',
+    '1 unit. A port sale uses 2.',
+    '',
+    'The quote shows work, fees',
+    'and time in advance. Check',
+    'the receipt when you sign.',
+    'B leaves the quote unsigned.'
+  ]);
+  change('relay',1,[
+    'A letter keeps its arrival day',
+    'unless you visit the holding.',
+    'Check Next mail for the date.',
+    '',
+    'An owned and open Dove Relay',
+    'adds 3 guard against Wilds',
+    'and Crime at other holdings.'
+  ]);
+  change('creatures',0,[
+    'Aim at a living creature.',
+    'Press A for the square orders.',
+    'Choose Info and press A.'
+  ]);
+  change('fungus',0,[
+    'The squat cap moves every',
+    '4 ticks. A blow deals 2 damage.',
+    'Read Info for its target.'
+  ]);
+  change('vine',0,[
+    'The vine can move every',
+    '3 ticks. A blow deals 1 damage.',
+    'Read Info for its target.'
+  ]);
+  change('ooze',0,[
+    'The ooze can move every',
+    '6 ticks. A blow deals 4 damage.',
+    'Read Info for its target.'
+  ]);
+  change('first_shift',0,[
+    'Sign the deed. Follow a cart',
+    'from the drill to the lift.',
+    'Watch the mine cash grow.',
+    '',
+    'Before the first repair, tap B',
+    'for the introduction and a ride',
+    'to Saint Orra. The first',
+    'drum can break while away.'
+  ]);
+  change('first_shift',1,[
+    'Use the D-pad to pick a place.',
+    'A opens the highlighted place.',
+    'Central Station takes you home.'
+  ]);
+  change('return_house',0,[
+    'Before the first repair, tap B',
+    'in the pit for the introduction',
+    'and a ride to Saint Orra.',
+    '',
+    'In town, use the D-pad to mark',
+    'Central Station. Press A to',
+    'enter. Choose the first action',
+    'to ride back to the pit.'
+  ]);
+  change('return_house',1,[
+    'Aim at the lift and press A.',
+    'Choose Repair. Confirm the $12.',
+    'Start opens the Journal to save.'
+  ]);
+  entries.get('town_street').aliases = ['Central Station','First town map','Rider'];
+  change('town_street',0,[
+    'Use the D-pad to pick a place.',
+    'Press A to enter your choice.',
+    '',
+    'Exchange Bank, the Cinder Club',
+    "and Saint's Well offer credit.",
+    'To ride home, enter Central',
+    'Station and choose its first',
+    'action.'
+  ]);
+  change('town_street',1,[
+    'The pit keeps working as you',
+    'look around at first. At mine',
+    'tick 32, the drum breaks.',
+    '',
+    'Wait on the city map for news',
+    'from Inez. Select opens Core.',
+    'Start opens the Journal.'
+  ]);
+  change('gallery',0,[
+    'On a gallery row, choose Tunnel.',
+    'At row 8, a cut 2 cells from',
+    'the shaft costs $2. At row 16,',
+    'a cut 3 cells out costs $4.',
+    '',
+    'Depth adds $1 in this example.',
+    'The third cell adds $1 more.',
+    'Check the quote before A.'
+  ]);
+  change('posting',0,[
+    'Open the officer or the holding',
+    'to pick a post. See who holds',
+    'it and compare authority',
+    'before you sign.',
+    '',
+    'Moving an officer leaves the',
+    'old post empty. Recalling them',
+    'keeps them on the staff.'
+  ]);
+  change('statements',2,[
+    'Use Left and Right to change',
+    'tabs on a statement. On file',
+    'shows the steward at the last',
+    'report.',
+    '',
+    'Read Dispatches for new mail.',
+    'Opening the Codex leaves any',
+    'unread mail in place.'
+  ]);
+  change('glass',2,[
+    'Exchange can stock Glass from',
+    'shift 5. Engine Hall uses one',
+    'Glass per Coil.',
+    '',
+    'Glass also fits both twin',
+    'machines and the Governor.',
+    'Check your stock before you',
+    'take a commission.'
+  ]);
+  change('tonic',2,[
+    'Exchange can stock Tonic from',
+    'shift 5. Keep some for a Seal,',
+    'a Cutting wheel or Ash Chapel.',
+    '',
+    'A commission can ask for',
+    'one Tonic. Check what the',
+    'Chapel or summit still needs.'
+  ]);
+  change('coil',2,[
+    'Exchange can stock Coil from',
+    'shift 13. Seal Court uses one',
+    'Coil with one Tonic.',
+    '',
+    'Coil also fits a Cold still,',
+    'Scrap press or Crown stamp.',
+    'Check the recipe before',
+    'selling a Coil in a commission.'
+  ]);
+  change('seal',2,[
+    'Exchange can stock Seals from',
+    'shift 24 if you know Metallurgy',
+    'or Binding. The Council checks',
+    'that you hold a Seal at election.',
+    '',
+    'A commission or Proof die',
+    'uses up a Seal. Keep one for',
+    'the third summit trial.'
+  ]);
+  change('batch',0,[
+    'Open Refine at a workshop.',
+    'Use tells what the batch needs.',
+    'Held is the stock you have.',
+    'Yield is what the batch makes.',
+    '',
+    'A batch takes 2 quarters.',
+    'Guests pay $4. Owners can',
+    'make a hand batch for free.'
+  ]);
+  change('lending',1,[
+    'A first note pays $34 to $41.',
+    'A $37 note earns $11 over the',
+    '$26 you lend.',
+    '',
+    'To back a renewal, the last',
+    'signed report from that ward',
+    'or any pit needs open works',
+    'and output. Banking adds pay.'
+  ]);
+  change('awakening',0,[
+    'The mountain wakes at 95',
+    'Tremors once you have four',
+    'new leases and two live votes.',
+    '',
+    'Election as Lord Provost also',
+    'wakes it. When that happens,',
+    'you have 28 shifts to act.'
+  ]);
   return [...book,...additions];
 }

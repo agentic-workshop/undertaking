@@ -1,0 +1,42 @@
+{
+  "verdict": "pass",
+  "rom_sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+  "route": "deed",
+  "frames": 1404,
+  "matched_lcd_captures": 12,
+  "linked_player_sha256": "b8b90dd81fa16598d2137d44053caa648e9028dc983cda0fc6331653b2c9588b",
+  "pyboy_cold_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+  "native_replay_sha256": "590a1ce4c95fb246b7f311c76bdbc808bf7016f5aa208fef712d51cf477fa718",
+  "binjgb_cold_sha256": "6d04eb8f6d1ad24fb8f9ac83caf533909a55d165620e6dc0ea9ce93a3b4582f8",
+  "binjgb_final_sha256": "c5ffcc21b6501d4857fa3886f548668115d2ee297ba55f13c73f7e63f0076bc1",
+  "binjgb_export_sha256": "c5ffcc21b6501d4857fa3886f548668115d2ee297ba55f13c73f7e63f0076bc1",
+  "signed_v7_record": {
+    "number": 0,
+    "turn": 0,
+    "size": 2016,
+    "sha256": "9d79d0ffae30c19468d9fbe33de539561e1d45c3e5d41bc4816fc07bf337f7fc",
+    "version": 7
+  },
+  "differing_bytes": 6137,
+  "difference_regions": [
+    {
+      "region": "first slot payload padding",
+      "start": "0x7e0",
+      "end_exclusive": "0xff0",
+      "differing_bytes": 2057
+    },
+    {
+      "region": "first slot header padding",
+      "start": "0xffd",
+      "end_exclusive": "0x1000",
+      "differing_bytes": 3
+    },
+    {
+      "region": "inactive second slot",
+      "start": "0x1000",
+      "end_exclusive": "0x2000",
+      "differing_bytes": 4077
+    }
+  ],
+  "retain_cold_values": true
+}

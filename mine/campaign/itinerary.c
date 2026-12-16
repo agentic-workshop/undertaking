@@ -39,7 +39,11 @@ static void service(uint8_t n)
 static void compare(void)
 {
     uint8_t pair=U.ref;
+#ifdef MINE_HOURS
+    headline(0,"RAIL LINK PREVIEW");
+#else
     headline(0,"THE SURVEYORS");
+#endif
     status_line(1);
     if (pair>=RAIL_PAIRS) {
         row(4,"Choose two stations.");
@@ -75,7 +79,7 @@ static void compare(void)
         hint(9,"One shift by express.");
     }
     service(n);
-    if (n) option(14,OP_TRACE,toggle,current==1u ? "Trace the detour" : "Trace on the atlas");
+    if (n) option(14,OP_TRACE,toggle,current==1u ? "Trace the detour" : "Trace route on map");
     if (!current && toggle!=pair) {
         option(15,PG_LINK,toggle,"Review link   ");
         money(15,cost(toggle));

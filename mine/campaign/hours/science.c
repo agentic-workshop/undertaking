@@ -1,5 +1,7 @@
 #include "type.h"
 #include "research.h"
+#include "engineering.h"
+#include "field.h"
 
 static const char *const study_names[HX_TOTAL]={
     "Haulage","Extraction","Armour","Gunnery",
@@ -28,7 +30,7 @@ void hours_science_caption(uint8_t y) MINE_BANKED
 {
     row(y,"");
     for (uint8_t i=0;i<HOURS_SCHOOLS;++i) {
-        if (i) add(y,"  ");
+        if (i) add(y," ");
         if (i==U.tab) add(y,"[");
         add(y,tabs[i]);
         if (i==U.tab) add(y,"]");
@@ -48,7 +50,7 @@ static void effect(uint8_t y,uint8_t tech,uint8_t rank)
 {
     switch (tech) {
     case HX_HAULAGE:
-        change(y,"Cart speed ","+",rank*10u,"%");
+        change(y,"Pit cart speed ","+",rank*10u,"%");
         break;
     case HX_EXTRACTION:
         change(y,"Drill ticks saved ","",rank,"");
@@ -75,6 +77,7 @@ static void effect(uint8_t y,uint8_t tech,uint8_t rank)
         break;
     case HX_LOGISTICS:
         change(y,"Port freight receipts ","+$",rank*2u,"");
+        change(y+1u,"Direct Orra links ","-$",rank,"");
         break;
     case HX_METALLURGY:
         change(y,"Glass and Coil premium ","+$",rank,"");
@@ -111,8 +114,8 @@ static void effect(uint8_t y,uint8_t tech,uint8_t rank)
         change(y,"Service XP ","+",rank,"");
         break;
     case HX_DISCIPLINE:
-        change(y,"Corruption pressure ","-",rank,"");
-        if (rank>=3u) row(y+1u,"Idle officers recover");
+        change(y,"1 damage every ","",HOURS_CREW_STRIKE_TICKS(rank)," ticks");
+        change(y+1u,"Corruption pressure ","-",rank,"");
         break;
     case HX_DIPLOMACY:
         change(y,"Politics pressure ","-",rank*2u,"");
@@ -164,6 +167,8 @@ static void context(uint8_t y,uint8_t tech,uint8_t rank)
         hint(y,"Cuts cost at least $1 each.");
     else if (tech==HX_HAULAGE && rank)
         change(y,"Fast cart ","",200u+rank*20u,"% of base");
+    else if (tech==HX_DISCIPLINE && rank>=3u)
+        row(y,"Idle officers recover");
 }
 
 static const char *research_state(uint8_t check)
@@ -211,6 +216,7 @@ static void technique(uint8_t tech)
     gold(4,"Held ");
     add(4,ranks[rank]);
     effect(5,tech,rank);
+    if (tech==HX_DISCIPLINE) row(7,"Drill stops until hand returns.");
     if (rank==HOURS_LEVELS) {
         gold(8,"Patent complete");
     } else {
@@ -225,6 +231,16 @@ static void technique(uint8_t tech)
     }
     context(13,tech,rank==HOURS_LEVELS ? rank : rank+1u);
     option(14,PG_MANUAL,HI_TECH_BASE+tech,"[i] Study notes");
+    if (U.flags && !U.depth) {
+        uint8_t fit=hours_field_installation(tech);
+        if (fit) {
+            row(15,"Pit fit "); money(15,fit);
+            if (!rank) {
+                add(15,"   Fit + rank ");
+                money(15,(uint16_t)fit+hours_research_cost(tech));
+            }
+        }
+    }
     if (check==OKAY) review(16,ACT_RESEARCH,tech,"Review purchase");
     else if (check==NEED_TECH) {
         uint8_t gate=hours_research_prereq(tech);
@@ -262,6 +278,7 @@ void hours_research_review(uint8_t code,uint8_t arg) MINE_BANKED
     if (check==OKAY) {
         row(11,"House after fee ");
         money(11,R.cash-price);
+        if (arg==HX_DISCIPLINE) row(12,"Drill stops until hand returns.");
         row(13,"One rank for the whole House.");
     } else gold(11,research_state(check));
 }

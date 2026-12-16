@@ -6,6 +6,10 @@
 #include "streets.h"
 #include "cityscape.h"
 #include "cityplates.h"
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+#include "hours/shift_dial.h"
+#define STREET_DIAL
+#endif
 #if defined(MINE_BANKED_ROM) && !defined(MINE_HOST)
 #include <gb/gb.h>
 /* HAL's fixed-bank copy checks STAT immediately before each store. */
@@ -94,25 +98,36 @@ static void plot(void)
     }
 }
 
-static void plan(void)
+static void plan(uint8_t left)
 {
     static const uint8_t ramp[]={6,4,3,2};
     uint8_t c=0;
     for (;c<STREET_CELLS;++c) survey(c);
     c=0;
     for (uint8_t y=0;y<STREET_ROWS;++y) {
-        uint8_t *row=ROW(y+1u)+1u;
+        uint8_t *row=ROW(y+1u)+left;
         for (uint8_t x=0;x<STREET_COLS;++x,++c) {
             uint8_t n=FRONTS[c]&LOT_MASK,e=EDGES[c],symbol,ground=0;
             if (e&OWN) {
                 symbol=(e&HALTED ? PLAN_STALLED0 : e&SERVICE ? PLAN_SERVICE0 :
                         n<WARDS ? PLAN_BASE0 : PLAN_HELD0)+held_sides(c);
-            } else if (e&SERVICE) symbol=PLAN_PRIVILEGE;
+            }
+#ifdef MINE_HOURS
+            else if (n==LOT_BANK) symbol=e&SERVICE ? PLAN_BANK_LIT : PLAN_BANK;
+            else if (n==LOT_CLUB) symbol=e&SERVICE ? PLAN_CLUB_LIT : PLAN_CLUB;
+#endif
+            else if (e&SERVICE) symbol=PLAN_PRIVILEGE;
             else if (e&RIVAL) symbol=PLAN_BID;
             else if (n<WARDS) symbol=PLAN_WORKS;
             else if (n==LOT_EXCHANGE) symbol=PLAN_MART;
             else if (n<LOT_CANAL0) symbol=PLAN_CIVIC;
-            else if (n<LOT_BRIDGE0) symbol=PLAN_BEND0+n-LOT_CANAL0;
+            else if (n<LOT_BRIDGE0) {
+                symbol=PLAN_BEND0+n-LOT_CANAL0;
+#ifdef MINE_HOURS
+                if (c==ST_WELL_CELL) symbol=n==LOT_CANAL3 ? PLAN_WELL_E : PLAN_WELL_W;
+                if (c==ST_CENTRAL_CELL) symbol=n==LOT_CANAL2 ? PLAN_CENTRAL_E : PLAN_CENTRAL_W;
+#endif
+            }
             else if (n<LOT_PARK0) symbol=PLAN_BRIDGE;
             else if (n>=LOT_MARSH0 && n<LOT_TERRACE0) symbol=PLAN_MARSH;
             else {
@@ -126,6 +141,24 @@ static void plan(void)
         }
     }
 }
+
+#ifdef MINE_HOURS
+void cityscape_opening(void) MINE_BANKED
+{
+    cityscape_load(1u);
+    plan(3u);
+    const uint8_t *blank=plan_ink[PLAN_BLANK];
+    for (uint8_t y=0;y<PICTURE;++y) {
+        uint8_t *row=ROW(y);
+        uint8_t edge=y && y<=STREET_ROWS ? 3u+STREET_COLS : 0u;
+        memset(row,blank[0],3u);
+        memset(row+20u,blank[1],3u);
+        memset(row+edge,blank[0],20u-edge);
+        memset(row+20u+edge,blank[1],20u-edge);
+    }
+    map_window_paint();
+}
+#endif
 
 /* Sew adjoining channels, tram lines and House boundaries across the
  * alleys between blocks. The channel has no overland right of way. */
@@ -167,6 +200,9 @@ static uint8_t cross(uint8_t c)
  * scanline. No action, timer or random draw is hidden in these ornaments. */
 static uint8_t ornament(uint8_t c,uint8_t n)
 {
+#ifdef MINE_HOURS
+    if (c==ST_WELL_CELL || c==ST_CENTRAL_CELL) return 0;
+#endif
     uint8_t state=EDGES[c];
     if (state&HALTED) return PLATE_PAUSED;
     if (state&SERVICE) return state&OWN ? PLATE_SERVICE0 : PLATE_PRIVILEGE;
@@ -197,6 +233,12 @@ static void detail(uint8_t origin)
         for (uint8_t x=0;x<WIDTH;++x,++c,t+=3) {
             uint8_t n=FRONTS[c]&LOT_MASK;
             const uint8_t *p=lot_ink[n];
+#ifdef MINE_HOURS
+            if (c==ST_WELL_CELL)
+                p=shore_ink[n==LOT_CANAL3 ? SHORE_WELL_E : SHORE_WELL_W];
+            if (c==ST_CENTRAL_CELL)
+                p=shore_ink[n==LOT_CANAL2 ? SHORE_CENTRAL_E : SHORE_CENTRAL_W];
+#endif
             t[0]=p[0];t[1]=p[1];t[40]=p[2];t[41]=p[3];
             t[20]=p[4];t[21]=p[5];t[60]=p[6];t[61]=p[7];
             MARKS[slot++]=ornament(c,n);
@@ -264,6 +306,12 @@ static void decorate(uint8_t beat)
                 if (y) sy-=3u;
                 if (plate==PLATE_FLAG0 || plate==PLATE_SERVICE0) plate+=phase;
             }
+#ifdef STREET_DIAL
+            if (sy<24u && (ORIGIN&128u ? sx<24u : sx>128u)) {
+                hal_hide_sprite(4u+i);
+                continue;
+            }
+#endif
             hal_sprite(4u+i,sx+8u,sy+16u,plate,plate_palette[plate-PLATE_SIGHT0]);
         }
     }
@@ -294,7 +342,16 @@ void cityscape_draw(uint8_t partial) MINE_BANKED
     if (partial && U.overlay) return;
     uint8_t left=start(U.city%STREET_COLS,3),top=start(U.city/STREET_COLS,2);
     uint8_t origin=left+top*STREET_COLS;
+#ifdef STREET_DIAL
+    /* The plan reserves the upper right in its legend. On the street
+     * plate a corner lot can be selected, so move to the opposite side.
+     * The greatest legal origin is 84. The high bit tags the corner. */
+    uint8_t aside=!U.overlay && U.city%STREET_COLS-left==6u && U.city/STREET_COLS==top;
+    uint8_t tag=origin|(aside ? 128u : 0u);
+    if (partial && tag==ORIGIN) return;
+#else
     if (partial && origin==ORIGIN) return;
+#endif
     if (!partial) {
         cityscape_load(U.overlay);
         memset(FRONTS,NONE,STREET_CELLS);
@@ -302,12 +359,19 @@ void cityscape_draw(uint8_t partial) MINE_BANKED
         if (U.depth && U.back[U.depth-1u].page==PG_APPROACH)
             street_approach(U.back[U.depth-1u].ref,&ROUTE);
     }
+#ifdef STREET_DIAL
+    ORIGIN=tag;
+#else
     ORIGIN=origin;
+#endif
     POSE=NONE;
     if (U.overlay) {
-        plan();
+        plan(1u);
         plot();
     } else detail(origin);
+#ifdef STREET_DIAL
+    shift_dial_map(aside ? 0u : DIAL_COLUMN);
+#endif
     if (partial) {
         /* Publish the pointer and the first visible row together. The
          * rendered rows are complete before touching either map plane. */

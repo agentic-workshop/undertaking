@@ -4,7 +4,7 @@
 #include "geology.h"
 #include "fuel.h"
 
-static uint8_t hours_field_posts[3];
+uint8_t hours_field_posts[3];
 uint8_t hours_field_pay;
 
 typedef char CrewStationsFit[HOURS_CREW_SLOTS==SIM_MACHINE_CAPACITY ? 1 : -1];

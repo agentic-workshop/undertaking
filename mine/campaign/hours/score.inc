@@ -164,7 +164,7 @@ static uint8_t hours_book_part(void)
         return R.crisis ? power_score(R.sleeper) : DEEP;
     case PG_CHAPEL: case PG_OATH:
         return shrine_score();
-    case PG_CONFIRM: case PG_HOURS_REVIEW:
+    case PG_CONFIRM:
         if (U.code==ACT_PACT) return power_score(U.arg);
         return song ? song : POST;
     case PG_NEWS:

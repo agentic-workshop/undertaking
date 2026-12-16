@@ -1,0 +1,52 @@
+{
+  "archive": {
+    "name": "Undertaking-Clock-Edition-546c5bca-source.zip",
+    "bytes": 932565,
+    "sha256": "b8b8a74cc7e30672e35cc5e101c8bfb1400b58124ef0415cce039b72a30074c9",
+    "regular_files": 318,
+    "uncompressed_bytes": 2850519,
+    "new_source_paths": [
+      "mine/campaign/art/restored/plates.mjs",
+      "mine/campaign/art/restored/restored.mjs",
+      "mine/campaign/hours/ascent.h",
+      "mine/campaign/hours/dial-assets.mk",
+      "mine/campaign/hours/dial.mjs",
+      "mine/campaign/hours/portrait-founders.mjs",
+      "mine/campaign/hours/shift_dial.c",
+      "mine/campaign/hours/shift_dial.h",
+      "mine/house/station_street.h"
+    ],
+    "input_checksums_verified": 317
+  },
+  "build": {
+    "target": "make -C mine HOURS=1 GBDK_HOME=\u2026 PYTHON=\u2026 NODE=node campaign-hours-check",
+    "fresh_extraction": true,
+    "pythonpath_unset": true,
+    "gbdk": "4.5.0",
+    "gnu_make": "3.81",
+    "python": "3.13.3",
+    "node": "25.9.0",
+    "rom_banks": 128,
+    "hours_objects": 55,
+    "total_objects_checked": 161,
+    "cross_bank_call_sites": 1742,
+    "volatile_sha256": "6992436780c907a67c3c954ebd45e3e2c5d399c7b6714ea5e34ce310e606b713"
+  },
+  "outputs": {
+    "undertaking.gbc": {
+      "bytes": 2097152,
+      "sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+      "byte_identical_to_release": true
+    },
+    "undertaking.noi": {
+      "bytes": 55993,
+      "sha256": "7c90221bd25b8c8afda48e0a3d6f4341ccd46cc87372b8492bcf2192b73dc61d",
+      "byte_identical_to_release": true
+    },
+    "link.json": {
+      "bytes": 3055,
+      "sha256": "fe44ae8fde450e8dce5a801b47653a3fe8eec0424bc6183c0966fe13664841f9",
+      "byte_identical_to_release": true
+    }
+  }
+}

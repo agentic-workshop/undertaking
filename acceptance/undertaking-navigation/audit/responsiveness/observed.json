@@ -1,0 +1,5127 @@
+{
+  "offset_convention": "Follow-up presses begin after each listed number of elapsed frames.",
+  "schedules": {
+    "every_frame": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 90],
+    "comparison": [2, 4, 8, 12, 20, 28, 36, 40, 46, 48, 60, 90],
+    "sensitive_actions": [2, 4, 6, 8, 12, 16, 17, 18, 19, 20, 21, 24, 28, 30, 31, 32, 33, 34, 36, 40, 90],
+    "layout_comparison": [4, 12, 24, 36, 42, 60, 90],
+    "schedule_4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 90],
+    "schedule_5": [2, 4, 8, 12, 24, 36, 42, 60, 90]
+  },
+  "runs": {
+    "rc1_quarter": {
+      "rom_sha256": "90a67c82f7ca3036e65a929cbe592f698a5a922cb06cd6458244d4bb2d512128",
+      "symbols_sha256": "f895fa2cbe15c7f92b4eca796642a0cbf39e9dd6642f1ee3becfc6c57d3c9a47",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "frame_ms": 16.742706298828125,
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [25, 0, 0, 2],
+        [39, 0, 0, 3],
+        [53, 0, 0, 4]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [26, 0, 0, 2],
+        [41, 0, 0, 3],
+        [57, 0, 0, 4]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 39,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 38,
+            "first_matching_lcd_crop_frame": 58
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 49, 50, 51, 52]
+          },
+          "schedule": "every_frame"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 10,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 9,
+            "first_matching_lcd_crop_frame": 10
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9]
+          },
+          "schedule": "every_frame"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 10,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 9,
+            "first_matching_lcd_crop_frame": 10
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8],
+            "4": [2, 3, 4, 5]
+          },
+          "schedule": "every_frame"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 29,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 28
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+          },
+          "schedule": "every_frame"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 29,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 47
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 57, 73],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 39, 40, 41]
+          },
+          "schedule": "every_frame"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 29,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 47
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 57, 73],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 30, 31, 32, 39, 40, 41]
+          },
+          "schedule": "every_frame"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 29,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 47
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 30, 31, 39]
+          },
+          "schedule": "every_frame"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 28, 44, 60, 76],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10]
+          },
+          "schedule": "every_frame"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 12, 28, 44, 60, 76],
+            "4": [2, 3, 4, 5, 6]
+          },
+          "schedule": "every_frame"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 22,
+            "first_lcd_delta_frame": 22,
+            "first_90_pct_target_pixels_frame": 23,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": [3, 21],
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 29, 37, 45, 53, 61, 69, 77],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+          },
+          "schedule": "every_frame"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+          },
+          "schedule": "every_frame"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 25,
+            "first_90_pct_target_pixels_frame": 26,
+            "first_matching_lcd_crop_frame": 26
+          },
+          "curtain_range": [2, 24],
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+          },
+          "schedule": "every_frame"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 25,
+            "first_90_pct_target_pixels_frame": 26,
+            "first_matching_lcd_crop_frame": 26
+          },
+          "curtain_range": [2, 24],
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+          },
+          "schedule": "every_frame"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 18,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 17,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+            "4": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+          },
+          "schedule": "every_frame"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [19],
+            "4": [19]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 32,
+            "first_lcd_delta_frame": 32,
+            "first_90_pct_target_pixels_frame": 33,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": [3, 31],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [32],
+            "4": [30, 31, 32]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 32,
+            "first_lcd_delta_frame": 32,
+            "first_90_pct_target_pixels_frame": 33,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": [3, 31],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [32],
+            "4": [30, 31, 32]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      },
+      "layout": "quarter"
+    },
+    "rc1_half": {
+      "rom_sha256": "90a67c82f7ca3036e65a929cbe592f698a5a922cb06cd6458244d4bb2d512128",
+      "symbols_sha256": "f895fa2cbe15c7f92b4eca796642a0cbf39e9dd6642f1ee3becfc6c57d3c9a47",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "half",
+      "frame_ms": 16.742706298828125,
+      "cases": {
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 20,
+            "first_lcd_delta_frame": 7,
+            "first_90_pct_target_pixels_frame": 19,
+            "first_matching_lcd_crop_frame": 38
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [4, 12, 24],
+            "4": [4, 12, 24]
+          },
+          "schedule": "layout_comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 9,
+            "first_matching_lcd_crop_frame": 9
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [4],
+            "4": [4]
+          },
+          "schedule": "layout_comparison"
+        }
+      }
+    },
+    "rc1_full": {
+      "rom_sha256": "90a67c82f7ca3036e65a929cbe592f698a5a922cb06cd6458244d4bb2d512128",
+      "symbols_sha256": "f895fa2cbe15c7f92b4eca796642a0cbf39e9dd6642f1ee3becfc6c57d3c9a47",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "full",
+      "frame_ms": 16.742706298828125,
+      "cases": {
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 32,
+            "first_lcd_delta_frame": 18,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 29
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [4, 12, 24, 36, 42],
+            "4": [4, 12, 24, 42]
+          },
+          "schedule": "layout_comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 7,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 28,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 26,
+            "first_matching_lcd_crop_frame": 26
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [4, 12, 24],
+            "4": [4, 12, 24]
+          },
+          "schedule": "layout_comparison"
+        }
+      }
+    },
+    "input_capture_1": {
+      "rom_sha256": "77d4e28aabad8ba7a9cf39ec448b20ea170a9999789811e8fe5b42cf5c73c796",
+      "symbols_sha256": "8892e6aa94435ff0312a51c4602472497364cf89f8bca7fee1ae30785548df9f",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "frame_ms": 16.742706298828125,
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [25, 0, 0, 2],
+        [38, 0, 0, 3],
+        [51, 0, 0, 4]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [26, 0, 0, 2],
+        [40, 0, 0, 3],
+        [55, 0, 0, 4]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 40,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 38,
+            "first_matching_lcd_crop_frame": 59
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 10,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 9,
+            "first_matching_lcd_crop_frame": 10
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 10,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 9,
+            "first_matching_lcd_crop_frame": 10
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 29,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 28
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 30,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 48
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 30,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 48
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 30,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 48
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": []
+          },
+          "schedule": "comparison"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [2, 4, 8],
+            "4": [2, 4, 8]
+          },
+          "schedule": "comparison"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 3,
+            "first_ready_after_dispatch_frame": 22,
+            "first_lcd_delta_frame": 22,
+            "first_90_pct_target_pixels_frame": 23,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": [3, 21],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 4,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 26,
+            "first_90_pct_target_pixels_frame": 27,
+            "first_matching_lcd_crop_frame": 27
+          },
+          "curtain_range": [2, 25],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 18,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 17,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 26,
+            "first_90_pct_target_pixels_frame": 27,
+            "first_matching_lcd_crop_frame": 27
+          },
+          "curtain_range": [2, 25],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-lens-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a+b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72,
+            "overlay": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [18, 19],
+            "4": [18, 19]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 32,
+            "first_lcd_delta_frame": 32,
+            "first_90_pct_target_pixels_frame": 33,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": [3, 31],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [31, 32],
+            "4": [31, 32]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 32,
+            "first_lcd_delta_frame": 32,
+            "first_90_pct_target_pixels_frame": 33,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": [3, 31],
+          "schedule": "sensitive_actions",
+          "commits_before_complete_lcd": {
+            "1": [2, 4, 6, 8, 12, 16, 17, 18, 19, 20, 21, 24, 28, 30, 31, 32],
+            "4": [2, 4, 6, 8, 12, 16, 17, 18, 19, 20, 21, 24, 28, 30, 31, 32]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      },
+      "layout": "quarter",
+      "core_bursts": {
+        "four_tab_steps": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              2,
+              "right"
+            ],
+            [
+              4,
+              "right"
+            ],
+            [
+              6,
+              "right"
+            ]
+          ],
+          "dispatch_frames": [1, 41, 84, 123],
+          "final_tab": 4,
+          "final_cursor": 0
+        },
+        "mixed_focus_and_tabs": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              8,
+              "down"
+            ],
+            [
+              16,
+              "down"
+            ],
+            [
+              24,
+              "right"
+            ],
+            [
+              32,
+              "down"
+            ]
+          ],
+          "dispatch_frames": [1, 41, 59, 78],
+          "final_tab": 2,
+          "final_cursor": 0
+        }
+      }
+    },
+    "input_capture_2": {
+      "rom_sha256": "895aa42497dc7b739582a3df85ab56655e817e0f820fcc62da5c1a6efe3c7851",
+      "symbols_sha256": "16ca12ae49a14ff65d9ccec404a95ac96bba32889f8cf910e16029fe9c072c69",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "quarter",
+      "frame_ms": 16.742706298828125,
+      "core_bursts": {
+        "four_tab_steps": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              2,
+              "right"
+            ],
+            [
+              4,
+              "right"
+            ],
+            [
+              6,
+              "right"
+            ]
+          ],
+          "dispatch_frames": [1, 16, 32, 47],
+          "final_tab": 4,
+          "final_cursor": 0
+        },
+        "mixed_focus_and_tabs": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              8,
+              "down"
+            ],
+            [
+              16,
+              "down"
+            ],
+            [
+              24,
+              "right"
+            ],
+            [
+              32,
+              "down"
+            ]
+          ],
+          "dispatch_frames": [1, 16, 21, 26, 42],
+          "final_tab": 2,
+          "final_cursor": 1
+        }
+      },
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [24, 0, 0, 3],
+        [30, 0, 0, 4],
+        [36, 0, 0, 5]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [19, 0, 0, 2],
+        [26, 0, 0, 3],
+        [33, 0, 0, 4],
+        [41, 0, 0, 5],
+        [51, 0, 0, 6]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 7,
+            "first_90_pct_target_pixels_frame": 13,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": []
+          },
+          "schedule": "comparison"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-lens-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a+b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72,
+            "overlay": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 3,
+            "first_ready_after_dispatch_frame": 14,
+            "first_lcd_delta_frame": 14,
+            "first_90_pct_target_pixels_frame": 15,
+            "first_matching_lcd_crop_frame": 15
+          },
+          "curtain_range": [3, 13],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 6,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 5,
+            "first_matching_lcd_crop_frame": 6
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 26,
+            "first_90_pct_target_pixels_frame": 27,
+            "first_matching_lcd_crop_frame": 27
+          },
+          "curtain_range": [2, 25],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 18,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 17,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 25,
+            "first_lcd_delta_frame": 26,
+            "first_90_pct_target_pixels_frame": 27,
+            "first_matching_lcd_crop_frame": 27
+          },
+          "curtain_range": [2, 25],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [19],
+            "4": [19]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [15],
+            "4": [15]
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      }
+    },
+    "input_capture_2_half": {
+      "rom_sha256": "895aa42497dc7b739582a3df85ab56655e817e0f820fcc62da5c1a6efe3c7851",
+      "symbols_sha256": "16ca12ae49a14ff65d9ccec404a95ac96bba32889f8cf910e16029fe9c072c69",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "half",
+      "frame_ms": 16.742706298828125,
+      "cases": {
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 9,
+            "first_lcd_delta_frame": 5,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 32
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_5"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 2,
+            "first_90_pct_target_pixels_frame": 3,
+            "first_matching_lcd_crop_frame": 3
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_5"
+        }
+      }
+    },
+    "input_capture_2_full": {
+      "rom_sha256": "895aa42497dc7b739582a3df85ab56655e817e0f820fcc62da5c1a6efe3c7851",
+      "symbols_sha256": "16ca12ae49a14ff65d9ccec404a95ac96bba32889f8cf910e16029fe9c072c69",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "full",
+      "frame_ms": 16.742706298828125,
+      "cases": {
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 13,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 11
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_5"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 7,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_5"
+        }
+      }
+    },
+    "panels1_quarter": {
+      "rom_sha256": "5cd0c4e95e987c90e42442ae97c5f86fff2e3e72ec73de2a23ee93b12ccf2d50",
+      "symbols_sha256": "c2234e320559b0bdfb9faa0b7893b7c165e9edcac1548e8ba7cfd6c1f6cfc9f2",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "quarter",
+      "frame_ms": 16.742706298828125,
+      "core_bursts": {
+        "four_tab_steps": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              2,
+              "right"
+            ],
+            [
+              4,
+              "right"
+            ],
+            [
+              6,
+              "right"
+            ]
+          ],
+          "dispatch_frames": [1, 17, 33, 49],
+          "final_tab": 4,
+          "final_cursor": 0
+        },
+        "mixed_focus_and_tabs": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              8,
+              "down"
+            ],
+            [
+              16,
+              "down"
+            ],
+            [
+              24,
+              "right"
+            ],
+            [
+              32,
+              "down"
+            ]
+          ],
+          "dispatch_frames": [1, 16, 21, 26, 42],
+          "final_tab": 2,
+          "final_cursor": 1
+        }
+      },
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [24, 0, 0, 3],
+        [30, 0, 0, 4],
+        [36, 0, 0, 5]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [19, 0, 0, 2],
+        [26, 0, 0, 3],
+        [33, 0, 0, 4],
+        [42, 0, 0, 5],
+        [52, 0, 0, 6]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 7,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 12,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 11,
+            "first_matching_lcd_crop_frame": 22
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": []
+          },
+          "schedule": "comparison"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-lens-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a+b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72,
+            "overlay": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 3,
+            "first_ready_after_dispatch_frame": 17,
+            "first_lcd_delta_frame": 17,
+            "first_90_pct_target_pixels_frame": 18,
+            "first_matching_lcd_crop_frame": 18
+          },
+          "curtain_range": [4, 16],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 5,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 5,
+            "first_matching_lcd_crop_frame": 5
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 28,
+            "first_lcd_delta_frame": 28,
+            "first_90_pct_target_pixels_frame": 29,
+            "first_matching_lcd_crop_frame": 29
+          },
+          "curtain_range": [3, 27],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0,
+            "cursor": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 17
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 28,
+            "first_lcd_delta_frame": 28,
+            "first_90_pct_target_pixels_frame": 29,
+            "first_matching_lcd_crop_frame": 29
+          },
+          "curtain_range": [3, 27],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-choose-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "CONFIRM",
+            "ref": 3,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 4,
+            "first_lcd_delta_frame": 2,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_4"
+        },
+        "shift-cancel-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a",
+            "down"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "SHIFT",
+            "cursor": 1,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "schedule_4"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      },
+      "failures": []
+    },
+    "panels1_half": {
+      "rom_sha256": "5cd0c4e95e987c90e42442ae97c5f86fff2e3e72ec73de2a23ee93b12ccf2d50",
+      "symbols_sha256": "c2234e320559b0bdfb9faa0b7893b7c165e9edcac1548e8ba7cfd6c1f6cfc9f2",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "half",
+      "frame_ms": 16.742706298828125,
+      "core_bursts": {
+        "four_tab_steps": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              2,
+              "right"
+            ],
+            [
+              4,
+              "right"
+            ],
+            [
+              6,
+              "right"
+            ]
+          ],
+          "dispatch_frames": [1, 17, 33, 49],
+          "final_tab": 4,
+          "final_cursor": 0
+        },
+        "mixed_focus_and_tabs": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              8,
+              "down"
+            ],
+            [
+              16,
+              "down"
+            ],
+            [
+              24,
+              "right"
+            ],
+            [
+              32,
+              "down"
+            ]
+          ],
+          "dispatch_frames": [1, 16, 21, 26, 42],
+          "final_tab": 2,
+          "final_cursor": 1
+        }
+      },
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [24, 0, 0, 3],
+        [30, 0, 0, 4],
+        [36, 0, 0, 5]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [25, 0, 0, 3],
+        [32, 0, 0, 4],
+        [39, 0, 0, 5],
+        [47, 0, 0, 6],
+        [53, 0, 0, 7]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 7,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 9,
+            "first_lcd_delta_frame": 5,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 9,
+            "first_lcd_delta_frame": 5,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 9,
+            "first_lcd_delta_frame": 5,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 33
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": []
+          },
+          "schedule": "comparison"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-lens-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a+b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72,
+            "overlay": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 3,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 24
+          },
+          "curtain_range": [3, 14],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 6,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 4,
+            "first_lcd_delta_frame": 2,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 28,
+            "first_lcd_delta_frame": 28,
+            "first_90_pct_target_pixels_frame": 29,
+            "first_matching_lcd_crop_frame": 29
+          },
+          "curtain_range": [3, 27],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 17
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 28,
+            "first_lcd_delta_frame": 28,
+            "first_90_pct_target_pixels_frame": 29,
+            "first_matching_lcd_crop_frame": 29
+          },
+          "curtain_range": [3, 27],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-choose-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "CONFIRM",
+            "ref": 3,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 4,
+            "first_lcd_delta_frame": 2,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-cancel-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a",
+            "down"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "SHIFT",
+            "cursor": 1,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 19,
+            "first_90_pct_target_pixels_frame": 20,
+            "first_matching_lcd_crop_frame": 20
+          },
+          "curtain_range": [2, 18],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 14,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "up",
+            "a",
+            "b",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 14,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      },
+      "failures": []
+    },
+    "panels1_full": {
+      "rom_sha256": "5cd0c4e95e987c90e42442ae97c5f86fff2e3e72ec73de2a23ee93b12ccf2d50",
+      "symbols_sha256": "c2234e320559b0bdfb9faa0b7893b7c165e9edcac1548e8ba7cfd6c1f6cfc9f2",
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "pyboy": "2.9.0",
+      "layout": "full",
+      "frame_ms": 16.742706298828125,
+      "core_bursts": {
+        "four_tab_steps": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              2,
+              "right"
+            ],
+            [
+              4,
+              "right"
+            ],
+            [
+              6,
+              "right"
+            ]
+          ],
+          "dispatch_frames": [1, 17, 33, 49],
+          "final_tab": 4,
+          "final_cursor": 0
+        },
+        "mixed_focus_and_tabs": {
+          "buttons": [
+            [
+              0,
+              "right"
+            ],
+            [
+              8,
+              "down"
+            ],
+            [
+              16,
+              "down"
+            ],
+            [
+              24,
+              "right"
+            ],
+            [
+              32,
+              "down"
+            ]
+          ],
+          "dispatch_frames": [1, 16, 21, 26, 42],
+          "final_tab": 2,
+          "final_cursor": 1
+        }
+      },
+      "core_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [24, 0, 0, 3],
+        [30, 0, 0, 4],
+        [36, 0, 0, 5]
+      ],
+      "definition_index_hold_down": [
+        [1, 0, 0, 1],
+        [18, 0, 0, 2],
+        [25, 0, 0, 3],
+        [32, 0, 0, 4],
+        [39, 0, 0, 5],
+        [46, 0, 0, 6],
+        [56, 0, 0, 7]
+      ],
+      "cases": {
+        "core-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 7,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 23
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "cursor": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-open-after-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "TITLES"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 3,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "core-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "DESK",
+            "tab": 1,
+            "cursor": 7
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 8,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-tabs": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "SHIFT",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 17,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 15,
+            "first_matching_lcd_crop_frame": 15
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "DESK",
+            "tab": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 17,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 15,
+            "first_matching_lcd_crop_frame": 15
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-hold-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "right",
+          "follow": "b",
+          "expected": {
+            "page": "FIELD",
+            "depth": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 17,
+            "first_lcd_delta_frame": 9,
+            "first_90_pct_target_pixels_frame": 15,
+            "first_matching_lcd_crop_frame": 15
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "35": []
+          },
+          "schedule": "comparison"
+        },
+        "city-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "right",
+          "expected": {
+            "page": "TOWN",
+            "city": 73
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-open-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a",
+          "expected": {
+            "page": "CLAUSE",
+            "ref": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-lens-after-pan": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "right",
+          "follow": "a+b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72,
+            "overlay": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 11,
+            "first_lcd_delta_frame": 6,
+            "first_90_pct_target_pixels_frame": 6,
+            "first_matching_lcd_crop_frame": 95
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "city-back-from-overview": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "down",
+            "down",
+            "a",
+            "right"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "TOWN",
+            "city": 72
+          },
+          "primary": {
+            "first_dispatch_frame": 2,
+            "first_matching_state_frame": 3,
+            "first_ready_after_dispatch_frame": 16,
+            "first_lcd_delta_frame": 16,
+            "first_90_pct_target_pixels_frame": 17,
+            "first_matching_lcd_crop_frame": 17
+          },
+          "curtain_range": [4, 15],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-index-scroll": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 7,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 8,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 7,
+            "first_matching_lcd_crop_frame": 8
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-link-focus": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "down",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 112,
+            "cursor": 1
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 27,
+            "first_lcd_delta_frame": 27,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 28
+          },
+          "curtain_range": [3, 26],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-continuation": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down",
+            "down",
+            "down",
+            "a",
+            "down",
+            "down",
+            "down"
+          ],
+          "first": "down",
+          "follow": "up",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 102,
+            "leaf": 0,
+            "cursor": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 19,
+            "first_lcd_delta_frame": 8,
+            "first_90_pct_target_pixels_frame": 14,
+            "first_matching_lcd_crop_frame": 17
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "definition-short-back": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "right",
+            "right",
+            "down",
+            "down",
+            "down",
+            "a"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "MANUAL",
+            "ref": 255,
+            "cursor": 0,
+            "leaf": 0
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 27,
+            "first_lcd_delta_frame": 27,
+            "first_90_pct_target_pixels_frame": 28,
+            "first_matching_lcd_crop_frame": 28
+          },
+          "curtain_range": [3, 26],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-choose-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "down",
+          "follow": "a",
+          "expected": {
+            "page": "CONFIRM",
+            "ref": 3,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 1,
+            "first_ready_after_dispatch_frame": 4,
+            "first_lcd_delta_frame": 3,
+            "first_90_pct_target_pixels_frame": 4,
+            "first_matching_lcd_crop_frame": 4
+          },
+          "curtain_range": null,
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "shift-cancel-three": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a",
+            "down"
+          ],
+          "first": "a",
+          "follow": "b",
+          "expected": {
+            "page": "SHIFT",
+            "cursor": 1,
+            "turn": 2
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 18,
+            "first_lcd_delta_frame": 18,
+            "first_90_pct_target_pixels_frame": 19,
+            "first_matching_lcd_crop_frame": 19
+          },
+          "curtain_range": [2, 17],
+          "missed_follow_up_offsets": {
+            "1": [],
+            "4": []
+          },
+          "schedule": "comparison"
+        },
+        "protect-shift-signature": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b",
+            "select",
+            "right",
+            "right",
+            "a"
+          ],
+          "first": "a",
+          "follow": "a",
+          "expected": {
+            "page": "SHIFT",
+            "turn": 3
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 18,
+            "first_lcd_delta_frame": 18,
+            "first_90_pct_target_pixels_frame": 19,
+            "first_matching_lcd_crop_frame": 19
+          },
+          "curtain_range": [2, 17],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "SHIFT",
+              "turn": 3
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        },
+        "protect-journal-save-chord": {
+          "route": [
+            "a",
+            "a",
+            "start",
+            "right",
+            "down",
+            "down",
+            "a",
+            "b",
+            "start",
+            "right",
+            "a",
+            "down",
+            "a",
+            "b",
+            "b"
+          ],
+          "first": "start",
+          "follow": "a+right",
+          "expected": {
+            "page": "FILE"
+          },
+          "primary": {
+            "first_dispatch_frame": 1,
+            "first_matching_state_frame": 2,
+            "first_ready_after_dispatch_frame": 15,
+            "first_lcd_delta_frame": 15,
+            "first_90_pct_target_pixels_frame": 16,
+            "first_matching_lcd_crop_frame": 16
+          },
+          "curtain_range": [3, 14],
+          "schedule": "schedule_4",
+          "commits_before_complete_lcd": {
+            "1": [],
+            "4": []
+          },
+          "late_control": {
+            "accepted": true,
+            "state": {
+              "page": "FILE"
+            },
+            "dispatch_frames": [1, 121],
+            "hold_exit_frames": []
+          }
+        }
+      },
+      "failures": []
+    }
+  }
+}

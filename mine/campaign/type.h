@@ -34,7 +34,7 @@ static const char *const faults[]={"Open","Lift out","Plant damage","Arrears","R
 static const char *const faults[]={"Open","Lift out","Breach","Arrears","Seam dry","Raid","Fallen"};
 #endif
 static const char *const agents[]={"Mine","Rail","Ward"};
-static const char *const districts[]={"Exchange","Council","College","Bank","Cinder Club"};
+static const char *const districts[]={"Exchange","Council","College","Exchange Bank","Cinder Club"};
 static const char *const loans[]={"None","Repair","Growth","Club","Tithe"};
 
 LOCAL const char *site(uint8_t id)
@@ -107,6 +107,11 @@ LOCAL void art(uint8_t image,uint8_t rows,const char *s)
 }
 LOCAL void option(uint8_t y,uint8_t op,uint8_t p,const char *s)
 {
+#ifdef MINE_HOURS
+    /* An extra row used to overwrite the first destination in the
+     * neighbouring array. Fail layout validation without corrupting it. */
+    if (U.choices>=sizeof U.row || y>=18u) { U.invalid=247u; return; }
+#endif
     uint8_t i=U.choices++;
     U.row[i]=y;
     U.opcode[i]=op;
@@ -131,14 +136,18 @@ LOCAL void review(uint8_t y,uint8_t code,uint8_t arg,const char *s)
 #endif
 LOCAL void status_line(uint8_t y)
 {
-    gold(y,"Shift "); num(y,R.turn);
 #ifdef MINE_HOURS
-    add(y,R.crisis && R.turn>=10000u ? " House " : "  House ");
+    gold(y,"House "); money(y,R.cash);
+    if (R.crisis && !R.ending) {
+        add(y,"  "); num(y,R.clock);
+        add(y,R.clock==1u ? " shift left" : " shifts left");
+    }
 #else
+    gold(y,"Shift "); num(y,R.turn);
     add(y,"  House ");
-#endif
     money(y,R.cash);
     if (R.crisis && !R.ending) { add(y,"  T"); num(y,R.clock); }
+#endif
 }
 LOCAL void caption(uint8_t y,const char *s,uint16_t n)
 {

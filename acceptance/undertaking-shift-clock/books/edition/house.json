@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "house-cabinet",
+    "title": "The House desk",
+    "deck": "Check your purse, the clock and the Night post before giving an order that will close the shift.",
+    "route": "Select > Desk",
+    "pictures": [
+      [
+        "leases/estate",
+        "The Desk can take you straight to a vacant post without travelling to the holding."
+      ],
+      [
+        "supplemental/cabinet-staff",
+        "The Staff tab puts the Company register and each named office on one page."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open the Cabinet",
+        "Press Select from a town or holding book. In direct mine command, B returns to the House and Select opens Mine Command. On the Cabinet, Left and Right change tabs. Up and Down read further leaves within a tab. The bracketed name marks your tab."
+      ],
+      [
+        "Read the notices",
+        "Here opens your present location. Night post opens incoming news. Arrears opens a holding statement or a city debt ledger. No steward goes straight to the appointment sheet. At risk opens the most urgent reported damage. A distant incident can remain in the post before it reaches the Desk."
+      ],
+      [
+        "Choose the right book",
+        "Staff opens the roster, interviews, offices and articles. Works opens crews, danger, titles and transport. Trade holds the purse, stock, credit and patents. Deed opens the owner’s record, cases and journal. On Desk, scroll beyond today’s notices to compare your current mines, filed ward votes and Seals with Council requirements."
+      ],
+      [
+        "Read before you sign",
+        "Watch the A prompt as you move. A Read opens an explanation. A Review opens an unsigned order. B returns to your line. Sign only when ready. At three quarters used, a one-quarter order rings the bell."
+      ]
+    ],
+    "tip": "If your next signature closes the shift, read the Night post and check the exposed holding before signing.",
+    "sources": [
+      "mine/campaign/hours/cabinet.c:76",
+      "mine/campaign/hours/clock.c:37",
+      "mine/campaign/hours/navigation.inc:57",
+      "acceptance/undertaking-hours/release/START-HERE.txt"
+    ]
+  },
+  {
+    "id": "house-sheets",
+    "title": "Read a holding from afar",
+    "deck": "Use the dated statement to choose a journey, then read the holding in person before paying for service.",
+    "route": "Works > Titles & signed reports",
+    "pictures": [
+      [
+        "leases/home-account",
+        "Nine Bells still shows a three-shift-old statement while the owner is in Saint Orra."
+      ],
+      [
+        "protection-post/ordered-and-filed",
+        "The House has signed for Miss Cato. The earlier statement still carries the vacant post."
+      ]
+    ],
+    "blocks": [
+      [
+        "State and Work",
+        "Open Deed, then House register, to follow a named holding. State gives condition, report age and steward. Work gives receipts and costs. For a remote refill, open the named mine’s filed statement. Its two tabs both link to the live Coal bunker. B returns to the same mine."
+      ],
+      [
+        "Risk and Orders",
+        "Risk opens the current forecast and a further leaf of built protection. Compare chances and cover opens the detailed forecast. Orders leads to the map, steward, fittings and dated ledger. The House register’s Risk tab points to the holding with the highest forecast for each cause."
+      ],
+      [
+        "Use the report date",
+        "In town at shift 15, Red Abbey’s State shows both Filed steward Vacant and Ordered Miss Cato. The appointment applies as you sign. The dated statement preserves what its author could report three shifts earlier. Travelling to the holding gives you a fresh reading of conditions and the roster."
+      ],
+      [
+        "Keep the post moving",
+        "Letters can carry cash and cargo as well as news. A working Dove Relay takes a shift off delivery. At grade 2 or 3 it brings remote reports in one shift. A damaged Relay loses that service, so compare the age of key statements if expected receipts and news are late."
+      ]
+    ],
+    "tip": "Use Here or Find on the map for a visit. A report with old cash or ore figures can still reveal the next fault to investigate.",
+    "sources": [
+      "mine/campaign/hours/sheets.c:67",
+      "mine/campaign/hours/sheets.c:197",
+      "mine/campaign/hours/profiles.c:179",
+      "mine/campaign/survey.c:180",
+      "mine/campaign/letters.c:135",
+      "acceptance/undertaking-hours/journeys/protection/README.md"
+    ]
+  },
+  {
+    "id": "house-hire",
+    "title": "Interview for the post",
+    "deck": "Check each candidate’s starting authority and level 2 quirk before paying the retainer and filling a Company post.",
+    "route": "Staff > Search the hiring hall",
+    "pictures": [
+      [
+        "commission/interview",
+        "Shaw’s full bust appears here and in her personnel record. Her $8 retainer and Mine 4 still belong to the terms."
+      ],
+      [
+        "supplemental/hiring-hall-rail",
+        "Rail interviews list both fee and quirk. Open Miss Cato’s dossier to read her authority."
+      ]
+    ],
+    "blocks": [
+      [
+        "Look across three trades",
+        "The Hiring Hall has 48 candidates, sixteen apiece in Mine, Rail and Ward. Change trade with Left or Right and scroll down for more interviews. The deed fixes their order, native grade, fee and latent quirk. Their names, trades, origins and histories carry across deeds. Shaw always opens the Mine list."
+      ],
+      [
+        "Compare the numbers",
+        "Press A to open the full portrait card and read vocation, quirk and starting authority. Own trade adds one point. Shaw has a base grade of 3 and costs $8. Other grades run from 2 to 4. The fee is four times that grade plus $0 to $4 before Recruiting."
+      ],
+      [
+        "Read tomorrow’s trade",
+        "On deed 51A7 Shaw starts at 4, 3 and 3. Miss Cato and Mlle. Voss both start at 2, 3 and 2 for $9. Cato’s Trackwise favours a future rail post. Voss’s Stubborn helps future mine authority. The quirk’s authority effects begin at level 2."
+      ],
+      [
+        "Sign and appoint",
+        "Open Review retainer, check House cash and Seats available, then sign. It costs one quarter and fills one of twelve seats. Recruiting cuts the fee by $1 and adds 3 starting XP and loyalty per rank. At Recruiting V, starting loyalty 75 also gives +1 authority. A new officer starts At liberty."
+      ]
+    ],
+    "tip": "A level 2 quirk can alter a good-looking interview. Pick the officer for the work you expect them to do after training.",
+    "sources": [
+      "mine/campaign/hours/leaders.c:14",
+      "mine/campaign/hours/leaders.c:76",
+      "mine/campaign/hours/leaders.c:270",
+      "mine/campaign/hours/roster.c:28",
+      "mine/campaign/hours/roster.c:265",
+      "acceptance/undertaking-hours/leaders/README.md"
+    ]
+  },
+  {
+    "id": "house-appointments",
+    "title": "Appoint, transfer or recall",
+    "deck": "Read the post an officer is leaving as carefully as the forecast for the post they are about to take.",
+    "route": "Staff > Company register",
+    "pictures": [
+      [
+        "supplemental/company-register",
+        "The roster shows Shaw’s current post and rank. Scroll down for the other company seats."
+      ],
+      [
+        "protection-post/assignment-quote",
+        "Even with repair authority 2, Cato cuts Wilds and Crime by four tickets apiece."
+      ]
+    ],
+    "blocks": [
+      [
+        "Select a working post",
+        "Open an officer in Company register. Use Choose a working post for a mine, rail post or ward. The House must hold the lease. Use Choose a House office for Works or the Purse. Choose city regent from the company list for the regency."
+      ],
+      [
+        "Read the whole quote",
+        "On file identifies the incumbent. Incoming gives the replacement. Vacates warns you which previous post loses its officer. A holding’s quote compares all four chances and gives the new repair authority. Appointment, transfer and recall each cost one quarter and $0. The officer can carry a House office through the move."
+      ],
+      [
+        "Plan both vacancies",
+        "The move removes the officer from their old working post immediately. An outgoing steward’s pending mine instruction loses its authority. Open Mine plan & budget to review the record, then quote both holdings. On deed 51A7, hiring Cato lets Shaw keep Nine Bells while Cato adds rail-vocation cover to Red Abbey."
+      ],
+      [
+        "Free a seat",
+        "Recall from duty, relinquish any office, then check for a pending plan or letter. Open Review retirement from the officer’s card once their post and office are clear. Retirement takes one quarter and frees the seat for $0, with a $0 refund. The House can sign each name once per deed."
+      ]
+    ],
+    "tip": "Check the receipt for who serves now. A dated report may show the old post. Check that the post still supports the officer’s kit.",
+    "sources": [
+      "mine/campaign/hours/roster.c:164",
+      "mine/campaign/hours/roster.c:300",
+      "mine/campaign/estates.c:11",
+      "mine/campaign/hours/leaders.c:236",
+      "mine/campaign/hours/clock.c:21",
+      "acceptance/undertaking-hours/journeys/protection/README.md"
+    ]
+  },
+  {
+    "id": "house-leases",
+    "title": "Working posts and lease prices",
+    "deck": "Before taking a new lease, decide who will keep it open and where its repair money will come from.",
+    "route": "Works > Titles & signed reports",
+    "pictures": [],
+    "table": {
+      "head": [
+        "Post",
+        "Lease range",
+        "Work and appointments"
+      ],
+      "widths": [
+        0.22,
+        0.2,
+        0.58
+      ],
+      "rows": [
+        [
+          "Founding pit",
+          "Opening deed",
+          "Mine steward. Existing plant and its own founding agreement."
+        ],
+        [
+          "Second pit",
+          "$46–53",
+          "Mine steward. Fresh face, working drill and $28 pit till."
+        ],
+        [
+          "Deep pit",
+          "$67–74",
+          "Mine steward. Fresh plant with greater Darkness and Wilds pressure."
+        ],
+        [
+          "Iron Depot",
+          "$28–35",
+          "Rail steward. Working Depot shortens long roads and raises away-mine capacity."
+        ],
+        [
+          "Dove Relay",
+          "$32–39",
+          "Rail steward. Working Relay speeds the mail and covers Wilds and Crime elsewhere."
+        ],
+        [
+          "Glassworks",
+          "$29–36",
+          "Ward steward. Refines Glass. Leasing starts local support at 1."
+        ],
+        [
+          "Physic Row",
+          "$31–38",
+          "Ward steward. Refines Tonic. Leasing starts local support at 1."
+        ],
+        [
+          "Engine Hall",
+          "$38–45",
+          "Ward steward. Refines Coil. Leasing starts local support at 1."
+        ],
+        [
+          "Seal Court",
+          "$44–51",
+          "Ward steward. Refines Seals. Leasing starts local support at 1."
+        ],
+        [
+          "City Regent",
+          "No lease",
+          "Working post. Protects ward support while the owner is away."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read the address",
+        "Mine names and goods depend on the deed. Visit an outlying holding to sign Take the lease. In Saint Orra, open the chosen ward. Every paid lease takes one quarter and opens at grade 1. Check House cash after the purchase and read the new vacancy before moving on."
+      ]
+    ],
+    "tip": "The lease price comes from the deed. Read the actual quote and allow for the travel shifts before you leave to sign it.",
+    "sources": [
+      "mine/campaign/survey.c:65",
+      "mine/campaign/survey.c:217",
+      "mine/campaign/land.c:259",
+      "mine/campaign/estates.c:71",
+      "mine/campaign/type.h:13",
+      "mine/campaign/hours/shift.inc:54",
+      "mine/campaign/hours/standing.c:146"
+    ]
+  },
+  {
+    "id": "house-lease-to-work",
+    "title": "Put a new lease to work",
+    "deck": "Use the first few shifts to staff the new lease, check its condition and fund its operating costs.",
+    "route": "Works > Regional map",
+    "pictures": [
+      [
+        "supplemental/cabinet-holdings",
+        "Mines and wards lists holdings alongside offered leases and opens their maps or sheets."
+      ],
+      [
+        "leases/two-pits",
+        "After the purchase, Red Abbey’s $28 belongs to the pit till. Its stewardship is vacant."
+      ]
+    ],
+    "blocks": [
+      [
+        "Budget on arrival",
+        "In deed 51A7, the first look at Red Abbey shows House cash $39 against a $53 lease. The price sits on the map before you commit to travel. Use the quote to allow for House cash, the journey and protection. Before leaving, check when the holding at home next needs you."
+      ],
+      [
+        "Protect first receipts",
+        "At the mine, open Mine sheet to check the seam and condition. Open Hands, rigs and coal to check staffing and steam. Appoint a steward to handle faults or plans while the House travels. At a support post or ward, check the accounts and steward. Faults can interrupt service and rent."
+      ],
+      [
+        "Raise a productive grade",
+        "At the holding, open Service & patrols and use Right for Protection. Review investment shows the next grade and all four odds. The founding pit starts at grade 0. Upgrades to grades 1, 2 and 3 cost $12, $20 and $28, each $1 cheaper with a Keeper of the Purse."
+      ],
+      [
+        "Choose the return",
+        "Each grade takes a quarter and adds two guard per cause, plus one to away-mine capacity or $1 to ordinary rent at support posts and wards. Grade 2 also gives non-mine holdings one point against Wilds or Crime force. Compare wider protection and check intervals with the price of permanent works."
+      ]
+    ],
+    "tip": "Consider grade 2 at Dove Relay when dated reports repeatedly delay decisions across several holdings. At an isolated pit, compare the hazard-specific works first.",
+    "sources": [
+      "mine/campaign/land.c:176",
+      "mine/campaign/estates.c:239",
+      "mine/campaign/survey.c:223",
+      "mine/campaign/shifts.c:23",
+      "mine/campaign/shifts.c:277",
+      "mine/campaign/hours/shift.inc:54",
+      "acceptance/undertaking-hours/journeys/README.md",
+      "mine/campaign/vault.c:174"
+    ]
+  },
+  {
+    "id": "house-service",
+    "title": "Levels and promotions",
+    "deck": "Give an officer a productive post early. The officer needs service XP for promotion and specialist skills.",
+    "route": "Company register > Review promotion",
+    "pictures": [
+      [
+        "supplemental/inez-shaw-promotion-quote",
+        "Shaw has 14 of the 8 XP required. The $8 fee buys Lieutenant and gives eight loyalty."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Milestone",
+        "XP",
+        "Rank fee",
+        "Result"
+      ],
+      "widths": [
+        0.24,
+        0.11,
+        0.1,
+        0.55
+      ],
+      "rows": [
+        [
+          "Level 0 / Retained",
+          "0",
+          "Entry",
+          "Entry level and rank. The retainer is paid separately."
+        ],
+        [
+          "Level 1 / Lieutenant",
+          "8",
+          "$8",
+          "Level 1 is earned. Lieutenant adds 1 authority and up to 8 loyalty."
+        ],
+        [
+          "Level 2",
+          "24",
+          "No fee",
+          "General authority +1, quirk activates, specialty recorded on service."
+        ],
+        [
+          "Captain",
+          "28",
+          "$16",
+          "A further point of authority and up to 8 loyalty."
+        ],
+        [
+          "Level 3",
+          "48",
+          "No fee",
+          "The work reaching 48 XP leaves a veteran disposition."
+        ],
+        [
+          "Principal",
+          "60",
+          "$27",
+          "The last rank adds 1 authority and up to 8 loyalty."
+        ],
+        [
+          "Levels 4 / 5",
+          "84 / 132",
+          "No fee",
+          "Level 4 adds a second authority point. Level 5 is the last."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Earn at the post",
+        "A working holding yields 1 XP in a shift with receipts. Regency yields 1 per shift. An automatic steward repair yields 6 XP. Each Mentoring rank adds 1 XP to every award. XP stops at 255. Office alone earns no XP."
+      ]
+    ],
+    "tip": "Each promotion takes one quarter. The first pays off early when it opens a kit or an article you will use.",
+    "sources": [
+      "mine/campaign/hours/careers.c:6",
+      "mine/campaign/hours/careers.c:126",
+      "mine/campaign/hours/careers.c:164",
+      "mine/campaign/shifts.c:126",
+      "mine/campaign/hours/clock.c:21",
+      "acceptance/undertaking-hours/careers/README.md"
+    ]
+  },
+  {
+    "id": "house-quirks",
+    "title": "Authority and active quirks",
+    "deck": "Read all four authority numbers on Work to see which parts of an officer’s career suit the proposed post.",
+    "route": "Read complete sheet > Work",
+    "pictures": [],
+    "table": {
+      "head": [
+        "Quirk",
+        "Adds 1 at level 2",
+        "Takes 1 at level 2"
+      ],
+      "widths": [
+        0.26,
+        0.36,
+        0.38
+      ],
+      "rows": [
+        [
+          "Practical",
+          "Mine",
+          "Ward and Regency"
+        ],
+        [
+          "Trackwise",
+          "Rail",
+          "Mine"
+        ],
+        [
+          "Tactful",
+          "Ward and Regency",
+          "Rail"
+        ],
+        [
+          "Methodical",
+          "Ward and Regency",
+          "Mine"
+        ],
+        [
+          "Stubborn",
+          "Mine",
+          "Rail"
+        ],
+        [
+          "Restless",
+          "Rail",
+          "Ward and Regency"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Count the points",
+        "Start with native grade. Add one for matching trade, one per paid rank and one each at levels 2 and 4. Add the active quirk, specialty, veteran disposition, conduct and any Works bonus. A living officer’s authority bottoms out at 1. Ward trade and quirks also apply in Regency."
+      ],
+      [
+        "Earn a specialty",
+        "The assignment that earns level 2 gives a lasting specialty. Mine craft, Rail craft, Ward practice and Civic service each add one in their own workplace. Civic service applies to Regency. The quirk belongs to the person. Some kits accept it as an alternative to the usual trade, even while its authority change is latent."
+      ]
+    ],
+    "tip": "Read the authority line for the actual destination. A Rail officer’s protection at a mine still gets the Rail bonus against Wilds and Crime.",
+    "sources": [
+      "mine/campaign/hours/roster.c:5",
+      "mine/campaign/hours/careers.c:62",
+      "mine/campaign/hours/careers.c:95",
+      "mine/campaign/hours/careers.c:164",
+      "mine/campaign/hours/talents.c:65",
+      "mine/campaign/hours/risk.c:91"
+    ]
+  },
+  {
+    "id": "house-veterans",
+    "title": "The work that makes a veteran",
+    "deck": "Choose which job will carry an officer past 48 XP if you expect to rely on them later.",
+    "route": "Read complete sheet > Work",
+    "pictures": [
+      [
+        "chamber/prior-work",
+        "At 25 XP, Shaw has Civic service and Regency 6. Her veteran disposition is still ahead."
+      ],
+      [
+        "chamber/veteran",
+        "Twelve Mentoring I shifts later, Chamber hand raises Regency to 7 and takes Mine from 9 to 8."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Work at 48 XP",
+        "Disposition",
+        "+1",
+        "−1"
+      ],
+      "widths": [
+        0.34,
+        0.28,
+        0.19,
+        0.19
+      ],
+      "rows": [
+        [
+          "Founding pit",
+          "Pitwise",
+          "Mine",
+          "Regency"
+        ],
+        [
+          "Second or deep pit",
+          "Shaft hardened",
+          "Mine",
+          "Ward"
+        ],
+        [
+          "Iron Depot",
+          "Yard marshal",
+          "Rail",
+          "Mine"
+        ],
+        [
+          "Dove Relay",
+          "Wire keeper",
+          "Rail",
+          "Ward"
+        ],
+        [
+          "City ward",
+          "Ward broker",
+          "Ward",
+          "Rail"
+        ],
+        [
+          "City Regent",
+          "Chamber hand",
+          "Regency",
+          "Mine"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read the next award",
+        "With Mentoring I, five productive shifts can move 38 XP to 48. A successful repair also earns XP and can settle the disposition earlier. Review the posting before the next award. Promotion and transfer preserve both the specialty and veteran disposition."
+      ]
+    ],
+    "tip": "At 49 XP, a Captaincy cost Shaw $16. It restored a point of Mine authority and added a point in every other workplace.",
+    "sources": [
+      "mine/campaign/hours/careers.c:10",
+      "mine/campaign/hours/careers.c:164",
+      "mine/campaign/shifts.c:126",
+      "acceptance/undertaking-hours/household/README.md",
+      "acceptance/undertaking-hours/veterans/README.md"
+    ]
+  },
+  {
+    "id": "house-conduct",
+    "title": "When conduct costs authority",
+    "deck": "Look at both meters before you pay for promotion, an audit or a different assignment.",
+    "route": "Read complete sheet > Risk",
+    "pictures": [],
+    "table": {
+      "head": [
+        "Reading",
+        "Authority effect",
+        "What to review"
+      ],
+      "widths": [
+        0.31,
+        0.22,
+        0.47
+      ],
+      "rows": [
+        [
+          "Loyalty 75–100",
+          "+1",
+          "Commendation or promotion can cross 75 immediately."
+        ],
+        [
+          "Loyalty 35–74",
+          "0",
+          "Sound service builds loyalty one point a shift."
+        ],
+        [
+          "Loyalty 0–34",
+          "−1",
+          "Repair the post, settle overdue city debt and rebuild trust."
+        ],
+        [
+          "Corruption 0–34",
+          "0",
+          "Read again before sending the officer to a profitable remote post."
+        ],
+        [
+          "Corruption 35–69",
+          "−1",
+          "Reduce exposure with Discipline, Double entry or Open Books."
+        ],
+        [
+          "Corruption 70–100",
+          "−2 total",
+          "An audit can cross back below 70. Check the new loyalty too."
+        ],
+        [
+          "Crisis command",
+          "+1",
+          "One paid lesson. Its authority travels with the officer."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Watch the shift",
+        "A sound working post or office usually gains 1 loyalty. A breakdown costs 3, idle rigs give 0, and overdue or unfunded city debt takes 2 more. An officer at liberty loses 1 loyalty every fourth shift while above 55. Serving in both an office and a post counts once."
+      ],
+      [
+        "Read the pressure",
+        "A service fault other than idle rigs, arrears and crisis each add 2 exposure. A remote post grossing $6 or more adds 1. Discipline subtracts its rank. Double entry and Open Books each take 2. Trouble, arrears or crisis still add at least 1 corruption. On a sound shift with exposure covered, presence or Discipline reduces corruption by 1."
+      ]
+    ],
+    "tip": "Watch the two thresholds together. Dropping from loyalty 35 to 34 and rising from corruption 34 to 35 costs two authority.",
+    "sources": [
+      "mine/campaign/hours/loyalty.c:24",
+      "mine/campaign/hours/loyalty.c:70",
+      "mine/campaign/hours/profiles.c:120",
+      "acceptance/undertaking-hours/loyalty/README.md"
+    ]
+  },
+  {
+    "id": "house-training",
+    "title": "Spend on conduct with purpose",
+    "deck": "Training stays with an officer after transfer. Buy care when loyalty or corruption needs to reach a threshold now.",
+    "route": "Read complete sheet > Risk > Training and conduct",
+    "pictures": [
+      [
+        "supplemental/inez-shaw-corruption-record",
+        "Shaw’s loyalty and corruption leave her with a positive conduct effect before any lesson."
+      ],
+      [
+        "supplemental/inez-shaw-audit-quote",
+        "The $10 audit would clear 20 corruption, leave loyalty at 77 and close the shift."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Order",
+        "Fee",
+        "Effect"
+      ],
+      "widths": [
+        0.34,
+        0.22,
+        0.44
+      ],
+      "rows": [
+        [
+          "Crisis command",
+          "$22",
+          "Permanent +1 authority in every workplace."
+        ],
+        [
+          "Double entry",
+          "$18",
+          "Permanent resistance to 2 corruption exposure per shift."
+        ],
+        [
+          "Crew stewardship",
+          "$16",
+          "Permanent +1 loyalty on sound service shifts."
+        ],
+        [
+          "Commendation",
+          "$8",
+          "Up to +20 loyalty. Repeatable when loyalty is below 100."
+        ],
+        [
+          "Independent audit",
+          "$10",
+          "−24 corruption and −6 loyalty, each floored at 0. Repeatable."
+        ],
+        [
+          "Promotion",
+          "$8 / $16 / $27",
+          "From Review promotion. Up to +8 loyalty as well as the rank."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read both results",
+        "Shaw’s quoted audit clears corruption and leaves her above 75 loyalty, keeping her +1 authority on signing. At 38 loyalty and 75 corruption, the same audit gives 32 and 51. Conduct still costs two. A commendation restores one point. Repair the fault to avoid fresh pressure."
+      ]
+    ],
+    "tip": "Lessons are learnt once and every order takes a quarter. Discipline III also lets an officer at liberty shed one corruption per shift.",
+    "sources": [
+      "mine/campaign/hours/loyalty.c:5",
+      "mine/campaign/hours/loyalty.c:109",
+      "mine/campaign/hours/training.c:5",
+      "mine/campaign/hours/clock.c:21",
+      "mine/campaign/hours/talents.c:94",
+      "acceptance/undertaking-hours/loyalty/README.md"
+    ]
+  },
+  {
+    "id": "house-offices",
+    "title": "Offices that serve the estate",
+    "deck": "Give the office to someone you can spare from danger when an article depends on a living signature.",
+    "route": "Company register > Choose a House office",
+    "pictures": [
+      [
+        "public-office/appointment",
+        "Held identifies Shaw’s Works office. The same list lets her relinquish it or transfer to another office."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Office",
+        "Effect while held",
+        "Good use"
+      ],
+      "widths": [
+        0.28,
+        0.38,
+        0.34
+      ],
+      "rows": [
+        [
+          "Master of Works",
+          "+1 Mine and Rail authority across the House.",
+          "Strengthen every steward at a mine or rail post."
+        ],
+        [
+          "Keeper of the Purse",
+          "−$1 on each holding grade upgrade.",
+          "Appoint ahead of several investments. Can use Wage Book."
+        ],
+        [
+          "House Envoy",
+          "+1 ward vote guard, or +2 at Captain or Principal.",
+          "Keep support under pressure. Can use Petition Docket."
+        ],
+        [
+          "Keeper of Lanterns",
+          "−2 Darkness pressure across the estate.",
+          "Put in office while tremors or awakening threaten mines."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Seat and qualify",
+        "An officer can hold one working post and one office. Choose a House office, review the incumbent and any vacancy you will create, then sign for $0 and a quarter. An office appointment never requires a paid rank. Several article and kit effects do."
+      ]
+    ],
+    "tip": "A working steward can also sponsor an article. Use a safer post, or an officer serving solely in office, when losing sponsorship would hurt several holdings.",
+    "sources": [
+      "mine/campaign/hours/roster.c:6",
+      "mine/campaign/hours/roster.c:227",
+      "mine/campaign/hours/careers.c:95",
+      "mine/campaign/survey.c:223",
+      "mine/campaign/hours/standing.c:146",
+      "mine/campaign/hours/risk.c:110",
+      "mine/campaign/hours/talents.c:94"
+    ]
+  },
+  {
+    "id": "house-articles",
+    "title": "Four articles, two signatures",
+    "deck": "Check the bargain against the whole estate. Relief at one holding can shift the burden to another.",
+    "route": "Staff > Articles of the House",
+    "pictures": [
+      [
+        "articles/sponsors",
+        "Shaw’s Lieutenant rank qualifies the pair. Voss can still hold the Retained rank."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Article",
+        "Sponsors and study",
+        "Price and pressure",
+        "First standing"
+      ],
+      "widths": [
+        0.2,
+        0.31,
+        0.26,
+        0.23
+      ],
+      "rows": [
+        [
+          "Foundry Article",
+          "Works + Purse. Metallurgy I.",
+          "$10. Darkness −7, Politics +3.",
+          "Pit Union +5. Exchange Bank −4."
+        ],
+        [
+          "Ward Compact",
+          "Envoy + Purse. Diplomacy I.",
+          "$12. Politics −8, Crime +4.",
+          "Exchange Bank +5. Ash Chapel −4."
+        ],
+        [
+          "Moor Passage",
+          "Works + Lanterns. Logistics I.",
+          "$8. Wilds −8, Darkness +3.",
+          "Ash Chapel +5. Pit Union −4."
+        ],
+        [
+          "Watch Article",
+          "Envoy + Lanterns. Watch I.",
+          "$14. Crime −7, Wilds +4.",
+          "Cinder Club +5. Ash Chapel −4."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read both provisions",
+        "One article can be on file. Sign for one quarter with two different sponsors, at least one Lieutenant or higher, and the required patent. The two pressure changes apply to every holding. Clipping and shared odds can change the displayed ticket difference."
+      ]
+    ],
+    "tip": "Check the first standing changes as well as the sampled forecast. The odds preview isolates the article terms, while standing can also move Politics.",
+    "sources": [
+      "mine/campaign/hours/articles.c:8",
+      "mine/campaign/hours/articles.c:39",
+      "mine/campaign/hours/articles.c:82",
+      "mine/campaign/hours/articles.c:190",
+      "acceptance/undertaking-hours/articles/README.md"
+    ]
+  },
+  {
+    "id": "house-sponsorship",
+    "title": "Keep an article in force",
+    "deck": "Leave both sponsors seated if your holdings rely on the bargain, or have a qualified replacement ready.",
+    "route": "Staff > Articles of the House",
+    "pictures": [
+      [
+        "articles/ratified",
+        "The Foundry terms put Nine Bells at Darkness 9 and Politics 7 in 64."
+      ],
+      [
+        "vacancy/vacancy",
+        "With the Purse vacant, the comparison to repeal is flat. The filed article is suspended."
+      ]
+    ],
+    "blocks": [
+      [
+        "Compare before signing",
+        "Press Left or Right to choose an article. The first page shows the two hazards and a sample forecast. Scroll down for the sponsors and their study. Open Review ratification. Check time, price and standing changes. Press B if these terms interfere with a more urgent order."
+      ],
+      [
+        "Follow a real signing",
+        "On deed 51A7, Lieutenant Shaw held Works and Voss held the Purse once the House had Metallurgy I. At Nine Bells, the $10 Foundry Article moved Darkness from 16 to 9 and Politics from 4 to 7. Pit Union standing rose from 73 to 78 and the Exchange Bank fell from 50 to 46."
+      ],
+      [
+        "Restore a vacancy",
+        "When Voss relinquished the Purse, the article remained filed and both terms stopped applying. Restoring a qualifying pair reopened the provisions without another fee or change of standing. Read the Night post after a dangerous shift. An unreported loss can suspend live terms before the vacancy appears in the book."
+      ],
+      [
+        "Repeal with intent",
+        "Review repeal costs $0 and no time. A fresh ratification costs its fee and one quarter even if the same article was signed earlier. Standing changes on the first signature of each article only. To change articles, clear the current filing and check the new pair before paying again."
+      ]
+    ],
+    "tip": "Promote at least one likely replacement to Lieutenant if your two authorised signatories regularly take on dangerous working posts.",
+    "sources": [
+      "mine/campaign/hours/articles.c:39",
+      "mine/campaign/hours/articles.c:82",
+      "mine/campaign/hours/articles.c:206",
+      "mine/campaign/hours/clock.c:19",
+      "acceptance/undertaking-hours/household/README.md"
+    ]
+  },
+  {
+    "id": "house-specialists",
+    "title": "Post a specialist before departure",
+    "deck": "Compare the work an officer does today with what a different vacancy will cost the House tomorrow.",
+    "route": "Company register > Choose a working post",
+    "pictures": [
+      [
+        "commission/security",
+        "Shaw’s Mine authority 4 removes eight Darkness tickets. Repair authority still reads four."
+      ],
+      [
+        "veteran/veteran-in-pit",
+        "Back at Nine Bells after promotion, Captain Shaw still carries the Chamber hand disposition."
+      ]
+    ],
+    "blocks": [
+      [
+        "Compare two stewards",
+        "At starting authority 4, Mine-vocation Shaw can take eight Darkness pressure and four each from the other causes. Rail-vocation Cato at Mine authority 2 takes two each from Darkness and Politics, and four each from Wilds and Crime. Compare their actual quotes to account for shared odds and present cover."
+      ],
+      [
+        "Keep a route open",
+        "A Rail officer can be more valuable at Dove Relay if their authority and available House cash keep it in service. A working Relay protects the rest of the estate and speeds dispatches. Transfer a more experienced steward to a single mine when local Darkness and repair force threaten its main receipts."
+      ],
+      [
+        "Plan for an absent owner",
+        "The Guard leaf in Compare ward support includes the ward steward and the Envoy. While you are in town, your presence adds three. When you leave, a live regent adds their full Regency authority. If appointing one vacates a ward, measure whether the other wards gain enough to justify the move."
+      ],
+      [
+        "Check work after a move",
+        "An officer’s level, rank, specialty and veteran disposition travel with them. Open Work to compare all four ratings, then scroll to confirm equipped skills still operate. The office follows the person too. A recall buys time during an unresolved fault, and can prompt you to issue a fresh mine plan later."
+      ]
+    ],
+    "tip": "Before a long trip, name one officer who can keep an important holding open and one who can cover any office the House relies on.",
+    "sources": [
+      "mine/campaign/hours/careers.c:95",
+      "mine/campaign/hours/risk.c:91",
+      "mine/campaign/hours/standing.c:146",
+      "mine/campaign/hours/sheets.c:67",
+      "mine/campaign/hours/profiles.c:58",
+      "mine/campaign/hours/plans.c:27",
+      "mine/campaign/borough.c:190"
+    ]
+  },
+  {
+    "id": "house-checks",
+    "title": "Read the next service check",
+    "deck": "Check when the next danger check falls. Read which protections will apply at that shift.",
+    "route": "Works > Danger forecast",
+    "pictures": [
+      [
+        "commission/forecast",
+        "At the founding pit, there are six office shifts before another chance is drawn."
+      ],
+      [
+        "protection-patrol/red-abbey-before-cover",
+        "The four Red Abbey chances add to 29. The other 35 are quiet outcomes."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the full forecast",
+        "Use Danger forecast for the mine named on Works. At another holding, open Risk and Compare chances and cover. Forecast displays one share of 64 per cause. Zero is Unheard of, 1–8 Rare, 9–23 Occasional, 24–63 Frequent and 64 Constant. Any remaining chances are quiet."
+      ],
+      [
+        "Read the countdown",
+        "The founding pit starts seven office shifts from its first check. A new lease starts eight to twelve away. After any check, including a quiet one, the next interval is seven plus the holding grade plus zero to six. A service repair signed on site schedules nine to fourteen shifts."
+      ],
+      [
+        "Watch work and travel",
+        "An existing fault pauses new checks while the fault persists. Office shifts still pass while travelling, running the works or closing the fourth quarter. At the active mine under direct command, field events take over and its office countdown waits. Other holdings can reach their checks while you are underground."
+      ],
+      [
+        "Read the comparison",
+        "Press Right for Defences. Scroll through causes to see Place and opposition, then compare the steward, patrol, lasting work, fitting and next grade. From afar the book excludes patrol cover and uses filed information where live conditions are unknown. Visit for the current timing, patrol count and repair quote."
+      ]
+    ],
+    "tip": "When the next check is one shift away, use your remaining quarters for the order that must take effect before the bell.",
+    "sources": [
+      "mine/campaign/vault.c:174",
+      "mine/campaign/estates.c:71",
+      "mine/campaign/estates.c:91",
+      "mine/campaign/shifts.c:72",
+      "mine/campaign/shifts.c:292",
+      "mine/campaign/hours/watch.c:27",
+      "mine/campaign/hours/risk.c:178"
+    ]
+  },
+  {
+    "id": "house-pressure",
+    "title": "Where each danger comes from",
+    "deck": "Start with the holding’s exposure, then account for the changes shown under Place and opposition.",
+    "route": "Danger forecast > Defences",
+    "pictures": [],
+    "table": {
+      "head": [
+        "Holding",
+        "Darkness / Wilds",
+        "Politics / Crime"
+      ],
+      "widths": [
+        0.36,
+        0.32,
+        0.32
+      ],
+      "rows": [
+        [
+          "Founding pit",
+          "9 / 7",
+          "4 / 8"
+        ],
+        [
+          "Second pit",
+          "14 / 13",
+          "5 / 9"
+        ],
+        [
+          "Deep pit",
+          "21 / 16",
+          "5 / 10"
+        ],
+        [
+          "Iron Depot",
+          "2 / 7",
+          "9 / 18"
+        ],
+        [
+          "Dove Relay",
+          "3 / 13",
+          "7 / 9"
+        ],
+        [
+          "Glassworks",
+          "2 / 0",
+          "18 / 13"
+        ],
+        [
+          "Physic Row",
+          "1 / 0",
+          "14 / 16"
+        ],
+        [
+          "Engine Hall",
+          "3 / 0",
+          "16 / 11"
+        ],
+        [
+          "Seal Court",
+          "6 / 0",
+          "20 / 9"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Add place and time",
+        "Start with the row above. At mines, Darkness adds one per four Tremors, up to 24, plus 22 in crisis. Elsewhere it adds one per twelve Tremors, up to 8, plus 6 in crisis. Wilds adds distance to Orra up to ten hexes and ten more in crisis, at outlying posts and mines."
+      ],
+      [
+        "Add opposition",
+        "Politics adds twice Heat, up to 32, plus half the shortfall below 50 standing. For standing, use Pit Union at mines and Cinder Club at Iron Depot. Use Engine Hall at Dove Relay and the local guild for a ward. Crime adds Heat up to 18 and two per theft up to six more. Round down and cap each cause at 64."
+      ]
+    ],
+    "tip": "Compare all four odds after a surge in Heat or the awakening. A previously sufficient work can leave an important holding exposed.",
+    "sources": [
+      "mine/campaign/hours/risk.c:10",
+      "mine/campaign/hours/risk.c:27",
+      "mine/campaign/hours/watch.c:63"
+    ]
+  },
+  {
+    "id": "house-guard",
+    "title": "What changes the odds",
+    "deck": "Combine a fitting, a steward and permanent protection using the same arithmetic that produces the service forecast.",
+    "route": "Danger forecast > Defences",
+    "pictures": [],
+    "table": {
+      "head": [
+        "Source",
+        "Pressure taken away"
+      ],
+      "widths": [
+        0.29,
+        0.71
+      ],
+      "rows": [
+        [
+          "Holding grade",
+          "2 per grade against each cause."
+        ],
+        [
+          "Steward",
+          "Authority up to 6 for every cause. Double it for a matching vocation."
+        ],
+        [
+          "Vocation match",
+          "Mine against Darkness. Rail against Wilds and Crime. Ward against Politics."
+        ],
+        [
+          "Equipped Order",
+          "In service, Lamp Round, Scout Line and Ward Hearing subtract 6 each. Night Watch subtracts 3."
+        ],
+        [
+          "Patrol",
+          "2 Darkness, 11 Wilds, 3 Politics, 13 Crime. Add 1 against Wilds per Gunnery rank."
+        ],
+        [
+          "Working Relay",
+          "3 Wilds and 3 Crime at every other holding."
+        ],
+        [
+          "Keeper of Lanterns",
+          "2 Darkness at every holding."
+        ],
+        [
+          "Patents",
+          "2 per rank in Ventilation against Darkness, Diplomacy against Politics or Watch against Crime."
+        ],
+        [
+          "Permanent works",
+          "The built work takes its listed guard from its own cause."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Calculate the chances",
+        "Add the fitting and article terms to pressure and subtract guard. Clamp each cause to 0–64. If their total exceeds 64, accumulate them in forecast order. Multiply each running total by 64, divide by the grand total and round down. Differences between successive results are the final tickets."
+      ],
+      [
+        "Read a crowded draw",
+        "For pressures of 32, 32, 16 and 0, the cumulative results are 25, 51, 64 and 64. That gives 25, 26, 13 and 0 tickets. Cutting Darkness by 16 raises Wilds to 32. After both Red Abbey patrol checks are spent, Darkness 25 less 2 grade, 3 steward and 16 rail gives 4."
+      ]
+    ],
+    "tip": "Forecast cover uses the first six authority points. Compare the full rating for ward vote guard and as a buffer against declining conduct.",
+    "sources": [
+      "mine/campaign/hours/risk.c:91",
+      "mine/campaign/hours/risk.c:118",
+      "mine/campaign/hours/talents.c:11",
+      "mine/campaign/hours/watch.c:80",
+      "acceptance/undertaking-hours/journeys/protection/README.md"
+    ]
+  },
+  {
+    "id": "house-works",
+    "title": "Permanent works by holding",
+    "deck": "Choose the hazard you will cover for the life of the deed. Read the work it blocks before signing.",
+    "route": "Danger forecast > Fit works or equipment",
+    "pictures": [
+      [
+        "supplemental/permanent-works-nine-bells",
+        "Each mine has four works to quote. Once you build one, its paired alternative is blocked."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Cause",
+        "Mine",
+        "Rail post",
+        "Ward"
+      ],
+      "widths": [
+        0.15,
+        0.28,
+        0.29,
+        0.28
+      ],
+      "rows": [
+        [
+          "Darkness",
+          "Shaft lamp rail. $22, guard 16.",
+          "Stone oratory. $20, guard 12.",
+          "White lamp gallery. $20, guard 11."
+        ],
+        [
+          "Wilds",
+          "Iron shaft grille. $24, guard 14.",
+          "Palisade. $24, guard 16.",
+          "Iron boundary rail. $18, guard 10."
+        ],
+        [
+          "Politics",
+          "Wage court. $16, guard 10.",
+          "Public tariff board. $18, guard 12.",
+          "Parish hearing room. $24, guard 16."
+        ],
+        [
+          "Crime",
+          "Pay chest vault. $18, guard 12.",
+          "Bonded storehouse. $22, guard 14.",
+          "Counting room safe. $22, guard 15."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Two places per holding",
+        "Build one work from Darkness and Wilds and one from Politics and Crime. Each signature takes a quarter. Built and Blocked mark the result. These works are permanent, even if the steward leaves. A Treasury privilege that builds a work follows the same limits."
+      ]
+    ],
+    "tip": "Where a Rail steward and Dove Relay already cover Wilds, quote the lamp rail and see how much Darkness remains once the patrol expires.",
+    "sources": [
+      "mine/campaign/hours/security.c:10",
+      "mine/campaign/hours/security.c:42",
+      "mine/campaign/hours/security.c:122",
+      "mine/campaign/hours/relics.c:144",
+      "mine/campaign/hours/clock.c:28",
+      "acceptance/undertaking-hours/investments/README.md"
+    ]
+  },
+  {
+    "id": "house-gear",
+    "title": "Choose a replaceable fitting",
+    "deck": "Fit a temporary answer to today’s risk while you decide which permanent work the holding will need later.",
+    "route": "Defences & fittings > Gear",
+    "pictures": [
+      [
+        "supplemental/gear-red-abbey",
+        "Red Abbey can take a fitting even with the shaft lamp rail already built."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Fitting",
+        "Fee",
+        "Pressure change",
+        "Use"
+      ],
+      "widths": [
+        0.24,
+        0.11,
+        0.3,
+        0.35
+      ],
+      "rows": [
+        [
+          "Plain fitting",
+          "$3",
+          "No modifier.",
+          "Removes the current gear."
+        ],
+        [
+          "Hooded lamps",
+          "$10",
+          "Darkness −8, Wilds +4.",
+          "Bridge a light shortage where Wilds is already covered."
+        ],
+        [
+          "Lock boxes",
+          "$12",
+          "Crime −8, Politics +3.",
+          "Shield a supply post where standing holds steady."
+        ],
+        [
+          "Loading crane",
+          "$16",
+          "Crime +5.",
+          "Run with Cargo Tally for more output or rent."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Check the condition",
+        "Fit one item at a time for one quarter. Changing gear leaves all permanent works intact. A crane raises Crime exposure whenever fitted. Its return needs a qualified steward with Cargo Tally and a working holding. Plan the post and fitting together."
+      ]
+    ],
+    "tip": "Before fitting a crane at a distant post, quote the Crime odds and budget the replacement fitting if you later move the officer.",
+    "sources": [
+      "mine/campaign/hours/gear.c:11",
+      "mine/campaign/hours/gear.c:32",
+      "mine/campaign/hours/gear.c:71",
+      "mine/campaign/hours/clock.c:28",
+      "acceptance/undertaking-hours/equipment/README.md"
+    ]
+  },
+  {
+    "id": "house-quiet-watches",
+    "title": "Two quiet watches at Red Abbey",
+    "deck": "Pair a temporary patrol with lasting protection, and read the forecast again when the patrol has spent its two checks.",
+    "route": "Mine sheet > Risk > Compare chances and cover",
+    "pictures": [
+      [
+        "protection-patrol/patrol-quote",
+        "Cato is already posted. The $12 patrol now covers all remaining Wilds, Politics and Crime."
+      ],
+      [
+        "protection-patrol/lamp-rail-quote",
+        "The $22 lamp rail cuts the remaining Darkness odds and blocks the iron shaft grille."
+      ]
+    ],
+    "blocks": [
+      [
+        "Buy the near-term cover",
+        "A patrol is $12 and one quarter. Sign while at the holding from Service & patrols under Protection, or from Defences. At shift 16 in deed 51A7, Miss Cato is steward and the next check is three shifts away. Patrol takes Wilds from 9 to 0 and Crime from 3 to 0."
+      ],
+      [
+        "Cover recurring risk",
+        "With the patrol posted, Darkness still reads 14 in 64. The shaft lamp rail removes that exposure at signing. The House pays $22 and a quarter. When all four live odds read zero, both forms of cover are serving. The rail keeps its sixteen guard points through later changes."
+      ],
+      [
+        "Count both checks",
+        "Red Abbey uses one patrol check at shift 19 and the other at 32. Both draws are quiet. The local forecast counts remaining patrol checks and quiet tickets. From Saint Orra, patrol use can vary and the book omits those readings."
+      ],
+      [
+        "Read the next interval",
+        "At shift 32, the patrol is spent. The local book gives 52 quiet tickets, 4 Darkness, 7 Wilds and 1 Crime. Renew for $12 to quote 62 quiet. Check the next danger date and press B if you want to keep your cash."
+      ]
+    ],
+    "tip": "Before leaving, check whether your route lasts long enough to use both checks. A cold boiler or emptied till still needs work of its own.",
+    "sources": [
+      "mine/campaign/hours/watch.c:159",
+      "mine/campaign/hours/security.c:122",
+      "mine/campaign/hours/risk.c:246",
+      "mine/campaign/estates.c:246",
+      "acceptance/undertaking-hours/journeys/protection/README.md"
+    ]
+  },
+  {
+    "id": "house-repairs",
+    "title": "Keep the steward able to repair",
+    "deck": "After an incident, check the fault’s force, the steward’s authority and the cash available for repair.",
+    "route": "Service & patrols > Review repair bill",
+    "pictures": [
+      [
+        "moth-evidence/repair",
+        "At Glassworks, a severity-four fault bills $11. The service book identifies a vacant stewardship."
+      ],
+      [
+        "protection-patrol/on-site-steward",
+        "Red Abbey’s local State finds 83 ore under the drill and gives a remedy for cold steam."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read incident force",
+        "A selected cause rolls force from one to six. Add one at raw pressure 24 or above, capping at six. Against Wilds or Crime, lift armour and live, staffed and powered towers each take one, up to two in all. Hired Guard takes one from any cause. Force zero is guarded."
+      ],
+      [
+        "Fund the response",
+        "A steward repairs automatically when authority meets the remaining force and cash is available. Force 5 needs authority 5 and a $13 repair bill, from $3 plus twice force. The mine needs $19 to pay it and keep $6 in the till. Other holdings pay directly from House cash."
+      ],
+      [
+        "Restore service yourself",
+        "Visit and open Review repair bill. Accounting and a Purse officer’s in-service Wage Book can reduce the manual charge. At a mine with wage arrears, Settle and add $24 clears the debt and funds the till. Rigs idle needs a local diagnosis. State directs you to the rig, route, crew, fuel or new ground."
+      ],
+      [
+        "Recall before a loss",
+        "An unresolved severity-five or severity-six fault can kill the steward on its fifth unrepaired shift. Recall from duty if you cannot restore the holding before then. Night post can lag behind a death. On delivery, a loss clears the officer’s post and House office, exposing any dependent article."
+      ]
+    ],
+    "tip": "On a failed mine repair, Darkness or Politics stops the lift. Wilds or Crime disables a working boiler, or the lift if none can be disabled.",
+    "sources": [
+      "mine/campaign/hours/risk.c:238",
+      "mine/campaign/shifts.c:23",
+      "mine/campaign/shifts.c:72",
+      "mine/campaign/survey.c:232",
+      "mine/campaign/estates.c:91",
+      "mine/campaign/land.c:176",
+      "mine/campaign/letters.c:85",
+      "acceptance/undertaking-hours/risk/README.md"
+    ]
+  }
+]

@@ -116,6 +116,12 @@ enum {
     CART_LOADING_TICKS = 7, CART_LOADING_CREDIT_SHIFT = 3
 };
 
+uint8_t sim_freight_braked(const SimCart *cart) MINE_BANKED
+{
+    return (cart->phase == MINE_FREIGHT_OUTBOUND || cart->phase == MINE_FREIGHT_RETURNING) &&
+           (cart->timer & (CART_EDGE_CLOCK | CART_BRAKE)) == CART_BRAKE;
+}
+
 void hours_freight_pause(SimCart *cart, uint8_t ticks) MINE_BANKED
 {
     if (!ticks || (cart->phase != MINE_FREIGHT_OUTBOUND &&

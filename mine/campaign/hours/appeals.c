@@ -199,13 +199,14 @@ static void register_page(void)
         const Hearing *hearing=&hearings[id];
         uint8_t visible=open_file(hearing);
         option(y,PG_APPEAL,id,visible ? hearing->title : "Sealed hearing");
+        if (!visible) { add(y," "); num(y,id+1u); }
         row(y+1u,venues[hearing->venue]);
         if (visible) {
             hint(y+2u,(HRS.duties&bit(id)) ? orders[!!(HRS.acclaim&bit(id))] : "Testimony admitted");
         } else hint(y+2u,parent_closed(hearing) ? "Supporting testimony due" : "First verdict due");
     }
     atlas(15,U.tab ? PEAK : CITY);
-    option(16,PG_MANUAL,HI_CASES,"[i] Reading the appeals");
+    option(16,PG_MANUAL,HI_CASES,"How appeals work");
 }
 
 static void link_file(uint8_t y,uint8_t id)
@@ -218,7 +219,7 @@ static void sealed(const Hearing *hearing)
 {
     headline(1,"Sealed hearing");
     gold(2,venues[hearing->venue]);
-    hint(5,parent_closed(hearing) ? "Supporting testimony due." : "File the first verdict.");
+    hint(5,parent_closed(hearing) ? "Hear the supporting witness." : "File the first verdict.");
     gold(9,"Principal file");
     link_file(10,hearing->parent);
     if (parent_closed(hearing)) {
@@ -226,7 +227,7 @@ static void sealed(const Hearing *hearing)
         link_file(13,hearing->evidence);
     }
     atlas(15,place_of(hearing));
-    option(16,PG_MANUAL,HI_CASES,"[i] Reading the appeals");
+    option(16,PG_MANUAL,HI_CASES,"How appeals work");
 }
 
 static void witness(const Hearing *hearing)
@@ -241,7 +242,7 @@ static void witness(const Hearing *hearing)
     gold(12,"Supporting testimony");
     link_file(13,hearing->evidence);
     atlas(15,place_of(hearing));
-    option(16,PG_MANUAL,HI_CASES,"[i] Reading the appeals");
+    option(16,PG_MANUAL,HI_CASES,"How appeals work");
 }
 
 static void summary(uint8_t y,const Hearing *hearing,uint8_t uphold)

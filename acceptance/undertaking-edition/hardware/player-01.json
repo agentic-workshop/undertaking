@@ -1,0 +1,335 @@
+{
+  "source": "Official ModRetro USB client. Original operation results with session, process, device tokens and machine-specific paths omitted.",
+  "build": "Undertaking Build 001",
+  "romInspection": {
+    "path": "acceptance/undertaking-edition/release/undertaking.gbc",
+    "sizeBytes": 2097152,
+    "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+    "title": "UNDERTAKINGHRS",
+    "colorMode": "gbc-only",
+    "colorFlag": 192,
+    "cartridgeType": 27,
+    "cartridgeTypeName": "MBC5+RAM+BATTERY",
+    "mapper": "MBC5",
+    "romSizeCode": 6,
+    "declaredRomSizeBytes": 2097152,
+    "ramSizeCode": 2,
+    "declaredRamSizeBytes": 8192,
+    "nintendoLogoValid": true,
+    "headerChecksum": 71,
+    "computedHeaderChecksum": 71,
+    "headerChecksumValid": true,
+    "valid": true
+  },
+  "preflight": {
+    "operationId": "8aebf80faa466742b8c07d6f9ce705f2efffd222848e19542b002fb35a830ae2",
+    "command": "list_devices",
+    "requestId": "undertaking-build001-write-pre-20261216-124043",
+    "state": "succeeded",
+    "stage": "finished",
+    "createdAt": "2026-12-16T12:40:50.402Z",
+    "success": true,
+    "finishedAt": "2026-12-16T12:40:50.820Z",
+    "automaticRetry": false,
+    "cartridgeWrite": "not-dispatched",
+    "processClosure": [
+      {
+        "command": "list-devices",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:40:50.806Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:40:50.813Z"
+        }
+      }
+    ],
+    "count": 1,
+    "diagnostics": [],
+    "conflicts": [],
+    "unmatched": [],
+    "device": {
+      "player": 1,
+      "location": {
+        "bus_id": "02",
+        "port_chain": [
+          1
+        ]
+      },
+      "player_function": {
+        "product": "Chromatic - Player 01",
+        "product_id": 257,
+        "vendor_id": 14158
+      },
+      "gwu2x": {
+        "product": "GWU2X",
+        "product_id": 288,
+        "vendor_id": 13226
+      }
+    }
+  },
+  "flash": {
+    "operationId": "083c3ee101f05d5fceb60508e4aa1c2dfbb213c8a00e0cf48fa6fc4b7c0f9586",
+    "command": "flash",
+    "requestId": "undertaking-build001-7ff2f4da-player01-20261216-124115",
+    "state": "succeeded",
+    "stage": "finished",
+    "createdAt": "2026-12-16T12:41:22.097Z",
+    "success": true,
+    "finishedAt": "2026-12-16T12:42:57.882Z",
+    "automaticRetry": false,
+    "cartridgeWrite": "vendor-reported-success",
+    "processClosure": [
+      {
+        "command": "list-devices",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:41:22.523Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:41:22.529Z"
+        }
+      },
+      {
+        "command": "write-homebrew",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:42:57.843Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:42:57.850Z"
+        }
+      }
+    ],
+    "result": {
+      "rom": {
+        "path": "acceptance/undertaking-edition/release/undertaking.gbc",
+        "sizeBytes": 2097152,
+        "sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+        "title": "UNDERTAKINGHRS",
+        "colorMode": "gbc-only",
+        "colorFlag": 192,
+        "cartridgeType": 27,
+        "cartridgeTypeName": "MBC5+RAM+BATTERY",
+        "mapper": "MBC5",
+        "romSizeCode": 6,
+        "declaredRomSizeBytes": 2097152,
+        "ramSizeCode": 2,
+        "declaredRamSizeBytes": 8192,
+        "nintendoLogoValid": true,
+        "headerChecksum": 71,
+        "computedHeaderChecksum": 71,
+        "headerChecksumValid": true,
+        "valid": true
+      },
+      "selectedDevice": {
+        "gwu2x": {
+          "product": "GWU2X",
+          "product_id": 288,
+          "vendor_id": 13226
+        },
+        "location": {
+          "bus_id": "02",
+          "port_chain": [
+            1
+          ]
+        },
+        "player": 1,
+        "player_function": {
+          "product": "Chromatic - Player 01",
+          "product_id": 257,
+          "vendor_id": 14158
+        }
+      },
+      "diagnostics": [],
+      "vendorResult": {
+        "elapsedMs": 94953,
+        "player": 1,
+        "rom": "undertaking.gbc",
+        "romSha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c"
+      },
+      "manualBootAndPlayVerified": false
+    }
+  },
+  "rediscovery": {
+    "operationId": "8ee56743e82334dda69fbe0362ac295b3e2c50b92d100bb16b36a5712b52bd95",
+    "command": "list_devices",
+    "requestId": "undertaking-001-player01-20261216-124302-after",
+    "state": "succeeded",
+    "stage": "finished",
+    "createdAt": "2026-12-16T12:43:12.255Z",
+    "success": true,
+    "finishedAt": "2026-12-16T12:43:12.626Z",
+    "automaticRetry": false,
+    "cartridgeWrite": "not-dispatched",
+    "processClosure": [
+      {
+        "command": "list-devices",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:12.613Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:12.619Z"
+        }
+      }
+    ],
+    "count": 1,
+    "diagnostics": [],
+    "conflicts": [],
+    "unmatched": [],
+    "device": {
+      "player": 1,
+      "location": {
+        "bus_id": "02",
+        "port_chain": [
+          1
+        ]
+      },
+      "player_function": {
+        "product": "Chromatic - Player 01",
+        "product_id": 257,
+        "vendor_id": 14158
+      },
+      "gwu2x": {
+        "product": "GWU2X",
+        "product_id": 288,
+        "vendor_id": 13226
+      }
+    }
+  },
+  "postWriteInspection": {
+    "operationId": "682cb05238fec2a007031cb9ce13dd397ef9cf7c4a775a0e3c9c4557af02fa2b",
+    "command": "detect_cartridge",
+    "requestId": "undertaking-001-player01-20261216-124315-header",
+    "state": "succeeded",
+    "stage": "finished",
+    "createdAt": "2026-12-16T12:43:24.058Z",
+    "success": true,
+    "finishedAt": "2026-12-16T12:43:29.862Z",
+    "automaticRetry": false,
+    "cartridgeWrite": "not-dispatched",
+    "processClosure": [
+      {
+        "command": "list-devices",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:24.393Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:24.399Z"
+        }
+      },
+      {
+        "command": "detect-cart",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:29.849Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-16T12:43:29.856Z"
+        }
+      }
+    ],
+    "result": {
+      "vendorResult": {
+        "cartridge": {
+          "header": {
+            "cartridge_type": "MBC5+RAM+BATTERY",
+            "cartridge_type_code": 27,
+            "cgb_flag": 192,
+            "cgb_support": "required",
+            "computed_header_checksum": 71,
+            "destination": "japan_and_possibly_overseas",
+            "destination_code": 0,
+            "effective_licensee_code": "00",
+            "entry_point": "1855ffff",
+            "global_checksum": 61096,
+            "header_checksum": "valid",
+            "licensee": "None",
+            "manufacturer_code": "HRS",
+            "new_licensee_code": "00",
+            "old_licensee_code": 51,
+            "ram_size": {
+              "banks": 1,
+              "bytes": 8192,
+              "code": 2
+            },
+            "rom_size": {
+              "banks": 128,
+              "bytes": 2097152,
+              "code": 6
+            },
+            "rom_version": 1,
+            "sgb_flag": 0,
+            "sgb_support": "not_supported",
+            "stored_header_checksum": 71,
+            "title": "UNDERTAKING"
+          },
+          "flash": {
+            "capacity_bytes": 4194304,
+            "make": "ISSI",
+            "model": "IS29GL032-70TLET-TR",
+            "sector_size_bytes": 65536
+          }
+        }
+      },
+      "selectedDevice": {
+        "gwu2x": {
+          "product": "GWU2X",
+          "product_id": 288,
+          "vendor_id": 13226
+        },
+        "location": {
+          "bus_id": "02",
+          "port_chain": [
+            1
+          ]
+        },
+        "player": 1,
+        "player_function": {
+          "product": "Chromatic - Player 01",
+          "product_id": 257,
+          "vendor_id": 14158
+        }
+      },
+      "diagnostics": []
+    }
+  },
+  "checks": {
+    "vendorDigestMatchesInspectedFile": true,
+    "headerMatchesInspectedFile": true,
+    "expectedGlobalChecksum": 61096,
+    "observedGlobalChecksum": 61096,
+    "headerVersion": 1,
+    "fullCartridgeReadback": false,
+    "manualBootAndPlayVerified": false,
+    "saveContentsVerified": false,
+    "separateSaveWipe": false,
+    "backupMade": false
+  }
+}

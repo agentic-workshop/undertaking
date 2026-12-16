@@ -12,6 +12,10 @@
 #define v house_video
 #ifdef MINE_HOURS
 #define HOUSE_LETTERPRESS_MARKS
+#include "hours/shift_dial.h"
+#include "score.h"
+#include "menu/layout.h"
+void hours_scroll_controls(void) MINE_BANKED;
 #endif
 #include "letterpress.h"
 
@@ -75,6 +79,7 @@ static uint8_t map_page(uint8_t page)
 
 static uint8_t selection(void)
 {
+    if (MN.paint) return U.choices ? U.cursor+1u : 0;
     return U.choices && !map_page(U.page) && U.page!=PG_CODEX ? U.row[U.cursor]+1u : 0u;
 }
 
@@ -131,6 +136,11 @@ static void print_line(uint8_t y,uint8_t map,uint8_t focused)
 static void print_line(uint8_t y,uint8_t map)
 #endif
 {
+#ifdef MINE_HOURS
+    if (MN.paint==MENU_LIST || MN.paint==MENU_FORM ||
+        (MN.paint==MENU_READING && MN.details && MC.tabs_y!=NONE &&
+         (y==MC.tabs_y || y==MC.tabs_y+1u))) { menu_row(y,map); return; }
+#endif
     const char *s=U.line[y];
     uint8_t style=U.style[y];
     uint8_t x=style==5 ? 25u : style==4 ? 14u : 5u,w=style==CAPTION_ROW ? 0 : measure(s);
@@ -149,7 +159,18 @@ static void print_line(uint8_t y,uint8_t map)
     uint8_t center=style==3u || style==TAB_ROW || y==17u;
     uint8_t marks=1;
     /* Codex copy already allows for a three-pixel rail at the LCD edge. */
-    if (track && U.page!=PG_CODEX) edge=151u;
+    if (track && U.page!=PG_CODEX) edge=152u;
+    if (MN.paint==MENU_PLATE && y>=1u && y<=6u) x=63u;
+    /* A deed, receipt or illustrated story can own its text positions
+     * while sharing the very same button and focus as the opening. */
+    if (style==4u && !MN.paint && y>=3u && *s && w<=146u) {
+        house_button(s,focused);
+        if (track) scroll_track(y);
+        if (v.invalid && !U.invalid) U.invalid=y+1u;
+        hal_zoom_bg_pattern(bank,tile,20,v.line);
+        return;
+    }
+    if (R.ready && y<3u) edge=133u;
     if ((uint16_t)w+(center ? 0u : x)>edge) {
         w=measure_run(s,0u);
         marks=0;
@@ -183,12 +204,41 @@ static void print_line(uint8_t y,uint8_t map)
         }
     }
     if (style==4) {
+#ifdef MINE_HOURS
+        if (U.page==PG_CODEX) {
+            ink(6,3,ETCH); ink(7,2,ETCH); ink(8,3,ETCH); ink(7,4,ETCH);
+        } else if (focused) {
+            ink(10,3,GOLD); ink(10,4,GOLD);
+        } else {
+            ink(5,3,ETCH); ink(6,2,GOLD); ink(7,3,PAPER);
+            ink(6,4,GOLD); ink(8,3,ETCH);
+        }
+#else
         ink(6,3,ETCH); ink(7,2,ETCH); ink(8,3,ETCH); ink(7,4,ETCH);
+#endif
     }
     if (style==CAPTION_ROW) captions(U.line[y]);
 #ifdef MINE_HOURS
     else if (style==TAB_ROW) tab_line(x,U.line[y]);
     else print_run(x,s,color,marks);
+    if (style==8u) {
+        for (uint8_t i=0;i<U.choices;++i) if (U.row[i]==y) {
+            uint8_t left=MC.x[i],top=U.cursor==i;
+            for (uint8_t dx=0;dx<8u;++dx) {
+                uint8_t xx=left+dx,bit=128u>>(xx&7u);
+                uint8_t *p=v.line+(uint16_t)(xx&248u)*2u;
+                for (uint8_t r=0;r<7u;++r,p+=2) {
+                    if (top) { p[1]^=bit; p[0]&=~bit; }
+                    else p[0]&=~bit;
+                }
+            }
+            if (top) {
+                uint8_t end=left+MC.width[i];
+                for (uint8_t xx=left;xx<end;++xx) ink(xx,7u,2);
+                ink(left,7u,3); ink(end-1u,7u,3);
+            }
+        }
+    }
     if (track) scroll_track(y);
 #else
     else print(x,s,color);
@@ -203,8 +253,18 @@ static void point(void)
 void page_point(void) MINE_BANKED
 #endif
 {
+#ifdef MINE_HOURS
+    if (MN.paint==MENU_LIST || MN.paint==MENU_READING || MN.paint==MENU_PLATE || MN.paint==MENU_FORM) {
+        hal_hide_sprite(0);
+        if (U.art!=I_SOCKET) return;
+    } else
+#endif
     if (U.page==PG_WORLD || U.page==PG_TRACE) atlas_point();
     else if (U.page==PG_TOWN) cityscape_point();
+#ifdef MINE_HOURS
+    else if (U.choices && !MN.paint && U.row[U.cursor]>=3u &&
+             U.style[U.row[U.cursor]]==4u) hal_hide_sprite(0);
+#endif
     else if (U.choices) hal_sprite(0,11u,16u+8u*U.row[U.cursor],1u,0u);
     else hal_hide_sprite(0);
     if (U.art==I_PIPES)
@@ -219,12 +279,35 @@ void page_point(void) MINE_BANKED
 void page_point(void) MINE_BANKED
 {
     uint8_t now=selection();
+    if (MN.paint) {
+        if (MN.paint==MENU_LIST) menu_repaint();
+        else if (MN.paint==MENU_FORM) menu_form_focus();
+        else if (MN.paint==MENU_LIBRARY) {
+            if (now!=U.active_card && reading.list&DIRECTORY_ASIDE)
+                codex_list(U.opcode,U.choices,U.cursor|0xc0u);
+        } else if (now!=U.active_card) {
+            if (U.active_card && U.active_card<=U.choices)
+                print_line(U.row[U.active_card-1u],0,0);
+            if (U.choices) print_line(U.row[U.cursor],0,1);
+        }
+        U.active_card=now;
+        point();
+        return;
+    }
     if (now!=U.active_card) {
         if (U.active_card) print_line(U.active_card-1u,0u,0u);
         if (now) print_line(now-1u,0u,1u);
         if (U.active_card>=9u) U.old_style[U.active_card-9u]&=(uint8_t)~FOCUSED;
         if (now>=9u) U.old_style[now-9u]|=FOCUSED;
         U.active_card=now;
+        if (now) {
+            hours_scroll_controls();
+            if ((U.old_style[9]&~SCROLLING)!=U.style[17] || strcmp(U.printed[9],U.line[17])) {
+                print_line(17u,0u,0u);
+                U.old_style[9]=U.style[17]|(U.bar ? SCROLLING : 0u);
+                strcpy(U.printed[9],U.line[17]);
+            }
+        }
     }
     point();
 }
@@ -266,7 +349,14 @@ void page_render(uint8_t partial) MINE_BANKED
     uint8_t changing=reader || U.last_page==PG_CODEX;
     uint8_t map=U.page==PG_WORLD || U.page==PG_TRACE || U.page==PG_TOWN;
     uint8_t leaving=U.last_page==PG_WORLD || U.last_page==PG_TRACE || U.last_page==PG_TOWN;
-    if (U.in_transit || changing || U.first==3u) partial=0;
+#ifdef MINE_HOURS
+    uint8_t previous_menu=MN.was_list;
+    if (previous_menu!=MN.paint) changing=1;
+    MN.was_list=MN.paint;
+    MN.tab_wave=(MN.turn && (MN.paint==MENU_LIST || MN.paint==MENU_FORM ||
+        (MN.paint==MENU_READING && MN.details)) && MC.tabs_y!=NONE) ? 6u : 0;
+#endif
+    if (U.in_transit || changing || U.first==3u || !same) partial=0;
     else if (same && U.page==U.last_page) partial=1;
     if (!partial) {
         /* Hold the previous OAM through the upload. Map flags and the
@@ -287,7 +377,13 @@ void page_render(uint8_t partial) MINE_BANKED
         }
         v.count=v.invalid=U.mask=U.frame=0;
 #ifdef MINE_HOURS
-        if (U.art>=I_HOURS_FACE && U.art<=I_HOURS_SEAL) hours_portrait(U.art-I_HOURS_FACE);
+        if (MN.paint==MENU_PLATE) hal_bg_palettes(1u,house_brass);
+        else if (U.art>=CARD_SCENE && U.art<CARD_SCENE+6u) {
+            uint8_t id=U.art-CARD_SCENE,half=U.start==10u;
+            if (id<2u) menu_banner_0(id,half);
+            else if (id<4u) menu_banner_1(id,half);
+            else menu_banner_2(id,half);
+        } else if (U.art>=I_HOURS_FACE && U.art<=I_HOURS_SEAL) hours_portrait(U.art-I_HOURS_FACE);
         else
 #endif
         switch (U.art) {
@@ -303,6 +399,9 @@ void page_render(uint8_t partial) MINE_BANKED
         case I_SOCKET: works_load(1u+U.ref); break;
         default: paint_scene(U.art); break;
         }
+#ifdef MINE_HOURS
+        if (U.page==PG_LESSON && U.start) menu_tutor_plate();
+#endif
         if (reader) {
             if (reading.plate) {
                 codex_load(reading.plate);
@@ -331,10 +430,14 @@ void page_render(uint8_t partial) MINE_BANKED
 #ifdef MINE_HOURS
         /* The same 400 bytes hold the active map survey. A text page
          * can only trust cached lines from another text page. */
-        uint8_t cache=y>=8u && !map;
+        /* A creature plate remaps the upper-left Window to picture
+         * tiles. Remap them to text on the next spread, including a
+         * continuation with the same start row and a linked article. */
+        if (previous_menu==MENU_PLATE && y>=1u && y<=6u) mapped=0;
+        uint8_t cache=y>=8u && !map && !MN.paint;
         uint8_t focused=y+1u==selected;
         uint8_t stamp=U.style[y]|(focused ? FOCUSED : 0u)|(U.bar ? SCROLLING : 0u);
-        if (cache && !leaving && mapped && !U.bar && stamp==U.old_style[y-8u] &&
+        if (cache && !previous_menu && !leaving && mapped && !U.bar && stamp==U.old_style[y-8u] &&
             !strcmp(U.line[y],U.printed[y-8u])) continue;
         print_line(y,!mapped,focused);
         if (cache) {
@@ -349,7 +452,14 @@ void page_render(uint8_t partial) MINE_BANKED
 #endif
     }
 #ifdef MINE_HOURS
+    if (MN.paint==MENU_PLATE) menu_creature_picture(U.art-CREATURE_ART);
     U.active_card=selected;
+    if (R.ready && (!map || !partial)) {
+        uint8_t flags=map ? DIAL_MAP : 0;
+        if (!U.last_page || U.last_page==PG_ORIGIN || U.last_page==PG_RESUME)
+            flags|=DIAL_CURTAIN;
+        shift_dial_book(flags);
+    }
 #endif
     U.last_start=U.start;
     U.last_page=U.page;
@@ -365,6 +475,17 @@ void page_render(uint8_t partial) MINE_BANKED
 void page_motion(void) MINE_BANKED
 {
     uint8_t f=U.frame,mask;
+#ifdef MINE_HOURS
+    if (U.page==PG_LESSON && U.start) {
+        menu_tutor(f);
+        if (!(f&15u) || U.active_card!=selection()) page_point();
+        ++U.frame;
+        if (MN.intended==2u) score_opening(); else page_music();
+        return;
+    }
+    if (MN.tab_wave) menu_turn();
+    if (U.page==PG_CODEX && reading.plate && !(f&15u)) codex_point(reading.plate,f);
+#endif
     if ((U.art>=I_BANK && U.art<=I_MASTER && U.art!=I_WELL) || (U.art>=I_FACE0 && U.art<=I_FACE5)) {
         mask=(f>=93u && f<100u) || (f>=203u && f<208u);
         if ((f>=10u && f<18u) || (f>=23u && f<30u) ||
@@ -377,6 +498,9 @@ void page_motion(void) MINE_BANKED
     if (mask!=U.mask) {
         for (uint8_t i=0;i<v.count;++i) {
             const HousePatch *p=v.patch+i;
+#ifdef MINE_HOURS
+            if (R.ready && p->x>=DIAL_COLUMN && p->y<3u) continue;
+#endif
             if ((mask^U.mask)&p->group)
                 hal_window_row(p->x,p->y,1,(mask&p->group) ? &p->alt : &p->base,0);
         }
@@ -390,5 +514,8 @@ void page_motion(void) MINE_BANKED
 #endif
                !(f&((U.page==PG_WORLD || U.page==PG_TRACE) ? 3u : 15u))) page_point();
     ++U.frame;
+#ifdef MINE_HOURS
+    if (MN.intended==2u) { score_opening(); return; }
+#endif
     page_music();
 }

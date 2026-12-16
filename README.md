@@ -1,5 +1,39 @@
 # UNDERTAKING
 
+## Undertaking · Build 001
+
+**[Play kit with eight practice saves](acceptance/undertaking-edition/release/Undertaking-Build-001-7ff2f4da.zip?raw=1)** · [Game Boy Color ROM](acceptance/undertaking-edition/release/undertaking.gbc?raw=1) · [Illustrated guide](acceptance/undertaking-edition/release/Undertaking-Build-001.pdf) · [Offline player](acceptance/undertaking-edition/release/Undertaking.html?raw=1)
+
+Press **A** for actions at the cursor, **Select** for Core or **Start** for the Journal. Tap **B** for one step back. Hold it to return to the mine or map. The game chooses the picture height for each page. From the Exchange, move Up to Saint’s Well or Down to Central Station. Both places are part of your first visit and the full city.
+
+Extract the kit and open `Undertaking.html`. The player uses the arrow keys, Z for A, X for B, Shift for Select and Enter for Start. Save and export the current House before trying a practice file. The title should read **Build 001**. The ROM hash starts with `7ff2f4da`.
+
+[Release and controls](acceptance/undertaking-edition/README.md) · [View-by-view audit](acceptance/undertaking-edition/history/VIEWS.md) · [Independent playtests](acceptance/undertaking-edition/playtests/README.md) · [Verification](acceptance/undertaking-edition/qualification/README.md)
+
+## Previous releases
+
+[Power Menu](acceptance/undertaking-navigation/README.md) is the previous cartridge, hash `49d1a0f7`. Its older guide applies to that version. [Creature studies](acceptance/undertaking-navigation/otherworld/README.md) and [source and results](acceptance/undertaking-navigation/release/) remain available.
+
+## Clock Edition
+
+**[Download Undertaking and both books](acceptance/undertaking-shift-clock/release/Undertaking-Clock-Edition-546c5bca.zip?raw=1)** · [Cartridge ROM](acceptance/undertaking-shift-clock/release/undertaking.gbc?raw=1) · [See the portraits](acceptance/undertaking-shift-clock/art/README.md) · [Test results](acceptance/undertaking-shift-clock/README.md)
+
+Extract the ZIP and open `START-HERE.html`. Read page 4 of **Your First Shift**. Choose **Start your House**, click the game and press **Z** on **Enter**. On **A New Deed**, press **Shift** for `51A7`. If Tutorial is off, press **X**. Press **Z** to sign.
+
+Watch the brass dial. Each gold section marks one quarter you have used. The fourth starts the next shift. After you hire Inez, open **Hiring Hall → Portraits** to meet the other founders. Use **Up** and **Down** to change faces. Press **A** for an interview and **B** to return.
+
+The Clock Edition has its own browser save. To continue a House from an earlier player, export it there first and import its `.sav` into `Undertaking.html`. Use the numbered [practice lessons](acceptance/undertaking-shift-clock/playtest/lessons-offline/README.md) for a separate copy. The **Playthrough Atlas** and journal reveal solutions and endings.
+
+## Earlier release · Your First Shift
+
+**[Download the illustrated game and both books](acceptance/undertaking-first-shift/release/Undertaking-First-Shift-185fe5a6.zip?raw=1)** · [Cartridge ROM](acceptance/undertaking-first-shift/release/undertaking.gbc?raw=1) · [What changed](acceptance/undertaking-first-shift/README.md)
+
+Extract the ZIP. Open `START-HERE.html`. Choose **Open the illustrated guide**, then **Start your House**. On the title screen, press **Z** on **Enter**. For the same mine as the manual, set **51A7** and **Tutorial On**. Page 4 shows how.
+
+The first job is to fix the lift and sell six units of ore. Keep that House or try a separate [practice lesson](acceptance/undertaking-first-shift/lessons/README.md). The **Playthrough Atlas** includes the answers to investigations and the endings.
+
+## Earlier release · House of Hours
+
 **[Play House of Hours](acceptance/undertaking-hours/release/PLAY.html)** · [Download the offline kit](acceptance/undertaking-hours/release/Undertaking-Hours-Journal-86c5c497.zip?raw=1) · [Get the GBC cartridge](acceptance/undertaking-hours/release/undertaking.gbc?raw=1) · [Read the guide](acceptance/undertaking-hours/README.md)
 
 This branch adds the House, a shared Patent Book, paid crews, 24 investigations and a frontier that responds to your decisions. Visit [the copper cavern](acceptance/undertaking-hours/journeys/depths/README.md), [compare two Glass orders](acceptance/undertaking-hours/journeys/market/README.md) or [put a steward in charge of Red Abbey](acceptance/undertaking-hours/journeys/protection/README.md). The local playtest includes 16 saved visits, an offline player and the same 2 MiB cartridge. [Emulator and build evidence](acceptance/undertaking-hours/coverage/README.md)

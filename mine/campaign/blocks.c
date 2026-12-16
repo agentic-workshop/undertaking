@@ -2,6 +2,9 @@
  * same street plan. Prices quoted here are checked again on signature. */
 #include "type.h"
 #include "streets.h"
+#ifdef MINE_HOURS
+#include "menu/places.h"
+#endif
 
 static const char *const services[]={
     "Night tram","Gas lamps","Arcade","Public baths","Letterpress","Bell watch"
@@ -44,6 +47,10 @@ static void heading(uint8_t y,uint8_t cell,const StreetTile *t)
     headline(y,"");
     address(y,cell);
     add(y,"   ");
+#ifdef MINE_HOURS
+    if (cell==ST_WELL_CELL) { add(y,"Saint's Well"); return; }
+    if (cell==ST_CENTRAL_CELL) { add(y,"Central Station"); return; }
+#endif
     if (t->id!=NONE) add(y,ward_name(t->id));
     else {
         uint8_t name=t->kind==ST_CANAL ? R.seed&15u : t->ward*4u+t->variant;
@@ -52,6 +59,13 @@ static void heading(uint8_t y,uint8_t cell,const StreetTile *t)
         add(y,suffix[t->kind]);
     }
 }
+
+#ifdef MINE_HOURS
+void street_heading(uint8_t y,uint8_t cell,const StreetTile *t) MINE_BANKED
+{
+    heading(y,cell,t);
+}
+#endif
 
 static void town(void)
 {
@@ -64,6 +78,11 @@ static void town(void)
     uint8_t w=t.ward;
     art(I_CITY,14,0);
     heading(14,U.city,&t);
+#ifdef MINE_HOURS
+    if (U.city==ST_WELL_CELL) gold(15,"Old God investigations");
+    else if (U.city==ST_CENTRAL_CELL) gold(15,"Rail journeys and services");
+    else
+#endif
     if (t.id<WARDS) {
         uint8_t id=DISTRICT+w;
         row(15,wares[GLASS+w]);
@@ -97,7 +116,11 @@ static void town(void)
         address(16,U.back[U.depth-1u].ref);
         add(16,"    House "); money(16,R.cash);
     } else status_line(16);
+#ifdef MINE_HOURS
+    footer(R.where==CITY && !U.depth ? "A Actions  B Region  A+B Lens" : "A Actions  B Back  A+B Lens");
+#else
     footer(U.overlay ? "A Enter   B Back   A+B Streets" : "A Enter   B Back   A+B Plan");
+#endif
 }
 
 static void locator(uint8_t y,uint8_t cell,const char *label)
@@ -165,14 +188,23 @@ static void directory(void)
 #ifdef MINE_TRIAL
     if (any_upkeep) hint(8,"Net if idle. Auto batch waives fee.");
 #endif
+#ifdef MINE_HOURS
+    privileges_link(8);
+#endif
     gold(9,"Public doors     Sides held");
     for (uint8_t i=4;i<9u;++i) {
         locator(6u+i,street_address(i),ward_name(i));
         progress(6u+i,i);
     }
+#ifdef MINE_HOURS
+    locator(15,ST_WELL_CELL,"Saint's Well");
+    locator(16,ST_CENTRAL_CELL,"Central Station");
+    footer("A Locate   B Back   Sel Core");
+#else
     privileges_link(15);
     hint(16,"A marks the door on the map.");
     footer("A Locate   B Back   Sel House");
+#endif
 }
 
 static void privileges(void)

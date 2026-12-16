@@ -33,6 +33,17 @@ void hal_bg_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const
  * a measured scanline deadline and use the final camera's ring positions. */
 void hal_panel_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles,
                    const uint8_t *attrs);
+/* The Hours dial consumes the first three window rows before the meters. */
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+enum {
+    HAL_PIT_HUD_MAP_ROW = 3u,
+    HAL_PIT_METER_ROWS = 4u,
+    HAL_PIT_DETAIL_HUD_MAP_ROW = HAL_PIT_HUD_MAP_ROW + HAL_PIT_METER_ROWS,
+    HAL_PIT_SHUTTER_MAP_ROW = HAL_PIT_DETAIL_HUD_MAP_ROW + 2u
+};
+#else
+enum { HAL_PIT_HUD_MAP_ROW = 0u, HAL_PIT_SHUTTER_MAP_ROW = 2u };
+#endif
 /* A null pointer leaves that window plane intact. */
 void hal_window_row(uint8_t x, uint8_t y, uint8_t count, const uint8_t *tiles, const uint8_t *attrs);
 void hal_bg_cell(uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
@@ -41,6 +52,7 @@ void hal_hold_sprites(void);
 void hal_sprites(const uint8_t *native_objects, uint8_t count, uint8_t prior_count);
 void hal_hide_sprite(uint8_t index);
 void hal_sprite(uint8_t index, uint8_t x, uint8_t y, uint8_t tile, uint8_t attr);
+enum { LEGACY_VIEW, ZOOM_VIEW, ZOOM_OVERVIEW, ZOOM_TRANSITION };
 void hal_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_phase);
 /* $9800 ring writes. A span may wrap at the right edge. Write synchronously
  * only outside the displayed field or while the transition map is selected. */

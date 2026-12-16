@@ -1,4 +1,5 @@
 #include "type.h"
+#include "ascent.h"
 #include "market.h"
 #include "regional.h"
 #include "security.h"
@@ -8,11 +9,14 @@
 #include "streets.h"
 #include "tenders.h"
 
-enum { RELAY_MARK=4u, EXPRESS_FEE=3u, TRANSFER_FEE=7u };
+enum {
+    RELAY_MARK=4u, EXPRESS_FEE=3u, TRANSFER_FEE=7u,
+    EXPRESS_PREMIUM=10u, TRANSFER_PREMIUM=7u, SERVICE_PREMIUM=6u
+};
 
 /* For each good, the last outbound order leaves a request for further
  * deliveries. Book the incoming shift too, then count down before the
- * Exchange sets that shift's prices. Byte GOODS is the workshop seal. */
+ * Exchange sets that shift's prices. Byte GOODS records workshop dispatch. */
 uint8_t hours_freight_demand(uint8_t ware) MINE_BANKED
 {
     if (ware>=GOODS) return 0;
@@ -88,13 +92,13 @@ void hours_region_quote(uint8_t ward,uint8_t relay,HoursPortQuote *q) MINE_BANKE
     q->fee=EXPRESS_FEE;
     q->favour=q->standing<HF_ALLIED_AT;
     q->demand=2;
-    uint8_t premium=10;
+    uint8_t premium=EXPRESS_PREMIUM;
     if (relay) {
         q->crane=hours_gear_rent(RELAY) ? 4u : 0u;
         q->fee=TRANSFER_FEE-q->crane;
         q->favour=2u+2u*q->frontage;
         q->demand=3u+(q->frontage==HR_TARGETED);
-        premium=7u+6u*q->frontage;
+        premium=TRANSFER_PREMIUM+SERVICE_PREMIUM*q->frontage;
     }
     q->after=hours_relation_after(ward,q->favour);
     q->favour=q->after-q->standing;
@@ -136,7 +140,7 @@ static void load_line(uint8_t y,uint8_t ware)
 
 static void deadline(uint8_t y,uint8_t shifts)
 {
-    gold(y,"Closes in "); num(y,shifts);
+    gold(y,"Offer ends in "); num(y,shifts);
     add(y,shifts==1u ? " shift" : " shifts");
 }
 
@@ -149,10 +153,10 @@ static const char *refusal(uint8_t result)
 {
     switch (result) {
     case BAD_SITE: return "Ship from Saint Orra.";
-    case ALREADY: return "The family seal is spent.";
+    case ALREADY: return "Family already shipped.";
     case NOT_READY: return "Rail link missing.";
-    case NEED_GOODS: return "Put 2 pieces in stock.";
-    case SHORT_CASH: return "Cash needed to book.";
+    case NEED_GOODS: return "Need 2 units in stock.";
+    case SHORT_CASH: return "Need cash for the fee.";
     case FULL: return "Purse cannot take payment.";
     default: return "The office is closed.";
     }
@@ -160,7 +164,7 @@ static const char *refusal(uint8_t result)
 
 static void roster(void)
 {
-    headline(0,"CONSIGNMENT OFFICE");
+    headline(0,"REGIONAL FREIGHT");
     status_line(1);
     Tender t;
     for (uint8_t ward=0;ward<WARDS;++ward) {
@@ -172,8 +176,8 @@ static void roster(void)
         hint(y+1u,"    "); reach_name(y+1u,t.station);
     }
     deadline(2,t.left);
-    hint(13,"One seal per family each book.");
-    option(14,PG_MANUAL,HI_TENDER,"[i] Night Mail terms");
+    hint(13,"Ship from Saint Orra.");
+    option(14,PG_MANUAL,HI_TENDER,"[i] How tenders work");
     option(15,PG_TENDERS,0,"Sixth Bell tenders");
     footer("A Choose    B Back");
 }
@@ -181,30 +185,36 @@ static void roster(void)
 static void route(uint8_t y,uint8_t ward,uint8_t relay,const HoursPortQuote *q)
 {
     const char *name=relay ? "Dove Relay" : "Express";
+    uint16_t net=q->gross-q->fee;
     if (q->result==NOT_READY) {
         uint8_t first=relay && rail_linked(CITY,RELAY) ? RELAY : CITY;
         uint8_t last=relay && first==CITY ? RELAY : q->station;
         uint8_t second=last==RELAY && !rail_linked(RELAY,q->station);
         uint16_t price=rail_price(first,last);
-        option(y,PG_LINK,rail_pair(first,last),name);
-        add(y,"   Rail "); money(y,price);
+        option(y,PG_LINK,rail_pair(first,last),
+            !relay ? "Quote Express rail " : last==RELAY ? "Quote rail to Dove " : "Quote rail from Dove ");
+        money(y,price);
+        row(y+1u,name); add(y+1u," net if linked "); money(y+1u,net);
         if (second) {
             price+=rail_price(RELAY,q->station);
-            hint(y+1u,"Both "); money(y+1u,price); add(y+1u,"   Pays +");
-        } else hint(y+1u,"Once linked   +");
-        money(y+1u,q->gross-q->fee);
+            hint(y+2u,"Two Dove rail links cost "); money(y+2u,price);
+        } else hint(y+2u,"Rail purchase is separate.");
         return;
     }
     if (q->result!=OKAY) {
         gold(y,name);
         hint(y+1u,refusal(q->result));
-        if (q->result==SHORT_CASH) { add(y+1u," "); money(y+1u,q->fee); }
+        if (q->result==NEED_GOODS || q->result==SHORT_CASH) {
+            row(y+2u,"Fee "); money(y+2u,q->fee);
+            add(y+2u,"   Freight net "); money(y+2u,net);
+        }
         return;
     }
     review(y,ACT_PORT,HOURS_PORT_ARG(ward,relay,q->station),name);
-    add(y,"   +"); money(y,q->gross-q->fee);
-    row(y+1u,"Fee "); money(y+1u,q->fee);
-    add(y+1u,"   Standing +"); num(y+1u,q->favour);
+    add(y," net "); money(y,net);
+    row(y+1u,"1 shift. Fee "); money(y+1u,q->fee);
+    add(y+1u," included.");
+    caption(y+2u,"Standing +",q->favour);
 }
 
 static void rates(uint8_t ward)
@@ -219,15 +229,15 @@ static void rates(uint8_t ward)
     load_line(4,express.good);
     if (express.result==BAD_SITE || express.result==CLOSED) {
         hint(6,refusal(express.result));
-        option(8,OP_STATION,CITY,"Find Saint Orra");
+        option(8,OP_STATION,CITY,"Show Saint Orra on map");
         return;
     }
     route(6,ward,0,&express);
     route(9,ward,1,&relay);
-    option(11,PG_MANUAL,HI_STANDING,"[i] Family standing "); num(11,express.standing); add(11,"/100");
-    option(12,PG_MILL,ward,"Visit "); add(12,wards[ward]);
-    option(13,PG_GOOD,express.good,"Market for "); add(13,wares[express.good]);
-    option(14,OP_STATION,express.station,"Find "); reach_name(14,express.station);
+    option(12,PG_MANUAL,HI_STANDING,"[i] Family standing "); num(12,express.standing); add(12,"/100");
+    option(13,PG_MILL,ward,"Workshop "); add(13,wards[ward]);
+    option(14,PG_GOOD,express.good,"Market for "); add(14,wares[express.good]);
+    option(15,OP_STATION,express.station,"Map "); reach_name(15,express.station);
     option(16,PG_WAYBILL,(express.station-PLACES)*WARDS+ward,"Sixth Bell waybill");
 }
 
@@ -243,23 +253,30 @@ static void conditions(uint8_t ward)
     hours_region_quote(ward,1,&q);
     headline(0,"DEPOT TERMS");
     if (R.where!=CITY || R.travelling) {
-        hint(2,"Read live terms at Saint Orra.");
+        hint(2,"Visit Orra for current rates.");
         option(4,OP_STATION,CITY,"Find Saint Orra");
         return;
     }
-    dollar_option(2,HI_PORT_BONUS,"[i] Relay frontage",6u*q.frontage);
-    row(3,q.frontage==HR_TARGETED ? "The buyer uses this service." :
-          q.frontage==HR_WORKING ? "Ward service is running." : "Ward service is idle.");
-    row(4,"Buyer seeks "); add(4,frontage_names[ward]);
-    option(5,PG_MANUAL,HI_BID,"[i] Base is the bid for 2");
-    dollar_option(6,HI_PORT_BONUS,"[i] Made this book",q.batch);
-    dollar_option(7,HI_CHARTER,"[i] Local charter",q.charter);
-    dollar_option(8,HI_TECH_BASE+HX_LOGISTICS,"[i] Logistics",q.logistics);
-    dollar_option(9,(uint8_t)(HI_GEAR_BASE+HG_CRANE),"[i] Crane saves",q.crane);
-    hint(10,"    Requires Cargo Tally.");
-    dollar_option(11,HI_FREIGHT,"[i] Current demand",hours_freight_demand(q.good));
-    if (R.city_data[4u+ward]) option(14,PG_BLOCK,R.city_data[4u+ward]-1u,"Inspect ward service");
-    else option(14,PG_WARD,ward,"Inspect the ward");
+    uint8_t service=SERVICE_PREMIUM*q.frontage;
+    option(2,PG_MANUAL,HI_BID,"[i] Exchange bid for 2 ");
+    money(2,q.gross-TRANSFER_PREMIUM-service-q.batch-q.charter-q.logistics);
+    row(3,"Express adds "); money(3,EXPRESS_PREMIUM);
+    add(3,". Fee "); money(3,EXPRESS_FEE); add(3,".");
+    row(4,"Dove Relay adds "); money(4,TRANSFER_PREMIUM);
+    add(4,". Fee "); money(4,q.fee); add(4,".");
+    dollar_option(5,HI_PORT_BONUS,"[i] Dove ward service",service);
+    row(6,"Active adds $6. Match adds $12.");
+    row(7,"Buyer wants "); add(7,frontage_names[ward]); add(7,".");
+    row(8,"Add these to either route.");
+    dollar_option(9,HI_PORT_BONUS,"[i] Workshop batch",q.batch);
+    dollar_option(10,HI_CHARTER,"[i] Station charter",q.charter);
+    dollar_option(11,HI_TECH_BASE+HX_LOGISTICS,"[i] Logistics",q.logistics);
+    option(12,PG_MANUAL,(uint8_t)(HI_GEAR_BASE+HG_CRANE),"[i] Dove crane saves ");
+    money(12,q.crane);
+    hint(13,"Crane needs Cargo Tally.");
+    dollar_option(14,HI_FREIGHT,"[i] Exchange base price",hours_freight_demand(q.good));
+    if (R.city_data[4u+ward]) option(16,PG_BLOCK,R.city_data[4u+ward]-1u,"Inspect ward service");
+    else option(16,PG_WARD,ward,"Inspect the ward");
 }
 
 void hours_page_region(void) MINE_BANKED
@@ -278,7 +295,7 @@ void hours_region_review(uint8_t code,uint8_t arg) MINE_BANKED
         hint(4,"The book has closed.");
         return;
     }
-    row(4,relay ? "Change at Dove Relay" : "Send by express");
+    row(4,relay ? "Freight via Dove Relay" : "Express from Saint Orra");
     row(5,"For the "); add(5,buyers[ward]);
     destination(6,q.station);
     load_line(7,q.good);
@@ -286,12 +303,18 @@ void hours_region_review(uint8_t code,uint8_t arg) MINE_BANKED
         hint(9,refusal(q.result));
         return;
     }
-    row(8,"Gross "); money(8,q.gross); add(8,"   Fee "); money(8,q.fee);
-    gold(9,"Paid to House +"); money(9,q.gross-q.fee);
+    row(8,"Buyer pays "); money(8,q.gross);
+    add(8,". Booking fee "); money(8,q.fee); add(8,".");
+    gold(9,"House earns "); money(9,q.gross-q.fee); add(9," after fee.");
     caption(10,"Standing  ",q.standing); add(10," to "); num(10,q.after);
-    row(11,"Freight demand +"); money(11,q.demand);
-    if (q.left==1u) hint(12,"The Sixth Bell rings after this.");
-    if (R.crisis && R.clock<=1u) gold(13,"The crisis clock runs out.");
+    row(11,"Uses this family's only stamp.");
+    HoursLot local;
+    if (hours_lot_quote(ACT_SELL_GOOD,q.good,HOURS_PORT_LOT,&local)==OKAY) {
+        row(12,"Sell 2 here for "); money(12,local.total); add(12," in 1/4 shift");
+    } else hint(12,"Local sale of 2 unavailable.");
+    if (q.left==1u) hint(13,"Offer ends at this bell.");
+    else deadline(13,q.left);
+    hours_last_provision(3,q.good,HOURS_PORT_LOT);
 }
 
 void hours_region_receipt(uint8_t arg) MINE_BANKED
@@ -302,10 +325,12 @@ void hours_region_receipt(uint8_t arg) MINE_BANKED
     if (station<STATIONS) destination(6,station);
     if (R.act_good<GOODS) {
         row(7,"Sent 2 "); add(7,wares[R.act_good]);
-        row(11,"Freight demand +"); money(11,hours_freight_demand(R.act_good));
+        row(11,"Exchange base price +"); money(11,hours_freight_demand(R.act_good));
     }
-    row(8,"Gross "); money(8,R.act_value); add(8,"   Fee "); money(8,R.act_cost);
-    gold(9,"Paid to House +"); money(9,R.act_value-R.act_cost);
+    row(8,"Buyer paid "); money(8,R.act_value);
+    add(8,". Booking fee "); money(8,R.act_cost); add(8,".");
+    gold(9,"House earned "); money(9,R.act_value-R.act_cost); add(9," after fee.");
     caption(10,"Standing   ",hours_standing(ward)); add(10,"/100");
-    hint(13,R.turn%6u ? "Family seal spent for this book." : "New tenders are in.");
+    hint(12,"Other entries post at the bell.");
+    hint(13,R.turn%6u ? "Family's next offer at the bell." : "New tenders are in.");
 }

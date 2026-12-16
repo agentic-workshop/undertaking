@@ -2,6 +2,9 @@
 #ifdef MINE_CAMPAIGN
 #include "transfer.h"
 #endif
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+#include "hud.h"
+#endif
 #include "art_assets.h"
 #include <gb/gb.h>
 #include <gb/cgb.h>
@@ -17,7 +20,6 @@
 enum { PANEL_ROWS = 8, PANEL_COLUMNS = 18, MAP_SIDE = 32, MAP_MASK = MAP_SIDE - 1 };
 enum { ALTERNATE_BG = 0x08u, OBJECTS = 0x02u };
 #define OVERVIEW_MAP 0x9800u
-enum { LEGACY_VIEW, ZOOM_VIEW, ZOOM_OVERVIEW, ZOOM_TRANSITION };
 #ifdef MINE_CAMPAIGN
 /* The same storage used for nine sky rows can also service a whole
  * sixteen-row field. A foreground panel always owns this union alone. */
@@ -84,6 +86,77 @@ static uint16_t sky_staged_palette[4];
 static uint16_t sky_staged_ramp[HAL_SKY_BANDS], sky_ramp[HAL_SKY_BANDS];
 static volatile uint8_t sky_pending, sky_enabled, sky_next_band, sky_band_height;
 
+#ifdef MINE_HOURS
+enum {
+    PIT_DIAL_TOP_END = 27u, PIT_DETAIL_METER_LOW_START = 95u,
+    PIT_METER_TOP_START = 47u, PIT_METER_TOP_END = 79u,
+    PIT_DIAL_X = 143u, PIT_METER_X = 159u, PIT_WINDOW_HIDDEN_X = 167u,
+    PIT_DETAIL_DIAL_TOP_END = 0x80u | PIT_DIAL_TOP_END
+};
+static uint8_t next_dial_start;
+static volatile uint8_t sky_next_line, dial_next_line;
+/* WX, WY and the little-endian RGB555 colour. Bit 15 means no sky change. */
+static volatile uint8_t raster_edge[4];
+static volatile uint8_t raster_next_dial;
+
+static void schedule_raster(void)
+{
+    uint8_t dial = dial_next_line;
+    uint8_t line = dial == RASTER_IDLE ? RASTER_IDLE : (dial & PIT_FIELD_LAST_LINE);
+    uint8_t x = 0u, y = 0u;
+    if (line != RASTER_IDLE && line <= sky_next_line) {
+        y = line + 1u;
+        switch (dial) {
+            case PIT_DIAL_TOP_START:
+            case PIT_DETAIL_DIAL_TOP:
+                x = PIT_DIAL_X;
+                dial = (dial & 0x80u) | PIT_DIAL_TOP_END;
+                break;
+            case PIT_DETAIL_DIAL_LOW_START:
+                x = PIT_DIAL_X;
+                dial = PIT_DETAIL_METER_LOW_START;
+                break;
+            case PIT_DIAL_LOW_START:
+                x = PIT_DIAL_X;
+                dial = PIT_FIELD_LAST_LINE;
+                break;
+            case PIT_DETAIL_DIAL_TOP_END:
+                x = PIT_WINDOW_HIDDEN_X;
+                y = 0u;
+                dial = PIT_METER_TOP_START;
+                break;
+            case PIT_DIAL_TOP_END:
+            case PIT_METER_TOP_END:
+                x = PIT_WINDOW_HIDDEN_X;
+                y = 0u;
+                dial = PIT_FIELD_LAST_LINE;
+                break;
+            case PIT_METER_TOP_START:
+                x = PIT_METER_X;
+                dial = PIT_METER_TOP_END;
+                break;
+            case PIT_DETAIL_METER_LOW_START:
+                x = PIT_METER_X;
+                dial = PIT_FIELD_LAST_LINE;
+                break;
+            default:
+                x = 7u;
+                dial = RASTER_IDLE;
+                break;
+        }
+        raster_next_dial = dial;
+    } else {
+        line = sky_next_line;
+    }
+    uint16_t color = line != RASTER_IDLE && line == sky_next_line ? sky_ramp[sky_next_band] : 0x8000u;
+    raster_edge[0] = x;
+    raster_edge[1] = y;
+    raster_edge[2] = (uint8_t)color;
+    raster_edge[3] = color >> 8u;
+    LYC_REG = line;
+}
+#endif
+
 static void write_sky_color(uint16_t color)
 {
     uint8_t prior_index = BCPS_REG;
@@ -93,8 +166,67 @@ static void write_sky_color(uint16_t color)
     BCPS_REG = prior_index;
 }
 
+#ifdef MINE_HOURS
+/* SDCC passes the sky palette index in A. Keep the scanline's prepared
+ * register values in the CPU so Window and sky can share a short HBlank. */
+static void write_raster_edge(uint8_t index) __naked
+{
+    index;
+    __asm
+        ld h, a
+        ldh a, (_BCPS_REG)
+        ld l, a
+        push hl
+        ld hl, #_raster_edge
+        ld a, (hl+)
+        ld b, a
+        ld a, (hl+)
+        ld c, a
+        ld a, (hl+)
+        ld d, a
+        ld e, (hl)
+        pop hl
+        bit 7, e
+        jr nz, 1$
+        ld a, h
+        ldh (_BCPS_REG), a
+    1$:
+        ldh a, (_STAT_REG)
+        bit 1, a
+        jr nz, 1$
+        ld a, b
+        or a, a
+        jr z, 2$
+        ldh (_WX_REG), a
+        ld a, c
+        or a, a
+        jr z, 2$
+        ldh (_WY_REG), a
+    2$:
+        bit 7, e
+        ret nz
+        ld a, d
+        ldh (_BCPD_REG), a
+        ld a, e
+        ldh (_BCPD_REG), a
+        ld a, l
+        ldh (_BCPS_REG), a
+        ret
+    __endasm;
+}
+#endif
+
 static void raster_sky(void)
 {
+#ifdef MINE_HOURS
+    uint8_t line = LYC_REG;
+    write_raster_edge(0x80u | ART_P_VIOLET * 8u);
+    if (line == sky_next_line) {
+        sky_next_line = ++sky_next_band < HAL_SKY_BANDS ? line + sky_band_height : RASTER_IDLE;
+    }
+    if (raster_edge[0]) dial_next_line = raster_next_dial;
+    schedule_raster();
+#else
     uint8_t band = sky_next_band;
     if (band >= HAL_SKY_BANDS) return;
     /* LYC fires on the last line of this band. Update during its HBlank. */
@@ -102,12 +234,19 @@ static void raster_sky(void)
     write_sky_color(sky_ramp[band]);
     sky_next_band = ++band;
     LYC_REG = band < HAL_SKY_BANDS ? LYC_REG + sky_band_height : 0xffu;
+#endif
 }
 
 static void present_sky(uint8_t scroll)
 {
     uint8_t band, first_line;
-    if (!sky_enabled && sky_pending == SKY_IDLE) return;
+    if (!sky_enabled && sky_pending == SKY_IDLE) {
+#ifdef MINE_HOURS
+        sky_next_line = RASTER_IDLE;
+        schedule_raster();
+#endif
+        return;
+    }
     if (next_view_type == ZOOM_VIEW) {
         /* Detail cameras move in 8-pixel steps through 12-pixel sky bands. */
         static const uint8_t detail_bands[] = { 0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9 };
@@ -134,7 +273,12 @@ static void present_sky(uint8_t scroll)
     }
     sky_pending = SKY_IDLE;
     sky_next_band = sky_enabled && band < HAL_SKY_BANDS ? band + 1u : HAL_SKY_BANDS;
+#ifdef MINE_HOURS
+    sky_next_line = sky_next_band < HAL_SKY_BANDS ? first_line : RASTER_IDLE;
+    schedule_raster();
+#else
     LYC_REG = sky_next_band < HAL_SKY_BANDS ? first_line : 0xffu;
+#endif
 }
 
 /* SDCC passes the count in A, destination in DE and source on the stack.
@@ -283,6 +427,7 @@ static void latch_view_registers(void)
 
 static void present_view(void) {
 #if defined(MINE_HOURS) && !defined(MINE_HOST)
+    dial_next_line = next_dial_start;
     sample_overview_release();
 #endif
     uint8_t bank = VBK_REG;
@@ -306,9 +451,13 @@ static void present_view(void) {
     if (next_view_type != LEGACY_VIEW) latch_view_registers();
 #ifndef MINE_HOST
     if (detail) present_sky(next_scroll_row);
-    /* A full panel commit can extend into the visible sky. LCD interrupts
-     * only touch palette registers and can run between those tilemap writes. */
+    /* A full panel commit can extend into the visible field. LCD interrupts
+     * can run between these tilemap writes, including the Window split. */
+#ifdef MINE_HOURS
+    if (mine_panel_rows_pending && LYC_REG != 0xffu && (LCDC_REG & 0x80u)) {
+#else
     if (mine_panel_rows_pending && sky_next_band < HAL_SKY_BANDS && (LCDC_REG & 0x80u)) {
+#endif
         interrupt_mask = IE_REG;
         IE_REG = interrupt_mask & LCD_IFLAG;
         enable_interrupts();
@@ -348,6 +497,7 @@ void hal_boot(void) {
     DISPLAY_OFF;
 #if defined(MINE_HOURS) && !defined(MINE_HOST)
     overview_held = OVERVIEW_INPUT_IDLE;
+    next_dial_start = sky_next_line = dial_next_line = RASTER_IDLE;
 #endif
     staged_panel_rows = mine_panel_rows_pending = 0;
     staged_overlap = overlap_pending = 0;
@@ -460,7 +610,12 @@ void hal_sky_disable(void)
         sky_pending = SKY_IDLE;
         sky_enabled = 0u;
         sky_next_band = HAL_SKY_BANDS;
+#ifdef MINE_HOURS
+        sky_next_line = RASTER_IDLE;
+        schedule_raster();
+#else
         LYC_REG = 0xffu;
+#endif
     }
 #endif
 }
@@ -639,6 +794,9 @@ void hal_zoom_discard(void)
 static void stage_view(uint8_t type, uint8_t scroll_row, uint8_t scroll_x, uint8_t scroll_y,
                        uint8_t window_y, uint8_t panel_phase, uint8_t serial)
 {
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+    uint8_t dial_start = hud_pit_window(type, next_view_type, window_y);
+#endif
     CRITICAL {
         next_view_type = type;
         next_scroll_row = scroll_row;
@@ -647,6 +805,9 @@ static void stage_view(uint8_t type, uint8_t scroll_row, uint8_t scroll_x, uint8
         next_window_y = window_y;
         next_panel_phase = panel_phase;
         next_view_serial = serial;
+#if defined(MINE_HOURS) && !defined(MINE_HOST)
+        next_dial_start = dial_start;
+#endif
         mine_panel_rows_pending = staged_panel_rows;
         overlap_pending = staged_overlap;
         staged_panel_rows = 0;
@@ -684,7 +845,7 @@ void hal_zoom_overview_view(uint8_t scroll_row, uint8_t window_y, uint8_t panel_
 void hal_zoom_prepare_transition(void)
 {
     uint8_t bank = VBK_REG;
-    /* The window starts at row 0. The alternate BG starts at row 2.
+    /* The alternate BG starts below the live instrument rows.
      * On return from a book the bottom two rows also cover the HUD
      * while its glyphs and actual meter readings are being rebuilt. */
 #ifdef MINE_CAMPAIGN
@@ -693,9 +854,9 @@ void hal_zoom_prepare_transition(void)
     enum { SHUTTER_ROWS = 16 };
 #endif
     VBK_REG = 1u;
-    fill_win_rect(0u, 2u, 20u, SHUTTER_ROWS, ART_P_PANEL | 0x08u);
+    fill_win_rect(0u, HAL_PIT_SHUTTER_MAP_ROW, 20u, SHUTTER_ROWS, ART_P_PANEL | 0x08u);
     VBK_REG = 0u;
-    fill_win_rect(0u, 2u, 20u, SHUTTER_ROWS, ART_PANEL_EMPTY);
+    fill_win_rect(0u, HAL_PIT_SHUTTER_MAP_ROW, 20u, SHUTTER_ROWS, ART_PANEL_EMPTY);
 #ifdef MINE_CAMPAIGN
     passage_lens();
 #endif
@@ -712,7 +873,7 @@ void hal_zoom_transition(void)
 #else
     const uint8_t window_y = 128u;
 #endif
-    stage_view(ZOOM_TRANSITION, 0u, 0u, 16u, window_y, 0u, 0u);
+    stage_view(ZOOM_TRANSITION, 0u, 0u, HAL_PIT_SHUTTER_MAP_ROW * 8u, window_y, 0u, 0u);
 }
 
 void hal_zoom_pan_intent(uint8_t old_x, uint8_t old_y, int8_t dx, int8_t dy)

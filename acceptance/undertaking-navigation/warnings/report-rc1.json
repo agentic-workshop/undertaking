@@ -1,0 +1,716 @@
+{
+  "verdict": "pass",
+  "rom_sha256": "90a67c82f7ca3036e65a929cbe592f698a5a922cb06cd6458244d4bb2d512128",
+  "evidence": {
+    "equality": {
+      "frame": 6051,
+      "scale": 1,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [
+        "PLACE ORDER?",
+        "TURRET                     $16",
+        "CASH $24  AFTER $8",
+        "A CONFIRM    B CANCEL",
+        "",
+        ""
+      ],
+      "cash": 24,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "4a75658642d62de2b0e8020d466c34b7a4d43de38867e9182bd3c075a1e61a04"
+    },
+    "build-cancel-default": {
+      "frame": 6127,
+      "scale": 1,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $16  CASH AFTER $4",
+        "EXPENSE $8  SHORT $4",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 20,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "37941fcd9638317f96bc3872b9c182510468ce7dc1ce3be7972546ed192bd6ec"
+    },
+    "build-lens-chord": {
+      "frame": 6217,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $16  CASH AFTER $4",
+        "EXPENSE $8  SHORT $4",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 20,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "5182e674ca3c0896d80db87c43347ad37c87c8c696193acb120b7785ebf8b000"
+    },
+    "build-core-return": {
+      "frame": 6325,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $16  CASH AFTER $4",
+        "EXPENSE $8  SHORT $4",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 20,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "5182e674ca3c0896d80db87c43347ad37c87c8c696193acb120b7785ebf8b000"
+    },
+    "refused-after-revalidation": {
+      "frame": 6342,
+      "scale": 3,
+      "reason": 12,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [
+        "PLACE ORDER?",
+        "TURRET                     $16",
+        "CASH $15  AFTER $0",
+        "CASH $15  NEED $1",
+        "",
+        ""
+      ],
+      "cash": 15,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "5e2f851e0ae7266072047ec053525de94df28f5465612e153df711c2c2d4d75b"
+    },
+    "build-spend-choice": {
+      "frame": 6374,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 6,
+      "risk_choice": 2,
+      "focus": [
+        4
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $16  CASH AFTER $4",
+        "EXPENSE $8  SHORT $4",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 20,
+      "debt": 0,
+      "spent": 64,
+      "machine_count": 3,
+      "lcd_hash": "8ed110b355ac033855b51f8d652a7b8eb751ef89e1af08b636cee25894393386"
+    },
+    "build-committed-once": {
+      "frame": 6484,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 0,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [],
+      "cash": 4,
+      "debt": 0,
+      "spent": 80,
+      "machine_count": 4,
+      "lcd_hash": "8a15ce10db175feaba38a4036d24f3451156f417aad7aa92594c4e6dae620456"
+    },
+    "repair-insufficient": {
+      "frame": 6505,
+      "scale": 3,
+      "reason": 12,
+      "mode": 1,
+      "interaction": 1,
+      "risk_choice": 0,
+      "focus": [
+        1
+      ],
+      "rows": [
+        "TURRET           X 9 DEPTH 4",
+        "REPAIR                      $7",
+        "ARC TURRET                 $18",
+        "INFO",
+        "CASH $6  NEED $1",
+        ""
+      ],
+      "cash": 6,
+      "debt": 0,
+      "spent": 80,
+      "machine_count": 4,
+      "lcd_hash": "914a1d1e6c20f544e23fd04eb79ee23689430b649518da0f20ea391d3b2b8fb0"
+    },
+    "repair-cash-warning": {
+      "frame": 6538,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 8,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $7  CASH AFTER $1",
+        "EXPENSE $8  SHORT $7",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 8,
+      "debt": 0,
+      "spent": 80,
+      "machine_count": 4,
+      "lcd_hash": "af05cea61eb355c8448e85f4e4f4d2b1742f0364fa4a3002d6a4101bf34e5458"
+    },
+    "repair-changed-price": {
+      "frame": 6575,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 8,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $8  CASH AFTER $0",
+        "EXPENSE $8  SHORT $8",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 8,
+      "debt": 0,
+      "spent": 80,
+      "machine_count": 4,
+      "lcd_hash": "4794f60b2163dcb30fbb2417b4b8a3f79365f4b00041c0112a3c351062d1e06b"
+    },
+    "repair-paid-once": {
+      "frame": 6589,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 0,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [],
+      "cash": 0,
+      "debt": 0,
+      "spent": 88,
+      "machine_count": 4,
+      "lcd_hash": "e158c255b2ad57407dec5b5dcc173374a0fb63c97fc02df924d0bfb9b4ad8c2f"
+    },
+    "site-order-empty-cash": {
+      "frame": 6649,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 10,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $8  CASH AFTER $0",
+        "EXPENSE $12  SHORT $12",
+        "CANCEL PURCHASE",
+        "SPEND ANYWAY",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 8,
+      "debt": 4,
+      "spent": 88,
+      "machine_count": 4,
+      "lcd_hash": "e2781bfb94bbd6c2988bb6778b639c8344b50ced9a2c52e71da4a5f188904475"
+    },
+    "site-order-funded-with-arrears": {
+      "frame": 6684,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 0,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [],
+      "cash": 0,
+      "debt": 4,
+      "spent": 96,
+      "machine_count": 4,
+      "lcd_hash": "58f75920a05fbfc69886a405ce67e032f9634974922d36aee0a7b96b9cde809e"
+    },
+    "repair-credit-limit": {
+      "frame": 6735,
+      "scale": 3,
+      "reason": 12,
+      "mode": 1,
+      "interaction": 1,
+      "risk_choice": 0,
+      "focus": [
+        1
+      ],
+      "rows": [
+        "LIFT             X 10 DEPTH 4",
+        "REPAIR                      $8",
+        "HOUSE AND TOWN",
+        "ARMOUR LIFT                $22",
+        "INFO",
+        "CREDIT LEFT $1  NEED $7"
+      ],
+      "cash": 0,
+      "debt": 47,
+      "spent": 96,
+      "machine_count": 4,
+      "lcd_hash": "9994f3ccc850309d9e044aca00bffa9e50a6998cb0f453d10b3985bc6dac8089"
+    },
+    "repair-credit-warning": {
+      "frame": 6768,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 8,
+      "risk_choice": 1,
+      "focus": [
+        3
+      ],
+      "rows": [
+        "UNPAID CREWS CAN STOP WORK",
+        "PRICE $8  CASH AFTER $0",
+        "EXPENSE $17  SHORT $17",
+        "CANCEL PURCHASE",
+        "SPEND / BORROW $5",
+        "U/D CHOOSE  A OK  B BACK"
+      ],
+      "cash": 3,
+      "debt": 4,
+      "spent": 96,
+      "machine_count": 4,
+      "lcd_hash": "8d1b434956965c7d9e4a35e08ce0857430b7fc022d43907704eee63e5e3af15a"
+    },
+    "repair-credit-once": {
+      "frame": 6850,
+      "scale": 3,
+      "reason": 0,
+      "mode": 1,
+      "interaction": 0,
+      "risk_choice": 0,
+      "focus": [],
+      "rows": [],
+      "cash": 0,
+      "debt": 9,
+      "spent": 99,
+      "machine_count": 4,
+      "lcd_hash": "8fda65d442e63b82c29c3b15ec81147d78fb49c288941408fad704ce60c591a6"
+    }
+  },
+  "pad": [
+    [
+      200,
+      "a"
+    ],
+    [
+      248,
+      "select"
+    ],
+    [
+      296,
+      "b"
+    ],
+    [
+      344,
+      "a"
+    ],
+    [
+      392,
+      "a"
+    ],
+    [
+      1380,
+      "a"
+    ],
+    [
+      2368,
+      "a"
+    ],
+    [
+      3356,
+      "a"
+    ],
+    [
+      3404,
+      "up"
+    ],
+    [
+      3452,
+      "a"
+    ],
+    [
+      3500,
+      "up"
+    ],
+    [
+      3548,
+      "a"
+    ],
+    [
+      3596,
+      "a"
+    ],
+    [
+      3644,
+      "a"
+    ],
+    [
+      3692,
+      "a"
+    ],
+    [
+      3740,
+      "a"
+    ],
+    [
+      3788,
+      "a"
+    ],
+    [
+      3836,
+      "a"
+    ],
+    [
+      3884,
+      "a"
+    ],
+    [
+      3932,
+      "a"
+    ],
+    [
+      3980,
+      "a"
+    ],
+    [
+      5728,
+      "b"
+    ],
+    [
+      5776,
+      "a"
+    ],
+    [
+      5824,
+      "a"
+    ],
+    [
+      5876,
+      "down"
+    ],
+    [
+      5928,
+      "down"
+    ],
+    [
+      5980,
+      "a"
+    ],
+    [
+      6001,
+      "left"
+    ],
+    [
+      6006,
+      "a"
+    ],
+    [
+      6019,
+      "a"
+    ],
+    [
+      6029,
+      "down"
+    ],
+    [
+      6034,
+      "down"
+    ],
+    [
+      6039,
+      "a"
+    ],
+    [
+      6051,
+      "b"
+    ],
+    [
+      6063,
+      "b"
+    ],
+    [
+      6073,
+      "b"
+    ],
+    [
+      6081,
+      "a"
+    ],
+    [
+      6092,
+      "a"
+    ],
+    [
+      6102,
+      "down"
+    ],
+    [
+      6108,
+      "down"
+    ],
+    [
+      6113,
+      "a"
+    ],
+    [
+      6127,
+      "a"
+    ],
+    [
+      6138,
+      "hold right across review"
+    ],
+    [
+      6185,
+      "down"
+    ],
+    [
+      6190,
+      "a+b"
+    ],
+    [
+      6217,
+      "down"
+    ],
+    [
+      6222,
+      "select"
+    ],
+    [
+      6274,
+      "b"
+    ],
+    [
+      6325,
+      "down"
+    ],
+    [
+      6330,
+      "a"
+    ],
+    [
+      6342,
+      "b"
+    ],
+    [
+      6354,
+      "a"
+    ],
+    [
+      6367,
+      "down"
+    ],
+    [
+      6374,
+      "hold a 35"
+    ],
+    [
+      6484,
+      "a"
+    ],
+    [
+      6498,
+      "a"
+    ],
+    [
+      6505,
+      "b"
+    ],
+    [
+      6512,
+      "a"
+    ],
+    [
+      6524,
+      "a"
+    ],
+    [
+      6538,
+      "b"
+    ],
+    [
+      6550,
+      "a"
+    ],
+    [
+      6562,
+      "down"
+    ],
+    [
+      6567,
+      "a"
+    ],
+    [
+      6575,
+      "down"
+    ],
+    [
+      6580,
+      "a"
+    ],
+    [
+      6589,
+      "right"
+    ],
+    [
+      6594,
+      "down"
+    ],
+    [
+      6600,
+      "down"
+    ],
+    [
+      6608,
+      "down"
+    ],
+    [
+      6616,
+      "down"
+    ],
+    [
+      6623,
+      "a"
+    ],
+    [
+      6636,
+      "a"
+    ],
+    [
+      6649,
+      "a"
+    ],
+    [
+      6658,
+      "a"
+    ],
+    [
+      6669,
+      "down"
+    ],
+    [
+      6674,
+      "a"
+    ],
+    [
+      6684,
+      "up"
+    ],
+    [
+      6696,
+      "up"
+    ],
+    [
+      6701,
+      "up"
+    ],
+    [
+      6706,
+      "up"
+    ],
+    [
+      6714,
+      "a"
+    ],
+    [
+      6728,
+      "a"
+    ],
+    [
+      6735,
+      "b"
+    ],
+    [
+      6743,
+      "a"
+    ],
+    [
+      6755,
+      "a"
+    ],
+    [
+      6768,
+      "down"
+    ],
+    [
+      6773,
+      "hold b 35"
+    ],
+    [
+      6810,
+      "a"
+    ],
+    [
+      6823,
+      "a"
+    ],
+    [
+      6834,
+      "down"
+    ],
+    [
+      6839,
+      "a"
+    ]
+  ]
+}

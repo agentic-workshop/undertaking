@@ -90,7 +90,7 @@ static const Article articles[]={
       "Check the quoted payment.",
       "You also earn one leverage.",
       "Delivery takes one shift.",
-      "It uses the ward's stamp.",
+      "It uses the family stamp.",
       "A tender uses that stamp too.",
       "Wait for the next book."},
      {PR_LEVERAGE,PR_HELD,PR_ORDER}},
@@ -191,10 +191,17 @@ static const Article articles[]={
       "patrols and Restore service.",
       "The pit till pays the crew",
       "and orders in direct command.",
+#ifdef MINE_HOURS
+      "Mine works lets you send $24",
+      "from the House to the mine.",
+      "Send spare cash pays the",
+      "House from the mine instead."},
+#else
       "At Mine works send $24 down",
       "from the House. Draw surplus",
       "brings back cash above $24",
       "when the pit is out of debt."},
+#endif
      {PR_CARGO,PR_PIT,PR_CREDIT}},
 
     {"City credit","One city loan at a time.",
@@ -223,13 +230,16 @@ static const Article articles[]={
       "Balance sheet for the note."},
      {PR_CREDIT,PR_PIT,PR_CARGO}},
 
+#ifdef MINE_HOURS
+    {"Pit credit and arrears","Red means payroll is at risk.",
+     {"You may spend the last $1.",
+      "Only wages and vital repairs",
+      "can use up to $48 in credit.",
+      "The House buys coal." ,
+#else
     {"Pit credit and arrears","Ordinary builds leave $24.",
      {"The pit can use that reserve",
       "then borrow up to $48 for",
-#ifdef MINE_HOURS
-      "wages and vital repairs.",
-      "Buy coal from the House.",
-#else
       "wages, vital coal and most",
       "repairs. Debt blocks builds.",
 #endif
@@ -239,7 +249,12 @@ static const Article articles[]={
       "from your House instead."},
      {PR_HOUSE,PR_OPENING,PR_REPORT}},
 
-    {"Lending to families","Ward > Lend   House pays $26.",
+    {"Lending to families",
+#ifdef MINE_HOURS
+     "Ward > Lend   Pay $26.",
+#else
+     "Ward > Lend   House pays $26.",
+#endif
      {"In four shifts collect cash",
       "and one leverage. The first",
       "loan to each family returns",
@@ -296,7 +311,11 @@ static const Article articles[]={
       "Orders show ore sold and",
       "the change in goods held.",
       "Reports bring samples and",
+#ifdef MINE_HOURS
+      "cash above payroll plus $6.",
+#else
       "cash over $28 in the pit till.",
+#endif
       "Keep up to 99 of each good.",
       "Excess cargo sells for $2 each."},
      {PR_REPORT,PR_HOUSE,PR_HELD}},

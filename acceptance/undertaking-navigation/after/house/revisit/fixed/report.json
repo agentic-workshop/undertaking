@@ -1,0 +1,579 @@
+{
+  "rom_sha256": "49d1a0f7c05f2cb5da0dceb700c09ce6f79b9df1a07854e83335e97f4e901b24",
+  "noi_sha256": "f88c7eeb1449f382e8c5a2245d6ee3788c36c04975e8c13937524632a5aed517",
+  "pyboy": "2.9.0",
+  "press_frames": 5,
+  "frames_per_button": 105,
+  "routes": {
+    "lease_refusal": {
+      "checkpoint": "a-second-mine",
+      "checkpoint_sha256": "e358e69b0d0881297b5c97ad21aebac1965bf651d76e303ed6b890118bdff18d",
+      "boot_frames": 200,
+      "steps": {
+        "resume-nine-bells": {
+          "pad": "a a",
+          "frame": 410,
+          "page": "MINE",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Nine Bells",
+            "House $51"
+          ],
+          "selected": "Mine works    Pit till $28"
+        },
+        "objective": {
+          "pad": "select a down down a",
+          "frame": 935,
+          "page": "GOAL",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Lease a second mine"
+          ],
+          "selected": "[i] How to reach this goal"
+        },
+        "find-red-abbey": {
+          "pad": "down a",
+          "frame": 1145,
+          "page": "WORLD",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Red Abbey",
+            "Lease $53"
+          ],
+          "map_cell_id": 8
+        },
+        "first-journey": {
+          "pad": "a",
+          "frame": 1250,
+          "page": "RIDE",
+          "location": "Nine Bells",
+          "cash": 51,
+          "shift": 9,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Trip   1 shift    Arrive 10"
+          ],
+          "selected": "Set out"
+        },
+        "arrival-note": {
+          "pad": "a",
+          "frame": 1355,
+          "page": "HOURS_REVIEW",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Another holding",
+            "A Read B Back"
+          ],
+          "selected": "Choose a site in \ufffdHoldings or on"
+        },
+        "note-link": {
+          "pad": "a",
+          "frame": 1460,
+          "page": "MANUAL",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Holdings"
+          ],
+          "selected": "\ufffdpits, \ufffdrailway posts and"
+        },
+        "lease-row": {
+          "pad": "b b",
+          "frame": 1670,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53",
+            "House $51"
+          ],
+          "selected": "Take the lease    $53"
+        },
+        "lease-review": {
+          "pad": "a",
+          "frame": 1775,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $51",
+            "Lease price $53",
+            "House needs $2 more.",
+            "Find work   $6 a shift"
+          ],
+          "selected": "Find work   $6 a shift",
+          "lcd": "lease-review.png",
+          "png_sha256": "2ee96a6e909a37149c8809629c5c39d8a8ae414b311f5f92c48d582356767e91"
+        },
+        "lease-terms": {
+          "pad": "right",
+          "frame": 1880,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Order terms",
+            "Lease price $53"
+          ],
+          "selected": "\ufffdHouse cash $51"
+        },
+        "cancel-lease": {
+          "pad": "b",
+          "frame": 1985,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53"
+          ],
+          "selected": "Take the lease    $53"
+        },
+        "reopen-lease": {
+          "pad": "a",
+          "frame": 2090,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $51",
+            "Lease price $53",
+            "House needs $2 more.",
+            "Find work   $6 a shift"
+          ],
+          "selected": "Find work   $6 a shift"
+        },
+        "find-work": {
+          "pad": "a",
+          "frame": 2195,
+          "page": "SHIFT",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Work a gang   +$6"
+          ],
+          "selected": "Run one shift"
+        },
+        "paid-job-review": {
+          "pad": "down down a",
+          "frame": 2510,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Your job pays $6",
+            "Time    1 shift"
+          ],
+          "selected": "Take the job"
+        },
+        "back-to-review": {
+          "pad": "b b",
+          "frame": 2720,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $51",
+            "Lease price $53",
+            "House needs $2 more.",
+            "Find work   $6 a shift"
+          ],
+          "selected": "Find work   $6 a shift"
+        },
+        "back-to-lease": {
+          "pad": "b",
+          "frame": 2825,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53",
+            "House $51"
+          ],
+          "selected": "Take the lease    $53"
+        },
+        "shift-orders": {
+          "pad": "down down a",
+          "frame": 3140,
+          "page": "SHIFT",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Work a gang   +$6"
+          ],
+          "selected": "Run one shift"
+        },
+        "review-paid-job": {
+          "pad": "down down a",
+          "frame": 3455,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 51,
+          "shift": 10,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Your job pays $6",
+            "Time    1 shift"
+          ],
+          "selected": "Take the job"
+        },
+        "take-paid-job": {
+          "pad": "a",
+          "frame": 3560,
+          "page": "SHIFT",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House $83"
+          ],
+          "selected": "Run three shifts"
+        },
+        "return-funded": {
+          "pad": "b",
+          "frame": 3665,
+          "page": "LAND",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "Take the lease    $53"
+          ],
+          "selected": "Run the works"
+        },
+        "funded-review": {
+          "pad": "up up a",
+          "frame": 3980,
+          "page": "CONFIRM",
+          "location": "Red Abbey",
+          "cash": 83,
+          "shift": 11,
+          "quarter": 0,
+          "leases": 1,
+          "witness": [
+            "House cash $83",
+            "Lease price $53",
+            "House after payment $30",
+            "A Sign"
+          ],
+          "selected": "Sign",
+          "lcd": "funded-review.png",
+          "png_sha256": "3a3317d5122a444f024a6bf2958b97ea6b950e3a42c8250451935f45005defea"
+        },
+        "sign-funded-lease": {
+          "pad": "a",
+          "frame": 4085,
+          "page": "MINE",
+          "location": "Red Abbey",
+          "cash": 30,
+          "shift": 11,
+          "quarter": 1,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "House $30"
+          ],
+          "selected": "Mine works    Pit till $28"
+        }
+      }
+    },
+    "round_trip": {
+      "checkpoint": "two-quiet-watches",
+      "checkpoint_sha256": "0756482734980c05e615650a70068c0d309710f3dc10d1f0f6eabeabe733c913",
+      "boot_frames": 200,
+      "steps": {
+        "resume-red-abbey": {
+          "pad": "a a",
+          "frame": 410,
+          "page": "MINE",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "House $88"
+          ],
+          "selected": "Mine works    Pit till $28"
+        },
+        "nine-bells-map": {
+          "pad": "select down down down a",
+          "frame": 935,
+          "page": "WORLD",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "Here"
+          ],
+          "map_cell_id": 8
+        },
+        "nine-bells-map-target": {
+          "pad": "right down down",
+          "frame": 1250,
+          "page": "WORLD",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "Road  1 shift"
+          ],
+          "map_cell_id": 23
+        },
+        "nine-bells-journey": {
+          "pad": "a",
+          "frame": 1355,
+          "page": "RIDE",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "Trip   1 shift    Arrive 17",
+            "A Depart  B Cancel",
+            "No fare"
+          ],
+          "selected": "Set out",
+          "lcd": "nine-bells-journey.png",
+          "png_sha256": "7511162b8579c42c68ba19d0ddeb6b8354ad68f661432a8c786dc93a12fa4dac"
+        },
+        "nine-bells-terms": {
+          "pad": "right",
+          "frame": 1460,
+          "page": "RIDE",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Order terms",
+            "Arrive 17",
+            "No fare"
+          ],
+          "selected": "\ufffd\ufffdIchor Open"
+        },
+        "nine-bells-cancel": {
+          "pad": "b",
+          "frame": 1565,
+          "page": "WORLD",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "Road  1 shift"
+          ],
+          "map_cell_id": 23
+        },
+        "nine-bells-reopen": {
+          "pad": "a",
+          "frame": 1670,
+          "page": "RIDE",
+          "location": "Red Abbey",
+          "cash": 88,
+          "shift": 16,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "Trip   1 shift    Arrive 17"
+          ],
+          "selected": "Set out"
+        },
+        "nine-bells-arrival": {
+          "pad": "a",
+          "frame": 1775,
+          "page": "MINE",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "House $105"
+          ],
+          "selected": "Mine works    Pit till $14",
+          "lcd": "nine-bells-arrival.png",
+          "png_sha256": "e7bee2ded0f50ad82c0d0f0fcd37ef6d0fad99ecf6d21dd75d6968f56f716e07"
+        },
+        "red-abbey-map": {
+          "pad": "select down down down a",
+          "frame": 2300,
+          "page": "WORLD",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Nine Bells",
+            "Here"
+          ],
+          "map_cell_id": 23
+        },
+        "red-abbey-map-target": {
+          "pad": "up up left",
+          "frame": 2615,
+          "page": "WORLD",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "Road  1 shift"
+          ],
+          "map_cell_id": 8
+        },
+        "red-abbey-journey": {
+          "pad": "a",
+          "frame": 2720,
+          "page": "RIDE",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "Trip   1 shift    Arrive 18",
+            "A Depart  B Cancel",
+            "No fare"
+          ],
+          "selected": "Set out"
+        },
+        "red-abbey-terms": {
+          "pad": "right",
+          "frame": 2825,
+          "page": "RIDE",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Order terms",
+            "Arrive 18",
+            "No fare"
+          ],
+          "selected": "\ufffd\ufffdCinder Open"
+        },
+        "red-abbey-cancel": {
+          "pad": "b",
+          "frame": 2930,
+          "page": "WORLD",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "Road  1 shift"
+          ],
+          "map_cell_id": 8
+        },
+        "red-abbey-reopen": {
+          "pad": "a",
+          "frame": 3035,
+          "page": "RIDE",
+          "location": "Nine Bells",
+          "cash": 105,
+          "shift": 17,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "Trip   1 shift    Arrive 18"
+          ],
+          "selected": "Set out"
+        },
+        "red-abbey-arrival": {
+          "pad": "a",
+          "frame": 3140,
+          "page": "MINE",
+          "location": "Red Abbey",
+          "cash": 105,
+          "shift": 18,
+          "quarter": 2,
+          "leases": 2,
+          "witness": [
+            "Red Abbey",
+            "House $105"
+          ],
+          "selected": "Mine works    Pit till $24",
+          "lcd": "red-abbey-arrival.png",
+          "png_sha256": "8e6522c9ff8ec4ca9bfd62683c5e2dee9f07bc1aaede50db298c1acd3a31f3af"
+        }
+      }
+    }
+  }
+}

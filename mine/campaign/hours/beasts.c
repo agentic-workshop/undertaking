@@ -1,5 +1,8 @@
 #include "beasts.h"
 #include "engineering.h"
+#ifdef MINE_BANKED_ROM
+#include "machinery.h"
+#endif
 #include "sim_internal.h"
 
 #define PUSH_PAUSE 8u
@@ -156,6 +159,9 @@ void hours_beast_push(SimEnemy *enemy, uint8_t direction) MINE_BANKED
     if (cart) {
         cart->x = landing_x;
         hours_freight_pause(cart, PUSH_PAUSE);
+#ifdef MINE_BANKED_ROM
+        hours_plant_strike(enemy - mine_sim.enemies, HOURS_PLANT_CART + (cart - mine_sim.carts));
+#endif
     } else {
         other->x = landing_x;
         other->y = landing_y;

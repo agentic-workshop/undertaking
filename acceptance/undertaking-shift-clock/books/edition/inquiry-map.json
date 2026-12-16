@@ -1,0 +1,1003 @@
+{
+  "edition": "Undertaking, House of Hours",
+  "deed": "51A7",
+  "romSHA256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07",
+  "count": 27,
+  "fileCount": 9,
+  "statuses": {
+    "beforeSigning": "All 27 are available once the founding deed is playable. No previous investigation, building, rank or officer is required. Highlight the unnamed Open ground hex to read the subject, stop and public ore even before travelling. The other 8 cells in the 7 × 5 inner survey are named destinations.",
+    "afterSigning": "The caption ends with Filed or Private in place of the ore. The receipt and the revisitable site show the two other witnesses. Follow opens an unsigned Ride quote for a stop with no signed result. Sites already completed show Filed or Private in that list.",
+    "foldedMap": "An untouched inquiry gets no dedicated miniature. The terrain is drawn until filing or settling. A completed nonriver hex gains a shared surveyed mark in the fold. River hexes keep their river graphic even after the same status change. The expanded map can show the survey check flag. Use distinct inquiry dots on an annotated reference, with a legend explaining that this overlay is added by the guide.",
+    "time": "The atlas, unsigned journey and either inquiry paper take no time to read. Press A to review File or the private deal, B to cancel, and a fresh A on Sign to commit. Each signature runs one full shift. Some private terms modify the remaining crisis time before that shift.",
+    "ordering": "All three stops can be visited and signed in any order. Each accepts one permanent choice. The three bands indicate where the trail places its settings, and all 27 are nonstation locations inside the regional survey.",
+    "public": "File awards the stated cash, up to two units of the listed raw ore, and a survey note if fewer than nine are held. With 98 of that ore you receive one; at 99 the sample is full and the filing still works. Each earlier public filing in the same inquiry adds $2 to the cash fee. The best eligible retained officer in the stated trade adds their local authority to the fee without transferring them. Available room in House cash and leverage can cap rewards.",
+    "completion": "Filing all three public findings adds one leverage to the third fee and sample, if below 99. A private arrangement at any of the three forfeits this completion favour. The other public visits still pay their own fees and samples. The site displays a different closing statement after all three are completed if any were private.",
+    "scope": "These field findings are distinct from the 24 House of Hours Casebook investigations. They earn no Treasury heirloom and impose no Casebook ordering requirement. Signed findings also give an omen line that varies by Sleeper.",
+    "refusals": "A blocked deal shows the reason and offers Return to both offers in place of Sign. A crisis quote states the remaining shifts after signing or warns that Orra will fall."
+  },
+  "privateTerms": {
+    "sell": {
+      "cashDelta": 26,
+      "heatDelta": 3,
+      "description": "Receive $26 and add 3 Heat."
+    },
+    "bore": {
+      "cashDelta": 22,
+      "tremorsBeforeWakeDelta": 12,
+      "extraCrisisTimeDelta": -2,
+      "minimumCrisisTime": 4,
+      "description": "Receive $22. Add up to 12 Tremors while dormant or lose two extra shifts in crisis. Refuses with three shifts left or fewer."
+    },
+    "bribe": {
+      "cashDelta": -10,
+      "leverageDelta": 1,
+      "description": "Pay $10 for one leverage. Requires room for the favour."
+    },
+    "write-off": {
+      "cashDelta": 0,
+      "cityDebtReductionUpTo": 24,
+      "heatDelta": 4,
+      "description": "Reduce an existing city debt by up to $24 and add 4 Heat. A live city creditor and debt are required."
+    },
+    "watch": {
+      "cashDelta": -8,
+      "extraFoundingPitPatrols": 2,
+      "description": "Pay $8 to add two patrols at the founding pit."
+    },
+    "tonic": {
+      "cashDelta": -5,
+      "stockDelta": {
+        "Tonic": 1
+      },
+      "description": "Pay $5 for one Tonic if the warehouse has room."
+    },
+    "wire": {
+      "cashDelta": 0,
+      "stockDelta": {
+        "Coil": 1
+      },
+      "tremorsBeforeWakeDelta": 12,
+      "extraCrisisTimeDelta": -2,
+      "minimumCrisisTime": 4,
+      "description": "Receive one Coil if there is room. Add up to 12 Tremors while dormant or lose two extra shifts in crisis. Refuses with three shifts left or fewer."
+    },
+    "still": {
+      "cashDelta": -7,
+      "tremorReductionUpTo": 18,
+      "addedCrisisTime": 3,
+      "maximumCrisisTime": 30,
+      "description": "Pay $7 to calm up to 18 Tremors before awakening. In crisis, gain three shifts before the ordinary one-shift cost, for a net gain of two. Requires existing Tremors before waking, or 30 shifts left or fewer in crisis."
+    }
+  },
+  "files": [
+    {
+      "name": "Corda",
+      "role": "Six missing workers and the claims of their widows.",
+      "completionIfAllFiled": "Six widows are granted a pension.",
+      "completionIfAnyPrivate": "The six stay on the books as absent.",
+      "stops": [
+        {
+          "name": "Ferry",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "I12",
+          "x": 11,
+          "y": 8,
+          "cell": 34,
+          "terrain": "crag",
+          "vectorCenterInPitches": [
+            11.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            100,
+            76
+          ],
+          "role": "Inspect the six empty coats carried to the pay office.",
+          "publicFinding": "The linings supply six names.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Bribe the pay clerk",
+          "privateTermsKey": "bribe",
+          "unfiledAtlasCaption": "Corda Ferry Salt"
+        },
+        {
+          "name": "Hearse",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "F06",
+          "x": 5,
+          "y": 5,
+          "cell": 7,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            5.5,
+            4.330127018922193
+          ],
+          "foldedTileCenterPx": [
+            60,
+            52
+          ],
+          "role": "Follow a funeral train that carries freight without a charge.",
+          "publicFinding": "Six seals identify the doors.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            6,
+            8,
+            10
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Fill the coffins",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Corda Hearse Cinder"
+        },
+        {
+          "name": "Cairn",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "E10",
+          "x": 9,
+          "y": 4,
+          "cell": 4,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            9.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            84,
+            44
+          ],
+          "role": "Bring the bailiff to the knocking beneath Corda’s memorial stone.",
+          "publicFinding": "The bailiff hears six blows.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Drive a test bore",
+          "privateTermsKey": "bore",
+          "unfiledAtlasCaption": "Corda Cairn Ichor"
+        }
+      ]
+    },
+    {
+      "name": "Vesna",
+      "role": "Pit dust, damaged lungs and the workers on Vesna’s docket.",
+      "completionIfAllFiled": "Dust masks are required at every gate.",
+      "completionIfAnyPrivate": "The death bills omit the dust.",
+      "stops": [
+        {
+          "name": "Baths",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "G08",
+          "x": 7,
+          "y": 6,
+          "cell": 16,
+          "terrain": "rift",
+          "vectorCenterInPitches": [
+            7.0,
+            5.196152422706632
+          ],
+          "foldedTileCenterPx": [
+            68,
+            60
+          ],
+          "role": "Watch Vesna wash rusting pit dust from a worker’s eyes.",
+          "publicFinding": "A rust stain remains on the report.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Buy her eye wash",
+          "privateTermsKey": "tonic",
+          "unfiledAtlasCaption": "Vesna Baths Ichor"
+        },
+        {
+          "name": "Bellows",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "G12",
+          "x": 11,
+          "y": 6,
+          "cell": 20,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            11.0,
+            5.196152422706632
+          ],
+          "foldedTileCenterPx": [
+            100,
+            60
+          ],
+          "role": "Inspect the brass lung Vesna keeps working for six men.",
+          "publicFinding": "Six names enter the docket.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Pay for a night crew",
+          "privateTermsKey": "watch",
+          "unfiledAtlasCaption": "Vesna Bellows Cinder"
+        },
+        {
+          "name": "Orchard",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "I06",
+          "x": 5,
+          "y": 8,
+          "cell": 28,
+          "terrain": "ashfield",
+          "vectorCenterInPitches": [
+            5.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            52,
+            76
+          ],
+          "role": "Weigh fruit from a pear tree that tastes of the pit.",
+          "publicFinding": "The fruit is heavy enough to dent the scales.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sell the crop to Orra",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Vesna Orchard Salt"
+        }
+      ]
+    },
+    {
+      "name": "Reuss",
+      "role": "A widow’s auction, a false stamp and a row of houses on bare rock.",
+      "completionIfAllFiled": "Reuss is made to return the keys.",
+      "completionIfAnyPrivate": "The bank acquires the street.",
+      "stops": [
+        {
+          "name": "Auction",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "G10",
+          "x": 9,
+          "y": 6,
+          "cell": 18,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            9.0,
+            5.196152422706632
+          ],
+          "foldedTileCenterPx": [
+            84,
+            60
+          ],
+          "role": "Hear the auctioneer try the widow’s violin.",
+          "publicFinding": "The tune is her wedding march.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Bribe the auctioneer",
+          "privateTermsKey": "bribe",
+          "unfiledAtlasCaption": "Reuss Auction Cinder"
+        },
+        {
+          "name": "Writ",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "F12",
+          "x": 11,
+          "y": 5,
+          "cell": 13,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            11.5,
+            4.330127018922193
+          ],
+          "foldedTileCenterPx": [
+            108,
+            52
+          ],
+          "role": "Examine the clerk’s stamp left on a train seat.",
+          "publicFinding": "The initials are on the case.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Stamp your debt paid",
+          "privateTermsKey": "write-off",
+          "unfiledAtlasCaption": "Reuss Writ Salt"
+        },
+        {
+          "name": "Terrace",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "E11",
+          "x": 10,
+          "y": 4,
+          "cell": 5,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            10.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            92,
+            44
+          ],
+          "role": "Check forty listed flats against the bare rock.",
+          "publicFinding": "The survey locates no buildings.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sign a rent roll",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Reuss Terrace Ichor"
+        }
+      ]
+    },
+    {
+      "name": "Strix",
+      "role": "A toll clock, a station spring and a tower that lets dawn leak.",
+      "completionIfAllFiled": "Orra recovers its lost hour.",
+      "completionIfAnyPrivate": "The day acquires a second midnight.",
+      "stops": [
+        {
+          "name": "Lock",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "I10",
+          "x": 9,
+          "y": 8,
+          "cell": 32,
+          "terrain": "river",
+          "vectorCenterInPitches": [
+            9.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            84,
+            76
+          ],
+          "role": "Check the tide clock after the toll collector lies.",
+          "publicFinding": "The charge works out to a penny per minute.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sell it to the toll man",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Strix Lock Salt"
+        },
+        {
+          "name": "Dial",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "E07",
+          "x": 6,
+          "y": 4,
+          "cell": 1,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            6.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            60,
+            44
+          ],
+          "role": "Inspect the enormous station clock spring at noon.",
+          "publicFinding": "The railway iron shivers.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Unwind the spring",
+          "privateTermsKey": "wire",
+          "unfiledAtlasCaption": "Strix Dial Cinder"
+        },
+        {
+          "name": "Belfry",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "I07",
+          "x": 6,
+          "y": 8,
+          "cell": 29,
+          "terrain": "ashfield",
+          "vectorCenterInPitches": [
+            6.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            60,
+            76
+          ],
+          "role": "Observe the tower where dawn leaks around a dial without a door.",
+          "publicFinding": "The shadow moves ahead of the dial.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Pay to stop the hands",
+          "privateTermsKey": "still",
+          "unfiledAtlasCaption": "Strix Belfry Ichor"
+        }
+      ]
+    },
+    {
+      "name": "Claret",
+      "role": "The dyers’ strike and an injury showing through the red dye.",
+      "completionIfAllFiled": "The red-cuff dyers win a wash day.",
+      "completionIfAnyPrivate": "The dye conceals the injuries.",
+      "stops": [
+        {
+          "name": "Barge",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "H09",
+          "x": 8,
+          "y": 7,
+          "cell": 24,
+          "terrain": "river",
+          "vectorCenterInPitches": [
+            8.5,
+            6.06217782649107
+          ],
+          "foldedTileCenterPx": [
+            84,
+            68
+          ],
+          "role": "Find the red-cuff pickets stopping coal at Claret Lock.",
+          "publicFinding": "The Union lets you put the finding in writing.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Bribe the pilot",
+          "privateTermsKey": "bribe",
+          "unfiledAtlasCaption": "Claret Barge Salt"
+        },
+        {
+          "name": "Dye vat",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "G11",
+          "x": 10,
+          "y": 6,
+          "cell": 19,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            10.0,
+            5.196152422706632
+          ],
+          "foldedTileCenterPx": [
+            92,
+            60
+          ],
+          "role": "Investigate the salve paid out to dyers with acid-damaged nails.",
+          "publicFinding": "A red thumbprint attests to the finding.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            6,
+            8,
+            10
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Buy the salve",
+          "privateTermsKey": "tonic",
+          "unfiledAtlasCaption": "Claret Dye vat Ichor"
+        },
+        {
+          "name": "Camp",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "E12",
+          "x": 11,
+          "y": 4,
+          "cell": 6,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            11.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            100,
+            44
+          ],
+          "role": "Read the picket’s cuff mark and look at the fuel supply.",
+          "publicFinding": "The camp puts a kettle on the fire.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sell their camp timber",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Claret Camp Cinder"
+        }
+      ]
+    },
+    {
+      "name": "Liv",
+      "role": "An abbey’s strange pearls, an extra worker and a crypt of teeth.",
+      "completionIfAllFiled": "The abbey opens its vaults.",
+      "completionIfAnyPrivate": "The abbey preserves its tithe.",
+      "stops": [
+        {
+          "name": "Font",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "G06",
+          "x": 5,
+          "y": 6,
+          "cell": 14,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            5.0,
+            5.196152422706632
+          ],
+          "foldedTileCenterPx": [
+            52,
+            60
+          ],
+          "role": "Examine the pearls Sister Liv takes from bitter river water.",
+          "publicFinding": "One pearl splits like a tooth.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sell the pearls",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Liv Font Salt"
+        },
+        {
+          "name": "Gate",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "F10",
+          "x": 9,
+          "y": 5,
+          "cell": 11,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            9.5,
+            4.330127018922193
+          ],
+          "foldedTileCenterPx": [
+            92,
+            52
+          ],
+          "role": "Check Liv’s night count of workers entering and leaving.",
+          "publicFinding": "The unbalanced tally runs off the page.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            6,
+            8,
+            10
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Hire a second watch",
+          "privateTermsKey": "watch",
+          "unfiledAtlasCaption": "Liv Gate Cinder"
+        },
+        {
+          "name": "Crypt",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "I09",
+          "x": 8,
+          "y": 8,
+          "cell": 31,
+          "terrain": "fen",
+          "vectorCenterInPitches": [
+            8.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            76,
+            76
+          ],
+          "role": "Inspect the rows of teeth, including one labelled with your initials.",
+          "publicFinding": "The marked tooth is still warm.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            6,
+            8,
+            10
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Drill for gold",
+          "privateTermsKey": "bore",
+          "unfiledAtlasCaption": "Liv Crypt Ichor"
+        }
+      ]
+    },
+    {
+      "name": "Droz",
+      "role": "Three failures along Droz’s freight wires and cables.",
+      "completionIfAllFiled": "Every cable is fitted with a brake.",
+      "completionIfAnyPrivate": "The Board puts the matter down to wind.",
+      "stops": [
+        {
+          "name": "Winch",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "H06",
+          "x": 5,
+          "y": 7,
+          "cell": 21,
+          "terrain": "ashfield",
+          "vectorCenterInPitches": [
+            5.5,
+            6.06217782649107
+          ],
+          "foldedTileCenterPx": [
+            60,
+            68
+          ],
+          "role": "Listen for a drowned pilot on the signal wire.",
+          "publicFinding": "The pulls repeat in threes.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Reel in the wire",
+          "privateTermsKey": "wire",
+          "unfiledAtlasCaption": "Droz Winch Ichor"
+        },
+        {
+          "name": "Viaduct",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "F08",
+          "x": 7,
+          "y": 5,
+          "cell": 9,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            7.5,
+            4.330127018922193
+          ],
+          "foldedTileCenterPx": [
+            76,
+            52
+          ],
+          "role": "Hear the bridge sing under different trains.",
+          "publicFinding": "Its pitch changes with the load.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Pay to slow the trains",
+          "privateTermsKey": "still",
+          "unfiledAtlasCaption": "Droz Viaduct Cinder"
+        },
+        {
+          "name": "Ropeway",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "F09",
+          "x": 8,
+          "y": 5,
+          "cell": 10,
+          "terrain": "river",
+          "vectorCenterInPitches": [
+            8.5,
+            4.330127018922193
+          ],
+          "foldedTileCenterPx": [
+            84,
+            52
+          ],
+          "role": "Inspect the fraying cable and the dusty drum.",
+          "publicFinding": "A broken strand goes on file.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Pay the riggers",
+          "privateTermsKey": "watch",
+          "unfiledAtlasCaption": "Droz Ropeway Salt"
+        }
+      ]
+    },
+    {
+      "name": "Vey",
+      "role": "Images of a missing shift and signatures that outlive their authors.",
+      "completionIfAllFiled": "The newspapers print every face.",
+      "completionIfAnyPrivate": "The paper prints a blank page.",
+      "stops": [
+        {
+          "name": "Plates",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "H11",
+          "x": 10,
+          "y": 7,
+          "cell": 26,
+          "terrain": "crag",
+          "vectorCenterInPitches": [
+            10.5,
+            6.06217782649107
+          ],
+          "foldedTileCenterPx": [
+            100,
+            68
+          ],
+          "role": "Look for a vanished shift in Vey’s silver bath.",
+          "publicFinding": "The workers’ faces turn towards the lens.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Sell the negatives",
+          "privateTermsKey": "sell",
+          "unfiledAtlasCaption": "Vey Plates Salt"
+        },
+        {
+          "name": "Studio",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "H07",
+          "x": 6,
+          "y": 7,
+          "cell": 22,
+          "terrain": "ashfield",
+          "vectorCenterInPitches": [
+            6.5,
+            6.06217782649107
+          ],
+          "foldedTileCenterPx": [
+            68,
+            68
+          ],
+          "role": "Examine a copy of a banker’s signed discharge.",
+          "publicFinding": "The signature copies the hesitation of the original hand.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Forge a debt receipt",
+          "privateTermsKey": "write-off",
+          "unfiledAtlasCaption": "Vey Studio Ichor"
+        },
+        {
+          "name": "Mirror",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "E06",
+          "x": 5,
+          "y": 4,
+          "cell": 0,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            5.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            52,
+            44
+          ],
+          "role": "Look into the pine-hung mirror that shows your face uphill.",
+          "publicFinding": "The reflection mouths a name.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            9,
+            11,
+            13
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Pay him to veil it",
+          "privateTermsKey": "still",
+          "unfiledAtlasCaption": "Vey Mirror Cinder"
+        }
+      ]
+    },
+    {
+      "name": "Finch",
+      "role": "Soot, a mechanical canary and pit lamps kept in empty cages.",
+      "completionIfAllFiled": "Mine cages must be sent down before the workers.",
+      "completionIfAnyPrivate": "The cage test stays optional.",
+      "stops": [
+        {
+          "name": "Reeds",
+          "band": "river",
+          "fittingOfficerTrade": "Ward",
+          "address": "I11",
+          "x": 10,
+          "y": 8,
+          "cell": 33,
+          "terrain": "hamlet",
+          "vectorCenterInPitches": [
+            10.0,
+            6.928203230275509
+          ],
+          "foldedTileCenterPx": [
+            92,
+            76
+          ],
+          "role": "Examine a soot-throated yellow bird in the reeds.",
+          "publicFinding": "The bird traces marks with its feet.",
+          "publicOre": "Cinder",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            8,
+            10,
+            12
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Buy the bird cure",
+          "privateTermsKey": "tonic",
+          "unfiledAtlasCaption": "Finch Reeds Cinder"
+        },
+        {
+          "name": "Cages",
+          "band": "railway",
+          "fittingOfficerTrade": "Rail",
+          "address": "E08",
+          "x": 7,
+          "y": 4,
+          "cell": 2,
+          "terrain": "moor",
+          "vectorCenterInPitches": [
+            7.0,
+            3.4641016151377544
+          ],
+          "foldedTileCenterPx": [
+            68,
+            44
+          ],
+          "role": "Inspect the brass canary carried by the gas inspector.",
+          "publicFinding": "The bird has a winding key.",
+          "publicOre": "Ichor",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            7,
+            9,
+            11
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Bribe the inspector",
+          "privateTermsKey": "bribe",
+          "unfiledAtlasCaption": "Finch Cages Ichor"
+        },
+        {
+          "name": "Aerie",
+          "band": "outer of the inner survey",
+          "fittingOfficerTrade": "Mine",
+          "address": "H12",
+          "x": 11,
+          "y": 7,
+          "cell": 27,
+          "terrain": "crag",
+          "vectorCenterInPitches": [
+            11.5,
+            6.06217782649107
+          ],
+          "foldedTileCenterPx": [
+            108,
+            68
+          ],
+          "role": "Examine the tiny pit lamps lit in hundreds of cages.",
+          "publicFinding": "The wicks all lean inwards.",
+          "publicOre": "Salt",
+          "publicFeeByPriorPublicStopsNoOfficer": [
+            6,
+            8,
+            10
+          ],
+          "publicSampleAtEmptyShelf": 2,
+          "publicSurveyNote": 1,
+          "privateOptionLabel": "Bore for lamp fuel",
+          "privateTermsKey": "bore",
+          "unfiledAtlasCaption": "Finch Aerie Salt"
+        }
+      ]
+    }
+  ],
+  "verification": "The production ground table and seed permutation were used for all three bands. Independently moved the regional cursor through all 27 hexes on the release ROM using a 51A7 journal and matched the actual place, stop and ware labels. Then filed all three Vesna stops through the real Follow routes and verified the $9 first fee, the later progress counters, the Filed map status and the final leverage and public result.",
+  "sources": [
+    "mine/campaign/country.c:7",
+    "mine/campaign/country.c:40",
+    "mine/campaign/country.c:182",
+    "mine/campaign/country.c:231",
+    "mine/campaign/country.c:249",
+    "mine/campaign/country.c:301",
+    "mine/campaign/country.c:336",
+    "mine/campaign/country.c:394",
+    "mine/campaign/atlas.c:405",
+    "mine/campaign/land.c:11",
+    "mine/campaign/reach.c:124"
+  ],
+  "risks": [
+    "Exact for deed 51A7 only. Each new seed may reshuffle the three bands.",
+    "A printed band name describes the setting. It does not mark a railway station or guarantee that the rendered terrain has the same class.",
+    "Use an editorial overlay of enquiry dots. The cartridge uses an ordinary terrain picture until a survey mark can be shown."
+  ],
+  "atlasROM_SHA256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5"
+}

@@ -1,4 +1,5 @@
 #include "type.h"
+#include "menu/cash.h"
 #include "regional.h"
 #include "relics.h"
 #include "articles.h"
@@ -8,7 +9,7 @@
 uint16_t hours_closing_detail(uint8_t code,uint8_t arg) MINE_BANKED
 {
     switch (code) {
-    case ACT_WITHDRAW: return sim_investment_cash();
+    case ACT_WITHDRAW: return pit_transfer(arg&PIT_ALL);
     case ACT_CONTRACT: return GLASS+R.deal;
     case ACT_MAKE: return arg<WARDS ? (R.inventory[GLASS+arg]==98u ? 1u : socket_output(arg)) : 0;
     default: return 0;
@@ -37,7 +38,7 @@ static const char *transaction(uint8_t code,uint8_t arg)
     case ACT_REPAIR: return "Service restored";
     case ACT_UPGRADE: return "Works improved";
     case ACT_ASSIGN: return (arg&15u) ? "Steward appointed" : "Steward recalled";
-    case ACT_WITHDRAW: return "Surplus drawn";
+    case ACT_WITHDRAW: return "Mine paid the House";
     case ACT_DEPOSIT: return "Money sent to the pit";
     case ACT_LOCAL_BUILD: return "Mine construction";
     case ACT_RETIRE: return "Founding note paid";
@@ -79,7 +80,7 @@ static const char *transaction(uint8_t code,uint8_t arg)
     case ACT_RESEARCH: return "Patent purchased";
     case ACT_BUREAU: return "Equipment installed";
     case ACT_PLEDGE: return "Standing coal bid";
-    case ACT_RELIEVE: return "Paid arrears and pit float";
+    case ACT_RELIEVE: return "Paid bills and sent $24";
     case ACT_RELIC: return "Heirloom used";
     case ACT_PORT: return "Consignment shipped";
     case ACT_RETIRE_STAFF: return "Officer retired";

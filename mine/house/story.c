@@ -5,6 +5,9 @@
 #ifdef MINE_CAMPAIGN
 #include "campaign.h"
 #include "tutorial.h"
+#ifdef MINE_HOURS
+#include "menu/arrival.h"
+#endif
 #endif
 
 #ifdef MINE_BANKED_ROM
@@ -404,6 +407,11 @@ static void select_row(void)
 void house_act(uint8_t pressed) MINE_BANKED
 {
     if (house.page == H_TOWN) {
+#ifdef MINE_HOURS
+        if (pressed & UI_B) house.site = DEPOT;
+        else if (pressed & UI_A) visit();
+        else house.site = hours_opening_city_move(house.site,pressed);
+#else
         if (pressed & UI_SELECT) go(H_BOOK);
         else if (pressed & UI_B) house.site = DEPOT;
         else if (pressed & UI_A) visit();
@@ -414,11 +422,18 @@ void house_act(uint8_t pressed) MINE_BANKED
             if (pressed & UI_UP) house.site &= 1u;
             if (pressed & UI_DOWN) house.site |= 2u;
         }
+#endif
     } else if (pressed & UI_B || (house.page == H_BOOK && pressed & UI_SELECT)) cancel();
     else if (pressed & UI_A) select_row();
     else if (pressed & (UI_UP|UI_DOWN)) {
         uint8_t n = house_choices();
+#ifdef MINE_HOURS
+        if (pressed & UI_UP) {
+            if (house.cursor) --house.cursor;
+        } else if (house.cursor+1u < n) ++house.cursor;
+#else
         if (pressed & UI_UP) house.cursor = house.cursor ? house.cursor-1u : n-1u;
         else house.cursor = house.cursor+1u == n ? 0u : house.cursor+1u;
+#endif
     }
 }

@@ -1,0 +1,99 @@
+{
+  "source": "ModRetro deployment operation result, local paths and process IDs removed",
+  "qualifiedFile": "acceptance/undertaking-first-shift/release/undertaking.gbc",
+  "inspectedSha256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07",
+  "discoveredPlayers": 1,
+  "flash": {
+    "operationId": "2bc6b362c4aef8156233c1f14dacbe70c380d397aa8aa8cdc28fefbf2958a940",
+    "command": "flash",
+    "requestId": "undertaking-185fe5a6-20261215-121140-p01",
+    "state": "succeeded",
+    "stage": "finished",
+    "createdAt": "2026-12-15T12:13:56.828Z",
+    "result": {
+      "rom": {
+        "path": "acceptance/undertaking-first-shift/release/undertaking.gbc",
+        "sizeBytes": 2097152,
+        "sha256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07",
+        "title": "UNDERTAKINGHRS",
+        "colorMode": "gbc-only",
+        "colorFlag": 192,
+        "cartridgeType": 27,
+        "cartridgeTypeName": "MBC5+RAM+BATTERY",
+        "mapper": "MBC5",
+        "romSizeCode": 6,
+        "declaredRomSizeBytes": 2097152,
+        "ramSizeCode": 2,
+        "declaredRamSizeBytes": 8192,
+        "nintendoLogoValid": true,
+        "headerChecksum": 71,
+        "computedHeaderChecksum": 71,
+        "headerChecksumValid": true,
+        "valid": true
+      },
+      "selectedDevice": {
+        "gwu2x": {
+          "product": "GWU2X",
+          "product_id": 288,
+          "vendor_id": 13226
+        },
+        "location": {
+          "bus_id": "02",
+          "port_chain": [
+            1
+          ]
+        },
+        "player": 1,
+        "player_function": {
+          "product": "Chromatic - Player 01",
+          "product_id": 257,
+          "vendor_id": 14158
+        }
+      },
+      "diagnostics": [],
+      "vendorResult": {
+        "elapsedMs": 35849,
+        "player": 1,
+        "rom": "undertaking.gbc",
+        "romSha256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07"
+      },
+      "manualBootAndPlayVerified": false
+    },
+    "success": true,
+    "finishedAt": "2026-12-15T12:14:33.403Z",
+    "automaticRetry": false,
+    "cartridgeWrite": "vendor-reported-success",
+    "processClosure": [
+      {
+        "command": "list-devices",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-15T12:13:57.180Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-15T12:13:57.186Z"
+        }
+      },
+      {
+        "command": "write-homebrew",
+        "scope": "vendor",
+        "exit": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-15T12:14:33.391Z"
+        },
+        "close": {
+          "code": 0,
+          "signal": null,
+          "at": "2026-12-15T12:14:33.397Z"
+        }
+      }
+    ],
+    "completion": "observed",
+    "polls": 145
+  }
+}

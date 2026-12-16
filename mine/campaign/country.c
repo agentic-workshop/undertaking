@@ -246,13 +246,22 @@ static uint8_t discount(void)
     return R.debt<24u ? R.debt : 24u;
 }
 
+/* The review and the signature use the same limits. A review cannot
+ * stamp a finding, spend a shift, touch the purse or wake a Sleeper. */
+#ifdef MINE_HOURS
+static uint8_t settle(uint8_t offer,uint8_t sign)
+#define REVIEW_COMPLETE() do { if (!sign) return OKAY; } while (0)
+#else
 static uint8_t settle(uint8_t offer)
+#define REVIEW_COMPLETE() ((void)0)
+#endif
 {
     uint8_t cost=price[offer];
     if (!campaign_enough(cost)) return SHORT_CASH;
     switch (offer) {
     case SELL:
         if (R.cash>65535u-26u || R.heat>252u) return FULL;
+        REVIEW_COMPLETE();
         R.act_value=26;
         R.heat+=3;
         break;
@@ -260,36 +269,46 @@ static uint8_t settle(uint8_t offer)
         if (offer==WIRE ? R.inventory[COIL]>=99u : R.cash>65535u-22u) return FULL;
         if (R.crisis) {
             if (R.clock<=3u) return RISK;
+            REVIEW_COMPLETE();
             R.clock-=2;
-        } else R.agitation=R.agitation>243u ? 255u : R.agitation+12u;
+        } else {
+            REVIEW_COMPLETE();
+            R.agitation=R.agitation>243u ? 255u : R.agitation+12u;
+        }
         if (offer==BORE) R.act_value=22;
         else R.act_good=COIL;
         break;
     case BRIBE:
         if (R.leverage>=99) return FULL;
+        REVIEW_COMPLETE();
         ++R.leverage;
         break;
     case WRITE_OFF:
         if (!R.debt || !R.creditor) return NOT_READY;
         if (R.heat>251u) return FULL;
+        REVIEW_COMPLETE();
         R.debt-=discount();
         if (!R.debt) R.creditor=R.deadline=0;
         R.heat+=4;
         break;
     case WATCH:
         if (R.site[HOME_PIT].patrol>253u) return FULL;
+        REVIEW_COMPLETE();
         R.site[HOME_PIT].patrol+=2;
         break;
     case TONIC_CASE:
         if (R.inventory[TONIC]>=99u) return FULL;
+        REVIEW_COMPLETE();
         R.act_good=TONIC;
         break;
     case STILL:
         if (R.crisis) {
             if (R.clock>30u) return FULL;
+            REVIEW_COMPLETE();
             R.clock+=3;
         } else {
             if (!R.agitation) return NOT_READY;
+            REVIEW_COMPLETE();
             R.agitation=R.agitation>18u ? R.agitation-18u : 0;
         }
         break;
@@ -297,6 +316,7 @@ static uint8_t settle(uint8_t offer)
     R.act_cost=cost;
     return OKAY;
 }
+#undef REVIEW_COMPLETE
 
 uint8_t country_search(uint8_t offer) MINE_BANKED
 {
@@ -307,7 +327,11 @@ uint8_t country_search(uint8_t offer) MINE_BANKED
     R.act_cost=R.act_value=0;
     R.act_good=NONE;
     if (offer) {
+#ifdef MINE_HOURS
+        uint8_t result=settle(t.here->offer,1u);
+#else
         uint8_t result=settle(t.here->offer);
+#endif
         if (result!=OKAY) return result;
         R.bargain[R.home>>3]|=1u<<(R.home&7u);
         if (R.act_good!=NONE) ++R.inventory[R.act_good];
@@ -380,16 +404,69 @@ static void open_case(const Trail *t)
     else {
         hint(10,"File all 3 for leverage    "); num(10,t->published); add(10,"/3");
     }
-    order(11,ACT_SURVEY,0,"File    "); money(11,fee(t,bonus));
+    timed_order(11,ACT_SURVEY,0,"File    "); money(11,fee(t,bonus));
     if (units) { add(11,"   "); num(11,units); add(11," "); add(11,wares[s->ore]); }
     if (R.insight<9u) add(11,"   1 note");
-    order(12,ACT_SURVEY,1,s->proposal);
+    timed_order(12,ACT_SURVEY,1,s->proposal);
     terms(s->offer);
     option(14,PG_WORLD,0,"Regional map");
     option(15,OP_TOWN,0,"Return to Saint Orra");
     option(16,PG_SHIFT,0,"Run the works");
     footer(R.crisis && R.clock==1 ? "Last shift before Orra falls" : "One shift   B Back   Sel House");
 }
+
+#ifdef MINE_HOURS
+void country_review(void) MINE_BANKED
+{
+    Trail t;
+    if (!locate(&t,R.home) || marked(R.found,R.home)) {
+        gold(6,"No open inquiry here.");
+        option(16,OP_BACK,0,"Return");
+        return;
+    }
+    const Stop *s=t.here;
+    uint8_t deal=U.arg,offer=s->offer;
+    uint8_t result=deal ? settle(offer,0u) : OKAY;
+    art(s->image,5,0);
+    heading(5,&t);
+    U.style[5]=3;
+    status_line(6);
+    if (deal) {
+        gold(8,s->proposal);
+        row(9,"No filing fee or samples.");
+        row(10,"No bonus for the full inquiry.");
+        terms(offer);
+        if (result!=OKAY) {
+            if (result==SHORT_CASH) gold(14,"Not enough House cash.");
+            else if (result==RISK) gold(14,"Needs at least 4 shifts left.");
+            else if (result==NOT_READY)
+                gold(14,offer==STILL ? "No Tremors to calm." : "No city debt to clear.");
+            else if (offer==STILL) gold(14,"Wait until 30 shifts remain.");
+            else gold(14,"Already at the limit.");
+            option(16,OP_BACK,0,"Return to both offers");
+            return;
+        }
+    } else {
+        uint8_t hand=0;
+        gold(8,"File for the public inquiry");
+        row(9,"Fee to House   "); money(9,fee(&t,specialist(&t,&hand)));
+        caption(10,"Samples   ",samples(s->ore)); add(10," "); add(10,wares[s->ore]);
+        if (R.insight<9u) add(10,"   1 note");
+        if (t.published==2u && R.leverage<99u) gold(11,"Third filing   +1 leverage");
+        hint(13,"The private offer will close.");
+    }
+    if (R.crisis) {
+        uint8_t cost=deal && (offer==BORE || offer==WIRE) ? 3u : 1u;
+        uint8_t gain=deal && offer==STILL ? 3u : 0u;
+        if (R.clock<=cost && !gain) gold(14,"Last shift. Orra will fall.");
+        else {
+            caption(14,cost==3u ? "3 shifts    " : "1 shift    ",R.clock+gain-cost);
+            add(14," left after signing");
+        }
+    } else hint(14,"Time    1 shift");
+    option(16,OP_ACCEPT,0,"Sign");
+}
+#endif
 
 static void outcome(const Trail *t,uint8_t receipt)
 {

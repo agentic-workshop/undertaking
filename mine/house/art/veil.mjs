@@ -1,8 +1,16 @@
 import {page} from './ink.mjs';
 
 // The Beneficiary wears an empty porcelain face. Silk rises against gravity.
-export function veil(){
-  const a=page(10,[
+export function veil(hours=false){
+  const a=page(10,hours?[
+    '100e20 261e3b 53396b 91658e', // violet silk
+    '100e20 2c283f 565c79 98889e', // folds in cooler light
+    '100e20 49283f a65a55 f1ac71', // oxidised copper
+    '170f27 6e586f baa0a5 ffe6bf', // porcelain
+    '100e20 194447 269c7b 61e9aa', // outer thread
+    '0a0b17 88878c 42cc86 b4f4cb', // sockets and jade-lit ceramic
+    '100e20 626275 a2a197 c4e9bf', // reflected light
+  ]:[
     '100e20 24203d 493565 996692', // veil
     '100e20 252b45 546281 bba2ad', // folds
     '110f20 3a263f a6534e f1ae69', // copper
@@ -11,9 +19,9 @@ export function veil(){
     '0a0b17 4c595e 31cd76 adffd0', // lit sockets
     '100e20 44766c b59595 ffe9c5', // patina
   ]);
-  const {dot:d,box:b,line:l,plane:f,oval:o,stamp:s,cel,lock,hatch:h}=a;
+  const {dot:d,box:b,line:l,plane:f,oval:o,stamp:s,cel,lock}=a;
   const K=4,V=5,I=6,M=7,T=9,B=10,R=13,C=14,A=15;
-  const S=17,P=18,W=19,F=21,E=22,J=23,D=25,G=26,H=27,U=29;
+  const S=17,P=18,W=19,F=21,E=22,J=23,G=26,H=27,U=29,Y=30,Q=31;
   b(K,0,0,159,79);
   // Irregular rays behind the cowl. Two curling antennae.
   for(const [x,y] of [[9,9],[10,14],[23,9],[145,5],[147,19],[154,7],[131,39],[19,37],[4,61],[8,53],[26,66],[126,65],[148,63]]){
@@ -30,6 +38,11 @@ export function veil(){
     path(I,25,37,20,51,8,57,-1,55); path(V,28,40,18,56,10,62,4,62);
     path(B,33,43,27,54,22,56,17,54);
   }
+  if(hours){
+    // Turn the right-hand curl beneath the dial and behind its copper pin.
+    l(F,124,25,134,26,143,24,150,24,152,26,150,29,145,29,143,27,145,26,147,26);
+    l(U,137,25,142,24,144,24);d(U,150,25);d(U,149,29);
+  }
   // A deep-violet crown, sunken temples and high shoulders.
   f(V,8,81,20,63,29,57,35,40,46,29,49,16,61,6,73,2,87,0,105,5,116,22,120,43,133,51,141,70,153,79);
   f(I,11,79,29,60,34,51,46,45,40,55,36,58,32,67,22,70,20,76);
@@ -44,6 +57,18 @@ export function veil(){
   f(I,32,80,40,70,47,67,53,57,49,69,41,74,38,79);
   l(B,47,76,53,67,54,61);l(I,55,74,60,48,59,34,68,17);
   f(T,60,77,68,49,90,44,101,63,111,77,93,70,79,68,69,72);
+  if(hours){
+    // Individual silk folds catch light along their turns and disappear into the black.
+    l(T,22,77,29,73,33,70,34,68);l(T,34,65,37,63,42,60);
+    l(I,24,75,30,71,33,68);l(I,39,74,43,71,46,70);
+    l(B,38,63,40,61);d(B,43,59);d(T,46,57);
+    l(T,38,78,44,75,48,70,52,67);l(V,45,65,48,65,52,62);
+    l(V,24,77,29,75,31,73);d(I,26,77);d(T,30,73);
+    l(V,40,78,43,76,46,74);d(I,44,75);
+    l(T,116,55,120,59,123,64,127,67);l(I,124,61,129,64,131,68);
+    l(V,126,62,135,67,140,74);l(T,133,70,136,74,139,76);
+    l(I,132,73,135,77,138,79);d(B,138,70);d(T,142,76);d(I,143,78);
+  }
   // Necklace, pins, moth wings.
   for (const [x,y] of [[47,15],[116,17]]){
     for(const side of [-1,1]){
@@ -54,6 +79,12 @@ export function veil(){
       l(C,x+w,y,x+11*w,y-6,x+17*w,y-9);
       l(C,x+2*w,y+1,x+9*w,y,x+14*w,y-2);l(C,x+2*w,y+1,x+8*w,y+7,x+10*w,y+7);
       o(K,x+10*w,y-4,3);o(C,x+10*w,y-4,2);d(A,x+10*w,y-5);d(K,x+10*w,y-4);
+      if(hours){
+        l(R,x+5*w,y+2,x+8*w,y+4,x+9*w,y+6);
+        l(R,x+12*w,y-9,x+15*w,y-10);d(A,x+14*w,y-9);
+        d(C,x+15*w,y-5);d(R,x+13*w,y-3);d(C,x+9*w,y+9);
+        d(R,x+7*w,y+10);d(R,x+7*w,y+11);
+      }
     }
     o(K,x,y+2,2,7);l(A,x,y-3,x-1,y+1,x,y+3);
     l(C,x,y,x-6,y-11,x-7,y-15);l(C,x,y,x+5,y-12,x+10,y-14);
@@ -84,6 +115,26 @@ export function veil(){
   l(K,76,50,83,49,91,51);l(S,79,51,84,53,88,52);
   l(W,81,51,86,51);d(W,87,52);l(S,91,60,90,55,93,51,92,46,95,44);
   l(W,87,21,91,16,90,14,94,12);
+  if(hours){
+    // Small glaze marks follow the mask's existing planes and leave the apertures open.
+    l(P,69,17,73,15,78,14);d(W,71,16);d(W,76,13);
+    l(P,94,17,97,19,99,22);d(W,97,20);d(S,101,25);
+    l(W,78,19,82,18,85,19);d(W,80,19);d(P,84,18);
+    d(W,72,20);d(W,74,19);d(P,83,21);d(W,90,20);
+    l(U,61,34,62,38,64,41);d(Y,63,39);
+    s(63,35,[P,W,Q],
+      '...21.', '..2112', '..2111', '.21111', '021112',
+      '.02110', '..2110', '...210', '...10.');
+    l(Y,75,35,79,36,82,38);d(Q,78,35);d(P,80,38);
+    l(Y,75,44,77,45,79,45);d(P,78,47);
+    l(Q,76,39,77,40,77,42,76,43);d(Q,78,43);
+    l(P,74,51,77,52);d(S,77,54);d(P,81,58);
+    l(P,82,60,86,61,89,59);d(W,84,60);d(P,89,56);
+    d(W,78,53);d(W,80,54);d(P,82,56);d(W,86,57);
+    l(P,95,47,96,44,98,42);d(Y,99,42);d(Q,100,41);
+    l(Q,98,39,99,41,99,45,98,47);d(Q,97,46);
+    lock(4,56,32,63,47); // Keep the left cheek in the porcelain ramp.
+  }
   // Jewel on a chain across the forehead and copper scrolls at the temples.
   l(R,56,22,65,12,79,11,86,17,92,13,98,14,105,22);
   l(A,56,21,65,11,79,10,86,16,92,12,98,13);
@@ -95,6 +146,14 @@ export function veil(){
   l(A,56,58,64,65,74,69);l(A,92,71,103,66);
   for(const x of [58,65,72,79,86,93,100,107]){const y=74-Math.round(Math.abs(x-82)/3);o(C,x,y,2);d(A,x-1,y);d(K,x,y+1)}
   s(75,73,[K,C,A,W],'...12221...','..1200021..','.120030021.','12003230021','12032323021','.120232021.','..1202021..');
+  if(hours){
+    // Worn catching edges on the crown and interrupted chasing on the collar.
+    l(C,53,24,54,21,58,16);d(A,57,17);d(A,61,12);
+    l(C,100,11,103,15,105,18);d(A,104,18);
+    l(R,53,37,55,41,57,42);d(C,55,40);
+    d(A,60,61);d(C,64,64);d(A,67,67);d(C,72,68);
+    d(A,96,68);d(C,100,65);d(A,104,64);d(C,106,60);
+  }
 
   // The thread from the left eye crosses, doubles back, then drifts free.
   l(F,69,32,70,43,67,55,69,68,67,80);l(G,70,32,71,41,69,52,70,65,68,78);
@@ -115,6 +174,11 @@ export function veil(){
     d(H,x,y);d(J,x,y+1);
   }
   lock(6,64,32,79,55);lock(6,96,32,103,55);
+  if(hours){
+    // The dial sits over empty ground. The antenna curls end clear of it.
+    b(K,136,0,159,23);
+    lock(1,136,0,159,23);
+  }
   function sockets(lit){
     const c=lit?H:G;
     b(G,66,31,75,31);b(c,68,31,73,31);b(c,68,32,75,32);b(c,96,34,98,35);

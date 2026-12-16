@@ -1,0 +1,224 @@
+{
+  "before": [
+    [
+      49,
+      125,
+      94,
+      0,
+      0,
+      565,
+      690
+    ],
+    [
+      2,
+      3,
+      3,
+      0
+    ],
+    0
+  ],
+  "after": [
+    [
+      50,
+      120,
+      95,
+      1,
+      28,
+      579,
+      699
+    ],
+    [
+      3,
+      3,
+      3,
+      0
+    ],
+    0
+  ],
+  "cancelled_at_original_selection": [
+    1,
+    0,
+    1
+  ],
+  "source_sha256": "65a8a3fb90d4b59774206bbaeb2a18ef4264b8bf26690a65ae8c180402fd9c9e",
+  "rom_sha256": "63e5fd11c5c8d9d50702fcc324218e0afa1749475587f31cb6b4d64ef6ecfaa4",
+  "symbols_sha256": "69c873732bccfc7cbdd8e976d4061b88a719bb9c849a8fd4548ea742142c2a8b",
+  "signed_slots_unchanged": true,
+  "trace": {
+    "frames": 643,
+    "min_sp": "0xdf63",
+    "sampled_stack_margin": 739,
+    "sampled_sprites": 17,
+    "sampled_sprites_per_line": 6,
+    "pages": [
+      "CONFIRM",
+      "RESUME",
+      "TOWN",
+      "WARD",
+      "WOKE"
+    ],
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        269,
+        "a"
+      ],
+      [
+        348,
+        "left"
+      ],
+      [
+        362,
+        "left"
+      ],
+      [
+        376,
+        "left"
+      ],
+      [
+        390,
+        "up"
+      ],
+      [
+        404,
+        "up"
+      ],
+      [
+        418,
+        "up"
+      ],
+      [
+        432,
+        "a"
+      ],
+      [
+        459,
+        "down"
+      ],
+      [
+        468,
+        "a",
+        96
+      ],
+      [
+        568,
+        "b"
+      ],
+      [
+        593,
+        "a"
+      ],
+      [
+        619,
+        "a"
+      ]
+    ],
+    "hold_frames": 4,
+    "actions": [],
+    "captures": {
+      "ticket": {
+        "frame": 269,
+        "sha256": "bca2d654825d86442d6961b4dafaba4c81e70aa0edd89f97f51bf94afecc299f",
+        "page": "RESUME",
+        "seed": "51A7",
+        "turn": 0,
+        "cash": 0,
+        "where": 0,
+        "tick": 0,
+        "sold": 0,
+        "due": 0
+      },
+      "restored": {
+        "frame": 348,
+        "sha256": "c750be0fd5f7c4214366b20a0b73108631b070e081db8b3947c4aeeb822b5b37",
+        "page": "TOWN",
+        "seed": "51A7",
+        "turn": 49,
+        "cash": 125,
+        "where": 5,
+        "tick": 43,
+        "sold": 37,
+        "due": 91
+      },
+      "glassworks-before-quote": {
+        "frame": 468,
+        "sha256": "51730a0a578e4a10a181f9596103b5d9b41a92290c00791e52a3c9bed51795ee",
+        "page": "WARD",
+        "seed": "51A7",
+        "turn": 49,
+        "cash": 125,
+        "where": 5,
+        "tick": 43,
+        "sold": 37,
+        "due": 91
+      },
+      "canvass-held-a": {
+        "frame": 564,
+        "sha256": "1957a265a3ede02113a3481a457cf77f75135b20bb1e0487eebe29b9a2d295a9",
+        "page": "CONFIRM",
+        "seed": "51A7",
+        "turn": 49,
+        "cash": 125,
+        "where": 5,
+        "tick": 43,
+        "sold": 37,
+        "due": 91
+      },
+      "canvass-cancelled": {
+        "frame": 593,
+        "sha256": "51730a0a578e4a10a181f9596103b5d9b41a92290c00791e52a3c9bed51795ee",
+        "page": "WARD",
+        "seed": "51A7",
+        "turn": 49,
+        "cash": 125,
+        "where": 5,
+        "tick": 43,
+        "sold": 37,
+        "due": 91
+      },
+      "canvass-signed-wake": {
+        "frame": 643,
+        "sha256": "2ebff782ca2359461743e3f8d5b54b326134b127d795ffb0d993da103ba81490",
+        "page": "WOKE",
+        "seed": "51A7",
+        "turn": 50,
+        "cash": 120,
+        "where": 5,
+        "tick": 43,
+        "sold": 37,
+        "due": 91
+      }
+    },
+    "timings": {
+      "navigate": {
+        "count": 6,
+        "median": 26.5,
+        "worst": 79
+      },
+      "cursor": {
+        "count": 7,
+        "median": 14,
+        "worst": 14
+      }
+    },
+    "journal_records": [
+      {
+        "number": 0,
+        "turn": 49,
+        "size": 2695,
+        "sha256": "588dedde2741ca88ba52422e7e24e9d5a50a49e90be9f6cc5192e244d1736af3",
+        "version": 7
+      },
+      {
+        "number": 1,
+        "turn": 28,
+        "size": 2695,
+        "sha256": "a8759c120ffd6279973ba97ecffb915047abd792a45d0233e379a8218fe87a97",
+        "version": 7
+      }
+    ]
+  }
+}

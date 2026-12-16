@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241625">
+  <meta name="rom-sha256" content="%%ROM_SHA%%">
+  <title>Undertaking · Your First Shift · Practice lessons</title>
+  <style>
+    :root { --skyline: url("data:image/png;base64,%%SKYLINE%%"); }
+%%LESSONS_CSS%%
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#lesson-list">Skip to lessons</a>
+  <header class="banner">
+    <div class="wrap masthead">
+      <a class="imprint" href="#top">Undertaking</a>
+      <nav aria-label="Chapters">%%INDEX%%</nav>
+    </div>
+    <div class="wrap hero">
+      <p class="series">House of Hours <span>·</span> Your First Shift</p>
+      <h1>Practice lessons</h1>
+      <p>Choose <strong>Play lesson</strong>. Press <strong>A</strong> on the title screen and again on <strong>Resume the House</strong>. Each lesson opens its own save.</p>
+      <div class="hero-actions">
+        <a class="brass" href="#a-spare-hand">Go to A spare hand <span aria-hidden="true">↓</span></a>
+        <a class="hero-link" href="./Undertaking.html">Open the full game <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="lesson-list">
+    <details class="contents">
+      <summary>Find a named lesson</summary>
+      <ul>%%NAVIGATION%%</ul>
+    </details>
+    <details class="controls">
+      <summary>Controls and saves</summary>
+      <div>
+        <p>Tap the screen buttons or use the keyboard or a controller. Choose <strong>Reset lesson</strong> to start from the original save. Choose <strong>Close lesson</strong> to return to this page.</p>
+        <p>To keep progress, press <strong>Start</strong> in the House books and choose <strong>Save to cartridge</strong>. Wait for <strong>SIGNED AND SEALED</strong>. Press the book button on the player and choose <strong>Export lesson .sav</strong>. The file contains the last signed save.</p>
+        <dl>
+          <div><dt>Move</dt><dd>Arrow keys or controller D-pad</dd></div>
+          <div><dt>Choose / A</dt><dd><kbd>Z</kbd> or controller bottom button</dd></div>
+          <div><dt>Back / B</dt><dd><kbd>X</kbd> or controller right button</dd></div>
+          <div><dt>Select</dt><dd><kbd>Shift</kbd> or controller Select</dd></div>
+          <div><dt>Start</dt><dd><kbd>Enter</kbd> or controller Start</dd></div>
+        </dl>
+      </div>
+    </details>
+    <noscript><p>Turn on JavaScript in your browser to play the lessons.</p></noscript>
+%%LESSONS%%
+  </main>
+
+  <footer class="wrap footer">
+    <span>Undertaking <b>·</b> House of Hours</span>
+    <a href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog id="lesson-player" aria-labelledby="session-title" aria-describedby="session-help">
+    <header class="session-bar">
+      <div class="session-heading">
+        <h2 id="session-title" tabindex="-1">Practice lesson</h2>
+        <p id="session-help">Press <strong>A</strong> (<kbd>Z</kbd>) on the title screen. Press <strong>A</strong> again on <strong>Resume the House</strong>.</p>
+      </div>
+      <div class="session-actions">
+        <button id="reset-lesson" type="button">Reset lesson</button>
+        <button id="close-lesson" type="button">Close lesson</button>
+      </div>
+    </header>
+    <div id="session-frame"></div>
+  </dialog>
+  <script id="packed-player" type="application/json">%%PACKED_PLAYER%%</script>
+  <script id="packed-saves" type="application/json">%%PACKED_SAVES%%</script>
+  <script>
+%%LESSONS_JS%%
+  </script>
+</body>
+</html>

@@ -1,0 +1,1137 @@
+[
+  {
+    "id": "trade-purses",
+    "title": "Which purse pays?",
+    "deck": "Keep cash at the place that needs it, especially when a working mine supplies a growing House.",
+    "route": "Mine works",
+    "pictures": [
+      [
+        "commission/pit-works",
+        "At Nine Bells, $58 in the till lets the owner draw $34 and leave the crew $24."
+      ],
+      [
+        "protection-exhausted/crew-till-funded",
+        "This $24 deposit leaves Red Abbey with $46 to fund the watch while its owner travels."
+      ]
+    ],
+    "blocks": [
+      [
+        "Cash in the House",
+        "Press Select and open Trade to read House cash, city debt and the Balance sheet. The House pays for leases, officers, coal orders, rail construction and Exchange purchases. Market sales credit that same purse. Total receipts include loans and transfers. Check the live cash figure when budgeting."
+      ],
+      [
+        "Cash in each pit",
+        "Ore sold by truck pays its own pit. At the site, open Mine works and review Draw surplus. The order moves all eligible cash above $24 and requires clear operating arrears. Send to pit transfers $24 in the other direction. Both orders take a quarter. Cover wages and repairs before drawing."
+      ],
+      [
+        "Receipts in the post",
+        "An away mine with sales sends surplus above $28 with its statement. Samples from ore sales travel with the paperwork. A remote report lists what was known when it was filed. Compare its date, the live House purse and Warehouse holdings before committing the remittance or promising a shipment."
+      ],
+      [
+        "Earn the shortfall",
+        "Open Run the works. In Saint Orra, choose Work the quay for $9. Elsewhere, choose Work a gang for $6. Either pays before one full shift runs. That shift can also deliver rent or collect debt. Read the net change in House cash."
+      ]
+    ],
+    "tip": "With a cold or vacant pit, paid work buys breathing room while you put wages, hands and fuel in order.",
+    "sources": [
+      "mine/campaign/land.c:133",
+      "mine/campaign/estates.c:199",
+      "mine/src/sim.c:128",
+      "mine/campaign/hours/shift.inc:85",
+      "mine/campaign/letters.c:120",
+      "mine/campaign/desk.c:62"
+    ]
+  },
+  {
+    "id": "trade-quarter",
+    "title": "Settle before the bell",
+    "deck": "Check what is due at the next shift. Fund the necessary payment, delivery or repair before you use the fourth quarter.",
+    "route": "Desk",
+    "pictures": [
+      [
+        "market-visit/glass-purchase-quote",
+        "The three panes cost $64 in all. The warning tells you the lot will ring the bell."
+      ],
+      [
+        "market-visit/glass-purchase-receipt",
+        "The signed ticket keeps $29 as cash at signature although the current purse has reached $32."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the fraction",
+        "Desk shows the shift and quarters elapsed. Four quarters close a shift for all holdings. Read terms, resize quotes and back out with B freely. A returned order costs no time. When a quote says it closes the shift, plan for payroll, sales, remittances, market changes and bills immediately afterwards."
+      ],
+      [
+        "Group short orders",
+        "One Exchange lot, lease, cash transfer, city loan, family advance, socket fitting or bought coal order takes a quarter. A hand batch and hewing coal by hand each use two. Four small signatures can cost the same shift as one trip. Select what has to be in place by the bell."
+      ],
+      [
+        "Carry the fraction",
+        "A full shift of work, waiting, freight or train travel carries the elapsed quarters forward. An order for half a shift placed at 3/4 closes the shift and leaves 1/4 elapsed. A full shift taken at 3/4 leaves 3/4 elapsed. The quarter fraction survives a save."
+      ],
+      [
+        "Read both cash figures",
+        "The Exchange ticket for three panes on deed 51A7 begins at $93 and settles at $29. It closes shift 19. Separate receipts that arrive at the bell raise the purse to $32. B closes the signed lot. The balance in the Cabinet is the one available to spend next."
+      ]
+    ],
+    "tip": "At 3/4, open your next ticket and read the closing warning before committing cash earmarked for the coming shift.",
+    "sources": [
+      "mine/campaign/hours/clock.c:8",
+      "mine/campaign/shifts.c:318",
+      "mine/campaign/exchange.c:105",
+      "acceptance/undertaking-hours/journeys/market/README.md"
+    ]
+  },
+  {
+    "id": "trade-founding-note",
+    "title": "Credit for the broken lift",
+    "deck": "Compare the cash needed for the lift with the advance, total due and share of each sale.",
+    "pictures": [
+      [
+        "deed/offer",
+        "Lady Vale's Growth note leaves room for a drill and puts the second sale under scrutiny."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Opening agreement",
+        "Advance and due",
+        "Taken from sales"
+      ],
+      "widths": [
+        0.25,
+        0.34,
+        0.41
+      ],
+      "rows": [
+        [
+          "Repair note",
+          "$64, repay $72 to $84",
+          "One quarter of each sale"
+        ],
+        [
+          "Growth note",
+          "$80, repay $84 to $96",
+          "One quarter. Second sale may be inspected."
+        ],
+        [
+          "Club note",
+          "$88, repay $112 to $136",
+          "One half of each sale"
+        ],
+        [
+          "Tithe",
+          "$80, owe three shipments",
+          "Entire first three payments and samples"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Read the amount due",
+        "Here the drum supplier takes $52. The bill varies from $42 to $52 with pit cash. Fitting always costs another $12. On deed 51A7 Lady Vale offers $80 against $88 for Growth. Fit a second drill before sale two if you take Growth. An inspection that finds no added drill calls another $40."
+      ]
+    ],
+    "tip": "At the founding pit, open Opening agreement for Settle now to retire a cash note from the House purse.",
+    "sources": [
+      "mine/house/story.c:23",
+      "mine/house/story.c:137",
+      "mine/house/story.c:166",
+      "mine/campaign/letters.c:189",
+      "mine/campaign/land.c:290",
+      "acceptance/undertaking-hours/opening/README.md"
+    ]
+  },
+  {
+    "id": "trade-city-credit",
+    "title": "Take a city note",
+    "deck": "Match the lender's collection schedule to receipts the House can count on after the money is spent.",
+    "route": "Trade > Letters of credit",
+    "pictures": [
+      [
+        "supplemental/bank-credit-quote",
+        "Lady Vale's city loan gives the cash advance, total balance, instalment and term before you sign."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Lender",
+        "Take / repay",
+        "Collection"
+      ],
+      "widths": [
+        0.27,
+        0.24,
+        0.49
+      ],
+      "rows": [
+        [
+          "Exchange Bank",
+          "$48 / $56",
+          "14 instalments of $4. Term 16 shifts. Cost $8."
+        ],
+        [
+          "Cinder Club",
+          "$90 / $126",
+          "18 instalments of $7. Term 19 shifts. Cost $36 and 2 Heat."
+        ],
+        [
+          "The Marquis",
+          "$70 / $84",
+          "One payment in 12 shifts. Cost $14."
+        ],
+        [
+          "Settlement",
+          "Pay balance",
+          "Review city settlement in Debts & advances."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Budget the bell",
+        "Only one city note can be open. Bank and Club collect each bell, even the signing bell. At term a missed payment can add $5 and Heat. Another penalty is possible three shifts later. The Marquis takes all support in your strongest ward instead, if any remains."
+      ]
+    ],
+    "tip": "Keep the Marquis's $84 available before the due shift if your ward support is already earning rent and votes.",
+    "sources": [
+      "mine/campaign/hours/finance.inc:8",
+      "mine/campaign/hours/finance.inc:244",
+      "mine/campaign/council.c:13",
+      "mine/campaign/council.c:140",
+      "acceptance/undertaking-hours/flow/finance/README.md"
+    ]
+  },
+  {
+    "id": "trade-family-notes",
+    "title": "Make a family advance",
+    "deck": "Put spare cash into an advance you can afford to leave with a family for four shifts.",
+    "route": "Trade > Debts & advances",
+    "pictures": [
+      [
+        "trade-current/family-note-review",
+        "Eberl's first note sets a $37 face value. The closing bell will also collect a Bank instalment."
+      ],
+      [
+        "trade-current/family-note-signed",
+        "Three shifts remain here because the quarter used by the signature already rang the bell."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open the Advances tab",
+        "At Saint Orra, open Debts & advances and press Right to Advances. Choose a family and review the note. The House pays $26 for a fixed return after four bells, plus up to one leverage when it pays. Each family can have one advance outstanding."
+      ],
+      [
+        "Read the backing",
+        "A first note pays $34 to $41 according to the family. Renew after a sound, productive pit statement or the latest signed output from that family's ward. An idle or missing filing leaves a $22 promise. Check the quote before signing. Four dollars buys a favour on those terms."
+      ],
+      [
+        "Value the patent",
+        "Banking adds one dollar per rank to a backed renewal. A family rate of $37 becomes $40 at Banking III, leaving $14 after the original $26. It still pays $37 on the first note and $22 on an unbacked repeat. A later patent leaves a signed return fixed."
+      ],
+      [
+        "Keep the House liquid",
+        "An advance signed at 3/4 counts its first shift immediately. A debt payment and a family maturity can share a bell. City collection comes before the family cash on that bell, so leave the instalment with the House. Use the remainder to turn a profit while earning a political favour."
+      ]
+    ],
+    "tip": "Read the actual renewal quote before borrowing to fund it. Silent pits can leave a repeat advance worth only $22.",
+    "sources": [
+      "mine/campaign/trade.c:377",
+      "mine/campaign/council.c:109",
+      "mine/campaign/hours/finance.inc:123",
+      "acceptance/undertaking-hours/returns/README.md",
+      "acceptance/undertaking-hours/settlement/README.md"
+    ]
+  },
+  {
+    "id": "trade-levies",
+    "title": "Leverage, Heat and writs",
+    "deck": "Read the obligations behind quick money and keep leverage available for the orders that need it.",
+    "route": "Trade > Letters of credit",
+    "pictures": [
+      [
+        "supplemental/letters-of-credit",
+        "The letters desk leads to city debts, family advances and the Club's delivery commission."
+      ]
+    ],
+    "blocks": [
+      [
+        "Separate the Club offers",
+        "Trade commission takes the ware named on the ticket, pays on signature and adds one leverage if there is room. It costs a full shift and uses that ward's tender stamp. Check ordinary freight before spending the stamp. Work filed this book may add up to $3 to the commission."
+      ],
+      [
+        "Read the theft ticket",
+        "Review warehouse theft offers $34 for one shift and adds four Heat. A repeat reaching eight Heat can start a hearing, shown as four shifts left after signing. Once you have signed three thefts, the warehouse is guarded. High Heat raises quoted Exchange prices and brings pressure elsewhere in the House."
+      ],
+      [
+        "Act before the hearing",
+        "Open Debts & advances in Saint Orra while the hearing is pending. Quash writ costs two leverage, takes a quarter and dismisses that hearing. Existing fines still stand. Once a hearing posts its bill, customs collects up to $5 each bell from available House cash until the amount is paid."
+      ],
+      [
+        "Price a Council bond",
+        "Council charges surety for each working pit you lack out of two, judged by delivered mine statements. The normal rate is $18, or $12 with Bank frontage. Bank standing can move it by $3 and Banking cuts $1 per rank. Use the live surety quote to budget."
+      ]
+    ],
+    "tip": "Keep two leverage in hand if you are relying on a hearing dismissal. A pending family note pays only at maturity.",
+    "sources": [
+      "mine/campaign/hours/finance.inc:157",
+      "mine/campaign/hours/standing.c:132",
+      "mine/campaign/council.c:85",
+      "mine/campaign/council.c:158",
+      "mine/campaign/sleeper.c:56"
+    ]
+  },
+  {
+    "id": "trade-leases",
+    "title": "Choose the next lease",
+    "deck": "Buy the holding that adds a useful mineral, a steady receipt or a route you will use.",
+    "route": "Works > Titles & signed reports",
+    "table": {
+      "head": [
+        "Holding",
+        "House price",
+        "What it adds"
+      ],
+      "widths": [
+        0.25,
+        0.19,
+        0.56
+      ],
+      "rows": [
+        [
+          "Founding pit",
+          "Opening terms",
+          "Your first mineral and a working freight route after the lift repair."
+        ],
+        [
+          "Second pit",
+          "$46 to $53",
+          "A different mineral, a fresh face and $28 in its till."
+        ],
+        [
+          "Deep pit",
+          "$67 to $74",
+          "The third mineral, a fresh face and $28 in its till."
+        ],
+        [
+          "Iron Depot",
+          "$28 to $35",
+          "Rent rises with pit count. Roads and away freight improve."
+        ],
+        [
+          "Dove Relay",
+          "$32 to $39",
+          "Rent and faster post. Grade II reduces remote delivery to one shift."
+        ],
+        [
+          "Glassworks",
+          "$29 to $36",
+          "Glass workshop, rents and initial ward support."
+        ],
+        [
+          "Physic Row",
+          "$31 to $38",
+          "Tonic workshop, rents and initial ward support."
+        ],
+        [
+          "Engine Hall",
+          "$38 to $45",
+          "Coil workshop, rents and initial ward support."
+        ],
+        [
+          "Seal Court",
+          "$44 to $51",
+          "Seal workshop, rents and initial ward support."
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Take up the lease",
+        "Use Titles & signed reports to find the property, then visit it and review Take the lease. City ward leases sign from Saint Orra. All take a quarter, start at grade I and cost the House the exact quote for that deed."
+      ],
+      [
+        "Put it to work",
+        "On deed 51A7 Red Abbey costs $53 and starts with $28 in its till and a vacant steward's post. Keep House money for coal, repairs and bills due while you travel. A ward lease begins at one support and requires further work for a Council vote."
+      ]
+    ],
+    "tip": "Use the atlas to check which raw mineral each pit supplies on your deed before paying for the second lease.",
+    "sources": [
+      "mine/campaign/survey.c:81",
+      "mine/campaign/survey.c:217",
+      "mine/campaign/land.c:259",
+      "mine/campaign/estates.c:71",
+      "mine/campaign/vault.c:115",
+      "acceptance/undertaking-hours/journeys/README.md"
+    ]
+  },
+  {
+    "id": "trade-holding-returns",
+    "title": "Make the lease pay",
+    "deck": "Invest in a grade, service or fitting where a working property can turn it into regular receipts.",
+    "pictures": [
+      [
+        "public-council/glassworks",
+        "At $32, this Glassworks lease buys the premises and opens the first point of support."
+      ],
+      [
+        "trade-current/ward-service-funded",
+        "The funded concession shows a ward service at work. Compare its rent with the material and fee."
+      ]
+    ],
+    "blocks": [
+      [
+        "Grade and base rent",
+        "From Service & patrols, check the investment tab and Review investment. From grade I, the upgrade costs $20, then $28 to reach III. The Keeper of the Purse saves $1 on each. A non-mine holding in service earns grade plus $1 per shift in base rent. Ward support above one adds $1."
+      ],
+      [
+        "Rails and road work",
+        "Iron Depot earns another $1 per leased pit while it works and can shorten long road trips. Its lease card mentions a $2 saving per load. Here, a working Depot adds one slot to away pit freight instead. A pit grade also adds capacity when the crew, face and boiler can use it."
+      ],
+      [
+        "Fund a concession",
+        "City lots add rent while the ward is sound and supported. Review the lot's Idle net, which allows for any upkeep. A service uses $6 and its quoted material. Each ward can run one service. A successful standing batch can waive lot upkeep, and a running Letterpress adds $4 for that batch."
+      ],
+      [
+        "Pick a working fitting",
+        "Defences & fittings shows permanent works alongside replaceable gear. Each holding can equip one gear choice. A $16 Loading crane improves away output at a pit or adds $2 rent elsewhere while the site is sound and the posted officer uses Cargo Tally. Review the change in Crime exposure before commissioning."
+      ]
+    ],
+    "tip": "Open the dated Accounts report after an investment posts. Read the actual rent, costs and output before buying another upgrade.",
+    "sources": [
+      "mine/campaign/survey.c:223",
+      "mine/campaign/shifts.c:277",
+      "mine/campaign/hours/shift.inc:48",
+      "mine/campaign/streets.c:381",
+      "mine/campaign/streets.c:499",
+      "mine/campaign/hours/gear.c:29",
+      "mine/campaign/blocks.c:318"
+    ]
+  },
+  {
+    "id": "trade-fittings",
+    "title": "Price the permanent works",
+    "deck": "Choose a permanent work by the danger that is costing your holding the most time and money.",
+    "route": "Works > Defences & fittings",
+    "table": {
+      "head": [
+        "Work against",
+        "Mine",
+        "Depot or Relay",
+        "City ward"
+      ],
+      "widths": [
+        0.16,
+        0.27,
+        0.29,
+        0.28
+      ],
+      "rows": [
+        [
+          "Darkness",
+          "Shaft lamp rail $22",
+          "Stone oratory $20",
+          "White lamp gallery $20"
+        ],
+        [
+          "Wilds",
+          "Iron shaft grille $24",
+          "Palisade $24",
+          "Iron boundary rail $18"
+        ],
+        [
+          "Politics",
+          "Wage court $16",
+          "Public tariff board $18",
+          "Parish hearing room $24"
+        ],
+        [
+          "Crime",
+          "Pay chest vault $18",
+          "Bonded storehouse $22",
+          "Counting room safe $22"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Choose within each pair",
+        "Build one work from Darkness or Wilds and one from Politics or Crime. Both leave the Gear slot free. The House pays at signature and spends a quarter. Compare all four quoted odds because every danger shares one draw."
+      ]
+    ],
+    "tip": "Use Gear for a changeable fitting. The permanent work stays even when you change its steward.",
+    "sources": [
+      "mine/campaign/hours/security.c:10",
+      "mine/campaign/hours/security.c:40",
+      "mine/campaign/hours/gear.c:11",
+      "mine/campaign/hours/gear.c:29",
+      "mine/campaign/hours/regional.c:91",
+      "mine/campaign/hours/clock.c:28"
+    ],
+    "pictures": [
+      [
+        "protection-check/cold-works",
+        "The fitted Shaft lamp rail at Red Abbey blocks the Iron shaft grille. The other pair is still open."
+      ]
+    ]
+  },
+  {
+    "id": "trade-warehouse",
+    "title": "Reserve what the House needs",
+    "deck": "Set aside the pieces you mean to spend on recipes, fittings or Council before agreeing to any sale.",
+    "route": "Trade > Warehouse",
+    "table": {
+      "head": [
+        "Ware",
+        "Main source",
+        "Keep it for"
+      ],
+      "widths": [
+        0.16,
+        0.35,
+        0.49
+      ],
+      "rows": [
+        [
+          "Cinder",
+          "Pit samples, market, Coal Hospice",
+          "Glass, Coil and gas lamp service"
+        ],
+        [
+          "Salt",
+          "Pit samples, market, White Stair",
+          "Glass, Tonic and Public baths"
+        ],
+        [
+          "Ichor",
+          "Pit samples, market, Vein Abbey",
+          "Tonic, the raw ingredient used only there"
+        ],
+        [
+          "Glass",
+          "Glassworks or Exchange",
+          "Coil, Twin mould, Twin phial and Governor"
+        ],
+        [
+          "Tonic",
+          "Physic Row or Exchange",
+          "Seal, Ash Chapel, spa orders and Cutting wheel"
+        ],
+        [
+          "Coil",
+          "Engine Hall or Exchange",
+          "Seal, refinery sockets, tram service and Oratory orders"
+        ],
+        [
+          "Seal",
+          "Seal Court or Exchange",
+          "Council and Proof die"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Check what is held",
+        "Open Warehouse and use Left or Right for Raw and Products. Held is what can go into today's order. Each ware has room for 99. Overflow delivered with a holding report sells at $2 per excess unit, so make room before a large delivery."
+      ],
+      [
+        "Distinguish the stores",
+        "Ore still at the drills is in the rock. Delivered samples become the mine's named ware, and the truck has already paid the pit for the ore. Boiler coal goes into its own bunker. Exchange Cinder belongs to the Warehouse and serves as a workshop input."
+      ]
+    ],
+    "tip": "Open Recipe map from the Warehouse to trace inputs and inspect stock before using the last pane or bottle.",
+    "sources": [
+      "mine/campaign/desk.c:318",
+      "mine/campaign/letters.c:120",
+      "mine/campaign/frontier.c:8",
+      "mine/campaign/frontier.c:107",
+      "mine/campaign/hours/glossary_studies.c:165",
+      "mine/campaign/borough.c:285"
+    ]
+  },
+  {
+    "id": "trade-recipes",
+    "title": "Refine the four products",
+    "deck": "Make an occasional batch as a guest and lease the works when its regular output will earn the fee back.",
+    "route": "Trade > Recipes & workshops",
+    "pictures": [
+      [
+        "private-stocks/binding",
+        "Seal Court lists one Coil and one Tonic in stock. The guest batch costs $4."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Product and works",
+        "One batch uses",
+        "Licence"
+      ],
+      "widths": [
+        0.36,
+        0.37,
+        0.27
+      ],
+      "rows": [
+        [
+          "Glass · Glassworks",
+          "1 Cinder + 1 Salt",
+          "Open"
+        ],
+        [
+          "Tonic · Physic Row",
+          "1 Salt + 1 Ichor",
+          "Open"
+        ],
+        [
+          "Coil · Engine Hall",
+          "1 Glass + 1 Cinder",
+          "Metallurgy I"
+        ],
+        [
+          "Seal · Seal Court",
+          "1 Coil + 1 Tonic",
+          "Binding I"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Run a batch",
+        "In Saint Orra open Recipes & workshops, follow the pipes to a product and press A for its works. Review Make one or Make 2. A hand batch takes half a shift and costs $4 as a guest, or $0 at your sound leased works. The goods arrive immediately."
+      ]
+    ],
+    "tip": "One unfitted Seal from raw stock uses two Cinder, two Salt and one Ichor across four separate batches.",
+    "sources": [
+      "mine/campaign/borough.c:53",
+      "mine/campaign/borough.c:285",
+      "mine/campaign/trade.c:12",
+      "mine/campaign/trade.c:83",
+      "mine/campaign/hours/research.c:29",
+      "mine/campaign/hours/clock.c:11"
+    ]
+  },
+  {
+    "id": "trade-standing-batches",
+    "title": "Turn a recipe into income",
+    "deck": "Give the steward a standing batch when its inputs can keep arriving and the output has a buyer.",
+    "route": "Recipes & workshops",
+    "pictures": [
+      [
+        "supplemental/glassworks-machine-sockets",
+        "The two sockets in Glassworks tackle separate costs. One adds output, and the other earns its own premium."
+      ],
+      [
+        "supplemental/twin-mould-quote",
+        "The mould promises two panes from one batch. Keep room for both in the Warehouse."
+      ]
+    ],
+    "blocks": [
+      [
+        "Authorise a batch",
+        "Open the workshop and press Right to Orders. A sound leased mill with a living steward can run one batch per shift. Select Order each shift and sign. The instruction takes a quarter. Stop standing order also takes a quarter. The live batch uses the listed inputs and normally costs the House $1."
+      ],
+      [
+        "Watch your input chains",
+        "Glassworks can leave fewer panes for the Exchange, because Engine Hall has its own standing order. Check held inputs and what is in transit. A missing ingredient, fault, unpaid fee or full product shelf can leave a batch idle. Unattended output and premiums reach the House with the ordinary report."
+      ],
+      [
+        "Value the batch",
+        "Compare the likely output bid and premiums with the input bids and fee. Metallurgy gives leased Glassworks and Engine Hall $1 per rank per batch. Ordinary batches add one tremor per piece. A Cold still or Governor quiets its recipe and waives the $1 standing fee."
+      ],
+      [
+        "Fit a working socket",
+        "At a sound leased workshop in Saint Orra, open Machine sockets. Choose the named socket and read the material, cash price and College requirement. Fit permanently spends one part and a quarter. College frontage reduces the bill by $3. Keep enough shelf space to claim the full yield."
+      ]
+    ],
+    "tip": "Open Orders before a long journey and suspend any batch likely to consume ingredients promised for another job.",
+    "sources": [
+      "mine/campaign/borough.c:53",
+      "mine/campaign/trade.c:59",
+      "mine/campaign/trade.c:83",
+      "mine/campaign/trade.c:440",
+      "mine/campaign/socket.c:12",
+      "mine/campaign/hours/clock.c:23",
+      "mine/campaign/socket.c:74",
+      "mine/campaign/socket.c:132"
+    ]
+  },
+  {
+    "id": "trade-bunker",
+    "title": "Buy coal before steam fails",
+    "deck": "Choose a fuel order that covers the mine's coming shifts while its own till still covers the crew.",
+    "route": "Works > Coal bunker",
+    "pictures": [
+      [
+        "depths/working-bunker",
+        "The current quote is $2 a sack. Last price paid records the earlier purchase at $3."
+      ],
+      [
+        "gallery/bunker-register",
+        "When a staffed coal rig can supply the pit, the register offers Hew coal by hand."
+      ]
+    ],
+    "blocks": [
+      [
+        "Buy up to the room left",
+        "Open Coal bunker for the named holding. Review Buy coal x4 or the larger order, which supplies up to 12. The 48-sack bunker limits the delivered number, and the quoted cost is sacks multiplied by the current rate. The House pays. The order takes a quarter and delivers straight to that pit."
+      ],
+      [
+        "Calculate burn time",
+        "Each ignition burns one sack. A sack lasts 32 field ticks, plus eight per Boilers rank. At rank 0 a full 64-tick away shift can consume two sacks before any coal is mined. At rank V one sack lasts 72 ticks. An existing fire carries over even when the cupboard is empty."
+      ],
+      [
+        "Hew at a prepared face",
+        "Hew coal by hand adds up to four sacks in half a shift at $0. It needs a sound, connected and staffed coal rig with fuel still in the seam. Paid hands can do this when the fire has gone out. Take command if you need to repair or reconnect the installation."
+      ],
+      [
+        "Check the recovery cost",
+        "At $3 a sack, four sacks cost $12 and give a rank-zero boiler up to 128 fresh ticks. Two jobs outside town raise $12 before other House bills. Remember to leave wages in the local till. A cold crew can still be paid while the pit waits for steam."
+      ]
+    ],
+    "tip": "Press A on the coal price in the register or inspect Market forecast when comparing a four-sack refill with twelve.",
+    "sources": [
+      "mine/campaign/hours/fuel.c:41",
+      "mine/campaign/hours/fuel.c:76",
+      "mine/campaign/hours/fuel.c:105",
+      "mine/campaign/hours/fuel.c:198",
+      "mine/campaign/hours/clock.c:13",
+      "acceptance/undertaking-hours/fuel/README.md"
+    ]
+  },
+  {
+    "id": "trade-standing-coal",
+    "title": "Set a standing coal bid",
+    "deck": "Give a working pit a price ceiling and let the clerk replenish its fuel while you are away.",
+    "route": "Works > Coal bunker > Standing bid",
+    "pictures": [
+      [
+        "supplemental/standing-coal-bid",
+        "Choose the highest price the clerk may pay. A bid begins with two sacks or fewer."
+      ],
+      [
+        "trade-current/standing-bid-filled",
+        "The completed fill records the price for this pit. All pits paid shows the combined spend."
+      ]
+    ],
+    "blocks": [
+      [
+        "Name the ceiling",
+        "In the Bunker Register press Right to Standing bid. Choose Up to $1, $2, $3 or $4 per sack and review. Setting or replacing a ceiling takes a quarter and charges no cash at signature. At the start of an office shift with two sacks or fewer, the clerk can buy four."
+      ],
+      [
+        "Protect both accounts",
+        "The price must meet the ceiling, and $12 must remain in the House after the fill. Each pit has a separate bid. At $3 a sack, the House needs at least $24 for one fill. Several pits can draw during one bell and every purchase must leave the same reserve."
+      ],
+      [
+        "Find a delayed delivery",
+        "A working boiler, lift, crane and staffed, connected rig over stock qualify the site. The local till must cover payroll and carry no arrears. A fault stops the purchase. Open the Bunker Register and check Too high, then check service and payroll. Use a manual order if you need coal now."
+      ],
+      [
+        "Withdraw on a pause",
+        "Withdraw standing bid takes no time and leaves sacks already delivered. Cancel when the crew is moving or a planned expense needs the House cash. A pit strike can be repaired with Settle and add $24 under Service & patrols. Check the bunker before leaving the crew to its next shift."
+      ]
+    ],
+    "tip": "Signing a bid at 3/4 can bring a delivery at the very next bell if the pit already qualifies.",
+    "sources": [
+      "mine/campaign/hours/coal.inc:18",
+      "mine/campaign/hours/coal.inc:30",
+      "mine/campaign/hours/coal.inc:59",
+      "mine/campaign/hours/fuel.h:11",
+      "mine/campaign/hours/clock.c:17",
+      "acceptance/undertaking-hours/colliery/README.md"
+    ]
+  },
+  {
+    "id": "trade-exchange-lot",
+    "title": "Size the Exchange lot",
+    "deck": "Check the first and last prices and the total payment before you sign a lot.",
+    "route": "Trade > Trade at the Exchange",
+    "pictures": [
+      [
+        "private-stocks/sell",
+        "The first Ichor sells at $7 and the eleventh at $1. Read the $43 total before signing."
+      ],
+      [
+        "private-stocks/sale",
+        "The owner keeps three Ichor out of fourteen, enough to hold some raw stock for Tonic."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open a counter",
+        "In Saint Orra open Trade at the Exchange, select a good and choose First to buy or First to sell. Left and Right change the lot by one. Up and Down change it by ten. The quote gives quantity, total, stock and cash at signature. Press A to sign and B to cancel."
+      ],
+      [
+        "Judge the marginal piece",
+        "Each unit changes the price of the next. Buying from a low stock can raise the final ask. Selling to a large stock can lower the final bid. On deed 51A7, eleven Ichor sold for $43. Compare smaller lots to see how much cash you lose by keeping ingredients."
+      ],
+      [
+        "Spend one quarter wisely",
+        "A lot uses one quarter at any size, including one. An immediate sale back to the same counter pays less than the purchase did. Splitting a sale without a shift between lots follows the same shelf steps and uses more time. Wait for a better buying notice when you can afford the delay."
+      ],
+      [
+        "Clear a returned order",
+        "The quantity limit reflects available stock, room and money. If the Exchange is bare, check the next shift and local sources. If either shelf is full, use stock or trade another ware. If the House is short, resize the draft or work the quay. A rejected lot moves no goods and charges no time."
+      ]
+    ],
+    "tip": "Read First, Last and House earns together. The first bid alone can make a large lot look much richer.",
+    "sources": [
+      "mine/campaign/exchange.c:13",
+      "mine/campaign/exchange.c:105",
+      "mine/campaign/exchange.c:149",
+      "mine/campaign/trade.c:187",
+      "mine/campaign/hours/market.c:89",
+      "acceptance/undertaking-hours/market/README.md"
+    ]
+  },
+  {
+    "id": "trade-forecast",
+    "title": "Read the Exchange forecast",
+    "deck": "Compare today's bid with the next shift, then decide whether your stock or your time is worth more.",
+    "route": "Trade > Market forecast",
+    "pictures": [
+      [
+        "market-visit/opening-forecast",
+        "Glass ask and bid move separately. Today's $14 bid applies to the next unit at Shelf 2."
+      ],
+      [
+        "market-express-check/freight-demand-fades",
+        "The forecast shows the remaining $1 freight premium and today's expected shelf after the next bell."
+      ]
+    ],
+    "blocks": [
+      [
+        "Separate ask and bid",
+        "Ask is what the Exchange charges. Bid is what it pays. Shelf is its stock. Press Right for Rates to compare all seven wares. A local speciality tends to ease the rate and private buyers can raise it. Heat 6 or higher lifts prices. Brokerage adds $1 per rank to the bid."
+      ],
+      [
+        "Watch the notice change",
+        "A buying notice lasts four shifts and raises demand for its ware. Check Next call beneath the bulletin. A healthy leased ward with three support and at least 35 standing may attract a Council order. Exchange frontage increases bids for manufactured wares by $1. Compare that higher bid with what a route pays."
+      ],
+      [
+        "Buy into replenishment",
+        "Working production can lower prices and add merchant stock. Glass and Tonic normally start replenishing from shift 5, Coil from 13 and Seal from 24 with College study. Refined deliveries replenish on even shifts. Consignments push demand the other way for a few bells. Compare the next estimate and live shelf after waiting."
+      ],
+      [
+        "Decide with the quote",
+        "A forecast uses the current situation and today's production reports. A new fault, freight order or changed lot can move the result. Open the actual counter after the bell before repeating an old trade. Read Coal per sack separately from the Cinder ask when deciding how much to spend on the bunker."
+      ]
+    ],
+    "tip": "Switch to Rates to see the seven live shelves at once. Open a chosen ware to price the whole lot.",
+    "sources": [
+      "mine/campaign/hours/market.c:13",
+      "mine/campaign/hours/market.c:30",
+      "mine/campaign/hours/market.c:56",
+      "mine/campaign/hours/market.c:106",
+      "mine/campaign/hours/market.c:193",
+      "acceptance/undertaking-hours/market/README.md"
+    ]
+  },
+  {
+    "id": "trade-rail-petition",
+    "title": "Commission your first line",
+    "deck": "Spend on the link that opens a needed service, saves repeated journeys or starts earning fares.",
+    "route": "Works > Railway ledger",
+    "pictures": [
+      [
+        "market-visit/white-stair-track",
+        "The White Stair estimate combines seven hexes of track, station charges and $16 for the terrain."
+      ],
+      [
+        "stag-sluice/depot-line",
+        "A two-hex link to Iron Depot costs $20 here and adds $1 in fares each shift."
+      ]
+    ],
+    "blocks": [
+      [
+        "Plot between stations",
+        "Under Rail and roads, open Railway ledger. Choose Plot a line on the map, move to the destination and press A to review. You can also open an estimate from a station's Trains & fares list. A junction needs a common named station. Rails can cross elsewhere without joining."
+      ],
+      [
+        "Read the works bill",
+        "The petition charges $10 for stations and $3 per hex of track. Interior woods and fen add $2 per hex. Crag, river or rift add $4 each. The White Stair link on deed 51A7 costs $47, with $21 for track, $10 for stations and $16 in ground works."
+      ],
+      [
+        "Compare the routes",
+        "Press Right from Petition to Routes to read the cheapest new link or trace an existing route. A line linking nearby termini can connect two larger networks. An Express consignment specifically needs its own direct line. Compare the intended freight contract with the cheaper proposal before you choose Commission this line."
+      ],
+      [
+        "Check the closing bell",
+        "Commission this line takes a full shift and the track enters service before that bell settles. Lifting a direct line also takes a shift and refunds one third of its construction bill, rounded down. Check the proposed loss of fares and freight orders, and whether the Routes tab can still find a detour."
+      ]
+    ],
+    "tip": "When a petition takes the last shift before the Sixth Bell, read the next tender destination before you build.",
+    "sources": [
+      "mine/campaign/lines.c:18",
+      "mine/campaign/itinerary.c:39",
+      "mine/campaign/rail.c:209",
+      "mine/campaign/rail.c:283",
+      "mine/campaign/rail.c:358",
+      "acceptance/undertaking-hours/journeys/market/README.md"
+    ]
+  },
+  {
+    "id": "trade-network",
+    "title": "Make the railway earn",
+    "deck": "Count connected stops, loops, mail and working freight before paying for another piece of track.",
+    "route": "Works > Railway ledger",
+    "pictures": [
+      [
+        "supplemental/railway-timetable",
+        "The ledger counts stops linked to Saint Orra and gives their combined fare income per shift."
+      ],
+      [
+        "supplemental/white-stair-petition-routes",
+        "The surveyors find the direct link to White Stair already cheapest at $47 on this deed."
+      ]
+    ],
+    "blocks": [
+      [
+        "Count the fare income",
+        "Saint Orra pays $1 a shift per group of up to three connected stops. One to three stops earn $1, four to six earn $2. Each of the first two loops adds another $1. Isolated lines earn once linked to Orra. A second branch to an already connected stop may only add a loop."
+      ],
+      [
+        "Take the quicker journey",
+        "Open a destination on the atlas and read Trip and Arrive before choosing Set out. A through train takes one shift, a single change takes two and a longer route takes three by sleeper. The itinerary uses the quicker road when available. The amount shown beside your travel time is your House cash."
+      ],
+      [
+        "Move freight and post",
+        "The timetable mentions a $1 saving per pit load. Here, connection to Orra gives an extra slot in away freight capacity. Rail can also speed letters and the goods in them. A working Dove Relay cuts remote reports by one shift, and at grade II delivers them in one shift."
+      ],
+      [
+        "Put the line to work",
+        "The $47 White Stair line earns $1 in fares per shift. Fares alone repay it after 47 fare payments. A link at a similar price can pay back sooner through charters, rent or shorter trips. Check network coverage before removing a line from a longer route."
+      ]
+    ],
+    "tip": "Fare income rises at four connected stops and again at seven. Between those thresholds, check which service a new connection opens.",
+    "sources": [
+      "mine/campaign/rail.c:80",
+      "mine/campaign/rail.c:147",
+      "mine/campaign/rail.c:381",
+      "mine/campaign/land.c:66",
+      "mine/campaign/survey.c:172",
+      "mine/campaign/hours/shift.inc:48"
+    ]
+  },
+  {
+    "id": "trade-charters",
+    "title": "Open a regional charter",
+    "deck": "Connect and survey a station before buying the right to import its stock, sell goods or collect rent.",
+    "route": "Works > Charter register",
+    "pictures": [
+      [
+        "supplemental/charter-register-freight",
+        "Charters at Coal Hospice, White Stair and Vein Abbey send three different raw wares when connected."
+      ]
+    ],
+    "table": {
+      "head": [
+        "Station group",
+        "Licence",
+        "Scheduled result"
+      ],
+      "widths": [
+        0.31,
+        0.2,
+        0.49
+      ],
+      "rows": [
+        [
+          "Hospice, Stair, Abbey",
+          "$18 to $25",
+          "1 Cinder, Salt or Ichor respectively"
+        ],
+        [
+          "Baths, Waters, Spa",
+          "$24 to $31",
+          "Sell 1 Tonic for ask + $10"
+        ],
+        [
+          "Cross, Bough, Timber",
+          "$21 to $28",
+          "$4 in timber rent"
+        ],
+        [
+          "Lacuna, Oratory, Zenith",
+          "$32 to $39",
+          "Sell 1 Coil for ask + $13, plus insight and tremor"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Put it on the timetable",
+        "Travel to the station, survey it, then choose Take charter for a shift. With an Orra connection, cargo is due every three shifts direct, four with a change, or five by sleeper. Imports and timber start on signing. Tonic and Coil sales need a separate standing order."
+      ]
+    ],
+    "tip": "At Run the works, press Left from Orders to Freight. Compare Due for sale with Held before leaving export orders on.",
+    "sources": [
+      "mine/campaign/frontier.c:8",
+      "mine/campaign/frontier.c:26",
+      "mine/campaign/frontier.c:82",
+      "mine/campaign/frontier.c:107",
+      "mine/campaign/range.c:105",
+      "mine/campaign/range.c:290"
+    ]
+  },
+  {
+    "id": "trade-tenders",
+    "title": "Sign a one-piece waybill",
+    "deck": "Compare the cash tender with the sponsorship tender. Both use the family’s tender stamp.",
+    "route": "Works > Freight tenders",
+    "pictures": [
+      [
+        "supplemental/sixth-bell-invoice-quote",
+        "With the direct line ready, Eberl pays $34 on loading one Glass. The invoice raises demand."
+      ],
+      [
+        "market-express/family-seal-spent",
+        "This seal is spent for the book. An invoice and a two-piece consignment use the same family allowance."
+      ]
+    ],
+    "blocks": [
+      [
+        "Check the Sixth Bell",
+        "At Saint Orra open Freight tenders and choose the family. The address rotates every six shifts. Press Right at the list for the next destinations at today's prices. Any connected rail route from Orra qualifies for a single piece. The waybill costs a full shift and settles on loading."
+      ],
+      [
+        "Invoice for cash",
+        "An Invoice pays the current Exchange ask plus $12 with a direct line, $8 with one change or $4 on a longer route. Add $4 for a working ward service and $2 for a local charter. Read the full price before using the seal. One piece can be a valuable dispatch."
+      ],
+      [
+        "Sponsor for support",
+        "Sponsor pays the ask less $6 and adds one support to your sound leased ward, up to five. A rival can contest it when the bell rings. Compare the cash given up against the result of canvassing. For an ask of $22, a direct invoice without other bonuses pays $34. Sponsoring pays $16 and offers the support."
+      ],
+      [
+        "Protect the family seal",
+        "One Invoice, Sponsor, Express, Dove Relay or Club commission for that family uses up the same book allowance. The stamp is separate from a manufactured Seal. An expired offer or an unconnected stop leaves the stock where it is. Check the book after signing at the last shift of a cycle."
+      ]
+    ],
+    "tip": "When the cargo is critical to your Council bid, compare Sponsor with canvassing and a separate sale before spending it.",
+    "sources": [
+      "mine/campaign/tenders.c:11",
+      "mine/campaign/tenders.c:36",
+      "mine/campaign/tenders.c:79",
+      "mine/campaign/waybill.c:79",
+      "mine/campaign/waybill.c:109",
+      "mine/campaign/hours/standing.c:140"
+    ]
+  },
+  {
+    "id": "trade-consignment",
+    "title": "Choose Express or Dove Relay",
+    "deck": "Before sending two units, compare the net payment, the effect on family standing and the demand after delivery.",
+    "route": "Works > Consignment Office",
+    "pictures": [
+      [
+        "market-express/freight-quote",
+        "The Express ticket shows what Eberl pays after booking and what the Glass market will hear."
+      ],
+      [
+        "market-express/freight-forecast",
+        "In this forecast the local shelf is still at two panes and the outbound order adds $2."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the two routes",
+        "Express needs a direct line from Saint Orra to the buyer and costs $3. Dove Relay needs direct links from Orra to Relay and Relay to the buyer, and normally costs $7. Either pays on loading, takes one shift and requires two pieces, an unused family seal and cash for the fee."
+      ],
+      [
+        "Compare net premiums",
+        "The base is the total bid for both pieces. Express adds $10 gross and up to one standing while the family is below 65. Relay adds $7 gross and two standing. Any working ward service adds $6 gross and two more standing to Relay. The requested service doubles those service bonuses."
+      ],
+      [
+        "Match the buyer",
+        "Signal Office seeks Gas lamps. Quarantine Board wants Public baths, Rail Works uses a Night tram and Land Registry wants Letterpress. Read Depot terms for the buyer's request. Both routes add $3 for a healthy works that made its product this book, $3 for the destination charter and $2 per Logistics rank."
+      ],
+      [
+        "Plan the next bid",
+        "Express adds $2 of Exchange demand for the shipped good. Relay adds $3, or $4 with the requested service working. A stronger current demand can outlast a fresh smaller order. Demand then falls by $1 per shift. Shipped goods leave your stock without filling the Exchange shelf, so check the next bid."
+      ]
+    ],
+    "tip": "A working Relay crane with Cargo Tally saves $4. Compare the net receipt after choosing your ward service.",
+    "sources": [
+      "mine/campaign/hours/regional.c:41",
+      "mine/campaign/hours/regional.c:69",
+      "mine/campaign/hours/regional.c:109",
+      "mine/campaign/hours/regional.c:240",
+      "mine/campaign/blocks.c:6",
+      "acceptance/undertaking-hours/region/README.md"
+    ]
+  },
+  {
+    "id": "trade-white-stair",
+    "title": "Two panes for White Stair",
+    "deck": "Follow Eberl's order on deed 51A7 and see how the same two panes change two different accounts.",
+    "pictures": [
+      [
+        "market-exchange/local-receipt",
+        "The sale ends at shift 20¼. The receipt shows a $60 purse, one pane held and Eberl’s seal still available."
+      ],
+      [
+        "market-express/freight-receipt",
+        "The White Stair loading pays $35 after fees. The $68 current purse also includes $1 from passengers."
+      ]
+    ],
+    "table": {
+      "head": [
+        "After the decision",
+        "Exchange lot",
+        "Express load"
+      ],
+      "widths": [
+        0.38,
+        0.31,
+        0.31
+      ],
+      "rows": [
+        [
+          "Cash from stock",
+          "$28 as sold",
+          "$38 gross, $35 net"
+        ],
+        [
+          "Time charged",
+          "One quarter",
+          "One shift"
+        ],
+        [
+          "Glass held",
+          "One pane",
+          "One pane"
+        ],
+        [
+          "Eberl after signing",
+          "50, seal open",
+          "51, seal spent"
+        ],
+        [
+          "Shift 21 Glass shelf",
+          "4 panes",
+          "2 panes"
+        ],
+        [
+          "Shift 21 Glass bid",
+          "$13",
+          "$16"
+        ]
+      ]
+    },
+    "blocks": [
+      [
+        "Choose what is scarce",
+        "Glass for White Stair opens with $32, three panes and the line paid. At the Glass counter choose First to sell and press Right once. Try Express by reopening the visit and choosing Eberl at the Consignment Office. Express earns $7 more. Sell locally to keep three quarters and the family seal."
+      ]
+    ],
+    "tip": "For the forecast comparison, the local replay uses Run one shift after signing. At 21¼ it has $61. Stop at the receipt to see the sale alone.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/market/README.md",
+      "mine/campaign/hours/market.c:75",
+      "mine/campaign/hours/regional.c:13",
+      "mine/campaign/hours/regional.c:109"
+    ]
+  }
+]

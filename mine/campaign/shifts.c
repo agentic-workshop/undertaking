@@ -10,6 +10,9 @@
 #include "hours/talents.h"
 #include "hours/security.h"
 #include "hours/leaders.h"
+#ifdef MINE_BANKED_ROM
+#include "score.h"
+#endif
 #endif
 
 /* Each shift contracts a crew for one run along every equipped route.
@@ -24,19 +27,22 @@ static uint8_t defended(uint8_t id)
 {
     if (id>=PITS) return R.site[id].rank>1u;
     const SimState *s=engine(id);
-    uint8_t n=s->lift.max_hp>20;
+    uint8_t armour=s->lift.max_hp>20;
+    uint8_t n=armour;
 #ifdef MINE_HOURS
     /* Armour is passive. The watch needs paid staff and steam when
      * the incident starts, before this shift's production can help. */
     uint8_t pay=hours_crew_pay(id);
     if (!pay || s->debt || s->cash<pay) return n;
-    uint8_t steam=0;
+    uint8_t steam=0, posted=0;
 #endif
     for (uint8_t i=0;i<s->machine_count;++i) {
         uint8_t kind=s->machines[i].kind;
 #ifdef MINE_HOURS
         if (kind==B_BOILER && s->machines[i].hp &&
             (s->machines[i].timer || HRS.crew[id].bunker)) steam=1;
+        if (!posted && (kind==B_DRILL || kind==B_HEAVY_DRILL) && s->machines[i].hp &&
+            hours_staffed(id,i)) posted=HOURS_POSTED_GUARD;
 #endif
         if (s->machines[i].hp && (kind==B_TURRET || kind==B_ARC)
 #ifdef MINE_HOURS
@@ -45,7 +51,8 @@ static uint8_t defended(uint8_t id)
         ) ++n;
     }
 #ifdef MINE_HOURS
-    if (!steam) return s->lift.max_hp>20;
+    if (!steam) n=armour;
+    if (n==armour) n|=posted;
 #endif
     return n;
 }
@@ -339,5 +346,8 @@ uint8_t campaign_next(void) MINE_BANKED
 #endif
     for (uint8_t i=DISTRICT;i<TITLES;++i) campaign_report(i,0);
     campaign_reckoning();
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    score_shift();
+#endif
     return OKAY;
 }

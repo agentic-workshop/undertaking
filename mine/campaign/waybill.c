@@ -22,7 +22,11 @@ static void address(uint8_t y,uint8_t station)
 
 static void clock_line(uint8_t y,uint8_t n,uint8_t ahead)
 {
+#ifdef MINE_HOURS
+    gold(y,ahead ? "Offer opens in " : "Offer ends in ");
+#else
     gold(y,ahead ? "Opens in  " : "Closes in  ");
+#endif
     num(y,n);
     add(y,n==1u ? " shift" : " shifts");
 }
@@ -34,7 +38,9 @@ static void roster(void)
     status_line(6);
     tender_quote(0,0,&q);
     clock_line(7,q.left,U.leaf);
+#ifndef MINE_HOURS
     add(7,U.leaf ? "   At today's ask" : "  One per family");
+#endif
     for (uint8_t w=0;w<WARDS;++w) {
         uint8_t y=8u+w*2u;
         if (w || U.leaf) tender_quote(w,U.leaf,&q);
@@ -42,7 +48,14 @@ static void roster(void)
         add(y,"    "); add(y,wares[q.good]); add(y,"   ");
         if (q.done) add(y,"Signed");
         else if (!q.train) add(y,"No line");
-        else { add(y,"+"); money(y,q.fee); }
+        else {
+#ifdef MINE_HOURS
+            add(y,U.leaf ? "Est. " : "Invoice ");
+#else
+            add(y,"+");
+#endif
+            money(y,q.fee);
+        }
         hint(y+1u,"    ");
         address(y+1u,q.station);
     }
@@ -65,13 +78,22 @@ static void stamp(uint8_t w)
 
 static void instruction(const Tender *q)
 {
+#ifdef MINE_HOURS
+    if (q->done) gold(10,"Family stamp used. Wait for bell.");
+    else if (q->cash_result==WAIT_DUE) gold(10,"Next offer. Prices may change.");
+#else
     if (q->done) gold(10,"Signed. Wait for the bell.");
     else if (q->cash_result==WAIT_DUE) gold(10,"Future bill. Prices vary.");
+#endif
     else if (q->cash_result==BAD_SITE) gold(10,"Ship from Saint Orra.");
     else if (!q->train) gold(10,"Link this stop to Orra.");
     else if (q->cash_result==NEED_GOODS) gold(10,"Buy or make the goods.");
     else if (q->cash_result==FULL) gold(10,"No room for full payment.");
+#ifdef MINE_HOURS
+    else gold(10,"Load 1 from Orra. Uses 1 shift.");
+#else
     else gold(10,"One piece. One shift.");
+#endif
 }
 
 /* The terms follow the selected family. Avoid quoting a canvass
@@ -80,6 +102,20 @@ static void terms(uint8_t w,uint8_t stop)
 {
     const Holding *h=&R.site[DISTRICT+w];
     headline(0,"THE SIXTH BELL");
+#ifdef MINE_HOURS
+    row(1,"Load 1 unit in Saint Orra.");
+    row(2,"1 family stamp per 6 shifts.");
+    row(3,"Express and Dove share it.");
+    gold(4,"Invoice pays the Exchange ask.");
+    row(5,"Rail adds $12 direct, $8 with");
+    row(6,"one change or $4 with more.");
+    row(7,"Ward service adds $4 if active.");
+    row(8,"Charter adds $2 per rank.");
+    gold(9,"Sponsor pays the ask less $6");
+    row(10,"and adds 1 ward support.");
+    row(11,"A rival can undo the gain.");
+    row(12,"Either order takes 1 shift.");
+#else
     row(1,"In Orra load one piece per");
     row(2,"family every six shifts.");
     gold(4,"Invoice   Ask plus rail");
@@ -89,6 +125,7 @@ static void terms(uint8_t w,uint8_t stop)
     gold(9,"Sponsor   Ask less $6");
     row(10,"Gain one support instead.");
     row(11,"Rivals may contest it.");
+#endif
     if (R.where!=CITY || R.travelling) {
         hint(13,"Check the terms in Orra.");
         option(14,OP_STATION,CITY,"Find Saint Orra");
@@ -123,6 +160,17 @@ static void waybill(void)
     gold(3,"To  "); address(3,stop);
     clock_line(4,left,ahead);
     row(5,wares[q.good]); add(5,"   Held "); num(5,R.inventory[q.good]);
+#ifdef MINE_HOURS
+    add(5,"   Ask price "); money(5,q.price);
+    row(6,"Rail bonus ");
+    if (q.train) {
+        money(6,16u-4u*q.train);
+        add(6,q.train==1u ? "   Direct line" : q.train==2u ? "   1 change" : "   2+ changes");
+    } else add(6,"$0   No line");
+    row(7,"Service +"); money(7,q.service*4u);
+    add(7,"   Charter +"); money(7,q.charter*2u);
+    caption(8,"Ward support ",q.sway); add(8,"/5");
+#else
     add(5,"   Ask "); money(5,q.price);
     row(6,"Train   ");
     if (q.train) {
@@ -134,21 +182,31 @@ static void waybill(void)
     caption(8,"Support   ",q.sway); add(8,"/5");
     if (!q.train) { add(8,"   Direct pays "); money(8,q.fee+12u); }
     else if (q.train>1) { add(8,"   Direct adds "); money(8,(q.train-1u)*4u); }
+#endif
     if (q.distant && R.site[DISTRICT+w].owned) {
         hint(9,"Last report   Shift ");
         num(9,R.site[DISTRICT+w].known.tick);
     } else {
 #ifdef MINE_HOURS
-        if (!ahead) option(9,PG_PORT,w,"Larger freight lots");
+        if (!ahead) option(9,PG_PORT,w,"Compare two-unit freight");
         else
 #endif
             hint(9,"Right   Terms and bonuses");
     }
     instruction(&q);
     if (q.cash_result==OKAY) {
-        review(11,ACT_INVOICE,w,"Invoice     +"); money(11,q.fee);
+#ifdef MINE_HOURS
+        review(11,ACT_INVOICE,w,"Invoice for ");
+#else
+        review(11,ACT_INVOICE,w,"Invoice     +");
+#endif
+        money(11,q.fee);
     } else if (q.train && !q.done) {
+#ifdef MINE_HOURS
+        hint(11,"Estimated invoice "); money(11,q.fee);
+#else
         hint(11,"At today's ask    +"); money(11,q.fee);
+#endif
     }
     if (q.support_result==OKAY) {
         review(12,ACT_SPONSOR,w,"Sponsor  +"); money(12,q.support);
@@ -160,13 +218,17 @@ static void waybill(void)
         else hint(12,"Sponsorship   Ask less $6");
     }
     if (q.train!=1u) {
+#ifdef MINE_HOURS
+        option(13,PG_LINK,rail_pair(CITY,stop),"Price direct rail   ");
+#else
         option(13,PG_LINK,rail_pair(CITY,stop),"Quote direct line    ");
+#endif
         money(13,rail_price(CITY,stop));
     }
     option(14,OP_STATION,stop,"Find   "); reach_name(14,stop);
     if (R.where==CITY) {
         option(15,PG_GOOD,q.good,"Market   "); add(15,wares[q.good]);
-        option(16,PG_MILL,w,"Visit   "); add(16,wards[w]);
+        option(16,PG_MILL,w,"Workshop "); add(16,wards[w]);
     } else option(15,OP_STATION,CITY,"Find Saint Orra");
 }
 
@@ -180,22 +242,35 @@ static void confirm(void)
     add(6,"    "); reach_name(6,q.station);
     row(7,"Load 1 "); add(7,wares[q.good]);
     add(7,"   Held "); num(7,R.inventory[q.good]);
+#ifdef MINE_HOURS
+    gold(8,"House earns "); money(8,sponsor ? q.support : q.fee);
+#else
     gold(8,"Paid on loading   +"); money(8,sponsor ? q.support : q.fee);
+#endif
     if (sponsor) {
         caption(9,"Support   ",R.votes[U.arg]);
         add(9," to "); num(9,R.votes[U.arg]+1u);
         row(10,"A rival may oppose it.");
+#ifdef MINE_HOURS
+        row(11,"Invoice pays "); money(11,q.fee-q.support); add(11," more.");
+#else
         row(11,"You give up  "); money(11,q.fee-q.support);
+#endif
     } else {
+#ifdef MINE_HOURS
+        row(9,"Exchange ask + route bonuses.");
+        row(10,"Ward support stays the same.");
+#else
         row(9,"Full price and bonuses.");
         row(10,"No support or favour.");
+#endif
     }
-    if (R.crisis && R.clock<=1u) gold(12,"Your last shift!");
-    else gold(12,"One shift. Bill closes.");
+    if (R.crisis && R.clock<=1u) gold(12,"Signing ends the last shift.");
+    else gold(12,"Sign for 1 shift and 1 stamp.");
 #ifdef MINE_HOURS
     uint8_t demand=hours_freight_demand(q.good);
     uint8_t order=sponsor ? 2u : 1u;
-    row(13,"Freight demand +"); money(13,demand>order+1u ? demand-1u : order);
+    row(13,"Next shift base price +"); money(13,demand>order+1u ? demand-1u : order);
 #endif
     option(14,OP_ACCEPT,0,"Sign the waybill");
     option(15,OP_BACK,0,"Leave unsigned");
@@ -218,7 +293,7 @@ static void receipt(void)
         else row(12,"Your gain did not hold.");
     } else row(11,"Invoice settled in full.");
 #ifdef MINE_HOURS
-    row(13,"Freight demand +"); money(13,hours_freight_demand(GLASS+w));
+    row(13,"Exchange base price +"); money(13,hours_freight_demand(GLASS+w));
 #endif
     if (!(R.turn%6u)) gold(14,"New tenders are in.");
     else hint(14,"One bill per family.");

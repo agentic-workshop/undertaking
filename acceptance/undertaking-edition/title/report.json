@@ -1,0 +1,211 @@
+{
+  "rom_sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c",
+  "build_label": "Build 001",
+  "pyboy": "2.9.0",
+  "native_size": [
+    160,
+    144
+  ],
+  "checks": [
+    {
+      "step": "cold title",
+      "frame": 220,
+      "focus": "enter"
+    },
+    {
+      "step": "idle animation",
+      "distinct_frames": 5
+    },
+    {
+      "step": "down selects Read Codex",
+      "frame": 356,
+      "focus": "codex"
+    },
+    {
+      "step": "up selects Enter",
+      "frame": 372,
+      "focus": "enter"
+    },
+    {
+      "step": "down selects Read Codex again",
+      "frame": 388,
+      "focus": "codex"
+    },
+    {
+      "step": "A opens Codex",
+      "frame": 428
+    },
+    {
+      "step": "B returns to Read Codex",
+      "frame": 452,
+      "focus": "codex"
+    },
+    {
+      "step": "START opens Codex",
+      "frame": 492
+    },
+    {
+      "step": "START returns to Read Codex",
+      "frame": 516,
+      "focus": "codex"
+    }
+  ],
+  "stamp_bounds": [
+    55,
+    133,
+    105,
+    140
+  ],
+  "landing_inputs": [
+    {
+      "case": "tap during boot",
+      "button": "a",
+      "at_frame": 67,
+      "first_focus_frame": 75,
+      "title_retained": true
+    },
+    {
+      "case": "cold title after focus",
+      "button": "a",
+      "at_frame": 79,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    },
+    {
+      "case": "cold title during scanout",
+      "button": "a",
+      "at_frame": 73,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    },
+    {
+      "case": "saved-a",
+      "button": "a",
+      "at_frame": 181,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 34,
+      "page": "resume",
+      "page_seen_in_frames": 61
+    },
+    {
+      "case": "tap during boot",
+      "button": "start",
+      "at_frame": 67,
+      "first_focus_frame": 75,
+      "title_retained": true
+    },
+    {
+      "case": "cold title after focus",
+      "button": "start",
+      "at_frame": 79,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    },
+    {
+      "case": "cold title during scanout",
+      "button": "start",
+      "at_frame": 73,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    },
+    {
+      "case": "saved-start",
+      "button": "start",
+      "at_frame": 181,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 34,
+      "page": "resume",
+      "page_seen_in_frames": 61
+    },
+    {
+      "case": "blind route",
+      "button": "a",
+      "at_frame": 181,
+      "held_frames": 2,
+      "fallback_start_after_frames": 12,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 34,
+      "page": "resume",
+      "page_seen_in_frames": 61
+    },
+    {
+      "case": "held-a",
+      "button": "a",
+      "at_frame": 75,
+      "held_frames": 80,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 88
+    },
+    {
+      "case": "a separate press signs the deed",
+      "frame": 168
+    },
+    {
+      "case": "return from Codex with b",
+      "button": "a",
+      "at_frame": 133,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    },
+    {
+      "case": "return from Codex with start",
+      "button": "start",
+      "at_frame": 131,
+      "held_frames": 2,
+      "fallback_start_after_frames": null,
+      "acknowledged_in_frames": 2,
+      "session_in_frames": 5,
+      "left_title_in_frames": 8,
+      "page": "origin",
+      "page_seen_in_frames": 34
+    }
+  ],
+  "cold_enter_focus_frame": 75,
+  "symbols_sha256": "953f637e5cca57edc0672854da81d49cc3f8a2b0b2e3a05e3c7deb6b02b473ef",
+  "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+  "verdict": "pass",
+  "title.png": "21706af8e7e370f57bef4856a0278fe7250760a459df0d836f5715cb56dc8bef",
+  "title-return.png": "a24070ba1a92071683693b9d327222782c7ba9b8fbf02f6a0fe598ca125d93ac",
+  "saved-a-ack.png": "2b603ae068b69889777f1f174ebc2be461a38e13980c520b5a6662c0baf416cb",
+  "saved-a-page.png": "457427da07c6a0567fb6ed16b68071b0a5a45513811490561d666f8cd709f958",
+  "saved-start-ack.png": "2b603ae068b69889777f1f174ebc2be461a38e13980c520b5a6662c0baf416cb",
+  "saved-start-page.png": "457427da07c6a0567fb6ed16b68071b0a5a45513811490561d666f8cd709f958",
+  "held-a-ack.png": "c9e719d65c9f023fa9901706c5de6508ab27cddc258fb5ae890f7100507dec5f",
+  "held-a-page.png": "d433de8bbce2e0488452f06e27ac19ef76eb66c5f539e4732d3c5ea9fa24b332"
+}

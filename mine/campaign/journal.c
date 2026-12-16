@@ -12,6 +12,9 @@
 #include "hours/leaders.h"
 #include "hours/research.h"
 #include "hours/workers.h"
+#ifdef MINE_BANKED_ROM
+#include "hours/shift_dial.h"
+#endif
 #endif
 
 enum { SLOT_SIZE=4096, LIMIT=SLOT_SIZE-16, VERSION=5, PRIOR=4,
@@ -36,6 +39,13 @@ void campaign_damage_slot(uint8_t n) { PAGE(n)[37]^=8u; }
 #define META(n) ((volatile uint8_t *)(PAGE(n)+LIMIT))
 static uint8_t temporary,newest;
 static uint16_t saved;
+#ifdef MINE_HOURS
+/* A new venture can use exactly the same seed as the previous one.
+ * Track the start of play, not the seed, outside both saved records. */
+static uint8_t prior_deed;
+void campaign_new_deed(void) MINE_BANKED { prior_deed=newest; }
+uint8_t campaign_replacing(void) MINE_BANKED { return prior_deed && newest; }
+#endif
 
 #ifdef MINE_TRIAL
 #include "trial/journal.inc"
@@ -99,6 +109,9 @@ static uint8_t select_slot(void)
 
 void campaign_files(void) MINE_BANKED
 {
+#ifdef MINE_HOURS
+    prior_deed=0;
+#endif
     newest=temporary=0;
     saved=0;
 #if defined(MINE_TRIAL) && !defined(MINE_HOURS)
@@ -260,6 +273,10 @@ static uint8_t write_slot(uint8_t bank)
     header[9]=0x7c;
     header[10]=n; header[11]=n>>8;
     header[12]=mask;
+#ifdef MINE_HOURS
+    /* These reserved bytes are outside the journal checksum. */
+    header[13]=header[14]=header[15]=0;
+#endif
     if (header[2]!=JOURNAL_VERSION || header[3]!=seq || word(header+7)!=R.turn || word(header+10)!=n ||
         header[12]!=mask || !readable(bank)) return CANNOT_SAVE;
     uint16_t sum=crc(data,n,0xffffu);
@@ -463,7 +480,13 @@ uint8_t campaign_save(void) MINE_BANKED
         result=OKAY;
     }
 #endif
-    if (result==OKAY) { newest=target; saved=R.turn; }
+    if (result==OKAY) {
+        newest=target;
+        saved=R.turn;
+#ifdef MINE_HOURS
+        prior_deed=0;
+#endif
+    }
     return result;
 }
 
@@ -574,7 +597,11 @@ uint8_t campaign_restore(void) MINE_BANKED
     memcpy(&house,&R.copy,sizeof house);
     house.page=H_CAMPAIGN;
 #ifdef MINE_HOURS
+    prior_deed=0;
     hours_after_load();
+#ifdef MINE_BANKED_ROM
+    shift_dial_dirty=0u;
+#endif
 #endif
     campaign_fetch(R.active);
     return OKAY;

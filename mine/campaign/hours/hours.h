@@ -15,6 +15,7 @@ void hours_page(void) MINE_BANKED;
 uint8_t hours_tabs(uint8_t page,uint8_t ref) MINE_BANKED;
 uint8_t hours_chunks(uint8_t page,uint8_t ref,uint8_t tab) MINE_BANKED;
 void hours_review(uint8_t code,uint8_t arg) MINE_BANKED;
+uint8_t hours_canvass_review(uint8_t ward) MINE_BANKED;
 void hours_receipt(uint8_t code,uint8_t arg) MINE_BANKED;
 void hours_caption(uint8_t y,uint8_t tag) MINE_BANKED;
 uint8_t hours_level(uint8_t tech) MINE_BANKED;

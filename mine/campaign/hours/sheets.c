@@ -90,7 +90,7 @@ static void site_state(uint8_t id)
     age(7,id);
     if (fault && fault!=DRY)
         reading(8,HI_HAZARD,"[i] Severity ",nearby(id) ? h->strength : h->known.strength);
-    else if (state==HP_BROKEN) option(8,OP_ENTER,station+1u,"Take command to repair");
+    else if (state==HP_BROKEN) option(8,OP_ENTER,station+1u,"Go to broken machine");
     else if (state==HP_CUT) option(8,OP_ENTER,station+1u,"Restore the route");
     else if (state==HP_VACANT) option(8,PG_CREWS,id,"Post a hand to a rig");
     else if (state==HP_COLD) option(8,PG_SUPPLY,id,"Replenish the bunker");
@@ -169,6 +169,9 @@ static void hazard_rows(uint8_t id)
         option(y,PG_MANUAL,HI_DARK+h,hazards[h]);
         add(y,text);
     }
+    if (!cover.filed) {
+        caption(9,"Quiet ",hours_quiet(chances)); add(9," in 64");
+    }
     hours_hazard_name(id,1,text);
     if (*text) {
         option(10,PG_MANUAL,HI_HAZARD,"[i] Last cause ");
@@ -185,7 +188,7 @@ static void defences(uint8_t id)
     gold(4,"Permanent protection");
     for (uint8_t h=0;h<HZ_COUNT;++h) {
         uint8_t y=5u+h;
-        option(y,PG_MANUAL,HI_PROTECTION,hazards[h]);
+        option(y,PG_MANUAL,HI_DARK+h,hazards[h]);
         add(y,"guard "); num(y,hours_security_guard(id,h,cover.works));
     }
     if (nearby(id)) reading(10,HI_PATROL,"[i] Patrols left ",cover.patrol);
@@ -210,8 +213,8 @@ static void site_orders(uint8_t id)
         uint8_t fault=condition(id);
         if (fault && fault!=DRY)
             amount(6,HI_BILL,"[i] Service bill ",id<PITS && fault==STRIKE ? mine_sim.debt : campaign_bill(id));
-        else if (!R.site[id].patrol)
-            amount(6,HI_PATROL,"[i] Two patrols ",12);
+        else
+            reading(6,HI_PATROL,"[i] Patrol checks left ",R.site[id].patrol);
         option(7,PG_UPKEEP,id,"Service and patrols");
     }
     option(8,PG_POST,id,"Appoint a steward");

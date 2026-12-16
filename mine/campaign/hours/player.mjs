@@ -1,5 +1,7 @@
 // Keep the controller, LCD, sound and Binjgb runner from the campaign player.
 // The Hours edition supplies its own furniture, guide and transfer policy.
+import {BUILD_LABEL} from './build-number.mjs';
+
 const crest=`<svg class="crest" aria-hidden="true" viewBox="0 0 38 38">
       <path fill-rule="evenodd" d="M15 1h8v4h5v3h4v5h3v4h3v5h-3v4h-3v5h-4v3h-5v4h-8v-4h-5v-3H6v-5H3v-4H0v-5h3v-4h3V8h4V5h5zm0 6v2h-4v3H8v4H6v6h2v4h3v3h4v2h8v-2h4v-3h3v-4h2v-6h-2v-4h-3V9h-4V7z"/>
       <path d="M17 10h4v3h-4zm0 15h4v3h-4zM10 17h3v4h-3zm15 0h3v4h-3z"/>
@@ -25,6 +27,8 @@ h1 { letter-spacing:.08em; color:#f6d89d; white-space:nowrap }
 .wordmark small { display:block; margin-bottom:3px; font:600 9px/1 var(--mono);
   letter-spacing:.17em; color:#dfb990 }
 .wordmark span { display:block; font-size:17px; font-variant:small-caps; text-transform:none }
+#build-label { display:block; margin-top:4px; font:600 11px/1.1 var(--mono);
+  letter-spacing:.035em; color:var(--cream); text-transform:none }
 #pad button,#pad i { border-color:#947354 }
 #action button { background:radial-gradient(ellipse at 36% 19%,#965a4e,#693443 60%,#3c2333) }
 dialog { background:linear-gradient(#3b2930,#231c27); width:min(450px,94vw) }
@@ -44,7 +48,8 @@ dialog .usage dd { line-height:1.45 }
 
 const instructions=`  <h3>First deed</h3>
   <p>Press <strong>A</strong> on the title screen. On the first deed, press <strong>B</strong> to toggle Quill’s tutorial, then <strong>A</strong> to sign. If you already have a journal, choose <strong>Resume the House</strong> or <strong>New deed with tutorial</strong>.</p>
-  <p>Quill can guide you from the broken lift to the Exchange Bank in Saint Orra and back with a repair. Start opens the field guide in the House books.</p>`;
+  <p>On your first visit to town, wait on the map for Inez. When the lift breaks, compare offers from <strong>Exchange Bank</strong>, the <strong>Cinder Club</strong> and <strong>Saint’s Well</strong>. Use the D-pad to highlight a place and <strong>A</strong> to enter. At <strong>Central Station</strong>, choose the first action to ride back to the pit. Aim at the surface lift, press <strong>A</strong> and choose <strong>Repair</strong>. Confirm the $12 fitting to put the lift back to work.</p>
+  <p>Move between links with <strong>Up / Down</strong>. Press Down after the last link to reach the next page. Press <strong>A</strong> on a marked word, then tap <strong>B</strong> to return. In Core, choose <strong>Guide → Tutorials</strong> to read any chapter.</p>`;
 
 const journalHelp=`  <h3>House journal</h3>
   <p id="save-status"></p>
@@ -60,28 +65,35 @@ const journalHelp=`  <h3>House journal</h3>
     <button id="replace">Open copy &amp; restart</button>
   </div>
   <p id="storage"></p>
-  <p>In the House books, press <strong>Start</strong> and choose <strong>Save to cartridge</strong>. Keep an exported <strong>undertaking-hours.sav</strong> with your files.</p>
+  <p>Press <strong>Start</strong> to open the Journal. After fitting the first lift drum, choose <strong>Save to cartridge</strong>. Keep an exported <strong>undertaking-hours.sav</strong> with your files.</p>
   <p>Bring an 8 KiB <strong>.sav</strong> from the illustrated Codex, Saint Orra, Balance Trials or House of Hours. Choose <strong>Resume the House</strong> and save in the game to keep the imported copy. <strong>Reopen previous save</strong> opens the journal it replaced.</p>`;
 
-const guide=`  <h3>House books and field work</h3>
-  <p><strong>Left / Right</strong> change the subject of a book. <strong>Up / Down</strong> choose a line and keep reading. <strong>A</strong> opens the selected line. Choose <strong>[i]</strong> to read the Codex of terms, then press <strong>B</strong> to return to that exact row.</p>
-  <p>In the House and on the maps, <strong>Select</strong> opens the Cabinet. Its books hold your staff, holdings, patents and cases. In the mine, <strong>Select</strong> opens the Mine Office. Use it to check work crews and fuel. Press <strong>B</strong> on open ground to go to the House books.</p>
-  <p>Press <strong>A + B</strong> together to change the mine lens or fold a map. On the map, use the D-pad to move and <strong>A</strong> to inspect a place. Review prices and terms before signing an order.</p>
-  <h3>Read Codex</h3>
-  <p>Choose <strong>Read Codex</strong> on the title screen or in the Journal to open the illustrated book. Use <strong>Up / Down</strong> to choose a row and continue to the next page. <strong>A</strong> follows a link and <strong>B</strong> retraces your steps. In this book, <strong>Select</strong> opens Contents and <strong>Start</strong> exits.</p>`;
+const guide=`  <h3>Find a screen and get back</h3>
+  <p>Press <strong>Select</strong> for Core. Its tabs are <strong>Go</strong>, <strong>Staff</strong>, <strong>Work</strong>, <strong>Trade</strong> and <strong>Guide</strong>. Go lists House, Holdings, City, Region, Mine books and the Street directory. Looking at a place on a map costs no time. Review the trip to see how many shifts it will take.</p>
+  <p><strong>Work</strong> has paid jobs, patents, railway planning and charters. At a working mine it lists Mine works, Crew and stations, Coal orders, Plans and budget, and Service and patrols. In Saint Orra, visit <strong>Central Station (G7)</strong> for the timetable and rail research or <strong>Saint’s Well (E7)</strong> for Bell, Stag and Moth investigations.</p>
+  <p><strong>Left / Right</strong> change tabs. <strong>Up / Down</strong> move the highlight and scroll the list. <strong>A</strong> opens the selected row. In a reading, move to an <strong>[i]</strong> word and press <strong>A</strong> to follow it. Tap <strong>B</strong> to return to the same word. Hold <strong>B</strong> for half a second to close the menus and resume the last mine or map.</p>
+  <h3>Work the mine</h3>
+  <p>Move the cursor with the D-pad and press <strong>A</strong> for orders on that square. At a machine you can staff the rig, order coal or fit an upgrade when those actions are available. Choose <strong>Inspect</strong> to see the machine’s condition. Choose <strong>Info</strong> for creatures or open ground. A locked fitting opens the patent and shows the two costs. The House pays for the research. The mine pays for installation. Before repair, tap <strong>B</strong> in the mine for House and town. After repair, tap <strong>B</strong> to meet Inez and open the pit books. On later visits, <strong>B</strong> opens Mine books. Choose <strong>Enter live mine</strong> to move the cursor again. Select the working lift and choose <strong>City map</strong> to locate a city door. <strong>A + B</strong> switches the lens in a working mine or on the city and regional maps. <strong>Start</strong> opens the Journal.</p>
+  <p>A flash and sparks show which machine a creature hit. A <strong>cross</strong> means the machine needs repair. <strong>Two bars</strong> mean it has stopped. Use <strong>Inspect</strong> to check its crew, power or ore.</p>
+  <p>In the mine, the dial fills one quarter every 16 ticks. A bell rings at 64 ticks. The crew gets paid every 96 ticks. In the books the dial shows the quarters you have spent on orders.</p>
+  <p>In close view, the bar at the right shows the mine till. Its mark is the cost of unpaid bills plus $4 for each hand on the next field payday. Red means the mine is short. Orange means it has $0 to $5 to spare. Yellow means it has at least $6 to spare. To risk a shortage, select <strong>Spend anyway</strong> and press <strong>A</strong>. Press <strong>B</strong> to cancel.</p>
+  <p>To move money to the House, open <strong>Work → Mine works</strong>. With one hand, $52 and no unpaid bills, <strong>Send spare cash</strong> moves $42 and leaves $10. <strong>Send all</strong> leaves $0. If you cannot cover the next payroll, the crew can stop work. Read the shortfall before you agree.</p>
+  <h3>Read the illustrated Codex</h3>
+  <p>Choose <strong>Read Codex</strong> on the title screen, or <strong>Illustrated Codex</strong> in the Journal. In the title book, <strong>Select</strong> opens Contents and <strong>Start</strong> exits. In a campaign, <strong>Select</strong> opens Core and <strong>Start</strong> opens the Journal.</p>`;
 
 export function hoursPlayer(template){
   const changes=[
-    ['<title>Undertaking · Saint Orra</title>','<title>Undertaking · House of Hours</title>'],
+    ['<title>Undertaking · Saint Orra</title>',`<title>Undertaking · House of Hours · ${BUILD_LABEL}</title>`],
     ['content="#171020"','content="#171117"'],
-    [/<h1>.*?<\/h1>/s,`<h1>${crest}<span class="wordmark"><small>Undertaking</small><span>House of Hours</span></span></h1>`],
+    [/<h1>.*?<\/h1>/s,`<h1>${crest}<span class="wordmark"><small>Undertaking</small><span>House of Hours</span><b id="build-label">${BUILD_LABEL}</b></span></h1>`],
     ['</style>',`${furniture}</style>`],
     ['aria-label="Undertaking. Use arrows','aria-label="Undertaking, House of Hours. Use arrows'],
     ['id="dialog-title">Field guide','id="dialog-title">Guide &amp; journal'],
+    [/Quick start, save files and controls/g, 'Guide &amp; journal'],
     [/  <h3>First lease<\/h3>.*?(?=  <h3>Keyboard)/s,`${journalHelp}\n${instructions}\n${guide}\n`],
-    ['<dt>Shift</dt><dd>Select</dd>','<dt>Shift</dt><dd>Select / Cabinet or Mine Office</dd>'],
-    ['<dt>Enter</dt><dd>Start</dd>','<dt>Enter</dt><dd>Start / Field guide or pause in the mine</dd>'],
-    ["storageKey='undertaking.journal.'+version","storageKey='undertaking.hours.journal.'+version"],
+    ['<dt>Shift</dt><dd>Select</dd>','<dt>Shift</dt><dd>Select / Core</dd>'],
+    ['<dt>Enter</dt><dd>Start</dd>','<dt>Enter</dt><dd>Start / Journal</dd>'],
+    ["storageKey='undertaking.journal.'+version","storageKey='undertaking.navigation.journal.'+version"],
     ['(h[2]!==version&&h[2]!==4)','(h[2]<4||h[2]>version)'],
     ['(h[2]===4?0:version)','(h[2]===4?0:h[2])'],
     ['{sequence:h[3],turn:', '{version:h[2],sequence:h[3],turn:'],

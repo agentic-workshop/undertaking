@@ -7,6 +7,11 @@
  * under the covered Exchange. Road and water masks meet at cell edges. */
 enum { STREET_COLS=13, STREET_ROWS=11, STREET_CELLS=143,
        ST_N=1, ST_E=2, ST_S=4, ST_W=8 };
+#ifdef MINE_HOURS
+/* Fixed public landmarks on the canal bends north and south of the
+ * Exchange. They keep their canal terrain and have no street IDs. */
+enum { ST_WELL_CELL=58, ST_CENTRAL_CELL=84 }; /* E7 and G7 */
+#endif
 enum StreetKind {
     ST_HALL, ST_CANAL, ST_BRIDGE, ST_PARK, ST_MARSH, ST_TERRACE,
     ST_GUILD, ST_MARKET, ST_WATCH, ST_QUAY, ST_AVENUE

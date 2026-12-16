@@ -41,6 +41,8 @@ def load_module(name, path):
 class Trace:
     """Sample execution and store opcodes from matching symbols and ROM bytes."""
 
+    speech_slots = None
+
     def __init__(self, game, rom):
         self.game = game
         self.p = game.p
@@ -186,12 +188,18 @@ class Trace:
         settled = bool(m[self.game.s["_mine_frame_settled"]])
         lease = None
         obj_tiles = None
+        speech_slots = ()
+        if self.speech_slots and lcdc & 2:
+            speech_slots = self.speech_slots(m, oam, view["scale"], self.p.frame_count, settled=settled)
         if settled and view["scale"] == 3:
             base, length = self.bg_lease_base, self.bg_lease_bytes
             lease = [sum(n.bit_count() for n in m[1, base + i * length:base + (i + 1) * length])
                      for i in range(2)]
             obj_tiles = sorted({tile for y, tile, attr in zip(oam[::4], oam[2::4], oam[3::4])
                                 if 8 < y <= 136 and attr & 8})
+            if speech_slots:
+                speech_tiles = {oam[4 * slot + 2] for slot in speech_slots}
+                obj_tiles = [tile for tile in obj_tiles if tile not in speech_tiles]
             assert not obj_tiles or obj_tiles[-1] < 64
         entered = dict(frame=self.p.frame_count, cycle=self.p._cycles(), lcdc=lcdc,
                        frame_stack=self.p.register_file.SP, clock=m[0xFF4D],
@@ -201,6 +209,8 @@ class Trace:
                        oam_count=sum(8 < y < 160 for y in oam[::4]), oam_peak=max(lines), oam_hud=hud,
                        reticle_oam=list(oam[:4 if view["scale"] == 1 else 16]), writes=dict(self.writes),
                        write_lines=dict(self.write_lines))
+        if speech_slots:
+            entered["speech_oam_slots"] = list(speech_slots)
         self.writes.clear()
         self.write_lines.clear()
         self.frames.append(entered)
@@ -412,8 +422,15 @@ def capture(game, name):
 
 
 def suite(game, cases, raw, label, start, targets, ticks=24, worker_sites=(), geology_sites=()):
+    from native import CONTEXT, FIELD
+
+    site_palette = "_menu_region" in game.s
+    freeze, resume = ("a", "b") if site_palette else ("start", "start")
     game.goto(*start)
-    game.pad("start")
+    if site_palette:
+        assert game.pad(freeze) == CONTEXT and game.lens.view()["panel"] == 4
+    else:
+        game.pad(freeze)
     start_state = checkpoint(game)
     initial = bytes(game.m[game.sim:game.ui])
     for scale in (1, 3):
@@ -424,7 +441,7 @@ def suite(game, cases, raw, label, start, targets, ticks=24, worker_sites=(), ge
             game.buttons.append((game.p.frame_count, "a+b", 8))
             game.wait(lambda: game.settled_mine() and game.lens.view()["scale"] == 3, 180)
             assert bytes(game.m[game.sim:game.ui]) == initial, "Changing lenses altered the paused model"
-        game.pad("start")
+        assert game.pad(resume) == FIELD
         scale_state = checkpoint(game)
         name = f"{label}-{scale}x"
         measure(game, cases, raw, name + "-steady", lambda: steady(game, ticks, worker_sites, geology_sites))
@@ -441,7 +458,7 @@ def suite(game, cases, raw, label, start, targets, ticks=24, worker_sites=(), ge
 
     measure(game, cases, raw, label + "-lens-chord", lenses)
     cases[label + "-lens-chord"]["image"] = capture(game, "lens-return")
-    game.pad("start")
+    assert game.pad(resume) == FIELD
 
 
 def paid_yard(game):

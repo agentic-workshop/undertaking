@@ -30,6 +30,11 @@ typedef struct {
 } MineUi;
 
 extern MineUi ui;
+#ifdef MINE_HOURS
+extern uint8_t ui_cash_warning;
+void ui_first_load(uint8_t units, uint8_t gross, uint8_t paid) MINE_BANKED;
+uint8_t ui_first_load_recent(void) MINE_BANKED;
+#endif
 
 void ui_title_init(void) MINE_BANKED;
 /* Attach the interface to an initialized shift. */

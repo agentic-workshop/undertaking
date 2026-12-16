@@ -207,7 +207,16 @@ uint8_t rail_trace(uint8_t a,uint8_t b,uint8_t *x,uint8_t *y) MINE_BANKED
 /* The terminal charge covers earthworks at both stations. Only the
  * intervening cells need clearing, drainage, bridges or a rock cut. */
 enum { TERMINALS=10, TRACK=3 };
-static uint8_t tender(uint8_t a,uint8_t b,RailQuote *quote)
+static uint8_t terminal_discount(void)
+{
+#ifdef MINE_HOURS
+    return hours_level(HX_LOGISTICS);
+#else
+    return 0;
+#endif
+}
+
+static uint8_t tender(uint8_t a,uint8_t b,uint8_t discount,RailQuote *quote)
 {
     uint8_t x[RAIL_PATH],y[RAIL_PATH];
     uint8_t n=trace(a,b,x,y);
@@ -218,19 +227,23 @@ static uint8_t tender(uint8_t a,uint8_t b,RailQuote *quote)
         if (ground==WOOD || ground==FEN) works+=2;
         if (ground==CRAG || ground==RIVER || ground==RIFT) works+=4;
     }
-    uint8_t cost=TERMINALS+TRACK*span+works;
+    if (a!=CITY && b!=CITY) discount=0;
+    uint8_t cost=TERMINALS+TRACK*span+works-discount;
     if (quote) {
         quote->distance=span;
         quote->works=works;
         quote->price=cost;
         quote->salvage=cost/3u;
+#ifdef MINE_HOURS
+        quote->terminal_discount=discount;
+#endif
     }
     return cost;
 }
 
 uint8_t rail_price(uint8_t a,uint8_t b) MINE_BANKED
 {
-    return tender(a,b,0);
+    return tender(a,b,terminal_discount(),0);
 }
 
 /* A breadth-first walk marks each stop once. For an itinerary, keep
@@ -304,7 +317,7 @@ uint8_t rail_bridge(uint8_t pair) MINE_BANKED
         r[i]=reach_y(hex);
         q[i]=(int8_t)reach_x(hex)-(r[i]>>1);
     }
-    uint8_t best=NONE,price=NONE,length=NONE;
+    uint8_t best=NONE,price=NONE,length=NONE,discount=terminal_discount();
     int8_t limit=RAIL_PATH;
     for (uint8_t i=0;i<left;++i) {
         uint8_t a=queue[i];
@@ -313,13 +326,15 @@ uint8_t rail_bridge(uint8_t pair) MINE_BANKED
                 int8_t dq=q[i]-q[j],dr=r[i]-r[j],ds=dq+dr;
                 if (dq>limit || dq<-limit || dr>limit || dr<-limit || ds>limit || ds<-limit) continue;
             }
-            uint8_t b=queue[j],cost=tender(a,b,0);
+            uint8_t b=queue[j],cost=tender(a,b,discount,0);
             if (!cost || cost>price) continue;
             uint8_t distance=legs[a]+legs[b],edge=pair_of(a,b);
             if (cost==price && (distance>length || (distance==length && edge>=best))) continue;
             best=edge;
             price=cost;
-            limit=(cost-TERMINALS)/TRACK;
+            /* Even an Orra terminal at the full discount cannot make
+             * a longer span cheaper. Keep ties for the leg comparison. */
+            limit=(cost+discount-TERMINALS)/TRACK;
             length=distance;
         }
     }
@@ -343,7 +358,7 @@ uint8_t rail_quote(uint8_t pair,RailQuote *quote) MINE_BANKED
 {
     if (pair>=RAIL_PAIRS) return 0;
     uint8_t b=terminus(pair),a=pair-first[b];
-    if (!tender(a,b,quote)) return 0;
+    if (!tender(a,b,terminal_discount(),quote)) return 0;
     uint8_t table[TABLE];
     survey(NONE,table,&quote->before);
     quote->old_train=service(table,a,b,0);
@@ -361,7 +376,7 @@ uint8_t rail_order(uint8_t code,uint8_t pair) MINE_BANKED
     uint8_t lift=code==ACT_LIFT_LINE;
     if (direct(pair)!=lift) return lift ? BAD_SITE : ALREADY;
     uint8_t b=terminus(pair);
-    uint8_t cost=tender(pair-first[b],b,0);
+    uint8_t cost=tender(pair-first[b],b,terminal_discount(),0);
     if (!cost) return BAD_SITE;
     if (lift) {
         uint8_t scrap=cost/3u;

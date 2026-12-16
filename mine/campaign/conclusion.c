@@ -15,10 +15,19 @@ static const char *const omens[][3]={
 #ifdef MINE_TRIAL
 static void chapel_offers(void)
 {
+#ifdef MINE_HOURS
+    caption(11,"",R.clock); add(11," left");
+#else
     caption(11,"T",R.clock);
+#endif
     if (R.trial_chapel&TRIAL_OFFERED) {
         add(11,"   Next visit "); num(11,trial_next_ward_price()); add(11," " WARE_TONIC);
-    } else if (R.clock>28u) add(11,"   Offer at T28 or less");
+    } else if (R.clock>28u)
+#ifdef MINE_HOURS
+        add(11,"   Offer at 28 or less");
+#else
+        add(11,"   Offer at T28 or less");
+#endif
     else add(11,"   The Sleeper stirs.");
     if (R.pact) {
         gold(12,"Oath to "); add(12,powers[R.patron]);
@@ -53,7 +62,14 @@ static void chapel(void)
             row(12,"beneath the mountain.");
             option(13,PG_OATH,0,"Offer 1 " WARE_TONIC "    Held "); num(13,R.inventory[TONIC]);
         }
-        if (R.crisis) { order(14,ACT_WARD,0,"1 " WARE_TONIC " for 5 shifts   T"); num(14,R.clock); }
+        if (R.crisis) {
+#ifdef MINE_HOURS
+            order(14,ACT_WARD,0,"1 " WARE_TONIC " for 5 shifts   ");
+            num(14,R.clock); add(14," left");
+#else
+            order(14,ACT_WARD,0,"1 " WARE_TONIC " for 5 shifts   T"); num(14,R.clock);
+#endif
+        }
     }
     option(15,PG_WORLD,0,"Regional map");
     option(16,OP_TOWN,0,"Return to town");
@@ -118,7 +134,11 @@ static void mountain(void)
         row(9,"break the city's lock.");
         status_line(11);
 #endif
+#ifdef MINE_HOURS
+        option(13,OP_TOWN,0,"Review ride to Saint Orra");
+#else
         option(13,OP_TOWN,0,"Return to town");
+#endif
         option(14,PG_WORLD,0,"Regional map");
         option(15,PG_GOAL,0,"Next objective");
 #ifdef MINE_HOURS
@@ -127,15 +147,16 @@ static void mountain(void)
         return;
     }
     art(I_BELL+R.sleeper,10,powers[R.sleeper]);
-    caption(11,"Shifts   ",R.clock); add(11,"     Leverage   "); num(11,R.leverage);
 #ifdef MINE_HOURS
+    caption(11,"",R.clock); add(11," shifts left   Leverage "); num(11,R.leverage);
     for (uint8_t i=1;i<=3;++i) {
         uint8_t y=i+11u;
         order(y,ACT_RITE,i,rites[i]);
         uint8_t bonus=hours_relic_resolve(i);
-        if (bonus) { add(y,"  +"); num(y,bonus); add(y," resolve"); }
+        if (bonus) { add(y," +"); num(y,bonus); add(y," resolve once"); }
     }
 #else
+    caption(11,"Shifts   ",R.clock); add(11,"     Leverage   "); num(11,R.leverage);
     for (uint8_t i=1;i<=3;++i) order(i+11u,ACT_RITE,i,rites[i]);
 #endif
 #ifdef MINE_HOURS
@@ -263,18 +284,42 @@ static void clash(void)
 {
     uint8_t good=campaign_toll(R.route,R.round),power=campaign_danger();
     art(I_BELL+R.sleeper,10,powers[R.sleeper]);
+#ifdef MINE_HOURS
+    uint8_t loss[]={power>2u ? power-2u : 0u, power ? power-1u : 0u, power+2u};
+    gold(11,"Trial "); num(11,R.round+1u); add(11,"/3  Resolve "); num(11,R.strength);
+    add(11,"   "); num(11,R.clock); add(11," left");
+    if (!hours_relic_parley(12)) row(12,rite(R.route)->ask[R.round]);
+    order(13,ACT_ADVANCE,0,"Give 1 "); add(13,wares[good]); add(13,"  Held "); num(13,R.inventory[good]);
+    order(14,ACT_ADVANCE,1,"Use 1 leverage  Held "); num(14,R.leverage);
+    order(15,ACT_ADVANCE,2,"Defy");
+    for (uint8_t i=0;i<3u;++i) {
+        add(13u+i,"   Lose "); num(13u+i,loss[i]);
+    }
+    order(16,ACT_FLEE,0,"Withdraw   1 shift");
+    if ((U.cursor==0u && !R.inventory[good]) || (U.cursor==1u && !R.leverage))
+        footer(U.cursor ? "Need 1 leverage" : "Need the requested good");
+    else if (U.cursor>=3u)
+        footer(R.clock==1u ? "A Withdraw   Deadline expires" : "A Withdraw   Leave the rite");
+    else {
+        uint8_t spent=loss[U.cursor];
+        if (spent>=R.strength) footer("A Commit   Resolve 0, you fall");
+        else if (R.round<2u && R.clock==1u) footer("A Commit   Deadline expires");
+        else {
+            footer("A Commit   Resolve to "); num(17,R.strength-spent);
+            add(17,R.round==2u ? "  No shift" : "  1 shift");
+        }
+    }
+#else
     gold(11,"Trial "); num(11,R.round+1u); add(11,"    Resolve "); num(11,R.strength);
     add(11,"    T"); num(11,R.clock);
-#ifdef MINE_HOURS
-    if (!hours_relic_parley(12))
-#endif
-        row(12,rite(R.route)->ask[R.round]);
+    row(12,rite(R.route)->ask[R.round]);
     order(13,ACT_ADVANCE,0,"Give 1 "); add(13,wares[good]); add(13,"   Held "); num(13,R.inventory[good]);
     add(13,"    -"); num(13,power>=2u ? power-2u : 0);
     order(14,ACT_ADVANCE,1,"Use 1 leverage   Held "); num(14,R.leverage); add(14,"    -"); num(14,power-1u);
     order(15,ACT_ADVANCE,2,"Defy    -"); num(15,power+2u);
     order(16,ACT_FLEE,0,"Withdraw    1 shift");
     footer("A Answer    At zero you fall");
+#endif
 }
 
 static void verse(const char *const *lines)
@@ -429,7 +474,12 @@ void page_conclusion(void) MINE_BANKED
     case PG_WOKE:
         art(I_BELL+R.sleeper,10,powers[R.sleeper]);
         for (uint8_t i=0;i<3;++i) row(i+11u,omens[R.sleeper][i]);
-        gold(14,R.victory ? "Lord Provost.   " : "Awake.    "); num(14,R.clock); add(14," shifts left");
+        gold(14,R.victory ? "Lord Provost.   " : "Awake.    "); num(14,R.clock);
+#ifdef MINE_HOURS
+        add(14,R.clock==1u ? " shift left" : " shifts left");
+#else
+        add(14," shifts left");
+#endif
         option(15,PG_PATHS,0,"Read the three paths");
         option(16,OP_HERE,0,"Return");
         footer("Select House    Start Save");

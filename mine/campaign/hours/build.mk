@@ -13,7 +13,8 @@ include $(C_HOURS_HOOKS)
 
 C_HOURS_INPUTS := $(wildcard campaign/hours/*.h campaign/hours/*.inc campaign/hours/*.mjs \
   campaign/hours/*/*.h campaign/hours/*/*.inc campaign/hours/*/*.mjs)
-C_HEADERS += $(C_HOURS_INPUTS) $(C_HOURS_GENERATED_HEADERS)
+C_HEADERS += $(C_HOURS_INPUTS) $(C_HOURS_GENERATED_HEADERS) campaign/menu/cash.h
+$(COUT)/hours/engineering.o: campaign/menu/meter.inc
 CFLAGS_GAME += -Icampaign/hours -I$(COUT)/hours
 C_HOURS_SOURCES := $(filter-out %_test.c,$(sort $(wildcard campaign/hours/*.c) $(C_HOURS_GENERATED_SOURCES)))
 C_HOURS_OBJECTS := $(addprefix $(COUT)/hours/,$(notdir $(C_HOURS_SOURCES:.c=.o)))
@@ -32,6 +33,8 @@ $(COUT)/primer.o: BANK_FLAGS := -Wf-bo125
 $(COUT)/exchange.o: BANK_FLAGS := -Wf-bo126
 # Keep the entry point, interrupt handlers and simulation in fixed ROM.
 $(COUT)/obj/game.o: BANK_FLAGS := -Wf-bo127
+# Keep the expanded field controls together in bank 2.
+$(COUT)/obj/hud.o: BANK_FLAGS := -Wf-bo127
 
 # Assign a whole bank to each Hours source. Recompile when sorting the source
 # set changes an assignment, and relink when a module disappears.
@@ -60,6 +63,8 @@ $(COUT)/hours/%.o: campaign/hours/%.c $(C_HEADERS) $(C_TRACK) $(COUT)/hours-bank
 
 $(COUT)/hours/%.o: $(COUT)/hours/%.c $(C_HEADERS) $(C_TRACK) $(COUT)/hours-banks
 	"$(LCC)" $(CFLAGS_GAME) $(BANK_FLAGS) -c -o "$@" "$<"
+
+include campaign/menu/build.mk
 
 C_HOURS_LINK_OUTPUTS := $(CROM) $(CROM:.gbc=.ihx) $(CROM:.gbc=.map) $(CROM:.gbc=.noi)
 C_HOURS_VERIFY := ../acceptance/undertaking-hours/link/verify.py

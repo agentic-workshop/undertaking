@@ -3,7 +3,13 @@
 
 #include "campaign.h"
 
+/* Officers are addressed by seat 0..11, rules by NONE. From the Staff
+ * tab the office is known before the player chooses an officer. */
+enum { HOUSE_ROLE=16, ROLE_PAGE_SIZE=6 };
+uint8_t hours_role_pages(void) MINE_BANKED;
+
 enum LeaderVocation { HV_MINE, HV_RAIL, HV_WARD, HV_COUNT };
+enum { HALL_PORTRAITS=HV_COUNT, HALL_SITTERS=7 };
 enum LeaderQuirk { HQ_PRACTICAL, HQ_TRACKWISE, HQ_TACTFUL, HQ_METHODICAL,
                    HQ_STUBBORN, HQ_RESTLESS, HQ_COUNT };
 enum LeaderDisposition { HDV_NONE, HDV_PITWISE, HDV_SHAFT, HDV_YARD,
@@ -37,6 +43,7 @@ uint8_t hours_rank_cost(uint8_t slot) MINE_BANKED;
 uint8_t hours_rank_need(uint8_t slot) MINE_BANKED;
 uint8_t hours_career_order(uint8_t code,uint8_t arg) MINE_BANKED;
 void hours_leader_service(uint8_t slot,uint8_t site,uint8_t amount) MINE_BANKED;
-void hours_leader_review(uint8_t code,uint8_t arg) MINE_BANKED;
+uint8_t hours_leader_review(uint8_t code,uint8_t arg) MINE_BANKED;
+void hours_retainer(uint8_t id,uint8_t seat) MINE_BANKED;
 
 #endif

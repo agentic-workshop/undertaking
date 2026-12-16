@@ -4,6 +4,7 @@
 #include "hours/leaders.h"
 #include "hours/risk.h"
 #include "hours/fuel.h"
+#include "hours/shift_dial.h"
 #endif
 
 /* A receipt, a physical cargo and its money travel together. Only the
@@ -239,7 +240,9 @@ void campaign_accounts(uint8_t post) MINE_BANKED
 void campaign_tick(void) MINE_BANKED
 {
     uint8_t old=campaign_bank(BOOK_BANK,0);
-    if (R.ready && R.looking && ++R.field_timer==FIELD_TICKS) {
+    uint8_t field=0u;
+    if (R.ready && R.looking) field=++R.field_timer;
+    if (field==FIELD_TICKS) {
         uint8_t awake=R.crisis;
         R.field_timer=0;
 #ifdef MINE_HOURS
@@ -247,11 +250,21 @@ void campaign_tick(void) MINE_BANKED
         hours_crew_archive(R.active);
 #endif
         campaign_next();
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+        uint16_t turn=R.turn;
+        shift_dial_dirty=(uint16_t)(turn-1u)<99u ? (uint8_t)turn : SHIFT_DIAL_FULL_DRUM;
+#endif
         if (R.ending || (R.crisis && !awake)) {
             R.shown=2;
             campaign_open();
             house.page=H_CAMPAIGN;
         }
     }
+#if defined(MINE_HOURS) && defined(MINE_BANKED_ROM)
+    else if (field && !(field%(FIELD_TICKS/4u)))
+        shift_dial_dirty=SHIFT_DIAL_CLEAR+((field/(FIELD_TICKS/4u))&3u);
+    else if (field==1u && shift_dial_dirty==SHIFT_DIAL_COMPLETE)
+        shift_dial_dirty=SHIFT_DIAL_CLEAR;
+#endif
     campaign_bank(old,0);
 }

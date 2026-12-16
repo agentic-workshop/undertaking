@@ -1,0 +1,418 @@
+[
+  {
+    "id": "route-first-steam",
+    "title": "Begin at Nine Bells",
+    "deck": "Follow the Growth Note on deed 51A7 from the first repaired lift to the vote at Saint Orra.",
+    "route": "Mines > First steam > Play this visit",
+    "pictures": [
+      [
+        "deed/creditor",
+        "Lady Vale’s second line requests another drill and opens the Growth Note."
+      ],
+      [
+        "deed/fitting",
+        "The lender paid for the drum. This final confirmation pays only to fit it."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open First steam",
+        "In the field book, choose the Mines visit First steam, then Play this visit. Press A on the title and choose Resume the House. You arrive at Nine Bells with the drum repaired and the Growth Note signed. Continue with the hiring page if you start here."
+      ],
+      [
+        "Start from the deed",
+        "To play the opening yourself, start a deed with seed 51A7 and Tutorial Off. Advance Shaw’s introduction, ride into Saint Orra and wait at Pit Station for her accident dispatch. A continues. Move Up from the station and enter the Exchange Bank to see Lady Vale."
+      ],
+      [
+        "Sign the Growth Note",
+        "Choose Install another drill. The Growth Note advances $80 against $88 due, collects a quarter of each sale and may audit the second. A missing second drill at the audit can add $40. The money goes through the mine account. Follow the return to the shaft."
+      ],
+      [
+        "Fit the drum",
+        "Inspect the lift with A, choose the repair and confirm the $12 fitting. B returns you from the field to Shaw’s opening advice. Open the pit books to see Nine Bells at shift zero. Keep your work in the books for the stages below."
+      ]
+    ],
+    "tip": "At shift zero, check for an open Nine Bells, $58 in the pit till and $0 in the House before continuing.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "acceptance/undertaking-hours/journeys/visits.py",
+      "mine/campaign/playtest.py",
+      "mine/house/screen.c"
+    ]
+  },
+  {
+    "id": "route-shaw-and-fuel",
+    "title": "Give Shaw a coal order",
+    "deck": "Draw surplus to retain Shaw and hire a hand. Assign and fund the Fuel plan before leaving the pit.",
+    "route": "Select > Works > Mine plan & budget",
+    "pictures": [
+      [
+        "commission/shaw",
+        "The new retainer is at liberty. Choose a working post before leaving the officer card."
+      ],
+      [
+        "route-commission/offer-crew-48",
+        "One hand is already on the starter post. The $3 recruit gives Shaw a spare."
+      ]
+    ],
+    "blocks": [
+      [
+        "Move the surplus",
+        "At Nine Bells open Mine works and sign Draw surplus. The House receives $34 and the pit keeps its $24 reserve. Press Select for Staff, choose Search the hiring hall, open Inez Shaw and sign Review retainer for $8. You now have $26 in the House."
+      ],
+      [
+        "Post Shaw and hire",
+        "Open Shaw through Company register, then Choose a working post and Nine Bells. Sign the free posting. In Works, open Crew & stations and choose Hire a hand for $3. The four early signatures close shift zero. At shift one the House has $28 and the mine has two hands."
+      ],
+      [
+        "Give the instruction",
+        "Use Run the works and Work a gang once. Wages and the mine’s business take the House to $39 at shift two. Open Mine plan & budget and sign Fuel / find coal. The steward can now advance the order while you work elsewhere. The extra hand can take a new station."
+      ],
+      [
+        "Check the books",
+        "Your checkpoint is shift 2 with one quarter used, $39 in House cash and 2 Ichor in the Warehouse. The Fuel instruction takes a quarter, then debits construction as the work is done. Save to cartridge with Start if you mean to resume from this point."
+      ]
+    ],
+    "tip": "The Fuel instruction spends its own budget as work is done. Check that the House and pit can meet the next bill.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/hours/cabinet.c",
+      "mine/campaign/hours/roster_pit.c",
+      "mine/campaign/hours/plans.c"
+    ]
+  },
+  {
+    "id": "route-red-abbey",
+    "title": "Lease Red Abbey",
+    "deck": "Use the day’s wages to reach a second mine title while Shaw’s first works continue under their own instruction.",
+    "route": "Select > Works > Regional map",
+    "pictures": [
+      [
+        "leases/roads",
+        "Red Abbey is one shift away on this deed. The atlas also shows its $53 lease."
+      ],
+      [
+        "route-leases/offer-buy-1",
+        "After five jobs, $58 in the House covers the $53 lease. The pit starts with its own $28."
+      ]
+    ],
+    "blocks": [
+      [
+        "Plan the road",
+        "Open Regional map, move the cursor to Red Abbey and press A. Review the one-shift trip and choose Set out. In this run, the road ended at shift 3 with one quarter used. The House held $31 because Nine Bells kept working and spending while you travelled."
+      ],
+      [
+        "Earn the lease money",
+        "Before taking title, open Run the works and choose Work a gang five times. On this run the House moved from $31 to $58 by shift 8. Each job takes one full shift, with any construction, operating income or bills posted alongside wages."
+      ],
+      [
+        "Take the lease",
+        "Return to the Red Abbey landing page and choose Take the lease. Sign for $53. Your House purse drops to $5 and Red Abbey begins with $28 of its own. One more quarter is used. You have the two mine titles you will later show the Council."
+      ],
+      [
+        "Ride into Saint Orra",
+        "Use Regional map or the journey to Saint Orra and sign the one-shift ride. Arrive at shift 9 with two quarters used, $5 and 6 Ichor. Shaw is still at Nine Bells. Her Fuel instruction has completed the drill. In town, open the Petitions tab."
+      ]
+    ],
+    "tip": "If your purse changed, work until the lease quote is safely covered. The recorded run worked five jobs at Red Abbey.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/land.c",
+      "mine/campaign/desk.c",
+      "acceptance/undertaking-hours/journeys/README.md"
+    ]
+  },
+  {
+    "id": "route-bakehouse-evidence",
+    "title": "Follow the widow’s scrip",
+    "deck": "File three pieces of evidence in town and at your home pit before you decide who backs the widow’s wages.",
+    "route": "Select > Deed > Casebook & relics > Petitions",
+    "pictures": [
+      [
+        "petition/live-purchase",
+        "The receipt preserves the price and purse at signature before shift income posts."
+      ],
+      [
+        "petition/stage-18-2",
+        "The last deposition is local to Saint Orra. Review it for $3 on this route."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the slate",
+        "Open Bread on the Tally and sign Read the bakehouse slate for $2 in Saint Orra. Work the quay once through Run the works. The House reaches $31 at shift 10. At the Exchange, buy one Cinder for $14. This quarter closes the shift."
+      ],
+      [
+        "Go to Nine Bells",
+        "Work the quay once more, bringing House cash to $36 at shift 12. Go to Nine Bells across the regional map. At shift 13, sign Warm the tally box for $2 and 1 Cinder. The mine produces during the journey and Shaw finds a dead stoker’s scrip."
+      ],
+      [
+        "Come back with proof",
+        "Return to Saint Orra across the map. The purse reaches $53 here, helped by estate income. Reopen Bread on the Tally and sign Compare the debt books for $3. The two books agree on every sum. Only the bellman’s list makes room for the stoker’s widow."
+      ],
+      [
+        "Make a fork",
+        "At shift 14 with two quarters used, $50, 4 Cinder and 13 Ichor, both verdicts are due. Save here before either signature to try the other decision later. The field book’s Bread on the Tally visit opens this same decision in its own book."
+      ]
+    ],
+    "tip": "Keep the one-unit Cinder purchase in this itinerary. The mine also delivers Cinder during the same series of shifts.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "acceptance/undertaking-hours/journeys/visits.py",
+      "mine/campaign/hours/stories/petitions.mjs",
+      "mine/campaign/hours/cases.c"
+    ]
+  },
+  {
+    "id": "route-wages-and-credit",
+    "title": "Turn a tally into credit",
+    "deck": "The wage verdict alters two relationships and grants the privilege that will cut your next city loan.",
+    "route": "Select > Trade > Heirloom Treasury > Petitions",
+    "pictures": [
+      [
+        "public/stage-18-3",
+        "Wages in coin cost $5 and move the Union to 73 standing."
+      ],
+      [
+        "route-credit/offer-credit-1",
+        "The Bank’s city advance has a $4 instalment every shift. Borrow before invoking the tally."
+      ]
+    ],
+    "blocks": [
+      [
+        "Choose wages in coin",
+        "Sign Demand wages in coin in Saint Orra for $5. You have $45 at shift 14 with three quarters used. Pit Union rises from 66 to 73, while Eberl of Glassworks drops from 50 to 46. The receipt awards Aster’s Blue Tally."
+      ],
+      [
+        "Read the alternate",
+        "From the same saved decision, Guarantee the bakehouse costs $3 and leaves $47. Eberl rises to 56 and Pit Union falls to 63. This branch still earns the Blue Tally and can follow the same sequence of business. It changes the later treatment of Nella’s appeal."
+      ],
+      [
+        "Borrow at the Bank",
+        "At the Exchange Bank in Saint Orra choose Review bank note and sign the $48 advance against $56 due. The Bank takes $4 a shift against the city debt. The signature closes shift 14 and the first instalment leaves $52 due. The House reaches $90 on the coin branch and $92 on the guarantee."
+      ],
+      [
+        "Invoke the Tally",
+        "In Heirloom Treasury, open Petitions and Aster’s Blue Tally. Choose Invoke this privilege and sign. City debt drops from $52 to $32 and the cash stays in your purse. The founding note has its own account. You are now one quarter into shift 15."
+      ]
+    ],
+    "tip": "Nella’s gaol appeal branches from the wage verdict. This route goes straight to the Bank to preserve its timing.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/finance.c",
+      "mine/campaign/council.c",
+      "mine/campaign/hours/relics.c",
+      "mine/campaign/hours/stories/petitions.mjs"
+    ]
+  },
+  {
+    "id": "route-lieutenant-and-patents",
+    "title": "Put the College to work",
+    "deck": "Promote the steward and buy two patents before taking Ichor to the counter to pay off the Bank.",
+    "route": "Select > Trade > Patents & research > Ind",
+    "pictures": [
+      [
+        "public-office/patent-9",
+        "Metallurgy I costs $20 in this House. It unlocks Coil before Binding becomes available."
+      ],
+      [
+        "public-stocks/sell",
+        "One Up makes this an eleven-Ichor lot. Read the last bid and the total before signing."
+      ]
+    ],
+    "blocks": [
+      [
+        "Promote Shaw",
+        "Open Inez Shaw from Company register. At 15 XP, Review promotion lets you sign for Lieutenant at $8. Then choose a House office and sign Master of Works. The office adds mine and rail authority while Shaw keeps her working post at Nine Bells."
+      ],
+      [
+        "Sign two patents",
+        "In Patents & research, use the Ind tab. Review and sign Metallurgy I for $20, then Binding I for $35. Each takes a quarter. Metallurgy opens the Coil recipe. Binding needs Metallurgy I and opens Seal. The coin branch finishes at shift 16, one quarter in, with $39."
+      ],
+      [
+        "Sell one lot",
+        "At the Exchange choose Ichor, open the sale and press Up once for 11 units. The recorded offer pays $43, with bids from $7 to $1. At signature, the House rises from $39 to $82 and Ichor held falls from 14 to 3. Check the lot before signing."
+      ],
+      [
+        "Settle the Bank",
+        "Return to the Exchange Bank and open My loans & advances. Choose Review city settlement and sign for $28. The House has $54 at three quarters into shift 16. The guarantee branch has $56 at the same point. With the city note cleared, the next bell has no Bank instalment."
+      ]
+    ],
+    "tip": "A shift passes during the studies. At shift 16 the public branch owes $28 after a second $4 instalment.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/hours/roster.c",
+      "mine/campaign/hours/science.c",
+      "mine/campaign/finance.c",
+      "mine/campaign/council.c"
+    ]
+  },
+  {
+    "id": "route-make-the-seal",
+    "title": "Make a Seal and lay in stores",
+    "deck": "Travel between the guest workshops in town to make one Seal, then replace the wares the recipe consumed.",
+    "route": "Select > Trade > Recipes & workshops",
+    "pictures": [
+      [
+        "public-stocks/binding",
+        "Review the batch at Seal Court. Both inputs have been made and the recipe is open."
+      ],
+      [
+        "private-stocks/crown-seal",
+        "The guarantee branch has the same Seal at shift 19, with two more dollars in its purse."
+      ]
+    ],
+    "blocks": [
+      [
+        "Build the first batch",
+        "At Glassworks choose Refine Glass and Make one with Cinder and Salt. Carry the Glass plus Cinder to Engine Hall to make Coil. At Physic Row make Tonic from Salt and Ichor. At Seal Court, combine Coil and Tonic. Each batch takes half a shift."
+      ],
+      [
+        "Keep the Salt coming",
+        "Buy Salt one unit at a time at the Exchange, as each batch calls for it. Use the higher of $20 and the asking price plus $10 as a cash target before trading. Work the quay when cash is short or the shelf is empty, then read a fresh quote."
+      ],
+      [
+        "Replace the inputs",
+        "After storing the Seal at shift 19, make Glass, Coil, Glass, then Tonic twice, in that order. This leaves a spare Coil, a spare Glass and 2 Tonic for the road. Check the Warehouse. Top up raw stock to at least 1 Cinder, 1 Salt and 2 Ichor."
+      ],
+      [
+        "Check the stores",
+        "The coin branch closes at shift 28 with $20. The guarantee finishes one shift earlier at $13. Each holds 3 Cinder, 1 Salt, 11 Ichor, 1 Glass, 2 Tonic, 1 Coil and 1 Seal. Keep them in reserve while you lease the wards."
+      ]
+    ],
+    "tip": "Each unleased workshop charges $4 per batch. Before this route’s next batch, work the quay if the House has less than $25.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/trade.c",
+      "mine/campaign/borough.c",
+      "mine/campaign/hours/clock.c"
+    ]
+  },
+  {
+    "id": "route-three-ward-leases",
+    "title": "Buy three seats in town",
+    "deck": "Lease Glassworks, Physic Row and Engine Hall. Make advances to the three families, then collect the favours when the notes mature.",
+    "route": "Select > Works > Saint Orra map",
+    "pictures": [
+      [
+        "private-council/glassworks",
+        "Glassworks is the first lease. This guarantee branch has $53 ready against the $32 price."
+      ],
+      [
+        "route-council/offer-lend-1",
+        "Grau takes $26 now. The $40 repays in four shifts and yields a point of leverage."
+      ]
+    ],
+    "blocks": [
+      [
+        "Take three leases",
+        "Work the quay until you hold at least $48 before each purchase. Lease Glassworks for $32 at shift 31, Physic Row for $37 at shift 34 and Engine Hall for $39 at shift 37. The coin branch worked three jobs before each lease. Each signature takes a quarter."
+      ],
+      [
+        "Build the lending purse",
+        "After the third lease, work the quay five times. In the coin branch, arrive at shift 42 with three quarters used and $90. In the guarantee branch, this is $92. You now have the cash to advance $26 to each of the three families."
+      ],
+      [
+        "Sign the three notes",
+        "In order, visit Physic Row, Engine Hall and Glassworks. Choose Lend to Grau, Lend to Falk and Lend to Eberl from the ward sheets. Use Review family note and sign each quote. The returns are $40, $35 and $37 on this deed, plus one leverage per note at maturity."
+      ],
+      [
+        "Let the notes mature",
+        "After the last advance the coin branch has $16 at shift 43 with two quarters used. Work the quay three times to reach shift 46 and $85. Grau’s note comes due first because its signature closed shift 42. Falk and Eberl both pay the following shift."
+      ]
+    ],
+    "tip": "In Works, Work the quay pays $9 per shift in Saint Orra. The actual purse also reflects the estate’s trade, rents and bills.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/borough.c",
+      "mine/campaign/finance.c",
+      "mine/campaign/trade.c",
+      "mine/campaign/council.c"
+    ]
+  },
+  {
+    "id": "route-turn-favours-into-votes",
+    "title": "Repair wards and call the favours",
+    "deck": "Recover three raided wards before spending your leverage and canvassing for the last two points of support.",
+    "route": "Select > Deed > City Council > Compare ward support",
+    "pictures": [
+      [
+        "route-council/offer-mercy-2",
+        "Engine Hall begins with one support. One leverage adds the two needed for a vote."
+      ],
+      [
+        "route-private-council/offer-canvass-0",
+        "Eberl is allied after the guarantee branch. The final canvass costs $11 at Glassworks."
+      ]
+    ],
+    "blocks": [
+      [
+        "Start at Physic Row",
+        "At shift 46 with two quarters used, enter the Physic Row ward card. Use Repair before canvassing and Review repair bill to pay $15. Then use Spend 1 leverage to bring support to two. That quarter closes the shift and the last two family notes pay."
+      ],
+      [
+        "Visit the other wards",
+        "In Engine Hall repair for $15, then spend one leverage to raise support from one to three. Next repair Glassworks for $9 and spend one leverage there to raise it to two. The fourth quarter closes shift 47. The coin branch now has $130 and the guarantee has $132."
+      ],
+      [
+        "Canvass twice",
+        "Canvass Physic Row for $14 and then Glassworks for $14. The guarantee branch pays $11 at Glassworks because Eberl is allied. One shift passes each time. Rents offset the fee, so the purse drops by $5 or $2. At shift 50 all three wards hold votes and the crisis clock reads 28."
+      ],
+      [
+        "Read the live register",
+        "At City Council, choose Compare ward support. Confirm a live vote under each of the three ward names. These three votes qualify without a Seal Court lease. After the last canvass, the Sleeper is awake. Return to Election at T28."
+      ]
+    ],
+    "tip": "If your dates drift, follow the live Ward support page. A fault can take a vote off the roll even at three support.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "mine/campaign/borough.c",
+      "mine/campaign/trade.c",
+      "mine/campaign/council.c",
+      "mine/campaign/sleeper.c",
+      "mine/campaign/hours/standing.c"
+    ]
+  },
+  {
+    "id": "route-provost-at-awakening",
+    "title": "Stand for Lord Provost",
+    "deck": "The two mine titles and three votes now qualify, and your saved Seal can go on to the mountain.",
+    "route": "Select > Deed > City Council > Stand for Lord Provost",
+    "pictures": [
+      [
+        "route-election/offer-surety",
+        "The $36 surety reflects the last reports from the pits. The clock is already running."
+      ],
+      [
+        "warden/provisions",
+        "All three Warden offerings are ready because the election keeps the Seal in store."
+      ]
+    ],
+    "blocks": [
+      [
+        "Check the Council",
+        "On the coin branch you hold $120 at shift 50 with no quarters used. The guarantee branch holds $125. In both, the Council sees two mine titles, three live votes and one Seal. Open Stand for Lord Provost and check the charge on the signature card."
+      ],
+      [
+        "Post the surety",
+        "Both pits last filed arrears. On this deed the quote is $18 per missing working pit, so sign for $36. The live wards supply the votes and the mine reports set the bond. The signature takes one quarter and the House keeps its Seal."
+      ],
+      [
+        "Take the chair",
+        "The Moth Queen’s message names you Lord Provost with 28 shifts left. The coin branch now has $84, the guarantee $89. Choose Return and save with Start if you want to branch here. Both books still hold 1 Glass, 1 Coil, 1 Seal and 2 Tonic."
+      ],
+      [
+        "Choose your next road",
+        "Use Read the three paths and inspect Warden for the direct sealing plan. This deed’s road from Saint Orra to Mount Orra is one shift and all three offerings are held. The coin route continues as Warden. The guarantee route branches here to the Bell oath or the gate."
+      ]
+    ],
+    "tip": "If you begin in the field book’s Three votes visit, review the same $36 surety and sign immediately to join this route.",
+    "sources": [
+      "acceptance/undertaking-hours/journeys/play.py",
+      "acceptance/undertaking-hours/journeys/visits.py",
+      "acceptance/undertaking-hours/journeys/README.md",
+      "mine/campaign/sleeper.c",
+      "mine/campaign/borough.c"
+    ]
+  }
+]

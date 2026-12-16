@@ -1,0 +1,102 @@
+|01-title
+a wait:90 |03-resume
+a wait:90 |04-house
+left |05-city-left
+right a |06-exchange-actions
+wait:60 |07-exchange
+down down down down |08-directory-option
+a wait:60 |09-directory
+down down down down down down down |10-directory-scroll
+down down down down down down down |11-directory-bottom
+up a wait:60 |12-well-located
+a wait:60 |13-well-actions
+a wait:60 |14-bell
+a wait:60 |15-bell-terms
+a wait:60 |16-bell-read
+b |17-bell-options
+down a wait:60 |18-route
+right |19-route-terms
+b wait:60 |20-quote-cancel
+b wait:60 |21-bell-return
+b wait:60 |22-well-return
+down a wait:60 |23-stag
+a wait:60 |24-stag-case
+a wait:60 |25-stag-detail
+b wait:60 b wait:60 |26-stag-return
+down down a wait:60 |27-stag-keeper
+b wait:60 |28-stag-keeper-back
+b wait:60 |29-stag-highlight
+down a wait:60 |30-moth
+down down a wait:60 |31-moth-keeper
+b wait:60 up up a wait:60 |32-moth-case
+a wait:60 |33-moth-detail
+b wait:60 b wait:60 b wait:60 up up a wait:60 |34-bell-reopen
+down down a wait:60 |35-bell-keeper
+b wait:60 up up a wait:60 down a wait:60 |36-journey
+right wait:60 |37-terms
+left wait:60 down down a wait:60 |38-journey-fares
+b wait:60 |39-fares-back
+b wait:60 |40-case-return
+down a wait:60 |41-crossing-from-city
+b wait:60 |42-crossing-cancel
+b wait:60 b wait:60 b wait:60 |43-city-return
+b wait:60 |44-region
+left wait:60 |45-region-left
+right wait:60 |46-region-city
+b wait:60 |47-region-back
+start wait:60 |48-city-start
+select wait:60 |49-city-select
+down down down down down a wait:60 |50-directory-from-go
+b wait:60 |51-directory-go-back
+b wait:60 |52-global-go-back
+down down a wait:60 |53-map-controls
+down wait:60 |54-map-controls-page2
+b wait:60 b wait:60 |55-city-from-journal
+select wait:60 |56-core-from-city
+down down down down down a wait:60 up |57-directory-up
+down down down down down down down down down down down down down down a wait:60 |58-station-located
+a wait:60 |59-station-actions
+right wait:60 |60-station-research
+a wait:60 |61-station-research-open
+a wait:60 |62-logistics-ranks
+b wait:60 down a wait:60 |63-logistics-quote
+right wait:60 |64-logistics-terms
+b wait:60 |65-logistics-cancel
+b wait:60 down a wait:60 |66-pit-haulage
+b wait:60 down a wait:60 |67-research-effects
+b wait:60 left wait:60 |68-station-railway
+a wait:60 |69-timetable
+right wait:60 |70-regional-stations
+b wait:60 down down down a wait:60 |71-station-fares
+b wait:60 b wait:60 |72-central-map-return
+b wait:60 |73-central-map-back
+up a wait:60 a wait:60 |74-well-second-entry
+a wait:60 a wait:60 |75-bell-new-entry
+down down a wait:60 |76-crossing-review
+a wait:60 |77-crossing-journey
+a wait:90 |78-dove-arrival
+b wait:60 |79-dove-after-back
+select wait:60 |80-dove-go
+right wait:60 right wait:60 |81-dove-work
+right wait:60 right wait:60 |82-dove-guide
+left wait:60 left wait:60 left wait:60 left wait:60 down down a wait:60 |83-city-from-dove
+a wait:60 a wait:60 a wait:60 |84-case-at-dove
+down a wait:60 |85-crossing-at-dove
+b wait:60 up wait:60 a wait:60 |86-well-returned
+a wait:60 a wait:60 down a wait:60 |87-dove-route-again
+a wait:90 |88-dove-again
+down down down down down |89-dove-more
+down wait:60 |90-dove-end
+a wait:60 |91-dove-details
+b wait:60 b wait:60 select wait:60 down down a wait:60 |92-city-from-dove
+a wait:60 |93-well-remotely
+down a wait:60 |94-remote-casebook
+a wait:60 |95-remote-bell
+b wait:60 down a wait:60 |96-dove-case
+down a wait:60 |97-crossing-at-current-site
+a wait:90 |98-crossing-witness
+a wait:60 |99-case-after-witness
+a wait:60 |100-iron-quote
+down a wait:60 |101-iron-look
+b wait:60 |102-iron-look-back
+b wait:60 |103-iron-cancel

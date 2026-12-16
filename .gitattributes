@@ -67,3 +67,10 @@ acceptance/undertaking-hours/release/START-HERE.html whitespace=-blank-at-eol
 acceptance/undertaking-hours/release/PLAY.html whitespace=-blank-at-eol
 acceptance/undertaking-hours/release/JOURNAL.html whitespace=-blank-at-eol
 acceptance/undertaking-hours/release/JOURNAL-SHA256SUMS -text
+
+# Preserve the original bytes of illustrated guides and saved game fixtures.
+acceptance/undertaking-*/release/*.pdf binary
+acceptance/undertaking-*/release/*.zip binary
+acceptance/undertaking-*/release/*.gbc binary
+acceptance/undertaking-*/release/*.html -text
+acceptance/undertaking-*/**/*.sav binary

@@ -1,10 +1,66 @@
 # Project Ono Sendai product brief
 
+## Build 001
+
+**16 December 2026 · ONO-291 to ONO-316 · JC.** Give each page the space its job requires. This decision supersedes the earlier request for three player settings in Power Menu. Remove the selector from the Journal and all instructions. A save from that release must retain the same House, officers, stock, finances and sound and tutorial choices.
+
+The player can see a full portrait while interviewing someone, a narrow scene while checking a route and a full menu while comparing research or managing a mine. Keep diagrams that show actual machine state. Give long explanations the whole screen. Moving the cursor must never resize the page. Keep the same directions, focus, back paths and shift dial.
+
+Print **Build 001** on the first title screen, including after a visit to the Codex. The same number identifies the cartridge, offline player and guide. Issue a new number for the next separately distributed game build. See the [screen decisions](acceptance/undertaking-edition/design/README.md).
+
+### One set of controls
+
+Use **Select** for Core. Always begin on **Go** with House, Holdings, City, Region, Mine books and Street directory in that order. The same **Staff**, **Work**, **Trade** and **Guide** tabs follow Go in every live location. **Start** opens the Journal. During the opening, read about a job that requires a working lift. Unlock its orders and saving after the repair. Inez, her ledger and the lenders must remain accessible during that first trip.
+
+Use the direction pad to select a square. **A** opens local actions for that square. At a machine the chosen officer or hand, site coordinates, installation, research and mine-wide coal purchase must refer to the correct equipment and holding. Use the same books as Core. From a different location, distinguish what the House can direct from a distance from business that needs a visit. Show a journey before leaving. Never move the party on a lookup.
+
+Left and Right switch named tabs. Up and Down traverse a list, its later pages, or marked words and continuation pages in a reading. Press A to follow an information link. Back restores the same word, selected row, map cell, lens or unsigned order. Hold B for half a second to return to the last live view without accepting an order. A signature must use a fresh press. An offer to remove a working rail line opens on **Keep track**.
+
+### Saint Orra and the first trip
+
+Show the real seeded city plan the first time the player rides into town. Four illustrated tiles mark the Exchange Bank, Cinder Club, Saint’s Well and Central Station. The direction pad selects a destination. B selects Central Station. A opens the selected door. Give a new player a reason to wait for Inez and show the drum payment and remaining till before they sign. The full city reuses those landmarks, with the Exchange at F7 between the Well at E7 and Central Station at G7.
+
+The Well keeps its mask and presents the Bell, Stag and Moth. Each patron links to six existing investigations, progress, motives, evidence, verdicts and rewards. On a journey for evidence, reopen the file at the destination. Keep travel, buying evidence and filing testimony as separate decisions. Central Station serves the rail network, timetable, freight office and related research. Each Logistics rank saves $1 on a direct line with Saint Orra at one end. Keep the port freight bonus distinct from Haulage, which affects carts underground. Show the fare income and likely consequences of a line change before signing.
+
+Demonstrate the rules with [controller-only playtests](acceptance/undertaking-edition/playtests/README.md) and the [release checks](acceptance/undertaking-edition/qualification/README.md). The earlier release notes below describe their own cartridges.
+
+## Power Menu
+
+**16 December 2026 · ONO-252 to ONO-290 · JC.** The menu release serves a player who wants to act, check a consequence and resume exactly where they left off. Select opens Core on its first tab with House, Holdings, City and Region. Place information is free to inspect. Only an explicit travel order moves the party. A chooses the highlighted item. A tap of B goes back. Hold B to leave menus for the most recent live view, including the selected city lot, regional location or live pit. An unsigned order cannot run on exit.
+
+Use Left and Right for named contexts on filled, rounded, animated tabs. Use Up and Down for content and continued reading. Give actions visible buttons. Keep costs and time close to decisions. Group factual readings separately from orders. Remove speculative next steps, duplicate destinations and circular routes. Expose Half, Quarter and Full menu settings. Keep room for a rich scene in Half, a strip of art in Quarter and an image-free workspace in Full. Core and deep explanations can use the full screen.
+
+Explain who acts, what changes, how the amount is calculated and what the player can do. Include worked examples for mine reserves and tunnel prices. Show an information mark before a defined term in explanatory text. The player moves to that word, presses A to learn more and presses B to recover the line and focus. In a running mine, both lenses show elapsed quarters of the field shift. In the books, the dial shows quarters spent on orders. Neither display changes the passage of time.
+
+**Mine feedback amendment.** Use the till for any affordable purchase. A vertical gauge fills upwards to show cash relative to local debt plus one field payroll. The amount turns red below the expense line, orange at the line through $5 above, and yellow from $6 above. If a commitment would put the mine below the line, display the cost, remaining cash, shortfall and consequences. Default to cancellation. A player can knowingly proceed. Standard transfers leave the mine enough for payroll plus the first yellow dollar. Show a brief impact where an attacker hits equipment, a persistent mark where equipment has stopped and a creature portrait with practical advice when the player inspects a creature.
+
+**Intrusions and hands.** Give each kind of intruder a silhouette that reads at both scales. Derive its shapes from original ImageGen studies of the Old Gods and the Keeper. Show enough of the creature in INFO to recognise its masks, roots or armour. Tell the player how it moves, what it attacks and how to respond. Keep the current Sleeper secret.
+
+Paid hands should respond to the actual state of a mine. A worker can call out a sale, worry about pay or shout during an attack. A hand at an intact drill can leave the controls to defend that gallery. The drill loses work while the hand is away. A working turret still protects equipment more effectively. Each rank of Discipline improves the response across the House. Let the player inspect the cost and interruption before choosing a patent.
+
+When a mine works without the player, a paid hand at an intact drill can reduce the severity of one Wilds incident. Show the limit in the Risk sheet. An untrained crew can handle severity 1. Each rank of Discipline adds one to that limit. Keep the risk of an incident separate from how much damage it can do. On the live field, distinguish the sound of a hand responding from the sound of plant taking damage.
+
+A lease or loan review must show how much the House has, what it will pay and the remaining balance. Show the exact shortfall and the route to paid work when the House cannot cover the price. Preview travel time and make clear that neither coach nor train takes a fare from the player.
+
+See the [routes and acceptance examples](acceptance/undertaking-navigation/design/README.md) and the [39 packets](FEATURE_DECOMPOSITION.md#power-menu).
+
 **Stage** • Full campaign under playtest alongside the single-mine release and first-journey study. **Decision owner** • JC.
 
 JC commissioned a fresh cartridge game on 2026-12-10. Moonmoss supplied earlier toolchain and playtest evidence. *Undertaking* is an original economic strategy game for players who enjoy managing a mine by hand and deciding when to let someone else run it. A broke overseer becomes a creditor, a political power and finally a party to the fate of the city. A reticle selects sites and equipment. The miners, freight and defences work autonomously.
 
 ## The House of Hours
+
+**Clock Edition · 16 December 2026.** JC selected the 41 complete recruit portraits as the standard for the older cast. Preserve their faces. Renew the ten large paintings and the seven older cards so the person at interview is the person in the street. Keep the Well's original porcelain mask, unequal sockets, crack and moving green tears. Show each founder at full width in the Hiring Hall. An interview must return to the same sitter without charging a fee.
+
+Keep an unlabelled brass dial in sight whenever a House is active. Fill it clockwise in paid quarters. On the fourth, clear it and advance the number below it. It must show the real shift, including five digits, through the books, maps, illustrated conversations and both pit views. Move the dial to protect the selected place or reticle. A quote must say what it costs in time. Keep dated statements, travel forecasts, deadlines and warning text where the date is part of a decision.
+
+Explain the consequence of the highlighted action. A player must know when **A** inspects, opens a quote, signs or spends time immediately. Let the player compare a staffed mine with the same mine after a recall or patrol. Show money at signature separately from money after the bell. Explain when ore sales can return a deposit. Use plain, short steps in the Guide. Test the return from optional lessons, a missed hire, two paid outcomes and a save before a choice. Use the [Clock Edition evidence](acceptance/undertaking-shift-clock/README.md) for the tested scope. The requested earlier [Player 01 write](acceptance/undertaking-shift-clock/hardware/README.md) is a separate result.
+
+**Your First Shift · 15 December 2026.** JC wants a new player to grow into the campaign. Let a reader aged twelve to fifteen ride to Saint Orra, repair the lift and see where the wages and first sale appear. In each lesson, state the task, the buttons, the expected result and what to do if it differs. Explain any cost or irreversible change before the player commits. Use short instructions and the labels on the screen. A character can give the player a reason to try something. The instructions must still work if the player skips the story.
+
+Keep one House playable from its first deed to the summit. Identify separate practice saves and show where to resume after a detour. Let the Playthrough Atlas carry the full catalogues, solutions and endings. Test the teaching sequence from the beginning with independent readers.
+
+A person kept on the books for years must remain recognisable. Give every hire a complete face. Clothes, headwear, hair and colour can vary with a sitter's identity. Keep the eyes, mouth, nose and jaw together. Judge every likeness on the small screen before accepting the set. Preserve the seven original interviews and the House seal.
 
 **Playtest access.** A tester should be able to open a recorded moment, take control before the next input, try another decision and keep the result as a separate save. Put the starting circumstances, costs and outcomes of two choices side by side. Preserve uninterrupted play from a fresh deed. The [playable journal](FEATURE_DECOMPOSITION.md#the-playable-journal) is an offline testing aid. It gives no new power to a House in the campaign.
 

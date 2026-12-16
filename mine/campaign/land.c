@@ -6,6 +6,7 @@
 #ifdef MINE_HOURS
 #include "hours/leaders.h"
 #include "hours/condition.h"
+#include "menu/cash.h"
 #endif
 
 static void charter(uint8_t y,uint8_t p)
@@ -40,7 +41,7 @@ static void plot(uint8_t n)
     } else {
         row(15,"Select a second station.");
         gold(16,U.overlay ? "A+B   Inspect terrain" : "A+B   See every station");
-        footer("D-pad   Plot    B Cancel");
+        footer("D-pad Plot  A Review  B Cancel");
     }
 }
 
@@ -59,8 +60,18 @@ static void atlas(void)
         num(16,t); add(16,t==1u ? " shift" : " shifts");
     }
     add(16,"    "); money(16,R.cash);
-    if (R.crisis) { add(16,"   T"); num(16,R.clock); }
+    if (R.crisis) {
+#ifdef MINE_HOURS
+        add(16,"  "); num(16,R.clock); add(16," left");
+#else
+        add(16,"   T"); num(16,R.clock);
+#endif
+    }
+#ifdef MINE_HOURS
+    footer("A Actions  B Back  A+B Lens");
+#else
     footer(n<STATIONS ? "A Visit / rail   B Back   Sel House" : "A Visit    B Back    Sel House");
+#endif
 }
 
 static void ride(void)
@@ -78,21 +89,32 @@ static void ride(void)
         hint(10,"a line to another station.");
         option(12,OP_HERE,0,"Enter");
     } else {
+#ifdef MINE_HOURS
+        caption(8,train && train==time ? "Train   " : "Road   ",distance);
+        add(8,distance==1u ? " hex   No fare" : " hexes   No fare");
+#else
         caption(8,"Distance   ",distance); add(8,distance==1u ? " hex   " : " hexes   ");
         add(8,train && train==time ? "Train" : "Road");
+#endif
         caption(9,"Trip   ",time); add(9,time>1u ? " shifts" : " shift");
         add(9,"    Arrive "); num(9,R.turn+time);
         if (R.crisis && R.clock<=time) gold(10,"You will not survive.");
         else if (train && train==time) hint(10,train==1 ? "A through train." : train==2 ? "Change trains once." : "Take the night sleeper.");
+#ifdef MINE_HOURS
+        else hint(10,"Mines can earn and pay wages.");
+#else
         else hint(10,"Every holding keeps working.");
+#endif
         order(12,ACT_TRAVEL,h,"Set out");
     }
     if (n<STATIONS) {
         option(13,OP_PLAN,n,"Plot a line from here");
-        option(14,PG_LINES,n,"Trains & fares");
+        option(14,PG_LINES,n,"Railway network");
         if (n>=PLACES) option(15,PG_SERVICE,n,"The local charter");
     }
+#ifndef MINE_HOURS
     option(16,OP_BACK,0,"Return");
+#endif
     footer("A Choose   B Cancel");
 }
 
@@ -109,13 +131,22 @@ static void mine(void)
 #else
     gold(8,faults[h->fault]);
 #endif
+#ifdef MINE_HOURS
+    if (h->officer) { add(8,"   Steward "); add(8,person(h->officer)); }
+    else add(8,"    No steward");
+#else
     add(8,"    "); add(8,person(h->officer));
+#endif
     option(9,PG_WORKS,id,"Mine works    Pit till "); money(9,mine_sim.cash);
+#ifdef MINE_HOURS
+    option(10,PG_SHIFT,0,"Run shifts and paid jobs");
+#else
     order(10,ACT_WAIT,1,"Run one shift");
-    option(11,OP_ENTER,0,"Take command");
+#endif
+    option(11,OP_ENTER,0,"Enter live mine");
     option(12,PG_UPKEEP,id,"Service & patrols");
 #ifdef MINE_HOURS
-    option(13,PG_CREWS,id,"Hands, rigs and coal");
+    option(13,PG_SUPPLY,id,"Coal orders");
 #else
     option(13,PG_POST,id,"Appoint a steward");
 #endif
@@ -127,7 +158,11 @@ static void mine(void)
 #else
     option(16,OP_DESK,0,"House desk");
 #endif
+#ifdef MINE_HOURS
+    footer("B Mine    Sel Core    Start Journal");
+#else
     footer("B Mine    Sel House    Start Save");
+#endif
 }
 
 static void works(void)
@@ -135,12 +170,17 @@ static void works(void)
     uint8_t id=R.where;
     art(I_RAIL,5,"MINE WORKS");
     status_line(6);
+#ifdef MINE_HOURS
+    gold(6,"House "); money(6,R.cash);
+    add(6,"   Mine "); money(6,mine_sim.cash);
+    row(7,"Unpaid bills "); money(7,mine_sim.debt);
+    option(8,PG_MANUAL,HI_EXPENSE_LINE,"[i] Next bills    "); money(8,pit_expense());
+    option(9,PG_PLANS,id,"Survey and work orders");
+#else
     row(7,"Pit   "); money(7,mine_sim.cash);
     add(7,"   Arrears   "); money(7,mine_sim.debt);
     hint(8,"The crew keep at least $24.");
-#ifdef MINE_HOURS
-    option(9,PG_PLANS,id,"Survey and work orders");
-#elif defined(MINE_TRIAL)
+#ifdef MINE_TRIAL
     if (TRIAL_ON(T_STEWARD) && id<PITS) {
         uint8_t permit=R.trial_permit[id];
         if (permit==PERMIT_DONE) hint(9,"East permit completed");
@@ -158,18 +198,26 @@ static void works(void)
         else review(9,ACT_WARRANT,id,"Survey East permit   $23");
     }
 #endif
+#endif
+#ifdef MINE_HOURS
+    timed_order(10,ACT_WITHDRAW,id,"Send spare cash    "); money(10,pit_transfer(0));
+    timed_order(11,ACT_DEPOSIT,id,"House to mine    $24");
+    timed_order(12,ACT_WITHDRAW,PIT_ALL|id,"Send all to House    "); money(12,mine_sim.cash);
+#else
     timed_order(10,ACT_WITHDRAW,id,"Draw surplus    "); money(10,sim_investment_cash());
     timed_order(11,ACT_DEPOSIT,id,"Send to pit    $24");
-#ifdef MINE_HOURS
-    option(12,PG_CREWS,id,"Crew and fuel");
-#else
     if (campaign_east_drill()) hint(12,"East drill installed");
     else review(12,ACT_LOCAL_BUILD,id,"East gallery    $23");
 #endif
     option(13,PG_UPKEEP,id,"Service & patrols");
     if (!id) option(14,PG_NOTE,0,"Opening agreement");
+#ifdef MINE_HOURS
+    option(15,PG_CREWS,id,"Crew and stations");
+    option(16,PG_MANUAL,HI_REMIT,"[i] Automatic transfers");
+#else
     option(15,PG_SHIFT,0,"Run the works");
-    option(16,OP_ENTER,0,"Take command");
+    option(16,OP_ENTER,0,"Enter live mine");
+#endif
 }
 
 #ifdef MINE_HOURS
@@ -182,17 +230,14 @@ static void care(void)
     if (U.tab) {
         option(7,PG_MANUAL,HI_GRADE,"[i] Holding grade "); num(7,h->rank);
         add(7,"/3");
-        option(8,PG_MANUAL,HI_PATROL,"[i] Patrols left "); num(8,h->patrol);
+        option(8,PG_MANUAL,HI_PATROL,"[i] Patrol checks left "); num(8,h->patrol);
         option(9,PG_MANUAL,HI_CASH,"[i] House cash "); money(9,R.cash);
         option(10,PG_RISK,id,"Compare risks and cover");
         if (h->rank<3u) {
-            option(11,PG_MANUAL,HI_GRADE,"[i] Next grade "); money(11,campaign_cost(id));
-            review(12,ACT_UPGRADE,id,"Review investment");
+            review(12,ACT_UPGRADE,id,"Raise grade "); money(12,campaign_cost(id));
         } else hint(12,"At full grade.");
-        if (!h->patrol) {
-            option(13,PG_MANUAL,HI_PATROL,"[i] Two patrols   $12");
-            review(14,ACT_GUARD,id,"Review patrol order");
-        } else hint(14,"Patrols on duty.");
+        if (!h->patrol) review(14,ACT_GUARD,id,"Hire patrol $12");
+        else hint(14,"Patrol on duty.");
         option(15,PG_SECURITY,id,"Fit permanent works");
         option(16,PG_SHEET,SHEET_SITE+id,"Holding sheet");
         return;
@@ -210,7 +255,7 @@ static void care(void)
             review(11,ACT_RELIEVE,id,"Settle and add $24");
         }
     } else {
-        if (state==HP_BROKEN) option(9,OP_ENTER,station+1u,"Take command to repair");
+        if (state==HP_BROKEN) option(9,OP_ENTER,station+1u,"Go to broken machine");
         else if (state==HP_CUT) option(9,OP_ENTER,station+1u,"Reconnect the rig");
         else if (state==HP_VACANT) option(9,PG_CREWS,id,"Post a hand to a rig");
         else if (state==HP_COLD) option(9,PG_SUPPLY,id,"Replenish the bunker");
@@ -218,9 +263,10 @@ static void care(void)
         else hint(9,"No repairs due.");
         option(10,PG_SHEET,SHEET_SITE+id,"Inspect the holding");
     }
-    option(12,PG_MANUAL,HI_AUTHORITY,"[i] Repair authority ");
+    option(12,PG_MANUAL,HI_AUTHORITY,"[i] Authority ");
     num(12,h->officer ? hours_leader_filed(h->officer-1u,id) : 0);
-    option(13,PG_POST,id,"Steward   "); add(13,person(h->officer));
+    add(12,"   "); add(12,person(h->officer));
+    option(13,PG_POST,id,"Choose a steward");
     option(14,PG_RISK,id,"Risks and protection");
     option(15,PG_SHIFT,0,"Run the works");
     option(16,PG_REPORT,id,"Latest ledger");

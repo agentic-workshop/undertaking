@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-14T19:45:47.381546Z
+updated_at: 2026-12-16T12:38:55.925212Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -8516,4 +8516,2915 @@ features:
   status_source: ship
   status_reviewer: Codex, campaign lead
   lane: hours_edition
+  pillar: undertaking-campaign
+- id: ONO-242
+  title: Keep every hiring portrait whole
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-179
+  blocks: []
+  owner_surface: hours-likenesses
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - mine/campaign/hours/portraits.mjs
+  - mine/campaign/hours/portrait-sitters.mjs
+  - mine/campaign/hours/portraits-assets.mk
+  - mine/campaign/hours/portraits-render.inc
+  - mine/campaign/hours/sitters/
+  - acceptance/undertaking-first-shift/portraits/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-242-keep-every-hiring-portrait-whole.md
+  feature_packet_path: FEATURES/ONO-242-keep-every-hiring-portrait-whole.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-first-shift/portraits/README.md
+  - acceptance/undertaking-first-shift/portraits/visual-review.md
+  - acceptance/undertaking-first-shift/portraits/integrated-report.json
+  - acceptance/undertaking-first-shift/portraits/native-report.json
+  status_updated_at: 2026-12-15T09:04:20.980674Z
+  status_source: feature complete
+  status_reviewer: Codex and independent Sol 6.2 visual reviewer cast-silhouette
+  lane: hours_likenesses
+  pillar: undertaking-campaign
+- id: ONO-243
+  title: Teach the campaign through a first shift
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-241
+  blocks: []
+  owner_surface: hours-guide
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - acceptance/undertaking-first-shift/readers/
+  - acceptance/undertaking-first-shift/lessons/
+  - acceptance/undertaking-first-shift/books/
+  - acceptance/undertaking-first-shift/README.md
+  - README.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-243-teach-the-campaign-through-a-first-shift.md
+  feature_packet_path: FEATURES/ONO-243-teach-the-campaign-through-a-first-shift.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-first-shift/books/README.md
+  - acceptance/undertaking-first-shift/readers/README.md
+  - acceptance/undertaking-first-shift/readers/proofs.json
+  - acceptance/undertaking-first-shift/books/checks/first-shift-check.json
+  - acceptance/undertaking-first-shift/books/checks/gazetteer-check.json
+  - acceptance/undertaking-first-shift/books/checks/manual-usage-check.json
+  - acceptance/undertaking-first-shift/lessons/whole-route/README.md
+  - acceptance/undertaking-first-shift/lessons/field-checks/README.md
+  - acceptance/undertaking-first-shift/lessons/early-widow/README.md
+  status_updated_at: 2026-12-15T09:56:53.980694Z
+  status_source: feature complete
+  status_reviewer: Codex with independent Sol 6.2 handheld and keyboard readers
+  lane: hours_guide
+  pillar: undertaking-campaign
+- id: ONO-244
+  title: Qualify the illustrated playtest
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-242
+  - ONO-241
+  blocks: []
+  owner_surface: hours-reissue
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - acceptance/undertaking-first-shift/playtest/
+  - acceptance/undertaking-first-shift/release/
+  - mine/campaign/hours/portraits.c
+  - mine/campaign/hours/portraits_reach.c
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-244-qualify-the-illustrated-playtest.md
+  feature_packet_path: FEATURES/ONO-244-qualify-the-illustrated-playtest.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-first-shift/playtest/README.md
+  - acceptance/undertaking-first-shift/playtest/qualification.json
+  - acceptance/undertaking-first-shift/playtest/release-pair.json
+  - acceptance/undertaking-first-shift/release/README.md
+  - acceptance/undertaking-first-shift/release/bundle.json
+  - acceptance/undertaking-first-shift/playtest/offline/verified-start.json
+  - acceptance/undertaking-first-shift/playtest/offline/verified-controls.json
+  - acceptance/undertaking-first-shift/playtest/offline/verified-examples.json
+  - acceptance/undertaking-first-shift/lessons/browser.json
+  status_updated_at: 2026-12-15T09:56:54.644550Z
+  status_source: feature complete
+  status_reviewer: Codex, cartridge, two-core replay and offline delivery verification
+  lane: hours_reissue
+  pillar: undertaking-campaign
+- id: ONO-245
+  title: Start Player 01 on a clean House of Hours cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-241
+  blocks: []
+  owner_surface: hours-hardware
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - acceptance/undertaking-first-shift/hardware/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-245-start-player-01-on-a-clean-house-of-hours-cartridge.md
+  feature_packet_path: FEATURES/ONO-245-start-player-01-on-a-clean-house-of-hours-cartridge.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-first-shift/hardware/player-01.json
+  - acceptance/undertaking-first-shift/hardware/README.md
+  status_updated_at: 2026-12-15T05:36:53.715061Z
+  status_source: feature complete
+  status_reviewer: Codex · original ModRetro receipt and Cart Clinic dialog
+  lane: hours_hardware
+  pillar: undertaking-campaign
+- id: ONO-246
+  title: Carry the shift dial through the House
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-244
+  blocks: []
+  owner_surface: hours-dial
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/letterpress.h
+  - acceptance/undertaking-shift-clock/dial/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-246-carry-the-shift-dial-through-the-house.md
+  feature_packet_path: FEATURES/ONO-246-carry-the-shift-dial-through-the-house.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/dial/README.md
+  - acceptance/undertaking-shift-clock/dial/archive.json
+  - acceptance/undertaking-shift-clock/dial/drum/report.json
+  - acceptance/undertaking-shift-clock/dial/sequence/report.json
+  - acceptance/undertaking-shift-clock/dial/layout/host.tsv
+  - acceptance/undertaking-shift-clock/dial/pit/sky.json
+  - acceptance/undertaking-shift-clock/controls/sound/README.md
+  status_updated_at: 2026-12-15T15:47:24.744073Z
+  status_source: ship
+  status_reviewer: Codex · Clock rendering and control review
+  lane: hours_dial
+  pillar: undertaking-campaign
+- id: ONO-247
+  title: Repaint the founding cast and the well
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-242
+  blocks: []
+  owner_surface: hours-founders
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - mine/campaign/art/
+  - mine/house/art/
+  - mine/campaign/hours/portraits.mjs
+  - mine/campaign/hours/portrait-founders.mjs
+  - mine/campaign/hours/portraits-assets.mk
+  - acceptance/undertaking-shift-clock/art/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-247-repaint-the-founding-cast-and-the-well.md
+  feature_packet_path: FEATURES/ONO-247-repaint-the-founding-cast-and-the-well.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/art/README.md
+  - acceptance/undertaking-shift-clock/art/well/validation.json
+  - acceptance/undertaking-shift-clock/art/appearances/report.json
+  - acceptance/undertaking-shift-clock/art/gallery/report.json
+  - acceptance/undertaking-shift-clock/art/cards/rom-report.json
+  - acceptance/undertaking-shift-clock/art/motion/proof.json
+  status_updated_at: 2026-12-15T15:47:26.408341Z
+  status_source: ship
+  status_reviewer: Codex · Cartridge portrait and animation review with independent Astra visual review
+  lane: hours_founders
+  pillar: undertaking-campaign
+- id: ONO-248
+  title: Make actions and consequences easier to read
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-244
+  blocks: []
+  owner_surface: hours-interaction
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - mine/campaign/
+  - mine/src/ui.c
+  - acceptance/undertaking-shift-clock/controls/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-248-make-actions-and-consequences-easier-to-read.md
+  feature_packet_path: FEATURES/ONO-248-make-actions-and-consequences-easier-to-read.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/controls/README.md
+  - acceptance/undertaking-shift-clock/controls/decisions/README.md
+  - acceptance/undertaking-shift-clock/controls/field/README.md
+  - acceptance/undertaking-shift-clock/controls/footer/README.md
+  - acceptance/undertaking-shift-clock/controls/favour/README.md
+  - acceptance/undertaking-shift-clock/controls/refusals/README.md
+  - acceptance/undertaking-shift-clock/controls/surveys/host.txt
+  - acceptance/undertaking-shift-clock/playtest/journals/observed.json
+  status_updated_at: 2026-12-15T15:47:27.978089Z
+  status_source: ship
+  status_reviewer: Codex · Controller review with independent Astra review of player choices
+  lane: hours_interaction
+  pillar: undertaking-campaign
+- id: ONO-249
+  title: Explain the cash that changes at the bell
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-244
+  blocks: []
+  owner_surface: hours-accounts
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - mine/campaign/exchange.c
+  - mine/campaign/letters.c
+  - mine/campaign/hours/
+  - mine/campaign/land.c
+  - mine/campaign/finance.c
+  - mine/campaign/desk.c
+  - acceptance/undertaking-shift-clock/accounts/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-249-explain-the-cash-that-changes-at-the-bell.md
+  feature_packet_path: FEATURES/ONO-249-explain-the-cash-that-changes-at-the-bell.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/accounts/README.md
+  - acceptance/undertaking-shift-clock/accounts/observed.json
+  - acceptance/undertaking-shift-clock/playtest/first-shift/paid-work/README.md
+  - acceptance/undertaking-shift-clock/playtest/first-shift/paid-work/observed.json
+  - acceptance/undertaking-shift-clock/playtest/lessons/baths-return/observed.json
+  status_updated_at: 2026-12-15T15:47:29.539258Z
+  status_source: ship
+  status_reviewer: Codex · Accounting and contingency route review
+  lane: hours_accounts
+  pillar: undertaking-campaign
+- id: ONO-250
+  title: Verify and deliver the clock edition
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-246
+  - ONO-247
+  - ONO-248
+  - ONO-249
+  blocks: []
+  owner_surface: hours-clock_release
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - acceptance/undertaking-shift-clock/playtest/
+  - acceptance/undertaking-shift-clock/release/
+  - acceptance/undertaking-shift-clock/README.md
+  - acceptance/undertaking-shift-clock/design/
+  - README.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-250-verify-and-deliver-the-clock-edition.md
+  feature_packet_path: FEATURES/ONO-250-verify-and-deliver-the-clock-edition.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/README.md
+  - acceptance/undertaking-shift-clock/design/README.md
+  - acceptance/undertaking-shift-clock/REPRODUCE.md
+  - acceptance/undertaking-shift-clock/playtest/README.md
+  - acceptance/undertaking-shift-clock/playtest/native/summary.json
+  - acceptance/undertaking-shift-clock/playtest/binding/REPLAY.json
+  - acceptance/undertaking-shift-clock/books/README.md
+  - acceptance/undertaking-shift-clock/release/README.md
+  - acceptance/undertaking-shift-clock/release/verification.json
+  - acceptance/undertaking-shift-clock/release/build-proof.json
+  - acceptance/undertaking-shift-clock/release/SHA256SUMS
+  status_updated_at: 2026-12-15T15:47:31.090464Z
+  status_source: ship
+  status_reviewer: Codex · Clock Edition release review with two Astra reviewers and six independent Sol Guide reads
+  lane: hours_clock_release
+  pillar: undertaking-campaign
+- id: ONO-251
+  title: Reflash the illustrated roster on Player 01
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-244
+  blocks: []
+  owner_surface: hours-portrait_flash
+  read_scope:
+  - mine/campaign/
+  - mine/house/
+  - mine/src/
+  - acceptance/undertaking-first-shift/
+  - acceptance/undertaking-hours/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURES/
+  write_scope:
+  - acceptance/undertaking-shift-clock/hardware/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-251-reflash-the-illustrated-roster-on-player-01.md
+  feature_packet_path: FEATURES/ONO-251-reflash-the-illustrated-roster-on-player-01.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-shift-clock/hardware/README.md
+  - acceptance/undertaking-shift-clock/hardware/player-01.json
+  status_updated_at: 2026-12-15T12:51:44.542986Z
+  status_source: ship
+  status_reviewer: Codex, reviewed vendor operation and SHA-256
+  lane: hours_portrait_flash
+  pillar: undertaking-campaign
+- id: ONO-252
+  title: Trace four controller journeys before changing menus
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-250
+  blocks: []
+  owner_surface: hours-nav-journeys
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/before/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-252-trace-four-controller-journeys-before-changing-menus.md
+  feature_packet_path: FEATURES/ONO-252-trace-four-controller-journeys-before-changing-menus.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/before/README.md
+  - acceptance/undertaking-navigation/before/mine/report.md
+  - acceptance/undertaking-navigation/before/house/report.md
+  - acceptance/undertaking-navigation/before/trade/report.md
+  - acceptance/undertaking-navigation/before/civic/report.md
+  status_updated_at: 2026-12-16T07:54:59.902753Z
+  status_source: ship
+  status_reviewer: Codex, Clock Edition mine, House, trade and civic journey records
+  lane: hours_nav_journeys
+  pillar: undertaking-campaign
+- id: ONO-253
+  title: Set one controller contract for all campaign menus
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-252
+  blocks: []
+  owner_surface: hours-nav-contract
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-navigation/design/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-253-set-one-controller-contract-for-all-campaign-menus.md
+  feature_packet_path: FEATURES/ONO-253-set-one-controller-contract-for-all-campaign-menus.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/design/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:41.805063Z
+  status_source: ship
+  status_reviewer: Codex, integrated controller contract on 49d1a0f7
+  lane: hours_nav_contract
+  pillar: undertaking-campaign
+- id: ONO-254
+  title: Show elapsed quarters in both live mine lenses
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-dial
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/hud.c
+  - mine/campaign/letters.c
+  - mine/campaign/hours/shift_dial.c
+  - mine/campaign/hours/shift_dial.h
+  - mine/campaign/hours/dial.mjs
+  - acceptance/undertaking-navigation/clock/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-254-show-elapsed-quarters-in-both-live-mine-lenses.md
+  feature_packet_path: FEATURES/ONO-254-show-elapsed-quarters-in-both-live-mine-lenses.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/clock/report-final.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/clock/README.md
+  status_updated_at: 2026-12-16T07:45:43.608541Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_dial
+  pillar: undertaking-campaign
+- id: ONO-255
+  title: Budget the menu overlay and preserve journal compatibility
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-memory
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/album.h
+  - mine/campaign/hours/build.mk
+  - mine/campaign/menu/layout.h
+  - mine/campaign/journal.c
+  - acceptance/undertaking-navigation/memory/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-255-budget-the-menu-overlay-and-preserve-journal-compatibility.md
+  feature_packet_path: FEATURES/ONO-255-budget-the-menu-overlay-and-preserve-journal-compatibility.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/journal/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:45.422062Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_memory
+  pillar: undertaking-campaign
+- id: ONO-256
+  title: Reach House Holdings City and Region from Core
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-255
+  blocks: []
+  owner_surface: hours-nav-core
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/cabinet.c
+  - mine/campaign/hours/cabinet.h
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/menu/core.c
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-256-reach-house-holdings-city-and-region-from-core.md
+  feature_packet_path: FEATURES/ONO-256-reach-house-holdings-city-and-region-from-core.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/player/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/player/core-go.png
+  status_updated_at: 2026-12-16T07:45:47.253387Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_core
+  pillar: undertaking-campaign
+- id: ONO-257
+  title: Return one step or hold B for the last live view
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-255
+  blocks: []
+  owner_surface: hours-nav-trail
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/navigation.c
+  - mine/campaign/menu/trail.c
+  - mine/campaign/menu/trail.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-257-return-one-step-or-hold-b-for-the-last-live-view.md
+  feature_packet_path: FEATURES/ONO-257-return-one-step-or-hold-b-for-the-last-live-view.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/detours/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:49.122258Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_trail
+  pillar: undertaking-campaign
+- id: ONO-258
+  title: Connect the paused and working pit to the same menu
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-257
+  blocks: []
+  owner_surface: hours-nav-field
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/ui.c
+  - mine/campaign/hours/field.c
+  - mine/campaign/hours/field.h
+  - mine/campaign/campaign.c
+  - mine/campaign/menu/field.c
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-258-connect-the-paused-and-working-pit-to-the-same-menu.md
+  feature_packet_path: FEATURES/ONO-258-connect-the-paused-and-working-pit-to-the-same-menu.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/field/input/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/field/early-core.py
+  status_updated_at: 2026-12-16T07:45:50.916395Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_field
+  pillar: undertaking-campaign
+- id: ONO-259
+  title: Draw readable buttons with a steady focus and scrollbar
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-255
+  blocks: []
+  owner_surface: hours-nav-frames
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/display.c
+  - mine/campaign/menu/paint.c
+  - mine/campaign/menu/paint.h
+  - mine/campaign/menu/icons.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-259-draw-readable-buttons-with-a-steady-focus-and-scrollbar.md
+  feature_packet_path: FEATURES/ONO-259-draw-readable-buttons-with-a-steady-focus-and-scrollbar.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/pictures/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:52.695882Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_frames
+  pillar: undertaking-campaign
+- id: ONO-260
+  title: Frame menus in half quarter and full layouts
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-259
+  blocks: []
+  owner_surface: hours-nav-profiles
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/frame.c
+  - mine/campaign/menu/frame.h
+  - mine/campaign/menu/settings.c
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-260-frame-menus-in-half-quarter-and-full-layouts.md
+  feature_packet_path: FEATURES/ONO-260-frame-menus-in-half-quarter-and-full-layouts.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/design/banners/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:54.491719Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_profiles
+  pillar: undertaking-campaign
+- id: ONO-261
+  title: Animate filled curved tabs on context changes
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-259
+  blocks: []
+  owner_surface: hours-nav-tabs
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/tabs.c
+  - mine/campaign/menu/tabs.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-261-animate-filled-curved-tabs-on-context-changes.md
+  feature_packet_path: FEATURES/ONO-261-animate-filled-curved-tabs-on-context-changes.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/responsiveness/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:56.304882Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_tabs
+  pillar: undertaking-campaign
+- id: ONO-262
+  title: Separate actions from information on shared sheets
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-260
+  - ONO-261
+  blocks: []
+  owner_surface: hours-nav-orders
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/scroll.c
+  - mine/campaign/menu/orders.c
+  - mine/campaign/menu/orders.h
+  - mine/campaign/type.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-262-separate-actions-from-information-on-shared-sheets.md
+  feature_packet_path: FEATURES/ONO-262-separate-actions-from-information-on-shared-sheets.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/routes/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/audit/responsiveness/README.md
+  status_updated_at: 2026-12-16T07:45:58.109739Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_orders
+  pillar: undertaking-campaign
+- id: ONO-263
+  title: Read paragraphs and follow inline definitions with the reticle
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-255
+  - ONO-257
+  blocks: []
+  owner_surface: hours-nav-reader
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/reader*
+  - mine/campaign/menu/terms*
+  - mine/campaign/hours/glossary_print.h
+  - mine/campaign/hours/glossary.h
+  - mine/campaign/hours/glossary_index.inc
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-263-read-paragraphs-and-follow-inline-definitions-with-the-reticle.md
+  feature_packet_path: FEATURES/ONO-263-read-paragraphs-and-follow-inline-definitions-with-the-reticle.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/reader/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:45:59.940748Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_reader
+  pillar: undertaking-campaign
+- id: ONO-264
+  title: Explain mine prices transfers and accounts with worked sums
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-field_words
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/entries/estate*
+  - mine/campaign/hours/glossary_estate.c
+  - acceptance/undertaking-navigation/writing/estate*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-264-explain-mine-prices-transfers-and-accounts-with-worked-sums.md
+  feature_packet_path: FEATURES/ONO-264-explain-mine-prices-transfers-and-accounts-with-worked-sums.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/writing/estate.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/cash/status.json
+  status_updated_at: 2026-12-16T07:46:01.746475Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_field_words
+  pillar: undertaking-campaign
+- id: ONO-265
+  title: Teach staff risks trade and time in plain language
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-people_words
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/entries/civic*
+  - mine/campaign/hours/glossary.c
+  - acceptance/undertaking-navigation/writing/civic*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-265-teach-staff-risks-trade-and-time-in-plain-language.md
+  feature_packet_path: FEATURES/ONO-265-teach-staff-risks-trade-and-time-in-plain-language.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/writing/civic.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/writing/plain.md
+  status_updated_at: 2026-12-16T07:46:03.543313Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_people_words
+  pillar: undertaking-campaign
+- id: ONO-266
+  title: Explain studies skills goods and equipment by effect
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-study_words
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/entries/study*
+  - mine/campaign/hours/glossary_studies.c
+  - mine/campaign/hours/talents.c
+  - mine/campaign/hours/relics.c
+  - acceptance/undertaking-navigation/writing/study*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-266-explain-studies-skills-goods-and-equipment-by-effect.md
+  feature_packet_path: FEATURES/ONO-266-explain-studies-skills-goods-and-equipment-by-effect.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/writing/study.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/research/lesson.json
+  status_updated_at: 2026-12-16T07:46:05.347975Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_study_words
+  pillar: undertaking-campaign
+- id: ONO-267
+  title: Carry the reading controls through the illustrated Codex
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-263
+  blocks: []
+  owner_surface: hours-nav-library
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/reader/
+  - mine/campaign/codex/
+  - mine/campaign/hours/codex.mjs
+  - mine/campaign/menu/library*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-267-carry-the-reading-controls-through-the-illustrated-codex.md
+  feature_packet_path: FEATURES/ONO-267-carry-the-reading-controls-through-the-illustrated-codex.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/writing/library.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/writing/lessons.md
+  status_updated_at: 2026-12-16T07:46:07.494716Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_library
+  pillar: undertaking-campaign
+- id: ONO-268
+  title: Clarify Mine Works and give each mine action one route
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-works
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/land.c
+  - mine/campaign/hours/roster_pit.c
+  - mine/campaign/hours/plans.c
+  - mine/campaign/hours/crews.c
+  - mine/campaign/hours/fuel.c
+  - mine/campaign/hours/statement*
+  - acceptance/undertaking-navigation/writing/works*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-268-clarify-mine-works-and-give-each-mine-action-one-route.md
+  feature_packet_path: FEATURES/ONO-268-clarify-mine-works-and-give-each-mine-action-one-route.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/cash/status.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:46:09.359130Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_works
+  pillar: undertaking-campaign
+- id: ONO-269
+  title: Distinguish staff qualifications from hiring and posting
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-appointments
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/roster.c
+  - mine/campaign/hours/careers.c
+  - mine/campaign/hours/profiles.c
+  - mine/campaign/hours/leaders.c
+  - mine/campaign/hours/security.c
+  - mine/campaign/hours/sheets.c
+  - acceptance/undertaking-navigation/writing/people*
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-269-distinguish-staff-qualifications-from-hiring-and-posting.md
+  feature_packet_path: FEATURES/ONO-269-distinguish-staff-qualifications-from-hiring-and-posting.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/after/house/report.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/after/final/house-working-posts.png
+  - acceptance/undertaking-navigation/after/final/house-authority.png
+  status_updated_at: 2026-12-16T07:46:11.196300Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_appointments
+  pillar: undertaking-campaign
+- id: ONO-270
+  title: Clarify civic trade and travel decisions
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-commerce
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/borough.c
+  - mine/campaign/conclusion.c
+  - mine/campaign/itinerary.c
+  - mine/campaign/waybill.c
+  - mine/campaign/exchange.c
+  - mine/campaign/hours/market.c
+  - mine/campaign/hours/appeals.c
+  - acceptance/undertaking-navigation/writing/town*
+  - mine/campaign/hours/finance.inc
+  - mine/campaign/land.c
+  - mine/campaign/hours/scroll.c
+  - acceptance/undertaking-navigation/cash/lease.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-270-clarify-civic-trade-and-travel-decisions.md
+  feature_packet_path: FEATURES/ONO-270-clarify-civic-trade-and-travel-decisions.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/after/house/revisit/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/cash/loans.json
+  - acceptance/undertaking-navigation/after/trade/bell/README.md
+  - acceptance/undertaking-navigation/after/final/trade-quay-result.png
+  status_updated_at: 2026-12-16T07:46:13.050537Z
+  status_source: ship
+  status_reviewer: Codex, native lease, lending, travel and commerce review on 49d1a0f7
+  lane: hours_nav_commerce
+  pillar: undertaking-campaign
+- id: ONO-271
+  title: Audit navigation reachability and explanatory copy
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-256
+  - ONO-258
+  - ONO-262
+  - ONO-263
+  - ONO-264
+  - ONO-265
+  - ONO-266
+  - ONO-267
+  - ONO-268
+  - ONO-269
+  - ONO-270
+  blocks: []
+  owner_surface: hours-nav-coverage
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/audit/
+  - mine/campaign/menu/coverage*
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-271-audit-navigation-reachability-and-explanatory-copy.md
+  feature_packet_path: FEATURES/ONO-271-audit-navigation-reachability-and-explanatory-copy.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/audit/routes/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/release/verification.json
+  status_updated_at: 2026-12-16T07:46:14.891180Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_coverage
+  pillar: undertaking-campaign
+- id: ONO-272
+  title: Repeat the four journeys on the menu release
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-254
+  - ONO-271
+  blocks: []
+  owner_surface: hours-nav-retest
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/after/
+  - acceptance/undertaking-navigation/after/house/revisit/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-272-repeat-the-four-journeys-on-the-menu-release.md
+  feature_packet_path: FEATURES/ONO-272-repeat-the-four-journeys-on-the-menu-release.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/after/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/before/README.md
+  - acceptance/undertaking-navigation/after/house/revisit/fixed/direct/report.json
+  status_updated_at: 2026-12-16T07:48:13.231128Z
+  status_source: ship
+  status_reviewer: Codex, four pad journeys and the Red Abbey follow-up on 49d1a0f7
+  lane: hours_nav_retest
+  pillar: undertaking-campaign
+- id: ONO-273
+  title: Qualify the menu cartridge and matching offline player
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-272
+  - ONO-279
+  - ONO-289
+  blocks: []
+  owner_surface: hours-nav-release
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/release/
+  - acceptance/undertaking-navigation/player/
+  - acceptance/undertaking-navigation/README.md
+  - acceptance/undertaking-navigation/verify*
+  - README.md
+  - acceptance/undertaking-navigation/qualification/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-273-qualify-the-menu-cartridge-and-matching-offline-player.md
+  feature_packet_path: FEATURES/ONO-273-qualify-the-menu-cartridge-and-matching-offline-player.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/release/bundle.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/release/build-proof.json
+  - acceptance/undertaking-navigation/release/kit-qa.json
+  - acceptance/undertaking-navigation/release/Undertaking-Power-Menu.json
+  - acceptance/undertaking-navigation/release/verification.json
+  - acceptance/undertaking-navigation/release/README.md
+  - acceptance/undertaking-navigation/README.md
+  - acceptance/undertaking-navigation/player/guide-qa.json
+  - acceptance/undertaking-navigation/release/kit-imports.json
+  status_updated_at: 2026-12-16T07:53:24.361681Z
+  status_source: ship
+  status_reviewer: Codex, independent source rebuild, offline player, extracted kit and illustrated guide review on 49d1a0f7
+  lane: hours_nav_release
+  pillar: undertaking-campaign
+- id: ONO-274
+  title: Tie the mine expense line to its actual crew and debt
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-cash
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/sim.c
+  - mine/src/sim.h
+  - mine/campaign/hours/shift.inc
+  - mine/campaign/hours/plans.c
+  - mine/campaign/estates.c
+  - mine/campaign/menu/cash*
+  - acceptance/undertaking-navigation/cash/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-274-tie-the-mine-expense-line-to-its-actual-crew-and-debt.md
+  feature_packet_path: FEATURES/ONO-274-tie-the-mine-expense-line-to-its-actual-crew-and-debt.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/cash/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  status_updated_at: 2026-12-16T07:48:15.142063Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_cash
+  pillar: undertaking-campaign
+- id: ONO-275
+  title: Show cash and the expense mark at the edge of the mine
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-254
+  - ONO-274
+  blocks: []
+  owner_surface: hours-nav-meter
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/hud.c
+  - mine/src/hud.h
+  - mine/campaign/menu/meter*
+  - mine/src/hal.c
+  - acceptance/undertaking-navigation/meter/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-275-show-cash-and-the-expense-mark-at-the-edge-of-the-mine.md
+  feature_packet_path: FEATURES/ONO-275-show-cash-and-the-expense-mark-at-the-edge-of-the-mine.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/meter/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/qualification/Pit-Feedback.png
+  status_updated_at: 2026-12-16T07:48:16.995584Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_meter
+  pillar: undertaking-campaign
+- id: ONO-276
+  title: Warn before spending into payroll or emptying the mine
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-274
+  - ONO-257
+  blocks: []
+  owner_surface: hours-nav-consent
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/ui.c
+  - mine/src/ui.h
+  - mine/campaign/hours/signing.c
+  - mine/campaign/menu/warning*
+  - mine/campaign/hours/closing.c
+  - acceptance/undertaking-navigation/warnings/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-276-warn-before-spending-into-payroll-or-emptying-the-mine.md
+  feature_packet_path: FEATURES/ONO-276-warn-before-spending-into-payroll-or-emptying-the-mine.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/warnings/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/cash/flows.py
+  - acceptance/undertaking-navigation/cash/crew_guard.py
+  status_updated_at: 2026-12-16T07:48:18.879541Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_consent
+  pillar: undertaking-campaign
+- id: ONO-277
+  title: Animate equipment hits and mark stopped plant in both lenses
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-plant
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/machinery.c
+  - mine/campaign/hours/machinery.h
+  - mine/campaign/hours/machines.mjs
+  - mine/src/sim_combat.c
+  - mine/campaign/menu/plant*
+  - mine/src/render.c
+  - mine/src/zoom_render.c
+  - acceptance/undertaking-navigation/plant/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-277-animate-equipment-hits-and-mark-stopped-plant-in-both-lenses.md
+  feature_packet_path: FEATURES/ONO-277-animate-equipment-hits-and-mark-stopped-plant-in-both-lenses.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/plant/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/qualification/Creature-and-Equipment.png
+  status_updated_at: 2026-12-16T07:48:20.728659Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_plant
+  pillar: undertaking-campaign
+- id: ONO-278
+  title: Inspect living creatures from the field reticle
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-creatures
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/bestiary*
+  - mine/campaign/menu/entries/creatures.json
+  - mine/campaign/hours/field.c
+  - mine/src/ui.c
+  - acceptance/undertaking-navigation/creatures/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-278-inspect-living-creatures-from-the-field-reticle.md
+  feature_packet_path: FEATURES/ONO-278-inspect-living-creatures-from-the-field-reticle.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/field/input/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/creatures/lcd.json
+  status_updated_at: 2026-12-16T07:48:22.583200Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_creatures
+  pillar: undertaking-campaign
+- id: ONO-279
+  title: Exercise risk warnings creature cards and offline signals together
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-275
+  - ONO-276
+  - ONO-277
+  - ONO-278
+  - ONO-271
+  blocks: []
+  owner_surface: hours-nav-field_proof
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/field/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-279-exercise-risk-warnings-creature-cards-and-offline-signals-together.md
+  feature_packet_path: FEATURES/ONO-279-exercise-risk-warnings-creature-cards-and-offline-signals-together.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/combined/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/combined/replay.py
+  status_updated_at: 2026-12-16T07:48:24.463878Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_field_proof
+  pillar: undertaking-campaign
+- id: ONO-280
+  title: Explore creature concepts from the Old Gods and the Well
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-278
+  blocks: []
+  owner_surface: hours-nav-concept
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/otherworld/concepts/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-280-explore-creature-concepts-from-the-old-gods-and-the-well.md
+  feature_packet_path: FEATURES/ONO-280-explore-creature-concepts-from-the-old-gods-and-the-well.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/otherworld/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/otherworld/concepts/Reliquary.png
+  - acceptance/undertaking-navigation/otherworld/concepts/Chasm.png
+  status_updated_at: 2026-12-16T07:48:26.341205Z
+  status_source: ship
+  status_reviewer: Codex, ImageGen study and native art review on 49d1a0f7
+  lane: hours_nav_concept
+  pillar: undertaking-campaign
+- id: ONO-281
+  title: Cut the bestiary into native portrait tiles
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-280
+  blocks: []
+  owner_surface: hours-nav-reliquary
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/bestiary.mjs
+  - mine/campaign/menu/bestiary/
+  - mine/campaign/menu/entries/creatures.json
+  - acceptance/undertaking-navigation/otherworld/plates/
+  - acceptance/undertaking-navigation/creatures/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-281-cut-the-bestiary-into-native-portrait-tiles.md
+  feature_packet_path: FEATURES/ONO-281-cut-the-bestiary-into-native-portrait-tiles.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/creatures/art-check.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/creatures/lcd.json
+  - acceptance/undertaking-navigation/otherworld/plates/proof.png
+  status_updated_at: 2026-12-16T07:48:28.202488Z
+  status_source: ship
+  status_reviewer: Codex, cartridge portrait review on 49d1a0f7
+  lane: hours_nav_reliquary
+  pillar: undertaking-campaign
+- id: ONO-282
+  title: Rebuild moving creatures at both mine scales
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-280
+  blocks: []
+  owner_surface: hours-nav-silhouettes
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/mine/actors.mjs
+  - mine/campaign/hours/actors.mjs
+  - mine/campaign/mine/export.mjs
+  - mine/campaign/hours/giants.c
+  - mine/campaign/mine/critters*
+  - acceptance/undertaking-navigation/otherworld/actors/
+  - mine/campaign/actors.c
+  - mine/campaign/hours/machines-assets.mk
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-282-rebuild-moving-creatures-at-both-mine-scales.md
+  feature_packet_path: FEATURES/ONO-282-rebuild-moving-creatures-at-both-mine-scales.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/otherworld/actors/actors.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/otherworld/actors/README.md
+  status_updated_at: 2026-12-16T07:48:30.053972Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_silhouettes
+  pillar: undertaking-campaign
+- id: ONO-283
+  title: Give intrusions visible scale and individual character
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-281
+  - ONO-282
+  blocks: []
+  owner_surface: hours-nav-scale
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/beasts.c
+  - mine/campaign/hours/beasts.h
+  - mine/campaign/hours/glossary_studies.c
+  - mine/campaign/hours/field.c
+  - mine/campaign/menu/variants*
+  - acceptance/undertaking-navigation/otherworld/scale/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-283-give-intrusions-visible-scale-and-individual-character.md
+  feature_packet_path: FEATURES/ONO-283-give-intrusions-visible-scale-and-individual-character.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/creatures/lcd.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/creatures/README.md
+  status_updated_at: 2026-12-16T07:48:31.903428Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_scale
+  pillar: undertaking-campaign
+- id: ONO-284
+  title: Write and fit the voices of assigned mine hands
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-253
+  blocks: []
+  owner_surface: hours-nav-barks
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/menu/hands*
+  - mine/campaign/menu/speech*
+  - acceptance/undertaking-navigation/voices/
+  - mine/campaign/menu/voices*
+  - mine/campaign/hours/crews.c
+  - mine/campaign/hours/workers.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-284-write-and-fit-the-voices-of-assigned-mine-hands.md
+  feature_packet_path: FEATURES/ONO-284-write-and-fit-the-voices-of-assigned-mine-hands.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/voices/lines/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/voices/lines/calm-shift.json
+  status_updated_at: 2026-12-16T07:48:33.875405Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_barks
+  pillar: undertaking-campaign
+- id: ONO-285
+  title: Show anchored speech bubbles in working mines
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-284
+  blocks: []
+  owner_surface: hours-nav-speech
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/render.c
+  - mine/src/zoom_render.c
+  - mine/campaign/menu/speech*
+  - mine/campaign/menu/voices*
+  - mine/campaign/menu/chatter*
+  - mine/campaign/menu/build.mk
+  - acceptance/undertaking-navigation/voices/
+  - mine/src/game.c
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-285-show-anchored-speech-bubbles-in-working-mines.md
+  feature_packet_path: FEATURES/ONO-285-show-anchored-speech-bubbles-in-working-mines.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/voices/render/results.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/voices/render/README.md
+  - acceptance/undertaking-navigation/audit/raster/objects.md
+  status_updated_at: 2026-12-16T07:48:35.765369Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_speech
+  pillar: undertaking-campaign
+- id: ONO-286
+  title: Make posted hands defend their gallery automatically
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-274
+  - ONO-277
+  blocks: []
+  owner_surface: hours-nav-response
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/src/sim_combat.c
+  - mine/src/sim.c
+  - mine/campaign/hours/watchmen*
+  - mine/campaign/hours/response*
+  - acceptance/undertaking-navigation/response/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-286-make-posted-hands-defend-their-gallery-automatically.md
+  feature_packet_path: FEATURES/ONO-286-make-posted-hands-defend-their-gallery-automatically.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/response/simulation/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/integration/comparison.md
+  - acceptance/undertaking-navigation/response/simulation/response.c
+  status_updated_at: 2026-12-16T07:48:37.641413Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_response
+  pillar: undertaking-campaign
+- id: ONO-287
+  title: Teach hands to defend through House research
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-286
+  blocks: []
+  owner_surface: hours-nav-training
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/science.c
+  - mine/campaign/hours/engineering.c
+  - mine/campaign/hours/roster_pit.c
+  - mine/campaign/menu/entries/study.json
+  - mine/campaign/menu/entries/civic.json
+  - mine/campaign/hours/research.c
+  - mine/campaign/hours/glossary.h
+  - acceptance/undertaking-navigation/response/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-287-teach-hands-to-defend-through-house-research.md
+  feature_packet_path: FEATURES/ONO-287-teach-hands-to-defend-through-house-research.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/response/research/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/research/evidence.json
+  - acceptance/undertaking-navigation/response/research/lesson.json
+  status_updated_at: 2026-12-16T07:48:39.526489Z
+  status_source: ship
+  status_reviewer: Codex, integrated cartridge and controller review on 49d1a0f7
+  lane: hours_nav_training
+  pillar: undertaking-campaign
+- id: ONO-288
+  title: Animate hands stepping away from equipment
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-282
+  - ONO-286
+  blocks: []
+  owner_surface: hours-nav-stand
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/hours/machinery.c
+  - mine/campaign/hours/machines.mjs
+  - mine/campaign/hours/machinery.h
+  - mine/campaign/menu/defender*
+  - acceptance/undertaking-navigation/response/
+  - mine/campaign/score.c
+  - mine/src/zoom_render.c
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-288-animate-hands-stepping-away-from-equipment.md
+  feature_packet_path: FEATURES/ONO-288-animate-hands-stepping-away-from-equipment.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/response/animation/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/audio/report.json
+  - acceptance/undertaking-navigation/response/animation/results.json
+  status_updated_at: 2026-12-16T07:48:41.467039Z
+  status_source: ship
+  status_reviewer: Codex, native response animation and contact audio on 49d1a0f7
+  lane: hours_nav_stand
+  pillar: undertaking-campaign
+- id: ONO-289
+  title: Qualify the full mine encounter and crew economy
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-283
+  - ONO-285
+  - ONO-287
+  - ONO-288
+  - ONO-279
+  - ONO-290
+  blocks: []
+  owner_surface: hours-nav-encounters
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - acceptance/undertaking-navigation/response/
+  - acceptance/undertaking-navigation/otherworld/
+  - acceptance/undertaking-navigation/voices/
+  - acceptance/undertaking-navigation/audit/
+  - mine/campaign/speech_check.py
+  - mine/campaign/camera_test.py
+  - mine/src/render.c
+  - acceptance/undertaking-navigation/audit/overview/
+  - acceptance/undertaking-navigation/audit/raster/
+  - acceptance/undertaking-navigation/warnings/pacing.py
+  - acceptance/undertaking-hours/qualification/pacing/replay.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-289-qualify-the-full-mine-encounter-and-crew-economy.md
+  feature_packet_path: FEATURES/ONO-289-qualify-the-full-mine-encounter-and-crew-economy.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/response/README.md
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/film/natural.json
+  - acceptance/undertaking-navigation/response/integration/comparison.md
+  - acceptance/undertaking-navigation/response/practice/report.json
+  - acceptance/undertaking-navigation/release/kit-qa.json
+  status_updated_at: 2026-12-16T07:48:45.204884Z
+  status_source: ship
+  status_reviewer: Codex, matched battery replay, timing and playback review on 49d1a0f7
+  lane: hours_nav_encounters
+  pillar: undertaking-campaign
+- id: ONO-290
+  title: Let posted hands protect the mine on away shifts
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-286
+  - ONO-287
+  blocks: []
+  owner_surface: hours-nav-away
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-shift-clock/
+  write_scope:
+  - mine/campaign/shifts.c
+  - mine/campaign/hours/risk.h
+  - mine/campaign/hours/risk.c
+  - mine/campaign/hours/watch.c
+  - mine/campaign/menu/entries/study.json
+  - mine/campaign/menu/entries/civic.json
+  - acceptance/undertaking-navigation/response/away/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-290-let-posted-hands-protect-the-mine-on-away-shifts.md
+  feature_packet_path: FEATURES/ONO-290-let-posted-hands-protect-the-mine-on-away-shifts.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-navigation/response/away/report.json
+  - acceptance/undertaking-navigation/qualification/README.md
+  - acceptance/undertaking-navigation/release/summary.json
+  - acceptance/undertaking-navigation/response/away/README.md
+  status_updated_at: 2026-12-16T07:48:43.335147Z
+  status_source: ship
+  status_reviewer: Codex, signed away-shift risk and dispatch replay on 49d1a0f7
+  lane: hours_nav_away
+  pillar: undertaking-campaign
+- id: ONO-291
+  title: Choose a fixed composition for each menu and preserve working diagrams
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-273
+  blocks: []
+  owner_surface: hours-build-frames
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/frame.c
+  - mine/campaign/menu/paper.c
+  - mine/campaign/display.c
+  - mine/campaign/hours/roster.c
+  - mine/campaign/borough.c
+  - mine/campaign/menu/layout.h
+  - mine/campaign/menu/orders.c
+  - acceptance/undertaking-edition/design/
+  - PRD.md
+  - ARCHITECTURE.md
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-291-choose-a-fixed-composition-for-each-menu-and-preserve-working-diagrams.md
+  feature_packet_path: FEATURES/ONO-291-choose-a-fixed-composition-for-each-menu-and-preserve-working-diagrams.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/design/README.md
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:28:51.443677Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_build_frames
+  pillar: undertaking-campaign
+- id: ONO-292
+  title: Retire the layout selector and preserve old journals
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-273
+  blocks: []
+  owner_surface: hours-build-journal
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/journal.c
+  - mine/campaign/navigation.c
+  - mine/campaign/menu/settings.c
+  - mine/campaign/menu/input.c
+  - mine/campaign/menu/icons.h
+  - mine/campaign/menu/paint.c
+  - mine/campaign/menu/layout.h
+  - mine/campaign/menu/orders.c
+  - mine/campaign/hours/cabinet.c
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/hours/navigation.inc
+  - mine/campaign/hours/scroll.c
+  - mine/campaign/hours/codex.mjs
+  - mine/campaign/menu/entries/controls.json
+  - acceptance/undertaking-edition/journal/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-292-retire-the-layout-selector-and-preserve-old-journals.md
+  feature_packet_path: FEATURES/ONO-292-retire-the-layout-selector-and-preserve-old-journals.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/journal/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:28:53.434925Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_build_journal
+  pillar: undertaking-campaign
+- id: ONO-293
+  title: Show the build number on the cartridge title screen
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-273
+  blocks: []
+  owner_surface: hours-build-stamp
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/art/title.mjs
+  - mine/campaign/art/export.mjs
+  - mine/campaign/hours/build-number.mjs
+  - mine/campaign/cover.c
+  - mine/campaign/campaign.mk
+  - acceptance/undertaking-edition/title/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-293-show-the-build-number-on-the-cartridge-title-screen.md
+  feature_packet_path: FEATURES/ONO-293-show-the-build-number-on-the-cartridge-title-screen.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/title/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:28:55.431593Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_build_stamp
+  pillar: undertaking-campaign
+- id: ONO-294
+  title: Play and audit menu routes after automatic sizing
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-291
+  - ONO-292
+  - ONO-293
+  blocks: []
+  owner_surface: hours-build-proof
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/audit/
+  - acceptance/undertaking-edition/verify.py
+  - acceptance/undertaking-edition/field/
+  - acceptance/undertaking-edition/cash/
+  - acceptance/undertaking-edition/warnings/
+  - acceptance/undertaking-edition/after/
+  - acceptance/undertaking-edition/qa/
+  - acceptance/undertaking-navigation/verify.py
+  - acceptance/undertaking-navigation/audit/
+  - acceptance/undertaking-navigation/cash/
+  - acceptance/undertaking-navigation/after/
+  - acceptance/undertaking-navigation/field/
+  - acceptance/undertaking-navigation/warnings/
+  - mine/campaign/menu/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-294-play-and-audit-menu-routes-after-automatic-sizing.md
+  feature_packet_path: FEATURES/ONO-294-play-and-audit-menu-routes-after-automatic-sizing.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/release/summary.json
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:33.279416Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_build_proof
+  pillar: undertaking-campaign
+- id: ONO-295
+  title: Match player controls and field guide to the numbered cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-291
+  - ONO-292
+  - ONO-293
+  blocks: []
+  owner_surface: hours-build-player
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/player.mjs
+  - mine/house/pack.mjs
+  - acceptance/undertaking-edition/player/
+  - acceptance/undertaking-edition/guide/
+  - README.md
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-295-match-player-controls-and-field-guide-to-the-numbered-cartridge.md
+  feature_packet_path: FEATURES/ONO-295-match-player-controls-and-field-guide-to-the-numbered-cartridge.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/release/guide-check.json
+  - acceptance/undertaking-edition/release/verification.json
+  - acceptance/undertaking-edition/release/kit-qa.json
+  - acceptance/undertaking-edition/release/Undertaking-Build-001.pdf
+  status_updated_at: 2026-12-16T12:38:55.925058Z
+  status_source: ship
+  status_reviewer: Codex, packaged Chromium player and revised guide after two controller playtests
+  lane: hours_build_player
+  pillar: undertaking-campaign
+- id: ONO-296
+  title: Qualify and commit Undertaking Build 001
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-294
+  - ONO-295
+  - ONO-311
+  blocks: []
+  owner_surface: hours-build-release
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/release/
+  - acceptance/undertaking-edition/README.md
+  - acceptance/undertaking-edition/verify.py
+  - acceptance/undertaking-edition/qualification/
+  - README.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-296-qualify-and-commit-undertaking-build-001.md
+  feature_packet_path: FEATURES/ONO-296-qualify-and-commit-undertaking-build-001.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: hours_build_release
+  pillar: undertaking-campaign
+- id: ONO-297
+  title: Flash and identify Build 001 on Player 01
+  status: planned
+  priority: P1
+  depends_on:
+  - ONO-296
+  blocks: []
+  owner_surface: hours-build-hardware
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-navigation/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/hardware/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-297-flash-and-identify-build-001-on-player-01.md
+  feature_packet_path: FEATURES/ONO-297-flash-and-identify-build-001-on-player-01.md
+  satisfies_gates: []
+  evidence_refs: []
+  status_updated_at: null
+  status_source: null
+  status_reviewer: null
+  lane: hours_build_hardware
+  pillar: undertaking-campaign
+- id: ONO-298
+  title: Trace the active views and the last change to each surface
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-291
+  blocks: []
+  owner_surface: hours-navigation-lineage
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/history/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-298-trace-the-active-views-and-the-last-change-to-each-surface.md
+  feature_packet_path: FEATURES/ONO-298-trace-the-active-views-and-the-last-change-to-each-surface.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/history/VIEWS.md
+  status_updated_at: 2026-12-16T12:26:50.782001Z
+  status_source: ship
+  status_reviewer: Codex, source history and review ROM audit
+  lane: hours_navigation_lineage
+  pillar: undertaking-campaign
+- id: ONO-299
+  title: Play the existing menus without a route sheet
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-291
+  blocks: []
+  owner_surface: hours-navigation-play
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/playtests/before/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-299-play-the-existing-menus-without-a-route-sheet.md
+  feature_packet_path: FEATURES/ONO-299-play-the-existing-menus-without-a-route-sheet.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/playtests/README.md
+  status_updated_at: 2026-12-16T12:28:57.474647Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_play
+  pillar: undertaking-campaign
+- id: ONO-300
+  title: Define a single controller and master menu contract
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-298
+  - ONO-299
+  blocks: []
+  owner_surface: hours-navigation-grammar
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/design/
+  - PRD.md
+  - ARCHITECTURE.md
+  - FEATURE_DECOMPOSITION.md
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-300-define-a-single-controller-and-master-menu-contract.md
+  feature_packet_path: FEATURES/ONO-300-define-a-single-controller-and-master-menu-contract.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/design/README.md
+  status_updated_at: 2026-12-16T12:28:59.466824Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_grammar
+  pillar: undertaking-campaign
+- id: ONO-301
+  title: Keep the same Core tabs and destinations from every live screen
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-hub
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/cabinet.c
+  - mine/campaign/hours/cabinet.h
+  - mine/campaign/menu/
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/navigation.c
+  - mine/campaign/album.h
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-301-keep-the-same-core-tabs-and-destinations-from-every-live-screen.md
+  feature_packet_path: FEATURES/ONO-301-keep-the-same-core-tabs-and-destinations-from-every-live-screen.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/context/core/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:01.444741Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_hub
+  pillar: undertaking-campaign
+- id: ONO-302
+  title: Act on the selected machine in either mine lens
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-pit
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/src/ui.c
+  - mine/src/ui.h
+  - mine/campaign/hours/field.c
+  - mine/campaign/hours/field.h
+  - mine/campaign/hours/roster_pit.c
+  - mine/campaign/hours/build.mk
+  - acceptance/undertaking-edition/context/pit/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-302-act-on-the-selected-machine-in-either-mine-lens.md
+  feature_packet_path: FEATURES/ONO-302-act-on-the-selected-machine-in-either-mine-lens.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/context/pit/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  - acceptance/undertaking-edition/context/stations/replay.py
+  - acceptance/undertaking-edition/context/patrol/replay.py
+  status_updated_at: 2026-12-16T12:29:03.427755Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_pit
+  pillar: undertaking-campaign
+- id: ONO-303
+  title: Turn every city square into a safe contextual menu
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-street
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/places.c
+  - mine/campaign/menu/places.h
+  - mine/campaign/blocks.c
+  - mine/campaign/menu/settings.c
+  - mine/campaign/navigation.c
+  - acceptance/undertaking-edition/context/town/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-303-turn-every-city-square-into-a-safe-contextual-menu.md
+  feature_packet_path: FEATURES/ONO-303-turn-every-city-square-into-a-safe-contextual-menu.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/context/places/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:05.396314Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_street
+  pillar: undertaking-campaign
+- id: ONO-304
+  title: Route regional selections by station and landscape
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-region
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/places.c
+  - mine/campaign/menu/places.h
+  - mine/campaign/land.c
+  - mine/campaign/navigation.c
+  - acceptance/undertaking-edition/context/region/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-304-route-regional-selections-by-station-and-landscape.md
+  feature_packet_path: FEATURES/ONO-304-route-regional-selections-by-station-and-landscape.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/context/places/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:07.371022Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_region
+  pillar: undertaking-campaign
+- id: ONO-305
+  title: Bring the first deed and loan into the controller contract
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-opening
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/house/screen.c
+  - mine/house/story.c
+  - mine/house/house.h
+  - mine/campaign/codex/reader/reader.c
+  - mine/campaign/menu/
+  - mine/campaign/navigation.c
+  - mine/src/ui.c
+  - mine/campaign/tutorial.c
+  - acceptance/undertaking-edition/opening/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-305-bring-the-first-deed-and-loan-into-the-controller-contract.md
+  feature_packet_path: FEATURES/ONO-305-bring-the-first-deed-and-loan-into-the-controller-contract.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/opening/story/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:09.342057Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_opening
+  pillar: undertaking-campaign
+- id: ONO-306
+  title: Unify visual selection and navigation cues across old and new menus
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-finish
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/src/render.c
+  - mine/src/zoom_render.c
+  - mine/src/*.h
+  - mine/campaign/menu/
+  - mine/campaign/display.c
+  - mine/campaign/hours/scroll.c
+  - mine/campaign/art/works.mjs
+  - mine/campaign/campaign.mk
+  - mine/campaign/
+  - mine/house/
+  - acceptance/undertaking-edition/style/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-306-unify-visual-selection-and-navigation-cues-across-old-and-new-menus.md
+  feature_packet_path: FEATURES/ONO-306-unify-visual-selection-and-navigation-cues-across-old-and-new-menus.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/style/field/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:11.297818Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_finish
+  pillar: undertaking-campaign
+- id: ONO-307
+  title: Restore the right subject cursor and tab on every detour
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-return
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/navigation.c
+  - mine/campaign/menu/
+  - mine/campaign/hours/navigation.inc
+  - mine/campaign/hours/
+  - mine/campaign/album.h
+  - mine/campaign/tutorial.c
+  - mine/src/ui.c
+  - acceptance/undertaking-edition/returns/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-307-restore-the-right-subject-cursor-and-tab-on-every-detour.md
+  feature_packet_path: FEATURES/ONO-307-restore-the-right-subject-cursor-and-tab-on-every-detour.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/audit/routes/witness.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:13.284588Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_return
+  pillar: undertaking-campaign
+- id: ONO-308
+  title: Unify names and explanatory copy with the actual controls
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-language
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/
+  - mine/src/ui.c
+  - mine/house/screen.c
+  - acceptance/undertaking-edition/copy/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-308-unify-names-and-explanatory-copy-with-the-actual-controls.md
+  feature_packet_path: FEATURES/ONO-308-unify-names-and-explanatory-copy-with-the-actual-controls.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/station/links/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:15.258112Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_language
+  pillar: undertaking-campaign
+- id: ONO-309
+  title: Prove the stable Core and map selection matrix
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-301
+  - ONO-302
+  - ONO-303
+  - ONO-304
+  - ONO-305
+  - ONO-306
+  - ONO-307
+  - ONO-308
+  - ONO-312
+  - ONO-313
+  - ONO-314
+  - ONO-315
+  - ONO-316
+  blocks: []
+  owner_surface: hours-navigation-matrix
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/context/
+  - acceptance/undertaking-edition/audit/
+  - acceptance/undertaking-edition/returns/
+  - acceptance/undertaking-edition/verify.py
+  - mine/campaign/playtest.py
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-309-prove-the-stable-core-and-map-selection-matrix.md
+  feature_packet_path: FEATURES/ONO-309-prove-the-stable-core-and-map-selection-matrix.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/qualification/README.md
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:27.299524Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_matrix
+  pillar: undertaking-campaign
+- id: ONO-310
+  title: Repeat independent controller playtests and fix the findings
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-309
+  blocks: []
+  owner_surface: hours-navigation-loops
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/playtests/
+  - acceptance/undertaking-edition/design/
+  - mine/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-310-repeat-independent-controller-playtests-and-fix-the-findings.md
+  feature_packet_path: FEATURES/ONO-310-repeat-independent-controller-playtests-and-fix-the-findings.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/playtests/README.md
+  status_updated_at: 2026-12-16T12:29:29.283104Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_loops
+  pillar: undertaking-campaign
+- id: ONO-311
+  title: Requalify the full game and player after changing routes
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-309
+  - ONO-310
+  blocks: []
+  owner_surface: hours-navigation-regression
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-edition/
+  - acceptance/undertaking-navigation/
+  - mine/campaign/
+  - mine/src/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-311-requalify-the-full-game-and-player-after-changing-routes.md
+  feature_packet_path: FEATURES/ONO-311-requalify-the-full-game-and-player-after-changing-routes.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/release/verification.json
+  - acceptance/undertaking-edition/release/build-proof.json
+  - acceptance/undertaking-edition/qualification/README.md
+  status_updated_at: 2026-12-16T12:38:36.638539Z
+  status_source: ship
+  status_reviewer: Codex, final reconstructed source archive and exact ROM comparison
+  lane: hours_navigation_regression
+  pillar: undertaking-campaign
+- id: ONO-312
+  title: Mark Saint's Well and Central Station on the Saint Orra map
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-300
+  blocks: []
+  owner_surface: hours-navigation-well
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/streets.h
+  - mine/campaign/cityscape.c
+  - mine/campaign/cityscape.h
+  - mine/campaign/scenery/city.mjs
+  - mine/campaign/blocks.c
+  - mine/campaign/menu/places.c
+  - acceptance/undertaking-edition/well/map/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-312-mark-saint-s-well-and-central-station-on-the-saint-orra-map.md
+  feature_packet_path: FEATURES/ONO-312-mark-saint-s-well-and-central-station-on-the-saint-orra-map.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/well/map/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:17.221122Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_well
+  pillar: undertaking-campaign
+- id: ONO-313
+  title: Use the real city and four landmark tiles on the first journey
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-305
+  - ONO-312
+  blocks: []
+  owner_surface: hours-navigation-arrival
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/arrival.h
+  - mine/campaign/menu/arrival.c
+  - mine/house/screen.c
+  - mine/house/story.c
+  - mine/campaign/tutorial.c
+  - acceptance/undertaking-edition/opening/arrival/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-313-use-the-real-city-and-four-landmark-tiles-on-the-first-journey.md
+  feature_packet_path: FEATURES/ONO-313-use-the-real-city-and-four-landmark-tiles-on-the-first-journey.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/opening/arrival/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:19.386913Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_arrival
+  pillar: undertaking-campaign
+- id: ONO-314
+  title: Make the keeper at Saint's Well guide the three investigations
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-312
+  - ONO-303
+  blocks: []
+  owner_surface: hours-navigation-casework
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/landmarks.c
+  - mine/campaign/menu/landmarks.h
+  - mine/campaign/hours/casebook.c
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/navigation.c
+  - acceptance/undertaking-edition/well/keeper/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-314-make-the-keeper-at-saint-s-well-guide-the-three-investigations.md
+  feature_packet_path: FEATURES/ONO-314-make-the-keeper-at-saint-s-well-guide-the-three-investigations.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/well/keeper/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  - acceptance/undertaking-edition/well/travel/replay.py
+  status_updated_at: 2026-12-16T12:29:21.357680Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_casework
+  pillar: undertaking-campaign
+- id: ONO-315
+  title: Make Central Station the home of rail management and technology
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-312
+  - ONO-303
+  - ONO-304
+  blocks: []
+  owner_surface: hours-navigation-rail
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/landmarks.c
+  - mine/campaign/menu/landmarks.h
+  - mine/campaign/lines.c
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/navigation.c
+  - acceptance/undertaking-edition/station/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-315-make-central-station-the-home-of-rail-management-and-technology.md
+  feature_packet_path: FEATURES/ONO-315-make-central-station-the-home-of-rail-management-and-technology.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/station/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  - acceptance/undertaking-edition/station/links/replay.py
+  status_updated_at: 2026-12-16T12:29:23.334739Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_rail
+  pillar: undertaking-campaign
+- id: ONO-316
+  title: Bring Inez and remaining special screens up to the shared interaction standard
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-305
+  - ONO-306
+  blocks: []
+  owner_surface: hours-navigation-polish
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-navigation/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/
+  - mine/src/
+  - mine/house/
+  - acceptance/undertaking-edition/opening/
+  - acceptance/undertaking-edition/style/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-316-bring-inez-and-remaining-special-screens-up-to-the-shared-interaction-standard.md
+  feature_packet_path: FEATURES/ONO-316-bring-inez-and-remaining-special-screens-up-to-the-shared-interaction-standard.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-edition/audit/pictures/replay.py
+  - acceptance/undertaking-edition/release/verification.json
+  status_updated_at: 2026-12-16T12:29:25.324571Z
+  status_source: ship
+  status_reviewer: Codex, controller replay and Build 001 release review
+  lane: hours_navigation_polish
   pillar: undertaking-campaign

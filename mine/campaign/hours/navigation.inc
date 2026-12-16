@@ -22,15 +22,16 @@ static uint8_t hours_order_card(uint8_t code)
 
 static uint8_t hours_expanded_card(void)
 {
-    if (U.page>=PG_CABINET) return 1;
+    if (U.page>=PG_CABINET || U.page==PG_OVERVIEW) return 1;
     switch (U.page) {
+    case PG_REGION: case PG_STATION: case PG_PICK_PIT:
     case PG_DESK: case PG_OFFICERS: case PG_OFFICER: case PG_WATCH: case PG_POST:
         return 1;
     case PG_CONFIRM:
         switch (U.code) {
-        case ACT_REPAIR: case ACT_WITHDRAW: case ACT_DEPOSIT: case ACT_RETIRE:
+        case ACT_WAIT: case ACT_WORK: case ACT_REPAIR: case ACT_WITHDRAW: case ACT_DEPOSIT: case ACT_RETIRE:
         case ACT_MAKE: case ACT_MERCY: case ACT_AUTOMATE: case ACT_SETTLE:
-        case ACT_WARD: return 1;
+        case ACT_WARD: case ACT_CANVASS: return 1;
         default: return hours_order_card(U.code);
         }
     case PG_NEWS: return hours_closing_open() || hours_order_card(U.ref);
@@ -57,11 +58,14 @@ static uint8_t hours_scroll_key(uint8_t key)
             ++U.tab;
         }
         U.leaf=U.cursor=U.mark=0;
+        MN.restoring=MN.offset=MN.details=0;
+        MN.turn=(key&UI_LEFT) ? 1u : 2u;
         U.first=1;
     } else if (key&UI_UP) {
         if (U.cursor) --U.cursor;
         else if (U.leaf) {
             --U.leaf;
+            MN.offset=MN.details=0;
             U.cursor=HOURS_LAST;
             U.first=1;
         } else return 0;
@@ -69,9 +73,12 @@ static uint8_t hours_scroll_key(uint8_t key)
         if (U.cursor+1u<U.choices) ++U.cursor;
         else if (U.leaf+1u<U.leaves) {
             ++U.leaf;
+            MN.offset=MN.details=0;
             U.cursor=0;
             U.first=1;
         } else return 0;
     } else return 0;
+    /* The trial shows the consequence of the currently focused choice. */
+    if (U.page==PG_CLASH) U.first=1;
     return 1;
 }

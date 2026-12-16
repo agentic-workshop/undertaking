@@ -87,12 +87,25 @@ static void bid_label(uint8_t y,uint8_t ceiling)
     else { add(y,"Up to "); money(y,ceiling); add(y," per sack"); }
 }
 
+static void bid_trigger(uint8_t y)
+{
+    caption(y,"Buy ",HH_BID_LOT); add(y," at "); num(y,HH_BID_TRIGGER);
+    add(y," sacks or less");
+}
+
+static void bid_funds(uint8_t y,uint8_t price)
+{
+    uint16_t need=HH_BID_RESERVE+price*HH_BID_LOT;
+    row(y,"Lot + "); money(y,HH_BID_RESERVE); add(y," kept    "); money(y,need);
+    row(y+1u,"House "); money(y+1u,R.cash);
+    if (R.cash<need) { add(y+1u,"    Short "); money(y+1u,need-R.cash); }
+}
+
 static void bid_book(uint8_t pit)
 {
     uint8_t price=hours_fuel_price(),rule=HRS.crew[pit].rule;
-    headline(1,site(pit));
     option(3,PG_MANUAL,HI_DELIVERY,"[i] "); bid_label(3,rule);
-    caption(4,"At 2 sacks or less, buy ",HH_BID_LOT);
+    bid_trigger(4);
     option(5,PG_MANUAL,HI_COAL,"[i] Price now "); money(5,price);
     if (rule && price>rule) add(5,"  Too high");
     option(6,PG_MANUAL,HI_DELIVERY,"[i] Orders filled ");
@@ -102,7 +115,7 @@ static void bid_book(uint8_t pit)
     }
     option(7,PG_MANUAL,HI_DELIVERY,"[i] All pits paid "); money(7,bid_spent());
     if (bid_spent()==65535u) add(7,"+");
-    hint(9,"Keep $12 in the House.");
+    bid_funds(8,price);
     for (uint8_t price_cap=1;price_cap<=HH_BID_MAX;++price_cap) {
         uint8_t y=10u+price_cap;
         if (rule==price_cap) gold(y,"Set   ");
@@ -121,11 +134,12 @@ uint8_t hours_bid_review(uint8_t arg) MINE_BANKED
     row(5,"Now   "); bid_label(5,HRS.crew[pit].rule);
     row(6,"Next  "); bid_label(6,ceiling);
     if (ceiling) {
-        row(8,"At most "); money(8,ceiling*HH_BID_LOT); add(8," for 4 sacks.");
-        row(9,"Bid at 2 sacks or less before");
-        row(10,"each office shift. Keep $12.");
-        row(11,"Needs wages and a working rig.");
-        row(12,"No credit. Withdraw any time.");
+        row(7,"Funding at your ceiling");
+        bid_funds(8,ceiling);
+        bid_trigger(10);
+        row(11,"Before work at the shift bell.");
+        row(12,"Needs wages and a working rig.");
+        row(13,"No fee to post this bid.");
     } else {
         row(8,"No more automatic purchases.");
         row(9,"Coal already held stays here.");
@@ -138,8 +152,12 @@ void hours_bid_receipt(uint8_t arg) MINE_BANKED
     uint8_t pit=arg&3u;
     gold(4,site(pit));
     row(6,""); bid_label(6,HRS.crew[pit].rule);
+    if (HRS.crew[pit].rule) { row(7,"Sack now    "); money(7,hours_fuel_price()); }
     caption(8,"Coal in bunker    ",HRS.crew[pit].bunker);
     caption(9,"Orders filled    ",HRS.spare[pit]);
+    if (HRS.spare[pit]==255u) add(9,"+");
     row(10,"All pits paid    "); money(10,bid_spent());
+    if (bid_spent()==65535u) add(10,"+");
+    if (HRS.crew[pit].rule) bid_funds(11,hours_fuel_price());
     option(13,PG_MANUAL,HI_DELIVERY,"[i] Delivery rules");
 }

@@ -30,7 +30,7 @@ from qualify_rom import check_bank_references, read_symbols, zoom_wram_layout, F
 
 ROM = BUILD / "undertaking.gbc"
 CAMPAIGN = 16
-STACK_FLOOR = 0xdc80
+STACK_FLOOR = 0xdd50 if HOURS else 0xdc80
 JOURNAL_VERSION = 7 if HOURS else 6 if TRIAL else 5
 DEFAULT_SYMBOLS = ROM.with_suffix(".noi")
 # The offline kit includes its own linked ROM and symbols. Importing the
@@ -259,7 +259,9 @@ class Run(intro.Play):
         # The v4 transfer tests also play the old cartridge with its own
         # symbol table, wrapping maps and nine-cell office index.
         self.reach = "_reach_cell" in self.s
-        self.stack_floor = STACK_FLOOR if self.reach else 0xdc40
+        # Historical Hours witnesses predate the dedicated return stack and
+        # input queue. Read the memory boundary for the linked ROM.
+        self.stack_floor = STACK_FLOOR if "_menu_state" in self.s else (0xdc80 if self.reach else 0xdc40)
         self.h = self.s["_house"]
         self.v = self.s["_house_video"]
         self.ui = self.s["_ui"]
@@ -303,6 +305,7 @@ class Run(intro.Play):
 
     def dump(self):
         return dict(frame=self.p.frame_count, page=self.page, cursor=self.u("cursor"),
+                    ready=self.u("ready"), invalid=self.u("invalid"),
                     cash=self.r("cash"), turn=self.r("turn"), area=self.r("where"),
                     stock=[self.r("inventory",i) for i in range(7)],
                     controls=self.options(), last=self.buttons[-3:], screen=self.lines())
@@ -371,7 +374,11 @@ class Run(intro.Play):
         self.p.button(button, delay=4)
         # The previous session's working page can remain in battery RAM
         # until the boot dispatcher clears it. Wait through that handoff.
-        self.advance(22 if old=="opening-0" and expected in ("RESUME","ORIGIN") else 5)
+        # On the linked menu, Back resolves on release. Let a four-frame
+        # press be sampled and released before checking the next page's
+        # ready flag. The old page remains ready during the hold itself.
+        settle = 8 if button == "b" and "_menu_poll" in self.s else 5
+        self.advance(22 if old=="opening-0" and expected in ("RESUME","ORIGIN") else settle)
         if expected == "field":
             self.wait(lambda: self.house(intro.PAGE)==intro.FIELD, 240)
             self.advance(64)
@@ -501,12 +508,34 @@ class Run(intro.Play):
         self.key("b",page)
 
     def desk(self):
-        if self.page!="DESK" and not (self.hours and self.page=="CABINET"):
+        legacy_house = self.hours and self.page == "CABINET" and "_menu_region" not in self.s
+        if self.page != "DESK" and not legacy_house:
             self.key("select","DESK")
 
     def here(self):
         self.desk()
-        self.pick("OP_HERE")
+        if "_menu_region" not in self.s:
+            self.pick("OP_HERE")
+            return
+        place, home = self.r("where"), self.r("home")
+        if place == E["CITY"]:
+            page = "TOWN"
+        elif place < E["PITS"] and self.lease(place, "owned"):
+            page = "MINE"
+        else:
+            self.pick("PG_WORLD")
+            self.check_map_destination("WORLD")
+            self.point(home)
+            self.key("a", PAGES[E["PG_TERMS"]])
+            page = {E["CHAPEL"]: "CHAPEL", E["PEAK"]: "MOUNT",
+                    E["NONE"]: "WILD" if home < E["HEXES"] else "RANGE"}.get(place, "LAND")
+        self.pick("PG_" + page)
+        self.check_map_destination(page)
+
+    def check_map_destination(self, page):
+        if self.page == "HOURS_REVIEW":
+            self.back(page)
+        self.check(page)
 
     def station(self, n):
         """Project an independent station address from the deed."""
@@ -571,9 +600,14 @@ class Run(intro.Play):
 
     def travel(self, place, label=None, hex_id=None):
         goal = self.r("posts",place) if hex_id is None else hex_id
+        contextual = "_menu_region" in self.s
         self.desk()
-        self.nav("WORLD")
-        assert self.r("focus")==self.r("home")
+        if contextual:
+            self.pick("PG_WORLD")
+            self.check_map_destination("WORLD")
+        else:
+            self.nav("WORLD")
+            assert self.r("focus")==self.r("home")
         self.point(goal)
         if label:
             if self.reach:
@@ -584,10 +618,18 @@ class Run(intro.Play):
                 self.check("WORLD")
                 assert self.r("focus") == goal
             self.capture(label)
-        self.key("a","RIDE")
+        if contextual:
+            self.key("a",PAGES[E["PG_TERMS"]])
+            assert self.u("ref")==goal, self.dump()
+            self.key("a")
+            self.check_map_destination("RIDE")
+        else:
+            self.key("a","RIDE")
         before = self.r("turn")
         d = distance(self.r("home"), goal)
         self.act("TRAVEL",goal)
+        if contextual and self.page == "HOURS_REVIEW":
+            self.back()
         assert self.r("where")==place and self.r("home")==goal
         assert 1 <= self.r("turn")-before <= (d+1)//2
 
@@ -602,9 +644,18 @@ class Run(intro.Play):
         assert self.r("where")==5
         if self.page!="TOWN":
             self.here()
-        self.point(self.address(n), True)
-        self.key("a","WARD" if n<4 else ["MARKET","COUNCIL","LAB","BANK","CLUB"][n-4])
-        assert self.u("ref")==n
+        cell = self.address(n)
+        self.point(cell, True)
+        contextual = "_menu_region" in self.s
+        page = "WARD" if n<4 else ["MARKET","COUNCIL","LAB","BANK","CLUB"][n-4]
+        if contextual:
+            self.key("a",PAGES[E["PG_CLAUSE"]])
+            assert self.u("ref")==cell, self.dump()
+            self.key("a")
+            self.check_map_destination(page)
+        else:
+            self.key("a",page)
+        assert self.u("ref") == (0 if contextual and n>=4 else n), self.dump()
 
     def stop(self):
         save = io.BytesIO()
@@ -661,6 +712,16 @@ class Run(intro.Play):
         assert self.word(self.h + intro.TILL) == till
         assert self.house(intro.DRUM) == 42 + (till - 22) // 2
 
+    def opening_site(self, wanted):
+        """Find the venue by its identity on the deed's four-corner plan."""
+        # Up and Left reach the upper-left corner from any starting point.
+        # The next three moves visit the other corners without opening a door.
+        for direction in ("up", "left", "right", "down", "left"):
+            if self.house(intro.SITE) == wanted:
+                return
+            self.tap(direction, intro.TOWN)
+        assert self.house(intro.SITE) == wanted, self.dump()
+
     def launch(self, note=2, fresh=True, seed=0x51a7):
         if fresh:
             self.capture("title")
@@ -672,10 +733,13 @@ class Run(intro.Play):
         self.news()
         self.capture("accident")
         self.tap("a",intro.TOWN)
-        if note!=4:
-            self.tap("up",intro.TOWN)
-        if note>=3:
-            self.tap("left" if self.house(intro.WARD)&1 else "right",intro.TOWN)
+        if "_hours_opening_city_move" in self.s:
+            self.opening_site((0, 0, 1, 3)[note - 1])
+        else:
+            if note!=4:
+                self.tap("up",intro.TOWN)
+            if note>=3:
+                self.tap("left" if self.house(intro.WARD)&1 else "right",intro.TOWN)
         lender = [intro.BANK,intro.BANK,intro.CLUB,intro.WELL][note-1]
         self.tap("a",lender)
         self.capture("creditor")

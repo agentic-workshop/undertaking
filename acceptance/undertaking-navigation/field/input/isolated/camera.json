@@ -1,0 +1,82 @@
+{
+  "rom_sha256": "e113d269a25cd2d32e85ff5ddffedb39630f1904a1720bba99ee1fcf66b68d02",
+  "symbols_sha256": "493bef44beec7f5d89754662390696fb16f57412d72175e90ebeb121b20d2a58",
+  "probe_sha256": "490ffa492ac95654432a217993b4915f92d71fde47a6d92992405c82f4a16493",
+  "comparison": {
+    "scope": "Simulation, timers, terrain, sites, House and bank 2 accounts at equal ticks.",
+    "pause_and_cancel_unchanged": true,
+    "order": "Boiler at (12,4), $22",
+    "order_tick": 60,
+    "before_order_sha256": "6901b143c0313c86480fa058676900d8303c8bc277d17fa91752718507ef133d",
+    "matched_ticks": 124,
+    "first": 61,
+    "last": 184,
+    "trace_sha256": "b79770f7a025c843f34b3a78172f81fdce8f5b28701952999437666334d4b74a"
+  },
+  "passed": true,
+  "routes": {
+    "1x": {
+      "frames": 6162,
+      "peak": {
+        "sprites": 8,
+        "sprites_per_line": 4,
+        "visible_bg_slots": 95,
+        "pinned_bg_slots": 95,
+        "resident_bg_slots": 95,
+        "visible_obj_slots": 1
+      },
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 16,
+        "worst": 18
+      },
+      "directional_response_frames": {
+        "count": 76,
+        "p95": 4,
+        "worst": 5
+      },
+      "pan_completion_frames": {
+        "count": 8,
+        "p95": 5,
+        "worst": 5
+      }
+    },
+    "3x": {
+      "frames": 6409,
+      "peak": {
+        "sprites": 17,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 259,
+        "pinned_bg_slots": 287,
+        "resident_bg_slots": 350,
+        "visible_obj_slots": 13
+      },
+      "idle_tick_frames": {
+        "count": 109,
+        "p95": 21,
+        "worst": 21
+      },
+      "directional_response_frames": {
+        "count": 54,
+        "p95": 3,
+        "worst": 4
+      },
+      "pan_completion_frames": {
+        "count": 36,
+        "p95": 7,
+        "worst": 7
+      }
+    },
+    "mixed": {
+      "frames": 3790,
+      "peak": {
+        "sprites": 12,
+        "sprites_per_line": 5,
+        "visible_bg_slots": 174,
+        "pinned_bg_slots": 186,
+        "resident_bg_slots": 198,
+        "visible_obj_slots": 9
+      }
+    }
+  }
+}

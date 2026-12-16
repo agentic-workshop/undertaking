@@ -11,6 +11,57 @@
 __at (0xdc40) Reading reading;
 typedef char ReadingFits[sizeof(Reading)<=0x40 ? 1 : -1];
 
+#ifdef MINE_HOURS
+#include "menu/input.h"
+
+/* The title book has no campaign permissions. It shares the exact
+ * readable pages, scrolling, link focus and Back handler with the
+ * Journal instead of maintaining a second set of navigation rules. */
+static void book_loop(uint8_t lesson)
+{
+    menu_attach();
+    MN.intended=lesson ? 2u : 1u;
+    U.page=lesson ? PG_LESSON : PG_CODEX;
+    U.ref=lesson;
+    U.cursor=U.leaf=U.depth=U.tab=U.ready=U.mark=0;
+    U.first=1;
+    menu_listen();
+    while (U.page!=PG_NONE) {
+        if (U.first) {
+            page_build();
+            page_render(0);
+            U.first=MN.restoring=0;
+        } else if (!U.ready) page_point();
+        U.ready=1;
+        hal_vsync();
+        page_motion();
+        menu_poll();
+    }
+    menu_silence();
+    U.ready=0;
+}
+
+void menu_opening(uint8_t id) MINE_BANKED
+{
+    /* The early deed and street run in the field bank. Own the same
+     * scratch space as the title book only for this silent interlude. */
+    U.last_page=U.last_art=U.initialized=0;
+    house_video.invalid=house_video.count=0;
+    book_loop(id);
+    hal_hold_sprites();
+    for (uint8_t i=0;i<40u;++i) hal_hide_sprite(i);
+    hal_view(0,144,0);
+    hal_vsync();
+    U.last_page=U.last_art=U.initialized=0;
+}
+
+static uint8_t browse(uint8_t known)
+{
+    (void)known;
+    book_loop(0);
+    return TRAIL_BACK;
+}
+#else
 /* A long engraving upload can outlast a quick Back. The reader owns this
  * one-contact latch only during a page turn. Never buffer a purchase,
  * a direction, an exit, a repeat of the opening press or a lens chord.
@@ -52,6 +103,7 @@ static void present(uint8_t known)
         /* Start under the heading and folio. A specimen's captions are
          * part of its plate and can reach the right edge of the text. */
         U.first_row=8u*(U.style[11]==CAPTION_ROW ? 12u : U.start+2u);
+        if (R.ready && U.first_row<24u) U.first_row=24u;
         uint8_t track=17u*8u-U.first_row;
         U.scroll=U.first_row+(uint16_t)track*U.leaf/U.leaves;
         U.marker=U.first_row+(uint16_t)track*(U.leaf+1u)/U.leaves;
@@ -120,12 +172,16 @@ void codex_journal(void) MINE_BANKED
     U.first=1;
 }
 
+#endif
+
 /* At title or pause the book occupies the same workspace as the House
  * menus. The caller's simulation, current lens and panel stay in bank 1. */
 void codex_visit(uint8_t title) MINE_BANKED
 {
     uint8_t routing=NR51_REG;
+#ifndef MINE_HOURS
     listen();
+#endif
     NR51_REG=0;
     if (!title) {
         hal_zoom_prepare_transition();

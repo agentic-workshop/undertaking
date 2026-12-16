@@ -40,7 +40,7 @@ void passage_end(void) MINE_BANKED
 
 /* The eight otherwise unused positive tiles between foxfire (#7) and
  * the panel font (#16) stay resident during both lens changes. The
- * #9C00 map starts on row two behind the live gauges. */
+ * #9C00 map starts below the live instruments. */
 void passage_lens(void) MINE_BANKED
 {
     static const uint8_t ids[]={8,9,9,8, 10,11,11,10, 12,13,13,12, 14,15,15,14};
@@ -48,5 +48,5 @@ void passage_lens(void) MINE_BANKED
     static const uint8_t steel[]={11,12,44,43};
     hal_panel_tiles(8u,8u,spindle);
     for (uint8_t y=0;y<4u;++y)
-        hal_window_row(8u,8u+y,4u,ids+y*4u,y==1u || y==2u ? steel : gold);
+        hal_window_row(8u,6u+HAL_PIT_SHUTTER_MAP_ROW+y,4u,ids+y*4u,y==1u || y==2u ? steel : gold);
 }

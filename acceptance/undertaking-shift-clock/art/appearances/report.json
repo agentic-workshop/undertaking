@@ -1,0 +1,697 @@
+{
+  "rom_sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+  "symbols_sha256": "7c90221bd25b8c8afda48e0a3d6f4341ccd46cc87372b8492bcf2192b73dc61d",
+  "pyboy": "2.9.0",
+  "pillow": "13.0.0",
+  "deed": "51A7",
+  "pad_hold_frames": 4,
+  "lcd": [
+    160,
+    144
+  ],
+  "portrait_box": [
+    0,
+    0,
+    160,
+    80
+  ],
+  "clock_box": [
+    136,
+    0,
+    160,
+    24
+  ],
+  "opening": {
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        232,
+        "select"
+      ],
+      [
+        242,
+        "a"
+      ],
+      [
+        387,
+        "a"
+      ],
+      [
+        1055,
+        "a"
+      ],
+      [
+        1076,
+        "up"
+      ],
+      [
+        1097,
+        "a"
+      ],
+      [
+        1233,
+        "b"
+      ],
+      [
+        1254,
+        "right"
+      ],
+      [
+        1275,
+        "a"
+      ],
+      [
+        1411,
+        "b"
+      ],
+      [
+        1432,
+        "down"
+      ],
+      [
+        1453,
+        "a"
+      ],
+      [
+        1589,
+        "b"
+      ],
+      [
+        1610,
+        "left"
+      ],
+      [
+        1631,
+        "a"
+      ],
+      [
+        1767,
+        "b"
+      ]
+    ],
+    "scenes": [
+      {
+        "scene": "inez-shaw",
+        "asset": "rider",
+        "clock": {
+          "shift": 0,
+          "quarter": 0
+        },
+        "first_sample_frame": 272,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 76,
+          "1": 7,
+          "2": 32
+        },
+        "frames_matching_previous_mask": 0,
+        "samples": {
+          "0": {
+            "image": "inez-shaw-mask-0.png",
+            "frame": 273,
+            "sha256": "c9609a380fe9c7f217456ad3686d620963bd24b5bf60ff8ba97149e21d844ec8"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 44,
+            "bounds_inclusive": [
+              81,
+              27,
+              108,
+              33
+            ]
+          },
+          "2": {
+            "pixels": 7,
+            "bounds_inclusive": [
+              10,
+              56,
+              128,
+              70
+            ]
+          }
+        }
+      },
+      {
+        "scene": "lady-vale",
+        "asset": "director",
+        "clock": {
+          "shift": 0,
+          "quarter": 0
+        },
+        "first_sample_frame": 1118,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 76,
+          "1": 7,
+          "2": 32
+        },
+        "frames_matching_previous_mask": 0,
+        "samples": {
+          "0": {
+            "image": "lady-vale-mask-0.png",
+            "frame": 1119,
+            "sha256": "9a44eaa8ebcb0e1a6d90832c7b9f2bf5881413308c3b786dbdadd1c7482849db"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 31,
+            "bounds_inclusive": [
+              56,
+              25,
+              80,
+              27
+            ]
+          },
+          "2": {
+            "pixels": 7,
+            "bounds_inclusive": [
+              15,
+              25,
+              141,
+              72
+            ]
+          }
+        }
+      },
+      {
+        "scene": "mr-bell",
+        "asset": "broker",
+        "clock": {
+          "shift": 0,
+          "quarter": 0
+        },
+        "first_sample_frame": 1296,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 72,
+          "1": 7,
+          "2": 28
+        },
+        "frames_matching_previous_mask": 8,
+        "samples": {
+          "0": {
+            "image": "mr-bell-mask-0.png",
+            "frame": 1297,
+            "sha256": "a930cab6c440413b4b30bb14ca5f676acf86eaac27bbeb578a057b6e78a4dd1b"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 37,
+            "bounds_inclusive": [
+              68,
+              26,
+              94,
+              33
+            ]
+          },
+          "2": {
+            "pixels": 6,
+            "bounds_inclusive": [
+              14,
+              34,
+              148,
+              42
+            ]
+          }
+        }
+      },
+      {
+        "scene": "well",
+        "asset": "veil",
+        "clock": {
+          "shift": 0,
+          "quarter": 0
+        },
+        "first_sample_frame": 1474,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 14,
+          "1": 16,
+          "2": 16,
+          "3": 16,
+          "4": 16,
+          "5": 16,
+          "6": 13,
+          "7": 8
+        },
+        "frames_matching_previous_mask": 0,
+        "samples": {
+          "0": {
+            "image": "well-mask-0.png",
+            "frame": 1475,
+            "sha256": "e4ca3f500f8a850d0cfae08f60031fca94ceb10c726fd1ae870c88f76e3989e5"
+          },
+          "1": {
+            "image": "well-mask-1.png",
+            "frame": 1481,
+            "sha256": "2c6d5af98d61e366a9e1f6b529bb75c2dc4beec9cc9639db338a05dc0dc9fecd"
+          },
+          "2": {
+            "image": "well-mask-2.png",
+            "frame": 1489,
+            "sha256": "2c45f00298c2f475ad0cdec6aa51823f45a3cd5d4359e5a6b760d18b4ded7a9a"
+          },
+          "4": {
+            "image": "well-mask-4.png",
+            "frame": 1505,
+            "sha256": "0d34402790e836ac1824e93fadfd9e05dad59d796625489cabfd996ec5507000"
+          },
+          "7": {
+            "image": "well-mask-7.png",
+            "frame": 1529,
+            "sha256": "091d6f1ec9375a640cdfbf37cd0cd1de56a9d234f0f64b80f4127ed2d9f0f2a9"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 24,
+            "bounds_inclusive": [
+              68,
+              31,
+              99,
+              37
+            ]
+          },
+          "2": {
+            "pixels": 18,
+            "bounds_inclusive": [
+              67,
+              43,
+              102,
+              52
+            ]
+          },
+          "3": {
+            "pixels": 42,
+            "bounds_inclusive": [
+              67,
+              31,
+              102,
+              52
+            ]
+          },
+          "4": {
+            "pixels": 4,
+            "bounds_inclusive": [
+              21,
+              46,
+              149,
+              56
+            ]
+          },
+          "5": {
+            "pixels": 28,
+            "bounds_inclusive": [
+              21,
+              31,
+              149,
+              56
+            ]
+          },
+          "6": {
+            "pixels": 22,
+            "bounds_inclusive": [
+              21,
+              43,
+              149,
+              56
+            ]
+          },
+          "7": {
+            "pixels": 46,
+            "bounds_inclusive": [
+              21,
+              31,
+              149,
+              56
+            ]
+          }
+        }
+      },
+      {
+        "scene": "herr-kessel",
+        "asset": "master",
+        "clock": {
+          "shift": 0,
+          "quarter": 0
+        },
+        "first_sample_frame": 1652,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 40,
+          "1": 4,
+          "2": 18,
+          "4": 36,
+          "5": 3,
+          "6": 14
+        },
+        "frames_matching_previous_mask": 0,
+        "samples": {
+          "0": {
+            "image": "herr-kessel-mask-0.png",
+            "frame": 1653,
+            "sha256": "346a120a6ff554e06cdae67f54862a66b300ba298ae473f43d2da77bf8a0cd74"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 16,
+            "bounds_inclusive": [
+              65,
+              33,
+              74,
+              36
+            ]
+          },
+          "2": {
+            "pixels": 6,
+            "bounds_inclusive": [
+              23,
+              21,
+              25,
+              56
+            ]
+          },
+          "4": {
+            "pixels": 5,
+            "bounds_inclusive": [
+              85,
+              36,
+              88,
+              38
+            ]
+          },
+          "5": {
+            "pixels": 21,
+            "bounds_inclusive": [
+              65,
+              33,
+              88,
+              38
+            ]
+          },
+          "6": {
+            "pixels": 11,
+            "bounds_inclusive": [
+              23,
+              21,
+              88,
+              56
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "chapel": {
+    "pad": [
+      [
+        200,
+        "a"
+      ],
+      [
+        232,
+        "select"
+      ],
+      [
+        242,
+        "a"
+      ],
+      [
+        272,
+        "a"
+      ],
+      [
+        940,
+        "a"
+      ],
+      [
+        961,
+        "up"
+      ],
+      [
+        982,
+        "a"
+      ],
+      [
+        1003,
+        "down"
+      ],
+      [
+        1024,
+        "a"
+      ],
+      [
+        1045,
+        "a"
+      ],
+      [
+        1066,
+        "a"
+      ],
+      [
+        1134,
+        "a"
+      ],
+      [
+        1159,
+        "a"
+      ],
+      [
+        1177,
+        "a"
+      ],
+      [
+        1209,
+        "b"
+      ],
+      [
+        1236,
+        "a"
+      ],
+      [
+        1260,
+        "select"
+      ],
+      [
+        1285,
+        "down"
+      ],
+      [
+        1294,
+        "down"
+      ],
+      [
+        1302,
+        "down"
+      ],
+      [
+        1310,
+        "down"
+      ],
+      [
+        1318,
+        "down"
+      ],
+      [
+        1326,
+        "down"
+      ],
+      [
+        1350,
+        "right"
+      ],
+      [
+        1373,
+        "right"
+      ],
+      [
+        1396,
+        "down"
+      ],
+      [
+        1404,
+        "down"
+      ],
+      [
+        1412,
+        "down"
+      ],
+      [
+        1420,
+        "down"
+      ],
+      [
+        1428,
+        "down"
+      ],
+      [
+        1436,
+        "down"
+      ],
+      [
+        1444,
+        "down"
+      ],
+      [
+        1452,
+        "down"
+      ],
+      [
+        1475,
+        "down"
+      ],
+      [
+        1483,
+        "down"
+      ],
+      [
+        1491,
+        "down"
+      ],
+      [
+        1499,
+        "down"
+      ],
+      [
+        1507,
+        "down"
+      ],
+      [
+        1515,
+        "down"
+      ],
+      [
+        1523,
+        "down"
+      ],
+      [
+        1531,
+        "down"
+      ],
+      [
+        1553,
+        "a"
+      ],
+      [
+        1579,
+        "down"
+      ],
+      [
+        1590,
+        "a"
+      ],
+      [
+        1615,
+        "a"
+      ]
+    ],
+    "scenes": [
+      {
+        "scene": "ash-chapel",
+        "asset": "veil",
+        "clock": {
+          "shift": 1,
+          "quarter": 0
+        },
+        "first_sample_frame": 1639,
+        "frames_sampled": 115,
+        "frames_matching_current_mask": {
+          "0": 15,
+          "1": 16,
+          "2": 16,
+          "3": 16,
+          "4": 16,
+          "5": 16,
+          "6": 12,
+          "7": 8
+        },
+        "frames_matching_previous_mask": 0,
+        "samples": {
+          "0": {
+            "image": "ash-chapel-mask-0.png",
+            "frame": 1640,
+            "sha256": "751c52ce9d16578f4cafa299532e3e6e9762f0875548e06d73074b74fc2dc1b2"
+          },
+          "7": {
+            "image": "ash-chapel-mask-7.png",
+            "frame": 1695,
+            "sha256": "58ad6180e91c8f7686a15014e112ea8bb8a35d5b756c03ece1f0f805a5851432"
+          }
+        },
+        "changes_from_base": {
+          "1": {
+            "pixels": 24,
+            "bounds_inclusive": [
+              68,
+              31,
+              99,
+              37
+            ]
+          },
+          "2": {
+            "pixels": 18,
+            "bounds_inclusive": [
+              67,
+              43,
+              102,
+              52
+            ]
+          },
+          "3": {
+            "pixels": 42,
+            "bounds_inclusive": [
+              67,
+              31,
+              102,
+              52
+            ]
+          },
+          "4": {
+            "pixels": 4,
+            "bounds_inclusive": [
+              21,
+              46,
+              149,
+              56
+            ]
+          },
+          "5": {
+            "pixels": 28,
+            "bounds_inclusive": [
+              21,
+              31,
+              149,
+              56
+            ]
+          },
+          "6": {
+            "pixels": 22,
+            "bounds_inclusive": [
+              21,
+              43,
+              149,
+              56
+            ]
+          },
+          "7": {
+            "pixels": 46,
+            "bounds_inclusive": [
+              21,
+              31,
+              149,
+              56
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -45,7 +45,7 @@ static void staff_state(uint8_t slot)
     option(4,PG_MANUAL,HI_CLASS_BASE+vocation,"[i] Trade ");
     add(4,vocations[vocation]);
     if (post<TITLES) option(6,PG_SHEET,SHEET_SITE+post,site(post));
-    else row(6,post==CITY_COUNCIL ? "City Regent" : "At liberty");
+    else row(6,post==CITY_COUNCIL ? "City Regent" : "No working post");
     option(8,PG_MANUAL,HI_OFFICE,"[i] ");
     uint8_t office=0;
     while (office<HOURS_POSTS && HRS.office[office]!=slot+1u) ++office;
@@ -91,10 +91,11 @@ static void staff_work(uint8_t slot)
     option(4,PG_MANUAL,HI_RANK,"[i] Rank ");
     add(4,ranks[leader->rank]);
     reading(5,HI_LEVEL,"[i] Level ",hours_level_earned(slot));
-    reading(6,HI_LEVEL,"[i] Experience ",leader->xp);
-    option(7,PG_MANUAL,HI_QUIRK,"[i] ");
-    add(7,quirks[hours_quirk(slot)]);
-    add(7,hours_level_earned(slot)>=2u ? " active" : " latent");
+    reading(6,HI_XP,"[i] Experience ",leader->xp);
+    uint8_t quirk=hours_quirk(slot);
+    option(7,PG_MANUAL,HI_QUIRK_0+quirk,"[i] ");
+    add(7,quirks[quirk]);
+    add(7,hours_level_earned(slot)>=2u ? "   Active" : "   At level 2");
     uint8_t specialty=leader->talent&HOURS_SPECIALTY_MASK;
     uint8_t disposition=leader->talent>>HOURS_DISPOSITION_SHIFT;
     if (specialty>=4u && specialty<8u) {
@@ -104,7 +105,7 @@ static void staff_work(uint8_t slot)
     if (disposition && disposition<HDV_COUNT) {
         uint8_t gain,loss;
         hours_disposition_work(disposition,&gain,&loss);
-        option(9,PG_MANUAL,HI_QUIRK,"[i] Veteran ");
+        row(9,"Veteran ");
         add(9,dispositions[disposition]);
         row(10,"+1 ");
         add(10,workplaces[gain]);
@@ -115,6 +116,7 @@ static void staff_work(uint8_t slot)
     reading(12,HI_AUTHORITY,"[i] Rail ",hours_leader_filed(slot,RELAY));
     reading(13,HI_AUTHORITY,"[i] Ward ",hours_leader_filed(slot,DISTRICT));
     reading(14,HI_AUTHORITY,"[i] Regency ",hours_leader_filed(slot,CITY_COUNCIL));
+    if (hours_office_filed(HO_WORKS)) row(15,"Includes Works +1 Mine and Rail.");
 }
 
 static void staff_risk(uint8_t slot)

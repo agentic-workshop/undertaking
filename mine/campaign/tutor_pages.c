@@ -3,6 +3,9 @@
  * without changing the one-shot flags of a guided deed. */
 #include "type.h"
 #include "tutorial.h"
+#ifdef MINE_HOURS
+#include "menu/layout.h"
+#endif
 
 typedef struct {
     uint8_t scene;
@@ -47,11 +50,11 @@ static const Lesson lessons[]={
 #ifdef MINE_HOURS
       "Start opens your Journal.", "Find Tutorial in Options." },
     { I_RAIL, "Keep the pit working",
-      "Draw surplus grows House", "cash. Leave a wage float", "and enough coal to work.",
-      "Check Works in Cabinet.", "Open crew, bunker or plan." },
+      "Send spare cash pays the", "House. The mine keeps one", "payroll plus $6.",
+      "Select opens Core.", "Choose Work for the mine." },
     { I_PIT, "The shift bell",
-      "Four quarters ring a", "shift. Books and quotes", "give you time to think.",
-      "Read the time before A.", "B cancels the quote." },
+      "Gold marks each quarter", "you spend. The number", "shows your shift.",
+      "Four start the next shift.", "B cancels a quote." },
     { I_PAPER, "The balance sheet",
       "House cash is separate", "from wages in the pit.", "Check both before work.",
       "Left or Right changes tab.", "Up or Down reads the list." },
@@ -181,7 +184,11 @@ static const Lesson lessons[]={
       "Only a Lord Provost", "may pass. Each path", "asks three things of you.",
       "Read the three paths.", "Check your provisions." },
     { I_PEAK, "Keep your resolve",
+#ifdef MINE_HOURS
+      "Compare each Resolve loss.", "A commits your answer.", "At zero you fall.",
+#else
       "Numbers on the right", "show the cost in resolve.", "At zero you fall.",
+#endif
       "Give the requested good", "or spend leverage first." }
 };
 typedef char CardsMatch[sizeof lessons/sizeof *lessons==TIP_COUNT-1u ? 1 : -1];
@@ -193,6 +200,15 @@ static const char *const chapters[]={
 static const uint8_t first[]={
     TIP_DEED,TIP_CREDIT,TIP_HOUSE,TIP_WORLD,TIP_TOWN,TIP_MARKET,TIP_CHAPEL,TIP_COUNT
 };
+
+#ifdef MINE_HOURS
+void menu_lesson_heading(uint8_t id) MINE_BANKED
+{
+    const Lesson *p=&lessons[id-1u];
+    if (!U.leaf) { U.art=p->scene; U.start=5u; }
+    headline(U.start+1u,p->title);
+}
+#endif
 
 void page_tutorial(void) MINE_BANKED
 {
@@ -232,7 +248,7 @@ uint8_t tutorial_lesson(uint8_t id,uint8_t review) MINE_BANKED
         row(14,"Or pick Plot a line.");
     } else if (!review && id==TIP_HOUSE && U.page==PG_INTRO) {
 #ifdef MINE_HOURS
-        row(13,"Select opens the Cabinet.");
+        row(13,"Select opens Core.");
         row(14,"Open boxed i to read a term.");
 #else
         row(13,"Tap Up then A to explore");

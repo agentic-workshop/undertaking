@@ -177,6 +177,13 @@ uint8_t campaign_save(void) MINE_BANKED;
 uint8_t campaign_restore(void) MINE_BANKED;
 uint8_t campaign_slot(void) MINE_BANKED;
 uint16_t campaign_saved_turn(void) MINE_BANKED;
+#ifdef MINE_HOURS
+void campaign_new_deed(void) MINE_BANKED;
+uint8_t campaign_replacing(void) MINE_BANKED;
+uint8_t campaign_workshop_check(uint8_t code,uint8_t ward) MINE_BANKED;
+uint8_t campaign_estate_check(uint8_t code,uint8_t id) MINE_BANKED;
+uint8_t campaign_city_note_check(void) MINE_BANKED;
+#endif
 uint8_t campaign_next(void) MINE_BANKED;
 uint8_t campaign_random(uint8_t bound) MINE_BANKED;
 uint8_t campaign_enough(uint16_t price) MINE_BANKED;

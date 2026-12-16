@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "craft-book",
+    "title": "Open the Patent Book",
+    "deck": "Buy one rank at a time. A purchased study applies to every lease in the House.",
+    "route": "Trade > Exchange and College > Patents & research",
+    "pictures": [
+      [
+        "supplemental/patent-book-engineering",
+        "Use the six tabs to see the four current ranks, next prices and missing studies."
+      ],
+      [
+        "lamplight/ventilation-blocked",
+        "The displayed $24 covers Ventilation only. Study Drainage opens the missing foundation."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the offer",
+        "Open the Cabinet with Select and go to Trade. Scroll down to the Exchange and College page and choose Patents & research. Left and Right choose one of six branches. Up and Down move through its studies. Press A on a name to compare Held with Next, then choose [i] Study notes for scope and exceptions."
+      ],
+      [
+        "Follow a prerequisite",
+        "A branch begins with two foundations. Each can reach II independently. To buy III, IV or V, hold the other foundation at I, II or III respectively. Each advanced study needs its own foundation at the rank you intend to buy. Study links lead straight to the missing rank."
+      ],
+      [
+        "Sign once",
+        "Review purchase opens when the House can pay and the prerequisite is met. Check House after fee and elapsed time, then press A to sign. Each rank costs one quarter. The fourth closes the shift with the new rank in force. B backs out for free. Sign while stopped, before choosing a Summit route."
+      ],
+      [
+        "Carry old knowledge",
+        "In personal command, press Select and choose PATENT BOOK to use the same House account. The College also opens this book. Earlier journals carry old mine studies in as rank I for the whole House. Old College I brings Metallurgy I. College II brings Metallurgy I and Binding I."
+      ]
+    ],
+    "tip": "Read the linked study and press B back to the blocked purchase after signing. Rank V marks the study complete.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:178",
+      "mine/campaign/hours/cabinet.c:218",
+      "mine/campaign/hours/field.c:11",
+      "mine/campaign/journal.c:320",
+      "acceptance/undertaking-hours/flow/research/README.md"
+    ]
+  },
+  {
+    "id": "craft-engineering",
+    "title": "Engineering patents",
+    "deck": "Use Engineering to improve moving machinery and unlock four fittings you can order separately in the mine.",
+    "route": "Patents & research > Eng",
+    "pictures": [
+      [
+        "depths/patent-1",
+        "Extraction I immediately saves a drill tick. Heavy drill is the newly available field order."
+      ],
+      [
+        "depths/patent-3",
+        "Gunnery follows Extraction. Its guard line applies while a holding has a patrol on duty."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Haulage and Extraction are the foundations. Armour follows Haulage and Gunnery follows Extraction. Plain rail and turrets benefit immediately. Cart speeds are percentages of ordinary rank-zero travel speed. Rank I opens FAST CART. Armour lengthens the interval between strikes on structures, including the lift. Cart attacks keep their usual interval."
+      ]
+    ],
+    "tip": "Inspect the bunker, posts and freight buffer first. Extraction speeds a working drill cycle, while Drill Roster raises away output.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/src/sim_freight.c:143",
+      "mine/src/sim_combat.c:269",
+      "mine/src/sim_combat.c:584",
+      "acceptance/undertaking-hours/engineering/README.md"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Haulage",
+          "18 / 27 / 40 / 57 / 78",
+          "Plain 110 / 120 / 130 / 140 / 150%. Fitted 220 / 240 / 260 / 280 / 300%."
+        ],
+        [
+          "Extraction",
+          "24 / 33 / 46 / 63 / 84",
+          "Drill cycle saves 1 / 2 / 3 / 4 / 5 ticks. Heavy drill at I."
+        ],
+        [
+          "Armour",
+          "28 / 37 / 50 / 67 / 88",
+          "Enemy strike gap +2 / 4 / 6 / 8 / 10 ticks. Armoured lift at I."
+        ],
+        [
+          "Gunnery",
+          "28 / 37 / 50 / 67 / 88",
+          "Shot damage and patrol Wilds guard each +1 / 2 / 3 / 4 / 5. Arc turret at I."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-workings",
+    "title": "Workings patents",
+    "deck": "Use Workings to cut an expensive route, burn each sack longer, or lower Darkness across several holdings.",
+    "route": "Patents & research > Wks",
+    "pictures": [
+      [
+        "depths/patent-5",
+        "At rank zero the wet cut is barred. Drainage I permits it immediately."
+      ],
+      [
+        "depths/fuel-for-deep-works",
+        "Coal reserve is fuel you still hold. Coal burned counts sacks already spent."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Survey and Drainage are the foundations. Boilers follows Survey and Ventilation follows Drainage. Survey discounts shaft and tunnel jobs on plan tickets, even on a single commissioned job. Every planned cut costs at least $1. Ventilation lowers pressure before the forecast shares its 64 chances."
+      ]
+    ],
+    "tip": "A cold boiler at Boilers IV can cover one 64-tick away shift from one sack. At V it has eight ticks to spare.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/campaign/hours/plans.c:14",
+      "mine/campaign/hours/plans.c:62",
+      "mine/campaign/hours/fuel.c:41",
+      "mine/campaign/hours/risk.c:94",
+      "acceptance/undertaking-hours/flow/wet/README.md"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Survey",
+          "12 / 21 / 34 / 51 / 72",
+          "Plan cuts save $1 / 2 / 3 / 4 / 5 each. Budget adds $2 / 4 / 6 / 8 / 10."
+        ],
+        [
+          "Drainage",
+          "15 / 24 / 37 / 54 / 75",
+          "Wet cuts allowed from I. Plan wet cuts save $0 / 1 / 2 / 3 / 4 each."
+        ],
+        [
+          "Boilers",
+          "24 / 33 / 46 / 63 / 84",
+          "40 / 48 / 56 / 64 / 72 burn ticks per sack. At 0, 32."
+        ],
+        [
+          "Ventilation",
+          "24 / 33 / 46 / 63 / 84",
+          "Darkness pressure drops 2 / 4 / 6 / 8 / 10. Lamp Round needs I."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-industry",
+    "title": "Industry patents",
+    "deck": "Study to sell through the Port, make higher goods, or buy more working time when the Chapel takes Tonic.",
+    "route": "Patents & research > Ind",
+    "pictures": [
+      [
+        "civic-ledgers/patent-9",
+        "The first Metallurgy licence opens Coil and adds $1 to each owned Glass or Coil batch."
+      ],
+      [
+        "civic-ledgers/patent-11",
+        "Binding needs matching Metallurgy. Its first rank opens Seals and gives one more Summit resolve."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Logistics and Metallurgy are the foundations. Chemistry follows Logistics and Binding follows Metallurgy. Logistics adds the same amount to Express and Dove Relay orders. Metallurgy pays once per owned workshop batch, including batches made by a steward, whose premium comes with the report."
+      ]
+    ],
+    "tip": "Metallurgy I and Binding I together cost $55 and two quarters. If the House already holds a Seal, check other needs first.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/campaign/hours/regional.c:74",
+      "mine/campaign/trade.c:84",
+      "mine/campaign/sleeper.c:107",
+      "mine/campaign/borough.c:250"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Logistics",
+          "14 / 23 / 36 / 53 / 74",
+          "Port receipts gain $2 / 4 / 6 / 8 / 10 per shipment."
+        ],
+        [
+          "Metallurgy",
+          "20 / 29 / 42 / 59 / 80",
+          "Owned Glass and Coil batches gain $1 / 2 / 3 / 4 / 5. Coil at I."
+        ],
+        [
+          "Chemistry",
+          "18 / 27 / 40 / 57 / 78",
+          "A paid Chapel ward grants 6 / 7 / 8 / 9 / 10 shifts. At 0, five."
+        ],
+        [
+          "Binding",
+          "35 / 44 / 57 / 74 / 95",
+          "Starting Summit resolve +1 / 2 / 3 / 4 / 5. Seal at I."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-capital",
+    "title": "Capital patents",
+    "deck": "Count the repair bills, lots, sales and output-backed renewals you expect before putting House cash into Capital.",
+    "route": "Patents & research > Cap",
+    "pictures": [
+      [
+        "bell-rolls/repair",
+        "The condition and severity lead to a House service bill. Review its current amount on the ticket."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Accounting and Banking are the foundations. Brokerage follows Accounting and Franchise follows Banking. Accounting leaves redrilling at $23. The Council uses filed pit condition for surety. Banking adds to a repeat advance backed by output, with the sum locked at signature. First notes and unbacked renewals keep their usual terms."
+      ]
+    ],
+    "tip": "Compare full lot totals when using Brokerage. Reversing a purchase at the counter still loses money on each unit.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/campaign/survey.c:231",
+      "mine/campaign/trade.c:372",
+      "mine/campaign/sleeper.c:57",
+      "mine/campaign/hours/market.c:106",
+      "mine/campaign/streets.c:442"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Accounting",
+          "14 / 23 / 36 / 53 / 74",
+          "Fault repair saves $1 / 2 / 3 / 4 / 5, minimum bill $1."
+        ],
+        [
+          "Banking",
+          "18 / 27 / 40 / 57 / 78",
+          "Surety per missing working pit falls $1 / 2 / 3 / 4 / 5. Backed renewal adds the same."
+        ],
+        [
+          "Brokerage",
+          "24 / 33 / 46 / 63 / 84",
+          "Exchange bid gains up to $1 / 2 / 3 / 4 / 5 per unit. Ask steady."
+        ],
+        [
+          "Franchise",
+          "23 / 32 / 45 / 62 / 83",
+          "City lot saves $1 / 2 / 3 / 4 / 5, minimum lot price $1."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-service",
+    "title": "Service patents",
+    "deck": "Buy Service before a hiring round, a run of productive shifts or a long absence from Saint Orra.",
+    "route": "Patents & research > Svc",
+    "pictures": [
+      [
+        "chamber/patent-17",
+        "Mentoring applies every time an officer earns service. This first rank gives one extra XP."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Recruiting and Mentoring are the foundations. Discipline follows Recruiting and Diplomacy follows Mentoring. Recruiting applies at intake. Mentoring adds XP once work earns it. Diplomacy’s vote guard gains at II and IV also reduce the rival’s standing loss by one point each at a paid audience."
+      ]
+    ],
+    "tip": "Discipline III lets an idle officer shed one corruption per shift. Faults, overdue debt and crisis may still raise corruption in service.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/campaign/hours/leaders.c:98",
+      "mine/campaign/hours/leaders.c:289",
+      "mine/campaign/hours/careers.c:164",
+      "mine/campaign/hours/loyalty.c:71",
+      "mine/campaign/hours/standing.c:50"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Recruiting",
+          "12 / 21 / 34 / 51 / 72",
+          "Signing fee saves $1 / 2 / 3 / 4 / 5. Intake XP and loyalty each +3 / 6 / 9 / 12 / 15."
+        ],
+        [
+          "Mentoring",
+          "14 / 23 / 36 / 53 / 74",
+          "Extra service XP +1 / 2 / 3 / 4 / 5 each time earned."
+        ],
+        [
+          "Discipline",
+          "17 / 26 / 39 / 56 / 77",
+          "Corruption resistance +1 / 2 / 3 / 4 / 5. Idle recovery from III."
+        ],
+        [
+          "Diplomacy",
+          "22 / 31 / 44 / 61 / 82",
+          "Politics pressure falls 2 / 4 / 6 / 8 / 10. Vote guard +0 / 1 / 1 / 2 / 2."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-state",
+    "title": "State patents",
+    "deck": "Give theft fewer chances, cultivate a useful patron, or prepare the House for expensive evidence and rites.",
+    "route": "Patents & research > State",
+    "pictures": [
+      [
+        "bell-evidence/patent-20",
+        "Watch I takes two points of Crime pressure off every holding."
+      ],
+      [
+        "bell-evidence/patent-22",
+        "Archives I opens after Watch I. The discounted case fee stops at one dollar."
+      ]
+    ],
+    "blocks": [
+      [
+        "Two paths",
+        "Watch and Patronage are the foundations. Archives follows Watch and Warding follows Patronage. Archives leaves evidence, venue and goods requirements in place. Apply Warding to rite power, down to one, before paying the toll. The requested good then subtracts up to two more."
+      ]
+    ],
+    "tip": "Patronage helps paid audiences and Sixth Bell sponsorship. A hostile faction’s amends give their ordinary standing gain.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/science.c:48",
+      "mine/campaign/hours/standing.c:65",
+      "mine/campaign/hours/standing.c:180",
+      "mine/campaign/hours/cases.c:33",
+      "mine/campaign/sleeper.c:44"
+    ],
+    "table": {
+      "head": [
+        "Study",
+        "Fees I to V ($)",
+        "Held effects I to V"
+      ],
+      "widths": [
+        0.19,
+        0.32,
+        0.49
+      ],
+      "rows": [
+        [
+          "Watch",
+          "12 / 21 / 34 / 51 / 72",
+          "Crime pressure falls 2 / 4 / 6 / 8 / 10."
+        ],
+        [
+          "Patronage",
+          "18 / 27 / 40 / 57 / 78",
+          "Paid audience and qualifying sponsorship gain +1 / 2 / 3 / 4 / 5 standing."
+        ],
+        [
+          "Archives",
+          "18 / 27 / 40 / 57 / 78",
+          "Eligible case fees save $1 / 2 / 3 / 4 / 5, floor $1. Linked steps included at V."
+        ],
+        [
+          "Warding",
+          "28 / 37 / 50 / 67 / 88",
+          "Rite 1/2/3 maximum power saved. I 1/0/0. II 1/1/0. III 1/1/1. IV 2/1/1. V 2/2/1."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-field-equipment",
+    "title": "Fit the patent in the mine",
+    "deck": "Buy the licence with House money, then check the field quote at the exact site where the upgrade will work.",
+    "route": "Take command",
+    "pictures": [
+      [
+        "depths/posted-hands",
+        "The heavy drill and ordinary tower each have a hand posted at depth 24."
+      ]
+    ],
+    "blocks": [
+      [
+        "Read the field quote",
+        "Move to the site and press A. Pick the fitting and review its charge to the pit till before confirming. Depth adds to some prices. A heavy drill replacing an ordinary drill saves $10 on its base price. Repair the founding drum under its signed agreement first."
+      ]
+    ],
+    "tip": "A heavy drill uses three steam and a posted hand. A standard drill uses two steam and normally cuts two units at a time.",
+    "sources": [
+      "mine/src/ui.c:382",
+      "mine/src/placement.c:31",
+      "mine/src/sim.c:207",
+      "mine/src/sim.c:546",
+      "mine/src/sim_freight.c:319",
+      "mine/src/sim_combat.c:53",
+      "acceptance/undertaking-hours/journeys/depths/README.md"
+    ],
+    "table": {
+      "head": [
+        "Field order",
+        "Patent and base",
+        "Place and working effect"
+      ],
+      "widths": [
+        0.25,
+        0.22,
+        0.53
+      ],
+      "rows": [
+        [
+          "FAST CART",
+          "Haulage I, $10",
+          "Fit on an ordinary rail cell. Doubles travel speed on its section."
+        ],
+        [
+          "HEAVY DRILL",
+          "Extraction I, $24",
+          "Use a connected, lit face. Up to 3 ore per cut, or 4 on cleavable copper."
+        ],
+        [
+          "ARMOUR LIFT",
+          "Armour I, $22",
+          "Use the surface hoist. 32 HP, 1 tick per row, and 1 less damage on larger blows."
+        ],
+        [
+          "ARC TURRET",
+          "Gunnery I, $18",
+          "Upgrade a turret. Range 8, 5 damage at Gunnery I, 3 steam. Needs a free, lit pad outward."
+        ],
+        [
+          "CRANE",
+          "None, $12",
+          "Beside the surface hoist. Uses 2 steam to load up to 2 ore per action."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-wet-plan",
+    "title": "Price a route before studying",
+    "deck": "Review the same work list before and after a study. A cut already priced at $1 has reached the minimum.",
+    "route": "Mine plan & budget",
+    "pictures": [
+      [
+        "craft-current/shallow-iv",
+        "This shallow route costs $43 at Drainage IV. The next rank saves nothing on it."
+      ],
+      [
+        "craft-current/deep-iv",
+        "Three deeper cuts can still get cheaper. The $75 survey shows $3 saved at Drainage V."
+      ]
+    ],
+    "blocks": [
+      [
+        "Quote your next job",
+        "At the pit, choose Mine works, then Survey and work orders. Compare Thrift, Yield, Protection or Fuel. Review the first job and the Whole survey before signing. An away commission surveys at the next shift. At the active pit, Order one job yourself quotes just the first job."
+      ],
+      [
+        "Read the wet estimate",
+        "A wet route can list the saving from the next Drainage rank. Each planned wet cut still above $1 contributes one dollar. A shallow route at Drainage IV can already have every wet cut at its floor. A deeper quote of $75 can fall to $72 at V if three cuts qualify."
+      ],
+      [
+        "Pair Survey with a Drill",
+        "Survey II cuts $2 per tunnel or shaft job and raises a Fuel plan’s $80 cap to $84. A Lieutenant at level 2 with Second Survey can take up to $2 more off those jobs. A first shaft quoted at $8 can become $6 with the patent and $4 with both."
+      ],
+      [
+        "Choose personal command",
+        "At a wet face, Drainage I lets you sign TUNNEL from personal command. The pit pays its field price. To use the plan discounts, open the mine plan and commission the work through the House. Keep $12 in the House purse and $28 in the pit for plan orders."
+      ]
+    ],
+    "tip": "At $1 per cut, Second Survey has exhausted its savings on that route. Hired Guard can still soften incidents.",
+    "sources": [
+      "mine/campaign/hours/orders.c:45",
+      "mine/campaign/hours/plans.c:62",
+      "mine/campaign/hours/plans.c:316",
+      "mine/campaign/hours/geology.c:108",
+      "acceptance/undertaking-hours/flow/wet/README.md",
+      "acceptance/undertaking-hours/journeys/depths/README.md"
+    ]
+  },
+  {
+    "id": "craft-kit",
+    "title": "Put Lamp Round in service",
+    "deck": "Choose the skill and the post where it will work. Check its study, promotion, service level and vocation or quirk.",
+    "route": "Staff > Company register > Choose tactical kit",
+    "pictures": [
+      [
+        "lamplight/orders",
+        "Shaw has the required rank and level. Study Ventilation I is the next selectable requirement."
+      ],
+      [
+        "lamplight/in-service",
+        "The slot now shows Lamp Round as current. Set and in service confirms the mine posting."
+      ]
+    ],
+    "blocks": [
+      [
+        "Open the kit",
+        "In the Cabinet’s Staff tab, choose Company register and select the officer. Choose tactical kit opens for an officer with an appointment. Otherwise open Read complete sheet, go to Orders and choose Review tactical kit. Left and Right switch between Orders and Drills. Scroll down for the other three choices."
+      ],
+      [
+        "Read the skill requirements",
+        "Open the skill entry marked [i]. Check promotion rank, service level, patent and the vocation or quirk. Lamp Round requires Lieutenant, service level 1 and Ventilation I. It also requires Mine vocation or Methodical. The kit lists the first missing requirement. An eligible quirk counts even if the record shows Latent."
+      ],
+      [
+        "Follow the missing study",
+        "On deed 51A7, Inez Shaw already had the required service and promotion. Select Study Ventilation I on her kit, then Study Drainage from the blocked purchase. Buy Drainage I for $15. Return and buy Ventilation I for $24. The House spends $39 and uses two quarters."
+      ],
+      [
+        "Sign and check the post",
+        "Press B back to the kit and select Review selection on Lamp Round. Signing costs $0 and one quarter, keeping the equipped Drill. With Shaw still at a mine the Order works at once. On this visit her signature closed the shift and the Nine Bells report showed Darkness at 0 in 64."
+      ]
+    ],
+    "tip": "After a transfer, reopen the kit or the Work sheet. Set. Needs names the post that activates the equipped skill.",
+    "sources": [
+      "mine/campaign/hours/roster.c:125",
+      "mine/campaign/hours/profiles.c:133",
+      "mine/campaign/hours/tactics.c:43",
+      "mine/campaign/hours/talents.c:11",
+      "acceptance/undertaking-hours/flow/research/README.md"
+    ]
+  },
+  {
+    "id": "craft-orders",
+    "title": "Six Orders and their posts",
+    "deck": "The selected Order shapes a steward’s work or the Envoy’s business, and there is one slot per officer.",
+    "route": "Choose tactical kit > Orders",
+    "blocks": [
+      [
+        "Read the forecast",
+        "Pressure changes apply before the forecast apportions 64 chances. Open the holding forecast after signing. Check that the steward’s vocation or quirk qualifies. After an absence, check the steward’s post and consult the latest reports."
+      ],
+      [
+        "Choosing at a mine",
+        "A working pit with enough crew, coal and ore can use Drill Roster. To prepare the same officer for a spell of heavy tremors, equip Lamp Round and let the pit’s away output fall. A paid audience gains standing through Petition Docket. Amends follow their usual terms."
+      ]
+    ],
+    "tip": "A holding means a leased mine, rail support post or ward. A House office alone counts only for the specified office skill.",
+    "sources": [
+      "mine/campaign/hours/talents.c:11",
+      "mine/campaign/hours/talents.c:61",
+      "mine/campaign/hours/risk.c:94",
+      "mine/campaign/hours/shift.inc:28",
+      "mine/campaign/hours/standing.c:65"
+    ],
+    "table": {
+      "head": [
+        "Order",
+        "Rank, level and patent",
+        "Vocation or quirk",
+        "Post and effect"
+      ],
+      "widths": [
+        0.17,
+        0.25,
+        0.22,
+        0.36
+      ],
+      "rows": [
+        [
+          "Lamp Round",
+          "Lieutenant, 1. Ventilation I",
+          "Mine or Methodical",
+          "Mine. Darkness pressure −6."
+        ],
+        [
+          "Scout Line",
+          "Lieutenant, 1. Gunnery I",
+          "Rail or Trackwise",
+          "Mine or rail holding. Wilds pressure −6."
+        ],
+        [
+          "Ward Hearing",
+          "Lieutenant, 1. Diplomacy I",
+          "Ward or Tactful",
+          "Ward. Politics pressure −6."
+        ],
+        [
+          "Night Watch",
+          "Lieutenant, 1. Watch I",
+          "Rail, Ward or Restless",
+          "Any holding. Crime pressure −3."
+        ],
+        [
+          "Drill Roster",
+          "Captain, 3. Extraction II",
+          "Mine or Practical",
+          "Mine. Up to 1 more ore in a staffed away shift."
+        ],
+        [
+          "Petition Docket",
+          "Captain, 3. Patronage II",
+          "Ward or Tactful",
+          "House Envoy. Paid audience gains 1 more standing."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-drills",
+    "title": "Drills for the second slot",
+    "deck": "Keep one Drill alongside the Order and change it ahead of the shift that needs its benefit.",
+    "route": "Choose tactical kit > Drills",
+    "blocks": [
+      [
+        "Keep the right Drill",
+        "Serving means an active holding appointment, city regency or House office. At a mine, Second Survey and Hired Guard compete for the same Drill slot. Wage Book stacks with Accounting on service repairs, with a $1 floor and a fixed redrill bill."
+      ]
+    ],
+    "tip": "Use Review removal to clear just that slot for $0 and one quarter. Replacing the Drill also keeps the current Order.",
+    "sources": [
+      "mine/campaign/hours/talents.c:11",
+      "mine/campaign/hours/tactics.c:87",
+      "mine/campaign/hours/risk.c:220",
+      "mine/campaign/hours/loyalty.c:71",
+      "mine/campaign/survey.c:231"
+    ],
+    "table": {
+      "head": [
+        "Drill",
+        "Rank, level and patent",
+        "Vocation or quirk",
+        "Post and effect"
+      ],
+      "widths": [
+        0.17,
+        0.25,
+        0.22,
+        0.36
+      ],
+      "rows": [
+        [
+          "Open Books",
+          "Lieutenant, 1. Accounting I",
+          "Rail, Ward or Methodical",
+          "Serving. Resists 2 corruption per shift."
+        ],
+        [
+          "Shared Table",
+          "Lieutenant, 1. Mentoring I",
+          "Mine, Ward or Tactful",
+          "Serving. Adds 2 loyalty per shift before deductions."
+        ],
+        [
+          "Hired Guard",
+          "Captain, 3. Gunnery II",
+          "Mine, Rail or Practical",
+          "Any holding. Incident force −1. A force of 1 can fall to zero."
+        ],
+        [
+          "Cargo Tally",
+          "Captain, 3. Logistics II",
+          "Rail or Trackwise",
+          "Open holding with fitted Loading crane. Enables its extra return."
+        ],
+        [
+          "Wage Book",
+          "Captain, 3. Accounting II",
+          "Rail, Ward or Methodical",
+          "Keeper of the Purse. House fault repair bills fall $1."
+        ],
+        [
+          "Second Survey",
+          "Lieutenant, 2. Survey II",
+          "Mine or Methodical",
+          "Mine. Planned shafts and tunnels save $2 per job."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-training-for-jobs",
+    "title": "Qualify someone for the job",
+    "deck": "A work assignment earns experience, a promotion grants rank, and neither replaces the right patent or vocation.",
+    "route": "Staff > Company register > Read complete sheet",
+    "pictures": [
+      [
+        "lamplight-check/order-entry",
+        "A skill entry lists the promotion and service requirements on separate lines."
+      ],
+      [
+        "protection-post/cato-interview",
+        "Cato qualifies by Rail vocation or Trackwise for two separate skills once trained."
+      ]
+    ],
+    "blocks": [
+      [
+        "Hire for the job",
+        "Read vocation and quirk on the portrait card before you choose Review retainer. A Trackwise recruit can learn Scout Line or Cargo Tally outside Rail. Recruiting III starts a new hire with 9 XP and 69 loyalty. Set aside the separate $8 promotion fee."
+      ],
+      [
+        "Budget productive shifts",
+        "Levels 1 to 5 begin at 8, 24, 48, 84 and 132 XP. Pay $8 at 8 XP for Lieutenant, $16 at 28 XP for Captain and $27 at 60 XP for Principal. Many Captain skills also need level 3, so plan for 48 XP before equipping them."
+      ],
+      [
+        "Train through service",
+        "Mentoring I makes a shift that earns 1 XP count for 2. A recruit starting at 0 can then reach Lieutenant eligibility in four productive shifts and level 3 in twenty-four. A sound post with receipts earns XP. The City Regent earns service too. An office on its own gives no service XP."
+      ],
+      [
+        "Check on the appointment",
+        "An officer can hold a working post and a House office at the same time. Put a qualified Wage Book officer in the Purse office to discount repairs elsewhere. For Lamp Round, appoint your officer as the mine’s steward. A paid hand on a drill or tower is a separate post."
+      ]
+    ],
+    "tip": "When making readier hires, compare Recruiting’s prospective intake to a promotion already within reach of the officer you employ.",
+    "sources": [
+      "mine/campaign/hours/leaders.c:98",
+      "mine/campaign/hours/leaders.c:269",
+      "mine/campaign/hours/careers.c:4",
+      "mine/campaign/hours/careers.c:164",
+      "mine/campaign/hours/talents.c:11"
+    ]
+  },
+  {
+    "id": "craft-gear",
+    "title": "Change a holding’s fitting",
+    "deck": "Read the effect on all four odds before exchanging a holding’s basic fitting for a specialised one.",
+    "route": "Works > Defences & fittings > Gear",
+    "pictures": [
+      [
+        "supplemental/gear-nine-bells",
+        "In use marks the single fitting currently applied. The other three lines open quotes."
+      ],
+      [
+        "supplemental/loading-crane-quote",
+        "The crane quote names the old fitting, the next odds and the time due."
+      ]
+    ],
+    "blocks": [
+      [
+        "Fit or remove",
+        "Use Gear to select Quote fitting or Quote removal. Sign for the House fee and one quarter. Its posted effects combine with patents, Orders and existing permanent works. The four chances share one draw, so compare the whole quote."
+      ]
+    ],
+    "tip": "A crane with Cargo Tally at open Dove Relay adds $2 rent and cuts $4 off the $7 Port transfer fee.",
+    "sources": [
+      "mine/campaign/hours/gear.c:11",
+      "mine/campaign/hours/risk.c:94",
+      "mine/campaign/hours/regional.c:86",
+      "mine/campaign/hours/clock.c:25",
+      "acceptance/undertaking-hours/equipment/README.md"
+    ],
+    "table": {
+      "head": [
+        "Fitting",
+        "Fee",
+        "Pressure and working effect"
+      ],
+      "widths": [
+        0.27,
+        0.13,
+        0.6
+      ],
+      "rows": [
+        [
+          "Plain fitting",
+          "$3",
+          "Removes existing gear. Restores ordinary gear exposure."
+        ],
+        [
+          "Loading crane",
+          "$16",
+          "Crime +5. With Cargo Tally at an open post, up to +1 ore in an away shift or +$2 rent elsewhere."
+        ],
+        [
+          "Hooded lamps",
+          "$10",
+          "Darkness −8 and Wilds +4."
+        ],
+        [
+          "Lock boxes",
+          "$12",
+          "Crime −8 and Politics +3."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-sockets",
+    "title": "The eight machine sockets",
+    "deck": "Fit each permanent part to a sound, leased workshop and budget a component alongside the cash on its quote.",
+    "route": "Refine > Machine sockets",
+    "blocks": [
+      [
+        "Read College rank",
+        "A socket’s rank 1 means Metallurgy I and rank 2 means Binding I. A working College privilege from frontage takes $3 off each installation fee. A signature spends the quoted component and one quarter. Both sockets can work together."
+      ],
+      [
+        "Count what you will make",
+        "When just one shelf space remains, a doubling plate yields one. At 99, production waits. Cargo already reserved for delivery counts for standing orders. Any batch premium also travels with the steward’s report."
+      ]
+    ],
+    "tip": "With Metallurgy II and Cutting wheel, an owned Glassworks earns $6 per batch whether it makes one pane or two.",
+    "sources": [
+      "mine/campaign/socket.c:4",
+      "mine/campaign/trade.c:59",
+      "mine/campaign/trade.c:84",
+      "mine/campaign/hours/research.c:29",
+      "mine/campaign/streets.c:350",
+      "mine/campaign/hours/clock.c:25"
+    ],
+    "table": {
+      "head": [
+        "Ward and plate",
+        "Required study",
+        "List fee and part",
+        "Effect"
+      ],
+      "widths": [
+        0.24,
+        0.21,
+        0.19,
+        0.36
+      ],
+      "rows": [
+        [
+          "Glassworks I\nTwin mould",
+          "None",
+          "$16 + 1 Glass",
+          "Up to 2 Glass per batch."
+        ],
+        [
+          "Glassworks II\nCutting wheel",
+          "Metallurgy I",
+          "$9 + 1 Tonic",
+          "Earns $4 per batch, including a double batch."
+        ],
+        [
+          "Physic Row I\nTwin phial",
+          "None",
+          "$18 + 1 Glass",
+          "Up to 2 Tonic per batch."
+        ],
+        [
+          "Physic Row II\nCold still",
+          "Metallurgy I",
+          "$9 + 1 Coil",
+          "No Tonic tremors. Waives the $1 standing batch fee."
+        ],
+        [
+          "Engine Hall I\nGovernor",
+          "Metallurgy I",
+          "$12 + 1 Glass",
+          "No Coil tremors. Waives the $1 standing batch fee."
+        ],
+        [
+          "Engine Hall II\nScrap press",
+          "Binding I",
+          "$14 + 1 Coil",
+          "Earns $6 per batch."
+        ],
+        [
+          "Seal Court I\nProof die",
+          "Binding I",
+          "$10 + 1 Seal",
+          "Hand-batched Seals add 1 leverage, up to 99."
+        ],
+        [
+          "Seal Court II\nCrown stamp",
+          "Binding I",
+          "$12 + 1 Coil",
+          "Earns $10 per batch."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "craft-specialise",
+    "title": "Price the whole specialisation",
+    "deck": "Compare a patent with the equipment, people and ingredients it will need before the next shift can pay.",
+    "pictures": [
+      [
+        "lamplight/round-ready",
+        "After the patents are held, Shaw’s kit can sign Lamp Round for a further quarter."
+      ],
+      [
+        "public-stocks/crown-seal",
+        "On this deed the first Seal came from a guest batch before the House leased Seal Court."
+      ]
+    ],
+    "blocks": [
+      [
+        "Protect a working mine",
+        "A House with $39 available can study Drainage I and Ventilation I and use the latter to qualify a Lieutenant for Lamp Round. At that mine, Ventilation I and Lamp Round together cut Darkness pressure by eight before scaling. Ventilation alone cuts two points off other holdings."
+      ],
+      [
+        "Compare a fitting",
+        "Hooded lamps also cut eight Darkness pressure at one holding for $10, while adding four Wilds pressure. That alternative suits a single mine which already has Wilds cover. Compare all four chances and remember the lamp fitting takes the slot a future Loading crane could use."
+      ],
+      [
+        "Put a crane to work",
+        "Logistics II costs $37 from a blank book. Add $24 to promote a qualified officer from Retained to Captain and $16 to fit the crane, for $77 before the hire, lease and any rail. The officer must reach 48 XP and sign Cargo Tally. Confirm the post is still open."
+      ],
+      [
+        "Count the held goods",
+        "Starting from zero, Metallurgy I plus Binding I costs $55. After that, making a Seal still needs one Coil, one Tonic and half a shift. Guest work adds $4. Buying more Binding will help starting resolve on the mountain. For a Seal alone, the first rank opens the recipe."
+      ]
+    ],
+    "tip": "Check House after fee and the next patrol or report before buying. A quarter can carry you into settlement.",
+    "sources": [
+      "mine/campaign/hours/research.c:10",
+      "mine/campaign/hours/gear.c:11",
+      "mine/campaign/hours/risk.c:94",
+      "mine/campaign/hours/talents.c:11",
+      "mine/campaign/hours/careers.c:4",
+      "mine/campaign/trade.c:84",
+      "acceptance/undertaking-hours/flow/research/README.md"
+    ]
+  },
+  {
+    "id": "craft-combinations",
+    "title": "Plan a working combination",
+    "deck": "Choose one result you can check in the field, forecast or receipt before buying further ranks.",
+    "blocks": [
+      [
+        "Leave money for the job",
+        "Treat the rank cost and the cost to use it as separate sums. Haulage III needs Extraction I, so buying it from a blank book takes four purchases and $109. The three Haulage fees total $85. Extraction I adds $24. Budget fittings, staff or fuel as well."
+      ],
+      [
+        "Use the projected terms",
+        "For the ore combination use a Trackwise Mine officer or a Practical Rail officer. On 51A7 try Otto Dorn or Vera Goll. Supply crew, fuel and a working seam. If a new drill says Built. Needs a hand., use INFO to open that drill’s Crew Book."
+      ]
+    ],
+    "tip": "Equip the skill before signing its action or completing the shift. Two skills in the same slot cannot work together.",
+    "sources": [
+      "acceptance/undertaking-hours/engineering/README.md",
+      "acceptance/undertaking-hours/combinations/README.md",
+      "mine/campaign/hours/shift.inc:28",
+      "mine/campaign/hours/standing.c:65",
+      "mine/campaign/trade.c:84"
+    ],
+    "table": {
+      "head": [
+        "Aim",
+        "Put these together",
+        "Check the result"
+      ],
+      "widths": [
+        0.2,
+        0.34,
+        0.46
+      ],
+      "rows": [
+        [
+          "Faster field freight",
+          "Haulage V and six fitted rail edges",
+          "Loaded trip 8 ticks. Plain rail at V takes 16. Plain at 0 takes 24."
+        ],
+        [
+          "More away ore",
+          "Drill Roster, Cargo Tally and Loading crane",
+          "With fuel, wages and stock, a 3-unit away shift can reach 5."
+        ],
+        [
+          "Cheaper repairs",
+          "Accounting II and a Purse officer with Wage Book",
+          "$11 fault bill becomes $8. Purse office also cuts upgrades by $1."
+        ],
+        [
+          "Open Relay income",
+          "Logistics II, Cargo Tally and Loading crane",
+          "$7 transfer fee drops to $3, rent +$2. Either Port route adds $4 gross."
+        ],
+        [
+          "One allied patron",
+          "Patronage II and Envoy with Petition Docket",
+          "$8 Pit Union audience raises 48 to 65 standing. Gain 1 leverage."
+        ],
+        [
+          "Lower workshop tremors",
+          "Metallurgy I, Twin phial and Cold still",
+          "Up to 2 Tonic from 1 Salt and 1 Ichor, with no production tremors."
+        ],
+        [
+          "Protect votes while away",
+          "Diplomacy II and a Captain as House Envoy",
+          "Adds 3 vote guard against challenges, before other factors."
+        ]
+      ]
+    }
+  }
+]

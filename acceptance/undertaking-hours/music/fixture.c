@@ -3,6 +3,8 @@
 #include <gb/gb.h>
 #include "album.h"
 #include "game.h"
+#include "hours/machinery.h"
+#include "hours/response.h"
 #include "score.h"
 
 extern __at (0xc7a0) volatile uint8_t audio_command;
@@ -30,6 +32,8 @@ __at (0xc7a2) volatile uint8_t audio_observed;
 __at (0xd000) Realm realm;
 __at (0xd540) Album album;
 __at (0xdc10) House house;
+__at (0xdc69) uint8_t response_hits;
+uint8_t hours_plant_strikes[SIM_ENEMY_CAPACITY];
 SimState mine_sim;
 MineUi ui;
 

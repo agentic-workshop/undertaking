@@ -1,0 +1,1504 @@
+{
+  "edition": "Undertaking, House of Hours",
+  "deed": "51A7",
+  "romSHA256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07",
+  "locationCount": 20,
+  "centralPlaceCount": 8,
+  "outerCharterCount": 12,
+  "sources": {
+    "nativeCoordinateCode": "mine/campaign/reach.c:6",
+    "terrainCode": "mine/campaign/reach.c:85",
+    "distanceCode": "mine/campaign/survey.c:163",
+    "routeDrawingCode": "mine/campaign/rail.c:172",
+    "foldedAtlasCode": "mine/campaign/atlas.c:369",
+    "wideAtlasProjectionCode": "mine/campaign/atlas.c:490",
+    "cityAddressCode": "mine/campaign/streets.c:26",
+    "cityPlanCode": "mine/campaign/cityscape.c:97",
+    "releaseAtlasCapture": "supplemental/regional-folded-atlas.png",
+    "releaseStreetPlanCapture": "supplemental/saint-orra-plan.png",
+    "releaseStreetLabelsCapture": "supplemental/street-directory.png"
+  },
+  "nativeCoordinates": {
+    "columns": 17,
+    "rows": 13,
+    "origin": "top-left; east is right, south is down",
+    "rowLabels": "A–M, y from 0 through 12",
+    "columnLabels": "1–17, x from 0 through 16; map header and Rail petitions zero-pad 1–9",
+    "storage": "The inner 7 × 5 survey at x=5..11, y=4..8 uses cells 0..34 in row order. Outer cells occupy 35..220, in row order skipping the inner survey.",
+    "offset": "Zero-based odd rows B, D, F, H, J and L sit half a logical hex to the right of an even row. D-pad adjusts x or y by one; geometric neighbors depend on parity.",
+    "neighbors": "E/W = (x±1,y); NW/SW = (x-1+(y&1),y±1); NE/SE = (x+(y&1),y±1), dropping off-map positions.",
+    "axial": "q = x - floor(y/2), r = y; from (x,y) to (x2,y2), let dq=q-q2 and dr=r-r2. Hex distance = (abs(dq)+abs(dr)+abs(dq+dr))/2.",
+    "baseRoadTime": "ceil(distance/2), with no passage fee. An owned clear Iron Depot subtracts two from distances greater than two before rounding. A faster rail journey may reduce time. Trip quotes use whole shifts.",
+    "railTime": "A direct line takes one shift, one change two, and a connected longer route three. Rails connect at linked stations. The game draws each track along a shortest odd-row trace from its lower-index endpoint."
+  },
+  "printProjection": {
+    "recommended": "For point-up regular hexes with horizontal center pitch W, use X = left + W*(x + (y&1)/2), Y = top + W*sqrt(3)/2*y. For a y-up PDF coordinate system, subtract the Y offset from top instead.",
+    "hexVertices": "With radius R = W/sqrt(3), use offsets (0,-R),(W/2,-R/2),(W/2,R/2),(0,R),(-W/2,R/2),(-W/2,-R/2), clockwise in y-down print coordinates.",
+    "stationMarkers": "Place every station marker at the logical hex center. Anchor a label leader to that same center. Keep the river under the markers where its terrain is River, including G09 and E09.",
+    "fullAtlasRaster": "The folded renderer writes each 8px tile at [8*(x+1+(y&1)), 8*(y+1)] on its 160 × 144 LCD. Its pictogram center adds [4,4]. The separate cursor pivots around [14+8*x+4*(y&1),12+8*y]. Tile positions deliberately round the stagger to a full 8px; the cursor represents a half-tile stagger. Use the logical hex grid for a custom map, and the tile anchors for an overlay on the screenshot.",
+    "wideAtlasRaster": "In the panning view, native map_x is 16*(2*x+(y&1)+1-cameraLeftHalfHex) and native map_y is 24*(y-cameraTop+1). This is a compressed 32px horizontal pitch by 24px row pitch. It is a separate arrangement from the folded lens."
+  },
+  "terrainLegend": [
+    {
+      "code": 0,
+      "key": "moor",
+      "label": "Gorse moor"
+    },
+    {
+      "code": 1,
+      "key": "wood",
+      "label": "Pine wood"
+    },
+    {
+      "code": 2,
+      "key": "crag",
+      "label": "High crag"
+    },
+    {
+      "code": 3,
+      "key": "river",
+      "label": "Orra River"
+    },
+    {
+      "code": 4,
+      "key": "ashfield",
+      "label": "Ash field"
+    },
+    {
+      "code": 5,
+      "key": "fen",
+      "label": "Reed fen"
+    },
+    {
+      "code": 6,
+      "key": "hamlet",
+      "label": "Parish"
+    },
+    {
+      "code": 7,
+      "key": "rift",
+      "label": "The split"
+    }
+  ],
+  "terrainRows": [
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      3,
+      2,
+      6,
+      0,
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    [
+      4,
+      2,
+      0,
+      6,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2
+    ],
+    [
+      4,
+      4,
+      4,
+      0,
+      5,
+      5,
+      5,
+      5,
+      3,
+      2,
+      2,
+      2,
+      1,
+      7,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      7,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      4,
+      7,
+      4,
+      4,
+      5
+    ],
+    [
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      5
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      5
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      7,
+      3,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      5,
+      3,
+      6,
+      2,
+      6,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      6,
+      3,
+      5,
+      2,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      7,
+      0,
+      6,
+      0,
+      4,
+      0,
+      4,
+      4,
+      5,
+      3,
+      5,
+      6,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      7,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      5,
+      3,
+      5,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      5,
+      3,
+      5,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0
+    ]
+  ],
+  "riverPath": [
+    {
+      "x": 8,
+      "y": 0,
+      "address": "A09"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "address": "B09"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "address": "C09"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "address": "D09"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "address": "E09"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "address": "F09"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "address": "G09"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "address": "H09"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "address": "I10"
+    },
+    {
+      "x": 9,
+      "y": 9,
+      "address": "J10"
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "address": "K10"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "address": "L09"
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "address": "M09"
+    }
+  ],
+  "locations": [
+    {
+      "id": 0,
+      "name": "Nine Bells",
+      "type": "mine",
+      "address": "H08",
+      "addressUnpadded": "H8",
+      "x": 7,
+      "y": 7,
+      "cell": 23,
+      "terrain": "fen",
+      "role": "Founding pit",
+      "reason": "Work Ichor and inspect the opening account.",
+      "axialQ": 4,
+      "axialR": 7,
+      "foldedTileOriginPx": [
+        72,
+        64
+      ],
+      "foldedTileCenterPx": [
+        76,
+        68
+      ],
+      "foldedCursorCenterPx": [
+        74,
+        68
+      ],
+      "nativeFoldedTileByte": 50,
+      "nativeFoldedTileAttribute": 2,
+      "vectorCenterInPitches": [
+        7.5,
+        6.06217782649107
+      ],
+      "distanceFromSaintOrraHexes": 1,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Nine Bells",
+      "releaseMapCaption": "Ichor Arrears",
+      "releaseQuotedRide": [
+        "Distance 1 hex Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Red Abbey",
+      "type": "mine",
+      "address": "F07",
+      "addressUnpadded": "F7",
+      "x": 6,
+      "y": 5,
+      "cell": 8,
+      "terrain": "moor",
+      "role": "Second mine lease",
+      "reason": "Lease a fresh Cinder face and follow the pit’s work orders.",
+      "axialQ": 4,
+      "axialR": 5,
+      "foldedTileOriginPx": [
+        64,
+        48
+      ],
+      "foldedTileCenterPx": [
+        68,
+        52
+      ],
+      "foldedCursorCenterPx": [
+        66,
+        52
+      ],
+      "nativeFoldedTileByte": 50,
+      "nativeFoldedTileAttribute": 2,
+      "vectorCenterInPitches": [
+        6.5,
+        4.330127018922193
+      ],
+      "distanceFromSaintOrraHexes": 2,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Red Abbey",
+      "releaseMapCaption": "Cinder Arrears",
+      "releaseQuotedRide": [
+        "Distance 2 hexes Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Orphan Hill",
+      "type": "mine",
+      "address": "F11",
+      "addressUnpadded": "F11",
+      "x": 10,
+      "y": 5,
+      "cell": 12,
+      "terrain": "moor",
+      "role": "Deep mine lease",
+      "reason": "Lease a fresh Salt face and the third source of ore.",
+      "axialQ": 8,
+      "axialR": 5,
+      "foldedTileOriginPx": [
+        96,
+        48
+      ],
+      "foldedTileCenterPx": [
+        100,
+        52
+      ],
+      "foldedCursorCenterPx": [
+        98,
+        52
+      ],
+      "nativeFoldedTileByte": 50,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        10.5,
+        4.330127018922193
+      ],
+      "distanceFromSaintOrraHexes": 3,
+      "roadOnlyShifts": 2,
+      "releaseMapLabel": "Orphan Hill",
+      "releaseMapCaption": "Salt Lease $69",
+      "releaseQuotedRide": [
+        "Distance 3 hexes Road",
+        "Trip 2 shifts Arrive 52"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Iron Depot",
+      "type": "depot",
+      "address": "H10",
+      "addressUnpadded": "H10",
+      "x": 9,
+      "y": 7,
+      "cell": 25,
+      "terrain": "fen",
+      "role": "Freight depot",
+      "reason": "An operating Depot shortens long roads and adds an away-pit freight slot.",
+      "axialQ": 6,
+      "axialR": 7,
+      "foldedTileOriginPx": [
+        88,
+        64
+      ],
+      "foldedTileCenterPx": [
+        92,
+        68
+      ],
+      "foldedCursorCenterPx": [
+        90,
+        68
+      ],
+      "nativeFoldedTileByte": 51,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        9.5,
+        6.06217782649107
+      ],
+      "distanceFromSaintOrraHexes": 2,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Iron Depot",
+      "releaseMapCaption": "Freight Lease $33",
+      "releaseQuotedRide": [
+        "Distance 2 hexes Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dove Relay",
+      "type": "relay",
+      "address": "G07",
+      "addressUnpadded": "G7",
+      "x": 6,
+      "y": 6,
+      "cell": 15,
+      "terrain": "moor",
+      "role": "Telegraph relay",
+      "reason": "Speed distant reports or route consignments through the Relay.",
+      "axialQ": 3,
+      "axialR": 6,
+      "foldedTileOriginPx": [
+        56,
+        56
+      ],
+      "foldedTileCenterPx": [
+        60,
+        60
+      ],
+      "foldedCursorCenterPx": [
+        62,
+        60
+      ],
+      "nativeFoldedTileByte": 52,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        6.0,
+        5.196152422706632
+      ],
+      "distanceFromSaintOrraHexes": 2,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Dove Relay",
+      "releaseMapCaption": "Telegraph Lease $32",
+      "releaseQuotedRide": [
+        "Distance 2 hexes Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Saint Orra",
+      "type": "city",
+      "address": "G09",
+      "addressUnpadded": "G9",
+      "x": 8,
+      "y": 6,
+      "cell": 17,
+      "terrain": "river",
+      "role": "Market town",
+      "reason": "Trade, refine goods, study, consider credit and visit the Council.",
+      "axialQ": 5,
+      "axialR": 6,
+      "foldedTileOriginPx": [
+        72,
+        56
+      ],
+      "foldedTileCenterPx": [
+        76,
+        60
+      ],
+      "foldedCursorCenterPx": [
+        78,
+        60
+      ],
+      "nativeFoldedTileByte": 53,
+      "nativeFoldedTileAttribute": 32,
+      "vectorCenterInPitches": [
+        8.0,
+        5.196152422706632
+      ],
+      "distanceFromSaintOrraHexes": 0,
+      "roadOnlyShifts": 0,
+      "releaseMapLabel": "Saint Orra",
+      "releaseMapCaption": "Market, workshops & council",
+      "releaseQuotedRide": [
+        "Your present location",
+        "Choose a calling or plot"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Ash Chapel",
+      "type": "chapel",
+      "address": "I08",
+      "addressUnpadded": "I8",
+      "x": 7,
+      "y": 8,
+      "cell": 30,
+      "terrain": "ashfield",
+      "role": "Chapel",
+      "reason": "Bring petitions and Tonics. Some promises and offerings are made here.",
+      "axialQ": 3,
+      "axialR": 8,
+      "foldedTileOriginPx": [
+        64,
+        72
+      ],
+      "foldedTileCenterPx": [
+        68,
+        76
+      ],
+      "foldedCursorCenterPx": [
+        70,
+        76
+      ],
+      "nativeFoldedTileByte": 54,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        7.0,
+        6.928203230275509
+      ],
+      "distanceFromSaintOrraHexes": 2,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Ash Chapel",
+      "releaseMapCaption": "A refuge for broken oaths",
+      "releaseQuotedRide": [
+        "Distance 2 hexes Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Mount Orra",
+      "type": "mountain",
+      "address": "E09",
+      "addressUnpadded": "E9",
+      "x": 8,
+      "y": 4,
+      "cell": 3,
+      "terrain": "river",
+      "role": "Survey House and summit",
+      "reason": "Visit Upper Survey House hearings. The summit opens under the Lord Provost.",
+      "axialQ": 6,
+      "axialR": 4,
+      "foldedTileOriginPx": [
+        72,
+        40
+      ],
+      "foldedTileCenterPx": [
+        76,
+        44
+      ],
+      "foldedCursorCenterPx": [
+        78,
+        44
+      ],
+      "nativeFoldedTileByte": 55,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        8.0,
+        3.4641016151377544
+      ],
+      "distanceFromSaintOrraHexes": 2,
+      "roadOnlyShifts": 1,
+      "releaseMapLabel": "Mount Orra",
+      "releaseMapCaption": "Survey House open. Peak shut.",
+      "releaseQuotedRide": [
+        "Distance 2 hexes Road",
+        "Trip 1 shift Arrive 51"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Coal Hospice",
+      "type": "freight",
+      "address": "I03",
+      "addressUnpadded": "I3",
+      "x": 2,
+      "y": 8,
+      "cell": 145,
+      "terrain": "moor",
+      "role": "Freight charter",
+      "reason": "Delivers one Cinder to the House on the due train.",
+      "axialQ": -2,
+      "axialR": 8,
+      "foldedTileOriginPx": [
+        24,
+        72
+      ],
+      "foldedTileCenterPx": [
+        28,
+        76
+      ],
+      "foldedCursorCenterPx": [
+        30,
+        76
+      ],
+      "nativeFoldedTileByte": 56,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        2.0,
+        6.928203230275509
+      ],
+      "distanceFromSaintOrraHexes": 7,
+      "roadOnlyShifts": 4,
+      "releaseMapLabel": "Coal Hospice",
+      "releaseMapCaption": "Freight Charter $25",
+      "releaseQuotedRide": [
+        "Distance 7 hexes Road",
+        "Trip 4 shifts Arrive 54"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "White Stair",
+      "type": "freight",
+      "address": "K14",
+      "addressUnpadded": "K14",
+      "x": 13,
+      "y": 10,
+      "cell": 183,
+      "terrain": "wood",
+      "role": "Freight charter",
+      "reason": "Delivers one Salt to the House on the due train.",
+      "axialQ": 8,
+      "axialR": 10,
+      "foldedTileOriginPx": [
+        112,
+        88
+      ],
+      "foldedTileCenterPx": [
+        116,
+        92
+      ],
+      "foldedCursorCenterPx": [
+        118,
+        92
+      ],
+      "nativeFoldedTileByte": 56,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        13.0,
+        8.660254037844386
+      ],
+      "distanceFromSaintOrraHexes": 7,
+      "roadOnlyShifts": 4,
+      "releaseMapLabel": "White Stair",
+      "releaseMapCaption": "Freight Charter $20",
+      "releaseQuotedRide": [
+        "Distance 7 hexes Road",
+        "Trip 4 shifts Arrive 54"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Vein Abbey",
+      "type": "freight",
+      "address": "F03",
+      "addressUnpadded": "F3",
+      "x": 2,
+      "y": 5,
+      "cell": 115,
+      "terrain": "crag",
+      "role": "Freight charter",
+      "reason": "Delivers one Ichor to the House on the due train.",
+      "axialQ": 0,
+      "axialR": 5,
+      "foldedTileOriginPx": [
+        32,
+        48
+      ],
+      "foldedTileCenterPx": [
+        36,
+        52
+      ],
+      "foldedCursorCenterPx": [
+        34,
+        52
+      ],
+      "nativeFoldedTileByte": 56,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        2.5,
+        4.330127018922193
+      ],
+      "distanceFromSaintOrraHexes": 6,
+      "roadOnlyShifts": 3,
+      "releaseMapLabel": "Vein Abbey",
+      "releaseMapCaption": "Freight Charter $23",
+      "releaseQuotedRide": [
+        "Distance 6 hexes Road",
+        "Trip 3 shifts Arrive 53"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Linden Baths",
+      "type": "spa",
+      "address": "K06",
+      "addressUnpadded": "K6",
+      "x": 5,
+      "y": 10,
+      "cell": 175,
+      "terrain": "moor",
+      "role": "Spa charter",
+      "reason": "On order, sells one Tonic for the Exchange price plus $10.",
+      "axialQ": 0,
+      "axialR": 10,
+      "foldedTileOriginPx": [
+        48,
+        88
+      ],
+      "foldedTileCenterPx": [
+        52,
+        92
+      ],
+      "foldedCursorCenterPx": [
+        54,
+        92
+      ],
+      "nativeFoldedTileByte": 57,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        5.0,
+        8.660254037844386
+      ],
+      "distanceFromSaintOrraHexes": 5,
+      "roadOnlyShifts": 3,
+      "releaseMapLabel": "Linden Baths",
+      "releaseMapCaption": "Spa Charter $24",
+      "releaseQuotedRide": [
+        "Distance 5 hexes Road",
+        "Trip 3 shifts Arrive 53"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Soft Waters",
+      "type": "spa",
+      "address": "D12",
+      "addressUnpadded": "D12",
+      "x": 11,
+      "y": 3,
+      "cell": 97,
+      "terrain": "moor",
+      "role": "Spa charter",
+      "reason": "On order, sells one Tonic for the Exchange price plus $10.",
+      "axialQ": 10,
+      "axialR": 3,
+      "foldedTileOriginPx": [
+        104,
+        32
+      ],
+      "foldedTileCenterPx": [
+        108,
+        36
+      ],
+      "foldedCursorCenterPx": [
+        106,
+        36
+      ],
+      "nativeFoldedTileByte": 57,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        11.5,
+        2.598076211353316
+      ],
+      "distanceFromSaintOrraHexes": 5,
+      "roadOnlyShifts": 3,
+      "releaseMapLabel": "Soft Waters",
+      "releaseMapCaption": "Spa Charter $27",
+      "releaseQuotedRide": [
+        "Distance 5 hexes Road",
+        "Trip 3 shifts Arrive 53"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Mercy Spa",
+      "type": "spa",
+      "address": "I16",
+      "addressUnpadded": "I16",
+      "x": 15,
+      "y": 8,
+      "cell": 151,
+      "terrain": "wood",
+      "role": "Spa charter",
+      "reason": "On order, sells one Tonic for the Exchange price plus $10.",
+      "axialQ": 11,
+      "axialR": 8,
+      "foldedTileOriginPx": [
+        128,
+        72
+      ],
+      "foldedTileCenterPx": [
+        132,
+        76
+      ],
+      "foldedCursorCenterPx": [
+        134,
+        76
+      ],
+      "nativeFoldedTileByte": 57,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        15.0,
+        6.928203230275509
+      ],
+      "distanceFromSaintOrraHexes": 8,
+      "roadOnlyShifts": 4,
+      "releaseMapLabel": "Mercy Spa",
+      "releaseMapCaption": "Spa Charter $30",
+      "releaseQuotedRide": [
+        "Distance 8 hexes Road",
+        "Trip 4 shifts Arrive 54"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Fir Cross",
+      "type": "timber",
+      "address": "C04",
+      "addressUnpadded": "C4",
+      "x": 3,
+      "y": 2,
+      "cell": 72,
+      "terrain": "moor",
+      "role": "Timber charter",
+      "reason": "Pays $4 on the due train without drawing stock.",
+      "axialQ": 2,
+      "axialR": 2,
+      "foldedTileOriginPx": [
+        32,
+        24
+      ],
+      "foldedTileCenterPx": [
+        36,
+        28
+      ],
+      "foldedCursorCenterPx": [
+        38,
+        28
+      ],
+      "nativeFoldedTileByte": 58,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        3.0,
+        1.7320508075688772
+      ],
+      "distanceFromSaintOrraHexes": 7,
+      "roadOnlyShifts": 4,
+      "releaseMapLabel": "Fir Cross",
+      "releaseMapCaption": "Timber Charter $22",
+      "releaseQuotedRide": [
+        "Distance 7 hexes Road",
+        "Trip 4 shifts Arrive 54"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Black Bough",
+      "type": "timber",
+      "address": "E14",
+      "addressUnpadded": "E14",
+      "x": 13,
+      "y": 4,
+      "cell": 109,
+      "terrain": "ashfield",
+      "role": "Timber charter",
+      "reason": "Pays $4 on the due train without drawing stock.",
+      "axialQ": 11,
+      "axialR": 4,
+      "foldedTileOriginPx": [
+        112,
+        40
+      ],
+      "foldedTileCenterPx": [
+        116,
+        44
+      ],
+      "foldedCursorCenterPx": [
+        118,
+        44
+      ],
+      "nativeFoldedTileByte": 58,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        13.0,
+        3.4641016151377544
+      ],
+      "distanceFromSaintOrraHexes": 6,
+      "roadOnlyShifts": 3,
+      "releaseMapLabel": "Black Bough",
+      "releaseMapCaption": "Timber Charter $25",
+      "releaseQuotedRide": [
+        "Distance 6 hexes Road",
+        "Trip 3 shifts Arrive 53"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Orra Timber",
+      "type": "timber",
+      "address": "K12",
+      "addressUnpadded": "K12",
+      "x": 11,
+      "y": 10,
+      "cell": 181,
+      "terrain": "hamlet",
+      "role": "Timber charter",
+      "reason": "Pays $4 on the due train without drawing stock.",
+      "axialQ": 6,
+      "axialR": 10,
+      "foldedTileOriginPx": [
+        96,
+        88
+      ],
+      "foldedTileCenterPx": [
+        100,
+        92
+      ],
+      "foldedCursorCenterPx": [
+        102,
+        92
+      ],
+      "nativeFoldedTileByte": 58,
+      "nativeFoldedTileAttribute": 37,
+      "vectorCenterInPitches": [
+        11.0,
+        8.660254037844386
+      ],
+      "distanceFromSaintOrraHexes": 5,
+      "roadOnlyShifts": 3,
+      "releaseMapLabel": "Orra Timber",
+      "releaseMapCaption": "Timber Charter $28",
+      "releaseQuotedRide": [
+        "Distance 5 hexes Road",
+        "Trip 3 shifts Arrive 53"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Lacuna",
+      "type": "observatory",
+      "address": "B15",
+      "addressUnpadded": "B15",
+      "x": 14,
+      "y": 1,
+      "cell": 66,
+      "terrain": "wood",
+      "role": "Observatory charter",
+      "reason": "On order, sells one Coil for the Exchange price plus $13.",
+      "axialQ": 14,
+      "axialR": 1,
+      "foldedTileOriginPx": [
+        128,
+        16
+      ],
+      "foldedTileCenterPx": [
+        132,
+        20
+      ],
+      "foldedCursorCenterPx": [
+        130,
+        20
+      ],
+      "nativeFoldedTileByte": 59,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        14.5,
+        0.8660254037844386
+      ],
+      "distanceFromSaintOrraHexes": 9,
+      "roadOnlyShifts": 5,
+      "releaseMapLabel": "Lacuna",
+      "releaseMapCaption": "Observatory Charter $34",
+      "releaseQuotedRide": [
+        "Distance 9 hexes Road",
+        "Trip 5 shifts Arrive 55"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "The Oratory",
+      "type": "observatory",
+      "address": "L03",
+      "addressUnpadded": "L3",
+      "x": 2,
+      "y": 11,
+      "cell": 189,
+      "terrain": "crag",
+      "role": "Observatory charter",
+      "reason": "On order, sells one Coil for the Exchange price plus $13.",
+      "axialQ": -3,
+      "axialR": 11,
+      "foldedTileOriginPx": [
+        32,
+        96
+      ],
+      "foldedTileCenterPx": [
+        36,
+        100
+      ],
+      "foldedCursorCenterPx": [
+        34,
+        100
+      ],
+      "nativeFoldedTileByte": 59,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        2.5,
+        9.526279441628825
+      ],
+      "distanceFromSaintOrraHexes": 8,
+      "roadOnlyShifts": 4,
+      "releaseMapLabel": "The Oratory",
+      "releaseMapCaption": "Observatory Charter $37",
+      "releaseQuotedRide": [
+        "Distance 8 hexes Road",
+        "Trip 4 shifts Arrive 54"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Blind Zenith",
+      "type": "observatory",
+      "address": "D07",
+      "addressUnpadded": "D7",
+      "x": 6,
+      "y": 3,
+      "cell": 92,
+      "terrain": "moor",
+      "role": "Observatory charter",
+      "reason": "On order, sells one Coil for the Exchange price plus $13.",
+      "axialQ": 5,
+      "axialR": 3,
+      "foldedTileOriginPx": [
+        64,
+        32
+      ],
+      "foldedTileCenterPx": [
+        68,
+        36
+      ],
+      "foldedCursorCenterPx": [
+        66,
+        36
+      ],
+      "nativeFoldedTileByte": 59,
+      "nativeFoldedTileAttribute": 5,
+      "vectorCenterInPitches": [
+        6.5,
+        2.598076211353316
+      ],
+      "distanceFromSaintOrraHexes": 3,
+      "roadOnlyShifts": 2,
+      "releaseMapLabel": "Blind Zenith",
+      "releaseMapCaption": "Observatory Charter $32",
+      "releaseQuotedRide": [
+        "Distance 3 hexes Road",
+        "Trip 2 shifts Arrive 52"
+      ]
+    }
+  ],
+  "city": {
+    "columns": 13,
+    "rows": 11,
+    "addressConvention": "Rows A–K downward; columns 1–13 rightward. Square grid, no odd-row stagger.",
+    "foldProjection": "Native folded lot top-left is [8+8*x,8+8*y] and center is [12+8*x,12+8*y]. The legend starts to the right of the grid.",
+    "doorGraphics": "Exchange has its own roofed MART glyph. Council, College, Bank and Cinder Club share the CIVIC glyph on this save. They can display PRIVILEGE if activated. Unleased workshops display WORKS. Owned workshops use the House base glyph, or stalled glyph when halted. Always differentiate door type by address and label.",
+    "doors": [
+      {
+        "id": 0,
+        "name": "Glassworks",
+        "address": "C4",
+        "x": 3,
+        "y": 2,
+        "cell": 29,
+        "type": "workshop",
+        "role": "Refine Glass",
+        "foldedSymbolAtShift50": "PLAN_BASE15",
+        "foldedAppearanceAtShift50": "Cyan House workshop with four corner marks",
+        "nativeTileByte": 81,
+        "nativeTileAttribute": 7,
+        "foldedTileOriginPx": [
+          32,
+          24
+        ],
+        "foldedTileCenterPx": [
+          36,
+          28
+        ],
+        "releaseMapLabel": "C4 Glassworks",
+        "releaseEntranceHeader": "Glassworks",
+        "captureMostCommonRGB": [
+          "#90f8c8",
+          "#183840",
+          "#100820"
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Physic Row",
+        "address": "I4",
+        "x": 3,
+        "y": 8,
+        "cell": 107,
+        "type": "workshop",
+        "role": "Refine Tonic",
+        "foldedSymbolAtShift50": "PLAN_BASE15",
+        "foldedAppearanceAtShift50": "Cyan House workshop with four corner marks",
+        "nativeTileByte": 81,
+        "nativeTileAttribute": 7,
+        "foldedTileOriginPx": [
+          32,
+          72
+        ],
+        "foldedTileCenterPx": [
+          36,
+          76
+        ],
+        "releaseMapLabel": "I4 Physic Row",
+        "releaseEntranceHeader": "Physic Row",
+        "captureMostCommonRGB": [
+          "#90f8c8",
+          "#183840",
+          "#100820"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Engine Hall",
+        "address": "C11",
+        "x": 10,
+        "y": 2,
+        "cell": 36,
+        "type": "workshop",
+        "role": "Refine Coil after Metallurgy I",
+        "foldedSymbolAtShift50": "PLAN_BASE15",
+        "foldedAppearanceAtShift50": "Cyan House workshop with four corner marks",
+        "nativeTileByte": 81,
+        "nativeTileAttribute": 7,
+        "foldedTileOriginPx": [
+          88,
+          24
+        ],
+        "foldedTileCenterPx": [
+          92,
+          28
+        ],
+        "releaseMapLabel": "C11 Engine Hall",
+        "releaseEntranceHeader": "Engine Hall",
+        "captureMostCommonRGB": [
+          "#90f8c8",
+          "#183840",
+          "#100820"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Seal Court",
+        "address": "I10",
+        "x": 9,
+        "y": 8,
+        "cell": 113,
+        "type": "workshop",
+        "role": "Refine Seal after Binding I",
+        "foldedSymbolAtShift50": "PLAN_WORKS",
+        "foldedAppearanceAtShift50": "Red Works glyph",
+        "nativeTileByte": 0,
+        "nativeTileAttribute": 6,
+        "foldedTileOriginPx": [
+          80,
+          72
+        ],
+        "foldedTileCenterPx": [
+          84,
+          76
+        ],
+        "releaseMapLabel": "I10 Seal Court",
+        "releaseEntranceHeader": "Seal Court",
+        "captureMostCommonRGB": [
+          "#100820",
+          "#b06040",
+          "#502838"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Exchange",
+        "address": "F7",
+        "x": 6,
+        "y": 5,
+        "cell": 71,
+        "type": "public office",
+        "role": "Buy and sell lots",
+        "foldedSymbolAtShift50": "PLAN_MART",
+        "foldedAppearanceAtShift50": "Gold roofed Exchange glyph",
+        "nativeTileByte": 2,
+        "nativeTileAttribute": 0,
+        "foldedTileOriginPx": [
+          56,
+          48
+        ],
+        "foldedTileCenterPx": [
+          60,
+          52
+        ],
+        "releaseMapLabel": "F7 Exchange",
+        "releaseEntranceHeader": "THE EXCHANGE",
+        "captureMostCommonRGB": [
+          "#181020",
+          "#e8a050",
+          "#684050"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Council",
+        "address": "B5",
+        "x": 4,
+        "y": 1,
+        "cell": 17,
+        "type": "public office",
+        "role": "Compare ward votes and stand for office",
+        "foldedSymbolAtShift50": "PLAN_CIVIC",
+        "foldedAppearanceAtShift50": "Shared gold Civic spire glyph",
+        "nativeTileByte": 1,
+        "nativeTileAttribute": 0,
+        "foldedTileOriginPx": [
+          40,
+          16
+        ],
+        "foldedTileCenterPx": [
+          44,
+          20
+        ],
+        "releaseMapLabel": "B5 Council",
+        "releaseEntranceHeader": "[Election] Offices",
+        "captureMostCommonRGB": [
+          "#100820",
+          "#e8a050",
+          "#f8e0b0"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "College",
+        "address": "F12",
+        "x": 11,
+        "y": 5,
+        "cell": 76,
+        "type": "public office",
+        "role": "Open the Patent Book",
+        "foldedSymbolAtShift50": "PLAN_CIVIC",
+        "foldedAppearanceAtShift50": "Shared gold Civic spire glyph",
+        "nativeTileByte": 1,
+        "nativeTileAttribute": 0,
+        "foldedTileOriginPx": [
+          96,
+          48
+        ],
+        "foldedTileCenterPx": [
+          100,
+          52
+        ],
+        "releaseMapLabel": "F12 College",
+        "releaseEntranceHeader": "ORRA COLLEGE",
+        "captureMostCommonRGB": [
+          "#100820",
+          "#e8a050",
+          "#f8e0b0"
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Bank",
+        "address": "J9",
+        "x": 8,
+        "y": 9,
+        "cell": 125,
+        "type": "public office",
+        "role": "Review the Exchange Bank note",
+        "foldedSymbolAtShift50": "PLAN_CIVIC",
+        "foldedAppearanceAtShift50": "Shared gold Civic spire glyph",
+        "nativeTileByte": 1,
+        "nativeTileAttribute": 0,
+        "foldedTileOriginPx": [
+          72,
+          80
+        ],
+        "foldedTileCenterPx": [
+          76,
+          84
+        ],
+        "releaseMapLabel": "J9 Bank",
+        "releaseEntranceHeader": "LADY VALE",
+        "captureMostCommonRGB": [
+          "#100820",
+          "#e8a050",
+          "#f8e0b0"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Cinder Club",
+        "address": "E2",
+        "x": 1,
+        "y": 4,
+        "cell": 53,
+        "type": "public office",
+        "role": "Review the Club’s terms",
+        "foldedSymbolAtShift50": "PLAN_CIVIC",
+        "foldedAppearanceAtShift50": "Shared gold Civic spire glyph",
+        "nativeTileByte": 1,
+        "nativeTileAttribute": 0,
+        "foldedTileOriginPx": [
+          16,
+          40
+        ],
+        "foldedTileCenterPx": [
+          20,
+          44
+        ],
+        "releaseMapLabel": "E2 Cinder Club",
+        "releaseEntranceHeader": "MR BELL",
+        "captureMostCommonRGB": [
+          "#100820",
+          "#e8a050",
+          "#f8e0b0"
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "releaseState": "51A7, shift 50, Saint Orra immediately before the election, no built rail lines. All checks used read-only observations and pad navigation. The summit caption, any clock status and ownership colours can differ later in a campaign.",
+    "region": "The production reach.c generated 221 round-trip cells. Compared all 221 folded native tile bytes in the matching ROM to its terrain or station tile. Moved by D-pad to all 20 stops, confirmed their map labels and checked each road quote against the axial distance from Saint Orra.",
+    "city": "Moved the D-pad to all nine doors on the folded plan, verified every displayed name and address and entered each door with A. Recorded each actual tile byte and palette attribute and checked against the folded city code."
+  },
+  "risks": [
+    "This is one deed. Other seeds change the layout, pit names, raw products, fixed charter addresses, terrain and most city door addresses. Exchange stays F7.",
+    "The 20 named station glyphs omit the unaffiliated old country inquiry sites; those can appear as named Open ground. The 27 inquiry stops are independent of these 20 markers.",
+    "Routes, opened charters, leases, funded services, privilege badges, faults and ownership are live state over the fixed groundwork. Draw illustrative route lines with a different convention from purchased links.",
+    "Use the city street plan for Saint Orra’s bridges. The Reach terrain grid supplies classes. Riverbank outlines and small decorative details are artistic choices.",
+    "The full-map raster rounds parity by a full tile while its reticle uses a half tile. Mixing overlay anchor formulas can shift printed labels by a few screen pixels."
+  ],
+  "atlasROM_SHA256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5"
+}

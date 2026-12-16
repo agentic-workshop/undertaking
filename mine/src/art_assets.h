@@ -79,6 +79,11 @@ enum {
     ART_HUD_TEXT_FIRST = 128, ART_HUD_ICON_FIRST = 149, ART_HUD_ICON_COUNT = 8
 };
 
+#ifdef MINE_HOURS
+/* Bank 1, between the overview settlement's last tile (109) and HUD ink. */
+enum { ART_SHIFT_DIAL_FIRST = ART_HUD_TEXT_FIRST - 9u };
+#endif
+
 extern const uint8_t mine_bg_tiles[ART_BG_COUNT * 16];
 extern const uint8_t mine_obj_tiles[ART_OBJ_COUNT * 16];
 extern const uint16_t mine_bg_palettes[ART_BG_PALETTE_COUNT * 4];

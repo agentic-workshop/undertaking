@@ -1,0 +1,652 @@
+{
+  "verdict": "pass",
+  "rom_sha256": "90a67c82f7ca3036e65a929cbe592f698a5a922cb06cd6458244d4bb2d512128",
+  "symbols_sha256": "f895fa2cbe15c7f92b4eca796642a0cbf39e9dd6642f1ee3becfc6c57d3c9a47",
+  "pyboy": "2.9.0",
+  "fixed_wram_end": 53238,
+  "case_count": 40,
+  "timed_case_count": 35,
+  "failed_cases": [],
+  "maximum_tick_frames": 24,
+  "maximum_objects": 33,
+  "maximum_objects_per_scanline": 10,
+  "native_registry": {
+    "machine_cells": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        19,
+        4
+      ]
+    ],
+    "stopped_turret_cells": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        19,
+        4
+      ]
+    ],
+    "turret_stopped_reference": [
+      1658,
+      1923,
+      1660,
+      1878,
+      1922,
+      1663,
+      1664,
+      1665,
+      1666
+    ],
+    "missing_expected_body": []
+  },
+  "setup_funding": [
+    [
+      33956,
+      "HOUSE WORK IN PLACE OF WITHDRAWAL",
+      0,
+      91,
+      96
+    ]
+  ],
+  "complete_report_sha256": "d594bf6b987ed95e71847adca7d40eeb17fe46e331775e018d58ba8449fb776c",
+  "complete_trace_sha256": "62d72c072694a32e0d756833eb6fd7ed8d4db41a330597f26ee80c9948eecfb8",
+  "timed_cases": {
+    "opening-1x-steady": {
+      "frames": 384,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 16,
+        "median": 16,
+        "max": 16,
+        "p95": 16.0
+      },
+      "peak_oam": 7,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1328
+    },
+    "opening-1x-camera": {
+      "frames": 79,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 16,
+        "median": 17,
+        "max": 17,
+        "p95": 17.0
+      },
+      "peak_oam": 7,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1309
+    },
+    "opening-3x-steady": {
+      "frames": 412,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 17,
+        "median": 17,
+        "max": 18,
+        "p95": 17.9
+      },
+      "peak_oam": 12,
+      "peak_oam_per_line": 5,
+      "stack_cache_margin": 1201
+    },
+    "opening-3x-camera": {
+      "frames": 81,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 17,
+        "median": 17,
+        "max": 20,
+        "p95": 19.7
+      },
+      "peak_oam": 10,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1204
+    },
+    "opening-lens-chord": {
+      "frames": 45,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 6,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1218
+    },
+    "yard-1x-steady": {
+      "frames": 410,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 17,
+        "median": 17,
+        "max": 19,
+        "p95": 17.0
+      },
+      "peak_oam": 5,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1401
+    },
+    "yard-1x-camera": {
+      "frames": 81,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 18,
+        "median": 18,
+        "max": 19,
+        "p95": 18.9
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1328
+    },
+    "yard-3x-steady": {
+      "frames": 434,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 18,
+        "median": 18,
+        "max": 19,
+        "p95": 18.0
+      },
+      "peak_oam": 13,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1276
+    },
+    "yard-3x-camera": {
+      "frames": 83,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 18,
+        "median": 22,
+        "max": 22,
+        "p95": 22.0
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1255
+    },
+    "yard-lens-chord": {
+      "frames": 48,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 4,
+      "peak_oam_per_line": 3,
+      "stack_cache_margin": 1169
+    },
+    "full-registry-1x-steady": {
+      "frames": 419,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 18,
+        "median": 18,
+        "max": 18,
+        "p95": 18.0
+      },
+      "peak_oam": 7,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1328
+    },
+    "full-registry-1x-camera": {
+      "frames": 82,
+      "ticks": 5,
+      "tick_interval_frames": {
+        "count": 4,
+        "min": 19,
+        "median": 19.0,
+        "max": 20,
+        "p95": 19.85
+      },
+      "peak_oam": 5,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1326
+    },
+    "full-registry-3x-steady": {
+      "frames": 457,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 19,
+        "median": 19,
+        "max": 19,
+        "p95": 19.0
+      },
+      "peak_oam": 12,
+      "peak_oam_per_line": 4,
+      "stack_cache_margin": 1204
+    },
+    "full-registry-3x-camera": {
+      "frames": 82,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 19,
+        "median": 19,
+        "max": 22,
+        "p95": 21.7
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1195
+    },
+    "full-registry-lens-chord": {
+      "frames": 46,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 5,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1240
+    },
+    "mixed-threats-1x-steady": {
+      "frames": 443,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 18,
+        "median": 18,
+        "max": 19,
+        "p95": 19.0
+      },
+      "peak_oam": 18,
+      "peak_oam_per_line": 9,
+      "stack_cache_margin": 1299
+    },
+    "mixed-threats-1x-camera": {
+      "frames": 85,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 21,
+        "median": 21,
+        "max": 22,
+        "p95": 21.9
+      },
+      "peak_oam": 16,
+      "peak_oam_per_line": 8,
+      "stack_cache_margin": 1316
+    },
+    "mixed-threats-3x-steady": {
+      "frames": 470,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 19,
+        "median": 20,
+        "max": 21,
+        "p95": 20.0
+      },
+      "peak_oam": 33,
+      "peak_oam_per_line": 10,
+      "stack_cache_margin": 1181
+    },
+    "mixed-threats-3x-camera": {
+      "frames": 88,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 20,
+        "median": 24,
+        "max": 24,
+        "p95": 24.0
+      },
+      "peak_oam": 25,
+      "peak_oam_per_line": 8,
+      "stack_cache_margin": 1189
+    },
+    "mixed-threats-lens-chord": {
+      "frames": 49,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 19,
+      "peak_oam_per_line": 8,
+      "stack_cache_margin": 1219
+    },
+    "natural-wave-1x-steady": {
+      "frames": 392,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 16,
+        "median": 16,
+        "max": 17,
+        "p95": 17.0
+      },
+      "peak_oam": 2,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1314
+    },
+    "natural-wave-1x-camera": {
+      "frames": 80,
+      "ticks": 5,
+      "tick_interval_frames": {
+        "count": 4,
+        "min": 16,
+        "median": 16.5,
+        "max": 17,
+        "p95": 17.0
+      },
+      "peak_oam": 2,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1314
+    },
+    "natural-wave-3x-steady": {
+      "frames": 454,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 19,
+        "median": 19,
+        "max": 19,
+        "p95": 19.0
+      },
+      "peak_oam": 13,
+      "peak_oam_per_line": 5,
+      "stack_cache_margin": 1201
+    },
+    "natural-wave-3x-camera": {
+      "frames": 83,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 19,
+        "median": 22,
+        "max": 22,
+        "p95": 22.0
+      },
+      "peak_oam": 13,
+      "peak_oam_per_line": 5,
+      "stack_cache_margin": 1203
+    },
+    "natural-wave-lens-chord": {
+      "frames": 47,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 5,
+      "peak_oam_per_line": 5,
+      "stack_cache_margin": 1213
+    },
+    "aquifer-cavern-1x-steady": {
+      "frames": 360,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 15,
+        "median": 15,
+        "max": 15,
+        "p95": 15.0
+      },
+      "peak_oam": 1,
+      "peak_oam_per_line": 1,
+      "stack_cache_margin": 1408
+    },
+    "aquifer-cavern-1x-camera": {
+      "frames": 78,
+      "ticks": 5,
+      "tick_interval_frames": {
+        "count": 4,
+        "min": 15,
+        "median": 15.0,
+        "max": 15,
+        "p95": 15.0
+      },
+      "peak_oam": 1,
+      "peak_oam_per_line": 1,
+      "stack_cache_margin": 1328
+    },
+    "aquifer-cavern-3x-steady": {
+      "frames": 409,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 17,
+        "median": 17,
+        "max": 17,
+        "p95": 17.0
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1203
+    },
+    "aquifer-cavern-3x-camera": {
+      "frames": 81,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 17,
+        "median": 17,
+        "max": 20,
+        "p95": 19.7
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1203
+    },
+    "aquifer-cavern-lens-chord": {
+      "frames": 47,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 2,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1187
+    },
+    "deep-foxfire-1x-steady": {
+      "frames": 360,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 15,
+        "median": 15,
+        "max": 15,
+        "p95": 15.0
+      },
+      "peak_oam": 1,
+      "peak_oam_per_line": 1,
+      "stack_cache_margin": 1408
+    },
+    "deep-foxfire-1x-camera": {
+      "frames": 78,
+      "ticks": 5,
+      "tick_interval_frames": {
+        "count": 4,
+        "min": 15,
+        "median": 15.5,
+        "max": 16,
+        "p95": 16.0
+      },
+      "peak_oam": 1,
+      "peak_oam_per_line": 1,
+      "stack_cache_margin": 1314
+    },
+    "deep-foxfire-3x-steady": {
+      "frames": 385,
+      "ticks": 24,
+      "tick_interval_frames": {
+        "count": 23,
+        "min": 16,
+        "median": 16,
+        "max": 16,
+        "p95": 16.0
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1203
+    },
+    "deep-foxfire-3x-camera": {
+      "frames": 81,
+      "ticks": 4,
+      "tick_interval_frames": {
+        "count": 3,
+        "min": 17,
+        "median": 17,
+        "max": 20,
+        "p95": 19.7
+      },
+      "peak_oam": 4,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1203
+    },
+    "deep-foxfire-lens-chord": {
+      "frames": 48,
+      "ticks": 0,
+      "tick_interval_frames": null,
+      "peak_oam": 2,
+      "peak_oam_per_line": 2,
+      "stack_cache_margin": 1218
+    }
+  }
+}

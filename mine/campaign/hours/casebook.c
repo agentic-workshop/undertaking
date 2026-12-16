@@ -60,7 +60,7 @@ static void record_book(void)
         document(y,id,CASE_TITLE,0);
         stage(y+1u,HRS.cases[id]);
     }
-    option(15,PG_MANUAL,HI_CASES,"[i] Reading the casebook");
+    option(15,PG_MANUAL,HI_CASES,"How cases work");
     option(16,PG_TREASURY,0,"Treasury of heirlooms");
 }
 
@@ -110,14 +110,21 @@ static void conditions(uint8_t y,const HoursCaseRule *rule)
     }
 }
 
-static void prospects(uint8_t y,const HoursCaseRule *rule)
+static void prospects(uint8_t y,const HoursCaseRule *rule,uint8_t signed_order)
 {
-    for (uint8_t i=0;i<2;++i) {
+    uint8_t first=rule->change[1] && rule->patron[1]>rule->patron[0];
+    for (uint8_t n=0;n<2;++n) {
+        uint8_t i=first^n;
         if (!rule->change[i]) continue;
         uint8_t who=rule->patron[i];
-        row(y+i,faction(who)); add(y+i,"  ");
-        num(y+i,hours_standing(who)); add(y+i," to ");
-        num(y+i,hours_relation_after(who,rule->change[i]));
+        uint8_t standing=hours_standing(who);
+        uint8_t after=signed_order ? standing : hours_relation_after(who,rule->change[i]);
+        uint8_t allied=signed_order ? hours_alliance_before(who) : standing>=HF_ALLIED_AT;
+        row(y,faction(who)); add(y,"  ");
+        if (!signed_order) { num(y,standing); add(y," to "); }
+        num(y,after);
+        if (allied!=(after>=HF_ALLIED_AT)) add(y,allied ? "  Ally lost" : "  Ally gained");
+        ++y;
     }
 }
 
@@ -143,7 +150,7 @@ static void terms(uint8_t y,uint8_t id,uint8_t step,HoursCaseRule *rule)
     row(y+3u,"At  "); add(y+3u,place(rule->at));
     invoice(y+4u,rule,hours_case_price(rule));
     conditions(y+5u,rule);
-    prospects(y+8u,rule);
+    prospects(y+8u,rule,0);
 }
 
 static void heirloom(uint8_t y,uint8_t id,uint8_t awarded)
@@ -168,19 +175,35 @@ static void dossier(uint8_t id,uint8_t progress)
         if (appeal!=NONE)
             option(13,PG_APPEAL,appeal,(HRS.duties&(1u<<appeal)) ?
                 "Read the appeal ruling" : "Read the witness appeal");
-        option(15,PG_MANUAL,HI_CASES,"[i] Verdicts and appeals");
+        option(15,PG_MANUAL,HI_CASES,"How cases work");
         return;
     }
-    copy(3,id,CASE_RUMOR,0);
-    gold(6,"Interested party");
-    document(7,id,CASE_RIVAL,0);
-    heirloom(9,id,0);
-    if (progress<CASE_FIRST_VERDICT) action(13,id,progress);
+    if (progress<CASE_FIRST_VERDICT) {
+        HoursCaseRule next;
+        hours_case_rule(id,progress,&next);
+        document(3,id,CASE_LABEL,progress);
+        if (next.at==R.where) {
+            /* Keep the arrival visible above the first action, even
+             * when the journey started in a refused testimony review. */
+            gold(1,"Here   "); add(1,place(next.at));
+            stage(4,progress);
+        } else { row(4,"At "); add(4,place(next.at)); }
+        if (next.at<PLACES && next.at!=R.where) {
+            option(15,PG_RIDE,R.posts[next.at],"Route to ");
+            add(15,place(next.at));
+        }
+        conditions(5,&next);
+    } else hint(3,"Review either verdict below.");
+    copy(8,id,CASE_RUMOR,0);
+    hours_case_text(id,CASE_RIVAL,0,0,name);
+    row(11,"Party "); add(11,name);
+    heirloom(12,id,0);
+    if (progress<CASE_FIRST_VERDICT) action(14,id,progress);
     else {
-        action(13,id,CASE_FIRST_VERDICT);
-        action(14,id,CASE_FIRST_VERDICT+1u);
+        action(14,id,CASE_FIRST_VERDICT);
+        action(15,id,CASE_FIRST_VERDICT+1u);
     }
-    option(16,PG_MANUAL,HI_CASES,"[i] Evidence and verdicts");
+    option(16,PG_MANUAL,HI_CASES,"How cases work");
 }
 
 static void deposition(uint8_t id,uint8_t step)
@@ -198,7 +221,7 @@ static void deposition(uint8_t id,uint8_t step)
     hint(13,availability(hours_case_check(HOURS_CASE_ARG(id,step))));
     if (rule.link!=NONE) option(14,PG_CASE,rule.link,"Open the earlier file");
     action(15,id,step);
-    option(16,PG_MANUAL,HI_CASES,"[i] Evidence and verdicts");
+    option(16,PG_MANUAL,HI_CASES,"How cases work");
 }
 
 void hours_page_cases(void) MINE_BANKED
@@ -228,7 +251,17 @@ void hours_case_review(uint8_t code,uint8_t arg) MINE_BANKED
     document(2,id,CASE_LABEL,step);
     terms(4,id,step,&rule);
     uint8_t why=hours_case_check(arg);
-    if (why!=OKAY) gold(14,availability(why));
+    if (why==BAD_SITE && rule.at<PLACES && rule.at!=R.where) {
+        option(14,PG_RIDE,R.posts[rule.at],"Route to ");
+        add(14,place(rule.at));
+    }
+    else if (why==NEED_GOODS && rule.amount && rule.good<GOODS) {
+        /* The Exchange counter checks location, price and stock. This
+         * is a read-only link until the player signs a separate lot. */
+        option(14,PG_GOOD,rule.good,"Find "); add(14,wares[rule.good]);
+        add(14," at Exchange");
+        gold(15,"Missing from your stores");
+    } else if (why!=OKAY) gold(14,availability(why));
     else if (!rule.change[0]) hint(13,availability(why));
 }
 
@@ -238,8 +271,16 @@ void hours_case_receipt(uint8_t arg) MINE_BANKED
     if (id>=HOURS_CASES || step>=CASE_STEPS) return;
     document(4,id,CASE_LABEL,step);
     if (step>=CASE_FIRST_VERDICT) {
+        HoursCaseRule rule;
+        hours_case_rule(id,step,&rule);
         copy(6,id,CASE_RESULT,step);
-        heirloom(10,id,1);
+        prospects(9,&rule,1);
+        heirloom(11,id,1);
+        option(14,PG_CASE,id,"Return to the file");
+        uint8_t appeal=hours_appeal_for(id);
+        if (appeal!=NONE)
+            option(15,PG_APPEAL,appeal,(HRS.duties&(1u<<appeal)) ?
+                "Read the appeal ruling" : "Read the witness appeal");
     } else {
         stage(6,HRS.cases[id]);
         option(7,PG_CASE,id,"Return to the file");

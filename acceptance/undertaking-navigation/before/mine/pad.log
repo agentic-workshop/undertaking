@@ -1,0 +1,158 @@
+01-boot
+02-input-ready
+03-load-options a
+04-load-options a10 wait20
+05-load wait120
+06-resume a8 wait90
+07-equipment-focus d d wait10
+08-equipment a wait30
+09-pit-start s8 wait24
+10-pit-pause-help-focus d8 wait8 d8 wait8
+11-pit-codex a8 wait36
+12-pit-codex-back b8 wait36
+13-pit-journal-focus u8 wait8
+14-pit-journal a8 wait36
+15-pit-options r8 wait16
+16-pit-options-back b8 wait16
+17-pit-resume b8 wait16
+18-pit-select e8 wait30
+19-pit-b b8 wait30
+20-holding-equipment-focus d8 wait8 d8 wait8
+21-holding-equipment a8 wait36
+22-shaft-info-back b8 wait16
+23-pit-leave b8 wait32
+24-fees-focus d8 wait10 d8 wait10 d8 wait10
+25-fees a8 wait36
+26-service-dismiss a8 wait36
+27-service-back b8 wait24
+28-payroll-focus d8 wait10
+29-payroll-open a8 wait36
+30-payroll-field-focus d8 wait10 d8 wait10
+31-payroll-field-open a8 wait36
+32-payroll-field-back b8 wait16
+33-stations r8 wait18
+34-stations-open a8 wait30
+35-stations-back b8 wait18
+36-payroll-back b8 wait20
+37-pit-statement-focus d8 wait10
+38-pit-statement-open a8 wait30
+39-steward r8 wait18
+40-steward-back b8 wait24
+41-mine-sheet-focus d8 wait10 d8 wait10
+42-mine-sheet a8 wait32
+43-mine-work r8 wait20
+44-mine-risk r8 wait20
+45-mine-orders r8 wait20
+46-mine-sheet-back b8 wait20
+47-map-focus u8 wait10
+48-map-open a8 wait36
+49-map-dismiss a8 wait36
+50-map-back b8 wait24
+51-mine-reenter b8 wait24
+52-mine-select e8 wait20
+53-mine-status-focus d8 wait10
+54-mine-status a8 wait30
+55-patents a8 wait36
+56-patents-back b8 wait36
+57-select-again e8 wait16
+58-status-focus u8 wait10
+59-status a8 wait36
+60-shaft-back b8 wait14
+61-select-return e8 wait14
+62-status-focus u8 wait12
+63-status-open a8 wait36
+64-pit-stat-route b8 wait12 e8 wait12
+65-pit-stat a8 wait36
+66-pit-stat-back b8 wait20
+67-crew-register-focus d8 wait10 d8 wait10
+68-crew-register a8 wait36
+69-crew-fuel-focus u8 wait12
+70-crew-fuel a8 wait36
+71-crew-field b8 wait14 d8 wait6 d8 wait6
+72-crew-hire-focus d8 wait6 d8 wait6
+73-crew-hire a8 wait30
+74-crew-hire-cancel b8 wait18
+75-crew-fuel-focus d8 wait8 d8 wait8
+76-fuel-locker a8 wait36
+77-coal-buy-focus d8 wait8 d8 wait8 d8 wait8
+78-coal-quote a8 wait36
+79-coal-buy a8 wait36
+80-coal-receipt-close b8 wait18
+81-bunker-back b8 wait18
+82-crew-register-back b8 wait18
+83-status-return u8 wait8 u8 wait8 a8 wait18
+84-status-page2 d8 wait18
+85-status-page3 d8 wait18
+86-status-back b8 wait16
+87-stats-open a8 wait18
+88-stats-clock r8 wait20
+89-stats-conditions r8 wait20
+90-stats-close b8 wait16
+91-pit-list-up u8 wait14
+92-pit-list-more u8 wait14
+93-lift-focus u8 wait14
+94-lift a8 wait18
+95-to-drill l8 wait8 l8 wait8 l8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8
+96-equipment-open a8 wait30
+97-ironstone-back b8 wait12
+98-drill-focus u8 wait8 u8 wait8 u8 wait8 u8 wait8
+99-drill-open a8 wait32
+100-drill-info-focus d8 wait8 d8 wait8 d8 wait8
+101-drill-info a8 wait30
+102-drill-info-back b8 wait18
+103-drill-patent-focus d8 wait10
+104-drill-patent a8 wait30
+105-drill-patent-back b8 wait18
+106-pit-house-town-focus b8 wait12 e8 wait12 u8 wait12
+107-pit-house-town a8 wait36
+108-holding-select e8 wait36
+109-house-back b8 wait24
+110-pit-enter b8 wait18
+111-pit-quick-menu e8 wait18
+112-pit-house-town-focus u8 wait14
+113-pit-house-town a8 wait30
+114-house-shortcut e8 wait30
+115-house-staff r8 wait16
+116-house-works r8 wait16
+117-house-works-back b8 wait16
+118-region-focus d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8
+119-region a8 wait36
+120-region-house e8 wait30
+121-region-house-back b8 wait30
+122-region-back b8 wait18
+123-holding-guide s8 wait30
+124-guide-controls-focus d8 wait8 d8 wait8
+125-guide-controls a8 wait30
+126-guide-controls-back b8 wait20
+127-guide-options r8 wait20
+128-sound-toggle a8 wait20
+129-sound-restore a8 wait20
+130-guide-exit b8 wait24
+131-mine-works-focus u8 wait8 u8 wait8 u8 wait8 u8 wait8 u8 wait8 u8 wait8
+132-mine-works-open a8 wait36
+133-survey-and-orders a8 wait36
+134-survey-back b8 wait20
+135-works-crew-focus d8 wait8 d8 wait8 d8 wait8
+136-works-crew a8 wait30
+137-works-crew-back b8 wait20
+138-works-back b8 wait20
+139-run-one-focus d8 wait10
+140-run-one-open a8 wait40
+141-run-statement-focus d8 wait8 d8 wait8 d8 wait8 d8 wait8
+142-run-statement a8 wait32
+143-final-holding b8 wait20
+144-pit-recheck b8 wait12
+145-drill-return l8 wait8 l8 wait8 l8 wait8 d8 wait8 d8 wait8 d8 wait8 d8 wait8 a8 wait18
+146-drill-info-recheck d8 wait8 d8 wait8 d8 wait8 a8 wait18
+147-drill-crews-context a8 wait30
+148-drill-crews-back b8 wait14
+149-drill-menu-back b8 wait14
+150-drill-pit-back b8 wait12
+151-pit-status-recheck e8 wait12 a8 wait16
+152-status-crew-context a8 wait24
+153-status-cost-context b8 wait12 r8 wait12 a8 wait24
+154-status-fuel-context b8 wait12 r8 wait12 a8 wait24
+155-fuel-context-back b8 wait30
+156-status-menu-back b8 wait20
+157-command-pit-back b8 wait16
+158-session-end b8 wait24

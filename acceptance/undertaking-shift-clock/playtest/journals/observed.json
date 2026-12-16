@@ -1,0 +1,4883 @@
+{
+  "verdict": "pass",
+  "emulator": "PyBoy 2.9.0",
+  "hold_frames": 4,
+  "binaries": {
+    "first_shift": {
+      "rom_sha256": "185fe5a6e5d8b46abebe6531c28ca1576f622571bb50dc704f366276cb71ca07",
+      "symbols_sha256": "5477d2ebce23a54aae52ae29fd94e5543a017fb6f5b3641c3093e715f13733d0"
+    },
+    "clock": {
+      "rom_sha256": "546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5",
+      "symbols_sha256": "7c90221bd25b8c8afda48e0a3d6f4341ccd46cc87372b8492bcf2192b73dc61d"
+    }
+  },
+  "volatile_rom_sha256": "6992436780c907a67c3c954ebd45e3e2c5d399c7b6714ea5e34ce310e606b713",
+  "fixtures": {
+    "spare": {
+      "path": "acceptance/undertaking-first-shift/lessons/checkpoints/a-spare-hand.sav",
+      "sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "v7_slots": {
+        "0": {
+          "sequence": 1,
+          "turn": 2,
+          "size": 2016,
+          "pit_mask": 1,
+          "payload_sha256": "eaf6d15e695ee68e42f3d7db13b2dc9739ae5c05419d46ff8625544788be8cdb"
+        }
+      }
+    },
+    "two_mines": {
+      "path": "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-16-bakehouse.sav",
+      "sha256": "327e3e3448b54e772e3b71d26a4d8044f2d1d5cb9b51b688a978114a7e398ef9",
+      "v7_slots": {
+        "0": {
+          "sequence": 5,
+          "turn": 13,
+          "size": 2696,
+          "pit_mask": 3,
+          "payload_sha256": "5085689b3fba03cc2db220047dbd6e37b34dca47609aa9810630614fa76b553c"
+        },
+        "1": {
+          "sequence": 6,
+          "turn": 16,
+          "size": 2696,
+          "pit_mask": 3,
+          "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+        }
+      }
+    },
+    "crisis": {
+      "path": "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-33-before-the-rite.sav",
+      "sha256": "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f",
+      "v7_slots": {
+        "0": {
+          "sequence": 11,
+          "turn": 33,
+          "size": 2695,
+          "pit_mask": 3,
+          "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+        },
+        "1": {
+          "sequence": 10,
+          "turn": 32,
+          "size": 2695,
+          "pit_mask": 3,
+          "payload_sha256": "dcee7761cd2ad6cfbd6864c3c93eab561ce2e5d5ca9dae3a0f6d343a4637d939"
+        }
+      }
+    }
+  },
+  "transfer": {
+    "hire": {
+      "first_shift_to_clock": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 2,
+              "quarter": 2,
+              "house_cash": 12,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                2
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  149,
+                  8
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              257,
+              "a"
+            ],
+            [
+              321,
+              "select"
+            ],
+            [
+              346,
+              "down"
+            ],
+            [
+              354,
+              "down"
+            ],
+            [
+              362,
+              "down"
+            ],
+            [
+              370,
+              "down"
+            ],
+            [
+              378,
+              "down"
+            ],
+            [
+              401,
+              "right"
+            ],
+            [
+              424,
+              "down"
+            ],
+            [
+              432,
+              "a"
+            ],
+            [
+              459,
+              "down"
+            ],
+            [
+              467,
+              "down"
+            ],
+            [
+              475,
+              "down"
+            ],
+            [
+              483,
+              "down"
+            ],
+            [
+              491,
+              "down"
+            ],
+            [
+              499,
+              "down"
+            ],
+            [
+              525,
+              "down"
+            ],
+            [
+              533,
+              "down"
+            ],
+            [
+              541,
+              "down"
+            ],
+            [
+              549,
+              "down"
+            ],
+            [
+              557,
+              "down"
+            ],
+            [
+              565,
+              "down"
+            ],
+            [
+              591,
+              "down"
+            ],
+            [
+              599,
+              "down"
+            ],
+            [
+              607,
+              "down"
+            ],
+            [
+              615,
+              "down"
+            ],
+            [
+              623,
+              "down"
+            ],
+            [
+              631,
+              "down"
+            ],
+            [
+              657,
+              "right"
+            ],
+            [
+              683,
+              "down"
+            ],
+            [
+              691,
+              "down"
+            ],
+            [
+              699,
+              "down"
+            ],
+            [
+              707,
+              "down"
+            ],
+            [
+              715,
+              "down"
+            ],
+            [
+              723,
+              "down"
+            ],
+            [
+              749,
+              "down"
+            ],
+            [
+              757,
+              "down"
+            ],
+            [
+              765,
+              "down"
+            ],
+            [
+              773,
+              "down"
+            ],
+            [
+              781,
+              "down"
+            ],
+            [
+              789,
+              "down"
+            ],
+            [
+              815,
+              "down"
+            ],
+            [
+              823,
+              "down"
+            ],
+            [
+              831,
+              "down"
+            ],
+            [
+              839,
+              "down"
+            ],
+            [
+              847,
+              "down"
+            ],
+            [
+              855,
+              "down"
+            ],
+            [
+              881,
+              "right"
+            ],
+            [
+              907,
+              "a"
+            ],
+            [
+              933,
+              "down"
+            ],
+            [
+              941,
+              "down"
+            ],
+            [
+              949,
+              "down"
+            ],
+            [
+              957,
+              "a"
+            ],
+            [
+              980,
+              "a"
+            ],
+            [
+              997,
+              "a"
+            ],
+            [
+              1022,
+              "down"
+            ],
+            [
+              1030,
+              "down"
+            ],
+            [
+              1038,
+              "down"
+            ],
+            [
+              1046,
+              "down"
+            ],
+            [
+              1054,
+              "a"
+            ],
+            [
+              1077,
+              "a"
+            ],
+            [
+              1102,
+              "a"
+            ],
+            [
+              1119,
+              "start"
+            ],
+            [
+              1140,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@257": "2bd957fe65cab21aff02e6eeb19a338077e1c41f7ea135ecbdafd78727775b0c",
+            "restored@321": "904b4053a33e78bb3882487a4f3faa98adf28086ec306a75bedffb3106a572b4",
+            "save-receipt@1220": "84eaf1a48dc60576045f0667f95e3653ec14eb593d7f597ae9926987cd4359f4"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 2,
+              "quarter": 2,
+              "house_cash": 12,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                2
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  149,
+                  8
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              258,
+              "a"
+            ],
+            [
+              322,
+              "select"
+            ],
+            [
+              346,
+              "down"
+            ],
+            [
+              355,
+              "down"
+            ],
+            [
+              363,
+              "down"
+            ],
+            [
+              371,
+              "down"
+            ],
+            [
+              379,
+              "down"
+            ],
+            [
+              403,
+              "right"
+            ],
+            [
+              426,
+              "a"
+            ],
+            [
+              451,
+              "down"
+            ],
+            [
+              459,
+              "a"
+            ],
+            [
+              484,
+              "start"
+            ],
+            [
+              504,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+            "restored@322": "077b067847c5533036dbdc7cff9f792f4c014ae9b185c79c4f937b045a4cfe1d",
+            "save-receipt@584": "10262a17f66b9a6d7fc7c6dafe4f7e5010d163c972e16ae6ceb5846a82bdcd04"
+          }
+        },
+        "offered_sha256": "bd081d31b4a9181f507ff5acab18948ccfea490b44c85d03d8d567f3b0d2bdc3",
+        "resigned_sha256": "eb9a947919cb7213f3ebc0e29023d8512bcc7e63336ddc1898f518ee5ff3483d",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 1,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "eaf6d15e695ee68e42f3d7db13b2dc9739ae5c05419d46ff8625544788be8cdb"
+          },
+          "1": {
+            "sequence": 2,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 3,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          },
+          "1": {
+            "sequence": 2,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          }
+        }
+      },
+      "clock_to_first_shift": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 2,
+              "quarter": 2,
+              "house_cash": 12,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                2
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  149,
+                  8
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              258,
+              "a"
+            ],
+            [
+              322,
+              "select"
+            ],
+            [
+              346,
+              "down"
+            ],
+            [
+              355,
+              "down"
+            ],
+            [
+              363,
+              "down"
+            ],
+            [
+              371,
+              "down"
+            ],
+            [
+              379,
+              "down"
+            ],
+            [
+              403,
+              "right"
+            ],
+            [
+              426,
+              "down"
+            ],
+            [
+              434,
+              "a"
+            ],
+            [
+              461,
+              "down"
+            ],
+            [
+              469,
+              "down"
+            ],
+            [
+              477,
+              "down"
+            ],
+            [
+              485,
+              "down"
+            ],
+            [
+              493,
+              "down"
+            ],
+            [
+              502,
+              "down"
+            ],
+            [
+              528,
+              "down"
+            ],
+            [
+              536,
+              "down"
+            ],
+            [
+              544,
+              "down"
+            ],
+            [
+              552,
+              "down"
+            ],
+            [
+              560,
+              "down"
+            ],
+            [
+              569,
+              "down"
+            ],
+            [
+              595,
+              "down"
+            ],
+            [
+              603,
+              "down"
+            ],
+            [
+              611,
+              "down"
+            ],
+            [
+              619,
+              "down"
+            ],
+            [
+              627,
+              "down"
+            ],
+            [
+              636,
+              "down"
+            ],
+            [
+              662,
+              "right"
+            ],
+            [
+              688,
+              "down"
+            ],
+            [
+              696,
+              "down"
+            ],
+            [
+              704,
+              "down"
+            ],
+            [
+              712,
+              "down"
+            ],
+            [
+              720,
+              "down"
+            ],
+            [
+              729,
+              "down"
+            ],
+            [
+              755,
+              "down"
+            ],
+            [
+              763,
+              "down"
+            ],
+            [
+              771,
+              "down"
+            ],
+            [
+              779,
+              "down"
+            ],
+            [
+              787,
+              "down"
+            ],
+            [
+              796,
+              "down"
+            ],
+            [
+              822,
+              "down"
+            ],
+            [
+              830,
+              "down"
+            ],
+            [
+              838,
+              "down"
+            ],
+            [
+              846,
+              "down"
+            ],
+            [
+              854,
+              "down"
+            ],
+            [
+              863,
+              "down"
+            ],
+            [
+              889,
+              "right"
+            ],
+            [
+              915,
+              "a"
+            ],
+            [
+              941,
+              "down"
+            ],
+            [
+              949,
+              "down"
+            ],
+            [
+              957,
+              "down"
+            ],
+            [
+              966,
+              "a"
+            ],
+            [
+              989,
+              "a"
+            ],
+            [
+              1013,
+              "a"
+            ],
+            [
+              1038,
+              "down"
+            ],
+            [
+              1046,
+              "down"
+            ],
+            [
+              1054,
+              "down"
+            ],
+            [
+              1062,
+              "down"
+            ],
+            [
+              1070,
+              "a"
+            ],
+            [
+              1093,
+              "a"
+            ],
+            [
+              1118,
+              "a"
+            ],
+            [
+              1135,
+              "start"
+            ],
+            [
+              1156,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+            "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8",
+            "save-receipt@1236": "10262a17f66b9a6d7fc7c6dafe4f7e5010d163c972e16ae6ceb5846a82bdcd04"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 2,
+              "quarter": 2,
+              "house_cash": 12,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                2
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  149,
+                  8
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              257,
+              "a"
+            ],
+            [
+              321,
+              "select"
+            ],
+            [
+              346,
+              "down"
+            ],
+            [
+              354,
+              "down"
+            ],
+            [
+              362,
+              "down"
+            ],
+            [
+              370,
+              "down"
+            ],
+            [
+              378,
+              "down"
+            ],
+            [
+              401,
+              "right"
+            ],
+            [
+              424,
+              "a"
+            ],
+            [
+              449,
+              "down"
+            ],
+            [
+              457,
+              "a"
+            ],
+            [
+              482,
+              "start"
+            ],
+            [
+              502,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@257": "2bd957fe65cab21aff02e6eeb19a338077e1c41f7ea135ecbdafd78727775b0c",
+            "restored@321": "0202dd06344ee0a1e300b29f4ef4f73d0f8e1fa89da4ba1ada704a37c7ff4be9",
+            "save-receipt@582": "84eaf1a48dc60576045f0667f95e3653ec14eb593d7f597ae9926987cd4359f4"
+          }
+        },
+        "offered_sha256": "bd081d31b4a9181f507ff5acab18948ccfea490b44c85d03d8d567f3b0d2bdc3",
+        "resigned_sha256": "eb9a947919cb7213f3ebc0e29023d8512bcc7e63336ddc1898f518ee5ff3483d",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 1,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "eaf6d15e695ee68e42f3d7db13b2dc9739ae5c05419d46ff8625544788be8cdb"
+          },
+          "1": {
+            "sequence": 2,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 3,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          },
+          "1": {
+            "sequence": 2,
+            "turn": 2,
+            "size": 2016,
+            "pit_mask": 1,
+            "payload_sha256": "a8fd74cd4fc5899ba555aa600b5bfae8ed5414753115a14b2939673e0cbf6e95"
+          }
+        }
+      }
+    },
+    "two_mines": {
+      "first_shift_to_clock": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 16,
+              "quarter": 1,
+              "house_cash": 100,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                2,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  66
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  9
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              268,
+              "a"
+            ],
+            [
+              348,
+              "start"
+            ],
+            [
+              370,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@268": "d57c9cc30e62647faef4787bac1b571d5d03a9a2973a973d409e599d06c1b545",
+            "restored@348": "47fd31bc155a1141e6a62d9d0271adfb46e44ca32e4b219f45ab16b0fb4efcec",
+            "save-receipt@476": "b03c972bf71ea4d674efa4a1814d3eef666307ed40c05aca9c7c7a08d583de37"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 16,
+              "quarter": 1,
+              "house_cash": 100,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                2,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  66
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  9
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              269,
+              "a"
+            ],
+            [
+              349,
+              "start"
+            ],
+            [
+              371,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@269": "0238a306da1b0e29679ee70f6b4d4f3e6c06cd8909296eda207795557c462baf",
+            "restored@349": "fb9d06ea05be5934706b884786f9cc5f00bf6d7892f326a7aadafd3406de9276",
+            "save-receipt@477": "400c463f62e9101b2e48f461433392f59004f96bedf5782f7e60453c8f1aed55"
+          }
+        },
+        "offered_sha256": "a153e0c489186d4ca3436dc0d46a0d11e88f257e584e751b9655dc8b72d5dfd5",
+        "resigned_sha256": "4bf9a80e624e7fc5a8f4ac5e308a2798577662602fe8b0ddb2fb30e2330c619d",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 7,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          },
+          "1": {
+            "sequence": 6,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 7,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          },
+          "1": {
+            "sequence": 8,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          }
+        }
+      },
+      "clock_to_first_shift": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 16,
+              "quarter": 1,
+              "house_cash": 100,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                2,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  66
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  9
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              269,
+              "a"
+            ],
+            [
+              349,
+              "start"
+            ],
+            [
+              371,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@269": "0238a306da1b0e29679ee70f6b4d4f3e6c06cd8909296eda207795557c462baf",
+            "restored@349": "fb9d06ea05be5934706b884786f9cc5f00bf6d7892f326a7aadafd3406de9276",
+            "save-receipt@477": "400c463f62e9101b2e48f461433392f59004f96bedf5782f7e60453c8f1aed55"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 16,
+              "quarter": 1,
+              "house_cash": 100,
+              "debt": 0,
+              "location": 0,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 0,
+              "crisis_left": 0,
+              "votes": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "inventory": [
+                2,
+                0,
+                28,
+                0,
+                0,
+                0,
+                0
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  66
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  9
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              268,
+              "a"
+            ],
+            [
+              348,
+              "start"
+            ],
+            [
+              370,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@268": "d57c9cc30e62647faef4787bac1b571d5d03a9a2973a973d409e599d06c1b545",
+            "restored@348": "47fd31bc155a1141e6a62d9d0271adfb46e44ca32e4b219f45ab16b0fb4efcec",
+            "save-receipt@476": "b03c972bf71ea4d674efa4a1814d3eef666307ed40c05aca9c7c7a08d583de37"
+          }
+        },
+        "offered_sha256": "a153e0c489186d4ca3436dc0d46a0d11e88f257e584e751b9655dc8b72d5dfd5",
+        "resigned_sha256": "4bf9a80e624e7fc5a8f4ac5e308a2798577662602fe8b0ddb2fb30e2330c619d",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 7,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          },
+          "1": {
+            "sequence": 6,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 7,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          },
+          "1": {
+            "sequence": 8,
+            "turn": 16,
+            "size": 2696,
+            "pit_mask": 3,
+            "payload_sha256": "6eeff6e0475d325b8b3e440467132b399a2e71c9699cf0b2d6db97f86cf15d6f"
+          }
+        }
+      }
+    },
+    "crisis": {
+      "first_shift_to_clock": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 33,
+              "quarter": 3,
+              "house_cash": 115,
+              "debt": 0,
+              "location": 7,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 1,
+              "crisis_left": 27,
+              "votes": [
+                3,
+                3,
+                3,
+                0
+              ],
+              "inventory": [
+                3,
+                0,
+                32,
+                1,
+                1,
+                1,
+                1
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  127
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  17
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              268,
+              "a"
+            ],
+            [
+              343,
+              "start"
+            ],
+            [
+              365,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@268": "bdf3bff134383a54ff53a24ee2c2765111e13593abe907e62b0c5458fe9daae3",
+            "restored@343": "2dafa798218b5e486cb5f16af8df012696a0897d3d5e1dd007ab67c939adeff5",
+            "save-receipt@471": "1caf939e1a61bdd21521691765388c47ea3f091c6668e5841bf0dcf15ebb3f88"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 33,
+              "quarter": 3,
+              "house_cash": 115,
+              "debt": 0,
+              "location": 7,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 1,
+              "crisis_left": 27,
+              "votes": [
+                3,
+                3,
+                3,
+                0
+              ],
+              "inventory": [
+                3,
+                0,
+                32,
+                1,
+                1,
+                1,
+                1
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  127
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  17
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              269,
+              "a"
+            ],
+            [
+              346,
+              "start"
+            ],
+            [
+              369,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@269": "6f1c073727b23535eb018f701181828285c0a7ff63fc9d74d2e0ea2dbf39cb8d",
+            "restored@346": "93dd4d955b8b16d7c02b0188c22a59ec9e01d8c88f98989caca6f2be9a03cb39",
+            "save-receipt@475": "9ba634d41c24d534fc8cfb17a212d004eb47c34b750bc0014d5e840b98937e40"
+          }
+        },
+        "offered_sha256": "4acde2f5a0075f7eb4ec9fa329064913b6f4b24a5f172e1088261122c77a5213",
+        "resigned_sha256": "a15d46313030da8fd4a327709f41676f379560dc53a7e88f6abac1597e73979e",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 11,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          },
+          "1": {
+            "sequence": 12,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 13,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          },
+          "1": {
+            "sequence": 12,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          }
+        }
+      },
+      "clock_to_first_shift": {
+        "producer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 33,
+              "quarter": 3,
+              "house_cash": 115,
+              "debt": 0,
+              "location": 7,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 1,
+              "crisis_left": 27,
+              "votes": [
+                3,
+                3,
+                3,
+                0
+              ],
+              "inventory": [
+                3,
+                0,
+                32,
+                1,
+                1,
+                1,
+                1
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  127
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  17
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              269,
+              "a"
+            ],
+            [
+              346,
+              "start"
+            ],
+            [
+              369,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@269": "6f1c073727b23535eb018f701181828285c0a7ff63fc9d74d2e0ea2dbf39cb8d",
+            "restored@346": "93dd4d955b8b16d7c02b0188c22a59ec9e01d8c88f98989caca6f2be9a03cb39",
+            "save-receipt@475": "9ba634d41c24d534fc8cfb17a212d004eb47c34b750bc0014d5e840b98937e40"
+          }
+        },
+        "consumer": {
+          "observed": {
+            "state": {
+              "seed": "51A7",
+              "turn": 33,
+              "quarter": 3,
+              "house_cash": 115,
+              "debt": 0,
+              "location": 7,
+              "active_mine": 0,
+              "pit_officers": [
+                1,
+                0
+              ],
+              "hires": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "crisis": 1,
+              "crisis_left": 27,
+              "votes": [
+                3,
+                3,
+                3,
+                0
+              ],
+              "inventory": [
+                3,
+                0,
+                32,
+                1,
+                1,
+                1,
+                1
+              ],
+              "mines": [
+                [
+                  20903,
+                  28,
+                  188,
+                  127
+                ],
+                [
+                  9276,
+                  28,
+                  0,
+                  17
+                ]
+              ],
+              "holdings": [
+                [
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "offices": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "receipt": "SIGNED AND SEALED"
+          },
+          "pad": [
+            [
+              200,
+              "a"
+            ],
+            [
+              268,
+              "a"
+            ],
+            [
+              343,
+              "start"
+            ],
+            [
+              365,
+              "a"
+            ]
+          ],
+          "lcd_rgb_sha256": {
+            "ticket@268": "bdf3bff134383a54ff53a24ee2c2765111e13593abe907e62b0c5458fe9daae3",
+            "restored@343": "2dafa798218b5e486cb5f16af8df012696a0897d3d5e1dd007ab67c939adeff5",
+            "save-receipt@471": "1caf939e1a61bdd21521691765388c47ea3f091c6668e5841bf0dcf15ebb3f88"
+          }
+        },
+        "offered_sha256": "4acde2f5a0075f7eb4ec9fa329064913b6f4b24a5f172e1088261122c77a5213",
+        "resigned_sha256": "a15d46313030da8fd4a327709f41676f379560dc53a7e88f6abac1597e73979e",
+        "offered_v7_slots": {
+          "0": {
+            "sequence": 11,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          },
+          "1": {
+            "sequence": 12,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          }
+        },
+        "resigned_v7_slots": {
+          "0": {
+            "sequence": 13,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          },
+          "1": {
+            "sequence": 12,
+            "turn": 33,
+            "size": 2695,
+            "pit_mask": 3,
+            "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+          }
+        }
+      }
+    }
+  },
+  "corrupted_newest": {
+    "corrupt_slot": 0,
+    "payload_offset": 37,
+    "original": {
+      "0": {
+        "sequence": 11,
+        "turn": 33,
+        "size": 2695,
+        "pit_mask": 3,
+        "payload_sha256": "5727004e07c08fb51a880c69d27f339eae16a6b01c2464be76c5c7a21b89be9a"
+      },
+      "1": {
+        "sequence": 10,
+        "turn": 32,
+        "size": 2695,
+        "pit_mask": 3,
+        "payload_sha256": "dcee7761cd2ad6cfbd6864c3c93eab561ce2e5d5ca9dae3a0f6d343a4637d939"
+      }
+    },
+    "after_damage": {
+      "1": {
+        "sequence": 10,
+        "turn": 32,
+        "size": 2695,
+        "pit_mask": 3,
+        "payload_sha256": "dcee7761cd2ad6cfbd6864c3c93eab561ce2e5d5ca9dae3a0f6d343a4637d939"
+      }
+    },
+    "editions": {
+      "first_shift": {
+        "observed": {
+          "state": {
+            "seed": "51A7",
+            "turn": 32,
+            "quarter": 2,
+            "house_cash": 133,
+            "debt": 0,
+            "location": 5,
+            "active_mine": 0,
+            "pit_officers": [
+              1,
+              0
+            ],
+            "hires": [
+              [
+                0,
+                0
+              ]
+            ],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              3,
+              3,
+              3,
+              0
+            ],
+            "inventory": [
+              3,
+              0,
+              32,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mines": [
+              [
+                20903,
+                28,
+                188,
+                125
+              ],
+              [
+                9276,
+                28,
+                0,
+                17
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "receipt": "SIGNED AND SEALED"
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            294,
+            "a"
+          ],
+          [
+            399,
+            "start"
+          ],
+          [
+            422,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@294": "4f750b0074dd4e10f13c876f4d22424d196b43ebb3cd6e20990e015d39851969",
+          "restored@399": "ba4024e4dd8afa97eeb65ab08f3daab4203ed842d6cab7d30e1cf909d949c254",
+          "save-receipt@528": "49d6b00d949413c2792a8708641d4e19d430228a53511130dbc07ddd28990d85"
+        },
+        "written_sha256": "23c331541e9d07fdd4c978103d695f40e6e2f9378798a27e6bfcb499fd083f8b",
+        "repaired_slot": {
+          "sequence": 11,
+          "turn": 32,
+          "size": 2695,
+          "pit_mask": 3,
+          "payload_sha256": "dcee7761cd2ad6cfbd6864c3c93eab561ce2e5d5ca9dae3a0f6d343a4637d939"
+        }
+      },
+      "clock": {
+        "observed": {
+          "state": {
+            "seed": "51A7",
+            "turn": 32,
+            "quarter": 2,
+            "house_cash": 133,
+            "debt": 0,
+            "location": 5,
+            "active_mine": 0,
+            "pit_officers": [
+              1,
+              0
+            ],
+            "hires": [
+              [
+                0,
+                0
+              ]
+            ],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              3,
+              3,
+              3,
+              0
+            ],
+            "inventory": [
+              3,
+              0,
+              32,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mines": [
+              [
+                20903,
+                28,
+                188,
+                125
+              ],
+              [
+                9276,
+                28,
+                0,
+                17
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "receipt": "SIGNED AND SEALED"
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            295,
+            "a"
+          ],
+          [
+            400,
+            "start"
+          ],
+          [
+            423,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@295": "cee9ee5d25e30df6939b0fa6305d3c7d4016ecf2f52302bc9901991f8ef00f51",
+          "restored@400": "e5f672b1f199e436c3ac85ee83d47e5374c257199912ef6418fba8cc2612fdce",
+          "save-receipt@529": "89b89c7ae18229bc34ff76717ba7937ca4fb5a1c8d1a6eb7415592dbf26b5618"
+        },
+        "written_sha256": "23c331541e9d07fdd4c978103d695f40e6e2f9378798a27e6bfcb499fd083f8b",
+        "repaired_slot": {
+          "sequence": 11,
+          "turn": 32,
+          "size": 2695,
+          "pit_mask": 3,
+          "payload_sha256": "dcee7761cd2ad6cfbd6864c3c93eab561ce2e5d5ca9dae3a0f6d343a4637d939"
+        }
+      }
+    }
+  },
+  "battery_replacement": {
+    "51A7": {
+      "cancel": {
+        "observed": {
+          "live": {
+            "seed": "51A7",
+            "turn": 0,
+            "quarter": 0,
+            "house_cash": 0,
+            "debt": 0,
+            "location": 0,
+            "active_mine": 0,
+            "pit_officers": [
+              0
+            ],
+            "hires": [],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mines": [
+              [
+                20903,
+                58,
+                43,
+                0
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "review": [
+            "REPLACE SAVED HOUSE?",
+            "Old House    Shift 2",
+            "New House   Shift 0",
+            "New deed     51A7",
+            "Cancel",
+            "Replace saved House"
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ],
+          [
+            322,
+            "start"
+          ],
+          [
+            342,
+            "right"
+          ],
+          [
+            361,
+            "down"
+          ],
+          [
+            369,
+            "down"
+          ],
+          [
+            378,
+            "down"
+          ],
+          [
+            386,
+            "a"
+          ],
+          [
+            408,
+            "a"
+          ],
+          [
+            416,
+            "b"
+          ],
+          [
+            436,
+            "up"
+          ],
+          [
+            444,
+            "a"
+          ],
+          [
+            465,
+            "down"
+          ],
+          [
+            473,
+            "down"
+          ],
+          [
+            481,
+            "a"
+          ],
+          [
+            512,
+            "a"
+          ],
+          [
+            1180,
+            "a"
+          ],
+          [
+            1201,
+            "up"
+          ],
+          [
+            1222,
+            "a"
+          ],
+          [
+            1243,
+            "down"
+          ],
+          [
+            1264,
+            "a"
+          ],
+          [
+            1285,
+            "a"
+          ],
+          [
+            1306,
+            "a"
+          ],
+          [
+            1374,
+            "a"
+          ],
+          [
+            1399,
+            "a"
+          ],
+          [
+            1417,
+            "a"
+          ],
+          [
+            1449,
+            "b"
+          ],
+          [
+            1476,
+            "a"
+          ],
+          [
+            1500,
+            "start"
+          ],
+          [
+            1521,
+            "a"
+          ],
+          [
+            1541,
+            "a"
+          ],
+          [
+            1562,
+            "a"
+          ],
+          [
+            1582,
+            "b"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8",
+          "inez@512": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+          "saint-orra@533": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+          "accident@1180": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+          "creditor@1243": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+          "offer@1285": "20f64b3c69581cd3618e79e48b6aed8a7a1aefaf5544c10d755236d86a8a60e9",
+          "fitting@1417": "fd2a0cc5dfb4a1df13253860c255680fbe330769aa9c15e376ae05a4cc86ba9c",
+          "overview@1449": "4114cf4b75087e800169f4341774bd49429f4cda14c34b284a60daca17ad3a6c",
+          "welcome@1476": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+          "replacement-review@1541": "a52ec23f1d8481b338775bf20613bf3fd2b3d10b84d42daa981d2851bc8d57f1",
+          "replacement-review@1582": "a52ec23f1d8481b338775bf20613bf3fd2b3d10b84d42daa981d2851bc8d57f1",
+          "replacement-cancelled@1603": "48e313f8a51b61ab82668d7a6baedfd7e17300ab70de69058f7e035c7801b436"
+        }
+      },
+      "recovered": {
+        "observed": {
+          "seed": "51A7",
+          "turn": 2,
+          "quarter": 0,
+          "house_cash": 27,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            1
+          ],
+          "hires": [
+            [
+              0,
+              0
+            ]
+          ],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              20903,
+              28,
+              149,
+              8
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8"
+        }
+      },
+      "sign": {
+        "observed": {
+          "live": {
+            "seed": "51A7",
+            "turn": 0,
+            "quarter": 0,
+            "house_cash": 0,
+            "debt": 0,
+            "location": 0,
+            "active_mine": 0,
+            "pit_officers": [
+              0
+            ],
+            "hires": [],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mines": [
+              [
+                20903,
+                58,
+                43,
+                0
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "review": [
+            "REPLACE SAVED HOUSE?",
+            "Old House    Shift 2",
+            "New House   Shift 0",
+            "New deed     51A7",
+            "Cancel",
+            "Replace saved House"
+          ],
+          "receipt": "SIGNED AND SEALED"
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ],
+          [
+            322,
+            "start"
+          ],
+          [
+            342,
+            "right"
+          ],
+          [
+            361,
+            "down"
+          ],
+          [
+            369,
+            "down"
+          ],
+          [
+            378,
+            "down"
+          ],
+          [
+            386,
+            "a"
+          ],
+          [
+            408,
+            "a"
+          ],
+          [
+            416,
+            "b"
+          ],
+          [
+            436,
+            "up"
+          ],
+          [
+            444,
+            "a"
+          ],
+          [
+            465,
+            "down"
+          ],
+          [
+            473,
+            "down"
+          ],
+          [
+            481,
+            "a"
+          ],
+          [
+            512,
+            "a"
+          ],
+          [
+            1180,
+            "a"
+          ],
+          [
+            1201,
+            "up"
+          ],
+          [
+            1222,
+            "a"
+          ],
+          [
+            1243,
+            "down"
+          ],
+          [
+            1264,
+            "a"
+          ],
+          [
+            1285,
+            "a"
+          ],
+          [
+            1306,
+            "a"
+          ],
+          [
+            1374,
+            "a"
+          ],
+          [
+            1399,
+            "a"
+          ],
+          [
+            1417,
+            "a"
+          ],
+          [
+            1449,
+            "b"
+          ],
+          [
+            1476,
+            "a"
+          ],
+          [
+            1500,
+            "start"
+          ],
+          [
+            1521,
+            "a"
+          ],
+          [
+            1541,
+            "a"
+          ],
+          [
+            1562,
+            "a"
+          ],
+          [
+            1582,
+            "b"
+          ],
+          [
+            1603,
+            "a"
+          ],
+          [
+            1623,
+            "down"
+          ],
+          [
+            1631,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8",
+          "inez@512": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+          "saint-orra@533": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+          "accident@1180": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+          "creditor@1243": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+          "offer@1285": "20f64b3c69581cd3618e79e48b6aed8a7a1aefaf5544c10d755236d86a8a60e9",
+          "fitting@1417": "fd2a0cc5dfb4a1df13253860c255680fbe330769aa9c15e376ae05a4cc86ba9c",
+          "overview@1449": "4114cf4b75087e800169f4341774bd49429f4cda14c34b284a60daca17ad3a6c",
+          "welcome@1476": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+          "replacement-review@1541": "a52ec23f1d8481b338775bf20613bf3fd2b3d10b84d42daa981d2851bc8d57f1",
+          "replacement-review@1582": "a52ec23f1d8481b338775bf20613bf3fd2b3d10b84d42daa981d2851bc8d57f1",
+          "replacement-cancelled@1603": "48e313f8a51b61ab82668d7a6baedfd7e17300ab70de69058f7e035c7801b436",
+          "replacement-review@1623": "a52ec23f1d8481b338775bf20613bf3fd2b3d10b84d42daa981d2851bc8d57f1",
+          "replacement-receipt@1709": "4c2f1d6d2ea3494741c4a5c00aa0a161aeb750d37816e06a48b6d7b825da65eb"
+        }
+      },
+      "resumed_on_first_shift": {
+        "observed": {
+          "seed": "51A7",
+          "turn": 0,
+          "quarter": 0,
+          "house_cash": 0,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            0
+          ],
+          "hires": [],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              20903,
+              58,
+              43,
+              0
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            257,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@257": "4e2cddec7c181d661b39ad9630d1ee5c14e559ed81f07d381699734fa4722e5e",
+          "restored@320": "bacda1cbdb630edb1dc70e7581ebbbb3fafbbdb194aab0f97134f472f884f19a"
+        }
+      },
+      "cancelled_battery_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "signed_battery_sha256": "afd8bb62a2906e4b4a5e319e84380df6713a3deae3ae1e279e3e46951ce8e170",
+      "written_slot": {
+        "sequence": 2,
+        "turn": 0,
+        "size": 2016,
+        "pit_mask": 1,
+        "payload_sha256": "d76d0e4e48ab4358a73a935d2384e90001abd3a8b4ad4ec730ad9c6fdbc7b85d"
+      }
+    },
+    "61A7": {
+      "cancel": {
+        "observed": {
+          "live": {
+            "seed": "61A7",
+            "turn": 0,
+            "quarter": 0,
+            "house_cash": 0,
+            "debt": 0,
+            "location": 0,
+            "active_mine": 0,
+            "pit_officers": [
+              0
+            ],
+            "hires": [],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mines": [
+              [
+                24999,
+                58,
+                43,
+                0
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "review": [
+            "REPLACE SAVED HOUSE?",
+            "Old House    Shift 2",
+            "New House   Shift 0",
+            "New deed     61A7",
+            "Cancel",
+            "Replace saved House"
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ],
+          [
+            322,
+            "start"
+          ],
+          [
+            342,
+            "right"
+          ],
+          [
+            361,
+            "down"
+          ],
+          [
+            369,
+            "down"
+          ],
+          [
+            378,
+            "down"
+          ],
+          [
+            386,
+            "a"
+          ],
+          [
+            408,
+            "a"
+          ],
+          [
+            416,
+            "b"
+          ],
+          [
+            436,
+            "up"
+          ],
+          [
+            444,
+            "a"
+          ],
+          [
+            465,
+            "down"
+          ],
+          [
+            473,
+            "a"
+          ],
+          [
+            494,
+            "select"
+          ],
+          [
+            505,
+            "up"
+          ],
+          [
+            515,
+            "a"
+          ],
+          [
+            546,
+            "a"
+          ],
+          [
+            1214,
+            "a"
+          ],
+          [
+            1235,
+            "up"
+          ],
+          [
+            1256,
+            "a"
+          ],
+          [
+            1277,
+            "down"
+          ],
+          [
+            1298,
+            "a"
+          ],
+          [
+            1319,
+            "a"
+          ],
+          [
+            1340,
+            "a"
+          ],
+          [
+            1408,
+            "a"
+          ],
+          [
+            1433,
+            "a"
+          ],
+          [
+            1451,
+            "a"
+          ],
+          [
+            1483,
+            "b"
+          ],
+          [
+            1510,
+            "a"
+          ],
+          [
+            1534,
+            "start"
+          ],
+          [
+            1555,
+            "a"
+          ],
+          [
+            1575,
+            "a"
+          ],
+          [
+            1596,
+            "a"
+          ],
+          [
+            1616,
+            "b"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8",
+          "deed@515": "faf3c337a51b20c58832b3d4e550a68eae4467c06fb6b6ce1ea3e9eb8c77941e",
+          "inez@546": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+          "saint-orra@567": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+          "accident@1214": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+          "creditor@1277": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+          "offer@1319": "fa4c3536bcd9e5106fde07e1a55cb92a70602d7a030c8cf61e23aab85b4abd62",
+          "fitting@1451": "4080615bcdf4eafba52bb40398b902f04020aeb3371f8e588655f23b86d377dd",
+          "overview@1483": "c114890c0e928b42b502a6c3f2092856ad3bed7c542049863ca61d6e22e870ee",
+          "welcome@1510": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+          "replacement-review@1575": "dafcf8a51298e281340a5d72b48ebb3d1456d6fbea56fe403bc8eb3b33474774",
+          "replacement-review@1616": "dafcf8a51298e281340a5d72b48ebb3d1456d6fbea56fe403bc8eb3b33474774",
+          "replacement-cancelled@1637": "6d65a086512a66ce627ffaf60285c85630ccf120d4a05a7bba87132614981af2"
+        }
+      },
+      "recovered": {
+        "observed": {
+          "seed": "51A7",
+          "turn": 2,
+          "quarter": 0,
+          "house_cash": 27,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            1
+          ],
+          "hires": [
+            [
+              0,
+              0
+            ]
+          ],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              20903,
+              28,
+              149,
+              8
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8"
+        }
+      },
+      "sign": {
+        "observed": {
+          "live": {
+            "seed": "61A7",
+            "turn": 0,
+            "quarter": 0,
+            "house_cash": 0,
+            "debt": 0,
+            "location": 0,
+            "active_mine": 0,
+            "pit_officers": [
+              0
+            ],
+            "hires": [],
+            "crisis": 0,
+            "crisis_left": 0,
+            "votes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "mines": [
+              [
+                24999,
+                58,
+                43,
+                0
+              ]
+            ],
+            "holdings": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "offices": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "review": [
+            "REPLACE SAVED HOUSE?",
+            "Old House    Shift 2",
+            "New House   Shift 0",
+            "New deed     61A7",
+            "Cancel",
+            "Replace saved House"
+          ],
+          "receipt": "SIGNED AND SEALED"
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            258,
+            "a"
+          ],
+          [
+            322,
+            "start"
+          ],
+          [
+            342,
+            "right"
+          ],
+          [
+            361,
+            "down"
+          ],
+          [
+            369,
+            "down"
+          ],
+          [
+            378,
+            "down"
+          ],
+          [
+            386,
+            "a"
+          ],
+          [
+            408,
+            "a"
+          ],
+          [
+            416,
+            "b"
+          ],
+          [
+            436,
+            "up"
+          ],
+          [
+            444,
+            "a"
+          ],
+          [
+            465,
+            "down"
+          ],
+          [
+            473,
+            "a"
+          ],
+          [
+            494,
+            "select"
+          ],
+          [
+            505,
+            "up"
+          ],
+          [
+            515,
+            "a"
+          ],
+          [
+            546,
+            "a"
+          ],
+          [
+            1214,
+            "a"
+          ],
+          [
+            1235,
+            "up"
+          ],
+          [
+            1256,
+            "a"
+          ],
+          [
+            1277,
+            "down"
+          ],
+          [
+            1298,
+            "a"
+          ],
+          [
+            1319,
+            "a"
+          ],
+          [
+            1340,
+            "a"
+          ],
+          [
+            1408,
+            "a"
+          ],
+          [
+            1433,
+            "a"
+          ],
+          [
+            1451,
+            "a"
+          ],
+          [
+            1483,
+            "b"
+          ],
+          [
+            1510,
+            "a"
+          ],
+          [
+            1534,
+            "start"
+          ],
+          [
+            1555,
+            "a"
+          ],
+          [
+            1575,
+            "a"
+          ],
+          [
+            1596,
+            "a"
+          ],
+          [
+            1616,
+            "b"
+          ],
+          [
+            1637,
+            "a"
+          ],
+          [
+            1657,
+            "down"
+          ],
+          [
+            1665,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@258": "2718632f07dbf3022533709e45d4393481c497eddef320a4b0d9ef19babb0c2a",
+          "restored@322": "f4eefb0bb5429ab6d6fd0eb67725aba026ff676e09173081c94845c7c39573d8",
+          "deed@515": "faf3c337a51b20c58832b3d4e550a68eae4467c06fb6b6ce1ea3e9eb8c77941e",
+          "inez@546": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+          "saint-orra@567": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+          "accident@1214": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+          "creditor@1277": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+          "offer@1319": "fa4c3536bcd9e5106fde07e1a55cb92a70602d7a030c8cf61e23aab85b4abd62",
+          "fitting@1451": "4080615bcdf4eafba52bb40398b902f04020aeb3371f8e588655f23b86d377dd",
+          "overview@1483": "c114890c0e928b42b502a6c3f2092856ad3bed7c542049863ca61d6e22e870ee",
+          "welcome@1510": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+          "replacement-review@1575": "dafcf8a51298e281340a5d72b48ebb3d1456d6fbea56fe403bc8eb3b33474774",
+          "replacement-review@1616": "dafcf8a51298e281340a5d72b48ebb3d1456d6fbea56fe403bc8eb3b33474774",
+          "replacement-cancelled@1637": "6d65a086512a66ce627ffaf60285c85630ccf120d4a05a7bba87132614981af2",
+          "replacement-review@1657": "dafcf8a51298e281340a5d72b48ebb3d1456d6fbea56fe403bc8eb3b33474774",
+          "replacement-receipt@1743": "4eb8478050f9088bdf6b2b2048b41f03f4684dfaa896b47e230ddf520bbddbe0"
+        }
+      },
+      "resumed_on_first_shift": {
+        "observed": {
+          "seed": "61A7",
+          "turn": 0,
+          "quarter": 0,
+          "house_cash": 0,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            0
+          ],
+          "hires": [],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              24999,
+              58,
+              43,
+              0
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pad": [
+          [
+            200,
+            "a"
+          ],
+          [
+            257,
+            "a"
+          ]
+        ],
+        "lcd_rgb_sha256": {
+          "ticket@257": "4e2cddec7c181d661b39ad9630d1ee5c14e559ed81f07d381699734fa4722e5e",
+          "restored@320": "bacda1cbdb630edb1dc70e7581ebbbb3fafbbdb194aab0f97134f472f884f19a"
+        }
+      },
+      "cancelled_battery_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "signed_battery_sha256": "a639873c32c2253df57bcf4ffbc1c178ca05fbdb11c607e3baa1fd066acec4b6",
+      "written_slot": {
+        "sequence": 2,
+        "turn": 0,
+        "size": 2017,
+        "pit_mask": 1,
+        "payload_sha256": "508d65b77c09a9276280f09a1d427426ee6dad2c159375c0db0b7baf0f5f4f45"
+      }
+    }
+  },
+  "volatile_replacement": {
+    "trace": {
+      "observed": {
+        "before": {
+          "seed": "51A7",
+          "turn": 1,
+          "quarter": 0,
+          "house_cash": 40,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            0
+          ],
+          "hires": [],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              20903,
+              28,
+              43,
+              3
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "same_seed_cancel": [
+          "REPLACE SAVED HOUSE?",
+          "Old House    Shift 1",
+          "New House   Shift 0",
+          "New deed     51A7",
+          "Cancel",
+          "Replace bookmark"
+        ],
+        "changed_seed_review": [
+          "REPLACE SAVED HOUSE?",
+          "Old House    Shift 1",
+          "New House   Shift 0",
+          "New deed     61A7",
+          "Cancel",
+          "Replace bookmark"
+        ],
+        "receipt": "TEMPORARY BOOKMARK",
+        "after": {
+          "seed": "61A7",
+          "turn": 0,
+          "quarter": 0,
+          "house_cash": 0,
+          "debt": 0,
+          "location": 0,
+          "active_mine": 0,
+          "pit_officers": [
+            0
+          ],
+          "hires": [],
+          "crisis": 0,
+          "crisis_left": 0,
+          "votes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mines": [
+            [
+              24999,
+              58,
+              43,
+              0
+            ]
+          ],
+          "holdings": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "offices": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          232,
+          "select"
+        ],
+        [
+          242,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          940,
+          "a"
+        ],
+        [
+          961,
+          "up"
+        ],
+        [
+          982,
+          "a"
+        ],
+        [
+          1003,
+          "down"
+        ],
+        [
+          1024,
+          "a"
+        ],
+        [
+          1045,
+          "a"
+        ],
+        [
+          1066,
+          "a"
+        ],
+        [
+          1134,
+          "a"
+        ],
+        [
+          1159,
+          "a"
+        ],
+        [
+          1177,
+          "a"
+        ],
+        [
+          1209,
+          "b"
+        ],
+        [
+          1236,
+          "a"
+        ],
+        [
+          1260,
+          "select"
+        ],
+        [
+          1285,
+          "down"
+        ],
+        [
+          1294,
+          "down"
+        ],
+        [
+          1302,
+          "down"
+        ],
+        [
+          1310,
+          "down"
+        ],
+        [
+          1318,
+          "down"
+        ],
+        [
+          1326,
+          "down"
+        ],
+        [
+          1350,
+          "right"
+        ],
+        [
+          1373,
+          "right"
+        ],
+        [
+          1396,
+          "a"
+        ],
+        [
+          1419,
+          "a"
+        ],
+        [
+          1434,
+          "b"
+        ],
+        [
+          1456,
+          "b"
+        ],
+        [
+          1480,
+          "start"
+        ],
+        [
+          1500,
+          "a"
+        ],
+        [
+          1528,
+          "b"
+        ],
+        [
+          1549,
+          "b"
+        ],
+        [
+          1573,
+          "start"
+        ],
+        [
+          1594,
+          "right"
+        ],
+        [
+          1613,
+          "down"
+        ],
+        [
+          1621,
+          "down"
+        ],
+        [
+          1629,
+          "a"
+        ],
+        [
+          1651,
+          "down"
+        ],
+        [
+          1659,
+          "down"
+        ],
+        [
+          1667,
+          "a"
+        ],
+        [
+          1698,
+          "a"
+        ],
+        [
+          2366,
+          "a"
+        ],
+        [
+          2387,
+          "up"
+        ],
+        [
+          2408,
+          "a"
+        ],
+        [
+          2429,
+          "down"
+        ],
+        [
+          2450,
+          "a"
+        ],
+        [
+          2471,
+          "a"
+        ],
+        [
+          2492,
+          "a"
+        ],
+        [
+          2560,
+          "a"
+        ],
+        [
+          2585,
+          "a"
+        ],
+        [
+          2603,
+          "a"
+        ],
+        [
+          2635,
+          "b"
+        ],
+        [
+          2662,
+          "a"
+        ],
+        [
+          2686,
+          "start"
+        ],
+        [
+          2707,
+          "a"
+        ],
+        [
+          2727,
+          "a"
+        ],
+        [
+          2748,
+          "right"
+        ],
+        [
+          2767,
+          "down"
+        ],
+        [
+          2775,
+          "a"
+        ],
+        [
+          2792,
+          "down"
+        ],
+        [
+          2800,
+          "a"
+        ],
+        [
+          2836,
+          "start"
+        ],
+        [
+          2857,
+          "right"
+        ],
+        [
+          2876,
+          "down"
+        ],
+        [
+          2884,
+          "down"
+        ],
+        [
+          2893,
+          "a"
+        ],
+        [
+          2915,
+          "down"
+        ],
+        [
+          2923,
+          "a"
+        ],
+        [
+          2944,
+          "select"
+        ],
+        [
+          2955,
+          "up"
+        ],
+        [
+          2965,
+          "a"
+        ],
+        [
+          2996,
+          "a"
+        ],
+        [
+          3664,
+          "a"
+        ],
+        [
+          3685,
+          "up"
+        ],
+        [
+          3706,
+          "a"
+        ],
+        [
+          3727,
+          "down"
+        ],
+        [
+          3748,
+          "a"
+        ],
+        [
+          3769,
+          "a"
+        ],
+        [
+          3790,
+          "a"
+        ],
+        [
+          3858,
+          "a"
+        ],
+        [
+          3883,
+          "a"
+        ],
+        [
+          3901,
+          "a"
+        ],
+        [
+          3933,
+          "b"
+        ],
+        [
+          3960,
+          "a"
+        ],
+        [
+          3984,
+          "start"
+        ],
+        [
+          4005,
+          "a"
+        ],
+        [
+          4025,
+          "down"
+        ],
+        [
+          4033,
+          "a"
+        ],
+        [
+          4060,
+          "b"
+        ],
+        [
+          4081,
+          "right"
+        ],
+        [
+          4100,
+          "down"
+        ],
+        [
+          4108,
+          "a"
+        ],
+        [
+          4125,
+          "down"
+        ],
+        [
+          4133,
+          "a"
+        ]
+      ],
+      "lcd_rgb_sha256": {
+        "title@200": "24a89d6d84fee9a369d51e8dcd2293e10016cc8b6351e1497848f9d2925145da",
+        "deed@242": "2102eeb109d363d6d951b7740b39175dbc07afb986281e45d1695946b5c241f1",
+        "inez@272": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+        "saint-orra@293": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+        "accident@940": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+        "creditor@1003": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+        "offer@1045": "20f64b3c69581cd3618e79e48b6aed8a7a1aefaf5544c10d755236d86a8a60e9",
+        "fitting@1177": "fd2a0cc5dfb4a1df13253860c255680fbe330769aa9c15e376ae05a4cc86ba9c",
+        "overview@1209": "4114cf4b75087e800169f4341774bd49429f4cda14c34b284a60daca17ad3a6c",
+        "welcome@1236": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+        "save-receipt@1528": "3f07e691c300dcc2b57866e5d3aeb836c62235e28dd90cf3ddf91f7ba8cfbb71",
+        "inez@1698": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+        "saint-orra@1719": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+        "accident@2366": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+        "creditor@2429": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+        "offer@2471": "20f64b3c69581cd3618e79e48b6aed8a7a1aefaf5544c10d755236d86a8a60e9",
+        "fitting@2603": "fd2a0cc5dfb4a1df13253860c255680fbe330769aa9c15e376ae05a4cc86ba9c",
+        "overview@2635": "4114cf4b75087e800169f4341774bd49429f4cda14c34b284a60daca17ad3a6c",
+        "welcome@2662": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+        "replacement-review@2727": "82b31168f46870a1daea0f8783586754e965964a06a62569dfc2dbd19cc43dbd",
+        "deed@2965": "d882fd1a3e724b4f024c1c31b758c28f2022f32a88ce5e9946c29687f255fa75",
+        "inez@2996": "50f6d65d767538657d2a2938f1a6d309dc049a1a0b4845e187977bb7a3562288",
+        "saint-orra@3017": "ea9eb45c9e6647c247bca1f98cea1bce9d9b51a5a3017176431a8bff257afc93",
+        "accident@3664": "5313705b427cdea64bea5a7e25d726d081858f910e2f59962289987ae8365c2e",
+        "creditor@3727": "705d68dfac68ac34663572644bfe5bbaa554aa04a90c136c875fe6287406ecdf",
+        "offer@3769": "fa4c3536bcd9e5106fde07e1a55cb92a70602d7a030c8cf61e23aab85b4abd62",
+        "fitting@3901": "4080615bcdf4eafba52bb40398b902f04020aeb3371f8e588655f23b86d377dd",
+        "overview@3933": "c114890c0e928b42b502a6c3f2092856ad3bed7c542049863ca61d6e22e870ee",
+        "welcome@3960": "642684b275b3de530065a26dbf38927bff66d6c353c7db81f5963d766be69942",
+        "replacement-review@4025": "bfea1c0215bb4d6ac15368caf1df577914ff59d1f6851a2735fe11bd4b67db9a",
+        "replacement-receipt@4060": "801d4952f718497ac1780eaa6ae64e3cb5ab3b4f9e059941edefe4a475bc51ac"
+      }
+    },
+    "after_cold": {
+      "observed": "ORIGIN",
+      "pad": [
+        [
+          200,
+          "a"
+        ]
+      ],
+      "lcd_rgb_sha256": {
+        "cold-no-bookmark@232": "f992d479ef6dd9c0e8a8a8eb9695c6f1faff7583e98677eeb45d062f46214cdf"
+      }
+    },
+    "output_battery_bytes": 0
+  }
+}

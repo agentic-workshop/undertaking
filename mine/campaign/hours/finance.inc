@@ -26,6 +26,19 @@ static void wage_link(uint8_t y)
     option(y,PG_SHIFT,0,R.where==CITY ? "Find work   $9 a shift" : "Find work   $6 a shift");
 }
 
+/* A failed lease or loan cannot spend a quarter. Keep the route to
+ * wages on the review itself and let the order recheck cash on commit. */
+static void house_payment(uint8_t price,uint8_t y,uint8_t action)
+{
+    if (R.cash<price) {
+        gold(y,"House needs "); money(y,price-R.cash); add(y," more.");
+        wage_link(action);
+    } else {
+        row(y,"House after payment "); money(y,R.cash-price);
+        option(action,OP_ACCEPT,0,"Sign");
+    }
+}
+
 static void refusal(void)
 {
     uint8_t r=U.ref;
@@ -126,13 +139,13 @@ static void family_ticket(uint8_t ward)
     uint8_t repeat=R.loan_terms&(1u<<ward);
     uint8_t banking=repeat && quote!=22u ? hours_level(HX_BANKING) : 0;
     gold(6,"House of "); add(6,families[R.dynasty[ward]]);
-    row(7,"Advance $26. Collect "); money(7,quote); add(7,".");
-    row(8,"Four shifts. Up to 1 leverage.");
-    row(9,!repeat ? "First note at family rates." : quote==22u ?
+    row(7,"House cash "); money(7,R.cash);
+    row(8,"Lend $26. In 4 shifts get "); money(8,quote); add(8,".");
+    row(9,"You can gain 1 leverage.");
+    if (banking) { row(10,"Includes "); money(10,banking); add(10," from Banking."); }
+    else row(10,!repeat ? "First note at family rates." : quote==22u ?
         "No filed output. Net loss $4." : "Filed output backs the return.");
-    row(10,"Return fixed at signature.");
-    if (banking) { row(11,"Banking adds "); money(11,banking); add(11," to return."); }
-    option(12,OP_ACCEPT,0,"Sign");
+    house_payment(26u,11u,12u);
     option(13,PG_MANUAL,HI_LOANS,"[i] Family notes and due dates");
     option(14,PG_MANUAL,HI_LEVERAGE,"[i] Leverage");
     if (repeat) option(15,PG_MANUAL,HI_OUTPUT,"[i] Filed output");
@@ -142,16 +155,20 @@ static void family_ticket(uint8_t ward)
 static void confirm(void)
 {
     uint8_t a=U.arg;
-    art(I_PAPER,5,"UNDER YOUR HAND");
+    art(I_PAPER,5,U.code==ACT_BUY ? "Property lease" :
+        U.code==ACT_LEND ? "Family loan" : "Review order");
     switch (U.code) {
-    case ACT_BUY:
+    case ACT_BUY: {
+        uint8_t price=campaign_price(a);
         gold(6,site(a));
-        row(8,"House pays "); money(8,campaign_price(a));
-        row(9,"Take the lease and its upkeep.");
-        option(13,OP_ACCEPT,0,"Sign");
+        row(7,"House cash "); money(7,R.cash);
+        row(8,"Lease price "); money(8,price);
+        row(9,"You pay this holding's bills.");
+        house_payment(price,10u,13u);
         option(14,PG_MANUAL,HI_LEASE,"[i] Leases and their cost");
         option(15,PG_MANUAL,HI_UPKEEP,"[i] Upkeep");
         break;
+    }
     case ACT_CREDIT: credit_ticket(a); break;
     case ACT_LEND: family_ticket(a); break;
     case ACT_QUASH:
@@ -181,7 +198,8 @@ static void confirm(void)
         row(8,"Bond "); money(8,campaign_surety()); add(8,". Rate "); money(8,campaign_surety_rate());
         row(9,"per missing working pit.");
         row(10,"Uses last filed pit condition.");
-        row(11,R.crisis ? "The crisis clock is running." : "This wakes the Sleeper.");
+        if (R.crisis) { caption(11,"Crisis    ",R.clock); add(11," left"); }
+        else row(11,"This wakes the Sleeper.");
         option(12,OP_ACCEPT,0,"Sign");
         option(13,PG_MANUAL,HI_VOTES,"[i] Council votes");
         option(14,PG_MANUAL,(uint8_t)(HI_GOOD_BASE+SEAL),"[i] Seal");
@@ -191,6 +209,12 @@ static void confirm(void)
     case ACT_PACT:
         gold(6,powers[a]);
         row(7,"Yield 1 Tonic for an ally.");
+        if (!R.inventory[TONIC]) {
+            gold(8,"Needs 1 Tonic.");
+            option(12,OP_BACK,0,"Return to the chapel");
+            option(13,PG_BAG,0,"See warehouse");
+            break;
+        }
         row(8,R.leverage<99u ? "Gain 1 leverage." : "Leverage is at its limit.");
         if (R.agitation<230u) row(9,"Tremors rise by 15.");
         option(12,OP_ACCEPT,0,"Sign");
@@ -223,7 +247,7 @@ static void quote_leverage(uint8_t y)
 
 static void advances(void)
 {
-    option(2,PG_MANUAL,HI_LOANS,"[i] Advance $26 for 4 shifts");
+    option(2,PG_MANUAL,HI_LOANS,"[i] Lend $26 for 4 shifts");
     option(4,PG_MANUAL,HI_LEVERAGE,"[i] Up to 1 leverage at term");
     for (uint8_t i=0;i<WARDS;++i) {
         uint8_t y=6u+2u*i;

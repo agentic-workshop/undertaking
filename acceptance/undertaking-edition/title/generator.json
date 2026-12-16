@@ -1,0 +1,33 @@
+{
+  "verdict": "pass",
+  "fixture": "Isolated copy of the campaign artwork inputs and Makefiles",
+  "target": "make HOURS=1 build/campaign-hours/cover.h",
+  "incremental_check": {
+    "changed_input": "campaign/hours/build-number.mjs",
+    "from": 1,
+    "to": 27,
+    "atlas_current_before_edit": true,
+    "atlas_stale_after_edit": true,
+    "atlas_current_after_regeneration": true,
+    "generated_covers": [
+      {
+        "label": "Build 001",
+        "sha256": "906b1a62d0e7e2a978d27965d9985a9dc43f2d489ed5ad8322c093c9c6599633",
+        "expected_glyph_pixels_match": true
+      },
+      {
+        "label": "Build 027",
+        "sha256": "b8da16e176093e3992afba3e141928159ed5191804823f9434beccb003d0a69f",
+        "expected_glyph_pixels_match": true
+      }
+    ]
+  },
+  "native_lcd": {
+    "pixels": [160, 144],
+    "label_bounds_exclusive": [55, 133, 105, 140],
+    "title_patterns": 294,
+    "animation_patches_preserved": 13,
+    "panorama_menu_and_palette_preserved": true,
+    "non_hours_cover_matches_prior_generator": true
+  }
+}

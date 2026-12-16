@@ -1,6 +1,7 @@
 #include "socket.h"
 #include "streets.h"
 #ifdef MINE_HOURS
+#include "type.h"
 #include "hours/clock.h"
 #include "hours/market.h"
 #include "hours/regional.h"
@@ -80,13 +81,42 @@ static uint8_t premium(uint8_t ward)
     return 0;
 }
 
+#ifdef MINE_HOURS
+static uint8_t refine_terms(uint8_t ward,uint16_t stored,uint8_t toll)
+{
+    if (study[ward]>R.research) return NEED_TECH;
+    if (R.site[DISTRICT+ward].fault) return CLOSED;
+    if (!R.inventory[recipe[ward][0]] || !R.inventory[recipe[ward][1]]) return NEED_GOODS;
+    if (stored>=99u) return FULL;
+    return campaign_enough(toll) ? OKAY : SHORT_CASH;
+}
+
+static uint8_t standing_terms(uint8_t ward)
+{
+    const Holding *h=&R.site[DISTRICT+ward];
+    if (!h->owned) return NEED_TITLES;
+    if (!h->autonomous && !h->officer) return NO_OFFICER;
+    if (!h->autonomous && R.research<study[ward]) return NEED_TECH;
+    return OKAY;
+}
+
+uint8_t campaign_workshop_check(uint8_t code,uint8_t ward) MINE_BANKED
+{
+    if (ward>=WARDS || R.where!=CITY) return BAD_SITE;
+    if (code==ACT_AUTOMATE) return standing_terms(ward);
+    return refine_terms(ward,R.inventory[GLASS+ward],R.site[DISTRICT+ward].owned ? 0 : 4u);
+}
+#endif
+
 static uint8_t refine(uint8_t ward,uint8_t staffed)
 {
     Holding *h=&R.site[DISTRICT+ward];
     uint8_t left=recipe[ward][0],right=recipe[ward][1],ware=GLASS+ward;
+#ifndef MINE_HOURS
     if (study[ward]>R.research) return NEED_TECH;
     if (h->fault) return CLOSED;
     if (!R.inventory[left] || !R.inventory[right]) return NEED_GOODS;
+#endif
     /* Reserve space for unattended production until its mail arrives.
      * A purchase in town can still fill that space before delivery, in
      * which case the normal warehouse overflow rule applies. */
@@ -95,11 +125,19 @@ static uint8_t refine(uint8_t ward,uint8_t staffed)
         stored+=h->cargo;
         if (h->due) stored+=h->letter.cargo;
     }
+#ifdef MINE_HOURS
+    uint8_t quiet=socket_quiet(ward);
+    uint8_t toll=h->owned ? (staffed && !quiet) : 4u;
+    uint8_t result=refine_terms(ward,stored,toll);
+    if (result!=OKAY) return result;
+    uint8_t units=stored==98u ? 1 : socket_output(ward);
+#else
     if (stored>=99u) return FULL;
     uint8_t quiet=socket_quiet(ward),units=socket_output(ward);
     if (stored==98u) units=1;
     uint8_t toll=h->owned ? (staffed && !quiet) : 4u;
     if (!campaign_enough(toll)) return SHORT_CASH;
+#endif
     uint8_t extra=h->owned ? premium(ward) : 0;
 #ifdef MINE_HOURS
     if (h->owned && (ware==GLASS || ware==COIL)) extra+=hours_level(HX_METALLURGY);
@@ -355,14 +393,65 @@ uint8_t campaign_canvass_price(uint8_t ward) MINE_BANKED
 #endif
 }
 
+#ifdef MINE_HOURS
+static uint8_t canvass_terms(uint8_t ward,uint8_t cost)
+{
+    const Holding *h=&R.site[DISTRICT+ward];
+    if (!h->owned) return NEED_TITLES;
+    if (h->fault) return CLOSED;
+    if (R.votes[ward]>=5) return FULL;
+    return campaign_enough(cost) ? OKAY : SHORT_CASH;
+}
+
+uint8_t hours_canvass_review(uint8_t ward) MINE_BANKED
+{
+    if (ward>=WARDS || R.where!=CITY) return BAD_SITE;
+    gold(4,wards[ward]);
+    uint8_t cost=campaign_canvass_price(ward);
+    uint8_t result=canvass_terms(ward,cost);
+    if (result==NEED_TITLES || result==CLOSED || result==FULL) {
+        gold(6,result==NEED_TITLES ? "Lease this ward first." :
+            result==CLOSED ? "Restore service first." : "This ward has full support.");
+        return result;
+    }
+    gold(5,"Canvass for support");
+    row(6,"House pays  "); money(6,cost);
+    if (result==SHORT_CASH) gold(7,"House cash is too low.");
+    else { row(7,"Before bell  "); money(7,R.cash-cost); add(7," left"); }
+    caption(8,"Election votes  ",campaign_count(N_VOTES)); add(8,"/3");
+    caption(9,"Support  ",R.votes[ward]); add(9,"/5 to ");
+    num(9,R.votes[ward]+1u); add(9,"/5");
+    hint(10,"The bell can change support.");
+    if (R.crisis && R.clock==1u) gold(12,"The last shift will end.");
+    else if (R.crisis) {
+        caption(12,"After bell  ",R.clock-1u);
+        add(12,R.clock==2u ? " shift left" : " shifts left");
+    } else {
+        caption(11,"Tremors  ",R.agitation); add(11,"/95 to wake");
+        hint(12,"Wake also needs 4 leases, 2 votes.");
+        if (R.agitation>=93u && R.chartered>=4u &&
+            campaign_count(N_VOTES)+(R.votes[ward]==2u)>=2u)
+            gold(13,"Sleeper may wake at the bell.");
+    }
+    if (result==OKAY) row(14,"Time  1 shift  (one bell)");
+    return result;
+}
+#endif
+
 static uint8_t canvass(uint8_t ward)
 {
+#ifdef MINE_HOURS
+    uint8_t cost=campaign_canvass_price(ward);
+    uint8_t result=canvass_terms(ward,cost);
+    if (result!=OKAY) return result;
+#else
     Holding *h=&R.site[DISTRICT+ward];
     if (!h->owned) return NEED_TITLES;
     if (h->fault) return CLOSED;
     if (R.votes[ward]>=5) return FULL;
     uint8_t cost=campaign_canvass_price(ward);
     if (!campaign_enough(cost)) return SHORT_CASH;
+#endif
     campaign_pay(cost);
     ++R.votes[ward];
     R.act_cost=cost;
@@ -439,9 +528,14 @@ uint8_t campaign_economy(uint8_t code,uint8_t arg) MINE_BANKED
     if (code==ACT_MERCY) return leverage(arg);
     if (code==ACT_AUTOMATE) {
         Holding *h=&R.site[DISTRICT+arg];
+#ifdef MINE_HOURS
+        uint8_t result=standing_terms(arg);
+        if (result!=OKAY) return result;
+#else
         if (!h->owned) return NEED_TITLES;
         if (!h->autonomous && !h->officer) return NO_OFFICER;
         if (!h->autonomous && R.research<study[arg]) return NEED_TECH;
+#endif
         h->autonomous^=1;
         return OKAY;
     }

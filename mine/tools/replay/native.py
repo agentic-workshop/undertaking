@@ -689,9 +689,17 @@ class Replay:
         start = 0x9000 + (tile if tile < 128 else tile - 256) * 16
         return self.boy.memory[bank, start:start + 16]
 
-    def decode_compact_tile(self, tile):
+    def decode_compact_tile(self, tile, red_till=False, cut_ink=False):
         pattern = self.compact_tile(tile)
-        ink_rows = [pattern[offset] & pattern[offset + 1] for offset in range(2, 14, 2)]
+        if red_till:
+            mask = 0xf0 if tile == 130 else 0xff
+            ink_rows = [~pattern[offset] & pattern[offset + 1] & mask
+                        for offset in range(2, 14, 2)]
+        elif cut_ink:
+            ink_rows = [~(pattern[offset] | pattern[offset + 1]) & 0xff
+                        for offset in range(2, 14, 2)]
+        else:
+            ink_rows = [pattern[offset] & pattern[offset + 1] for offset in range(2, 14, 2)]
         characters = []
         for shift in (4, 0):
             glyph = tuple((byte >> shift) & 0xF for byte in ink_rows)
@@ -700,18 +708,33 @@ class Replay:
         return "".join(characters)
 
     def hud_span(self, row, x, count, bank=0):
-        start = 0x9C00 + row * 32 + x
+        # The Hours dial uses the first three Window rows on updated ROMs.
+        has_dial = "_shift_dial_draw" in self.labels or "_shift_dial_pit_update" in self.labels
+        meter_row = row + (3 if has_dial else 0)
+        if "_hud_cash_lens" in self.labels:
+            scale = self.boy.memory[self.labels["_mine_zoom_telemetry"] + 1]
+            if scale == 3:
+                meter_row += 4
+        start = 0x9C00 + meter_row * 32 + x
         return self.boy.memory[bank, start:start + count]
 
     def read_hud(self):
         result = []
+        red = False
+        if "_hud_cash_lens" in self.labels:
+            sim = self.labels["_mine_sim"]
+            memory = self.boy.memory
+            cash = int.from_bytes(bytes(memory[sim:sim + 2]), "little")
+            expense = memory[sim + 18] + memory[self.labels["_hours_field_pay"]]
+            red = cash < expense
         for row, spans in enumerate(self.hud_text_spans):
             cells = []
             for x, count in spans:
                 tiles = self.hud_span(row, x, count)
                 attrs = self.hud_span(row, x, count, bank=1)
                 require(all(attr & 8 for attr in attrs), "HUD text is missing its compact tile bank")
-                cells.append("".join(self.decode_compact_tile(tile) for tile in tiles).strip())
+                cells.append("".join(self.decode_compact_tile(tile, red and row == 0 and x == 2)
+                                     for tile in tiles).strip())
             result.append(cells)
         return result
 
@@ -728,6 +751,8 @@ class Replay:
             ]
             for x, active in ((1, ledger["debt"]), (16, threats)):
                 tile, palette = (62, 5) if active else (61, 7)
+                if x == 1 and "_hud_cash_lens" in self.labels:
+                    tile, palette = 114, 15
                 require(self.hud_span(0, x, 1) == [tile] and self.hud_span(0, x, 1, bank=1) == [palette],
                         f"HUD warning at column {x} does not agree with the cartridge state")
         else:
@@ -749,7 +774,9 @@ class Replay:
         attributes = self.panel_map(PANEL_TEXT_X, y, PANEL_TEXT_TILES, bank=1)
         require(all(attr & PANEL_TILE_MASK == PANEL_TILE_MASK for attr in attributes),
                 f"panel text row {row} missing priority or pattern bank")
-        text = "".join(self.decode_compact_tile(tile) if tile >= PANEL_FIRST_TEXT_TILE else "  "
+        cut_ink = ("_field_panel_focus_text" in self.labels and
+                   self.panel_map(PANEL_TEXT_X - 1, y) == [PANEL_FOCUS_TILE])
+        text = "".join(self.decode_compact_tile(tile, cut_ink=cut_ink) if tile >= PANEL_FIRST_TEXT_TILE else "  "
                        for tile in tiles)
         return text.strip() if trim else text
 
