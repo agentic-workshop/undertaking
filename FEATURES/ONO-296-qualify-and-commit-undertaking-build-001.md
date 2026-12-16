@@ -1,6 +1,6 @@
 # ONO-296 Qualify and commit Undertaking Build 001
 
-Status: planned
+Status: completed
 Priority: P1
 Program:
 Pillar: undertaking-campaign
@@ -49,4 +49,7 @@ Verify link budget, ROM header, release manifest, source inputs, title frame, ex
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-edition/qualification/commit.json
+- acceptance/undertaking-edition/release/build-proof.json
+- acceptance/undertaking-edition/release/bundle.json
+- acceptance/undertaking-edition/qualification/match.py

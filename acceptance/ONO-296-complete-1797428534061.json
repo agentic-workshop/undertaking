@@ -1,0 +1,41 @@
+{
+  "action": "complete",
+  "evidence": [
+    "acceptance/undertaking-edition/qualification/commit.json",
+    "acceptance/undertaking-edition/release/build-proof.json",
+    "acceptance/undertaking-edition/release/bundle.json",
+    "acceptance/undertaking-edition/qualification/match.py"
+  ],
+  "evidence_artifacts": [
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-edition/qualification/commit.json",
+      "sha256": "2d0cd046f1efa23552c27004c0f59aaec587b71befb7ecc12af451f5124be19e",
+      "size_bytes": 2364
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-edition/release/build-proof.json",
+      "sha256": "5367bc0dba7da3f2687704f5f9f92eb2eb8809ecd2fe61c7d259db8141f53821",
+      "size_bytes": 16450
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-edition/release/bundle.json",
+      "sha256": "93079d55e50da78ee7789c10d8d98eb7409fddab09f801d11ba2b12eb763e420",
+      "size_bytes": 2217
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-edition/qualification/match.py",
+      "sha256": "c828e20254dc385be4fc05abccb3537f8a053adf5748617e989e947c14939d21",
+      "size_bytes": 7382
+    }
+  ],
+  "feature_id": "ONO-296",
+  "gates": [],
+  "recorded_at": "2026-12-16T13:42:14.173601Z",
+  "reviewer": "Codex, verified Git signature and exact packaged release against the signed commit",
+  "title": "Qualify and commit Undertaking Build 001",
+  "verdict": "accepted"
+}

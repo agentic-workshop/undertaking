@@ -1,6 +1,6 @@
 # ONO-297 Flash and identify Build 001 on Player 01
 
-Status: planned
+Status: completed
 Priority: P1
 Program:
 Pillar: undertaking-campaign
@@ -44,4 +44,6 @@ Preserve the vendor receipt and distinguish physical header inspection from unob
 
 ## Execution Evidence
 
-No execution evidence recorded yet.
+- acceptance/undertaking-edition/hardware/player-01.json
+- acceptance/undertaking-edition/hardware/README.md
+- acceptance/undertaking-edition/qualification/commit.json

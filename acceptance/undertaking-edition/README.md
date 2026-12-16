@@ -22,7 +22,7 @@ The offline player uses the same ROM. Use the arrow keys and **Z** for A, **X** 
 - [Screen choices, map actions and exits](design/README.md) and [per-view history](history/VIEWS.md)
 - [Independent controller journeys](playtests/README.md) and [verification results](qualification/README.md)
 - [Release contents and checksums](release/README.md) and [instructions for rebuilding](release/source.md)
-- [Player 01 write and cartridge header](hardware/README.md) and [offline package check](qualification/match.py)
+- [Signed game commit `95f91e9`](qualification/commit.json) and [Player 01 write and cartridge header](hardware/README.md) · [Offline package check](qualification/match.py)
 - [Notespike program](../../FEATURE_DECOMPOSITION.md) for `undertaking-001@r3`, ONO-291 through ONO-316
 
 The cartridge is a 2 MiB CGB-only MBC5 build with 8 KiB of battery-backed RAM. Its exact SHA-256 is `7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c`. The release number is visible on the title. The hash distinguishes it from earlier development candidates with the same label.
