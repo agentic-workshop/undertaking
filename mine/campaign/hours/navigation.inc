@@ -57,7 +57,9 @@ static uint8_t hours_scroll_key(uint8_t key)
             if (U.tab+1u>=U.tabs) return 0;
             ++U.tab;
         }
-        U.leaf=U.cursor=U.mark=0;
+        U.leaf=U.cursor=0;
+        /* A shift bill uses mark for the fourth family's repayment. */
+        if (U.page!=PG_SHIFT || !U.has_bill) U.mark=0;
         MN.restoring=MN.offset=MN.details=0;
         MN.turn=(key&UI_LEFT) ? 1u : 2u;
         U.first=1;

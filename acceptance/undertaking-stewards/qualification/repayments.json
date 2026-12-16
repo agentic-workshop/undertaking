@@ -1,0 +1,330 @@
+{
+  "kind": "native controller",
+  "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c",
+  "symbols_sha256": "b4008e5374e52af37f38002f1ea95af024674689157575e0d1dea347ce5fe9a0",
+  "pyboy": "2.9.0",
+  "passed": true,
+  "runs": {
+    "simultaneous-wait": {
+      "passed": true,
+      "checkpoint_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+      "report": "simultaneous-wait/report.json",
+      "report_sha256": "902d6403f4cd34acfe00625337e52013b68fce59c93b22b16dbf9cb0c6a11021",
+      "controller_sha256": "a9e99b20180c583817856e47ad20e9b04e899f87b3fa360c552860866f075925",
+      "orders": [
+        {
+          "from_shift": 22,
+          "to_shift": 25,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 51,
+          "house_expenses": 12,
+          "house_cash_change": 39
+        },
+        {
+          "from_shift": 25,
+          "to_shift": 28,
+          "order": "wait",
+          "family_payments": [
+            {
+              "family": "Eberl",
+              "shift": 26,
+              "returned": 37,
+              "principal": 26,
+              "profit": 11
+            },
+            {
+              "family": "Grau",
+              "shift": 26,
+              "returned": 40,
+              "principal": 26,
+              "profit": 14
+            }
+          ],
+          "family_receipts": 77,
+          "other_receipts": 91,
+          "house_expenses": 16,
+          "house_cash_change": 152
+        },
+        {
+          "from_shift": 28,
+          "to_shift": 29,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 3,
+          "house_expenses": 0,
+          "house_cash_change": 3
+        }
+      ]
+    },
+    "staggered-wait": {
+      "passed": true,
+      "checkpoint_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+      "report": "staggered-wait/report.json",
+      "report_sha256": "6735ff0915286cddd9194ba5ccfc1c5f02b73e8be717e5cee5236c5b6644287e",
+      "controller_sha256": "a2a0291296b7aa4202a15a1828a26462aabb2c7761368224ca4d86cf61b65fd4",
+      "orders": [
+        {
+          "from_shift": 22,
+          "to_shift": 23,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 11,
+          "house_expenses": 0,
+          "house_cash_change": 11
+        },
+        {
+          "from_shift": 23,
+          "to_shift": 24,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 37,
+          "house_expenses": 12,
+          "house_cash_change": 25
+        },
+        {
+          "from_shift": 24,
+          "to_shift": 27,
+          "order": "wait",
+          "family_payments": [
+            {
+              "family": "Eberl",
+              "shift": 26,
+              "returned": 37,
+              "principal": 26,
+              "profit": 11
+            },
+            {
+              "family": "Grau",
+              "shift": 27,
+              "returned": 40,
+              "principal": 26,
+              "profit": 14
+            }
+          ],
+          "family_receipts": 77,
+          "other_receipts": 57,
+          "house_expenses": 8,
+          "house_cash_change": 126
+        },
+        {
+          "from_shift": 27,
+          "to_shift": 28,
+          "order": "work",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 46,
+          "house_expenses": 8,
+          "house_cash_change": 38
+        }
+      ]
+    },
+    "work-and-repeat-loss": {
+      "passed": true,
+      "checkpoint_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+      "report": "work-and-repeat-loss/report.json",
+      "report_sha256": "20f7bc9714b27d78ae606f882d5ddde1342ec32051e5bf4a5348a878f6ee40bc",
+      "controller_sha256": "d7e93d8b5e46071a2ebb4bbdad05a691ec921e08acae0138f9e0327b9c08ed2f",
+      "orders": [
+        {
+          "from_shift": 22,
+          "to_shift": 25,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 51,
+          "house_expenses": 12,
+          "house_cash_change": 39
+        },
+        {
+          "from_shift": 25,
+          "to_shift": 26,
+          "order": "work",
+          "family_payments": [
+            {
+              "family": "Eberl",
+              "shift": 26,
+              "returned": 37,
+              "principal": 26,
+              "profit": 11
+            }
+          ],
+          "family_receipts": 37,
+          "other_receipts": 60,
+          "house_expenses": 8,
+          "house_cash_change": 89
+        },
+        {
+          "from_shift": 26,
+          "to_shift": 29,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 43,
+          "house_expenses": 8,
+          "house_cash_change": 35
+        },
+        {
+          "from_shift": 29,
+          "to_shift": 32,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 72,
+          "house_expenses": 16,
+          "house_cash_change": 56
+        },
+        {
+          "from_shift": 32,
+          "to_shift": 35,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 23,
+          "house_expenses": 8,
+          "house_cash_change": 15
+        },
+        {
+          "from_shift": 35,
+          "to_shift": 38,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 32,
+          "house_expenses": 8,
+          "house_cash_change": 24
+        },
+        {
+          "from_shift": 38,
+          "to_shift": 41,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 9,
+          "house_expenses": 0,
+          "house_cash_change": 9
+        },
+        {
+          "from_shift": 41,
+          "to_shift": 44,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 9,
+          "house_expenses": 0,
+          "house_cash_change": 9
+        },
+        {
+          "from_shift": 44,
+          "to_shift": 45,
+          "order": "wait",
+          "family_payments": [
+            {
+              "family": "Eberl",
+              "shift": 45,
+              "returned": 22,
+              "principal": 26,
+              "profit": -4
+            }
+          ],
+          "family_receipts": 22,
+          "other_receipts": 3,
+          "house_expenses": 0,
+          "house_cash_change": 25
+        },
+        {
+          "from_shift": 45,
+          "to_shift": 46,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 3,
+          "house_expenses": 0,
+          "house_cash_change": 3
+        }
+      ]
+    },
+    "four-family-wait": {
+      "passed": true,
+      "checkpoint_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+      "report": "four-family-wait/report.json",
+      "report_sha256": "1b1d284d3c0f51bd6f5a98afa9eaca0c05e78c27db0e0c4fc99007c5746127cb",
+      "controller_sha256": "fa33c2eefd20a1b05923f97cbc24e35696ef1e8e7704c86cffea78ffedb4e477",
+      "orders": [
+        {
+          "from_shift": 22,
+          "to_shift": 23,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 11,
+          "house_expenses": 0,
+          "house_cash_change": 11
+        },
+        {
+          "from_shift": 24,
+          "to_shift": 25,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 3,
+          "house_expenses": 0,
+          "house_cash_change": 3
+        },
+        {
+          "from_shift": 25,
+          "to_shift": 28,
+          "order": "wait",
+          "family_payments": [
+            {
+              "family": "Eberl",
+              "shift": 26,
+              "returned": 37,
+              "principal": 26,
+              "profit": 11
+            },
+            {
+              "family": "Grau",
+              "shift": 26,
+              "returned": 40,
+              "principal": 26,
+              "profit": 14
+            },
+            {
+              "family": "Falk",
+              "shift": 26,
+              "returned": 35,
+              "principal": 26,
+              "profit": 9
+            },
+            {
+              "family": "Lutz",
+              "shift": 27,
+              "returned": 38,
+              "principal": 26,
+              "profit": 12
+            }
+          ],
+          "family_receipts": 150,
+          "other_receipts": 91,
+          "house_expenses": 16,
+          "house_cash_change": 225
+        },
+        {
+          "from_shift": 28,
+          "to_shift": 29,
+          "order": "wait",
+          "family_payments": [],
+          "family_receipts": 0,
+          "other_receipts": 3,
+          "house_expenses": 0,
+          "house_cash_change": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Title -> Resume -> Service & patrols -> Forecast and patrols.
+a w125 a w95 @nine-bells d d d a w85 @quill b w80 @service d d d a w80 @forecast a w70 @baseline
+# Read both pairings and inspect Wage court terms, then cancel.
+b w66 d d a w70 @works a w65 @choices b w65 d d d a w65 @wage-review
+r w45 @wage-terms a w55 @wage-note b w55 @wage-return b w55 @wage-canceled
+# Inspect vault terms, go back to Review and sign.
+d a w75 @vault-review r w55 @vault-terms a w65 @crime-note b w60 l w60 a w75 @vault-record
+b w70 @works-after-vault b w70 @forecast-after-vault
+# Open patrol terms, cancel, re-open and sign. Verify the new odds.
+u a w70 @patrol-review r w55 @patrol-terms a w55 @patrol-note
+b w55 b w60 @patrol-canceled a w60 a w70 @patrol-record b w65 @active-forecast u a w65 @active-odds
+quit

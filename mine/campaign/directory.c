@@ -4,6 +4,8 @@
 #ifdef MINE_HOURS
 #include "hours/leaders.h"
 #include "hours/research.h"
+#include "streets.h"
+#include "menu/layout.h"
 #endif
 
 #ifndef MINE_HOURS
@@ -132,7 +134,16 @@ static void titles(void)
             add(y,"   "); num(y,R.turn-h->known.tick);
 #endif
         } else {
-            if (id>=DISTRICT) option(y,OP_STREET,id-DISTRICT,site(id));
+            if (id>=DISTRICT) {
+#ifdef MINE_HOURS
+                /* The four ward offers used to open the same journey. Use
+                 * the actual door card so a signed visit lands there. */
+                if (R.where!=CITY)
+                    option(y,PG_OVERVIEW,street_address(id-DISTRICT),site(id));
+                else
+#endif
+                    option(y,OP_STREET,id-DISTRICT,site(id));
+            }
             else option(y,OP_ATLAS,id,site(id));
             add(y,"    Lease "); money(y,campaign_price(id));
         }
@@ -281,7 +292,17 @@ static void letters(void)
             row(y+1u,id==1 ? "Coils" : "Seals");
             break;
         case EV_BOOM: case EV_ELECTION: row(y+1u,"Saint Orra"); break;
-        case EV_REPAID: case EV_CREDIT: case EV_BREACH:
+        case EV_REPAID:
+#ifdef MINE_HOURS
+            if (id>=DISTRICT && id<DISTRICT+WARDS) {
+                add(y,"   "); money(y,c->value);
+                option(y+1u,PG_LOANS,0,site(id));
+                add(y+1u,"   "); add(y+1u,families[R.dynasty[id-DISTRICT]]);
+                break;
+            }
+#endif
+            /* Fall through for a debt the House paid to a lender. */
+        case EV_CREDIT: case EV_BREACH:
             option(y+1u,PG_LOANS,0,id>=DISTRICT ? site(id) : "House debt"); break;
         default: row(y+1u,"Cash    "); money(y+1u,c->value); break;
         }
@@ -303,11 +324,15 @@ static void news_card(void)
         gold(8,R.research==1 ? "Coils unlocked" : "Seals unlocked");
         row(9,R.research==1 ? "Visit Engine Hall." : "Visit Seal Court.");
     } else if (n==ACT_LEND) {
-        gold(8,"You hold the note.");
 #ifdef MINE_HOURS
-        uint8_t left=HRS.last_arg<WARDS ? R.maturity[HRS.last_arg] : 0;
-        caption(9,"Collect in   ",left); add(9,left==1u ? " shift." : " shifts.");
+        uint8_t ward=HRS.last_arg;
+        if (ward<WARDS) {
+            uint8_t left=R.maturity[ward];
+            gold(8,families[R.dynasty[ward]]); add(8," owes "); money(8,R.claim[ward]);
+            caption(9,"Auto payment in ",left); add(9,left==1u ? " shift." : " shifts.");
+        }
 #else
+        gold(8,"You hold the note.");
         row(9,"Four shifts until collection.");
 #endif
     } else if (n==ACT_CREDIT) {

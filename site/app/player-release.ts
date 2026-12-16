@@ -1,3 +1,5 @@
+export const campaign = import.meta.env.VITE_UNDERTAKING_CAMPAIGN === '1';
+export const mineFallback = campaign ? '/mine-player/play.html' : '/play.html';
 export const tracksMain = import.meta.env.VITE_UNDERTAKING_TRACK_MAIN === '1';
 export const rawPlayerRepository =
   'https://raw.githubusercontent.com/agentic-workshop/undertaking';
@@ -29,4 +31,28 @@ export function fetchPlayerSource(
     redirect: 'manual',
     signal: AbortSignal.timeout(5000),
   });
+}
+
+async function latestAssetCommit(): Promise<string | undefined> {
+  try {
+    const response = await fetchPlayerSource(
+      '/refs/heads/undertaking-site-builds/release.json',
+    );
+    if (response.status !== 200) return;
+    const release: { source_sha?: unknown; asset_commit?: unknown } | null =
+      await response.json();
+    if (isCommit(release?.source_sha) && isCommit(release?.asset_commit)) {
+      return release.asset_commit;
+    }
+  } catch {
+    // The bundled player is available while the release pointer is unavailable.
+  }
+}
+
+export async function mineRedirect(request: Request): Promise<Response> {
+  const assetCommit = tracksMain ? await latestAssetCommit() : undefined;
+  return playerRedirect(
+    request,
+    assetCommit ? `/releases/${assetCommit}/play.html` : mineFallback,
+  );
 }

@@ -1,5 +1,21 @@
 # Project Ono Sendai product brief
 
+## Build 002 • Steward orders and menu routes
+
+**17 December 2026 · ONO-317 to ONO-333 · JC.** Give a mine steward clear permission to work while the owner is away. Let players keep their existing one-project orders. Offer a standing instruction that can repair equipment or open fresh faces under a single total budget. The owner chooses a priority. Show who pays, what the steward can do, what stops work, the funding limit and how to withdraw. Do not silently hire staff, change a coal bid or take credit. Show the last completed work on return. Use the same real mining rules as the owner.
+
+Let a player hire a patrol at the place where they see the risk. Explain when one permanent investment prevents another at the same holding. Test the controller as a set of labelled transitions. Cover all page families, separate actions from deliberate returns and identify paths that make players retrace their steps without a decision. Preserve every available action and the position of the page that opened it. Publish a browsable map of the findings with test cases and exclusions.
+
+**ONO-328.** Give each controller test a reason to start and a way to prove it is finished. Follow the player's visible choices through related systems, check costs when they occur, and verify the result by returning to the world or loading the saved game.
+
+**ONO-329.** A paid agreement must say when deductions have stopped. Name the lender and rate while a balance remains. When reading mine accounts, distinguish the costs in the latest report from all costs the mine has paid. Make the bank payment, wage and remaining cash independently checkable on the first two sales and after a restart.
+
+**ONO-330.** Name the steward priority **Safer mining**. Show the proposed underground job before asking for a signature. From Service, point to the Protection tab where the owner hires patrols and buys permanent works. Keep an unsigned plan, the time and both balances unchanged on cancellation.
+
+**ONO-331.** Tell the owner before signing that a family pays automatically. Show how many shifts remain. When a payment arrives, show the family, the cash credited and the profit or loss after the original $26. Distinguish these amounts from the change in House cash for the entire order. Include simultaneous and staggered repayments. Explain any limit that prevents full credit. Clear the report on the next order.
+
+**ONO-332 and ONO-333.** Verify the release in the cartridge and browser players. Publish the same player and field guide on Undertaking. Preserve the original browser journal and an export route for each earlier player. Keep the introductory mine available.
+
 ## Build 001
 
 **16 December 2026 · ONO-291 to ONO-316 · JC.** Give each page the space its job requires. This decision supersedes the earlier request for three player settings in Power Menu. Remove the selector from the Journal and all instructions. A save from that release must retain the same House, officers, stock, finances and sound and tutorial choices.

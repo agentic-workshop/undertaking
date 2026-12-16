@@ -1,0 +1,55 @@
+{
+  "action": "complete",
+  "evidence": [
+    "acceptance/undertaking-stewards/baseline/README.md",
+    "acceptance/undertaking-stewards/baseline/controller.md",
+    "acceptance/undertaking-stewards/baseline/build-ledger.md",
+    "acceptance/undertaking-stewards/baseline/simulation-summary.json",
+    "acceptance/undertaking-stewards/baseline/replay-verification.json",
+    "acceptance/undertaking-stewards/baseline/verify.py"
+  ],
+  "evidence_artifacts": [
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-stewards/baseline/README.md",
+      "sha256": "ac7be0d5f750c8494034cea6fccd6f995a947df1724c54a8f73998c48fa60667",
+      "size_bytes": 2929
+    },
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-stewards/baseline/controller.md",
+      "sha256": "a119a4a1b8fa39df7bce0e630c0cd530165a0f43e38bb115dbf34affb5b8d634",
+      "size_bytes": 3997
+    },
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-stewards/baseline/build-ledger.md",
+      "sha256": "2c5ee344dc86e0055b6db8ef030afaaefb23d428ec4d075fc503329f37746b70",
+      "size_bytes": 3198
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-stewards/baseline/simulation-summary.json",
+      "sha256": "9488213790c84e5594e4b8adcf2a6d94e2f98a4a53596b75c5fa8e46eecb6792",
+      "size_bytes": 27583
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-stewards/baseline/replay-verification.json",
+      "sha256": "adc1a85367ad69ab4c3f338fbe2086c83a1c3ec68b9f32a07253a1aa7aeccbca",
+      "size_bytes": 518
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-stewards/baseline/verify.py",
+      "sha256": "50bbf3a8a0e9cf9bb85ecc382239969e5060946ff102bbcc2a920d9e063b44f7",
+      "size_bytes": 6845
+    }
+  ],
+  "feature_id": "ONO-317",
+  "gates": [],
+  "recorded_at": "2026-12-16T14:41:42.254505Z",
+  "reviewer": "Codex, independent controller playtest and simulation QA on released 7ff2f4da",
+  "title": "Measure what a steward actually builds on the signed cartridge",
+  "verdict": "accepted"
+}

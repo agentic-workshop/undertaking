@@ -123,7 +123,8 @@ static void heading_text(void)
         if (U.style[y]==3u && U.line[y][0]) {
             MC.header=y;
             if (!s || U.page==PG_CANDIDATES || U.page==PG_SCIENCE || U.page==PG_SUPPLY ||
-                U.page==PG_HOURS_DISPATCH || U.page==PG_SECURITY || U.page==PG_FACTION)
+                U.page==PG_HOURS_DISPATCH || U.page==PG_SECURITY || U.page==PG_FACTION ||
+                U.page==PG_ORDERS)
                 s=U.line[y];
             break;
         }
@@ -164,7 +165,9 @@ static void heading_text(void)
     }
     if (U.page==PG_REPORT || (U.page==PG_UPKEEP && MC.header!=NONE)) {
         strcpy(MC.title,U.line[MC.header==NONE ? 1u : MC.header]);
-        strcpy(MC.subtitle_text,U.page==PG_REPORT ? "Holding statement" : "Service and patrols");
+        strcpy(MC.subtitle_text,U.page==PG_REPORT ?
+            (U.ref<PITS ? (U.tab ? "Orders and patrols" : "Right for orders and patrols") : "Holding statement") :
+            U.tab ? "Hire patrols or build works" : "Right for patrols & works");
     }
     if (U.page==PG_SCIENCE && U.line[1][0]) {
         strcpy(MC.subtitle_text,"Current rank and next price");
@@ -209,6 +212,33 @@ static void choice_preview(void)
      * Office actions precede the corresponding duties and appointment. */
     if (U.page==PG_CREWS && op==OP_REVIEW+ACT_CREW) source-=2u;
     else if (U.page==PG_OFFICE && op==OP_REVIEW+ACT_OFFICE) ++source;
+    else if (U.page==PG_VOTES && U.tab==1u) {
+        if (op==PG_FACTION) {
+            MC.style[15]=MC.style[16]=INK_BODY;
+            MC.source[15]=source+1u;
+            MC.source[16]=source+2u;
+        }
+        return;
+    }
+    else if (U.page==PG_SECURITY && !U.tab) {
+        /* Show each completed work in the space that its pair occupied.
+         * Keep the focused risk and the alternative together at the foot. */
+        uint8_t at=MC.bottom;
+        if (at<15u) {
+            MC.style[at++]=INK_THIN;
+            for (uint8_t h=0;h<4u;++h) if (HRS.security[U.ref]&(1u<<h)) {
+                uint8_t risk=3u+3u*h;
+                MC.style[at]=INK_BODY;
+                MC.source[at++]=risk;
+                MC.style[at]=INK_BODY;
+                MC.source[at++]=risk+1u;
+            }
+        }
+        MC.style[15]=MC.style[16]=INK_BODY;
+        MC.source[15]=op==OP_REVIEW+ACT_SECURE ? source-1u : 15u;
+        MC.source[16]=op==OP_REVIEW+ACT_SECURE ? source+1u : 16u;
+        return;
+    }
     else return;
     uint8_t y=MC.bottom;
     MC.style[y]=INK_THIN;
@@ -375,6 +405,14 @@ uint8_t menu_prepare(void) MINE_BANKED
         /* Reserve space for the divider and the focused action's facts. */
         MC.visible=(14u-y)/2u;
         MC.bottom=y+MC.visible*2u;
+    }
+    if (U.page==PG_SECURITY && !U.tab && U.ref<TITLES && R.site[U.ref].owned && U.choices<=5u) {
+        MC.visible=5u;
+        MC.bottom=y+2u*U.choices;
+    }
+    if (U.page==PG_VOTES && U.tab==1u && U.choices<=5u && U.choices>1u) {
+        MC.visible=5u;
+        MC.bottom=15u;
     }
     MC.top=y;
     menu_set_focus(1);

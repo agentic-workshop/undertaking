@@ -5,7 +5,9 @@ MENU_SRC := campaign/menu
 MENU_HEADERS := $(wildcard $(MENU_SRC)/*.h)
 C_TRACK += $(MENU_SRC)/build.mk
 CFLAGS_GAME += -I$(MENU_OUT)
-MENU_LINK_BANKS := 71 73 75 76 78 83 84 85 89 90 92 95 102 103 105 108 110 112 113 114 115 116
+# Keep bank 95 for the plan and receipt screens. Region 11 shares 101
+# with the small relic ledger, leaving room for all of its linked terms.
+MENU_LINK_BANKS := 71 73 75 76 78 83 84 85 89 90 92 101 102 103 105 108 110 112 113 114 115 116
 MENU_LINK_NUMS := $(shell $(PYTHON) -c 'print(*range($(words $(MENU_LINK_BANKS))))')
 MENU_LINK_SOURCES := $(addprefix $(MENU_OUT)/link_,$(addsuffix .c,$(MENU_LINK_NUMS)))
 MENU_LINK_OUTPUTS := $(MENU_LINK_SOURCES) $(addprefix $(MENU_OUT)/,reader.json book.inc labels.inc aliases.inc advances.inc)

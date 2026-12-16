@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+from runpy import run_path
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -18,7 +19,7 @@ sys.path[:0] = [str(HERE.parent / "routes"), str(ROOT / "mine/campaign"),
 os.environ["UNDERTAKING_HOURS"] = "1"
 os.environ.pop("UNDERTAKING_TRIAL", None)
 
-from sweep import E, FORM, READING, Run, TABLE, canvas, choice, document_tabs, hover, mn, press
+from sweep import E, FORM, READING, Run, TABLE, canvas, choice, document_tabs, hover, mn, press, read_state
 from playtest import SIZE, intro
 
 
@@ -30,6 +31,7 @@ TRAVEL = E["OP_ACTION"] + E["ACT_TRAVEL"]
 MAKE = E["OP_REVIEW"] + E["ACT_MAKE"]
 FIT = E["OP_REVIEW"] + E["ACT_FIT"]
 AUTOMATE = E["OP_REVIEW"] + E["ACT_AUTOMATE"]
+STAMP_PIXELS = run_path(str(ROOT / "acceptance/undertaking-edition/title/replay.py"))["stamp_pixels"]
 
 
 def digest(data):
@@ -207,17 +209,16 @@ def recipe_pipes(game, report):
     assert samples[E["GLASS"]][1] != samples[E["COIL"]][1]
     tap(game, "left", "RECIPES")
     assert game.u("ref") == E["GLASS"], game.dump()
-    tap(game, "a", "MILL")
-    assert game.u("ref") == 0, game.dump()
 
 
 def mill(game, report, fitted):
     refine = [(E["OP_READ"], 0), (MAKE, 0), (E["PG_SOCKET"], 0), (E["PG_MARKET"], 0)]
     if fitted:
-        orders = [(E["OP_READ"], 0), (AUTOMATE, 0), (E["PG_POST"], E["DISTRICT"]),
-                  (E["PG_RECIPES"], E["GLASS"])]
+        orders = [(E["OP_READ"], 0), (AUTOMATE, 0), (E["PG_POST"], E["DISTRICT"])]
     else:
-        orders = [(E["OP_READ"], 0), (E["PG_WARD"], 0), (E["PG_RECIPES"], E["GLASS"])]
+        orders = [(E["OP_READ"], 0), (E["PG_WARD"], 0)]
+    if game.build_number == 1:
+        orders.append((E["PG_RECIPES"], E["GLASS"]))
     photograph(game, report, "mill-refine", "MILL", 10, E["I_SOCKET"], FORM,
                diagram_objects=5 if fitted else 0)
     machine = object_shape(visible_objects(game, 5))
@@ -282,10 +283,41 @@ def sockets(game, report, fitted):
     assert game.u("cursor") == 1 and object_shape(visible_objects(game, 5)) == right, game.dump()
     tap(game, "b", "MILL")
     assert game.options()[game.u("cursor")] == (E["PG_SOCKET"], 0), game.dump()
+
+
+def workshop_recipe_link(game, report):
+    tap(game, "b", "TOWN")
+    game.point(game.address(0), town=True)
+    tap(game, "a", "CLAUSE")
+    choose(game, "PG_MILL", 0, "MILL")
+    tap(game, "right", "MILL")
+    assert game.u("tab") == 1, game.dump()
+    recipe = game.find("PG_RECIPES", E["GLASS"])
+    assert recipe is not None and hover(game, recipe), game.dump()
+    assert game.lines()[game.u("row", recipe)] == "Recipe map", game.dump()
+    orders = read_state(game), game.u("depth")
+    tap(game, "a", "RECIPES")
+    assert game.u("ref") == E["GLASS"], game.dump()
+    photograph(game, report, "recipe-from-workshop", "RECIPES", 10, E["I_PIPES"], 0)
+    tap(game, "b", "MILL")
+    assert (read_state(game), game.u("depth")) == orders, game.dump()
+
+
+def industry(game, report, fitted):
+    recipe_pipes(game, report)
+    recipe = read_state(game), game.u("depth")
+    tap(game, "a", "MILL")
+    assert game.u("ref") == 0, game.dump()
+    mill(game, report, fitted)
+    sockets(game, report, fitted)
     tap(game, "b", "RECIPES")
     assert game.u("ref") == E["GLASS"], game.dump()
+    if game.build_number == 2:
+        assert (read_state(game), game.u("depth")) == recipe, game.dump()
     tap(game, "b", "DESK")
     assert not visible_objects(game), game.dump()
+    if game.build_number == 2:
+        workshop_recipe_link(game, report)
 
 
 def fitted_fixture(game):
@@ -303,10 +335,13 @@ def fitted_fixture(game):
     return {label: 1 for label, _ in fields}
 
 
-def industry(game, report, fitted):
-    recipe_pipes(game, report)
-    mill(game, report, fitted)
-    sockets(game, report, fitted)
+def build_number(game):
+    title = game.p.screen.image.convert("RGB")
+    for build in (1, 2):
+        bounds, stamp = STAMP_PIXELS(f"Build {build:03}")
+        if title.crop(bounds).tobytes() == stamp.tobytes():
+            return build
+    raise AssertionError("Expected Build 001 or 002 on the title screen")
 
 
 def run(out, rom, battery, route, *, fitted=False):
@@ -314,6 +349,7 @@ def run(out, rom, battery, route, *, fitted=False):
     result = dict(screens={}, calls=[])
     saved = BytesIO()
     try:
+        game.build_number = build_number(game)
         tap(game, "start", "RESUME")
         tap(game, "a", "TOWN")
         assert not game.r("tutor"), game.dump()

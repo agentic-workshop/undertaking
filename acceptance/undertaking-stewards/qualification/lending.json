@@ -1,0 +1,4449 @@
+{
+  "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c",
+  "symbols_sha256": "b4008e5374e52af37f38002f1ea95af024674689157575e0d1dea347ce5fe9a0",
+  "checkpoint": "51A7-shift-22-first-vote.sav",
+  "checkpoint_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+  "pyboy": "2.9.0",
+  "cases": {
+    "short-one-dollar": {
+      "fixture": {
+        "house_cash": 25
+      },
+      "screens": {
+        "review": {
+          "frame": 1341,
+          "sha256": "7c07318e7ac9ed55290206a9b4c2a53d0db81f446e7b890f8827dfe81c14143c",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 25,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "short-one-dollar/review.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Family loan",
+            "House of Eberl",
+            "House cash $25",
+            "Lend $26. In 4 shifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House needs $1 more.",
+            "Find work   $9 a shift",
+            "[i] Family notes and due dates",
+            "[i] Up to 1 leverage",
+            "",
+            "",
+            "A Find work  B Cancel  L/R Tabs"
+          ],
+          "controls": [
+            [
+              20,
+              0
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            20,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 25,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "quay-job-review": {
+          "frame": 1549,
+          "sha256": "7773d6f5c145a9a5052828c78e0fd2d4203038081085268197549686a1422d8a",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 25,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "short-one-dollar/quay-job-review.png",
+          "order": [
+            31,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "Review order",
+            "House $25",
+            "",
+            "",
+            "Work at the quay",
+            "",
+            "Your job pays $9",
+            "to the House.",
+            "",
+            "Each shift, mines pay wages.",
+            "Sales, bills and deliveries",
+            "can change your final balance.",
+            "",
+            "Time    1 shift",
+            "",
+            "",
+            "Take the job",
+            "A Work  B Cancel  L/R  Sel Core"
+          ],
+          "controls": [
+            [
+              116,
+              0
+            ]
+          ],
+          "selected": [
+            116,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 25,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "review-after-work": {
+          "frame": 1705,
+          "sha256": "7c07318e7ac9ed55290206a9b4c2a53d0db81f446e7b890f8827dfe81c14143c",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 25,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "short-one-dollar/review-after-work.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Family loan",
+            "House of Eberl",
+            "House cash $25",
+            "Lend $26. In 4 shifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House needs $1 more.",
+            "Find work   $9 a shift",
+            "[i] Family notes and due dates",
+            "[i] Up to 1 leverage",
+            "",
+            "",
+            "A Find work  B Cancel  L/R Tabs"
+          ],
+          "controls": [
+            [
+              20,
+              0
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            20,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 25,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1393,
+          "down"
+        ],
+        [
+          1445,
+          "down"
+        ],
+        [
+          1497,
+          "a"
+        ],
+        [
+          1549,
+          "right"
+        ],
+        [
+          1601,
+          "b"
+        ],
+        [
+          1653,
+          "b"
+        ],
+        [
+          1705,
+          "right"
+        ],
+        [
+          1757,
+          "b"
+        ],
+        [
+          1809,
+          "a"
+        ],
+        [
+          1861,
+          "b"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Find work   $9 a shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1393,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1445,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run three shifts",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1497,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Work the quay   +$9",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1549,
+          "button": "right",
+          "page": "CONFIRM",
+          "selected": "Take the job",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1601,
+          "button": "b",
+          "page": "CONFIRM",
+          "selected": "Each \ufffdshift, \ufffdmines pay \ufffdwages.",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1653,
+          "button": "b",
+          "page": "SHIFT",
+          "selected": "Work the quay   +$9",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1705,
+          "button": "right",
+          "page": "CONFIRM",
+          "selected": "Find work   $9 a shift",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1757,
+          "button": "b",
+          "page": "CONFIRM",
+          "selected": "\ufffdHouse cash $25",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1809,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1861,
+          "button": "b",
+          "page": "CONFIRM",
+          "selected": "Find work   $9 a shift",
+          "after": "NOTEBOOK"
+        }
+      ]
+    },
+    "exact-cash": {
+      "fixture": {
+        "house_cash": 26
+      },
+      "screens": {
+        "review": {
+          "frame": 1341,
+          "sha256": "e37ddba82b55894a033e0a3ba9537d8c7bc7721b6a23a27402fc7c0dac2ff05a",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 26,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "exact-cash/review.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Family loan",
+            "House of Eberl",
+            "House cash $26",
+            "Lend $26. In 4 shifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House after payment $0",
+            "Sign",
+            "[i] Family notes and due dates",
+            "[i] Up to 1 leverage",
+            "",
+            "",
+            "A Sign  B Cancel  1/4 shift"
+          ],
+          "controls": [
+            [
+              116,
+              0
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            116,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 26,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "signed": {
+          "frame": 1497,
+          "sha256": "d702a2d3926828af485f4746aad62c148a4ec654dad391bb296e3fe6b76c4c88",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 0,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "exact-cash/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $0",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 0,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "b"
+        ],
+        [
+          1393,
+          "a"
+        ],
+        [
+          1445,
+          "a"
+        ],
+        [
+          1497,
+          "b"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "b",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1393,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1445,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1497,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        }
+      ]
+    },
+    "ordinary-cash": {
+      "fixture": {},
+      "screens": {
+        "review": {
+          "frame": 1341,
+          "sha256": "a36fcc1749e0036cff98e6fa77f706df1695fc352f7066e9b16ba18fc843b260",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 199,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "ordinary-cash/review.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Family loan",
+            "House of Eberl",
+            "House cash $199",
+            "Lend $26. In 4 shifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House after payment $173",
+            "Sign",
+            "[i] Family notes and due dates",
+            "[i] Up to 1 leverage",
+            "",
+            "",
+            "A Sign  B Cancel  1/4 shift"
+          ],
+          "controls": [
+            [
+              116,
+              0
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            116,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 199,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "terms-after-definition": {
+          "frame": 1601,
+          "sha256": "fc1f8178ad2788329219db1f61bd212dcd29b6553e99ec3d612e7002496f7702",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 199,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "ordinary-cash/terms-after-definition.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 1,
+          "text": [
+            "",
+            "",
+            "Order terms",
+            "House of Eberl",
+            "\ufffdHouse cash $199",
+            "Lend $26. In 4 \ufffdshifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House after payment $173",
+            "",
+            "\ufffdFamily notes and due dates",
+            "\ufffdUp to 1 \ufffdleverage",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A Read  B Cancel  L/R Tabs"
+          ],
+          "controls": [
+            [
+              89,
+              1
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            89,
+            66
+          ],
+          "account": {
+            "where": 5,
+            "cash": 199,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "signed": {
+          "frame": 1757,
+          "sha256": "875936e7daf964acd47f1ef68a58cdcdc53ca6a9729893ef45a171c46254566d",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "ordinary-cash/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $173",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "right"
+        ],
+        [
+          1393,
+          "down"
+        ],
+        [
+          1445,
+          "down"
+        ],
+        [
+          1497,
+          "a"
+        ],
+        [
+          1549,
+          "b"
+        ],
+        [
+          1601,
+          "b"
+        ],
+        [
+          1653,
+          "a"
+        ],
+        [
+          1705,
+          "a"
+        ],
+        [
+          1757,
+          "b"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "right",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1393,
+          "button": "down",
+          "page": "CONFIRM",
+          "selected": "\ufffdHouse cash $199",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1445,
+          "button": "down",
+          "page": "CONFIRM",
+          "selected": "Lend $26. In 4 \ufffdshifts get $37.",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1497,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "\ufffdFamily notes and due dates",
+          "after": "MANUAL"
+        },
+        {
+          "frame": 1549,
+          "button": "b",
+          "page": "MANUAL",
+          "selected": "After four \ufffdshifts the family",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1601,
+          "button": "b",
+          "page": "CONFIRM",
+          "selected": "\ufffdFamily notes and due dates",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1653,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1705,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1757,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        }
+      ]
+    },
+    "practice-maturity": {
+      "fixture": {},
+      "screens": {
+        "advances": {
+          "frame": 1185,
+          "sha256": "aee554f0adf4ba98d01391d228f5b86570f2ba39929c20e10a47c3089edbfd8d",
+          "page": "LOANS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 199,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "practice-maturity/advances.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 1,
+          "text": [
+            "[i] Read details",
+            "",
+            "[i] Lend $26 for 4 shifts",
+            "",
+            "[i] Up to 1 leverage at term",
+            "",
+            "Eberl",
+            "",
+            "Grau",
+            "",
+            "Falk",
+            "",
+            "Lutz",
+            "",
+            "First and repeat loans",
+            "Find work   $9 a shift",
+            "",
+            "A Open   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              1
+            ],
+            [
+              40,
+              2
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              111,
+              0
+            ]
+          ],
+          "selected": [
+            40,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 199,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "open-note": {
+          "frame": 1289,
+          "sha256": "c94413b97825d9642fadadb13612d9ef3cb4d9a8926c6346391f130ef81a60a7",
+          "page": "NOTEBOOK",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 199,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "practice-maturity/open-note.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Read details",
+            "",
+            "",
+            "",
+            "",
+            "Eberl",
+            "[i] Seat Glassworks",
+            "Review family note",
+            "[i] Give $26   Due $37",
+            "[i] Auto payment in 4 shifts",
+            "[i] Up to 1 leverage at term",
+            "First and repeat loans",
+            "",
+            "[i] Leverage 0",
+            "Find work   $9 a shift",
+            "Visit the ward",
+            "See all loans",
+            "A Review   B Back   Hold B Exit"
+          ],
+          "controls": [
+            [
+              210,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              28,
+              0
+            ],
+            [
+              111,
+              0
+            ]
+          ],
+          "selected": [
+            210,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 199,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "review": {
+          "frame": 1341,
+          "sha256": "a36fcc1749e0036cff98e6fa77f706df1695fc352f7066e9b16ba18fc843b260",
+          "page": "CONFIRM",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 199,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "practice-maturity/review.png",
+          "order": [
+            18,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Family loan",
+            "House of Eberl",
+            "House cash $199",
+            "Lend $26. In 4 shifts get $37.",
+            "Automatic repayment.",
+            "First note at family rates.",
+            "House after payment $173",
+            "Sign",
+            "[i] Family notes and due dates",
+            "[i] Up to 1 leverage",
+            "",
+            "",
+            "A Sign  B Cancel  1/4 shift"
+          ],
+          "controls": [
+            [
+              116,
+              0
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            116,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 199,
+            "expenses": 271,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 0,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "signed": {
+          "frame": 1393,
+          "sha256": "875936e7daf964acd47f1ef68a58cdcdc53ca6a9729893ef45a171c46254566d",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "practice-maturity/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $173",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "filed-note": {
+          "frame": 1601,
+          "sha256": "3400cd8913024061824b96a0ecef17704ed565ee15847bd4e46b0d4c699c8775",
+          "page": "NOTEBOOK",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "practice-maturity/filed-note.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "Details",
+            "Eberl",
+            "",
+            "\ufffdSeat Glassworks",
+            "",
+            "\ufffdFiled return $37",
+            "\ufffdAuto payment in 4 \ufffdshifts",
+            "",
+            "\ufffdLeverage 0",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A Read B Back U/D \ufffd Select Core"
+          ],
+          "controls": [
+            [
+              89,
+              51
+            ],
+            [
+              89,
+              66
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              53
+            ]
+          ],
+          "selected": [
+            89,
+            51
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "after-three-shifts": {
+          "frame": 1965,
+          "sha256": "0ae1c7cce8f9adec261f7204a5cdca38ceb31666bae5935ee342fa987959b632",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 25,
+          "cash": 212,
+          "where": 5,
+          "tick": 188,
+          "sold": 102,
+          "due": 0,
+          "png": "practice-maturity/after-three-shifts.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Shift report",
+            "",
+            "",
+            "",
+            "",
+            "[Orders]  Reports  Freight",
+            "House $212",
+            "",
+            "All holdings work each shift.",
+            "A paid job takes one shift.",
+            "House cash change    +$39",
+            "Run one shift",
+            "Run three shifts",
+            "Work the quay   +$9",
+            "",
+            "",
+            "",
+            "A Review   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              111,
+              0
+            ],
+            [
+              192,
+              1
+            ],
+            [
+              192,
+              3
+            ],
+            [
+              223,
+              0
+            ]
+          ],
+          "selected": [
+            192,
+            1
+          ],
+          "account": {
+            "where": 5,
+            "cash": 212,
+            "expenses": 309,
+            "receipts": 521,
+            "turn": 25,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "after-collection": {
+          "frame": 2069,
+          "sha256": "fdebf078534593e260f2f34ca9dd6350b2c6e202cf2d1368135c64b38cc457ec",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 292,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "practice-maturity/after-collection.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Shift report",
+            "Eberl repaid $37   Profit $11",
+            "",
+            "",
+            "",
+            "[Orders]  Reports  Freight",
+            "House $292",
+            "",
+            "Cash change includes repayments.",
+            "A paid job takes one shift.",
+            "House cash change    +$80",
+            "Run one shift",
+            "Run three shifts",
+            "Work the quay   +$9",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "A Review   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              111,
+              0
+            ],
+            [
+              192,
+              1
+            ],
+            [
+              192,
+              3
+            ],
+            [
+              223,
+              0
+            ]
+          ],
+          "selected": [
+            192,
+            1
+          ],
+          "account": {
+            "where": 5,
+            "cash": 292,
+            "expenses": 317,
+            "receipts": 609,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "note-available-again": {
+          "frame": 2121,
+          "sha256": "2ac7c3f8ae7d998a606473d7efc807273679e5bea14a0240b2925fae4b176b79",
+          "page": "NOTEBOOK",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 292,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "practice-maturity/note-available-again.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Read details",
+            "",
+            "",
+            "",
+            "",
+            "Eberl",
+            "[i] Seat Glassworks",
+            "Review family note",
+            "[i] Give $26   Due $37",
+            "[i] Auto payment in 4 shifts",
+            "[i] Up to 1 leverage at term",
+            "[i] Backed by filed output",
+            "",
+            "[i] Leverage 1",
+            "Find work   $9 a shift",
+            "Visit the ward",
+            "See all loans",
+            "A Review   B Back   Hold B Exit"
+          ],
+          "controls": [
+            [
+              210,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              28,
+              0
+            ],
+            [
+              111,
+              0
+            ]
+          ],
+          "selected": [
+            210,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 292,
+            "expenses": 317,
+            "receipts": 609,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "repayment": {
+        "shift": 26,
+        "family": "Eberl",
+        "note_paid": 37,
+        "other_receipts": 51,
+        "expenses": 8,
+        "house_before_shift": 212,
+        "house_after_shift": 292
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1393,
+          "b"
+        ],
+        [
+          1445,
+          "down"
+        ],
+        [
+          1497,
+          "down"
+        ],
+        [
+          1549,
+          "a"
+        ],
+        [
+          1601,
+          "b"
+        ],
+        [
+          1653,
+          "up"
+        ],
+        [
+          1705,
+          "up"
+        ],
+        [
+          1757,
+          "a"
+        ],
+        [
+          1809,
+          "down"
+        ],
+        [
+          1861,
+          "a"
+        ],
+        [
+          1913,
+          "a"
+        ],
+        [
+          1965,
+          "a"
+        ],
+        [
+          2017,
+          "a"
+        ],
+        [
+          2069,
+          "b"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1393,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1445,
+          "button": "down",
+          "page": "NOTEBOOK",
+          "selected": "Find work   $9 a shift",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1497,
+          "button": "down",
+          "page": "NOTEBOOK",
+          "selected": "Visit the ward",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1549,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "[i] Read details",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1601,
+          "button": "b",
+          "page": "NOTEBOOK",
+          "selected": "\ufffdSeat Glassworks",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1653,
+          "button": "up",
+          "page": "NOTEBOOK",
+          "selected": "[i] Read details",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1705,
+          "button": "up",
+          "page": "NOTEBOOK",
+          "selected": "Visit the ward",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1757,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Find work   $9 a shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1809,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1861,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run three shifts",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1913,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run three shifts",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1965,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 2017,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run the shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 2069,
+          "button": "b",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "NOTEBOOK"
+        }
+      ]
+    },
+    "no-room": {
+      "fixture": {
+        "cash_before_shift_26": 65535,
+        "credited": 0
+      },
+      "screens": {
+        "signed": {
+          "frame": 1393,
+          "sha256": "875936e7daf964acd47f1ef68a58cdcdc53ca6a9729893ef45a171c46254566d",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "no-room/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $173",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit": {
+          "frame": 1757,
+          "sha256": "2704c33494dc04ed996e607ae62b34930e56fe491db165d344b447682378dfe3",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "no-room/cash-limit.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Shift report",
+            "Eberl credit $0   Loss $26",
+            "",
+            "",
+            "",
+            "[Orders]  Reports  Freight",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one shift.",
+            "House cash change    +$0",
+            "Run one shift",
+            "Run three shifts",
+            "Work the quay   +$9",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "A Review   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              111,
+              0
+            ],
+            [
+              192,
+              1
+            ],
+            [
+              192,
+              3
+            ],
+            [
+              223,
+              0
+            ]
+          ],
+          "selected": [
+            192,
+            1
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 529,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit-details": {
+          "frame": 1913,
+          "sha256": "e6d6d36e18d4979d6ae2340a6057850a7e96811f6cdd0b3ef69d68c78b88779c",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "no-room/cash-limit-details.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "Details",
+            "Shifts",
+            "",
+            "Eberl credit $0 Loss $26",
+            "",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one \ufffdshift.",
+            "\ufffdHouse cash change +$0",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A Read B Back U/D \ufffd Select Core"
+          ],
+          "controls": [
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              1
+            ]
+          ],
+          "selected": [
+            89,
+            2
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 529,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1393,
+          "b"
+        ],
+        [
+          1445,
+          "a"
+        ],
+        [
+          1497,
+          "down"
+        ],
+        [
+          1549,
+          "a"
+        ],
+        [
+          1601,
+          "a"
+        ],
+        [
+          1653,
+          "a"
+        ],
+        [
+          1705,
+          "a"
+        ],
+        [
+          1757,
+          "right"
+        ],
+        [
+          1809,
+          "left"
+        ],
+        [
+          1861,
+          "a"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1393,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1445,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Find work   $9 a shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1497,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1549,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run three shifts",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1601,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run three shifts",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1653,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1705,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run the shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1757,
+          "button": "right",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1809,
+          "button": "left",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1861,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        }
+      ]
+    },
+    "partial-loss": {
+      "fixture": {
+        "cash_before_shift_26": 65492,
+        "credited": 3
+      },
+      "screens": {
+        "signed": {
+          "frame": 1393,
+          "sha256": "875936e7daf964acd47f1ef68a58cdcdc53ca6a9729893ef45a171c46254566d",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "partial-loss/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $173",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit": {
+          "frame": 1757,
+          "sha256": "b9bff4aed51de71c7c32f19a836f5c274750913a0bd3ee77b3bd16e045c6185a",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "partial-loss/cash-limit.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Shift report",
+            "Eberl credit $3   Loss $23",
+            "",
+            "",
+            "",
+            "[Orders]  Reports  Freight",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one shift.",
+            "House cash change    +$43",
+            "Run one shift",
+            "Run three shifts",
+            "Work the quay   +$9",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "A Review   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              111,
+              0
+            ],
+            [
+              192,
+              1
+            ],
+            [
+              192,
+              3
+            ],
+            [
+              223,
+              0
+            ]
+          ],
+          "selected": [
+            192,
+            1
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 572,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit-details": {
+          "frame": 1913,
+          "sha256": "c1350feba327d89d8254aa993cf006fa6df5fe4c3876854849169b9de62e0366",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "partial-loss/cash-limit-details.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "Details",
+            "Shifts",
+            "",
+            "Eberl credit $3 Loss $23",
+            "",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one \ufffdshift.",
+            "\ufffdHouse cash change +$43",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A Read B Back U/D \ufffd Select Core"
+          ],
+          "controls": [
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              1
+            ]
+          ],
+          "selected": [
+            89,
+            2
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 572,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1393,
+          "b"
+        ],
+        [
+          1445,
+          "a"
+        ],
+        [
+          1497,
+          "down"
+        ],
+        [
+          1549,
+          "a"
+        ],
+        [
+          1601,
+          "a"
+        ],
+        [
+          1653,
+          "a"
+        ],
+        [
+          1705,
+          "a"
+        ],
+        [
+          1757,
+          "right"
+        ],
+        [
+          1809,
+          "left"
+        ],
+        [
+          1861,
+          "a"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1393,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1445,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Find work   $9 a shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1497,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1549,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run three shifts",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1601,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run three shifts",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1653,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1705,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run the shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1757,
+          "button": "right",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1809,
+          "button": "left",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1861,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        }
+      ]
+    },
+    "partial-profit": {
+      "fixture": {
+        "cash_before_shift_26": 65465,
+        "credited": 30
+      },
+      "screens": {
+        "signed": {
+          "frame": 1393,
+          "sha256": "875936e7daf964acd47f1ef68a58cdcdc53ca6a9729893ef45a171c46254566d",
+          "page": "NEWS",
+          "seed": "51A7",
+          "turn": 22,
+          "cash": 173,
+          "where": 5,
+          "tick": 188,
+          "sold": 90,
+          "due": 0,
+          "png": "partial-profit/signed.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "RECORDED",
+            "House $173",
+            "",
+            "Eberl owes $37",
+            "Auto payment in 4 shifts.",
+            "",
+            "",
+            "Paid    $26",
+            "",
+            "",
+            "Continue",
+            "",
+            "A/B Close"
+          ],
+          "controls": [
+            [
+              104,
+              0
+            ]
+          ],
+          "selected": [
+            104,
+            0
+          ],
+          "account": {
+            "where": 5,
+            "cash": 173,
+            "expenses": 297,
+            "receipts": 470,
+            "turn": 22,
+            "leverage": 0,
+            "loan_terms": 0,
+            "quarter": 1,
+            "claim": [
+              37,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit": {
+          "frame": 1757,
+          "sha256": "28cab2826d28a05ec0dd6e6a0fed7b29328b2050724c8025996f8764d69e045c",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "partial-profit/cash-limit.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "[i] Shift report",
+            "Eberl credit $30   Profit $4",
+            "",
+            "",
+            "",
+            "[Orders]  Reports  Freight",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one shift.",
+            "House cash change    +$70",
+            "Run one shift",
+            "Run three shifts",
+            "Work the quay   +$9",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "A Review   B Back   L/R Tabs"
+          ],
+          "controls": [
+            [
+              111,
+              0
+            ],
+            [
+              192,
+              1
+            ],
+            [
+              192,
+              3
+            ],
+            [
+              223,
+              0
+            ]
+          ],
+          "selected": [
+            192,
+            1
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 599,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cash-limit-details": {
+          "frame": 1913,
+          "sha256": "723b4c06919761b5c580eed5f46dd816fcd1f86228ad7091d14e2455050a2965",
+          "page": "SHIFT",
+          "seed": "51A7",
+          "turn": 26,
+          "cash": 65535,
+          "where": 5,
+          "tick": 188,
+          "sold": 106,
+          "due": 0,
+          "png": "partial-profit/cash-limit-details.png",
+          "order": [
+            0,
+            0
+          ],
+          "tab": 0,
+          "text": [
+            "Details",
+            "Shifts",
+            "",
+            "Eberl credit $30 Profit $4",
+            "",
+            "House $65535",
+            "",
+            "Cash limit $65535 cut payment.",
+            "A paid job takes one \ufffdshift.",
+            "\ufffdHouse cash change +$70",
+            "",
+            "You lent $26 to each family.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A Read B Back U/D \ufffd Select Core"
+          ],
+          "controls": [
+            [
+              89,
+              2
+            ],
+            [
+              89,
+              1
+            ]
+          ],
+          "selected": [
+            89,
+            2
+          ],
+          "account": {
+            "where": 5,
+            "cash": 65535,
+            "expenses": 317,
+            "receipts": 599,
+            "turn": 26,
+            "leverage": 1,
+            "loan_terms": 1,
+            "quarter": 1,
+            "claim": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "maturity": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "verdict": "pass",
+      "pad": [
+        [
+          200,
+          "a"
+        ],
+        [
+          272,
+          "a"
+        ],
+        [
+          353,
+          "select"
+        ],
+        [
+          405,
+          "right"
+        ],
+        [
+          457,
+          "right"
+        ],
+        [
+          509,
+          "right"
+        ],
+        [
+          561,
+          "down"
+        ],
+        [
+          613,
+          "down"
+        ],
+        [
+          665,
+          "down"
+        ],
+        [
+          717,
+          "down"
+        ],
+        [
+          769,
+          "down"
+        ],
+        [
+          821,
+          "down"
+        ],
+        [
+          873,
+          "a"
+        ],
+        [
+          925,
+          "down"
+        ],
+        [
+          977,
+          "down"
+        ],
+        [
+          1029,
+          "down"
+        ],
+        [
+          1081,
+          "a"
+        ],
+        [
+          1133,
+          "right"
+        ],
+        [
+          1185,
+          "a"
+        ],
+        [
+          1237,
+          "b"
+        ],
+        [
+          1289,
+          "a"
+        ],
+        [
+          1341,
+          "a"
+        ],
+        [
+          1393,
+          "b"
+        ],
+        [
+          1445,
+          "a"
+        ],
+        [
+          1497,
+          "down"
+        ],
+        [
+          1549,
+          "a"
+        ],
+        [
+          1601,
+          "a"
+        ],
+        [
+          1653,
+          "a"
+        ],
+        [
+          1705,
+          "a"
+        ],
+        [
+          1757,
+          "right"
+        ],
+        [
+          1809,
+          "left"
+        ],
+        [
+          1861,
+          "a"
+        ]
+      ],
+      "steps": [
+        {
+          "frame": 200,
+          "button": "a",
+          "page": "opening-0",
+          "selected": "",
+          "after": "RESUME"
+        },
+        {
+          "frame": 272,
+          "button": "a",
+          "page": "RESUME",
+          "selected": "Resume the House",
+          "after": "TOWN"
+        },
+        {
+          "frame": 353,
+          "button": "select",
+          "page": "TOWN",
+          "selected": "",
+          "after": "DESK"
+        },
+        {
+          "frame": 405,
+          "button": "right",
+          "page": "DESK",
+          "selected": "House",
+          "after": "DESK"
+        },
+        {
+          "frame": 457,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Company roster",
+          "after": "DESK"
+        },
+        {
+          "frame": 509,
+          "button": "right",
+          "page": "DESK",
+          "selected": "Run shifts and paid jobs",
+          "after": "DESK"
+        },
+        {
+          "frame": 561,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Exchange and prices",
+          "after": "DESK"
+        },
+        {
+          "frame": 613,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Market forecast",
+          "after": "DESK"
+        },
+        {
+          "frame": 665,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Warehouse",
+          "after": "DESK"
+        },
+        {
+          "frame": 717,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Workshop recipes",
+          "after": "DESK"
+        },
+        {
+          "frame": 769,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight office",
+          "after": "DESK"
+        },
+        {
+          "frame": 821,
+          "button": "down",
+          "page": "DESK",
+          "selected": "Freight tenders",
+          "after": "DESK"
+        },
+        {
+          "frame": 873,
+          "button": "a",
+          "page": "DESK",
+          "selected": "Letters of credit",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 925,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Exchange Bank",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 977,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "Cinder Club",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1029,
+          "button": "down",
+          "page": "FINANCE",
+          "selected": "The Marquis",
+          "after": "FINANCE"
+        },
+        {
+          "frame": 1081,
+          "button": "a",
+          "page": "FINANCE",
+          "selected": "Lend or settle",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1133,
+          "button": "right",
+          "page": "LOANS",
+          "selected": "Opening agreement",
+          "after": "LOANS"
+        },
+        {
+          "frame": 1185,
+          "button": "a",
+          "page": "LOANS",
+          "selected": "Eberl",
+          "after": "HOURS_REVIEW"
+        },
+        {
+          "frame": 1237,
+          "button": "b",
+          "page": "HOURS_REVIEW",
+          "selected": "Open a \ufffdward's \ufffdfamily advance",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1289,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Review family note",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1341,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Sign",
+          "after": "NEWS"
+        },
+        {
+          "frame": 1393,
+          "button": "b",
+          "page": "NEWS",
+          "selected": "Continue",
+          "after": "NOTEBOOK"
+        },
+        {
+          "frame": 1445,
+          "button": "a",
+          "page": "NOTEBOOK",
+          "selected": "Find work   $9 a shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1497,
+          "button": "down",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1549,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run three shifts",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1601,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run three shifts",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1653,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "CONFIRM"
+        },
+        {
+          "frame": 1705,
+          "button": "a",
+          "page": "CONFIRM",
+          "selected": "Run the shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1757,
+          "button": "right",
+          "page": "SHIFT",
+          "selected": "Run one shift",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1809,
+          "button": "left",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        },
+        {
+          "frame": 1861,
+          "button": "a",
+          "page": "SHIFT",
+          "selected": "[i] Shift report",
+          "after": "SHIFT"
+        }
+      ]
+    }
+  },
+  "verdict": "pass"
+}

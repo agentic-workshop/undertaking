@@ -10,7 +10,7 @@
 #include "bestiary.inc"
 
 /* Caption links use the same reticle and bookmark as body terms.
- * Keep the plate in place and underline only the name of the stat. */
+ * Keep the plate in place and highlight only the name of the stat. */
 static void stat_link(uint8_t y,uint8_t target,uint8_t x,const char *name)
 {
     uint8_t i=U.choices;

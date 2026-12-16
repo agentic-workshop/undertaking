@@ -1,0 +1,6131 @@
+{
+  "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c",
+  "symbols_sha256": "b4008e5374e52af37f38002f1ea95af024674689157575e0d1dea347ce5fe9a0",
+  "model_sha256": "314b3d2582456908140a878023e1d0095638339165d9f64692bb52faecc162ab",
+  "pyboy": "2.9.0",
+  "runs": [
+    {
+      "warning": "289653cf2a4f949dfc04dc",
+      "edge": "4eb7aa48abb31945a8c52c",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "down",
+        "a",
+        "down",
+        "a",
+        "right",
+        "down",
+        "a",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "staff",
+      "journal": "undertaking-hours/release/journals/undertaking-vacancy.sav",
+      "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+      "source_report": "observe-staff/report.json",
+      "source_report_sha256": "604b292d51d624f352772f331d4f135d9942ca0f973f6dd81afb53cb150b60ae",
+      "screenshots": "289653cf2a4f949dfc04dc/4eb7aa48abb31945a8c52c",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 363
+        },
+        {
+          "button": "down",
+          "frame": 390
+        },
+        {
+          "button": "a",
+          "frame": 417
+        },
+        {
+          "button": "down",
+          "frame": 444
+        },
+        {
+          "button": "a",
+          "frame": 471
+        },
+        {
+          "button": "right",
+          "frame": 499
+        },
+        {
+          "button": "down",
+          "frame": 529
+        },
+        {
+          "button": "a",
+          "frame": 556
+        },
+        {
+          "button": "a",
+          "frame": 586
+        },
+        {
+          "button": "right",
+          "frame": 616
+        },
+        {
+          "button": "left",
+          "frame": 647
+        },
+        {
+          "button": "b",
+          "frame": 678
+        }
+      ],
+      "selected": {
+        "index": 0,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 1,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            1,
+            1,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 50,
+        "turn": 20,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 2,
+        "seed": 20903,
+        "receipts": 277,
+        "expenses": 227,
+        "extracted": 42,
+        "crafted": 0,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          8,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 5,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 5,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 1,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "POST",
+              1,
+              1,
+              "Appoint an officer as steward"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              17,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              18,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              19,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              20,
+              "Fuel  /  find coal"
+            ],
+            [
+              "CREWS",
+              1,
+              1,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "POST",
+              1,
+              1,
+              "Appoint an officer as steward"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              25,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              26,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              27,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              28,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              129,
+              129,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              1,
+              1,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            1,
+            1,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "289653cf2a4f949dfc04dc",
+      "edge": "b00bccba7e65badbbe5291",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "right",
+        "right",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a",
+        "down",
+        "a",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "staff",
+      "journal": "undertaking-hours/release/journals/undertaking-vacancy.sav",
+      "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+      "source_report": "observe-staff/report.json",
+      "source_report_sha256": "604b292d51d624f352772f331d4f135d9942ca0f973f6dd81afb53cb150b60ae",
+      "screenshots": "289653cf2a4f949dfc04dc/b00bccba7e65badbbe5291",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 363
+        },
+        {
+          "button": "right",
+          "frame": 390
+        },
+        {
+          "button": "right",
+          "frame": 420
+        },
+        {
+          "button": "down",
+          "frame": 452
+        },
+        {
+          "button": "down",
+          "frame": 479
+        },
+        {
+          "button": "down",
+          "frame": 506
+        },
+        {
+          "button": "down",
+          "frame": 533
+        },
+        {
+          "button": "down",
+          "frame": 560
+        },
+        {
+          "button": "a",
+          "frame": 587
+        },
+        {
+          "button": "down",
+          "frame": 614
+        },
+        {
+          "button": "a",
+          "frame": 641
+        },
+        {
+          "button": "down",
+          "frame": 668
+        },
+        {
+          "button": "down",
+          "frame": 695
+        },
+        {
+          "button": "down",
+          "frame": 722
+        },
+        {
+          "button": "down",
+          "frame": 749
+        },
+        {
+          "button": "down",
+          "frame": 776
+        },
+        {
+          "button": "a",
+          "frame": 806
+        },
+        {
+          "button": "b",
+          "frame": 836
+        }
+      ],
+      "selected": {
+        "index": 5,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 1,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            1,
+            1,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 50,
+        "turn": 20,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 2,
+        "seed": 20903,
+        "receipts": 277,
+        "expenses": 227,
+        "extracted": 42,
+        "crafted": 0,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          8,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 15,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 1,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            1,
+            1,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "333996b1db1d23fddbb9a3",
+      "edge": "af86a6f25d51e4cc8768fa",
+      "route": [
+        "start",
+        "a",
+        "start",
+        "right",
+        "down",
+        "a",
+        "b",
+        "a",
+        "a",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "early",
+      "journal": "undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+      "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+      "source_report": "observe-early/report.json",
+      "source_report_sha256": "40e14d5f58987fb872d6fd6cf745a877767bbf789dca9c6f9eebe471abc6b471",
+      "screenshots": "333996b1db1d23fddbb9a3/af86a6f25d51e4cc8768fa",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 266
+        },
+        {
+          "button": "start",
+          "frame": 332
+        },
+        {
+          "button": "right",
+          "frame": 359
+        },
+        {
+          "button": "down",
+          "frame": 387
+        },
+        {
+          "button": "a",
+          "frame": 414
+        },
+        {
+          "button": "b",
+          "frame": 441
+        },
+        {
+          "button": "a",
+          "frame": 473
+        },
+        {
+          "button": "a",
+          "frame": 500
+        },
+        {
+          "button": "down",
+          "frame": 527
+        },
+        {
+          "button": "down",
+          "frame": 554
+        },
+        {
+          "button": "down",
+          "frame": 581
+        },
+        {
+          "button": "down",
+          "frame": 608
+        },
+        {
+          "button": "down",
+          "frame": 635
+        },
+        {
+          "button": "a",
+          "frame": 665
+        },
+        {
+          "button": "b",
+          "frame": 695
+        }
+      ],
+      "selected": {
+        "index": 5,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 0,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 31,
+        "turn": 4,
+        "where": 0,
+        "home": 23,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 74,
+        "expenses": 43,
+        "extracted": 18,
+        "crafted": 0,
+        "borrowed": 0,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 15,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "333996b1db1d23fddbb9a3",
+      "edge": "98ee9cf5b72aa81e71f4ce",
+      "route": [
+        "start",
+        "a",
+        "start",
+        "right",
+        "down",
+        "a",
+        "b",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a",
+        "right",
+        "down",
+        "a",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "early",
+      "journal": "undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+      "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+      "source_report": "observe-early/report.json",
+      "source_report_sha256": "40e14d5f58987fb872d6fd6cf745a877767bbf789dca9c6f9eebe471abc6b471",
+      "screenshots": "333996b1db1d23fddbb9a3/98ee9cf5b72aa81e71f4ce",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 266
+        },
+        {
+          "button": "start",
+          "frame": 332
+        },
+        {
+          "button": "right",
+          "frame": 359
+        },
+        {
+          "button": "down",
+          "frame": 387
+        },
+        {
+          "button": "a",
+          "frame": 414
+        },
+        {
+          "button": "b",
+          "frame": 441
+        },
+        {
+          "button": "down",
+          "frame": 473
+        },
+        {
+          "button": "down",
+          "frame": 500
+        },
+        {
+          "button": "down",
+          "frame": 527
+        },
+        {
+          "button": "down",
+          "frame": 554
+        },
+        {
+          "button": "down",
+          "frame": 581
+        },
+        {
+          "button": "a",
+          "frame": 608
+        },
+        {
+          "button": "right",
+          "frame": 636
+        },
+        {
+          "button": "down",
+          "frame": 667
+        },
+        {
+          "button": "a",
+          "frame": 694
+        },
+        {
+          "button": "a",
+          "frame": 724
+        },
+        {
+          "button": "right",
+          "frame": 754
+        },
+        {
+          "button": "left",
+          "frame": 784
+        },
+        {
+          "button": "b",
+          "frame": 814
+        }
+      ],
+      "selected": {
+        "index": 0,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 0,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 31,
+        "turn": 4,
+        "where": 0,
+        "home": 23,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 74,
+        "expenses": 43,
+        "extracted": 18,
+        "crafted": 0,
+        "borrowed": 0,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 6,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              1,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              2,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              3,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              4,
+              "Fuel  /  find coal"
+            ],
+            [
+              "REVIEW",
+              "ACT_LOCAL_BUILD",
+              0,
+              "Order one job yourself"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              9,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              10,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              11,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              12,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              128,
+              128,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "65d49b406c82fcfdf27dbd",
+      "edge": "eacfa876bde329ecb0b5d8",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "a",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a",
+        "right",
+        "down",
+        "a",
+        "down",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "observe-civic/report.json",
+      "source_report_sha256": "27744b6c3a86d8d04407c11797d4c0c910503b9572652660463a1299377141ef",
+      "screenshots": "65d49b406c82fcfdf27dbd/eacfa876bde329ecb0b5d8",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "a",
+          "frame": 391
+        },
+        {
+          "button": "down",
+          "frame": 418
+        },
+        {
+          "button": "down",
+          "frame": 445
+        },
+        {
+          "button": "down",
+          "frame": 472
+        },
+        {
+          "button": "down",
+          "frame": 499
+        },
+        {
+          "button": "down",
+          "frame": 526
+        },
+        {
+          "button": "down",
+          "frame": 553
+        },
+        {
+          "button": "a",
+          "frame": 580
+        },
+        {
+          "button": "right",
+          "frame": 607
+        },
+        {
+          "button": "down",
+          "frame": 638
+        },
+        {
+          "button": "a",
+          "frame": 665
+        },
+        {
+          "button": "down",
+          "frame": 692
+        },
+        {
+          "button": "a",
+          "frame": 722
+        },
+        {
+          "button": "right",
+          "frame": 752
+        },
+        {
+          "button": "left",
+          "frame": 783
+        },
+        {
+          "button": "b",
+          "frame": 814
+        }
+      ],
+      "selected": {
+        "index": 1,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 0,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 1,
+          "focus": 9,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ],
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 6,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 5,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              1,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              2,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              3,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              4,
+              "Fuel  /  find coal"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              9,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              10,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              11,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              12,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              128,
+              128,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 1,
+          "focus": 9,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ],
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "65d49b406c82fcfdf27dbd",
+      "edge": "e3c33aec129b242f47524d",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "right",
+        "right",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a",
+        "a",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "observe-civic/report.json",
+      "source_report_sha256": "27744b6c3a86d8d04407c11797d4c0c910503b9572652660463a1299377141ef",
+      "screenshots": "65d49b406c82fcfdf27dbd/e3c33aec129b242f47524d",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "right",
+          "frame": 391
+        },
+        {
+          "button": "right",
+          "frame": 421
+        },
+        {
+          "button": "down",
+          "frame": 453
+        },
+        {
+          "button": "down",
+          "frame": 480
+        },
+        {
+          "button": "down",
+          "frame": 507
+        },
+        {
+          "button": "down",
+          "frame": 534
+        },
+        {
+          "button": "down",
+          "frame": 561
+        },
+        {
+          "button": "a",
+          "frame": 588
+        },
+        {
+          "button": "a",
+          "frame": 615
+        },
+        {
+          "button": "down",
+          "frame": 642
+        },
+        {
+          "button": "down",
+          "frame": 669
+        },
+        {
+          "button": "down",
+          "frame": 696
+        },
+        {
+          "button": "down",
+          "frame": 723
+        },
+        {
+          "button": "a",
+          "frame": 753
+        },
+        {
+          "button": "b",
+          "frame": 783
+        }
+      ],
+      "selected": {
+        "index": 4,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 0,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 4,
+          "focus": 13,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 0,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 0,
+            "pointer": 4,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "OP_READ",
+              0,
+              0,
+              "[i] Order and progress"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 4,
+          "focus": 13,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "86b597ebcf817374cec9d0",
+      "edge": "8bf6b145742e1ed74693ff",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "down",
+        "a",
+        "down",
+        "a",
+        "right",
+        "down",
+        "a",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "observe-civic/report.json",
+      "source_report_sha256": "27744b6c3a86d8d04407c11797d4c0c910503b9572652660463a1299377141ef",
+      "screenshots": "86b597ebcf817374cec9d0/8bf6b145742e1ed74693ff",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "down",
+          "frame": 391
+        },
+        {
+          "button": "a",
+          "frame": 418
+        },
+        {
+          "button": "down",
+          "frame": 445
+        },
+        {
+          "button": "a",
+          "frame": 472
+        },
+        {
+          "button": "right",
+          "frame": 499
+        },
+        {
+          "button": "down",
+          "frame": 530
+        },
+        {
+          "button": "a",
+          "frame": 557
+        },
+        {
+          "button": "a",
+          "frame": 587
+        },
+        {
+          "button": "right",
+          "frame": 617
+        },
+        {
+          "button": "left",
+          "frame": 648
+        },
+        {
+          "button": "b",
+          "frame": 679
+        }
+      ],
+      "selected": {
+        "index": 0,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 1,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            1,
+            1,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 5,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 5,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 1,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "POST",
+              1,
+              1,
+              "Appoint an officer as steward"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              17,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              18,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              19,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              20,
+              "Fuel  /  find coal"
+            ],
+            [
+              "CREWS",
+              1,
+              1,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "POST",
+              1,
+              1,
+              "Appoint an officer as steward"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              25,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              26,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              27,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              28,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              129,
+              129,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              1,
+              1,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "TITLES",
+            "page_id": 13,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 1,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            1,
+            1,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "86b597ebcf817374cec9d0",
+      "edge": "c9698c9e523fb66e096e7d",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "right",
+        "right",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a",
+        "down",
+        "a",
+        "down",
+        "down",
+        "down",
+        "down",
+        "down",
+        "a"
+      ],
+      "precision": "literal",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "observe-civic/report.json",
+      "source_report_sha256": "27744b6c3a86d8d04407c11797d4c0c910503b9572652660463a1299377141ef",
+      "screenshots": "86b597ebcf817374cec9d0/c9698c9e523fb66e096e7d",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "right",
+          "frame": 391
+        },
+        {
+          "button": "right",
+          "frame": 421
+        },
+        {
+          "button": "down",
+          "frame": 453
+        },
+        {
+          "button": "down",
+          "frame": 480
+        },
+        {
+          "button": "down",
+          "frame": 507
+        },
+        {
+          "button": "down",
+          "frame": 534
+        },
+        {
+          "button": "down",
+          "frame": 561
+        },
+        {
+          "button": "a",
+          "frame": 588
+        },
+        {
+          "button": "down",
+          "frame": 615
+        },
+        {
+          "button": "a",
+          "frame": 642
+        },
+        {
+          "button": "down",
+          "frame": 669
+        },
+        {
+          "button": "down",
+          "frame": 696
+        },
+        {
+          "button": "down",
+          "frame": 723
+        },
+        {
+          "button": "down",
+          "frame": 750
+        },
+        {
+          "button": "down",
+          "frame": 777
+        },
+        {
+          "button": "a",
+          "frame": 807
+        },
+        {
+          "button": "b",
+          "frame": 837
+        }
+      ],
+      "selected": {
+        "index": 5,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 1,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            1,
+            1,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 15,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 1,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 1,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "POST",
+            1,
+            1,
+            "Appoint an officer as steward"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            17,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            18,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            19,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            20,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            1,
+            1,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            1,
+            1,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "a82980d0a1655e83861d04",
+      "edge": "0641a5783f6781cc420641",
+      "route": [
+        "start",
+        "a",
+        "start (Journal)",
+        "right (Journal Options)",
+        "a (turn tutorial tips off)",
+        "b",
+        "a (Mine works    Pit till $28)",
+        "a (Survey and work orders)",
+        "a (Read work order)"
+      ],
+      "precision": "annotated",
+      "checkpoint": "early",
+      "journal": "undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+      "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+      "source_report": "sweep-early/report.json",
+      "source_report_sha256": "420102ef5d38c4ec357bce3ed9d56e047314936ffa245391507c481e785e089a",
+      "screenshots": "a82980d0a1655e83861d04/0641a5783f6781cc420641",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 266
+        },
+        {
+          "button": "start",
+          "frame": 332
+        },
+        {
+          "button": "right",
+          "frame": 359
+        },
+        {
+          "button": "down",
+          "frame": 387
+        },
+        {
+          "button": "a",
+          "frame": 414
+        },
+        {
+          "button": "b",
+          "frame": 441
+        },
+        {
+          "button": "a",
+          "frame": 473
+        },
+        {
+          "button": "a",
+          "frame": 500
+        },
+        {
+          "button": "down",
+          "frame": 527
+        },
+        {
+          "button": "down",
+          "frame": 554
+        },
+        {
+          "button": "down",
+          "frame": 581
+        },
+        {
+          "button": "down",
+          "frame": 608
+        },
+        {
+          "button": "down",
+          "frame": 635
+        },
+        {
+          "button": "a",
+          "frame": 665
+        },
+        {
+          "button": "b",
+          "frame": 695
+        }
+      ],
+      "selected": {
+        "index": 5,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 0,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 31,
+        "turn": 4,
+        "where": 0,
+        "home": 23,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 74,
+        "expenses": 43,
+        "extracted": 18,
+        "crafted": 0,
+        "borrowed": 0,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 15,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 5,
+          "focus": 15,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "WORKS",
+            "page_id": 10,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "a82980d0a1655e83861d04",
+      "edge": "fb4bc00a4c413632337abd",
+      "route": [
+        "start",
+        "a",
+        "start (Journal)",
+        "right (Journal Options)",
+        "a (turn tutorial tips off)",
+        "b",
+        "a (Pit statement)",
+        "right",
+        "a (Read work order)",
+        "a (Plans and budget)"
+      ],
+      "precision": "annotated",
+      "checkpoint": "early",
+      "journal": "undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+      "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+      "source_report": "sweep-early/report.json",
+      "source_report_sha256": "420102ef5d38c4ec357bce3ed9d56e047314936ffa245391507c481e785e089a",
+      "screenshots": "a82980d0a1655e83861d04/fb4bc00a4c413632337abd",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 266
+        },
+        {
+          "button": "start",
+          "frame": 332
+        },
+        {
+          "button": "right",
+          "frame": 359
+        },
+        {
+          "button": "down",
+          "frame": 387
+        },
+        {
+          "button": "a",
+          "frame": 414
+        },
+        {
+          "button": "b",
+          "frame": 441
+        },
+        {
+          "button": "down",
+          "frame": 473
+        },
+        {
+          "button": "down",
+          "frame": 500
+        },
+        {
+          "button": "down",
+          "frame": 527
+        },
+        {
+          "button": "down",
+          "frame": 554
+        },
+        {
+          "button": "down",
+          "frame": 581
+        },
+        {
+          "button": "a",
+          "frame": 608
+        },
+        {
+          "button": "right",
+          "frame": 636
+        },
+        {
+          "button": "down",
+          "frame": 667
+        },
+        {
+          "button": "a",
+          "frame": 694
+        },
+        {
+          "button": "a",
+          "frame": 724
+        },
+        {
+          "button": "right",
+          "frame": 754
+        },
+        {
+          "button": "left",
+          "frame": 784
+        },
+        {
+          "button": "b",
+          "frame": 814
+        }
+      ],
+      "selected": {
+        "index": 0,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 0,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 31,
+        "turn": 4,
+        "where": 0,
+        "home": 23,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 74,
+        "expenses": 43,
+        "extracted": 18,
+        "crafted": 0,
+        "borrowed": 0,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 6,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "REVIEW",
+            "ACT_LOCAL_BUILD",
+            0,
+            "Order one job yourself"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              1,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              2,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              3,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              4,
+              "Fuel  /  find coal"
+            ],
+            [
+              "REVIEW",
+              "ACT_LOCAL_BUILD",
+              0,
+              "Order one job yourself"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              9,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              10,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              11,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              12,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              128,
+              128,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 2,
+        "history": [
+          {
+            "page": "MINE",
+            "page_id": 9,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 4547,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "d2fcf3acfcaa765ace2b29",
+      "edge": "4f1ac1383f5121baf709ad",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "a (House)",
+        "a (Fault   Nine Bells)",
+        "right",
+        "a (Read work order)",
+        "a (Plans and budget)"
+      ],
+      "precision": "annotated",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "sweep-civic/report.json",
+      "source_report_sha256": "cdf9c6867d5d0bdaaeb474859197a70bd93c60c939975a8a3e01200c22603ef3",
+      "screenshots": "d2fcf3acfcaa765ace2b29/4f1ac1383f5121baf709ad",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "a",
+          "frame": 391
+        },
+        {
+          "button": "down",
+          "frame": 418
+        },
+        {
+          "button": "down",
+          "frame": 445
+        },
+        {
+          "button": "down",
+          "frame": 472
+        },
+        {
+          "button": "down",
+          "frame": 499
+        },
+        {
+          "button": "down",
+          "frame": 526
+        },
+        {
+          "button": "down",
+          "frame": 553
+        },
+        {
+          "button": "a",
+          "frame": 580
+        },
+        {
+          "button": "right",
+          "frame": 607
+        },
+        {
+          "button": "down",
+          "frame": 638
+        },
+        {
+          "button": "a",
+          "frame": 665
+        },
+        {
+          "button": "down",
+          "frame": 692
+        },
+        {
+          "button": "a",
+          "frame": 722
+        },
+        {
+          "button": "right",
+          "frame": 752
+        },
+        {
+          "button": "left",
+          "frame": 783
+        },
+        {
+          "button": "b",
+          "frame": 814
+        }
+      ],
+      "selected": {
+        "index": 1,
+        "row": 14,
+        "opcode": 84,
+        "command": "PLANS",
+        "action": null,
+        "arg": 0,
+        "label": "Plans and budget",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 1,
+          "focus": 9,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ],
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 5,
+          "choice_row": 6,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 5,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "ORDERS",
+            "page_id": 99,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              1,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              2,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              3,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              4,
+              "Fuel  /  find coal"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        },
+        {
+          "tab": 1,
+          "choices": [
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              9,
+              "Thrift  /  least cost"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              10,
+              "Yield  /  best return"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              11,
+              "Safer mining"
+            ],
+            [
+              "REVIEW",
+              "ACT_PLAN",
+              12,
+              "Fuel  /  find coal"
+            ],
+            [
+              "SUPPLY",
+              128,
+              128,
+              "Set a standing coal bid"
+            ],
+            [
+              "CREWS",
+              0,
+              0,
+              "Crew, wages and stations"
+            ],
+            [
+              "MANUAL",
+              48,
+              48,
+              "[i] How work orders work"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 1,
+          "focus": 9,
+          "choice_row": 14,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "CABINET",
+            "page_id": 77,
+            "ref": 0,
+            "pointer": 6,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 1,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "REPORT",
+            "page_id": 12,
+            "ref": 0,
+            "pointer": 1,
+            "tab": 1,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ],
+          [
+            "PLANS",
+            0,
+            0,
+            "Plans and budget"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    },
+    {
+      "warning": "d2fcf3acfcaa765ace2b29",
+      "edge": "33d93b9359838ceef5d044",
+      "route": [
+        "start",
+        "a",
+        "select",
+        "right",
+        "right",
+        "a (Plans and budget)",
+        "a (Nine Bells)",
+        "a (Read work order)"
+      ],
+      "precision": "annotated",
+      "checkpoint": "civic",
+      "journal": "undertaking-hours/release/journals/undertaking-public-council.sav",
+      "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+      "source_report": "sweep-civic/report.json",
+      "source_report_sha256": "cdf9c6867d5d0bdaaeb474859197a70bd93c60c939975a8a3e01200c22603ef3",
+      "screenshots": "d2fcf3acfcaa765ace2b29/33d93b9359838ceef5d044",
+      "inputs": [
+        {
+          "button": "start",
+          "frame": 200
+        },
+        {
+          "button": "a",
+          "frame": 277
+        },
+        {
+          "button": "select",
+          "frame": 364
+        },
+        {
+          "button": "right",
+          "frame": 391
+        },
+        {
+          "button": "right",
+          "frame": 421
+        },
+        {
+          "button": "down",
+          "frame": 453
+        },
+        {
+          "button": "down",
+          "frame": 480
+        },
+        {
+          "button": "down",
+          "frame": 507
+        },
+        {
+          "button": "down",
+          "frame": 534
+        },
+        {
+          "button": "down",
+          "frame": 561
+        },
+        {
+          "button": "a",
+          "frame": 588
+        },
+        {
+          "button": "a",
+          "frame": 615
+        },
+        {
+          "button": "down",
+          "frame": 642
+        },
+        {
+          "button": "down",
+          "frame": 669
+        },
+        {
+          "button": "down",
+          "frame": 696
+        },
+        {
+          "button": "down",
+          "frame": 723
+        },
+        {
+          "button": "a",
+          "frame": 753
+        },
+        {
+          "button": "b",
+          "frame": 783
+        }
+      ],
+      "selected": {
+        "index": 4,
+        "row": 11,
+        "opcode": 99,
+        "command": "ORDERS",
+        "action": null,
+        "arg": 0,
+        "label": "Read work order",
+        "encoding": "menu-opcode"
+      },
+      "caller": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 4,
+          "focus": 13,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "campaign": {
+        "cash": 120,
+        "turn": 50,
+        "where": 5,
+        "home": 17,
+        "travelling": 0,
+        "active": 0,
+        "quarter": 0,
+        "seed": 20903,
+        "receipts": 699,
+        "expenses": 579,
+        "extracted": 54,
+        "crafted": 9,
+        "borrowed": 48,
+        "ending": 0,
+        "route": 0,
+        "round": 0,
+        "inventory": [
+          3,
+          1,
+          15,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "arrival": {
+        "pointer": {
+          "page": "ORDERS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 0,
+          "focus": 7,
+          "choice_row": 0,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 4,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PLANS",
+            "page_id": 84,
+            "ref": 0,
+            "pointer": 4,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "OP_READ",
+            0,
+            0,
+            "[i] Order and progress"
+          ]
+        ]
+      },
+      "tabs": [
+        {
+          "tab": 0,
+          "choices": [
+            [
+              "OP_READ",
+              0,
+              0,
+              "[i] Order and progress"
+            ]
+          ]
+        }
+      ],
+      "back": {
+        "pointer": {
+          "page": "PLANS",
+          "ref": 0,
+          "tab": 0,
+          "leaf": 0,
+          "cursor": 4,
+          "focus": 13,
+          "choice_row": 11,
+          "paint": 1,
+          "details": 0,
+          "offset": 0,
+          "mark": 0,
+          "contextual": [],
+          "map_focus": null,
+          "lens": null,
+          "anchor": null,
+          "deed": null
+        },
+        "depth": 3,
+        "history": [
+          {
+            "page": "TOWN",
+            "page_id": 6,
+            "ref": 0,
+            "pointer": 71,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "DESK",
+            "page_id": 3,
+            "ref": 0,
+            "pointer": 5,
+            "tab": 2,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          },
+          {
+            "page": "PICK_PIT",
+            "page_id": 25,
+            "ref": 84,
+            "pointer": 0,
+            "tab": 0,
+            "mark": 0,
+            "code": 0,
+            "arg": 0,
+            "offset": 0,
+            "details": 0,
+            "has_bill": 0,
+            "result": 0,
+            "draft": 42940,
+            "open_cash": 0
+          }
+        ],
+        "choices": [
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            1,
+            "Thrift  /  least cost"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            2,
+            "Yield  /  best return"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            3,
+            "Safer mining"
+          ],
+          [
+            "REVIEW",
+            "ACT_PLAN",
+            4,
+            "Fuel  /  find coal"
+          ],
+          [
+            "ORDERS",
+            0,
+            0,
+            "Read work order"
+          ],
+          [
+            "CREWS",
+            0,
+            0,
+            "Crew, wages and stations"
+          ],
+          [
+            "MANUAL",
+            48,
+            48,
+            "[i] How work orders work"
+          ]
+        ]
+      },
+      "outcome": "reverse-link-absent",
+      "back_restored": true,
+      "campaign_unchanged": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,17 @@
+# Title -> Resume -> B to the live mine -> Select/Go/City.
+a w125 a w95 b w65 e w65 d d a w70 b w75 @city
+# Do not travel. From the city map, Select/Go/Holdings -> Nine Bells -> Steward -> Compare risks and cover.
+e w70 d a w65 @holdings a w65 @accounts r w65 @steward d d d d a w65 b w65 @forecast
+# Build the Wage court and hire the patrol while still physically at Nine Bells.
+d d a w70 @works d d d a w65 @wage-review
+r w55 d @politics-selected a w65 @politics-note b w60 l w55 a w70 @wage-record
+b w65 @works-after-wage b w60 u a w65 @patrol-review a w65 @patrol-record a w65 @new-forecast
+u a w60 @full-forecast
+# Six office shifts consume one check.
+e w65 r r a w65 b w65 d a w65 a w100 d a w65 a w100 @shift-ten
+e w65 d a w65 a w65 r w65 d d d d a w65 a w65 @one-check
+# Nine plus one more office shifts leave the holding in arrears and pause checks.
+e w65 r r a w65 d a w60 a w100 d a w60 a w100 a w60 a w100 u a w60 a w100 @shift-twenty
+e w65 d a w65 a w65 r w65 d d d d a w65 a w65 @check-paused
+b w65 b w65 b w65 @holding-in-arrears
+quit

@@ -93,10 +93,23 @@ def source_paths(root):
     return sorted(paths)
 
 
+def source_notes():
+    # An extracted archive already has an edition-specific top-level README.
+    readme = ROOT / RELEASE / "source.md"
+    if not readme.is_file():
+        return (ROOT / "README.md").read_bytes()
+    text = readme.read_text(encoding="utf-8")
+    if BUILD_LABEL != "Build 001":
+        text = text.replace("Build 001", BUILD_LABEL)
+        companion = ("acceptance/undertaking-stewards/" if BUILD_LABEL == "Build 002" else "acceptance/")
+        text = text.replace("in `acceptance/undertaking-edition/` in the full checkout",
+                            f"in `{companion}` in the full checkout")
+    return text.encode("utf-8")
+
+
 def package(path):
     payloads = {name: (ROOT / name).read_bytes() for name in source_paths(ROOT)}
-    readme = ROOT / RELEASE / "source.md"
-    payloads["README.md"] = (readme if readme.is_file() else ROOT / "README.md").read_bytes()
+    payloads["README.md"] = source_notes()
     payloads["SHA256SUMS"] = "".join(
         f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(payloads.items())
     ).encode()
@@ -139,12 +152,16 @@ def extract(path, root):
 
 
 def run(command, cwd, env):
-    result = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    # Parallel GNU Make can interrupt a long write to a pipe while reaping
+    # compiler processes. Redirect the combined log to a regular file.
+    with tempfile.TemporaryFile(mode="w+b", dir=env.get("TMPDIR")) as stream:
+        result = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        stream.seek(0)
+        log = stream.read().decode("utf-8", errors="replace")
     if result.returncode:
         raise RuntimeError(f"{command[0]} exited with status {result.returncode}\n"
-                           + "\n".join(result.stdout.splitlines()[-30:]))
-    return result.stdout
+                           + "\n".join(log.splitlines()[-30:]))
+    return log
 
 
 def warnings(log):

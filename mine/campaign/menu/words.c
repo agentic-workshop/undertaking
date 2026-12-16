@@ -89,6 +89,7 @@ static uint8_t subject(uint8_t y)
 {
     switch (U.page) {
     case PG_TITLES: return y>=4u && y<=12u;
+    case PG_SECURITY: return !U.tab && y>=4u && y<=13u;
     case PG_WATCH: return y>=4u && y<=13u;
     case PG_POST: return y>=4u && y<=9u;
     case PG_OFFICERS: return y>=3u && y<=9u;

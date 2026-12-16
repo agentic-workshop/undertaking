@@ -32,7 +32,7 @@ void menu_read_tabs(void) MINE_BANKED
     MC.style[y+1u]=INK_TABS_END;
     menu_tabs();
     if (U.bar && U.choices)
-        footer(review_page() ? "U/D More  A Read B Cancel  L/R" : "U/D More A Read B Back  L/R");
+        footer(review_page() ? "U/D Links+pages A [i] B Cancel L/R" : "U/D Links+pages A [i] B Back L/R");
     else if (review_page())
         footer(U.choices ? "A Read  B Cancel  L/R Tabs" : "U/D Read  B Cancel  L/R Tabs");
     else footer(U.choices ? "A Read   B Back   L/R Tabs" : "U/D Read  B Back  L/R Tabs");

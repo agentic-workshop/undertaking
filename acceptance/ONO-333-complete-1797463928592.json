@@ -1,0 +1,111 @@
+{
+  "action": "complete",
+  "evidence": [
+    "site/README.md",
+    "site/scripts/campaign_release.py",
+    "site/scripts/package-undertaking.py",
+    "site/scripts/build-hosted.sh",
+    "site/app/mine/route.ts",
+    "site/app/route.ts",
+    "site/app/player-release.ts",
+    "acceptance/undertaking-stewards/publication/stage.py",
+    "acceptance/undertaking-stewards/publication/verify_site.py",
+    "acceptance/undertaking-stewards/publication/README.md",
+    "acceptance/undertaking-stewards/publication/verification.json",
+    "acceptance/undertaking-stewards/publication/old-title.png",
+    "acceptance/undertaking-stewards/publication/new-title.png",
+    "acceptance/undertaking-stewards/publication/resume-saved-town.png"
+  ],
+  "evidence_artifacts": [
+    {
+      "format": "md",
+      "path": "site/README.md",
+      "sha256": "a66ada9feca5f72f918e22c5e4a5431ac1bad0dd2721e695473e22a335d5bfbe",
+      "size_bytes": 4423
+    },
+    {
+      "format": "py",
+      "path": "site/scripts/campaign_release.py",
+      "sha256": "3d7f7c23de78828a6286c824582d6bc1da517fff4b246b33466fc93f6f50860f",
+      "size_bytes": 4485
+    },
+    {
+      "format": "py",
+      "path": "site/scripts/package-undertaking.py",
+      "sha256": "91ab8a931b31b3b2188520f9b62c27298d014fa4f6a6291e05e40e896cb08b44",
+      "size_bytes": 4000
+    },
+    {
+      "format": "sh",
+      "path": "site/scripts/build-hosted.sh",
+      "sha256": "53af1e3741bbbaba2aaa1bad4dfb2d9a1bc6638ea75a2d871bf36c1028088ca2",
+      "size_bytes": 478
+    },
+    {
+      "format": "ts",
+      "path": "site/app/mine/route.ts",
+      "sha256": "bd746c8e94e3e1ec76ef193177e5193395cc8b9bf2910da337a8f36cc1293967",
+      "size_bytes": 211
+    },
+    {
+      "format": "ts",
+      "path": "site/app/route.ts",
+      "sha256": "178ba5433f9a52f0dc78cd139b564c6cd8682d0821235d32e7a3f4f7b0443ea2",
+      "size_bytes": 428
+    },
+    {
+      "format": "ts",
+      "path": "site/app/player-release.ts",
+      "sha256": "5565b9d22dfc9a77c80515978ee963b51cee15225b5901b90d979b077b63547d",
+      "size_bytes": 1801
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-stewards/publication/stage.py",
+      "sha256": "78ca1fd9583ece48c6b3a9cd73279e1c3e1081483ecea0a481b9b16487382ed7",
+      "size_bytes": 4057
+    },
+    {
+      "format": "py",
+      "path": "acceptance/undertaking-stewards/publication/verify_site.py",
+      "sha256": "1eba6a9788571521da04403f7c65168c4cc3d7857ec3a1f47c9926b1233920bd",
+      "size_bytes": 8714
+    },
+    {
+      "format": "md",
+      "path": "acceptance/undertaking-stewards/publication/README.md",
+      "sha256": "2a25ba8bf3bfb9a48a17d7304b568786d4e96d17e27bba4f4204d6a4f7c23d82",
+      "size_bytes": 2909
+    },
+    {
+      "format": "json",
+      "path": "acceptance/undertaking-stewards/publication/verification.json",
+      "sha256": "f1989de15365b1bd9e01dd5f28dc0dffe44c0b7282729c525a155bcd4f622991",
+      "size_bytes": 3855
+    },
+    {
+      "format": "png",
+      "path": "acceptance/undertaking-stewards/publication/old-title.png",
+      "sha256": "007f2395adf35641751c70b625dd8d4af78d8b01fe3daff82e3fbd09e4471858",
+      "size_bytes": 9388
+    },
+    {
+      "format": "png",
+      "path": "acceptance/undertaking-stewards/publication/new-title.png",
+      "sha256": "5ca2871f673965ee9d39e30acfaa8195fc8d08135b8cf3fb55767a7137ea3c79",
+      "size_bytes": 9401
+    },
+    {
+      "format": "png",
+      "path": "acceptance/undertaking-stewards/publication/resume-saved-town.png",
+      "sha256": "0594de707c7ffd02c4ab7af51f36c00d279c7fcc7319668a0794fdea8bd938f1",
+      "size_bytes": 16317
+    }
+  ],
+  "feature_id": "ONO-333",
+  "gates": [],
+  "recorded_at": "2026-12-16T23:32:08.716619Z",
+  "reviewer": "Codex, local Worker replay comparing approved assets, earlier players, save migration and standalone release pointer",
+  "title": "Stage the verified Build 002 campaign for Undertaking Sites",
+  "verdict": "accepted"
+}

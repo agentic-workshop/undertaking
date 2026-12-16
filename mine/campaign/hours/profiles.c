@@ -240,16 +240,31 @@ static void house_risk(void)
             location[h]=id;
         }
     }
-    gold(4,"Highest forecast by cause");
+    gold(3,"Highest risk for each cause");
+    uint8_t next=12;
     for (uint8_t h=0;h<HZ_COUNT;++h) {
         char band[11];
-        uint8_t y=5u+2u*h;
+        uint8_t y=4u+2u*h;
         hours_risk_text(highest[h],band);
         option(y,PG_MANUAL,HI_DARK+h,names[h]);
         add(y,band);
-        if (location[h]!=NONE) option(y+1u,PG_SHEET,SHEET_SITE+location[h],site(location[h]));
+        uint8_t id=location[h];
+        if (id==NONE) {
+            hint(y+1u,"No holding at risk");
+            continue;
+        }
+        /* Keep every cause and location in the reading. Offer the actual
+         * protection decision only once per affected holding. */
+        row(y+1u,site(id));
+        add(y+1u,"    "); num(y+1u,highest[h]); add(y+1u," in 64");
+        uint8_t first=0;
+        while (first<h && location[first]!=id) ++first;
+        if (first==h) {
+            option(next,PG_RISK,id,site(id));
+            add(next++," risks");
+        }
     }
-    option(14,PG_TITLES,0,"Compare filed statements");
+    option(16,PG_TITLES,0,"Compare filed statements");
 }
 
 static void house_sheet(void)

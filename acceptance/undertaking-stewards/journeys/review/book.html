@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="undertaking-rom-sha256" content="$rom">
+  <title>Player Journeys · Undertaking</title>
+  <style>$styles</style>
+</head>
+<body>
+  <a class="skip" href="#journeys">Skip to the journeys</a>
+  <div class="masthead"><div class="shell masthead-inner">
+    <a class="wordmark" href="#journeys">Undertaking</a>
+    <a class="rom" href="#cartridge">ROM <code>$rom_prefix</code></a>
+  </div></div>
+  <main id="book">
+    <div id="index-view" class="shell index-view">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Player Journeys</h1>
+          <p>Choose a goal and follow the recorded controller inputs. Check what each step costs and compare your screen with the cartridge replay.</p>
+          <p class="run-status">$route_count · $status</p>
+          $playtest_entry
+        </div>
+        $hero
+      </header>
+      <section id="journeys" aria-labelledby="index-title" tabindex="-1">
+        <h2 id="index-title">Choose a goal</h2>
+        <div class="intent-grid">$groups</div>
+      </section>
+    </div>
+    <div class="shell chapters">$chapters</div>
+    <div class="shell playtest-view">
+      <section class="playtest-pane" id="playtest" aria-labelledby="playtest-title">
+        <a class="chapter-back" href="#journeys">← All journeys</a>
+        <header class="playtest-heading">
+          <h2 id="playtest-title" tabindex="-1">Blind playtest</h2>
+          <p>Choose a case, load its starting position and try the goal. Reveal the recorded route after you finish.</p>
+        </header>
+        <ol class="playtest-index">$playtest_index</ol>
+      </section>
+      $playtest_cases
+    </div>
+  </main>
+  <footer class="shell">
+    <details id="cartridge">
+      <summary>Cartridge and replay details</summary>
+      $source
+    </details>
+  </footer>
+  <script>$script</script>
+</body>
+</html>

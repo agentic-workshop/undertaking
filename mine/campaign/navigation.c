@@ -15,6 +15,7 @@
 #include "menu/input.h"
 #include "menu/landmarks.h"
 #include "hours/standing.h"
+#include "hours/orders.h"
 #include "country.h"
 #endif
 #ifdef MINE_BANKED_ROM
@@ -336,6 +337,9 @@ static void apply(uint8_t code,uint8_t arg)
         uint8_t train=rail_service(reach_node(R.home),reach_node(arg));
         passage_start(train && train==campaign_turns(R.home,arg) ? BY_RAIL : BY_ROAD);
     }
+#ifdef MINE_HOURS
+    uint8_t payments[WARDS];
+#endif
     U.has_bill=code==ACT_WAIT ? arg : code==ACT_WORK;
     if (U.has_bill) {
         U.open_cash=R.cash;
@@ -360,14 +364,29 @@ static void apply(uint8_t code,uint8_t arg)
     uint16_t opening=R.cash;
     uint16_t detail=closing ? hours_closing_detail(code,arg) : 0;
     if (code==ACT_CASE || code==ACT_FAVOUR) hours_snapshot_standing();
+    if (U.has_bill && U.page==PG_SHIFT) {
+        memset(payments,0,sizeof payments);
+        hours_note_returns=payments;
+    }
 #endif
     uint8_t result=campaign_act(code,arg);
+#ifdef MINE_HOURS
+    hours_note_returns=0;
+#endif
     if (result!=OKAY) {
         fail(result);
         return;
     }
 #ifdef MINE_HOURS
     menu_stop();
+    if (U.has_bill && U.page==PG_SHIFT) {
+        /* The first payment in a three-shift run can roll out of the post.
+         * Back saves all four credits, including any limited by the cash
+         * ceiling. The two review fields remain available for pit meters. */
+        U.draft=payments[0]|((uint16_t)payments[1]<<8);
+        U.result=payments[2];
+        U.mark=payments[3];
+    }
 #endif
     if (R.ending) {
 #ifdef MINE_HOURS
@@ -498,6 +517,15 @@ static void select_item(uint8_t op,uint8_t ref)
 #endif
     if (op<PG_TOTAL) {
 #ifdef MINE_HOURS
+        /* A work order can open the coal bid without changing the saved
+         * mine reference. The high bit belongs to this link only. */
+        if (op==PG_SUPPLY && ref>=HOURS_BID_REF(0) && ref<HOURS_BID_REF(PITS)) {
+            push(PG_SUPPLY,ref&0x7fu);
+            U.tab=1u;
+            U.cursor=U.leaf=0;
+            MN.offset=0;
+            return;
+        }
         if ((op==PG_CASES && U.page==PG_TREASURY) ||
             (op==PG_TREASURY && U.page==PG_CASES)) {
             uint8_t chapter=U.tab;

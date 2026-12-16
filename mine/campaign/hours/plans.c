@@ -1,5 +1,6 @@
 #include "orders.h"
 #include "geology.h"
+#include "fuel.h"
 #include "risk.h"
 #include "talents.h"
 #include "workers.h"
@@ -14,14 +15,18 @@ typedef struct {
 uint8_t hours_plan_cap(uint8_t mode) MINE_BANKED
 {
     static const uint8_t caps[HP_COUNT]={0u,48u,100u,56u,80u};
+    if (mode>=16u) return 0;
+    mode=HP_BASE(mode);
     if (mode==HP_NONE || mode>=HP_COUNT) return 0;
     return caps[mode]+2u*hours_level(HX_SURVEY);
 }
 
 uint8_t hours_plan_pending(uint8_t pit) MINE_BANKED
 {
+    if (pit>=PITS) return 0;
     const HoursPlanData *p=&HRS.plan[pit];
-    return p->mode && p->result!=HPO_DONE && p->result!=HPO_OFFICER && p->result!=HPO_REVOKED;
+    return p->mode && p->result!=HPO_DONE && p->result!=HPO_OFFICER &&
+        p->result!=HPO_REVOKED && p->result!=HPO_EXHAUSTED;
 }
 
 void hours_plan_recall(void) MINE_BANKED
@@ -313,10 +318,60 @@ static uint8_t surface_service(Survey *s,HoursPlanQuote *q)
     return boiler && crane ? HPO_NONE : HPO_PLANT;
 }
 
+/* A standing instruction may keep a paid crew productive without committing
+ * to a second hire or drawing on the separate coal order. Only consider a
+ * sound route with stock, never an abandoned rig on a dry or severed line. */
+static uint8_t standing_service(uint8_t id,const Survey *s,HoursPlanQuote *q)
+{
+    const SimMachine *idle=0,*fuel=0;
+    uint8_t working=0;
+    for (uint8_t i=0;i<mine_sim.machine_count;++i) {
+        const SimMachine *m=&mine_sim.machines[i];
+        uint8_t rig=drill(m->kind);
+        if (!rig && !defence(m->kind)) continue;
+        if (rig && (!m->connected || !world_ore_remaining(m->x,m->y))) continue;
+        uint8_t coal=rig && hours_coal(mine_sim.seed,m->x,m->y);
+        if (hours_staffed(id,i)) {
+            if (!m->hp) {
+                add_work(s,q,m->x,m->y,HOURS_PLAN_REPAIR,0);
+                return HPO_PROGRESS;
+            }
+            if (coal && !fuel) fuel=m;
+            if (rig && (s->mode==HP_FUEL)==coal) working=1;
+        } else if (!idle && m->hp && s->hands &&
+                   (rig ? ((s->mode==HP_FUEL)==coal) : (s->mode==HP_SAFETY && !s->protect))) {
+            idle=m;
+        }
+    }
+    if (!HRS.crew[id].bunker && !s->hot && s->mode==HP_FUEL && fuel) {
+        q->work=HOURS_PLAN_HEW;
+        q->x=fuel->x;
+        q->y=fuel->y;
+        return HPO_PROGRESS;
+    }
+    if (idle) {
+        q->work=HOURS_PLAN_POST;
+        q->x=idle->x;
+        q->y=idle->y;
+        return HPO_PROGRESS;
+    }
+    if (!HRS.crew[id].bunker && !s->hot && s->mode!=HP_FUEL) return HPO_FUEL;
+    /* Bypass the full gallery scan while every hand is productive. A later
+     * exhaustion, breakdown, hire or staff change will wake the survey. */
+    if (!s->hands) return working ? HPO_RUNNING : HPO_CREW;
+    if (s->mode==HP_FUEL && working && HRS.crew[id].bunker>=HH_BUNKER_MAX)
+        return HPO_RUNNING;
+    return HPO_NONE;
+}
+
 void hours_plan_quote(uint8_t id,uint8_t mode,uint8_t budget,HoursPlanQuote *q) MINE_BANKED
 {
     memset(q,0,sizeof *q);
+    if (mode>=16u) return;
+    uint8_t standing=mode&HP_STANDING;
+    mode=HP_BASE(mode);
     if (id>=PITS || id!=R.active || !R.site[id].owned || !mode || mode>=HP_COUNT) return;
+    if (standing && !budget) { q->result=HPO_EXHAUSTED; return; }
     if (mine_sim.debt || R.site[id].fault==STRIKE) { q->result=HPO_DEBT; return; }
     if (R.site[id].fault==FALLEN || R.site[id].fault==RUIN) { q->result=HPO_PLANT; return; }
     if (mine_sim.cash<hours_crew_pay(id)) { q->result=HPO_RESERVE; return; }
@@ -329,8 +384,12 @@ void hours_plan_quote(uint8_t id,uint8_t mode,uint8_t budget,HoursPlanQuote *q) 
     s.blocked=HPO_EMPTY;
     q->result=surface_service(&s,q);
     if (q->result==HPO_PLANT) return;
+    if (!q->work) s.hands=available_hand(id);
+    if (standing && !q->work) {
+        q->result=standing_service(id,&s,q);
+        if (!q->work && q->result!=HPO_NONE) return;
+    }
     if (!q->work) {
-        s.hands=available_hand(id);
         if (!HRS.crew[id].bunker && !s.hot && mode!=HP_FUEL) {
             q->result=HPO_FUEL;
             return;
@@ -351,15 +410,46 @@ void hours_plan_quote(uint8_t id,uint8_t mode,uint8_t budget,HoursPlanQuote *q) 
         q->target_y=q->y;
     }
     if (q->total>budget) q->result=HPO_BUDGET;
-    else if (!campaign_enough((uint16_t)q->cost+HOURS_PLAN_HOUSE_FLOOR)) q->result=HPO_CASH;
+    else if (q->cost && !campaign_enough((uint16_t)q->cost+HOURS_PLAN_HOUSE_FLOOR)) q->result=HPO_CASH;
+}
+
+/* Never detach a hand until the destination is a real, vacant post.
+ * No stock, wages or equipment change when a transfer is refused. */
+static uint8_t take_post(uint8_t id,uint8_t hand,uint8_t index)
+{
+    if (!hand || hours_staffed(id,index)) return 0;
+    uint8_t value=R.act_value,cost=R.act_cost;
+    if (hand>1u &&
+        hours_crew_order(ACT_CREW,HOURS_CREW_ARG(id,HOURS_CREW_RELIEVE+hand-2u))!=OKAY)
+        return 0;
+    uint8_t result=hours_crew_order(ACT_CREW,HOURS_CREW_ARG(id,index));
+    if (result!=OKAY && hand>1u)
+        hours_crew_order(ACT_CREW,HOURS_CREW_ARG(id,hand-2u));
+    R.act_value=value;
+    R.act_cost=cost;
+    return result==OKAY;
 }
 
 static uint8_t execute(uint8_t id,const HoursPlanQuote *q)
 {
+    if (q->work==HOURS_PLAN_HEW) {
+        uint8_t value=R.act_value,cost=R.act_cost,good=R.act_good;
+        uint8_t result=hours_fuel_order(HH_FUEL_ARG(id,HH_FUEL_HAND));
+        R.act_value=value;
+        R.act_cost=cost;
+        R.act_good=good;
+        return result==OKAY ? HPO_PROGRESS : HPO_FUEL;
+    }
+    uint8_t hand=available_hand(id);
+    if (q->work==HOURS_PLAN_POST) {
+        const SimMachine *post=sim_machine_at(q->x,q->y);
+        if (!post || !take_post(id,hand,(uint8_t)(post-mine_sim.machines))) return HPO_CREW;
+        campaign_credit(id);
+        return HPO_PROGRESS;
+    }
     uint8_t price=q->work==HOURS_PLAN_REPAIR ? sim_repair_cost(q->x,q->y) :
         sim_build_price(q->x,q->y,q->work);
     uint16_t old_cash=mine_sim.cash,old_spent=mine_sim.spent;
-    uint8_t hand=available_hand(id);
     /* Supply just this order's credit to the existing mine works, then post
      * the actual House debit once. The pit's till and spending meter remain
      * unchanged, even if the original balance was at the journal's limit. */
@@ -374,11 +464,7 @@ static uint8_t execute(uint8_t id,const HoursPlanQuote *q)
     const SimMachine *m=sim_machine_at(q->target_x,q->target_y);
     if (hand && m && m->hp && ((drill(m->kind) && m->connected) || defence(m->kind)) &&
         !hours_staffed(id,m-mine_sim.machines)) {
-        uint8_t act_value=R.act_value,act_cost=R.act_cost;
-        if (hand>1u) hours_crew_order(ACT_CREW,HOURS_CREW_ARG(id,HOURS_CREW_RELIEVE+hand-2u));
-        hours_crew_order(ACT_CREW,HOURS_CREW_ARG(id,m-mine_sim.machines));
-        R.act_value=act_value;
-        R.act_cost=act_cost;
+        take_post(id,hand,(uint8_t)(m-mine_sim.machines));
     }
     campaign_credit(id);
     campaign_record(EV_SUPPLY,id,q->cost);
@@ -388,21 +474,34 @@ static uint8_t execute(uint8_t id,const HoursPlanQuote *q)
 static uint8_t advance(uint8_t id,uint8_t mode,HoursPlanData *p)
 {
     HoursPlanQuote q;
+    uint8_t standing=mode&HP_STANDING;
+    if (standing && p->spent>=p->budget) {
+        p->result=HPO_EXHAUSTED;
+        return 0;
+    }
     hours_plan_quote(id,mode,p->budget-p->spent,&q);
     if (q.result==HPO_PROGRESS) q.result=execute(id,&q);
     if (q.result==HPO_PROGRESS) {
         p->work=q.work;
         p->spent+=q.cost;
+        /* Keep the actual last job together with its location while a
+         * repeated survey waits. Old project records name the destination. */
+        p->target_x=standing ? q.x : q.target_x;
+        p->target_y=standing ? q.y : q.target_y;
         const SimMachine *m=sim_machine_at(q.target_x,q.target_y);
-        if (m && m->hp && (defence(m->kind) || (drill(m->kind) && m->connected)))
-            q.result=HPO_DONE;
-    }
-    if (q.work) {
-        p->target_x=q.target_x;
-        p->target_y=q.target_y;
+        if (standing && p->spent==p->budget) q.result=HPO_EXHAUSTED;
+        else if (m && m->hp && (defence(m->kind) || (drill(m->kind) && m->connected))) {
+            if (!standing) q.result=HPO_DONE;
+            else if (q.work!=HOURS_PLAN_HEW && hours_staffed(id,m-mine_sim.machines))
+                q.result=HPO_STAFFED;
+        }
+        p->result=q.result;
+        /* A zero-price posting or hand-cut coal still changes a remote
+         * claim. Local owner actions always have a real nonzero price. */
+        return q.cost ? q.cost : 1u;
     }
     p->result=q.result;
-    return q.result==HPO_DONE || q.result==HPO_PROGRESS ? q.cost : 0u;
+    return 0;
 }
 
 void hours_plans(void) MINE_BANKED
@@ -421,9 +520,9 @@ void hours_plans(void) MINE_BANKED
             campaign_archive();
             campaign_fetch(id);
         }
-        uint8_t cost=advance(id,p->mode,p);
+        uint8_t changed=advance(id,p->mode,p);
         if (id!=active) {
-            if (cost) campaign_archive();
+            if (changed) campaign_archive();
             campaign_fetch(active);
         }
     }
@@ -446,7 +545,8 @@ uint8_t hours_plan_order(uint8_t code,uint8_t arg) MINE_BANKED
 {
     uint8_t mode=code==ACT_PLAN ? arg&15u : HP_THRIFT;
     uint8_t id=code==ACT_PLAN ? arg>>4 : arg;
-    if (id>=PITS || mode>=HP_COUNT || R.looking || R.travelling) return BAD_SITE;
+    if (id>=PITS || HP_BASE(mode)>=HP_COUNT || mode==HP_STANDING ||
+        R.looking || R.travelling) return BAD_SITE;
     if (!R.site[id].owned) return NEED_TITLES;
     HoursPlanData *p=&HRS.plan[id];
     if (code==ACT_LOCAL_BUILD) {
@@ -464,7 +564,7 @@ uint8_t hours_plan_order(uint8_t code,uint8_t arg) MINE_BANKED
     }
     if (code!=ACT_PLAN) return BAD_SITE;
     if (!mode) {
-        if (!p->mode || p->result==HPO_REVOKED || p->result==HPO_DONE) return ALREADY;
+        if (!hours_plan_pending(id)) return ALREADY;
         p->mode=HP_NONE;
         p->result=HPO_REVOKED;
         return OKAY;

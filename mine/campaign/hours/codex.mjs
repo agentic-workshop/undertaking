@@ -380,23 +380,34 @@ export function hoursArticles(source) {
     ],'geology','repairs'),plate:'GALLERY'},
     leaf('DESK',[
       'Open Plans and budget in Work.',
-      'Choose Thrift, Yield,',
-      'Protection or Fuel. Read',
-      'the planned job and budget.',
+      'One project ends when the',
+      'steward finishes that project.',
+      'Press Right for Standing.',
       '',
-      'A steward can do one job per',
-      'shift. Visit to commission',
-      'one job yourself.'
+      'Standing can repair and open',
+      'more faces under one limit.',
+      'Visit to order one job yourself.'
     ],'crew','company'),
     leaf('CAVE',[
-      'The pit needs enough cash for',
-      'a shift of wages. The House',
-      'pays for work and keeps $12.',
+      'Choose Thrift, Yield, Safer',
+      'mining or Fuel. Read the job,',
+      'location and spending limit.',
+      'One job each shift.',
       '',
-      'If work stops, check the',
-      'reason on the plan. Cancel',
-      'the plan to stop new jobs.'
-    ],'house_cash','bunker'));
+      'The House keeps $12. Hire',
+      'hands and order coal separately.',
+      'The mine pays its own wages.'
+    ],'house_cash','bunker'),
+    leaf('PAPER',[
+      'A steward uses an idle hand',
+      'or a hand from a spent rig.',
+      'If none are free, open Crew',
+      'and hire a hand or free a post.',
+      '',
+      'Read Work orders for the latest',
+      'job or a reason for waiting.',
+      'Withdraw to stop future work.'
+    ],'crew','bunker'));
   change('stalled_loads',0,[
     'Open Mine Status for its loads.',
     'If the cage is full, check for',
@@ -575,10 +586,10 @@ export function hoursArticles(source) {
     'at one holding. It helps most',
     'against Wilds and Crime.',
     '',
-    'A fitting or defence work',
-    'also changes the odds. Check',
-    'the new forecast and the fee',
-    'before you sign.'
+    'At Service and patrols, press',
+    'Right for hire and permanent',
+    'works. Review the odds',
+    'and price before you sign.'
   ],['hazards','authority']);
   change('regent',0,[
     'In Saint Orra you add 3 guard',
@@ -684,9 +695,9 @@ export function hoursArticles(source) {
     'Pay $26 from House cash.',
     'One note per family at once.',
     '',
-    'In four shifts you collect the',
-    'sum signed for and 1 leverage.',
-    'Later news cannot change it.'
+    'After four shifts the family',
+    'pays automatically. You can',
+    'also gain 1 leverage.'
   ],['leverage','quarter_hours']);
   change('heat',0,[
     'At 4 Heat rivals press harder.',

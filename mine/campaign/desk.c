@@ -1,6 +1,7 @@
 #include "pit_stock.h"
 #ifdef MINE_HOURS
 #include "menu/layout.h"
+#include "hours/standing.h"
 #endif
 #include "primer.h"
 #include "reach.h"
@@ -62,6 +63,36 @@ static void desk(void)
     footer("A Pick    B Back   Start Guide");
 }
 
+#ifdef MINE_HOURS
+/* Rows above the old picture are free on the full-screen Orders tab.
+ * List each family first, in ward order, in both the preview and the
+ * scrollable Shift report. Profit excludes the original $26 advance. */
+static void family_payments(void)
+{
+    const uint8_t payments[WARDS]={(uint8_t)U.draft,(uint8_t)(U.draft>>8),U.result,U.mark};
+    uint8_t y=1,capped=0;
+    for (uint8_t i=0;i<WARDS;++i) {
+        if (!payments[i]) continue;
+        uint8_t limited=payments[i]&HOURS_CASH_CAPPED;
+        uint8_t paid=payments[i]&127u;
+        capped|=limited;
+        gold(y,families[R.dynasty[i]]);
+        add(y,limited ? " credit " : " repaid "); money(y,paid);
+        add(y,paid>=26u ? "   Profit " : "   Loss ");
+        money(y,paid>=26u ? paid-26u : 26u-paid);
+        ++y;
+    }
+    if (y>1u) {
+        hint(15,"You lent $26 to each family.");
+        const char *note=capped ? "Cash limit $65535 cut payment." :
+            "Cash change includes repayments.";
+        if (R.where>=PITS || !R.site[R.where].owned) row(8,note);
+        else if (!R.crisis) row(9,note);
+        else if (capped) row(15,note);
+    }
+}
+#endif
+
 static void run(void)
 {
     if (U.leaf==2u) { page_range(); return; }
@@ -88,6 +119,9 @@ static void run(void)
     if (R.crisis) { gold(9,"Orra falls in "); num(9,R.clock); add(9," shifts"); }
     else hint(9,"A paid job takes one shift.");
     if (U.has_bill) {
+#ifdef MINE_HOURS
+        family_payments();
+#endif
         uint8_t gain=R.cash>=U.open_cash;
         gold(10,gain ? "House cash change    +" : "House cash change    -");
         money(10,gain ? R.cash-U.open_cash : U.open_cash-R.cash);

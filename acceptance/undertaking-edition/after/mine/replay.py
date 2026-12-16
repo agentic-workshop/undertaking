@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from runpy import run_path
 import sys
 
 from PIL import ImageChops
@@ -28,10 +29,19 @@ CORE_GO = ("House", "Holdings", "City", "Region", "Mine books", "Street director
 CORE_DESTINATIONS = tuple(E[name] for name in (
     "PG_CABINET", "PG_TITLES", "PG_TOWN", "PG_WORLD", "PG_MINE", "PG_ADDRESSES"
 ))
+STAMP_PIXELS = run_path(str(ACCEPTANCE / "undertaking-edition/title/replay.py"))["stamp_pixels"]
 
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def build_number(image):
+    for build in (1, 2):
+        bounds, stamp = STAMP_PIXELS(f"Build {build:03}")
+        if image.crop(bounds).tobytes() == stamp.tobytes():
+            return build
+    raise AssertionError("Expected Build 001 or 002 on the title screen")
 
 
 class Pad(Run):
@@ -39,6 +49,7 @@ class Pad(Run):
 
     def __init__(self, out, rom, journal):
         super().__init__(out, journal.read_bytes(), rom=rom)
+        self.build_number = build_number(self.p.screen.image.convert("RGB"))
         self.lens = Lens(self)
         self.lcd = {}
         self.observed = {}
@@ -187,21 +198,52 @@ def spare_hand(pad):
     for name in ("12-all-decline", "14-spare-decline", "16-unsafe-default"):
         pad.holds("06-mine-works", name)
 
-    show("18-survey", "uuua", wait=40, page="PLANS", cursor=0,
-         text=("MINE PLANS", "No order on file", "Survey and plans"))
-    show("19-survey-details", "a", wait=40, page="PLANS", cursor=0, text=("Details",))
-    show("20-standing-plan", "a", wait=50, page="MANUAL", cursor=0,
-         text=("Standing mine plan", "within a set budget"))
-    show("21-standing-plan-page-two", "dd", wait=45, page="MANUAL", leaf=1, cursor=0,
-         text=("FIELD NOTES 2 / 2", "budget elsewhere"))
-    show("22-standing-plan-no-horizontal-turn", "r", wait=45, page="MANUAL", leaf=1, cursor=0)
-    pad.return_to("21-standing-plan-page-two", "22-standing-plan-no-horizontal-turn")
-    show("23-plan-steward", "a", wait=55, page="MANUAL", text=("Steward", "severity"))
-    show("24-plan-page-return", "b", wait=45, page="MANUAL", leaf=1, cursor=0)
-    pad.return_to("21-standing-plan-page-two", "24-plan-page-return", pixels=True)
-    show("25-survey-details-return", "b", wait=45, page="PLANS", text=("Details",))
-    pad.return_to("19-survey-details", "25-survey-details-return")
-    show("26-survey-return", "b", wait=45, page="PLANS", cursor=0)
+    if pad.build_number == 1:
+        show("18-survey", "uuua", wait=40, page="PLANS", cursor=0,
+             text=("MINE PLANS", "No order on file", "Survey and plans"))
+        show("19-survey-details", "a", wait=40, page="PLANS", cursor=0, text=("Details",))
+        show("20-standing-plan", "a", wait=50, page="MANUAL", cursor=0,
+             text=("Standing mine plan", "within a set budget"))
+        show("21-standing-plan-page-two", "dd", wait=45, page="MANUAL", leaf=1, cursor=0,
+             text=("FIELD NOTES 2 / 2", "budget elsewhere"))
+        show("22-standing-plan-no-horizontal-turn", "r", wait=45, page="MANUAL", leaf=1, cursor=0)
+        pad.return_to("21-standing-plan-page-two", "22-standing-plan-no-horizontal-turn")
+        show("23-plan-steward", "a", wait=55, page="MANUAL", text=("Steward", "severity"))
+        show("24-plan-page-return", "b", wait=45, page="MANUAL", leaf=1, cursor=0)
+        pad.return_to("21-standing-plan-page-two", "24-plan-page-return", pixels=True)
+        show("25-survey-details-return", "b", wait=45, page="PLANS", text=("Details",))
+        pad.return_to("19-survey-details", "25-survey-details-return")
+        show("26-survey-return", "b", wait=45, page="PLANS", cursor=0)
+    else:
+        show("18-steward-plans", "uuua", wait=40, page="PLANS", tab=0, cursor=0,
+             text=("Steward plans", "[One project] Standing", "Nine Bells"))
+        show("18-work-order-row", "ddddd", wait=40, page="PLANS", tab=0, cursor=5,
+             text=("Read work order", "A Open"))
+        show("19-work-order-ledger", "a", wait=40, page="ORDERS", cursor=0,
+             text=("Nine Bells", "No order on file", "How work orders work", "A Read"))
+        show("20-work-order-guide", "a", wait=50, page="MANUAL", leaf=0, cursor=0,
+             text=("Mine work orders", "Press Right for Standing", "under one lifetime limit",
+                   "Thrift, Yield, Safer mining or", "Safer mining guides the", "work underground."))
+        show("20-work-order-steward-link", "d", wait=45, page="MANUAL", leaf=0, cursor=1)
+        show("20-work-order-steward", "a", wait=55, page="MANUAL", text=("Steward", "severity"))
+        show("20-work-order-steward-return", "b", wait=45, page="MANUAL", leaf=0, cursor=1)
+        pad.return_to("20-work-order-steward-link", "20-work-order-steward-return", pixels=True)
+        show("21-work-order-guide-page-two", "ddddd", wait=45, page="MANUAL", leaf=1, cursor=0,
+             text=("FIELD NOTES 2 / 3", "permanent works, open Service", "and patrols at the holding",
+                   "press Right.", "The House pays for work", "keeps $12"))
+        show("21-work-order-hands-link", "ddddddd", wait=45, page="MANUAL", leaf=1, cursor=7,
+             text=("keeps $12. Hire hands",))
+        show("22-work-order-guide-no-horizontal-turn", "r", wait=45, page="MANUAL", leaf=1, cursor=7)
+        pad.return_to("21-work-order-hands-link", "22-work-order-guide-no-horizontal-turn", pixels=True)
+        show("23-work-order-hands", "a", wait=55, page="MANUAL", text=("Mine hands", "Hiring"))
+        show("24-work-order-guide-return", "b", wait=45, page="MANUAL", leaf=1, cursor=7)
+        pad.return_to("21-work-order-hands-link", "24-work-order-guide-return", pixels=True)
+        show("24-work-order-guide-page-three", "ddddd", wait=45, page="MANUAL", leaf=2, cursor=0,
+             text=("FIELD NOTES 3 / 3", "Completed work stays."))
+        show("25-work-order-ledger-return", "b", wait=45, page="ORDERS", cursor=0)
+        pad.return_to("19-work-order-ledger", "25-work-order-ledger-return", pixels=True)
+        show("26-steward-plans-return", "b", wait=45, page="PLANS", tab=0, cursor=5)
+        pad.return_to("18-work-order-row", "26-steward-plans-return", pixels=True)
     show("27-works-return", "b", wait=45, page="WORKS", cursor=0)
     show("28-mine-books-return", "b", wait=45, page="MINE", cursor=0)
 
@@ -223,7 +265,9 @@ def spare_hand(pad):
     show("39-statement", "uua", wait=55, page="REPORT", cursor=0,
          text=("Filed shift 2", "Report age 0 shifts", "Mine till $28", "Ore under drills 55"))
     show("40-accounts", "a", wait=50, page="REPORT", cursor=0,
-         text=("Details", "Filed ore sold 2", "Filed shift gross $10", "Filed shift costs $5", "Net gain $5"))
+         text=(("Details", "Filed ore sold 2", "Filed shift gross $10", "Filed shift costs $5", "Net gain $5")
+               if pad.build_number == 1 else
+               ("Details", "Filed ore sold 2", "Reported sales $10", "Reported costs $5", "Net gain $5")))
     show("41-report-age-link", "d", wait=40, page="REPORT", cursor=1)
     show("42-mail-note", "a", wait=50, page="MANUAL", text=("Mail", "older report"))
     show("43-report-age-return", "b", wait=45, page="REPORT", cursor=1)
@@ -249,7 +293,9 @@ def spare_hand(pad):
     show("50-mine-books-from-statement", "b", wait=45, page="MINE", cursor=5)
     show("51-mine-sheet", "da", wait=55, page="SHEET", tab=0, text=("Mine lease", "At the site"))
     show("52-worksheet-tab", "r", wait=42, page="SHEET", tab=1,
-         text=("Last statement", "Units this shift 2", "Costs this shift $5"))
+         text=(("Last statement", "Units this shift 2", "Costs this shift $5")
+               if pad.build_number == 1 else
+               ("Last statement", "Reported units 2", "Reported costs $5")))
     show("53-risk-tab", "r", wait=42, page="SHEET", tab=2, text=("Incident forecast",))
     show("54-orders-tab", "r", wait=42, page="SHEET", tab=3, text=("Survey and order work",))
     show("55-mine-sheet-back", "b", wait=45, page="MINE", cursor=6)

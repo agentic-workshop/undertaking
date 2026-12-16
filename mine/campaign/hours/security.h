@@ -14,7 +14,7 @@ int8_t hours_gear_exposure(uint8_t gear,uint8_t hazard) MINE_BANKED;
 uint8_t hours_gear_output(uint8_t site) MINE_BANKED;
 uint8_t hours_gear_rent(uint8_t site) MINE_BANKED;
 
-void hours_secure_review(uint8_t code,uint8_t arg) MINE_BANKED;
+uint8_t hours_secure_review(uint8_t code,uint8_t arg) MINE_BANKED;
 void hours_secure_receipt(uint8_t code,uint8_t arg) MINE_BANKED;
 void hours_fit_forecast(uint8_t site,uint8_t works,uint8_t gear) MINE_BANKED;
 void hours_gear_page(uint8_t site) MINE_BANKED;

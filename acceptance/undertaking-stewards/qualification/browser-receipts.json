@@ -1,0 +1,423 @@
+{
+  "verdict": "pass",
+  "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c",
+  "symbols_sha256": "b4008e5374e52af37f38002f1ea95af024674689157575e0d1dea347ce5fe9a0",
+  "html_sha256": "9efddd28e93dbedfb99f3c4a4495aeaef46cb1aaecf280f51440e59028bc8d45",
+  "inputs": {
+    "repayments": "6fc1b22a78c4cbdc362dd05af53394305be27cc1304621c22a2f834e4a148dfe",
+    "patrol": "577414b232fa423ac0f98e895bdb2ffc6cffc00953af9cc7163239766df28186"
+  },
+  "lcd_pixel_format": "RGB555",
+  "screens": {
+    "safer-mining-0-quote": {
+      "sha256": "017acf71e8cb62a4300c96c0f239f9f9d6488281a3e623ff5e9b59fe331da562",
+      "text_pixels": {},
+      "native_sha256": "d4d0a27e1c42183b2ad0cb0f389f08b0ccbc9b3fba64ccc5a15458b682404128",
+      "page": "CONFIRM",
+      "comparison": "pixel-exact"
+    },
+    "safer-mining-0-restored": {
+      "sha256": "3f25c59af8ce7059297e75c772ba34626711dedde96531848743307a23aa8bfa",
+      "text_pixels": {},
+      "native_sha256": "3000590620416f0697a9c40951959277edfba3d5acc68c861b546a549d47a3d2",
+      "page": "PLANS",
+      "comparison": "pixel-exact"
+    },
+    "safer-mining-1-quote": {
+      "sha256": "c2235bfe747ebc7235b4ecd84c3d00255dc792672bec280b17d87d28821a5b50",
+      "text_pixels": {},
+      "native_sha256": "b024d71d17d4aaebbcbbd765ecc5518743b51fe3462ba89e69a23d46abefd292",
+      "page": "CONFIRM",
+      "comparison": "pixel-exact"
+    },
+    "safer-mining-1-restored": {
+      "sha256": "fe557ce3189e05140060e7cb877cbba6ed5dba15c9b32f5508c50abeefd314a3",
+      "text_pixels": {},
+      "native_sha256": "c854bb68bdd9bcd67d111b393743cdf4fed098cd8e7ea1265f126c5a64c03643",
+      "page": "PLANS",
+      "comparison": "pixel-exact"
+    },
+    "service-points-to-patrols-and-works": {
+      "sha256": "9e7778b2825f97177f9b85e2c8ae6d87fd4897988ada16cb9394c67eecd5d158",
+      "text_pixels": {},
+      "native_sha256": "3b0936e479f0150982054edf279e5fcc50ccc5eaf829f35bdcb9c6051ce3c13c",
+      "page": "UPKEEP",
+      "comparison": "pixel-exact"
+    },
+    "service-offers-patrols-and-permanent-works": {
+      "sha256": "66417ce11eee29958612df7201c4f8ef6ea7b979161846a2d4a1020b4869deea",
+      "text_pixels": {},
+      "native_sha256": "857a41f276074e07f6ec60e8b38db3274b126f2b9150777ce837857438df48b8",
+      "page": "UPKEEP",
+      "comparison": "pixel-exact"
+    },
+    "pay-chest-vault-quote": {
+      "sha256": "8b71be60e481cfb808a95136f0fcf5772d17a8c645b15dc5f6e88f20065a80e4",
+      "text_pixels": {},
+      "native_sha256": "fe1754d8ddf0519dcd7b50219fc74d0a1cb53f5aa57d45ad58ee30f8628fd475",
+      "page": "CONFIRM",
+      "comparison": "pixel-exact"
+    },
+    "pay-chest-vault-built": {
+      "sha256": "c388493c44a7f9feb617d906ddd10d057e119668074ef458b976fa6dac5dbbaa",
+      "text_pixels": {},
+      "native_sha256": "5ec462df44eee279d4bcf152f7742441d10d9d31295721fb886ba1bf4fa48d9d",
+      "page": "NEWS",
+      "comparison": "pixel-exact"
+    },
+    "patrol-quote-cancel-restored-after-vault": {
+      "sha256": "be335f50d36b99edfd0e136890c58e3bf2063559e491e9f0335f66d619dbfbcb",
+      "text_pixels": {},
+      "native_sha256": "1204ccd82f316cd6ef6f911c765404340712bedb2f4a1baffc7661f1e21b34ec",
+      "page": "UPKEEP",
+      "comparison": "pixel-exact"
+    },
+    "patrol-quote-after-funding": {
+      "sha256": "eef6a8d9c24d8cb89f51f0d299ecf15f89d593b1cec390cb066a225d4afdb55a",
+      "text_pixels": {},
+      "native_sha256": "6c3f722068852b7fd4f2dc96dbee2367cce59b79f9f36709f8bbc6785dd0b46c",
+      "page": "CONFIRM",
+      "comparison": "pixel-exact"
+    },
+    "patrol-hired-with-vault": {
+      "sha256": "163ea21e1f2c0667b677fdb22a557e73274982d8e5bab0de88d355da191d97a8",
+      "text_pixels": {},
+      "native_sha256": "9e71f34b879c6a91aea9d68f2648cf130484c5bcec7a28e6d747b2298e7edddf",
+      "page": "NEWS",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-tape-1-opening": {
+      "sha256": "19a3c132f719f79d0a31d39183962fadb9a794d03e52b4edf41dc8397a5cefdc",
+      "text_pixels": {
+        "Resume the House": [
+          24,
+          112
+        ],
+        "Last entry   Shift 22": [
+          5,
+          64
+        ]
+      }
+    },
+    "simultaneous-wait-open-practice-eight": {
+      "sha256": "9ecb789258785fdc79ae89c222689b4669fce16370606751aacf395fd71f2a8c",
+      "text_pixels": {},
+      "native_sha256": "756df4037988ba5f7adf9edc9cf9fa0038b10b7bcfb10475605c1f35f831452a",
+      "page": "LOANS",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-file-both-notes-in-one-shift": {
+      "sha256": "07200764025fb43bbbfbc2fd458cc3883854e03d0a5bdee1f52c3860347f1c0e",
+      "text_pixels": {},
+      "native_sha256": "20853463ea5e483818e2c40bbe187a2ce0682242af4f76f93eb850a7d98e2e25",
+      "page": "NOTEBOOK",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-run-up-to-both-payments": {
+      "sha256": "0182950c05a11095d1e40e1fb521adac33fad3f7266ba92aa5dd94e0d8d8bd41",
+      "text_pixels": {},
+      "native_sha256": "949b2376082862372049ed0b53b70bef36dddfc2a07c48992d1341b0a3d7a43f",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-simultaneous-repayments": {
+      "sha256": "6398457d61945110004ec0293d7b6b670c5e66c18ec826175534da2719558241",
+      "text_pixels": {},
+      "native_sha256": "9ec7e41d5ca58de0c7630022eaa3b4645186d18ffcf0bc40c941fa131192f84e",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-read-two-payments-from-first-shift": {
+      "sha256": "7640cec477cf219fba82c733e29997482adc9d9ba24f6d97134d4a871c888371",
+      "text_pixels": {},
+      "native_sha256": "2f86f0be3fd54ebf8ef4b98edf4bbce272c019a11c85133fc95e5ee9e525d93d",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-ordinary-shift-without-payments": {
+      "sha256": "abce376c5a11f063177591ce00998719a026e0742dabab5271dee805387d158c",
+      "text_pixels": {},
+      "native_sha256": "9c5b0887f2512904a4158ddbae72e795430d93d41c891c78950004ba183ea0ac",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "simultaneous-wait-run-without-a-new-payment": {
+      "sha256": "c45f3b8ed84ea66a60c2df40cf33ff0f819b1b5bd1a48f15323b1a48bde591a0",
+      "text_pixels": {},
+      "native_sha256": "eb9a9e38fb8ec9afc287fbce4048a3f0088626f055cefbdda05d8ccc61774ab2",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-tape-1-opening": {
+      "sha256": "19a3c132f719f79d0a31d39183962fadb9a794d03e52b4edf41dc8397a5cefdc",
+      "text_pixels": {
+        "Resume the House": [
+          24,
+          112
+        ],
+        "Last entry   Shift 22": [
+          5,
+          64
+        ]
+      }
+    },
+    "staggered-wait-open-practice-eight": {
+      "sha256": "9ecb789258785fdc79ae89c222689b4669fce16370606751aacf395fd71f2a8c",
+      "text_pixels": {},
+      "native_sha256": "756df4037988ba5f7adf9edc9cf9fa0038b10b7bcfb10475605c1f35f831452a",
+      "page": "LOANS",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-file-notes-one-shift-apart": {
+      "sha256": "fbb31518d71a60bc5a7bc8b82cb0fa40083d7194d4c091a72e6f50f1a90aeecc",
+      "text_pixels": {},
+      "native_sha256": "a5a78e8fd6b966a0bc3f615e4690b5c89e963bb349530c2e0473074937b74426",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-staggered-repayments": {
+      "sha256": "08ff98301c8f23534d316a72949064dd97009e42803b63278180e0948225fde5",
+      "text_pixels": {},
+      "native_sha256": "b2506795745f2a54a846a1200396f7789cce1e8956008ab19b2a87720cc94643",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-read-payments-from-two-shifts": {
+      "sha256": "0daf5032d1fcd0d6a801bc37166ba53e6856f3a8ec9e7c8d193d41eb514e1f54",
+      "text_pixels": {},
+      "native_sha256": "5a38860af53317ab4c5b599a426f4c469fd90577df5d5143e31a8e1c1e6f5ce8",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-quay-job-without-payments": {
+      "sha256": "ff71b1edbc6c725bbebf55319cddd4a56e6bf9facef42e210c6c756860c89f41",
+      "text_pixels": {},
+      "native_sha256": "840c9e55ae38154ff89db61734278657483b8a240c39398a787b540e3065a062",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "staggered-wait-work-after-the-notes-close": {
+      "sha256": "0dfe61393717243c455918e2567dab74060c77f15632d9d0441a4c5b2859a375",
+      "text_pixels": {},
+      "native_sha256": "bc4de622a3373c6a181e81cb0485a33b87f77bae77e71ec0657c581e36429147",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-tape-1-opening": {
+      "sha256": "19a3c132f719f79d0a31d39183962fadb9a794d03e52b4edf41dc8397a5cefdc",
+      "text_pixels": {
+        "Resume the House": [
+          24,
+          112
+        ],
+        "Last entry   Shift 22": [
+          5,
+          64
+        ]
+      }
+    },
+    "work-and-repeat-loss-open-practice-eight": {
+      "sha256": "9ecb789258785fdc79ae89c222689b4669fce16370606751aacf395fd71f2a8c",
+      "text_pixels": {},
+      "native_sha256": "756df4037988ba5f7adf9edc9cf9fa0038b10b7bcfb10475605c1f35f831452a",
+      "page": "LOANS",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-file-eberls-first-note": {
+      "sha256": "bc1065a2cfa5f42bbc599a40e333649ae1ae5e082af495c530444cf691d72267",
+      "text_pixels": {},
+      "native_sha256": "0ae1c7cce8f9adec261f7204a5cdca38ceb31666bae5935ee342fa987959b632",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-quay-job-repayment": {
+      "sha256": "5ae2af762d3005b47282e998b0e8bd8c4d1d587ac9b1eb18c3c6811b05594ba2",
+      "text_pixels": {},
+      "native_sha256": "01443d17a34a7de40c3a1ff55bff410d2ead3028247560bcc915e2560dc4c765",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-read-the-quay-job-payment": {
+      "sha256": "10e4802543f1bee2840b9cfc0b096674a6fadce9b6ebe952ca6ec71e1b733ebf",
+      "text_pixels": {},
+      "native_sha256": "c31262c5407271969f3e21dc29f8f7bd76f04e0a40a9266ad90bc45356480e52",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-reach-a-renewal-without-output": {
+      "sha256": "fcd9a90b39afa471615363f4528e3901623ed0db609029a09468d6ba85ff03d1",
+      "text_pixels": {},
+      "native_sha256": "b066db35f1ef5fdfe5723819011a5d4588acc84bd823c4ebc3ee4daf69e520f5",
+      "page": "NOTEBOOK",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-renewal-loss-repayment": {
+      "sha256": "ef56d6fd22c4bf3dda4cd740e0238c10e44de1877dda500d5dd900f2cadc25ba",
+      "text_pixels": {},
+      "native_sha256": "dae7b71dd86eaa11060b14e46ff469a90d3939c4026844d421a0e70816e3294c",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-read-the-renewal-loss": {
+      "sha256": "aba1455298429389ab668928518d17bd20aa01d7c9486534d7fec4a14665c137",
+      "text_pixels": {},
+      "native_sha256": "8db03ad38ba5647a1bd091e931b33ab286e7796ed5566db2d7b68cd11edb21f2",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-shift-after-the-renewal": {
+      "sha256": "b5bfbe46de1a914717ed838c511b5de2535c8c70c500cf596602455c5ab29080",
+      "text_pixels": {},
+      "native_sha256": "14941a726e8789db8bc5aa6344aa0cd2dad2655a7b68268596436f3cc36b810d",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "work-and-repeat-loss-leave-the-repeat-payment-behind": {
+      "sha256": "470a42f3271b8e5dfb154d74b5b352403f1754e553522b90b044c22d29426309",
+      "text_pixels": {},
+      "native_sha256": "74a02be486e62a290ebd51f38be922b95c17cf1431ad576dfbdd138b32258292",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-tape-1-opening": {
+      "sha256": "19a3c132f719f79d0a31d39183962fadb9a794d03e52b4edf41dc8397a5cefdc",
+      "text_pixels": {
+        "Resume the House": [
+          24,
+          112
+        ],
+        "Last entry   Shift 22": [
+          5,
+          64
+        ]
+      }
+    },
+    "four-family-wait-open-practice-eight": {
+      "sha256": "9ecb789258785fdc79ae89c222689b4669fce16370606751aacf395fd71f2a8c",
+      "text_pixels": {},
+      "native_sha256": "756df4037988ba5f7adf9edc9cf9fa0038b10b7bcfb10475605c1f35f831452a",
+      "page": "LOANS",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-file-the-four-family-notes": {
+      "sha256": "53323dc1ece0403ac03804b3809d8618029d91f70423aa73bc0f7d983d79e481",
+      "text_pixels": {},
+      "native_sha256": "760edd6740f6b8c043bcbaa80e61e363c002e59f5383aeb69222a01a9f817d91",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-four-family-repayments": {
+      "sha256": "ecb91607b81fa878e78bfb7213519f5f12562fd0b25c6852fbe27824d253f67d",
+      "text_pixels": {},
+      "native_sha256": "331b13634a9e9f3c3a4db32a3d5ced32cc6ce2834013208aec7b853050094eef",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-receive-all-four-payments": {
+      "sha256": "b957036e2f0528e4304cd3b0b386c6250aea55d9a55f619fd147efd0f9e479cf",
+      "text_pixels": {},
+      "native_sha256": "319c11630cdbb85467f6128bed29b77c65a7f0e97df301e81feff8b1769cb372",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-four-family-repayments-restored": {
+      "sha256": "ecb91607b81fa878e78bfb7213519f5f12562fd0b25c6852fbe27824d253f67d",
+      "text_pixels": {},
+      "native_sha256": "331b13634a9e9f3c3a4db32a3d5ced32cc6ce2834013208aec7b853050094eef",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-restore-the-four-payment-report": {
+      "sha256": "b957036e2f0528e4304cd3b0b386c6250aea55d9a55f619fd147efd0f9e479cf",
+      "text_pixels": {},
+      "native_sha256": "319c11630cdbb85467f6128bed29b77c65a7f0e97df301e81feff8b1769cb372",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-shift-after-four-payments": {
+      "sha256": "6c2d4b78dbe10ed25fe551d20cdc9069f957f3937d707ba1d937e67f1d67f151",
+      "text_pixels": {},
+      "native_sha256": "ed6531a0edfdc8e26dbd99a790d46fe0a12ad4e04c82f88627ac5968730d7081",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    },
+    "four-family-wait-run-after-four-payments": {
+      "sha256": "3723f98c6d5537f8b18048b738fc0c43148f89f58d8816026b39854d45b80b65",
+      "text_pixels": {},
+      "native_sha256": "966ac1cfc07a6816b9aece98e472fce3b4a2e0a9cf7f76114f01bff148034f4a",
+      "page": "SHIFT",
+      "comparison": "pixel-exact"
+    }
+  },
+  "replays": {
+    "safer-mining": {
+      "controller_events": 52,
+      "decision_screens": 11,
+      "milestones": 0,
+      "checkpoint_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+      "passed": true
+    },
+    "simultaneous-wait": {
+      "passed": true,
+      "controller_events": 50,
+      "milestones": 5,
+      "decision_screens": 2,
+      "boots": [
+        {
+          "number": 1,
+          "source": "archive",
+          "journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+          "native_journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1"
+        }
+      ]
+    },
+    "staggered-wait": {
+      "passed": true,
+      "controller_events": 54,
+      "milestones": 4,
+      "decision_screens": 2,
+      "boots": [
+        {
+          "number": 1,
+          "source": "archive",
+          "journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+          "native_journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1"
+        }
+      ]
+    },
+    "work-and-repeat-loss": {
+      "passed": true,
+      "controller_events": 69,
+      "milestones": 6,
+      "decision_screens": 3,
+      "boots": [
+        {
+          "number": 1,
+          "source": "archive",
+          "journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+          "native_journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1"
+        }
+      ]
+    },
+    "four-family-wait": {
+      "passed": true,
+      "controller_events": 70,
+      "milestones": 5,
+      "decision_screens": 3,
+      "boots": [
+        {
+          "number": 1,
+          "source": "archive",
+          "journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+          "native_journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1"
+        }
+      ]
+    }
+  },
+  "lcd_mismatches": [],
+  "external_requests": [],
+  "page_errors": [],
+  "console_errors": [],
+  "chromium": "151.0.7922.34",
+  "pixel_exact": 41
+}

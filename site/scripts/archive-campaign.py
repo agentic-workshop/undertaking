@@ -5,13 +5,13 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from campaign_release import RELEASE, ROM_SHA256
+from campaign_release import ROM_SHA256, campaign_assets
 
 SITE = Path(__file__).resolve().parents[1]
 
 
 def bundle(dest):
-    kit = json.loads((SITE.parent/RELEASE/"checks/kit.json").read_bytes())
+    pages = campaign_assets(SITE.parent)
     root = SITE/"dist"
     data = {}
     for path in sorted(root.rglob("*")):
@@ -22,12 +22,12 @@ def bundle(dest):
             raise ValueError(f"Unexpected file or runtime data in the build: {name}")
         if path.is_file():
             data[name.as_posix()] = path.read_bytes()
-    if json.loads(data[".openai/hosting.json"]) != {"d1": None, "r2": None}:
+    if json.loads(data[".openai/hosting.json"]) != json.loads((SITE / ".openai/hosting.json").read_bytes()):
         raise ValueError("Storage configuration changed")
     if "server/wrangler.json" not in data or "server/index.js" not in data:
         raise ValueError("Missing Sites worker")
     player = sha256(data["client/play.html"]).hexdigest()
-    if kit["files"]["undertaking.gbc"] != ROM_SHA256 or kit["files"]["Undertaking.html"] != player:
+    if not all(data["client/" + key] == value for key, value in pages.items()):
         raise ValueError("Run npm run build:campaign with the current cartridge")
     dest.mkdir(parents=True, exist_ok=True)
     target = dest / f"Undertaking-Sites-{ROM_SHA256[:8]}.zip"

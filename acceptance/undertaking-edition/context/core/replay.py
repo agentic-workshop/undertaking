@@ -8,6 +8,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
+from runpy import run_path
 
 import sys
 import traceback
@@ -31,6 +32,7 @@ PIT_BOOK = "HELP"
 PIT = "PIT"
 CREDIT = "CREDIT"
 OPENING_STORY = opening.OpeningStory
+STAMP_PIXELS = run_path(str(ROOT / "acceptance/undertaking-edition/title/replay.py"))["stamp_pixels"]
 # MenuCanvas stores six 20-byte tab labels after the two 40-byte title buffers.
 VIEW_TABS = 4 * 18 + 3 * 12 + 2 * 40
 
@@ -564,6 +566,13 @@ def city(game):
 
 
 def forecast(game):
+    title = game.p.screen.image.convert("RGB")
+    bounds, stamp = STAMP_PIXELS("Build 001")
+    legacy = title.crop(bounds).tobytes() == stamp.tobytes()
+    if not legacy:
+        bounds, stamp = STAMP_PIXELS("Build 002")
+        assert title.crop(bounds).tobytes() == stamp.tobytes(), "Expected Build 001 or 002 on the title screen"
+
     game.boot("MINE")
     before = game.freeze()
     game.desk()
@@ -572,7 +581,8 @@ def forecast(game):
     game.tab(1)
     game.highlight("PG_RISK", 0)
     steward = state(game)
-    assert 'Compare risks and cover' in steward["listed"][steward["cursor"]][1], steward
+    forecast_label = "Compare risks and cover" if legacy else "Forecast and patrols"
+    assert steward["listed"][steward["cursor"]][1] == forecast_label, steward
     game.capture("steward-compare-risks")
     game.key("a", "HOURS_REVIEW")
     assert game.u("ref") == 18, game.dump()
@@ -583,23 +593,37 @@ def forecast(game):
     bits[3] |= 2
     assert changed["tip_bits"] == bits and changed["tip_bits"] != before["tip_bits"], changed
     assert {key for key in before if before[key] != changed[key]} == {"campaign", "tip_bits"}, (before, changed)
-    game.highlight("PG_REPORT", 0)
-    selected_forecast = state(game)
-    assert selected_forecast["listed"][selected_forecast["cursor"]][1] == "Dated statement", game.dump()
-    game.capture("forecast-dated-statement-selected")
-    game.key("a", "REPORT")
+    if legacy:
+        game.highlight("PG_REPORT", 0)
+        selected_forecast = state(game)
+        assert selected_forecast["listed"][selected_forecast["cursor"]][1] == "Dated statement", game.dump()
+        game.capture("forecast-dated-statement-selected")
+        game.key("a", "REPORT")
+    else:
+        assert game.find("PG_REPORT", 0) is None, game.dump()
+        game.capture("forecast-without-repeated-statement")
+        game.back("REPORT")
+        assert state(game) == steward, (steward, state(game))
+        game.capture("forecast-back-to-steward")
+        game.tab(0)
     assert (game.u("ref"), game.u("tab"), game.u("leaf")) == (0, 0, 0), game.dump()
     assert "Nine Bells" in game.lines() and "[i] Filed shift 2" in game.lines(), game.dump()
     game.capture("dated-statement-accounts")
     game.highlight("OP_READ")
+    accounts = state(game)
     game.key("a", "REPORT")
     assert any("Filed shift 2" in line for line in game.lines()), game.dump()
     game.capture("dated-statement-read")
     game.back("REPORT")
-    game.back("RISK")
-    assert state(game) == selected_forecast, (selected_forecast, state(game))
-    game.capture("forecast-restored")
-    game.back("REPORT")
+    if legacy:
+        game.back("RISK")
+        assert state(game) == selected_forecast, (selected_forecast, state(game))
+        game.capture("forecast-restored")
+        game.back("REPORT")
+    else:
+        assert state(game) == accounts, (accounts, state(game))
+        game.tab(1)
+        game.highlight("PG_RISK", 0)
     assert state(game) == steward, (steward, state(game))
     game.capture("steward-restored")
     game.unchanged(changed)
@@ -619,7 +643,8 @@ def forecast(game):
     assert state(game) == steward, (steward, state(game))
     game.unchanged(changed)
     game.outcomes["dated-statement"] = {"holding": "Nine Bells", "ref": 0, "filed_shift": 2,
-                                        "return_selection": ["Dated statement", "Compare risks and cover"],
+                                        "return_selection": (["Dated statement", forecast_label]
+                                                             if legacy else [forecast_label]),
                                         "automatic_tip": {"lesson": 18, "occurrences": 1}}
 
 

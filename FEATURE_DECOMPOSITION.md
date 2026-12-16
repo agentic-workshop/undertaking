@@ -1,5 +1,29 @@
 # Project Ono Sendai feature decomposition
 
+## Build 002 • Steward orders and menu routes
+
+Release `undertaking-002@r4` depends on the shipped Build 001. The [test record](acceptance/undertaking-stewards/README.md) separates Build 001 observations, Build 002 behaviour and design coverage. Review baseline work and controller paths before changing a route. Recheck every affected family after integration.
+
+| Packet | Work | Requires ONO |
+| --- | --- | --- |
+| [ONO-317](FEATURES/ONO-317-measure-what-a-steward-actually-builds-on-the-signed-cartridge.md) | Measure what a steward actually builds on the signed cartridge | 296 |
+| [ONO-318](FEATURES/ONO-318-let-a-steward-maintain-and-extend-a-mine-under-one-signed-limit.md) | Let a steward maintain and extend a mine under one signed limit | 317 |
+| [ONO-319](FEATURES/ONO-319-show-the-steward-s-job-destination-cost-and-reason-for-waiting.md) | Show the steward's job, destination, cost, and reason for waiting | 317 |
+| [ONO-320](FEATURES/ONO-320-compare-work-orders-across-mines-seeds-and-funding-conditions.md) | Compare work orders across mines, seeds and funding conditions | 318, 319 |
+| [ONO-321](FEATURES/ONO-321-record-labelled-menu-transitions-from-the-cartridge.md) | Record labelled menu transitions from the cartridge | 307 |
+| [ONO-322](FEATURES/ONO-322-check-the-menu-transition-system-for-detours-and-unsafe-paths.md) | Check the menu transition system for detours and unsafe paths | 307 |
+| [ONO-323](FEATURES/ONO-323-draw-a-searchable-controller-map-with-reproducible-paths.md) | Draw a searchable controller map with reproducible paths | 322 |
+| [ONO-324](FEATURES/ONO-324-put-patrol-hire-in-reach-and-explain-permanent-choices.md) | Put patrol hire in reach and explain permanent choices | 307 |
+| [ONO-325](FEATURES/ONO-325-remove-duplicate-destinations-and-circular-action-paths.md) | Remove duplicate destinations and circular action paths | 322 |
+| [ONO-326](FEATURES/ONO-326-play-the-revised-flows-from-a-new-player-s-perspective.md) | Play the revised flows from a new player's perspective | 319, 324, 325 |
+| [ONO-328](FEATURES/ONO-328-play-complete-controller-journeys-against-named-player-goals.md) | Replay complete player goals from new deeds and archived journals | 317 |
+| [ONO-329](FEATURES/ONO-329-explain-sale-deductions-and-settled-mine-debt.md) | Explain sales, wages and what happens when the opening debt is paid | 317, 328 |
+| [ONO-327](FEATURES/ONO-327-qualify-the-steward-and-navigation-candidate-separately-from-build-001.md) | Qualify the steward and navigation candidate separately from Build 001 | 320, 321, 322, 323, 324, 325, 326, 328, 329 |
+| [ONO-330](FEATURES/ONO-330-separate-safer-mining-from-patrols-and-permanent-works.md) | Separate safer mining from patrols and permanent works | 319, 324, 328 |
+| [ONO-331](FEATURES/ONO-331-identify-automatic-family-payments-in-shift-results.md) | Identify automatic family payments in shift results | 328, 329 |
+| [ONO-332](FEATURES/ONO-332-qualify-and-package-the-final-build-002-controller-journeys.md) | Qualify and package the final Build 002 controller journeys | 327, 330, 331 |
+| [ONO-333](FEATURES/ONO-333-stage-the-verified-build-002-campaign-for-undertaking-sites.md) | Stage the verified Build 002 campaign for Undertaking Sites | 332 |
+
 ## Build 001
 
 The [Build 001 release](acceptance/undertaking-edition/README.md), `undertaking-001@r3`, replaces player layout settings with compositions chosen for each page. The release includes the navigation audit, one Core, contextual map and machine actions, a four-door introduction on the actual city plan, permanent locations for the Well and Central Station, and repeated blind controller tests. It retains the campaign, combat, portraits and journal payload. Qualify the exact release, commit it on the working branch and flash the same bytes on Player 01. The table below the next heading describes the prior release.

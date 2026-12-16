@@ -35,29 +35,28 @@ def staged():
 
 
 def stage_campaign():
-    # Use the reviewed cartridge, never an untracked developer build. The
-    # House player contains the emulator and handles its own battery files.
-    from campaign_release import RELEASE, ROM_SHA256
+    from campaign_release import BUILD, ROM_SHA256, campaign_assets
 
-    release = SITE.parent / RELEASE
-    kit = json.loads((release / "checks/kit.json").read_text())
-    rom = release / "undertaking.gbc"
-    digest = sha256(rom.read_bytes()).hexdigest()
-    if digest != ROM_SHA256 or digest != kit["files"][rom.name]:
-        raise ValueError("Campaign cartridge does not match the reviewed release")
+    pages = campaign_assets(SITE.parent)
     with staged() as player:
         shutil.copyfile(SITE / "campaign.ico", player / "favicon.ico")
-        page = player / "play.html"
-        subprocess.run(
-            ["node", "house/pack.mjs", "--campaign", "--input", rom, "--output", page],
-            cwd=SITE.parent / "mine", check=True,
-        )
-        if sha256(page.read_bytes()).hexdigest() != kit["files"]["Undertaking.html"]:
-            raise ValueError("Campaign player differs from the reviewed offline HTML")
-    print(f"Packaged House campaign {digest}")
+        for name, data in pages.items():
+            target = player / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        # Keep the mine independent of the campaign and of the release pointer.
+        mine = player / "mine-player"
+        mine.mkdir()
+        write_mine(mine, serve.ROM, serve.default_acceptance(serve.ROM))
+    print(f"Packaged House of Hours Build {BUILD} {ROM_SHA256}")
 
 
 def stage_player(rom, evidence):
+    with staged() as player:
+        write_mine(player, rom, evidence)
+
+
+def write_mine(player, rom, evidence):
     replay = evidence / "integration/native-replay.json"
     model = evidence / "model/manifest.json"
     telemetry = serve.telemetry_metadata(rom, replay)
@@ -65,17 +64,15 @@ def stage_player(rom, evidence):
     states = json.loads(model_data)["machines"]["MINE_FSM_MODE"]["states"]
     telemetry["has_field_guide"] = states.get("MINE_MODE_CODEX", {}).get("value") == 5
 
-    with staged() as player:
-        for file in sorted(PREVIEW.iterdir()):
-            if file.is_file() and file.suffix in {".html", ".css", ".js", ".json"}:
-                name = "play.html" if file.name == "index.html" else file.name
-                shutil.copyfile(file, player / name)
-        for directory in ("js", "css"):
-            shutil.copytree(serve.DEFAULT_RUNTIME / directory, player / directory)
-        shutil.copyfile(rom, player / "current.gbc")
-        (player / "telemetry.json").write_text(json.dumps(telemetry) + "\n", encoding="utf-8")
-        (player / "state-model.json").write_bytes(model_data)
-
+    for file in sorted(PREVIEW.iterdir()):
+        if file.is_file() and file.suffix in {".html", ".css", ".js", ".json"}:
+            name = "play.html" if file.name == "index.html" else file.name
+            shutil.copyfile(file, player / name)
+    for directory in ("js", "css"):
+        shutil.copytree(serve.DEFAULT_RUNTIME / directory, player / directory)
+    shutil.copyfile(rom, player / "current.gbc")
+    (player / "telemetry.json").write_text(json.dumps(telemetry) + "\n", encoding="utf-8")
+    (player / "state-model.json").write_bytes(model_data)
     print(f"Packaged Undertaking ROM {telemetry['rom_sha256']}")
 
 

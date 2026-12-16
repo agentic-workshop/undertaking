@@ -224,18 +224,21 @@ static void print_line(uint8_t y,uint8_t map)
     if (style==8u) {
         for (uint8_t i=0;i<U.choices;++i) if (U.row[i]==y) {
             uint8_t left=MC.x[i],top=U.cursor==i;
-            for (uint8_t dx=0;dx<8u;++dx) {
-                uint8_t xx=left+dx,bit=128u>>(xx&7u);
-                uint8_t *p=v.line+(uint16_t)(xx&248u)*2u;
-                for (uint8_t r=0;r<7u;++r,p+=2) {
-                    if (top) { p[1]^=bit; p[0]&=~bit; }
-                    else p[0]&=~bit;
+            /* A one-pixel underline is easy to miss on the handheld.
+             * Give the whole selected word the same brass fill as a
+             * button. The inactive links keep their small gold [i].
+             * Process one tile at a time, including partial edge tiles. */
+            uint8_t end=left+(top ? MC.width[i] : 8u);
+            if (left>=160u || end<=left || end>160u) { U.invalid=y+1u; break; }
+            uint8_t mask=255u>>(left&7u);
+            for (uint8_t xx=left&248u;xx<end;xx+=8u) {
+                if (end-xx<8u) mask&=255u<<(8u-(end-xx));
+                uint8_t *p=v.line+(uint16_t)xx*2u;
+                for (uint8_t r=0;r<8u;++r,p+=2) {
+                    if (top) p[1]^=mask;
+                    p[0]&=~mask;
                 }
-            }
-            if (top) {
-                uint8_t end=left+MC.width[i];
-                for (uint8_t xx=left;xx<end;++xx) ink(xx,7u,2);
-                ink(left,7u,3); ink(end-1u,7u,3);
+                mask=255u;
             }
         }
     }

@@ -1,6 +1,11 @@
 #ifndef HOURS_STANDING_H
 #define HOURS_STANDING_H
 
+/* Temporary statement for a single shift order. The caller owns the
+ * WARDS bytes for the duration of campaign_act. No journal fields. */
+extern uint8_t *hours_note_returns;
+enum { HOURS_CASH_CAPPED=128u };
+
 enum HoursCause {
     HF_CAUSE_NONE, HF_CAUSE_AUDIENCE, HF_CAUSE_AMENDS, HF_CAUSE_RIVAL,
     HF_CAUSE_LEASE, HF_CAUSE_WORKS, HF_CAUSE_GUARD, HF_CAUSE_FREIGHT,

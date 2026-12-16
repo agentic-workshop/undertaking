@@ -141,13 +141,13 @@ static void family_ticket(uint8_t ward)
     gold(6,"House of "); add(6,families[R.dynasty[ward]]);
     row(7,"House cash "); money(7,R.cash);
     row(8,"Lend $26. In 4 shifts get "); money(8,quote); add(8,".");
-    row(9,"You can gain 1 leverage.");
+    row(9,"Automatic repayment.");
     if (banking) { row(10,"Includes "); money(10,banking); add(10," from Banking."); }
     else row(10,!repeat ? "First note at family rates." : quote==22u ?
         "No filed output. Net loss $4." : "Filed output backs the return.");
     house_payment(26u,11u,12u);
     option(13,PG_MANUAL,HI_LOANS,"[i] Family notes and due dates");
-    option(14,PG_MANUAL,HI_LEVERAGE,"[i] Leverage");
+    option(14,PG_MANUAL,HI_LEVERAGE,"[i] Up to 1 leverage");
     if (repeat) option(15,PG_MANUAL,HI_OUTPUT,"[i] Filed output");
     if (banking) option(16,PG_MANUAL,HI_TECH_BASE+HX_BANKING,"[i] Banking patent");
 }
@@ -255,7 +255,7 @@ static void advances(void)
         if (R.where==CITY) option(y,PG_NOTEBOOK,i,family);
         else gold(y,family);
         if (R.maturity[i]) {
-            option(y+1u,PG_MANUAL,HI_LOANS,"[i] Collect "); money(y+1u,R.claim[i]);
+            option(y+1u,PG_MANUAL,HI_LOANS,"[i] Auto payment "); money(y+1u,R.claim[i]);
             add(y+1u," in "); num(y+1u,R.maturity[i]);
             add(y+1u,R.maturity[i]==1u ? " shift" : " shifts");
         }
@@ -297,13 +297,13 @@ static void notebook(uint8_t ward)
     option(6,PG_MANUAL,HI_WARD,"[i] Seat "); add(6,wards[ward]);
     if (R.maturity[ward]) {
         option(8,PG_MANUAL,HI_LOANS,"[i] Filed return "); money(8,R.claim[ward]);
-        option(9,PG_MANUAL,HI_TIME,"[i] Collect in "); num(9,R.maturity[ward]);
+        option(9,PG_MANUAL,HI_TIME,"[i] Auto payment in "); num(9,R.maturity[ward]);
         add(9,R.maturity[ward]==1u ? " shift" : " shifts");
     } else {
         uint8_t quote=campaign_lending_quote(ward);
         review(7,ACT_LEND,ward,quote==22u ? "Review a $4 favour" : "Review family note");
         option(8,PG_MANUAL,HI_LOANS,"[i] Give $26   Due "); money(8,quote);
-        option(9,PG_MANUAL,HI_TIME,"[i] Matures after 4 shifts");
+        option(9,PG_MANUAL,HI_TIME,"[i] Auto payment in 4 shifts");
         option(10,PG_MANUAL,HI_LEVERAGE,"[i] Up to 1 leverage at term");
         if (R.loan_terms&(1u<<ward)) {
             option(11,PG_MANUAL,HI_OUTPUT,quote==22u ? "[i] Filed output missing" : "[i] Backed by filed output");

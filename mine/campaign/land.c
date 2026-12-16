@@ -230,15 +230,16 @@ static void care(void)
     if (U.tab) {
         option(7,PG_MANUAL,HI_GRADE,"[i] Holding grade "); num(7,h->rank);
         add(7,"/3");
-        option(8,PG_MANUAL,HI_PATROL,"[i] Patrol checks left "); num(8,h->patrol);
+        option(8,PG_MANUAL,HI_PATROL,"[i] Patrol terms");
         option(9,PG_MANUAL,HI_CASH,"[i] House cash "); money(9,R.cash);
-        option(10,PG_RISK,id,"Compare risks and cover");
         if (h->rank<3u) {
             review(12,ACT_UPGRADE,id,"Raise grade "); money(12,campaign_cost(id));
         } else hint(12,"At full grade.");
-        if (!h->patrol) review(14,ACT_GUARD,id,"Hire patrol $12");
-        else hint(14,"Patrol on duty.");
-        option(15,PG_SECURITY,id,"Fit permanent works");
+        if (R.travelling || R.where!=(id<DISTRICT ? id : CITY))
+            hint(14,"Visit this holding to hire.");
+        else if (h->patrol) caption(14,"Patrol checks left ",h->patrol);
+        else review(14,ACT_GUARD,id,"Hire patrol $12");
+        option(15,PG_SECURITY,id,"Permanent works and gear");
         option(16,PG_SHEET,SHEET_SITE+id,"Holding sheet");
         return;
     }
@@ -267,7 +268,7 @@ static void care(void)
     num(12,h->officer ? hours_leader_filed(h->officer-1u,id) : 0);
     add(12,"   "); add(12,person(h->officer));
     option(13,PG_POST,id,"Choose a steward");
-    option(14,PG_RISK,id,"Risks and protection");
+    option(14,PG_RISK,id,"Forecast and patrols");
     option(15,PG_SHIFT,0,"Run the works");
     option(16,PG_REPORT,id,"Latest ledger");
 }
@@ -337,12 +338,25 @@ static void note(void)
     const Ledger *l=&R.site[0].known;
     art(I_PAPER,5,"THE FIRST NOTE");
     row(6,site(0)); add(6,"    Shift "); num(6,l->tick);
-    gold(7,loans[house.loan]); add(7,"    Due   ");
+    gold(7,loans[house.loan]);
+#ifdef MINE_HOURS
+    if (house.loan && house.loan!=TITHES) add(7," note");
+#endif
+    add(7,"    Due   ");
     if (house.loan==TITHES) { num(7,l->balance); add(7,l->balance==1 ? " load" : " loads"); }
     else money(7,l->balance);
     row(8,"Taken to date    "); money(8,l->note);
+#ifdef MINE_HOURS
+    /* A distant note must agree with the balance in the delivered report.
+     * The original lender stays on the deed after the final payment. */
+    row(10,!house.loan ? "Paid from the pit till." :
+           !l->balance ? "No more sale deductions." :
+           house.loan==TITHES ? "Well takes whole loads." :
+           house.loan==CLUB_NOTE ? "Club takes 50% per sale." : "Bank takes 25% per sale.");
+#else
     row(10,!house.loan ? "Paid from the pit till." : house.loan==TITHES ? "The first three shipments." :
            house.loan==CLUB_NOTE ? "One half of every sale." : "One quarter of every sale.");
+#endif
     if (house.loan==GROWTH_NOTE) {
         if (l->audit==AUDIT_CALLED) gold(11,"Misuse found. $40 called.");
         else if (l->audit==AUDIT_CLEAR) gold(11,"Inspection passed.");

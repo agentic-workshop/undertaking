@@ -74,3 +74,7 @@ acceptance/undertaking-*/release/*.zip binary
 acceptance/undertaking-*/release/*.gbc binary
 acceptance/undertaking-*/release/*.html -text
 acceptance/undertaking-*/**/*.sav binary
+
+# The map report uses fixed-width rows. Archived players have pinned digests.
+acceptance/undertaking-stewards/baseline/simulation-map-diffs.txt -text whitespace=-blank-at-eol
+site/playtests/*.html -text

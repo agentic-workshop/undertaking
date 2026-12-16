@@ -3,6 +3,8 @@
 #ifdef MINE_HOURS
 #include "hours/standing.h"
 
+uint8_t *hours_note_returns;
+
 static void credit_standing(int8_t delta,uint8_t cause)
 {
     if (R.creditor==1u) hours_repute_for(HF_BANK,delta,cause);
@@ -116,12 +118,21 @@ void campaign_politics(void) MINE_BANKED
     for (uint8_t i=0;i<WARDS;++i) {
         if (R.maturity[i] && !--R.maturity[i]) {
             R.loan_terms|=1u<<i;
-            campaign_gain(R.claim[i]);
+            uint8_t paid=R.claim[i];
+#ifdef MINE_HOURS
+            uint16_t before=R.cash;
+#endif
+            campaign_gain(paid);
+#ifdef MINE_HOURS
+            paid=(uint8_t)(R.cash-before);
+            if (hours_note_returns)
+                hours_note_returns[i]=paid|(paid<R.claim[i] ? HOURS_CASH_CAPPED : 0u);
+#endif
             if (R.leverage<99) ++R.leverage;
 #ifdef MINE_HOURS
             hours_repute_for(i,2,HF_CAUSE_NOTE);
 #endif
-            campaign_record(EV_REPAID,DISTRICT+i,R.claim[i]);
+            campaign_record(EV_REPAID,DISTRICT+i,paid);
             R.claim[i]=0;
         }
     }

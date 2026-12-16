@@ -1,0 +1,402 @@
+{
+  "build": "undertaking-002",
+  "revision": 4,
+  "cartridge": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c",
+  "verdict": "pass",
+  "scope": "Build 002. Cartridge, source rebuild and browser tests. No handheld test.",
+  "suites": 91,
+  "checks": [
+    "actors",
+    "after-civic",
+    "after-house",
+    "after-mine",
+    "after-trade",
+    "arrival",
+    "audio",
+    "away",
+    "beasts-host",
+    "bestiary",
+    "blind",
+    "camera",
+    "case-travel",
+    "cash-host",
+    "clock",
+    "combined",
+    "copy",
+    "core",
+    "crew",
+    "cross",
+    "detours",
+    "diagrams",
+    "discipline",
+    "early",
+    "economy",
+    "encounter",
+    "field",
+    "field-path",
+    "film",
+    "first-intrusion",
+    "first-training",
+    "input",
+    "instruction",
+    "itinerary-tests",
+    "journal",
+    "journeys",
+    "keeper",
+    "layout-civic",
+    "layout-court",
+    "layout-growth",
+    "lease",
+    "ledger-tests",
+    "lending",
+    "live",
+    "machine",
+    "meter",
+    "model-tests",
+    "natural",
+    "observe-civic",
+    "observe-early",
+    "observe-staff",
+    "opening",
+    "pacing",
+    "pair-1x",
+    "pair-3x",
+    "palette",
+    "paths",
+    "patrol",
+    "pictures",
+    "places",
+    "planner",
+    "plant",
+    "player",
+    "poses",
+    "practice",
+    "quay",
+    "rail-links",
+    "raster",
+    "reader",
+    "repairs",
+    "repayments",
+    "response",
+    "response-host",
+    "second-mine",
+    "shift-1x",
+    "shift-3x",
+    "sign",
+    "speech",
+    "station",
+    "stations",
+    "status",
+    "story",
+    "sweep-civic",
+    "sweep-early",
+    "sweep-staff",
+    "tech",
+    "title",
+    "warnings",
+    "well-map",
+    "witness",
+    "zoom-host"
+  ],
+  "navigation": {
+    "early": {
+      "states": 2491,
+      "edges": 5377,
+      "forms": 363,
+      "faults": 0
+    },
+    "civic": {
+      "states": 2938,
+      "edges": 6552,
+      "forms": 441,
+      "faults": 0
+    },
+    "staff": {
+      "states": 2734,
+      "edges": 6023,
+      "forms": 410,
+      "faults": 0
+    }
+  },
+  "totals": {
+    "states": 8163,
+    "edges": 17952,
+    "forms": 1214,
+    "faults": 0
+  },
+  "reader": {
+    "term_records": 228,
+    "term_panels": 333,
+    "links": 3333,
+    "linkless_panels": 12,
+    "book_records": 116,
+    "book_panels": 263,
+    "revealed_records": 5,
+    "revealed_panels": 9,
+    "lesson_records": 40,
+    "lesson_panels": 76,
+    "maximum_laid_out_width": 146,
+    "public_index": 204,
+    "generated_panels": 681
+  },
+  "timing": {
+    "scenarios": 35,
+    "steady_or_moving": 28,
+    "max_tick_frames": 24,
+    "max_directional_frames": 6,
+    "peak_oam": 34,
+    "peak_per_line": 10,
+    "matched_camera_ticks": 124
+  },
+  "lcd_pairs": 22,
+  "cards": 28,
+  "actor_scenes": 76,
+  "live_advances": 14,
+  "staged_encounters": 17,
+  "trial_ticks_from_contact_setup": {
+    "quiet-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 0,
+      "ore": 12,
+      "wages": 16
+    },
+    "vacant-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 12,
+      "ore": 0,
+      "wages": 16
+    },
+    "tower-1x": {
+      "died_at": 28,
+      "blocked_ticks": 0,
+      "drill_damage": 4,
+      "ore": 0,
+      "wages": 16
+    },
+    "rank-0-1x": {
+      "died_at": 63,
+      "blocked_ticks": 65,
+      "drill_damage": 10,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-5-1x": {
+      "died_at": 38,
+      "blocked_ticks": 40,
+      "drill_damage": 6,
+      "ore": 6,
+      "wages": 16
+    },
+    "busy-1x": {
+      "died_at": 23,
+      "blocked_ticks": 58,
+      "drill_damage": 4,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-1-1x": {
+      "died_at": 58,
+      "blocked_ticks": 60,
+      "drill_damage": 10,
+      "ore": 4,
+      "wages": 16
+    },
+    "rank-2-1x": {
+      "died_at": 53,
+      "blocked_ticks": 55,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "rank-3-1x": {
+      "died_at": 48,
+      "blocked_ticks": 50,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "rank-4-1x": {
+      "died_at": 43,
+      "blocked_ticks": 45,
+      "drill_damage": 8,
+      "ore": 6,
+      "wages": 16
+    },
+    "unpaid-1x": {
+      "died_at": null,
+      "blocked_ticks": 0,
+      "drill_damage": 12,
+      "ore": 0,
+      "wages": 0
+    }
+  },
+  "away_cases": 29,
+  "practice_06_hits": [
+    {
+      "frame": 295,
+      "game_frame": 1066,
+      "tick": 459,
+      "first_apu_sample": 237076,
+      "fungus_hp": 5
+    },
+    {
+      "frame": 511,
+      "game_frame": 1282,
+      "tick": 471,
+      "first_apu_sample": 410665,
+      "fungus_hp": 4
+    },
+    {
+      "frame": 728,
+      "game_frame": 1499,
+      "tick": 483,
+      "first_apu_sample": 585057,
+      "fungus_hp": 3
+    },
+    {
+      "frame": 942,
+      "game_frame": 1713,
+      "tick": 495,
+      "first_apu_sample": 757038,
+      "fungus_hp": 2
+    },
+    {
+      "frame": 1152,
+      "game_frame": 1923,
+      "tick": 507,
+      "first_apu_sample": 925804,
+      "fungus_hp": 1
+    },
+    {
+      "frame": 1361,
+      "game_frame": 2132,
+      "tick": 519,
+      "first_apu_sample": 1093767,
+      "fungus_hp": 0
+    }
+  ],
+  "practice_06_frames": 1858,
+  "player_screens": 24,
+  "practice_saves": 8,
+  "guide_pages": 37,
+  "guide_lcd_images": 98,
+  "source_inputs": 380,
+  "compiler_warnings": [
+    "campaign/hours/ascent.c:150: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/land.c:34: warning 126: unreachable code",
+    "campaign/menu/icons.h:38: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:149: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:72: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "campaign/waybill.c:75: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "src/settlement.c:114: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "src/ui.c:723: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG",
+    "src/zoom_controls.c:58: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG"
+  ],
+  "flows": {
+    "objectives": 19,
+    "boots": 23,
+    "starts": 13,
+    "repayment_routes": 4,
+    "repayment_checks": 884,
+    "extra_browser_lcds": 41,
+    "extra_browser_inputs": 295,
+    "independent_routes": 7,
+    "independent_checks": 232,
+    "milestones": 123,
+    "decisions": 54,
+    "checks": 2001,
+    "inputs": 1140,
+    "browser_pixel_comparisons": {
+      "pixel-exact": 174,
+      "static-field-pixels": 3
+    },
+    "observed_states": 32240,
+    "coverage": {
+      "declared-boundary": 3,
+      "destination-observed": 21,
+      "expanded": 89
+    },
+    "boundaries": [
+      "FIELD_PAUSE",
+      "NONE",
+      "PRIMER"
+    ],
+    "contracts": {
+      "evaluated_edges": 59776,
+      "exact_destination_checks": 21530,
+      "return_probes_matched": 12188,
+      "return_probes_reused": 42
+    },
+    "findings": [
+      {
+        "code": "forward-cycle",
+        "status": "observed",
+        "severity": "info",
+        "count": 5
+      },
+      {
+        "code": "forward-cycle",
+        "status": "projected",
+        "severity": "info",
+        "count": 5
+      },
+      {
+        "code": "forward-cycle",
+        "status": "projected",
+        "severity": "warning",
+        "count": 6
+      }
+    ],
+    "signed_errors": [
+      {
+        "code": "ambiguous-choice-label",
+        "status": "observed",
+        "severity": "error",
+        "count": 12
+      },
+      {
+        "code": "duplicate-choice",
+        "status": "observed",
+        "severity": "error",
+        "count": 20
+      },
+      {
+        "code": "forward-cycle",
+        "status": "observed",
+        "severity": "error",
+        "count": 1
+      },
+      {
+        "code": "risk-upkeep-loop",
+        "status": "observed",
+        "severity": "error",
+        "count": 4
+      }
+    ],
+    "replayed_directions": 12,
+    "arrival_tabs": 18
+  },
+  "trials": {
+    "cases": 405,
+    "simulated_shifts": 36450,
+    "native": {
+      "routes": 30,
+      "shifts": 1630,
+      "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c"
+    },
+    "extended": {
+      "routes": 1,
+      "shifts": 130,
+      "rom_sha256": "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c"
+    },
+    "baseline": {
+      "routes": 16,
+      "shifts": 910,
+      "rom_sha256": "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c"
+    }
+  },
+  "fixed_ram_free": 4,
+  "incremental_rebuilds": 6
+}

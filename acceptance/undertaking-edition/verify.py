@@ -85,6 +85,10 @@ def jobs(out, chromium=None):
             ("case-travel", "well/travel"), ("rail-links", "station/links"),
             ("core", "context/core"), ("copy", "copy")]:
         add(label, f"{path}/replay.py")
+    if "_hours_plan_receipt" in (out / "undertaking.noi").read_text():
+        # Build 002 offers a patrol directly on the forecast. The signed
+        # Build 001 comparison still exercises the former service detour.
+        add("patrol", "../undertaking-stewards/navigation/patrol/replay.py")
     for label, path in [("well-map", "well/map"), ("clock", "clock")]:
         add(label, f"{path}/replay.py", "report.json", "--baseline", POWER / "release/undertaking.gbc")
     tasks["palette"] = (py + [HERE / "style/field/replay.py", "--rom", rom,
@@ -182,7 +186,7 @@ def stage(out):
     return link
 
 
-def main():
+def main(argv=None, *, job_factory=jobs, inspect=inspect_report):
     if not __debug__:
         raise SystemExit("Enable assertions to run the cartridge checks.")
     parser = ArgumentParser(description=__doc__)
@@ -192,12 +196,12 @@ def main():
     parser.add_argument("--only", nargs="+", help="Run a subset of named checks")
     parser.add_argument("--except-for", nargs="+", default=[], help="Run named checks separately")
     parser.add_argument("--collect", action="store_true", help="Verify existing reports and run host checks")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     out = args.out.resolve()
     if out == BUILD or BUILD in out.parents:
         parser.error("Keep the verification folder outside the game build.")
     link = stage(out)
-    checks = jobs(out, args.chromium)
+    checks = job_factory(out, args.chromium)
     unknown = (set(args.only or []) | set(args.except_for)) - checks.keys()
     if unknown:
         parser.error("Unknown checks " + ", ".join(sorted(unknown)))
@@ -219,7 +223,7 @@ def main():
                                          stderr=subprocess.STDOUT)
             if process.returncode:
                 raise ValueError(logfile.read_text()[-760:])
-        return {str(p.relative_to(out)): inspect_report(key, p, link["rom_sha256"])
+        return {str(p.relative_to(out)): inspect(key, p, link["rom_sha256"])
                 for p in reports} if reports else {str(logfile.relative_to(out)): digest(logfile)}
 
     results = {}

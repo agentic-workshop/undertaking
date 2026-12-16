@@ -24,21 +24,27 @@ static void difference(uint8_t y,uint8_t before,uint8_t after)
     num(y,after);
 }
 
+static void next_check(uint8_t y,const Holding *h)
+{
+    if (h->fault) hint(y,"Check after service resumes.");
+    else {
+        caption(y,"Next check in ",h->timer ? h->timer : 1u);
+        add(y,h->timer>1u ? " office shifts" : " office shift");
+    }
+}
+
 static void opening(uint8_t id,const HoursCover *cover,const uint8_t *chances)
 {
     const Holding *h=&R.site[id];
     char word[11];
-    if (!onsite(id)) hint(2,"Remote patrol use can vary.");
-    else if (h->fault) hint(2,"Check after service resumes.");
-    else {
-        caption(2,"Next check in ",h->timer ? h->timer : 1u);
-        add(2,h->timer>1u ? " office shifts" : " office shift");
+    if (cover->filed) {
+        hint(2,"Remote odds omit patrols.");
+        hint(3,"Visit this holding to hire.");
+    } else {
+        if (cover->patrol) caption(2,"Patrol checks left ",cover->patrol);
+        else next_check(2,h);
+        row(3,"Quiet "); ratio(3,hours_quiet(chances));
     }
-    if (onsite(id)) {
-        caption(3,"Patrols left ",cover->patrol);
-        add(3,"   Quiet "); ratio(3,hours_quiet(chances));
-    }
-    else hint(3,"Odds per check before repairs");
 
     for (uint8_t hazard=0;hazard<HZ_COUNT;++hazard) {
         uint8_t y=4u+2u*hazard;
@@ -52,8 +58,9 @@ static void opening(uint8_t id,const HoursCover *cover,const uint8_t *chances)
     }
     option(12,PG_MANUAL,HI_BILL,"[i] How repairs are priced");
     option(13,PG_MANUAL,HI_HAZARD,"[i] How service checks work");
-    option(14,PG_SECURITY,id,"Fit works or equipment");
-    option(16,PG_REPORT,id,"Dated statement");
+    if (cover->patrol) next_check(14,h);
+    else if (!cover->filed) review(14,ACT_GUARD,id,"Hire patrol $12");
+    option(16,PG_SECURITY,id,"Permanent works and gear");
     hours_hazard_name(id,1,word);
     if (*word) {
         row(15,"Filed   ");
@@ -71,8 +78,12 @@ static void comparison(uint8_t id,uint8_t hazard,HoursCover cover,const uint8_t 
     uint8_t bit=1u<<hazard;
     char band[11];
 
-    gold(2,names[hazard]);
-    option(3,PG_MANUAL,HI_DARK+hazard,"[i] Base chances in 64   ");
+    if (cover.filed) hint(2,"Visit this holding to hire.");
+    else if (patrol) caption(2,"Patrol checks left ",patrol);
+    else gold(2,names[hazard]);
+    option(3,PG_MANUAL,HI_DARK+hazard,"[i] ");
+    if (cover.filed || patrol) { add(3,names[hazard]); add(3,"  "); }
+    add(3,"Base odds /64   ");
     num(3,hours_pressure(id,hazard));
     if (id<PITS && hazard==HZ_WILDS) {
         /* The local list already has twelve choices. The shared reader
@@ -100,12 +111,14 @@ static void comparison(uint8_t id,uint8_t hazard,HoursCover cover,const uint8_t 
     difference(8,patrol ? odds[hazard] : current[hazard],patrol ? current[hazard] : odds[hazard]);
     cover.patrol=patrol;
 
-    if (works&(1u<<opposing[hazard]))
-        option(9,PG_MANUAL,HI_SECURITY,"[i] Conflicting works");
+    if (works&(1u<<opposing[hazard])) {
+        option(9,PG_MANUAL,HI_PROTECTION,"[i] Work chosen for ");
+        add(9,names[opposing[hazard]]);
+    }
     else {
         cover.works=works^bit;
         hours_forecast(id,&cover,odds);
-        option(9,PG_MANUAL,HI_SECURITY,"[i] Lasting work   ");
+        option(9,PG_MANUAL,HI_PROTECTION,"[i] Permanent work   ");
         difference(9,works&bit ? odds[hazard] : current[hazard],works&bit ? current[hazard] : odds[hazard]);
     }
     cover.works=works;
@@ -123,10 +136,9 @@ static void comparison(uint8_t id,uint8_t hazard,HoursCover cover,const uint8_t 
         difference(11,current[hazard],odds[hazard]);
     } else option(11,PG_MANUAL,HI_GRADE,"[i] Highest grade");
 
-    if (onsite(id)) option(12,PG_UPKEEP,id,"Service and patrols");
-    else hint(12,"Patrol orders need a visit.");
+    if (!cover.filed && !patrol) review(12,ACT_GUARD,id,"Hire patrol $12");
     option(13,PG_POST,id,"Choose a steward");
-    option(14,PG_SECURITY,id,"See fit and conflict");
+    option(14,PG_SECURITY,id,"Permanent works and gear");
     option(15,PG_MANUAL,HI_AUTHORITY,"[i] Repair authority   ");
     num(15,steward ? hours_leader_filed(steward-1u,id) : 0);
     option(16,PG_MANUAL,HI_REPAIR,"[i] Pay for repairs");
@@ -203,7 +215,7 @@ static uint8_t cover_quote(uint8_t id,uint8_t patrol)
     } else hint(11,"Remote patrol use can vary.");
     if (patrol) hint(12,"Covers quiet checks too.");
     if (result==BAD_SITE) gold(13,"Visit to place the order.");
-    else if (result==ALREADY) gold(13,"Patrols already in service.");
+    else if (result==ALREADY) caption(13,"Patrol checks left ",R.site[id].patrol);
     else if (result==FULL) gold(13,"Highest grade already held.");
     else if (result==SHORT_CASH) gold(13,"Insufficient House cash.");
     return result;

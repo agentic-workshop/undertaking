@@ -60,6 +60,8 @@ class FamilyRun(Game):
     def check_review(self, cash):
         assert (self.u("code"), self.u("arg"), self.u("tab")) == (LEND, WARD, 0), self.dump()
         self.text("House of Eberl", f"House cash ${cash}", f"Lend ${ADVANCE}. In 4 shifts get ${RETURN}.")
+        if self.automatic:
+            self.text("Automatic repayment.")
         if cash < ADVANCE:
             self.text(f"House needs ${ADVANCE - cash} more.", "Find work $9 a shift")
             assert self.selected_op() == FIND_WORK and SIGN not in self.options(), self.dump()
@@ -153,7 +155,10 @@ def cancel_funded(game, case, before, linked_terms):
                      if "Family notes and due dates" in label), None)
         assert link and link[0] == E["PG_MANUAL"], game.dump()
         game.pick(*link, target="MANUAL")
-        game.text("A loan to a family costs $26")
+        if game.automatic:
+            game.text("You lend a family $26.", "House cash automatically.")
+        else:
+            game.text("A loan to a family costs $26")
         game.back("CONFIRM")
         game.terms()
         assert game.selected_op() == link and game.account() == before, game.dump()
@@ -176,10 +181,11 @@ def sign(game, case, before):
         "maturity": [4, *before["maturity"][1:]],
     }
     assert game.account() == expected, (expected, game.account())
-    game.text(f"House ${expected['cash']}", "You hold the note.", "Collect in 4 shifts.", "Paid $26")
+    game.text(f"House ${expected['cash']}", "Eberl owes $37" if game.automatic else "You hold the note.",
+              game.countdown + ".", "Paid $26")
     game.evidence(case, "signed")
     game.back("NOTEBOOK")
-    game.text("Filed return $37", "Collect in 4 shifts")
+    game.text("Filed return $37", game.countdown)
     assert game.find(*REVIEW) is None and game.account() == expected, game.dump()
 
 
@@ -195,7 +201,7 @@ def run_shifts(game, count):
 def collect(game, case):
     signed = game.account()
     game.pick("OP_READ", target="NOTEBOOK")
-    game.text("Details", "Filed return $37", "Collect in 4 shifts")
+    game.text("Details", "Filed return $37", game.countdown)
     game.evidence(case, "filed-note")
     game.back("NOTEBOOK")
     assert game.account() == signed, game.dump()
@@ -227,6 +233,8 @@ def collect(game, case):
         "house_before_shift": pending["cash"],
         "house_after_shift": paid["cash"],
     }
+    if game.automatic:
+        game.text("Eberl repaid $37 Profit $11", f"House cash change +${receipt_increase - expense_increase}")
     game.evidence(case, "after-collection")
     game.back("NOTEBOOK")
     game.text("Eberl", "Review family note", "Leverage 1")
@@ -261,6 +269,39 @@ def practice_route(game, case):
     collect(game, case)
 
 
+def capped_return(game, case):
+    """Exercise the House limit without changing the ordinary controller fixture."""
+    game.enter_family_book()
+    start = game.account()
+    game.review()
+    sign(game, case, start)
+    game.nav("SHIFT")
+    run_shifts(game, 3)
+    fixture = case["fixture"]
+    game.set_house_cash(fixture["cash_before_shift_26"])
+    before = game.account()
+    assert before["claim"][WARD] == RETURN and before["maturity"][WARD] == 1
+    run_shifts(game, 1)
+    after = game.account()
+    credited = fixture["credited"]
+    balance = "Profit" if credited >= ADVANCE else "Loss"
+    assert after["turn"] == 26 and after["cash"] == 65535 and after["leverage"] == 1, after
+    assert after["claim"][WARD] == after["maturity"][WARD] == 0, after
+    assert [r["value"] for r in game.repayments(26)] == [credited], game.dump()
+    expenses = after["expenses"] - before["expenses"]
+    receipts = after["receipts"] - before["receipts"]
+    assert expenses == 8 and receipts == after["cash"] - before["cash"] + expenses
+    game.text(f"Eberl credit ${credited} {balance} ${abs(credited - ADVANCE)}",
+              "Cash limit $65535 cut payment.", f"House cash change +${receipts - expenses}")
+    game.evidence(case, "cash-limit")
+    game.key("right", "SHIFT")
+    game.key("left", "SHIFT")
+    game.pick("OP_READ", target="SHIFT")
+    game.text(f"Eberl credit ${credited}", "Cash limit $65535 cut payment.")
+    assert game.account() == after, game.dump()
+    game.evidence(case, "cash-limit-details")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, required=True, help="Hours ROM with adjacent .noi symbols")
@@ -287,10 +328,21 @@ def main():
         ("ordinary-cash", {}, lambda game, case: run_case(game, case, None, True)),
         ("practice-maturity", {}, practice_route),
     )
+    if "_hours_note_returns" in symbols.read_text():
+        # Only these synthetic boundary cases set cash just before the final bell.
+        cases += (
+            ("no-room", {"cash_before_shift_26": 65535, "credited": 0}, capped_return),
+            ("partial-loss", {"cash_before_shift_26": 65492, "credited": 3}, capped_return),
+            ("partial-profit", {"cash_before_shift_26": 65465, "credited": 30}, capped_return),
+        )
     for name, fixture, play in cases:
         case = {"fixture": fixture, "screens": {}}
         report["cases"][name] = case
         game = FamilyRun(args.out / name, rom, battery)
+        # Build 002 added payment statements. The cartridge compatibility
+        # header and the journal version are shared with Build 001.
+        game.automatic = "_hours_note_returns" in game.s
+        game.countdown = "Auto payment in 4 shifts" if game.automatic else "Collect in 4 shifts"
         try:
             play(game, case)
             case["verdict"] = "pass"

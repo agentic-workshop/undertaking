@@ -1,0 +1,163 @@
+# Build 002. Reviewed routes for fixed starting journals. Each column is separated by a tab.
+# Milestone    Input limit    Pages    Orders    Buttons    Cash receipts expenses shift quarter place active-mine    Required results
+
+[fund-patrol-after-vault]
+open-mine-forecast	11	TITLE RESUME MINE LESSON UPKEEP RISK	RESTORE	a a down down down a b down down down a	27 38 11 2 0 0 0	-
+price-wage-court	7	RISK SECURITY CONFIRM	-	down down a down down down a	27 38 11 2 0 0 0	-
+compare-pay-chest	3	CONFIRM SECURITY CONFIRM	-	b down a	27 38 11 2 0 0 0	{"Text in current page data":"the Wage court here."}
+build-only-the-vault	2	CONFIRM NEWS SECURITY	SECURE(3)	a b	9 38 29 2 1 0 0	{"Only the Crime improvement is installed":8,"No Wage court purchase after choosing its alternative":null}
+check-patrol-shortfall	3	SECURITY RISK CONFIRM	-	b up a	9 38 29 2 1 0 0	{"The player is $3 short":3,"No forward trip to Service":null,"No signature is possible":null}
+protect-next-payroll	9	CONFIRM RISK UPKEEP MINE WORKS CONFIRM	-	b b b up up up a down a	9 38 29 2 1 0 0	-
+move-the-spare-cash	1	CONFIRM WORKS	WITHDRAW(0)	a	23 52 29 2 2 0 0	-
+recheck-funded-patrol	6	WORKS UPKEEP RISK CONFIRM	-	down down down a a a	23 52 29 2 2 0 0	{"Forecast offers hire directly":1,"Text in current page data":"Wilds 4 to 0"}
+verify-two-checks	2	CONFIRM NEWS RISK	GUARD(0)	a b	11 52 41 2 3 0 0	{"The vault and patrol are both active":[2,8],"No repeat charge while the patrol is on duty":null}
+
+[deed-drum-and-return]
+sign-deed	3	TITLE ORIGIN OPENING	DEED	a select a	0 0 0 0 0 0 0	-
+compare-finance	6	OPENING OPENING_STREET OPENING_LEDGER	-	a a right a a b	0 0 0 0 0 0 0	-
+repair-drum	8	OPENING_LEDGER FIELD FIELD_COMMAND FIELD INTRO MINE	NOTE(1) FIT_DRUM(10,4)	a a a a a a b a	0 0 0 0 0 0 0	-
+ride-into-orra	12	MINE DESK WORLD REGION RIDE TOWN STATION	TRAVEL(17)	select down down down a right up a a a down a	0 0 0 1 0 5 0	-
+return-to-nine-bells	10	STATION DESK WORLD REGION RIDE MINE	TRAVEL(23)	select down down down a left down a a a	48 48 0 2 0 0 0	-
+save-and-cold-resume	6	MINE GUIDE FILE GUIDE MINE REBOOT TITLE RESUME MINE	SAVE RESTORE	start a b b a a	48 48 0 2 0 0 0	{"Restored deed, financing and installed lift":{"loan":1,"due":71,"till":54,"mine_cash":10,"ready":1,"lift_hp":20,"condition":4}}
+
+[logistics-and-rail-fares]
+measure-fares-control	19	TITLE RESUME TOWN STATION TECHNIQUE CONFIRM NEWS TECHNIQUE DESK SHIFT CONFIRM SHIFT CONFIRM SHIFT	RESTORE RESEARCH(8) WAIT(1) WAIT(1)	start a down a right a down a a b select right right a a a down a a	34 248 214 18 2 5 0	{"Control has no rail income at the end of both shifts":[0,0]}
+read-railway	12	TITLE RESUME TOWN STATION MANUAL STATION	RESTORE	start a down a down down down a down a b b	39 231 192 16 1 5 0	-
+inspect-base-price	9	STATION WORLD LINK WORLD STATION	-	up up a left left a b b b	39 231 192 16 1 5 0	-
+sign-logistics-study	12	STATION TECHNIQUE STATION TECHNIQUE CONFIRM NEWS TECHNIQUE STATION	RESEARCH(8)	right down a b up a down a a b b left	25 231 206 16 2 5 0	{"Only Logistics was researched":[1,0]}
+commission-discounted-line	9	STATION WORLD LINK WORLD STATION	CONNECT(14)	down a left left a right left a b	4 233 229 17 2 5 0	{"Discounted commission price":19,"Text in current page data":"Fares $1 per shift"}
+keep-track	7	STATION WORLD LINK WORLD LINK WORLD	-	a left left a a a b	4 233 229 17 2 5 0	{"Default is Keep track":[104,"Keep track"]}
+collect-fares	6	WORLD DESK SHIFT CONFIRM SHIFT	WAIT(1)	select right right a a a	17 250 233 18 2 5 0	{"Passenger fares above the unbuilt control":1}
+
+[six-coats-and-salt]
+find-six-coats	15	TITLE RESUME MINE DESK TOWN OVERVIEW CASES CASE CONFIRM	RESTORE	start a select down down a up a down a down a down down a	39 117 78 7 1 0 0	-
+take-cordas-crossing	16	CONFIRM RIDE CASE LAND DESK TOWN OVERVIEW CASES CASE CONFIRM NEWS CASE	TRAVEL(15) CASE(0)	a a b select down down a a down a down a down a a a	37 117 80 8 2 4 0	-
+find-salt-at-iron	2	CASE RIDE CASE	TRAVEL(25)	a a	63 143 80 10 2 3 0	-
+buy-one-salt	16	CASE CONFIRM GOOD CONFIRM GOOD RIDE TOWN OVERVIEW MARKET GOOD	TRAVEL(17) BUY_GOOD(1,x1)	down a a b a a a a a down a a b a a b	65 155 90 11 3 5 0	{"After the market, exactly one Salt and one testimony":[5,1,1]}
+salt-the-stubs	15	GOOD DESK TOWN WELL CASE RIDE CASE CONFIRM NEWS CASE	TRAVEL(25) CASE(32)	select down down a up a a a down a a down a a b	67 160 93 13 0 3 0	{"Second testimony filed, Salt consumed and current place unchanged":[2,0,3]}
+verify-next-witness	3	CASE RIDE CASE CHAPEL	TRAVEL(30)	a a b	67 160 93 15 0 6 0	-
+
+[red-abbey-patrol]
+inspect-red-abbey-risk	2	TITLE RESUME MINE	RESTORE	a a	49 228 179 13 3 1 1	-
+open-abbey-forecast	12	MINE DESK TITLES REPORT LESSON RISK	-	select down a down a right down down down down a b	49 228 179 13 3 1 1	-
+cancel-abbey-patrol	3	RISK CONFIRM RISK	-	down a b	49 228 179 13 3 1 1	-
+read-abbey-protection	23	RISK MANUAL RISK MANUAL RISK	-	right down down down down a down down down down down a down down down down b down a down down b b	49 228 179 13 3 1 1	-
+cancel-then-hire-patrol	3	RISK CONFIRM NEWS	GUARD(1)	down a a	63 254 191 14 0 1 1	{"Patrol on duty for two checks at Red Abbey":2}
+confirm-patrol-odds	1	NEWS RISK	-	a	63 254 191 14 0 1 1	{"Text in current page data":"Rare 2 in 64","The House cannot pay for the same patrol twice":null}
+
+[steward-builds-while-away]
+resume-two-leases	2	TITLE RESUME MINE	RESTORE	a a	88 226 138 16 2 1 1	-
+recruit-a-hand	9	MINE WORKS CREWS CONFIRM NEWS	CREW(112)	a down down down down down a a a	85 226 141 16 3 1 1	-
+fund-the-boiler	17	NEWS CREWS SUPPLY CONFIRM NEWS SUPPLY CONFIRM NEWS SUPPLY	FUEL(5) PLEDGE(17)	b down down a down down a a b right down down down down a a b	94 247 153 17 1 1 1	{"Standing bid is $4 at Red Abbey only":[4,0]}
+cancel-and-sign-standing-yield	16	SUPPLY CREWS WORKS PLANS CONFIRM PLANS CONFIRM NEWS ORDERS	PLAN(26)	b b up up up up up a right down a b a down a a	94 247 153 17 2 1 1	{"Filed $100 Standing Yield order belongs to Cato":[10,2,100,0]}
+change-lease	11	ORDERS DESK WORLD REGION RIDE MINE	TRAVEL(23)	select down down down a right down down a a a	109 265 156 18 2 0 0	-
+work-while-cato-builds	11	MINE SHIFT CONFIRM SHIFT CONFIRM SHIFT CONFIRM SHIFT	WORK(0) WORK(0) WORK(0)	down a down down a a down a a a a	126 300 174 21 2 0 0	{"A new connected drill finished while the owner worked at Nine Bells":true,"Red Abbey did not exceed the mandate":true}
+cold-resume-then-inspect-rig	18	SHIFT MINE GUIDE FILE GUIDE MINE REBOOT TITLE RESUME MINE DESK WORLD REGION RIDE MINE	SAVE RESTORE TRAVEL(8)	b start a b b a a select down down down a left up up a a a	155 341 186 22 2 1 1	{"New drill is still present when Red Abbey becomes active":true}
+
+[buy-make-and-sell-glass]
+return-to-the-exchange	4	TITLE RESUME TOWN OVERVIEW MARKET	RESTORE	a a a a	32 250 218 20 0 5 1	-
+buy-a-salt-input	8	MARKET GOOD MARKET	BUY_GOOD(1,x1)	down a a b a a b b	22 250 228 20 1 5 1	-
+make-guest-glass	10	MARKET GOOD MILL CONFIRM MILL GOOD	MAKE(0)	down down a down down a down a a b	18 250 232 20 3 5 1	{"One guest batch consumed both inputs and made one Glass":[8,0,4]}
+sell-the-new-glass	4	GOOD	SELL_GOOD(3,x1)	up a a b	33 265 232 21 0 5 1	{"A signed one-unit sale carries the quoted price":[3,14],"Only one lot left the shelf":[8,0,3]}
+
+[retainer-post-and-office]
+find-vacant-stewardship	14	TITLE RESUME MINE LESSON UPKEEP POST CANDIDATES CANDIDATE	RESTORE	a a down down down a b down down a down a down a	49 228 179 13 3 1 1	-
+cancel-and-sign-retainer	10	CANDIDATE CONFIRM CANDIDATE CANDIDATES POST CANDIDATES CANDIDATE CONFIRM NEWS	RECRUIT(13)	down a b b b a a down a a	61 254 193 14 0 1 1	-
+appoint-working-post	15	NEWS WATCH CONFIRM NEWS RISK DESK OFFICERS OFFICER	ASSIGN(18)	a down a a a right down down down down select right a down a	61 254 193 14 1 1 1	-
+appoint-house-works	30	OFFICER OFFICE CONFIRM OFFICE OFFICER OFFICE CONFIRM NEWS DESK MINE UPKEEP RISK	OFFICE(2)	down down a down a b b a down a a select down down down down a down down down a down down down a right down down down down	61 254 193 14 2 1 1	{"The same hire holds both jobs":[2,2],"Works adds one point of Ansel’s repair authority at Red Abbey":5}
+
+[earn-the-red-abbey-lease]
+seek-a-second-lease	14	TITLE RESUME MINE DESK WORLD REGION RIDE LESSON LAND	RESTORE TRAVEL(8)	a a select down down down a left up up a a a b	51 161 110 10 0 1 0	-
+inspect-the-shortfall	8	LAND CONFIRM SHIFT CONFIRM SHIFT CONFIRM LAND	-	a a down down a b b b	51 161 110 10 0 1 0	-
+earn-the-shortfall	7	LAND CONFIRM SHIFT CONFIRM SHIFT LAND	WORK(0)	a a down down a a b	83 193 110 11 0 1 0	{"Paid work does not sign the lease":0}
+buy-the-lease	2	LAND CONFIRM MINE	BUY(1)	a a	30 193 163 11 1 1 1	{"House owns Nine Bells and Red Abbey with $30 left":[1,1,30]}
+
+[deliver-an-eberl-waybill]
+find-the-eberl-invoice	13	TITLE RESUME TOWN DESK TENDERS WAYBILL	RESTORE	a a select right right right down down down down down a a	32 250 218 20 0 5 1	-
+cancel-glass-invoice	4	WAYBILL CONFIRM WAYBILL	-	down down a b	32 250 218 20 0 5 1	-
+collect-the-glass-invoice	3	WAYBILL CONFIRM FREIGHT WAYBILL	INVOICE(0)	a a b	67 285 218 21 0 5 1	{"Exactly one Glass delivered":2,"The agreed freight gross is $34":34,"The paid invoice cannot be signed twice":null}
+
+[seal-mount-orra]
+check-the-summit-cargo	2	TITLE RESUME MOUNT	RESTORE	a a	115 712 597 33 3 7 0	-
+choose-to-seal-the-mountain	2	MOUNT LESSON CLASH	RITE(1)	a b	115 712 597 33 3 7 0	-
+offer-glass	1	CLASH	ADVANCE(0)	a	138 735 597 34 3 7 0	-
+offer-coil	1	CLASH	ADVANCE(0)	a	138 735 597 35 3 7 0	-
+offer-seal	1	CLASH END	ADVANCE(0)	a	138 735 597 35 3 7 0	{"Only the requested offering was consumed":[0,0,0],"Round recorded exactly once":3}
+read-the-last-ledger	2	END SCORE END	-	a b	138 735 597 35 3 7 0	{"Sealed ending recorded at Mount Orra":[1,7,3],"Back preserves the published ending":1}
+
+[file-country-and-range-surveys]
+preview-the-country-road	11	TITLE RESUME TOWN DESK WORLD REGION RIDE REGION	RESTORE	a a select down down down a left a a b	50 277 227 20 2 5 0	-
+visit-and-file-local-country	4	REGION RIDE WILD CONFIRM NEWS	TRAVEL(16) SURVEY(0)	a a a a	51 286 235 22 2 255 0	-
+reach-the-outlying-station	15	NEWS DESK WORLD REGION RIDE RANGE	TRAVEL(145)	select down down down a left left left left left down down a a a	47 286 239 25 2 255 0	-
+file-the-outlying-survey	4	RANGE NEWS SERVICE CONFIRM SERVICE	EXPLORE(145)	a a a b	57 296 239 26 2 255 0	{"Coal Hospice has a report but no purchased charter":[true,false]}
+return-to-saint-orra	16	SERVICE DESK WORLD REGION RIDE TOWN	TRAVEL(17)	select down down down a right right right right right right up up a a a	57 296 239 30 2 5 0	{"The filed reports survive the return trip":[5,true,true]}
+
+[stand-for-lord-provost]
+read-council-conditions	10	TITLE RESUME TOWN OVERVIEW COUNCIL	RESTORE	a a left left up up up up a a	120 699 579 50 0 5 0	-
+inspect-the-vote-record	2	COUNCIL VOTES	-	a right	120 699 579 50 0 5 0	-
+inspect-ward-guard	9	VOTES FACTION VOTES FACTION VOTES FACTION VOTES	-	down a b down a b down a b	120 699 579 50 0 5 0	-
+read-vote-guard	10	VOTES MANUAL VOTES COUNCIL	-	up up up a down a b b left b	120 699 579 50 0 5 0	-
+cancel-election-review	3	COUNCIL CONFIRM COUNCIL	-	down a b	120 699 579 50 0 5 0	-
+stand-for-lord-provost	2	COUNCIL CONFIRM WOKE	STAND(0)	a a	84 699 615 50 1 5 0	{"Election succeeded without spending the Seal or crossing the crisis bell":[1,[3,3,3,0],1,28]}
+confirm-the-council-title	6	WOKE DESK TOWN OVERVIEW COUNCIL	-	select down down a a a	84 699 615 50 1 5 0	-
+
+[relieve-the-live-west-drill]
+find-west-drill	12	TITLE RESUME MINE FIELD	RESTORE	a a down down a down down down down left left left	31 74 43 4 0 0 0	-
+open-the-specific-crew-post	2	FIELD FIELD_COMMAND CREWS	-	a a	31 74 43 4 0 0 0	-
+review-and-cancel-relief	2	CREWS CONFIRM CREWS	-	a b	31 74 43 4 0 0 0	{"Both drill posts remain staffed":[12,0,0]}
+relieve-and-return-to-live-drill	5	CREWS CONFIRM NEWS CREWS FIELD_COMMAND FIELD	CREW(26)	a a b b b	31 74 43 4 1 0 0	{"Only the west drill lost its posted hand":[8,0,0],"Closing context preserves the reticle and updated live crew bits":[[7,8,0],[8,0,0]]}
+
+[nine-bells-first-income]
+sign-the-nine-bells-deed	3	TITLE ORIGIN OPENING	DEED	a select a	0 0 0 0 0 0 0	-
+price-the-repair-note	6	OPENING OPENING_STREET OPENING_LEDGER	-	a a right a a b	0 0 0 0 0 0 0	-
+fit-the-replacement-drum	8	OPENING_LEDGER FIELD FIELD_COMMAND FIELD INTRO MINE	NOTE(1) FIT_DRUM(10,4)	a a a a a a b a	0 0 0 0 0 0 0	-
+sell-the-first-truck	10	MINE FIELD MINE REPORT	-	down down a b down down down down down a	0 0 0 1 0 0 0	{"One truck sells six ore for $30":[6,30],"Bank deduction and change to the founding balance":[7,7],"Live wages paid before checking the till":4,"Mine cash when the books reopen":61}
+check-reported-costs	12	REPORT MANUAL REPORT	-	a down down down down down down down down a b b	0 0 0 1 0 0 0	-
+reconcile-the-banks-share	23	REPORT MINE WORKS NOTE MANUAL NOTE	-	b up up up up up a down down down down down a down a down a down down down down b b	0 0 0 1 0 0 0	-
+keep-cash-for-payroll	9	NOTE WORKS CONFIRM WORKS CONFIRM WORKS	WITHDRAW(0)	b up up a b up up a a	51 51 0 1 1 0 0	-
+sell-the-second-truck	5	WORKS MINE FIELD MINE	-	b down down a b	51 51 0 2 1 0 0	-
+fund-the-payoff	9	MINE WORKS CONFIRM WORKS NOTE	WITHDRAW(0)	a down a a down down down down a	74 74 0 2 2 0 0	-
+clear-the-founding-debt	4	NOTE CONFIRM NOTE CONFIRM NOTE	RETIRE(0)	a b a a	12 74 62 2 3 0 0	{"No repeat settlement after payoff":null,"Text in current page data":"No more sale deductions."}
+reopen-the-paid-note	15	NOTE WORKS MINE GUIDE FILE GUIDE MINE REBOOT TITLE RESUME MINE WORKS NOTE	SAVE RESTORE	b b start a b b a a a down down down down down a	12 74 62 2 3 0 0	{"Text in current page data":"Paid in full"}
+keep-the-next-truck-sale	12	NOTE WORKS MINE FIELD MINE REPORT	-	b b down down a b down down down down down a	12 74 62 3 3 0 0	{"Bank deduction and change to the founding balance":[0,0],"Mine cash when the books reopen":36}
+
+[red-abbey-patrol-lifetime]
+inspect-the-paid-watch	12	TITLE RESUME MINE UPKEEP RISK	RESTORE	a a down down down a down down down down a a	88 226 138 16 2 1 1	-
+read-from-saint-orra	24	RISK DESK WORLD REGION RIDE TOWN DESK TITLES REPORT RISK	TRAVEL(17)	b select down down down a right right down a a a select down a down a right down down down down a a	88 226 138 17 2 5 1	-
+cross-the-first-quiet-check	10	RISK DESK SHIFT CONFIRM SHIFT CONFIRM SHIFT	WAIT(1) WAIT(1)	b select right right a a a down a a	90 228 138 19 2 5 1	-
+inspect-one-check-left	21	SHIFT DESK WORLD REGION RIDE MINE UPKEEP RISK	TRAVEL(8)	select down down down a left left up a a a down down down a down down down down a a	106 244 138 20 2 1 1	{"Red Abbey still has its last check":[0,1,12,0]}
+fund-the-abbey-payroll	12	RISK DESK MINE WORKS CONFIRM WORKS	DEPOSIT(1)	b select down down down down a a down down a a	82 244 162 20 3 1 1	-
+bring-the-last-check-due	26	WORKS DESK WORLD REGION RIDE TOWN DESK SHIFT CONFIRM SHIFT CONFIRM SHIFT CONFIRM SHIFT CONFIRM SHIFT	TRAVEL(17) WAIT(3) WAIT(3) WAIT(3) WAIT(1)	select down down down a right right down a a a select right right a down a a down a a a a up a a	92 254 162 31 3 5 1	-
+cross-the-last-quiet-check	14	SHIFT CONFIRM SHIFT DESK TITLES REPORT RISK	WAIT(1)	a a select down a down a right down down down down a a	93 255 162 32 3 5 1	{"The second check uses the last patrol while the House is away":[0,0,13,0]}
+review-the-renewal-in-person	25	RISK DESK WORLD REGION RIDE MINE UPKEEP RISK CONFIRM	TRAVEL(8)	b select down down down a left left up a a a down down down a down down down down a a b down a	93 255 162 33 3 1 1	-
+renew-the-abbey-watch	4	CONFIRM NEWS RISK	GUARD(1)	a a up a	81 255 174 34 0 1 1	{"The new watch belongs to Red Abbey":[0,2,11,0],"An active watch cannot be bought again":null}
+
+[red-abbey-payroll-strike]
+inspect-the-paid-watch	12	TITLE RESUME MINE UPKEEP RISK	RESTORE	a a down down down a down down down down a a	88 226 138 16 2 1 1	-
+read-from-saint-orra	24	RISK DESK WORLD REGION RIDE TOWN DESK TITLES REPORT RISK	TRAVEL(17)	b select down down down a right right down a a a select down a down a right down down down down a a	88 226 138 17 2 5 1	-
+cross-the-first-quiet-check	10	RISK DESK SHIFT CONFIRM SHIFT CONFIRM SHIFT	WAIT(1) WAIT(1)	b select right right a a a down a a	90 228 138 19 2 5 1	-
+inspect-one-check-left	21	SHIFT DESK WORLD REGION RIDE MINE UPKEEP RISK	TRAVEL(8)	select down down down a left left up a a a down down down a down down down down a a	106 244 138 20 2 1 1	{"Red Abbey still has its last check":[0,1,12,0]}
+reach-the-payroll-stoppage	27	RISK DESK WORLD REGION RIDE TOWN DESK SHIFT CONFIRM SHIFT CONFIRM SHIFT CONFIRM SHIFT CONFIRM SHIFT	TRAVEL(17) WAIT(3) WAIT(3) WAIT(3) WAIT(1)	b select down down down a right right down a a a select right right a down a a down a a a a up a a	116 254 138 31 2 5 1	-
+cross-the-missed-check	14	SHIFT CONFIRM SHIFT DESK TITLES REPORT RISK	WAIT(1)	a a select down a down a right down down down down a a	117 255 138 32 2 5 1	{"A stopped mine holds its last check past the due shift":[32,[0,1,1,3]]}
+see-the-suspended-watch	22	RISK DESK WORLD REGION RIDE MINE UPKEEP RISK	TRAVEL(8)	b select down down down a left left up a a a down down down a down down down down a a	117 255 138 33 2 1 1	-
+settle-and-restart-service	6	RISK UPKEEP CONFIRM NEWS	RELIEVE(1)	b b up up a a	91 255 164 33 3 1 1	{"Restoring service keeps the last patrol check and starts a fresh countdown":[0,1,13,0]}
+check-the-resumed-watch	5	NEWS UPKEEP RISK	-	b down down a a	91 255 164 33 3 1 1	{"An active watch cannot be bought again":null}
+
+[replace-city-loan]
+read-city-financing	13	TITLE RESUME TOWN DESK FINANCE	RESTORE	a a select right right right down down down down down down a	39 231 192 16 1 5 0	-
+check-the-glass-commission	6	FINANCE DEMAND FINANCE	-	down down down down a b	39 231 192 16 1 5 0	-
+compare-patron	6	FINANCE PATRON CONFIRM PATRON FINANCE	-	up up a a b b	39 231 192 16 1 5 0	-
+compare-club	5	FINANCE CLUB CONFIRM CLUB FINANCE	-	up a a b b	39 231 192 16 1 5 0	-
+refused-second-note	4	FINANCE BANK CONFIRM BAD	REFUSED_CREDIT(1)	up a a a	39 231 192 16 1 5 0	{"Text in current page data":"A note is already open."}
+check-city-payoff	3	BAD LOANS CONFIRM LOANS	-	a a b	39 231 192 16 1 5 0	-
+settle-the-old-city-loan	4	LOANS CONFIRM NEWS LOANS BANK	SETTLE(0)	a a b b	11 231 220 16 2 5 0	{"Balance, lender and deadline cleared exactly once":[0,0,0,48,0]}
+take-one-new-bank-note	5	BANK CONFIRM NEWS BANK LOANS	CREDIT(1)	a a b down a	59 279 220 16 3 5 0	{"One new bank loan with no Cinder Club heat":[1,56,16,96,0],"Only settlement and the funded loan cost time":2}
+
+[lend-to-eberl-and-collect]
+find-letters-of-credit	13	TITLE RESUME TOWN DESK FINANCE	RESTORE	a a select right right right down down down down down down a	199 470 271 22 0 5 0	-
+review-and-cancel-grau	11	FINANCE LOANS LESSON NOTEBOOK CONFIRM NOTEBOOK LOANS	-	down down down a right down a b a b b	199 470 271 22 0 5 0	-
+compare-eberl-terms	3	LOANS NOTEBOOK CONFIRM	-	up a a	199 470 271 22 0 5 0	-
+sign-and-read-eberls-note	5	CONFIRM NEWS NOTEBOOK	LEND(0)	a b down down a	173 470 297 22 1 5 0	-
+check-one-shift-left	11	NOTEBOOK SHIFT CONFIRM SHIFT NOTEBOOK	WAIT(3)	b up up a down a a b down down a	212 521 309 25 1 5 0	{"There is no Eberl payment at shift 25":[]}
+collect-and-read-dispatch	12	NOTEBOOK SHIFT CONFIRM SHIFT LESSON LETTERS	WAIT(1)	b up up a a a right down a b down a	292 609 317 26 1 5 0	{"One $37 repayment was recorded for Glassworks":[37],"Profit on the note after recovering the $26 principal":11}
+return-to-paid-notebook	8	LETTERS SHIFT NOTEBOOK	-	b b b down down down a b	292 609 317 26 1 5 0	{"Eberl can borrow again":true,"Text in current page data":"Leverage 1"}

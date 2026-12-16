@@ -20,11 +20,36 @@ static uint8_t skip(uint8_t op)
     if (op==PG_SHIFT && (U.page==PG_TITLES || U.page==PG_GOAL || U.page==PG_MILL)) return 1;
     if (op==PG_OFFICERS && U.page==PG_TITLES) return 1;
     if (op==PG_TITLES && U.page==PG_LETTERS) return 1;
-    if (op==PG_PLANS && U.page==PG_ORDERS && U.depth &&
-        U.back[U.depth-1u].page==PG_PLANS) return 1;
     if (op==PG_TITLES && U.page==PG_REPORT) return 1;
     if (op==PG_OFFICERS && U.page==PG_CANDIDATES) return 1;
     if (op==PG_SHEET && U.page==PG_UPKEEP && U.tab) return 1;
+    return 0;
+}
+
+/* Back already restores a parent with its tab, selection and scroll.
+ * Do not offer a second forward button that would silently pop to it.
+ * Compare both the page and the subject. A sibling officer, lease or
+ * recipe must stay accessible. Core and Journal start independent paths. */
+static uint8_t return_link(uint8_t page,uint8_t ref)
+{
+    if (page>=PG_TOTAL || fact(page)) return 0;
+    switch (page) {
+    case PG_DESK: case PG_GUIDE: case PG_WORLD: case PG_TOWN:
+    case PG_LINK: case PG_RIDE: case PG_CONFIRM: case PG_NEWS:
+    case PG_GOOD: case PG_CODEX: case PG_LESSON:
+        return 0;
+    }
+    /* The Casebook and Treasury deliberately cross-index each chapter.
+     * Their controller carries the chapter across the two lists. */
+    if ((page==PG_TREASURY && U.page==PG_CASES) ||
+        (page==PG_CASES && U.page==PG_TREASURY)) return 0;
+    if (page==U.page && ref==U.ref) return 1;
+    for (uint8_t n=U.depth;n;--n) {
+        const Bookmark *b=&U.back[n-1u];
+        if (b->page==PG_DESK || b->page==PG_GUIDE || b->page==PG_NEWS ||
+            b->page==PG_BAD || b->page==PG_CONFIRM) break;
+        if (b->page==page && b->ref==ref) return 1;
+    }
     return 0;
 }
 
@@ -62,7 +87,8 @@ static const char *read_name(void)
     case PG_TECHNIQUE: return "Ranks and requirements";
     case PG_CASE: return "Read the case";
     case PG_WARD: return "Ward figures";
-    case PG_SECURITY: case PG_RISK: return "Risk and protection";
+    case PG_SECURITY: return "Protection choices";
+    case PG_RISK: return "Risk forecast and odds";
     case PG_UPKEEP: return U.tab ? "Protection and patrols" : "Service and costs";
     case PG_BOOK: return "Accounts";
     case PG_SHEET: return "Stats and definitions";
@@ -140,6 +166,11 @@ void menu_orders(void) MINE_BANKED
 {
     uint8_t active=0,reads=0,spare=NONE,paragraph=0,has=0;
     uint8_t count=U.choices;
+    /* Directories have a stable, named order. Receipts can describe a
+     * changed state and may legitimately offer the same holding again. */
+    uint8_t ordinary=U.page!=PG_DESK && U.page!=PG_GUIDE && U.page!=PG_PICK_PIT &&
+        U.page!=PG_WELL && U.page!=PG_MANUAL && U.page!=PG_NEWS && U.page!=PG_BAD &&
+        U.page!=PG_CABINET;
     memset(MC.x,0,sizeof MC.x);
     /* The title is copied before we reuse its row for a read button. */
     for (uint8_t y=0;y<17u;++y) {
@@ -150,6 +181,7 @@ void menu_orders(void) MINE_BANKED
     }
     for (uint8_t i=0;i<count;++i) {
         uint8_t op=U.opcode[i];
+        if (ordinary && return_link(op,U.param[i])) U.opcode[i]=op=OP_BACK;
         if (skip(op)) { if (spare==NONE) spare=U.row[i]; continue; }
         if (fact(op)) {
             if (!reads) { has=i; MC.draw=U.row[i]; MC.lit=op==PG_PRIMER ? menu_primer(U.param[i]) : U.param[i]; }
@@ -206,7 +238,7 @@ void menu_orders(void) MINE_BANKED
     /* Statements compare dated accounts. From Accounts the same lease
      * sheet used at the mine must be one choice away. The field list
      * has now released its numeric rows, so even a severe fault fits. */
-    if (U.page==PG_REPORT && !U.tab && !U.leaf)
+    if (U.page==PG_REPORT && !U.tab && !U.leaf && !return_link(PG_SHEET,SHEET_SITE+U.ref))
         option(15,PG_SHEET,SHEET_SITE+U.ref,U.ref<PITS ? "Mine sheet" : "Holding sheet");
 }
 

@@ -148,9 +148,9 @@ static void site_work(uint8_t id)
         amount(6,HI_SALES,"[i] Total income ",l->till);
         amount(7,HI_EXPENSES,"[i] Total costs ",l->stock);
     }
-    reading(9,HI_OUTPUT,"[i] Units this shift ",l->units);
-    amount(10,HI_SALES,"[i] Gross this shift ",l->gross);
-    amount(11,HI_EXPENSES,"[i] Costs this shift ",l->cost);
+    reading(9,HI_OUTPUT,"[i] Reported units ",l->units);
+    amount(10,HI_SALES,id<PITS ? "[i] Reported sales " : "[i] Reported income ",l->gross);
+    amount(11,HI_EXPENSES,"[i] Reported costs ",l->cost);
     amount(12,HI_PROFITS,l->gross>=l->cost ? "[i] Net gain " : "[i] Net loss ",
            l->gross>=l->cost ? l->gross-l->cost : l->cost-l->gross);
 }
@@ -178,7 +178,7 @@ static void hazard_rows(uint8_t id)
         add(10,text);
     }
     if (!nearby(id)) hint(11,"Remote patrol use can vary.");
-    option(13,PG_RISK,id,"Compare chances and cover");
+    option(13,PG_RISK,id,"Forecast and patrols");
 }
 
 static void defences(uint8_t id)
@@ -194,7 +194,7 @@ static void defences(uint8_t id)
     if (nearby(id)) reading(10,HI_PATROL,"[i] Patrols left ",cover.patrol);
     else hint(10,"Patrol use confirmed on site.");
     option(12,PG_SECURITY,id,"Quote protective works");
-    option(13,PG_RISK,id,"Compare chances and cover");
+    option(13,PG_RISK,id,"Forecast and patrols");
 }
 
 static void site_orders(uint8_t id)
@@ -275,8 +275,8 @@ static void ward_sheet(uint8_t w)
         add(5,R.city_data[WARDS+w] ? "Commissioned" : "Vacant");
         if (h->owned) {
             age(7,id);
-            amount(8,HI_SALES,"[i] Gross this shift ",h->known.gross);
-            amount(9,HI_EXPENSES,"[i] Costs this shift ",h->known.cost);
+            amount(8,HI_SALES,"[i] Reported income ",h->known.gross);
+            amount(9,HI_EXPENSES,"[i] Reported costs ",h->known.cost);
         }
         if (nearby(id)) option(12,PG_PRECINCT,w,"Read the precinct plan");
         site_link(13,id,"Workshop sheet");
@@ -326,8 +326,8 @@ static void crew_sheet(uint8_t pit)
         if (nearby(pit)) reading(7,HI_BUNKER,"[i] Bunker coal ",crew->bunker);
         else hint(7,"Bunker confirmed on site.");
         age(9,pit);
-        reading(10,HI_OUTPUT,"[i] Units this shift ",R.site[pit].known.units);
-        amount(11,HI_EXPENSES,"[i] Costs this shift ",R.site[pit].known.cost);
+        reading(10,HI_OUTPUT,"[i] Reported units ",R.site[pit].known.units);
+        amount(11,HI_EXPENSES,"[i] Reported costs ",R.site[pit].known.cost);
         break;
     case HST_RISK:
         hazard_rows(pit);

@@ -36,7 +36,8 @@ uint8_t hours_tabs(uint8_t page,uint8_t ref) MINE_BANKED
     case PG_OFFICE: return ref==NONE ? HOURS_ARTICLE_COUNT : 1;
     case PG_CANDIDATES: return HV_COUNT+1u;
     case PG_APPEAL: case PG_FACTIONS: case PG_FACTION: case PG_HOURS_MARKET: case PG_SUPPLY:
-    case PG_RISK: case PG_SECURITY: case PG_CREWS: case PG_HOURS_DISPATCH: return 2;
+    case PG_RISK: case PG_SECURITY: case PG_CREWS: case PG_HOURS_DISPATCH:
+    case PG_PLANS: return 2;
     case PG_CASES: case PG_TREASURY: return 4;
     case PG_SCIENCE: return HOURS_SCHOOLS;
     default: return 1;
@@ -98,6 +99,7 @@ void hours_caption(uint8_t y,uint8_t tag) MINE_BANKED
     case PG_FACTION: title(y,0,"Terms"); title(y,1,"Record"); break;
     case PG_HOURS_MARKET: title(y,0,"Forecast"); title(y,1,"Rates"); break;
     case PG_SUPPLY: title(y,0,"Bunker"); title(y,1,"Standing bid"); break;
+    case PG_PLANS: title(y,0,"One project"); title(y,1,"Standing"); break;
     case PG_CREWS: title(y,0,"Crew"); title(y,1,"Stations"); break;
     case PG_RISK: title(y,0,"Forecast"); title(y,1,"Defences"); break;
     case PG_SECURITY: title(y,0,"Permanent works"); title(y,1,"Gear"); break;

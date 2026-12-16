@@ -65,6 +65,7 @@ const journalHelp=`  <h3>House journal</h3>
     <button id="replace">Open copy &amp; restart</button>
   </div>
   <p id="storage"></p>
+  <p>This build keeps a separate browser save. To continue a Build 001 game, export its save first. Open a copy here. Keep the original for Build 001.</p>
   <p>Press <strong>Start</strong> to open the Journal. After fitting the first lift drum, choose <strong>Save to cartridge</strong>. Keep an exported <strong>undertaking-hours.sav</strong> with your files.</p>
   <p>Bring an 8 KiB <strong>.sav</strong> from the illustrated Codex, Saint Orra, Balance Trials or House of Hours. Choose <strong>Resume the House</strong> and save in the game to keep the imported copy. <strong>Reopen previous save</strong> opens the journal it replaced.</p>`;
 
@@ -78,6 +79,16 @@ const guide=`  <h3>Find a screen and get back</h3>
   <p>In the mine, the dial fills one quarter every 16 ticks. A bell rings at 64 ticks. The crew gets paid every 96 ticks. In the books the dial shows the quarters you have spent on orders.</p>
   <p>In close view, the bar at the right shows the mine till. Its mark is the cost of unpaid bills plus $4 for each hand on the next field payday. Red means the mine is short. Orange means it has $0 to $5 to spare. Yellow means it has at least $6 to spare. To risk a shortage, select <strong>Spend anyway</strong> and press <strong>A</strong>. Press <strong>B</strong> to cancel.</p>
   <p>To move money to the House, open <strong>Work → Mine works</strong>. With one hand, $52 and no unpaid bills, <strong>Send spare cash</strong> moves $42 and leaves $10. <strong>Send all</strong> leaves $0. If you cannot cover the next payroll, the crew can stop work. Read the shortfall before you agree.</p>
+  <h3>Commission a steward</h3>
+  <p>Open <strong>Work → Plans and budget</strong>. Appoint an officer if the mine has no steward. Use <strong>One project</strong> for a single project or press Right for <strong>Standing</strong> to allow repairs and new tunnels under one spending limit. Select Thrift, Yield, Safer mining or Fuel. <strong>Safer mining</strong> favours shallow, well-lit routes. Your steward may choose to dig a gallery. Check the job, location and price before you sign.</p>
+  <p>The steward can do one job per shift using an idle hand or a hand from a spent rig. If the review asks for a hand, use <strong>Hire or free a hand</strong> and leave the hand available. The House pays for jobs and keeps $12. Hiring, wages and coal are separate. Use <strong>Set a standing coal bid</strong> to authorize purchases. The steward cannot take loans for you.</p>
+  <p>Use <strong>Read work order</strong> to see completed jobs, total spending and any reason for waiting. From a different holding, open <strong>Holdings</strong>, select the mine, then open the <strong>Steward</strong> tab. <strong>Withdraw work order</strong> stops future work. Wages and coal bids continue until you change them separately. Advance shifts to see a signed order progress.</p>
+  <h3>Protect your holding</h3>
+  <p>At the mine, open <strong>Service &amp; patrols</strong>. Press <strong>Right</strong> for <strong>Protection</strong>. Choose <strong>Hire patrol $12</strong>. The House pays for two risk checks. Even a quiet check uses one. To hire from another location, first travel to the holding. Opening its map leaves you where you are.</p>
+  <p>For a permanent improvement, open <strong>Permanent works and gear</strong>. Choose one work per pair. You can build either the Wage court to reduce Politics risk or the Pay chest vault to reduce Crime risk. The review shows how each choice changes the odds.</p>
+  <h3>Lend to a family</h3>
+  <p>In Saint Orra, open <strong>Trade → Letters of credit → Lend or settle</strong>. Press <strong>Right</strong> for <strong>Advances</strong>. Choose a family to review its offer. You lend $26 from House cash. The family repays you automatically after four shifts.</p>
+  <p>Check the <strong>Shift report</strong>. If Eberl repays $37, you get your $26 back and earn $11. The change in House cash includes the whole $37, other income and expenses. A repeat loan can lose money. Check how much the family will repay before signing.</p>
   <h3>Read the illustrated Codex</h3>
   <p>Choose <strong>Read Codex</strong> on the title screen, or <strong>Illustrated Codex</strong> in the Journal. In the title book, <strong>Select</strong> opens Contents and <strong>Start</strong> exits. In a campaign, <strong>Select</strong> opens Core and <strong>Start</strong> opens the Journal.</p>`;
 
@@ -93,7 +104,7 @@ export function hoursPlayer(template){
     [/  <h3>First lease<\/h3>.*?(?=  <h3>Keyboard)/s,`${journalHelp}\n${instructions}\n${guide}\n`],
     ['<dt>Shift</dt><dd>Select</dd>','<dt>Shift</dt><dd>Select / Core</dd>'],
     ['<dt>Enter</dt><dd>Start</dd>','<dt>Enter</dt><dd>Start / Journal</dd>'],
-    ["storageKey='undertaking.journal.'+version","storageKey='undertaking.navigation.journal.'+version"],
+    ["storageKey='undertaking.journal.'+version","storageKey='undertaking.stewards.journal.'+version"],
     ['(h[2]!==version&&h[2]!==4)','(h[2]<4||h[2]>version)'],
     ['(h[2]===4?0:version)','(h[2]===4?0:h[2])'],
     ['{sequence:h[3],turn:', '{version:h[2],sequence:h[3],turn:'],

@@ -224,10 +224,40 @@ def check_list(game, state):
     offices = state["page"] == "OFFICE" and state["ref"] < E["STAFF"]
     # These lists reserve a rule and two full lines for the selected
     # machine or role. Verify both the geometry and the data source.
-    end = 14 if station or offices else 17
+    # Build 002 reserves rows 15 and 16 for the selected work. Read the
+    # linked symbol table to keep the original six-slot check for Build 001.
+    works = (state["page"] == "SECURITY" and not state["tab"] and
+             "_hours_plan_receipt" in game.s and state["ref"] < E["TITLES"] and
+             game.lease(state["ref"], "owned"))
+    guard = (state["page"] == "VOTES" and state["tab"] == 1 and choices > 1
+             and "_hours_plan_receipt" in game.s)
+    end = 14 if station or offices else 15 if works or guard else 17
     if not start < top < end or slots != (end - top) // 2:
         faults.append("List button rows overlap its header or footer")
         return faults
+    if guard:
+        names = [title for op, _, _, title in state["options"] if op == "FACTION"]
+        if choices > 5 or len(names) != len(set(names)) or canvas(game, "bottom") != 15:
+            faults.append("Guard must name each ward and leave room for the selected vote")
+        if state["cursor"] < choices and game.options()[state["cursor"]][0] == E["PG_FACTION"]:
+            row = game.u("row", state["cursor"])
+            if any(canvas(game, "style", y) != INK_BODY or canvas(game, "source", y) != src
+                   for y, src in ((15, row + 1), (16, row + 2))):
+                faults.append("The ward button shows another ward's guard or steward")
+    if works:
+        first = top + choices * 2
+        if choices not in (1, 3, 5) or canvas(game, "bottom") != first or first > 15:
+            faults.append("The permanent work list does not leave room for its pairs")
+        if first < 15 and canvas(game, "style", first) != 11:
+            faults.append("Installed works have no divider after the final button")
+        if 0 <= state["cursor"] < choices:
+            idx = state["cursor"]
+            order = game.options()[idx][0] == E["OP_REVIEW"] + E["ACT_SECURE"]
+            row = game.u("row", idx)
+            sources = (row - 1, row + 1) if order else (15, 16)
+            if any(canvas(game, "style", y) != INK_BODY or canvas(game, "source", y) != src
+                   for y, src in zip((15, 16), sources)):
+                faults.append("Permanent work preview has the wrong risk or alternative")
     if station or offices:
         divider = top + slots * 2
         if divider > 14 or canvas(game, "bottom") != divider:

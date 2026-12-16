@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 from runpy import run_path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from source import ROOT, TAG, TARGETS, source_paths
+from source import ROOT, TAG, TARGETS, source_notes, source_paths
 
 HERE = Path(__file__).resolve().parent
 GUIDE = TAG
@@ -52,7 +52,7 @@ def archive(path, top, blobs):
 def inspect_source(path):
     # Verify the working sources still match the inputs from the independent rebuild.
     files = {s: (ROOT / s).read_bytes() for s in source_paths(ROOT)}
-    files["README.md"] = (HERE / "source.md").read_bytes()
+    files["README.md"] = source_notes()
     with ZipFile(path) as z:
         assert z.testzip() is None and sorted(z.namelist()) == sorted([*files, "SHA256SUMS"])
         assert z.read("SHA256SUMS") == manifest(files)

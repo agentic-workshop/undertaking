@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Offline design review of Undertaking's controller navigation.">
+  <title>Menu atlas · Undertaking</title>
+  <style>/* ATLAS_STYLES */</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the atlas</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="brand">
+        <span aria-hidden="true" class="brand-mark"><span></span></span>
+        <span class="brand-name">UNDERTAKING</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Atlas sections">
+        <button type="button" data-view="map" aria-current="page">Map</button>
+        <button type="button" data-view="compare">Compare</button>
+        <button type="button" data-view="coverage">Coverage</button>
+      </nav>
+      <div class="masthead-edition">Controller atlas</div>
+    </div>
+  </header>
+
+  <main class="frame" id="main" tabindex="-1">
+    <section class="heading">
+      <div>
+        <h1 id="view-title">Menu atlas</h1>
+        <p id="view-description">Choose a screen to inspect its controller actions and return paths.</p>
+      </div>
+      <fieldset class="build-selector" id="build-selector">
+        <legend>Build under review</legend>
+        <div class="segmented">
+          <label><input type="radio" name="build" value="signed">Signed · 001</label>
+          <label><input type="radio" name="build" value="candidate" checked>Candidate · 002</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <p id="live" class="screen-reader" role="status" aria-live="polite"></p>
+
+    <section id="map-view" aria-label="Controller map">
+      <div class="map-toolbar">
+        <div class="atlas-history" aria-label="Atlas history">
+          <button type="button" id="atlas-back" title="Previous screen in this atlas" aria-label="Previous screen in this atlas">← <span>Previous</span></button>
+          <button type="button" id="atlas-forward" title="Next screen in this atlas" aria-label="Next screen in this atlas">→ <span>Next</span></button>
+        </div>
+        <p id="context-line"></p>
+        <div class="compact-field"><label for="kind">Move type</label><select id="kind"><option value="">All moves</option></select></div>
+      </div>
+      <details class="panel domain-summary" id="domain-summary" hidden>
+        <summary id="domain-caption"></summary>
+        <div id="domain-body"></div>
+      </details>
+      <div class="map-layout">
+        <aside class="panel catalog" aria-label="Screen catalogue">
+          <div class="panel-title">
+            <h2>Screens</h2><span id="catalogue-count" class="total"></span>
+          </div>
+          <div class="catalog-controls">
+            <label for="search">Find a screen or subject</label>
+            <input id="search" type="search" placeholder="e.g. Nine Bells, patrol, or risk" autocomplete="off">
+            <div class="catalog-filters">
+              <div><label for="family">Domain</label><select id="family"><option value="">All domains</option></select></div>
+              <div><label for="observed">Evidence</label><select id="observed">
+                <option value="">All states</option><option value="yes">Observed</option><option value="no">Unobserved</option>
+              </select></div>
+            </div>
+            <button type="button" class="plain-button clear-screen-filters" id="clear-screen-filters" hidden>Clear screen filters</button>
+            <p id="catalogue-selection-note" class="catalogue-selection-note" hidden>The selected screen is outside these results.</p>
+          </div>
+          <div id="screen-list" class="screen-list" aria-label="Matching screens"></div>
+        </aside>
+
+        <section class="panel diagram" aria-labelledby="diagram-title">
+          <div class="panel-title">
+            <h2 id="diagram-title">Controller moves</h2>
+            <span class="total" id="diagram-count"></span>
+          </div>
+          <div id="diagram-body" class="diagram-body"><p class="empty">Loading the embedded controller model…</p></div>
+        </section>
+
+        <aside class="panel inspector" aria-labelledby="inspector-title">
+          <div class="panel-title"><h2 id="inspector-title">Inspector</h2></div>
+          <div id="inspect-body" class="inspect-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="compare-view" aria-label="Baseline and candidate comparison" hidden>
+      <div class="compare-tabs" id="case-select" aria-label="Comparison subjects"></div>
+      <div id="compare-content" class="compare-content"></div>
+    </section>
+
+    <section id="coverage-view" aria-label="Test and coverage evidence" hidden>
+      <div id="coverage-summary" class="metric-strip"></div>
+      <section id="goal-panel" class="panel goal-panel" aria-labelledby="goals-title" hidden>
+        <div class="panel-title">
+          <h2 id="goals-title">Player goals</h2><span id="goals-count" class="total"></span>
+        </div>
+        <div class="coverage-body goal-grid">
+          <div>
+            <label for="player-goal">Choose a player goal</label>
+            <select id="player-goal"></select>
+            <div id="goal-detail"></div>
+          </div>
+          <div id="goal-matrix"></div>
+        </div>
+      </section>
+      <div id="coverage-content" class="coverage-content"></div>
+    </section>
+
+    <noscript><p>The atlas uses embedded JavaScript to navigate its local data. Enable JavaScript and reopen this file.</p></noscript>
+    <p class="fault" id="fault" role="alert" hidden></p>
+    <footer class="atlas-footer"><span>Undertaking · navigation review</span><span>Offline · embedded model and test evidence</span></footer>
+  </main>
+
+  <script id="atlas-data" type="application/octet-stream">/* ATLAS_DATA */</script>
+  <script>/* ATLAS_SCRIPT */</script>
+</body>
+</html>

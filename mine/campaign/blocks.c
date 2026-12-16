@@ -402,7 +402,7 @@ static void block(void)
     StreetQuote q;
     street_quote(cell,&q);
     uint8_t w=q.tile.ward,id=DISTRICT+w,kind=q.tile.kind;
-    uint8_t offer=0;
+    uint8_t offer=0,ward_link=0;
     const Holding *h=&R.site[id];
     art(picture[kind],5,0);
     heading(5,cell,&q.tile);
@@ -433,12 +433,13 @@ static void block(void)
         hint(10,"This site offers ");
         add(10,services[q.service]);
         option(11,PG_WARD,w,"Lease terms   "); money(11,campaign_price(id));
+        ward_link=1;
         locator(12,street_address(w),"Find the workshop");
     } else if (h->fault || !R.votes[w]) {
         gold(9,h->fault ? "The works are closed." : "The family holds the vote.");
         row(10,"Rents and services halted.");
         if (h->fault) option(11,PG_UPKEEP,id,"Restore service");
-        else option(11,PG_WARD,w,"Canvass at workshop");
+        else { option(11,PG_WARD,w,"Canvass at workshop"); ward_link=1; }
     } else if (q.tile.held) {
         if (q.tile.active) {
             gold(8,services[q.service]); add(8,"    Funded");
@@ -477,7 +478,8 @@ static void block(void)
     if (offer) option(14,PG_PRECINCT,w,"Neighbourhood");
     else {
         option(13,PG_PRECINCT,w,"Neighbourhood");
-        option(14,PG_WARD,w,"Visit "); add(14,wards[w]);
+        /* The quoted lease or canvass row already opens this ward. */
+        if (!ward_link) { option(14,PG_WARD,w,"Visit "); add(14,wards[w]); }
     }
     option(15,PG_ADDRESSES,0,"Street directory");
     if (q.office!=NONE && kind!=ST_CANAL) option(16,PG_PRIVILEGE,q.office,"See all four sides");

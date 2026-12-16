@@ -209,7 +209,12 @@ class AwayReplay(PatentReplay):
         assert self.line(1) == "Discipline", self.dump()
         self.example("discipline-example", "severity 3 falls to 2")
         self.back("discipline-return", before)
-        self.choose("PG_MANUAL", "MANUAL", wilds, row=3)
+        # The remote hiring notice can precede the odds. Check the
+        # printed word and its destination on the current reading.
+        rows = [self.u("row", i) for i, pair in enumerate(self.options())
+                if pair == (E["PG_MANUAL"], wilds)]
+        assert len(rows) == 1 and self.line(rows[0]).replace(tech["INFO"], "").startswith("Wilds"), self.dump()
+        self.choose("PG_MANUAL", "MANUAL", wilds, row=rows[0])
         assert self.line(1) == "Wilds", self.dump()
         self.example("wilds-example", "severity 3 incident drops to 2")
         self.tap("b", "RISK")

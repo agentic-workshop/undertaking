@@ -1,6 +1,7 @@
 import {
   fetchPlayerSource,
   isCommit,
+  mineFallback,
   playerRedirect,
   tracksMain,
 } from '../../../player-release';
@@ -65,7 +66,9 @@ export async function GET(
   } catch {
     // The entry page can fall back without mixing assets from two releases.
   }
-  return path === 'play.html' ? playerRedirect(request) : unavailable(502);
+  return path === 'play.html'
+    ? playerRedirect(request, mineFallback)
+    : unavailable(502);
 }
 
 export const HEAD = GET;

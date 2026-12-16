@@ -67,8 +67,9 @@ static void statement_accounts(uint8_t id,const Ledger *file)
         if (id>=DISTRICT)
             statement_stock(y++,HI_OUTPUT,"[i] Made ",file->units,GLASS+id-DISTRICT);
     }
-    statement_money(y++,HI_SALES,"[i] Filed shift gross ",file->gross);
-    statement_money(y++,HI_EXPENSES,"[i] Filed shift costs ",file->cost);
+    /* A truck can post after the bell has already recorded payroll. */
+    statement_money(y++,HI_SALES,id<PITS ? "[i] Reported sales " : "[i] Reported income ",file->gross);
+    statement_money(y++,HI_EXPENSES,"[i] Reported costs ",file->cost);
     if (file->gross>=file->cost)
         statement_money(y,HI_PROFITS,"[i] Net gain ",file->gross-file->cost);
     else statement_money(y,HI_PROFITS,"[i] Net loss ",file->cost-file->gross);
@@ -92,7 +93,7 @@ static void statement_steward(uint8_t id,const Holding *h)
     else if (p==CITY) option(14,PG_WARD,id-DISTRICT,"Visit the ward");
     else option(14,OP_HERE,0,"Visit in person");
     if (id<PITS) {
-        if (U.choices+1u<sizeof U.row) option(15,PG_RISK,id,"Compare risks and cover");
+        if (U.choices+1u<sizeof U.row) option(15,PG_RISK,id,"Forecast and patrols");
         statement_bunker(16,id);
     }
 }

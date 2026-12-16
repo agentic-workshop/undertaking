@@ -224,7 +224,11 @@ static void votes(void)
             if (!h->owned) option(y+1u,PG_MANUAL,HI_LEASE,"[i] Lease available");
             else {
                 if (city) {
-                    option(y+1u,PG_FACTION,i,"Guard "); num(y+1u,hours_ward_guard(i));
+                    /* Equal scores are common. The button opens a family,
+                     * so name both its ward and its member House. */
+                    option(y,PG_FACTION,i,wards[i]);
+                    add(y,"   House "); add(y,families[R.dynasty[i]]);
+                    row(y+1u,"Vote guard "); num(y+1u,hours_ward_guard(i));
                     add(y+1u,"  Union +"); num(y+1u,hours_standing(HF_UNION)>=HF_ALLIED_AT);
                     if (R.city_data[i]) { add(y+1u,"  Front +"); num(y+1u,street_guard(i)); }
                 } else option(y+1u,PG_MANUAL,HI_VOTE_GUARD,"[i] Check guard in town");

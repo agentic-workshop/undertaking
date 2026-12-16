@@ -95,13 +95,17 @@ uint8_t hours_sane(void) MINE_BANKED
          * must never interpret an archived name as a working seat. */
         if (p->officer>STAFF && (p->officer<HOURS_ARCHIVED_NAME ||
             p->officer>=HOURS_ARCHIVED_NAME+HOURS_CANDIDATES ||
-            (p->result!=HPO_DONE && p->result!=HPO_REVOKED && p->result!=HPO_OFFICER) ||
+            (p->result!=HPO_DONE && p->result!=HPO_REVOKED && p->result!=HPO_OFFICER &&
+             p->result!=HPO_EXHAUSTED) ||
             !hours_candidate_signed(p->officer-HOURS_ARCHIVED_NAME))) return 0;
         if (R.trial_permit[i] || HRS.crew[i].bunker>HH_BUNKER_MAX ||
             HRS.crew[i].rule>HH_BID_MAX || HRS.spare[3u+i]>HH_BID_MAX ||
             (HRS.crew[i].rule && !R.site[i].owned) ||
-            p->mode>=HP_COUNT || p->spent>p->budget ||
-            p->work>HOURS_PLAN_REPAIR || p->result>HPO_RESERVE ||
+            p->mode>=HP_STANDING+HP_COUNT || HP_BASE(p->mode)>=HP_COUNT ||
+            p->mode==HP_STANDING || p->spent>p->budget ||
+            p->work>HOURS_PLAN_POST || p->result>HPO_EXHAUSTED ||
+            (p->result>=HPO_RUNNING && !(p->mode&HP_STANDING)) ||
+            (p->result==HPO_EXHAUSTED && p->spent!=p->budget) ||
             p->target_x>=WORLD_W || p->target_y>=WORLD_H) return 0;
     }
     for (uint8_t i=0;i<GOODS;++i) if (HRS.regional[i]>4u) return 0;

@@ -1,0 +1,1295 @@
+{
+  "schema": "undertaking.menu-comparison/v1",
+  "same_journals": {
+    "chapel": "7c9b0c205e5bb7273e12ad03f4640726382d3f311f0edcad2fee00aa2fad954a",
+    "civic": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+    "early": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+    "election": "2127898782ca7233da3f1cabe54de1e19efa7eba28d8d6a741db003ed6b55af8",
+    "invoice": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+    "market": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+    "staff": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+    "summit": "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f"
+  },
+  "builds": {
+    "signed": {
+      "rom_sha256": [
+        "7ff2f4da26597593316c11bb064f44ec0e46ab8bc1adb4a04a95c0a17f90ce8c"
+      ],
+      "checkpoints": [
+        "chapel",
+        "civic",
+        "early",
+        "election",
+        "invoice",
+        "market",
+        "staff",
+        "summit"
+      ],
+      "coverage": {
+        "inventory_pages": 113,
+        "expanded_pages": 86,
+        "adjacent_controller_states": 41,
+        "adjacent_controller_transitions": 56,
+        "pages_by_status": {
+          "declared-boundary": 11,
+          "destination-observed": 13,
+          "expanded": 86,
+          "uncovered-conditional": 3
+        },
+        "choices": {
+          "boundary": 264,
+          "declared-boundary": 18522,
+          "scripted-sample": 7,
+          "witnessed": 20207
+        },
+        "contract_checks": {
+          "evaluated_edges": 55112,
+          "exact_destination_checks": 20211,
+          "legacy_anchor_cancels": 8,
+          "return_probes_matched": 10911
+        },
+        "edge_types": {
+          "back": 11441,
+          "commit": 108,
+          "definition": 6422,
+          "focus": 12914,
+          "global": 5492,
+          "navigation": 7607,
+          "noop": 29,
+          "quote": 3011,
+          "reading": 3408,
+          "selection": 905,
+          "tab": 3683,
+          "terminal": 2,
+          "world": 90
+        },
+        "native_stop_reasons": {
+          "already-queued": 4844,
+          "anchor-cancel": 6,
+          "equivalent-representative": 6655,
+          "focus-within-state": 11758,
+          "live-boundary": 2,
+          "map-movement-boundary": 48,
+          "queued": 2564,
+          "return-probe": 10919,
+          "scripted": 171,
+          "unchanged": 93
+        },
+        "seeded_inputs": 18,
+        "projected_sccs": 23,
+        "inverse_links": 240,
+        "declared_choice_boundaries": 279,
+        "undeclared_endpoint_gaps": 0,
+        "limits": [
+          "Coverage is bounded by checkpoint, seed, guards and projected exploration keys.",
+          "Historical reports omit most Back, focus, definitions, destructive actions, and caller state.",
+          "Models list observed endpoints and declared boundaries. A possible sequence requires native replay.",
+          "Source references are a lexical cross-index, including conditional legacy code."
+        ]
+      },
+      "inputs": [
+        {
+          "checkpoint": "early",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "1378c3b46d9f8a0af4833040114f1204a9402337a598a161ca7b78eef0059adb",
+          "pending": 0,
+          "states": 2483,
+          "edges": 5423,
+          "path": "sweep-early/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "575d94575ee1b433f81bf8da6518d325781b22aa65d683d72938018c7f35e04e",
+          "pending": 0,
+          "states": 2727,
+          "edges": 6049,
+          "path": "sweep-staff/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "61bc96cf04261648d1eb9d381abfa0b590f8c8815d8aa39d2b4762ccdf514f05",
+          "pending": 0,
+          "states": 2928,
+          "edges": 6580,
+          "path": "sweep-civic/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "96525808d3dfead3af59411e91c21ad13b265383868f838aba692841eb619b96",
+          "pending": 0,
+          "states": 751,
+          "edges": 10518,
+          "path": "early/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "d0b6028b75f4a9fc4b6b90c42fefa4ae745f0001f54ec1a83a316f21e86402cd",
+          "pending": 0,
+          "states": 855,
+          "edges": 12027,
+          "path": "staff/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "bd8a612a2fe0b79df560fc743fd675ec7569d20381c635a2510e0804f7f3c3ac",
+          "pending": 0,
+          "states": 961,
+          "edges": 14300,
+          "path": "civic/report.json"
+        },
+        {
+          "checkpoint": "election",
+          "journey": "awakening",
+          "precision": "context",
+          "journal_sha256": "2127898782ca7233da3f1cabe54de1e19efa7eba28d8d6a741db003ed6b55af8",
+          "report_sha256": "929dfcceb742f3edb34b6075ab471d091871059a163465db7030fd7a592a0e83",
+          "pending": 0,
+          "states": 1,
+          "edges": 17,
+          "path": "awakening/report.json"
+        },
+        {
+          "checkpoint": "chapel",
+          "journey": "chapel",
+          "precision": "context",
+          "journal_sha256": "7c9b0c205e5bb7273e12ad03f4640726382d3f311f0edcad2fee00aa2fad954a",
+          "report_sha256": "b01801e9d1928458c7ca9b7ffb085cb886132f7c8d19dd8f806a184e390dc83e",
+          "pending": 0,
+          "states": 0,
+          "edges": 3,
+          "path": "chapel/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": "city",
+          "precision": "context",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "3d6d8393f05cb82422748267a7308a814396bc8b7688dca1366512706d5d6299",
+          "pending": 0,
+          "states": 0,
+          "edges": 20,
+          "path": "city/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "codex",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "610a116e6ecc22ed6b0a8bc0e9611c596a1447c79b2a9a1c14427e1404ea77f9",
+          "pending": 0,
+          "states": 0,
+          "edges": 12,
+          "path": "codex/report.json"
+        },
+        {
+          "checkpoint": "market",
+          "journey": "exchange",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "30f64fe86bcc8229b8df484b12e00172a9c2510a8ba2faccc10654027713c593",
+          "pending": 0,
+          "states": 0,
+          "edges": 16,
+          "path": "exchange/report.json"
+        },
+        {
+          "checkpoint": "invoice",
+          "journey": "freight",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "7192766bf0d18e9178c16705a8d60d9b4a2d6093a42aece530138d70c0a8cd60",
+          "pending": 0,
+          "states": 1,
+          "edges": 20,
+          "path": "freight/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "patrol-receipt",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "06d2e26166c572286ed4e7d927e8fbf8a14c1e15183d43b2ca73b55796caea8f",
+          "pending": 0,
+          "states": 1,
+          "edges": 13,
+          "path": "patrol-receipt/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": "rail",
+          "precision": "context",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "0860fec38a26606d87cf9e064232e58d7f1834741afd818f05b8b85bc8a1e3d9",
+          "pending": 0,
+          "states": 0,
+          "edges": 30,
+          "path": "rail/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "ride",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "da32939865e972e8b43045a53dd3c57c52bd9b2368d5fb3864597a530586d463",
+          "pending": 0,
+          "states": 0,
+          "edges": 19,
+          "path": "ride/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "risk",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "08b08303b89c9a11715250e438ff8b258f29e66e335b05b626a7fea6fef3a353",
+          "pending": 0,
+          "states": 0,
+          "edges": 27,
+          "path": "risk/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "system",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "e914c018d6a1f0f0f42186f5ffd0ccbbe9bd1f801798ffce65ab7baa95df6868",
+          "pending": 0,
+          "states": 0,
+          "edges": 32,
+          "path": "system/report.json"
+        },
+        {
+          "checkpoint": "summit",
+          "journey": "terminal",
+          "precision": "context",
+          "journal_sha256": "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f",
+          "report_sha256": "3838ad4d8bb4313692795ac9e52162812d1681d2fdd25c753372f7f9df789ea7",
+          "pending": 0,
+          "states": 0,
+          "edges": 6,
+          "path": "terminal/report.json"
+        }
+      ],
+      "findings": [
+        {
+          "code": "ambiguous-choice-label",
+          "status": "observed",
+          "severity": "error",
+          "count": 12
+        },
+        {
+          "code": "duplicate-choice",
+          "status": "observed",
+          "severity": "error",
+          "count": 20
+        },
+        {
+          "code": "duplicate-choice",
+          "status": "observed",
+          "severity": "warning",
+          "count": 8
+        },
+        {
+          "code": "forward-cycle",
+          "status": "observed",
+          "severity": "error",
+          "count": 1
+        },
+        {
+          "code": "forward-cycle",
+          "status": "observed",
+          "severity": "info",
+          "count": 10
+        },
+        {
+          "code": "forward-cycle",
+          "status": "projected",
+          "severity": "info",
+          "count": 2
+        },
+        {
+          "code": "forward-cycle",
+          "status": "projected",
+          "severity": "warning",
+          "count": 10
+        },
+        {
+          "code": "native-fault",
+          "status": "observer-interpretation",
+          "severity": "info",
+          "count": 28
+        },
+        {
+          "code": "rail-anchor-cancel",
+          "status": "observed",
+          "severity": "info",
+          "count": 8
+        },
+        {
+          "code": "risk-upkeep-loop",
+          "status": "observed",
+          "severity": "error",
+          "count": 4
+        },
+        {
+          "code": "risk-upkeep-loop",
+          "status": "projected",
+          "severity": "warning",
+          "count": 5
+        }
+      ],
+      "cases": {
+        "risk-upkeep-loop": {
+          "id": "risk-upkeep-loop",
+          "description": "Find a same-holding Risk to Upkeep to Risk detour.",
+          "status": "found",
+          "checked": 1664,
+          "edges": [
+            "c92d932fba2b8744b9f05b",
+            "fd20ef8faef8adea588a6b",
+            "5ee78c2c02f98332063b26",
+            "54b8c32b27c6bdd6324900",
+            "ba52d8018533dc05e4403d",
+            "8915c426a62725b4b11d0e",
+            "06cedadf2390543ab06ea4",
+            "8b189764b03b3bcae471e3",
+            "493026c9334a1049c47794",
+            "301f2c39818d9b22bb802a",
+            "b9cf0d3bb2edbd01e4e21e",
+            "c594cd0621f87b60d11ad9",
+            "b66e8cfdedb5acfa1b0efd",
+            "19e1421dc12580533002a1",
+            "df03fc3d8af6f1a4018ddc",
+            "51528cca3a419452fb2a24",
+            "cba540d451ef1e642ab4a7",
+            "ea297fa47a5b31b405112e",
+            "bfc8e4d32ea0a7c10e6217",
+            "d6ae17e66a058bc6648bac",
+            "781c29bd971a7ea982046e",
+            "83a0a3cfe6b74aa8b0cf13",
+            "44d4f9bbdcd51b0716b1bd",
+            "6c96311f8dfc63898d879f"
+          ]
+        },
+        "patrol-quote": {
+          "id": "patrol-quote",
+          "description": "Onsite, feasible coverage opens the corresponding ACT_GUARD quote directly from Risk.",
+          "status": "not-observed",
+          "checked": 1664,
+          "subjects": [],
+          "comparable_lists_checked": 40,
+          "comparable_views_without_quote": 40,
+          "edges": []
+        }
+      },
+      "pages_without_evidence": [
+        "BAD",
+        "FIELD_BUILD",
+        "FIELD_COMMAND",
+        "FIELD_INFO",
+        "FIELD_PAUSE",
+        "INTRO",
+        "LAND",
+        "NONE",
+        "OPENING",
+        "OPENING_LEDGER",
+        "OPENING_STREET",
+        "PRIMER",
+        "RANGE",
+        "WILD"
+      ]
+    },
+    "candidate": {
+      "rom_sha256": [
+        "07faf1b9efd4c6c9864aa0c93accc648d2909a384999734a2dcd8dee3136249c"
+      ],
+      "checkpoints": [
+        "a-spare-hand",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/a-second-mine.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/a-spare-hand.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/back-from-town.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/glass-for-white-stair.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/the-widows-claim.sav",
+        "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav",
+        "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-22-first-vote.sav",
+        "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-33-before-the-rite.sav",
+        "acceptance/undertaking-hours/release/journals/undertaking-public-council.sav",
+        "acceptance/undertaking-hours/release/journals/undertaking-vacancy.sav",
+        "blank-cartridge",
+        "chapel",
+        "civic",
+        "early",
+        "election",
+        "invoice",
+        "market",
+        "staff",
+        "summit"
+      ],
+      "coverage": {
+        "inventory_pages": 113,
+        "expanded_pages": 89,
+        "adjacent_controller_states": 41,
+        "adjacent_controller_transitions": 56,
+        "pages_by_status": {
+          "declared-boundary": 3,
+          "destination-observed": 21,
+          "expanded": 89
+        },
+        "choices": {
+          "boundary": 108,
+          "declared-boundary": 18653,
+          "scripted-sample": 38,
+          "witnessed": 21236
+        },
+        "contract_checks": {
+          "evaluated_edges": 59776,
+          "exact_destination_checks": 21530,
+          "return_probes_matched": 12188,
+          "return_probes_reused": 42
+        },
+        "edge_types": {
+          "back": 12791,
+          "commit": 217,
+          "definition": 6859,
+          "focus": 14372,
+          "global": 5559,
+          "lesson": 5,
+          "navigation": 7924,
+          "noop": 41,
+          "quote": 3350,
+          "reading": 3594,
+          "selection": 935,
+          "tab": 3872,
+          "terminal": 3,
+          "world": 254
+        },
+        "native_stop_reasons": {
+          "already-queued": 5408,
+          "anchor-cancel": 15,
+          "equivalent-representative": 7148,
+          "focus-within-state": 12778,
+          "goal-journey": 1140,
+          "live-boundary": 2,
+          "map-movement-boundary": 48,
+          "queued": 2849,
+          "return-probe": 12126,
+          "scripted": 173,
+          "unchanged": 97
+        },
+        "seeded_inputs": 42,
+        "projected_sccs": 16,
+        "inverse_links": 132,
+        "declared_choice_boundaries": 123,
+        "undeclared_endpoint_gaps": 0,
+        "limits": [
+          "Coverage is bounded by checkpoint, seed, guards and projected exploration keys.",
+          "Historical reports omit most Back, focus, definitions, destructive actions, and caller state.",
+          "Models list observed endpoints and declared boundaries. A possible sequence requires native replay.",
+          "Source references are a lexical cross-index, including conditional legacy code."
+        ]
+      },
+      "inputs": [
+        {
+          "checkpoint": "early",
+          "journey": "risk",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "c0d783e6210e5ca7b1ffe03cd95f11d59a9579defde91c21963df85f62a4143e",
+          "pending": 0,
+          "states": 1,
+          "edges": 32,
+          "path": "risk/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": "rail",
+          "precision": "context",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "cb5b596c75447872b817ab730861aa941bc71c6f593ed51fe03f6a71b06291bc",
+          "pending": 0,
+          "states": 1,
+          "edges": 30,
+          "path": "rail/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "ride",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "0362ed60ba4a0ca93826443bd168005d66692d43f1c0597c3a4e7128bbadb2ec",
+          "pending": 0,
+          "states": 1,
+          "edges": 19,
+          "path": "ride/report.json"
+        },
+        {
+          "checkpoint": "market",
+          "journey": "exchange",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "1aef24136685c31a0786d399c574035b0295f5a00e5638122bd2214a11c89a24",
+          "pending": 0,
+          "states": 1,
+          "edges": 16,
+          "path": "exchange/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": "city",
+          "precision": "context",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "bccb9a22ddb369ae337692e39132374fe42324692ff59de2e8c3993dc5c308f5",
+          "pending": 0,
+          "states": 1,
+          "edges": 20,
+          "path": "city/report.json"
+        },
+        {
+          "checkpoint": "chapel",
+          "journey": "chapel",
+          "precision": "context",
+          "journal_sha256": "7c9b0c205e5bb7273e12ad03f4640726382d3f311f0edcad2fee00aa2fad954a",
+          "report_sha256": "f091fb1b0ce61e68976cdafc01355b65bb44932248f60207a9c8d6f243f6376b",
+          "pending": 0,
+          "states": 1,
+          "edges": 3,
+          "path": "chapel/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "codex",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "8505a63ba6abe6adc63e5ee55b78add2d3e44ab7ea6e1c8fe6bdc6390a5fd464",
+          "pending": 0,
+          "states": 1,
+          "edges": 12,
+          "path": "codex/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "system",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "557ca7e1da39e8f72d4ff005bd81e5af4381d58a0f8708d2c45955d110ad1d49",
+          "pending": 0,
+          "states": 0,
+          "edges": 32,
+          "path": "system/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": "patrol-receipt",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "9b61989436dd8f08775e1882465a288e35bd7d40b84e0c1c6d6287379a7c9ebc",
+          "pending": 0,
+          "states": 1,
+          "edges": 12,
+          "path": "patrol-receipt/report.json"
+        },
+        {
+          "checkpoint": "election",
+          "journey": "awakening",
+          "precision": "context",
+          "journal_sha256": "2127898782ca7233da3f1cabe54de1e19efa7eba28d8d6a741db003ed6b55af8",
+          "report_sha256": "7857b24ba3d808d6ca8bbd3c1d6e0a0a5f96f6c93e1daa66ef6ef06b2ed758f0",
+          "pending": 0,
+          "states": 1,
+          "edges": 17,
+          "path": "awakening/report.json"
+        },
+        {
+          "checkpoint": "invoice",
+          "journey": "freight",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "eae0b96f54408c41e2c45410bd59c29bd642a781a6a18f4f09364d99a0fcc0c7",
+          "pending": 0,
+          "states": 1,
+          "edges": 20,
+          "path": "freight/report.json"
+        },
+        {
+          "checkpoint": "summit",
+          "journey": "terminal",
+          "precision": "context",
+          "journal_sha256": "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f",
+          "report_sha256": "006ddf591ff2113d8cb71b9ccfa6b8087f9bf6e6dbc96042ef6c38efd159129b",
+          "pending": 0,
+          "states": 1,
+          "edges": 6,
+          "path": "terminal/report.json"
+        },
+        {
+          "checkpoint": "a-spare-hand",
+          "journey": "field",
+          "precision": "context",
+          "journal_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+          "report_sha256": "d87176ddd7804ce5ec3ee09b3a48b99f2f9c0c125e79727e5599e34236b30628",
+          "pending": 0,
+          "states": 1,
+          "edges": 40,
+          "path": "field/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "420102ef5d38c4ec357bce3ed9d56e047314936ffa245391507c481e785e089a",
+          "pending": 0,
+          "states": 2491,
+          "edges": 5377,
+          "path": "sweep-early/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "8be9b8550ef3c1fee92413bff3075c7d392cf7e1f5314fa5ecb6269fe00f7206",
+          "pending": 0,
+          "states": 2734,
+          "edges": 6023,
+          "path": "sweep-staff/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": null,
+          "precision": "historical",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "cdf9c6867d5d0bdaaeb474859197a70bd93c60c939975a8a3e01200c22603ef3",
+          "pending": 0,
+          "states": 2938,
+          "edges": 6552,
+          "path": "sweep-civic/report.json"
+        },
+        {
+          "checkpoint": "early",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "40e14d5f58987fb872d6fd6cf745a877767bbf789dca9c6f9eebe471abc6b471",
+          "pending": 0,
+          "states": 812,
+          "edges": 11130,
+          "path": "observe-early/report.json"
+        },
+        {
+          "checkpoint": "staff",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "604b292d51d624f352772f331d4f135d9942ca0f973f6dd81afb53cb150b60ae",
+          "pending": 0,
+          "states": 959,
+          "edges": 13420,
+          "path": "observe-staff/report.json"
+        },
+        {
+          "checkpoint": "civic",
+          "journey": null,
+          "precision": "context",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "27744b6c3a86d8d04407c11797d4c0c910503b9572652660463a1299377141ef",
+          "pending": 0,
+          "states": 1081,
+          "edges": 15875,
+          "path": "observe-civic/report.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/a-spare-hand.sav",
+          "journey": "fund-patrol-after-vault/session-1",
+          "precision": "context",
+          "journal_sha256": "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6",
+          "report_sha256": "94ecaea1f5eb55329201d0d40d49d7ad2e3d84ee186e79a5877b0a8d95b17604",
+          "pending": 0,
+          "states": 0,
+          "edges": 44,
+          "path": "fund-patrol-after-vault/controller-session-1.json"
+        },
+        {
+          "checkpoint": "blank-cartridge",
+          "journey": "nine-bells-first-income/session-1",
+          "precision": "context",
+          "journal_sha256": null,
+          "report_sha256": "450876f5d43b75cb41e53f06d870a2fef37995e792ef7843d464292d6ff5a0a8",
+          "pending": 0,
+          "states": 0,
+          "edges": 95,
+          "path": "nine-bells-first-income/controller-session-1.json"
+        },
+        {
+          "checkpoint": "blank-cartridge",
+          "journey": "nine-bells-first-income/session-2",
+          "precision": "context",
+          "journal_sha256": "367c5a759e290eccf8e803fe603e034a1d34438f4eff19bac9b350705f4b8105",
+          "report_sha256": "bf61d3e4b452ac240a657ab63547f199dbbacc209ef95276f244a792bd38d6a1",
+          "pending": 0,
+          "states": 0,
+          "edges": 21,
+          "path": "nine-bells-first-income/controller-session-2.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav",
+          "journey": "red-abbey-patrol-lifetime/session-1",
+          "precision": "context",
+          "journal_sha256": "0756482734980c05e615650a70068c0d309710f3dc10d1f0f6eabeabe733c913",
+          "report_sha256": "940db31f43c2ebe898daa1c6e702407c6653c86066e5a41ec024baad409d42b1",
+          "pending": 0,
+          "states": 0,
+          "edges": 148,
+          "path": "red-abbey-patrol-lifetime/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav",
+          "journey": "red-abbey-payroll-strike/session-1",
+          "precision": "context",
+          "journal_sha256": "0756482734980c05e615650a70068c0d309710f3dc10d1f0f6eabeabe733c913",
+          "report_sha256": "7807f85024f540c6e868a84deaf6d53a04dfd8ced59105437f39c4b8d756b831",
+          "pending": 0,
+          "states": 0,
+          "edges": 141,
+          "path": "red-abbey-payroll-strike/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav",
+          "journey": "replace-city-loan/session-1",
+          "precision": "context",
+          "journal_sha256": "56a5109f45d310613b5de5d3c43966562a12a0475b37d7d7e2b7b029a6d0ca9a",
+          "report_sha256": "ae4fcc974c9bd565688e1a16db39d921b341c1676f291dbc25b8f6c13fc4e4b1",
+          "pending": 0,
+          "states": 0,
+          "edges": 46,
+          "path": "replace-city-loan/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-22-first-vote.sav",
+          "journey": "lend-to-eberl-and-collect/session-1",
+          "precision": "context",
+          "journal_sha256": "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1",
+          "report_sha256": "745d08f846a71362551ce5f64f9f32bbc38079f72004a42025ba5cfc4987e5a7",
+          "pending": 0,
+          "states": 0,
+          "edges": 63,
+          "path": "lend-to-eberl-and-collect/controller-session-1.json"
+        },
+        {
+          "checkpoint": "blank-cartridge",
+          "journey": "deed-drum-and-return/session-1",
+          "precision": "context",
+          "journal_sha256": null,
+          "report_sha256": "91548bb6970f22ce827970a5c672cc487f6bf119ceaccecb9b291d9b96ecb54b",
+          "pending": 0,
+          "states": 0,
+          "edges": 43,
+          "path": "deed-drum-and-return/controller-session-1.json"
+        },
+        {
+          "checkpoint": "blank-cartridge",
+          "journey": "deed-drum-and-return/session-2",
+          "precision": "context",
+          "journal_sha256": "3bdc25c60b9bd0a438fe1ba52ca6f26d84dae13f2b961e1dd9cf3417ef60175e",
+          "report_sha256": "7a7d1b94090dc9b9f3388201fd0dead0eec63acb9349b6d2a1d509f5c8d1d539",
+          "pending": 0,
+          "states": 0,
+          "edges": 2,
+          "path": "deed-drum-and-return/controller-session-2.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav",
+          "journey": "logistics-and-rail-fares/session-1",
+          "precision": "context",
+          "journal_sha256": "56a5109f45d310613b5de5d3c43966562a12a0475b37d7d7e2b7b029a6d0ca9a",
+          "report_sha256": "bfb9b551a5b5c81be7754751ee18ecb7c5ab55378021d0ea909ce356bfc7b091",
+          "pending": 0,
+          "states": 0,
+          "edges": 19,
+          "path": "logistics-and-rail-fares/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav",
+          "journey": "logistics-and-rail-fares/session-2",
+          "precision": "context",
+          "journal_sha256": "56a5109f45d310613b5de5d3c43966562a12a0475b37d7d7e2b7b029a6d0ca9a",
+          "report_sha256": "46e3ae35996b9774bcf457a457a3d3e12f452bc133db330ec0dc9549394274a4",
+          "pending": 0,
+          "states": 0,
+          "edges": 55,
+          "path": "logistics-and-rail-fares/controller-session-2.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/back-from-town.sav",
+          "journey": "six-coats-and-salt/session-1",
+          "precision": "context",
+          "journal_sha256": "f90444e77861146c5fc613ae0f7f2d221b1095ae44209b9f7a771514f9fd8a2a",
+          "report_sha256": "28fe3d957e9c2f9ec7260c0322d232b705f78220dcc2ac9b04ee1eaf3a2efffd",
+          "pending": 0,
+          "states": 0,
+          "edges": 67,
+          "path": "six-coats-and-salt/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/the-widows-claim.sav",
+          "journey": "red-abbey-patrol/session-1",
+          "precision": "context",
+          "journal_sha256": "57adc47a7c81c3d4615802cd4e37a576c71b3298f69d48749b0a8a6ca2437c8a",
+          "report_sha256": "ae684e2a4b6867cea1b67d0046523ccf6bb2d23002e973cead34815a09f113f0",
+          "pending": 0,
+          "states": 0,
+          "edges": 44,
+          "path": "red-abbey-patrol/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav",
+          "journey": "steward-builds-while-away/session-1",
+          "precision": "context",
+          "journal_sha256": "0756482734980c05e615650a70068c0d309710f3dc10d1f0f6eabeabe733c913",
+          "report_sha256": "a885a36433b8ee4f09c4bfb34a849e3da8cac19a8b9fac816cd8f7d45d512928",
+          "pending": 0,
+          "states": 0,
+          "edges": 71,
+          "path": "steward-builds-while-away/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav",
+          "journey": "steward-builds-while-away/session-2",
+          "precision": "context",
+          "journal_sha256": "b09688fedaac3813042948fd019a5199ad93dbaa536d1556e3c07ed74e361475",
+          "report_sha256": "e858b61564478dab83a687a6836a5a2dfc017340554637801377e37f1e3a4abd",
+          "pending": 0,
+          "states": 0,
+          "edges": 13,
+          "path": "steward-builds-while-away/controller-session-2.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/glass-for-white-stair.sav",
+          "journey": "buy-make-and-sell-glass/session-1",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "d8b829326021dcc2b2194a37429168a4bbe06198b6e270cfb9e524f589a9c7a3",
+          "pending": 0,
+          "states": 0,
+          "edges": 26,
+          "path": "buy-make-and-sell-glass/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/the-widows-claim.sav",
+          "journey": "retainer-post-and-office/session-1",
+          "precision": "context",
+          "journal_sha256": "57adc47a7c81c3d4615802cd4e37a576c71b3298f69d48749b0a8a6ca2437c8a",
+          "report_sha256": "7af096115ab81041dbd1198ac12d1c887db91fe8d9d6fab7fb98501a904ff141",
+          "pending": 0,
+          "states": 0,
+          "edges": 69,
+          "path": "retainer-post-and-office/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/a-second-mine.sav",
+          "journey": "earn-the-red-abbey-lease/session-1",
+          "precision": "context",
+          "journal_sha256": "e358e69b0d0881297b5c97ad21aebac1965bf651d76e303ed6b890118bdff18d",
+          "report_sha256": "9357b7419e1d9f8e40e3655cbfe4fa427fdf8f594050dc92793504a61785b7b8",
+          "pending": 0,
+          "states": 0,
+          "edges": 31,
+          "path": "earn-the-red-abbey-lease/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/glass-for-white-stair.sav",
+          "journey": "deliver-an-eberl-waybill/session-1",
+          "precision": "context",
+          "journal_sha256": "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd",
+          "report_sha256": "b4ae9d8acd5d08e72eef09feea5ee6f98b41f8222dcba00a9a099be86f2943fc",
+          "pending": 0,
+          "states": 0,
+          "edges": 20,
+          "path": "deliver-an-eberl-waybill/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-33-before-the-rite.sav",
+          "journey": "seal-mount-orra/session-1",
+          "precision": "context",
+          "journal_sha256": "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f",
+          "report_sha256": "05ad3f030ea8fa0a4e0894fa4f1c1574fcdd59206d000b7782e6e319033468ff",
+          "pending": 0,
+          "states": 0,
+          "edges": 9,
+          "path": "seal-mount-orra/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-hours/release/journals/undertaking-vacancy.sav",
+          "journey": "file-country-and-range-surveys/session-1",
+          "precision": "context",
+          "journal_sha256": "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5",
+          "report_sha256": "9421af45484c389db8259013fe5384b0aa4f1f2a8c91b9ad5f1d06ef93f89c5c",
+          "pending": 0,
+          "states": 0,
+          "edges": 50,
+          "path": "file-country-and-range-surveys/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-hours/release/journals/undertaking-public-council.sav",
+          "journey": "stand-for-lord-provost/session-1",
+          "precision": "context",
+          "journal_sha256": "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0",
+          "report_sha256": "b4ab8976e2d4d271f339dc5db314a94bdd454db024ed97467b0df09c2d94d6de",
+          "pending": 0,
+          "states": 0,
+          "edges": 42,
+          "path": "stand-for-lord-provost/controller-session-1.json"
+        },
+        {
+          "checkpoint": "acceptance/undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav",
+          "journey": "relieve-the-live-west-drill/session-1",
+          "precision": "context",
+          "journal_sha256": "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744",
+          "report_sha256": "bf6a1b431644ca1718ae65767509126930d9ccb06bc3e9a39f449241fa9675ab",
+          "pending": 0,
+          "states": 0,
+          "edges": 21,
+          "path": "relieve-the-live-west-drill/controller-session-1.json"
+        }
+      ],
+      "findings": [
+        {
+          "code": "forward-cycle",
+          "status": "observed",
+          "severity": "info",
+          "count": 5
+        },
+        {
+          "code": "forward-cycle",
+          "status": "projected",
+          "severity": "info",
+          "count": 5
+        },
+        {
+          "code": "forward-cycle",
+          "status": "projected",
+          "severity": "warning",
+          "count": 6
+        }
+      ],
+      "cases": {
+        "risk-upkeep-loop": {
+          "id": "risk-upkeep-loop",
+          "description": "Find a same-holding Risk to Upkeep to Risk detour.",
+          "status": "not-observed",
+          "checked": 1650,
+          "edges": []
+        },
+        "patrol-quote": {
+          "id": "patrol-quote",
+          "description": "Onsite, feasible coverage opens the corresponding ACT_GUARD quote directly from Risk.",
+          "status": "observed",
+          "checked": 1650,
+          "subjects": [
+            "holding 0",
+            "holding 1",
+            "holding 5",
+            "holding 6",
+            "holding 7"
+          ],
+          "comparable_lists_checked": 20,
+          "comparable_views_without_quote": 0,
+          "edges": [
+            "353460ca32722889d4318b",
+            "399763cd42c092524e39e1",
+            "7b6970dfdb436a14a78d79",
+            "e230951f8bdf15a704b44b",
+            "5041c8592852e57a214817",
+            "8fbd78bb9d3f7fbeace54b",
+            "81f442a76976d81acedd72",
+            "b7490c41146b5e63fbfe94",
+            "5762430ec10da4dff544e2",
+            "6e8c23a62d15685f29ad57",
+            "25d58eaa59947c5af39dbc",
+            "0220bf3e6bb32550c610e9",
+            "ece836df4fa0de8f3bd839",
+            "439af2f646e54409de5645",
+            "348c7c269df7530b5b6fda",
+            "0b3d51c9e5df08a6618ec6",
+            "a4d638cf2cb6884153befc",
+            "438dec8cb1bd1ff0a6d0f0",
+            "398364fb993642bccb840f",
+            "048320ed855e2eb8684481",
+            "75e630815d8662b7a60764",
+            "657e8e1b807fe295a95223",
+            "250d933b50d28e5bffb4a6",
+            "ac165ab7b84ac5d23424d3",
+            "9bcd0f5cfb1ebff03b117e",
+            "b57382b070a5b6b9562729",
+            "a15a85f9e03a4d38fdaca5",
+            "b10796c73be4477508cebf",
+            "25748d81120df71e57cdfe",
+            "a3abb5499ce5a75f260427",
+            "445c4d8da6d4ee83aee69d",
+            "cff91a845173b69376e1e1",
+            "acaf2a8bddef7df1b270f3",
+            "a51c0c38a4c1124807d97b",
+            "a92319cf5b3e8bacefb9ad",
+            "22a44bd7b4b0b5ca7410a2",
+            "24f6e6fcdedca70102d9e6",
+            "d38da182d7802878312da6",
+            "10504e497c4a8b0567a006",
+            "38f4f877c5455665e6beca",
+            "53ef0635681d16fe212e41",
+            "22becabf530ed23b33d8c2",
+            "b4e5f8cf92361fe8edf934",
+            "4fa33945771dd7e85925e2",
+            "8025c1c2b04a2ba5b9f568",
+            "92201327a7d3194e381799"
+          ]
+        }
+      },
+      "pages_without_evidence": [
+        "FIELD_PAUSE",
+        "NONE",
+        "PRIMER"
+      ]
+    }
+  },
+  "unmatched_journals": {
+    "a-spare-hand": {
+      "signed": [],
+      "candidate": [
+        "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav": {
+      "signed": [],
+      "candidate": [
+        "56a5109f45d310613b5de5d3c43966562a12a0475b37d7d7e2b7b029a6d0ca9a"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/a-second-mine.sav": {
+      "signed": [],
+      "candidate": [
+        "e358e69b0d0881297b5c97ad21aebac1965bf651d76e303ed6b890118bdff18d"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/a-spare-hand.sav": {
+      "signed": [],
+      "candidate": [
+        "693b6ae3b29008b4bdc39762be555172cda60149dd884303e4921d5c2cf316f6"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/back-from-town.sav": {
+      "signed": [],
+      "candidate": [
+        "f90444e77861146c5fc613ae0f7f2d221b1095ae44209b9f7a771514f9fd8a2a"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/four-ore-sold.sav": {
+      "signed": [],
+      "candidate": [
+        "202432f24eda3e74081697726643fe6630cde441c349dfa69313e86354cfb744"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/glass-for-white-stair.sav": {
+      "signed": [],
+      "candidate": [
+        "882e445073f287e56f06a98c951bd0fea3172deae01a8068eeb37713f88b74bd"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/the-widows-claim.sav": {
+      "signed": [],
+      "candidate": [
+        "57adc47a7c81c3d4615802cd4e37a576c71b3298f69d48749b0a8a6ca2437c8a"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/checkpoints/two-quiet-watches.sav": {
+      "signed": [],
+      "candidate": [
+        "0756482734980c05e615650a70068c0d309710f3dc10d1f0f6eabeabe733c913",
+        "b09688fedaac3813042948fd019a5199ad93dbaa536d1556e3c07ed74e361475"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-22-first-vote.sav": {
+      "signed": [],
+      "candidate": [
+        "359e68eac34858546900e491ad1168b27905c4553f57010aba55534cc93f93d1"
+      ]
+    },
+    "acceptance/undertaking-first-shift/lessons/continuation/checkpoints/51A7-shift-33-before-the-rite.sav": {
+      "signed": [],
+      "candidate": [
+        "38d8f31a8f175efefd1c952e43827672539e5970e29bcea0ddd1efe9ff16ab6f"
+      ]
+    },
+    "acceptance/undertaking-hours/release/journals/undertaking-public-council.sav": {
+      "signed": [],
+      "candidate": [
+        "d8ecd8fbf024b5d0ec372dfb297c045fc9be78c6b690cfb804654194e7a3e8a0"
+      ]
+    },
+    "acceptance/undertaking-hours/release/journals/undertaking-vacancy.sav": {
+      "signed": [],
+      "candidate": [
+        "26b99e32a56315cd3c9b8563db0c73855692f0b6e4ba71d5bd401f76d6b4cae5"
+      ]
+    },
+    "blank-cartridge": {
+      "signed": [],
+      "candidate": [
+        "367c5a759e290eccf8e803fe603e034a1d34438f4eff19bac9b350705f4b8105",
+        "3bdc25c60b9bd0a438fe1ba52ca6f26d84dae13f2b961e1dd9cf3417ef60175e",
+        null
+      ]
+    }
+  },
+  "transition_observations": {
+    "shared": {
+      "back": {
+        "count": 9585,
+        "example": "3bc8242b2b5bcceab60366"
+      },
+      "commit": {
+        "count": 107,
+        "example": "6049937554e39c0af30c64"
+      },
+      "definition": {
+        "count": 5362,
+        "example": "529f80904d9c698eb71955"
+      },
+      "focus": {
+        "count": 3732,
+        "example": "7d4efd4087c663c962ff0f"
+      },
+      "global": {
+        "count": 4886,
+        "example": "1cb7cea0d8a3f9d4e88502"
+      },
+      "navigation": {
+        "count": 4932,
+        "example": "f3eb3515bfe34ea56dce4d"
+      },
+      "noop": {
+        "count": 29,
+        "example": "103cb422ee6fa7fe348283"
+      },
+      "quote": {
+        "count": 2449,
+        "example": "7a5867f4edb6f38a827eb5"
+      },
+      "reading": {
+        "count": 2508,
+        "example": "4120606d3a90a9326274a0"
+      },
+      "selection": {
+        "count": 792,
+        "example": "058345bfec7cc2ae6e72cc"
+      },
+      "tab": {
+        "count": 3090,
+        "example": "27289995b0e5e4dcd9b1be"
+      },
+      "terminal": {
+        "count": 2,
+        "example": "5818b8cc866eeb34d25ef7"
+      },
+      "world": {
+        "count": 87,
+        "example": "0a69c7fde478431751ed8b"
+      }
+    },
+    "signed_only": {
+      "back": {
+        "count": 189,
+        "example": "94153e1e142e434f8585c7"
+      },
+      "definition": {
+        "count": 117,
+        "example": "19a59aaa7a92536ff8de22"
+      },
+      "focus": {
+        "count": 13,
+        "example": "23a58daeea6f0f0679400e"
+      },
+      "global": {
+        "count": 4,
+        "example": "91152664d4ab9596fe260a"
+      },
+      "navigation": {
+        "count": 189,
+        "example": "6b631713199ec1f036b1bc"
+      },
+      "quote": {
+        "count": 8,
+        "example": "e6567e97880c3952f1090e"
+      },
+      "reading": {
+        "count": 38,
+        "example": "445a079a20a317c7283701"
+      },
+      "tab": {
+        "count": 5,
+        "example": "463b041f8b8af2053bba04"
+      }
+    },
+    "candidate_only": {
+      "back": {
+        "count": 494,
+        "example": "19c1a53f4d567c0eefe2b6"
+      },
+      "definition": {
+        "count": 314,
+        "example": "c515581552cbe1782bad6a"
+      },
+      "focus": {
+        "count": 34,
+        "example": "afac225b01798d4a8a78e5"
+      },
+      "global": {
+        "count": 25,
+        "example": "d17cac21e20969fd7d5494"
+      },
+      "navigation": {
+        "count": 86,
+        "example": "e3ca556134c335461cab77"
+      },
+      "noop": {
+        "count": 7,
+        "example": "8d708c6536c245e4e76722"
+      },
+      "quote": {
+        "count": 40,
+        "example": "353460ca32722889d4318b"
+      },
+      "reading": {
+        "count": 24,
+        "example": "1772976b2d55503f2f4ed4"
+      },
+      "tab": {
+        "count": 36,
+        "example": "d9a9c42cfd939bade06dbd"
+      }
+    }
+  },
+  "limits": [
+    "14 checkpoint names lack a hash match.",
+    "Issue counts depend on evidence precision and do not alone measure regression.",
+    "A missing edge or issue has evidential value only in an equivalent tested context."
+  ]
+}

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 FIXTURE = ROOT / "acceptance/undertaking-first-shift/lessons/checkpoints/a-house-patent.sav"
 BUILD_MODULE = ROOT / "mine/campaign/hours/build-number.mjs"
 TITLE_GLYPHS = ROOT / "mine/assets/glyphs.txt"
-SAVE_KEY = "undertaking.navigation.journal.7"
+LEGACY_KEY = "undertaking.navigation.journal.7"
 # Schedule the unmodified cartridge runner in finite frame blocks.
 # Leave Chromium's other animation callbacks and input events alone.
 CLOCK = """
@@ -44,6 +44,11 @@ def build_label():
         "node", "--input-type=module", "-e",
         "console.log((await import(process.argv[1])).BUILD_LABEL)", BUILD_MODULE.as_uri(),
     ], text=True).strip()
+
+
+# Build 002 can store a standing order which Build 001 cannot read.
+# Do not allow a browser playtest to replace that older save.
+SAVE_KEY = LEGACY_KEY if build_label() == "Build 001" else "undertaking.stewards.journal.7"
 
 
 def check_title(pilot, name, label):
@@ -240,6 +245,9 @@ def replay_journal(pilot, fixture, report):
             "undertaking.hours.clock.546c5bca21190c0caa6509afb5088961b81561e07c2d38f17e5b96d7f7b762f5.7",
         )
     }
+    if SAVE_KEY != LEGACY_KEY:
+        for key in (LEGACY_KEY, LEGACY_KEY + ".previous"):
+            other[key] = b64encode(source).decode()
     page = pilot.page
     page.evaluate("prior => Object.entries(prior).forEach(([k,v])=>localStorage.setItem(k,v))", other)
     page.reload()

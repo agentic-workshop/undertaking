@@ -156,14 +156,18 @@
     ]
   },
   "HI_PLAN": {
-    "title": "Standing mine plan",
-    "body": "A standing mine plan gives a steward permission to order work within a set budget. Thrift, Yield, Protection and Fuel give different priorities. The plan review shows the proposed work and the House cost.\n\nRead the reason if the steward stops. Settle mine arrears, repair plant, post a hand or supply coal as needed. Withdraw the plan if you want to use that budget elsewhere.",
+    "title": "Mine work orders",
+    "body": "Open Plans and budget in Core's Work tab. One project ends when the steward finishes that project. Press Right for Standing to allow repairs and more faces under one lifetime limit. Choose Thrift, Yield, Safer mining or Fuel. Read the job, location and cost before you sign.\n\nSafer mining guides the steward's work underground. For patrols and permanent works, open Service and patrols at the holding and press Right.\n\nThe steward can do one job per shift and can use an idle hand or a hand freed from a spent rig. The House pays for work and keeps $12. Hire hands, set a coal bid or take a loan with separate orders. Wages come from the mine.\n\nRead Work orders for the last job and any reason for waiting. If the mine needs a hand, open the crew book. If the boiler is cold, check the coal bunker and standing bid. Withdraw the work order to stop future work. Completed work stays.",
     "terms": [
       "standing mine plan",
       "standing mine plans",
       "steward's plan",
       "mine plan",
-      "mine plans"
+      "mine plans",
+      "work orders",
+      "standing order",
+      "standing orders",
+      "one project"
     ]
   },
   "HI_FUEL": {
@@ -293,7 +297,7 @@
   },
   "HI_PROFITS": {
     "title": "Net gain",
-    "body": "A statement's net gain is gross sales less the costs on that statement. For example, $20 in sales with $6 in costs gives $14 in net gain. If costs exceed sales, it shows a net loss.\n\nCheck the mine till and Mail before spending the gain. Part of the money can still be travelling to the House. Compare several shifts if costs keep exceeding sales.",
+    "body": "Net gain is sales minus costs in one report. A sale of $30 with a $7 bank payment shows a gain of $23. If costs exceed sales, you see a net loss.\n\nWages can appear in an earlier report. If the mine already paid $4 in wages, those two reports together added $19 to the mine till. Check the till before you spend.",
     "terms": [
       "net gain",
       "net loss"
@@ -318,15 +322,17 @@
   },
   "HI_SALES": {
     "title": "Gross sales",
-    "body": "Gross sales are the full value of the work sold before costs are taken out. Mine sales go into the mine till. A sale at the Exchange pays the House purse. A mine's wages and its share of a founding note can reduce the amount it keeps or later sends.\n\nRead the costs and net gain on the same statement to find what the mine made after charges.",
+    "body": "Gross sales are the full value of the work sold before costs are taken out. Mine sales go into the mine till. A sale at the Exchange pays the House purse. A mine's wages and its share of a founding note can reduce the amount it keeps or later sends.\n\nCompare reported sales and reported costs on the same statement. Check the mine till for the cash you can spend.",
     "terms": [
       "gross sales",
+      "reported sales",
+      "reported income",
       "gross receipts"
     ]
   },
   "HI_LOANS": {
     "title": "Loans",
-    "body": "Loans shows what the House owes and what families owe the House. A loan to a family costs $26 and pays back the signed amount after four shifts, with up to one leverage.\n\nFor a repeat loan, a sound report must show output from a mine or that family's ward to earn the family rate. Without that report the House receives $22 back. Compare the return on the review before signing.",
+    "body": "Loans shows what the House owes and what families owe the House. You lend a family $26. After four shifts the family pays the agreed amount into House cash automatically. You can also gain 1 leverage.\n\nThe shift report includes repayments in the change in House cash. If a family repays $37, you get your $26 back and make $11 profit.\n\nFor a repeat loan, a sound report must show output from a mine or that family's ward to earn the family rate. Without that report the House receives $22 back. Compare the return on the review before signing.",
     "terms": [
       "family loan",
       "family loans",
@@ -372,7 +378,7 @@
   },
   "HI_STATEMENT": {
     "title": "Pit statement",
-    "body": "A statement records what a holding produced, its sales and costs, and any fault at the time of writing. A mine statement also shows the till and ore reserve. A distant holding's page shows its latest delivered statement.\n\nCheck the shift on the statement before paying for repairs or counting on the cash. Visit for the current figures.",
+    "body": "A statement shows the latest report from one holding. Filed shift tells you when the holding wrote it. Report age tells you how many shifts have passed since then.\n\nAt a live mine, the shift bell records sales and costs. Opening the books can record later payments separately. Check the mine till for cash left after both. A report from a distant holding can be out of date. Visit for the current figures.",
     "terms": [
       "pit statement",
       "mine statement",
@@ -382,8 +388,8 @@
     ]
   },
   "HI_PROTECTION": {
-    "title": "Permanent protection",
-    "body": "The House can pay $16 to $24 for permanent protection against a danger at a holding. It takes one work for Darkness or Wilds and one for Politics or Crime. Once you build one of a pair, the other is blocked.\n\nUse Works to compare the odds before signing. If no work is available for a danger, review patrols, a better steward or another fitting.",
+    "title": "Permanent works",
+    "body": "Permanent works protect one holding against a specific danger. The House pays once and the work stays with the holding. The quote shows the price, the change in odds and the named alternative you give up.\n\nAt each holding, choose one work for Darkness or Wilds and one for Politics or Crime. The two works in each pair cannot share a holding. In Service and patrols, press Right and choose Permanent works and gear. The link is also in the forecast.",
     "terms": [
       "permanent protection",
       "permanent work",
@@ -400,9 +406,10 @@
   },
   "HI_EXPENSES": {
     "title": "Expenses",
-    "body": "Expenses are the amounts paid for work and service. Compare costs with gross sales on the same shift's statement. For future mine costs, the mine expense line counts existing debt and a full field payroll.\n\nThe mine till pays the wages. The House pays to hire a hand or buy coal. Look at both accounts before signing. If costs keep exceeding sales, check for stopped work or idle hands.",
+    "body": "Reported costs cover one report. In a live mine the shift bell can record wages before a truck sells its ore. If you open the books after the sale, the new report shows only the later costs. The mine till includes both payments.\n\nThe mine pays wages. The House pays to hire hands or buy coal. Check both accounts before you sign.",
     "terms": [
       "expenses",
+      "reported costs",
       "shift costs"
     ]
   },
@@ -469,7 +476,7 @@
   },
   "HI_SECURITY": {
     "title": "Security",
-    "body": "A holding's protection comes from its grade, patrol, steward, permanent works and gear. A working Relay also helps against Wilds and Crime at other sites. The odds can change when a patrol expires or an officer leaves.\n\nOpen Risk to see which danger is most likely. Then use Works to check the change in odds before you pay for protection.",
+    "body": "A holding's protection comes from its grade, patrol, steward, permanent works and gear. A working Relay also helps against Wilds and Crime at other sites. The odds can change when a patrol expires or an officer leaves.\n\nOpen the forecast to see the odds for each danger. While visiting, choose Hire patrol for temporary protection. Choose Permanent works and gear to compare the lasting improvements.",
     "terms": [
       "holding security",
       "site security",

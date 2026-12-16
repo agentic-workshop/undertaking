@@ -1,6 +1,6 @@
 version: 1
 program: project-ono-sendai
-updated_at: 2026-12-16T13:42:16.155858Z
+updated_at: 2026-12-16T23:32:08.592828Z
 features:
 - id: NOTESPIKE-SEED-001
   title: Strengthen product requirements document
@@ -11434,4 +11434,785 @@ features:
   status_source: ship
   status_reviewer: Codex, controller replay and Build 001 release review
   lane: hours_navigation_polish
+  pillar: undertaking-campaign
+- id: ONO-317
+  title: Measure what a steward actually builds on the signed cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-296
+  blocks: []
+  owner_surface: hours-baseline
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/baseline/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-317-measure-what-a-steward-actually-builds-on-the-signed-cartridge.md
+  feature_packet_path: FEATURES/ONO-317-measure-what-a-steward-actually-builds-on-the-signed-cartridge.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/baseline/README.md
+  - acceptance/undertaking-stewards/baseline/controller.md
+  - acceptance/undertaking-stewards/baseline/build-ledger.md
+  - acceptance/undertaking-stewards/baseline/simulation-summary.json
+  - acceptance/undertaking-stewards/baseline/replay-verification.json
+  - acceptance/undertaking-stewards/baseline/verify.py
+  status_updated_at: 2026-12-16T14:41:41.942964Z
+  status_source: ship
+  status_reviewer: Codex, independent controller playtest and simulation QA on released 7ff2f4da
+  lane: steward_baseline
+  pillar: undertaking-campaign
+- id: ONO-318
+  title: Let a steward maintain and extend a mine under one signed limit
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-317
+  blocks: []
+  owner_surface: hours-mandates
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/plans.c
+  - mine/campaign/hours/orders.h
+  - mine/campaign/hours/hours.c
+  - mine/campaign/hours/state.h
+  - mine/campaign/hours/coal.inc
+  - mine/campaign/hours/fuel.c
+  - mine/campaign/shifts.c
+  - acceptance/undertaking-stewards/planner/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-318-let-a-steward-maintain-and-extend-a-mine-under-one-signed-limit.md
+  feature_packet_path: FEATURES/ONO-318-let-a-steward-maintain-and-extend-a-mine-under-one-signed-limit.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/planner/README.md
+  - acceptance/undertaking-stewards/planner/check.c
+  - acceptance/undertaking-stewards/planner/check.sh
+  - acceptance/undertaking-stewards/qualification/planner.txt
+  - acceptance/undertaking-stewards/qualification/steward.json
+  - acceptance/undertaking-stewards/trials/NATIVE-RESULTS.md
+  status_updated_at: 2026-12-16T23:28:40.546552Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Let a steward maintain and extend a mine under one signed limit
+  lane: steward_mandates
+  pillar: undertaking-campaign
+- id: ONO-319
+  title: Show the steward's job, destination, cost, and reason for waiting
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-317
+  blocks: []
+  owner_surface: hours-instruction
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/orders.c
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/hours/signing.c
+  - mine/campaign/menu/entries/estate.json
+  - mine/campaign/hours/codex.mjs
+  - mine/campaign/hours/player.mjs
+  - acceptance/undertaking-stewards/instruction/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-319-show-the-steward-s-job-destination-cost-and-reason-for-waiting.md
+  feature_packet_path: FEATURES/ONO-319-show-the-steward-s-job-destination-cost-and-reason-for-waiting.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/instruction/README.md
+  - acceptance/undertaking-stewards/instruction/replay.py
+  - acceptance/undertaking-stewards/qualification/steward.json
+  - acceptance/undertaking-stewards/qualification/lcd/laid-rails.png
+  - acceptance/undertaking-stewards/qualification/lcd/cut-gallery.png
+  - acceptance/undertaking-stewards/qualification/lcd/fit-drill.png
+  - acceptance/undertaking-stewards/qualification/lcd/three-posted-drills.png
+  status_updated_at: 2026-12-16T23:28:42.786922Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Show the steward's job, destination, cost, and reason for waiting
+  lane: steward_instruction
+  pillar: undertaking-campaign
+- id: ONO-320
+  title: Compare work orders across mines, seeds and funding conditions
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-318
+  - ONO-319
+  blocks: []
+  owner_surface: hours-trials
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/trials/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-320-compare-work-orders-across-mines-seeds-and-funding-conditions.md
+  feature_packet_path: FEATURES/ONO-320-compare-work-orders-across-mines-seeds-and-funding-conditions.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/trials/README.md
+  - acceptance/undertaking-stewards/trials/MODEL-RESULTS.md
+  - acceptance/undertaking-stewards/trials/NATIVE-RESULTS.md
+  - acceptance/undertaking-stewards/trials/NATIVE-EVIDENCE.json
+  - acceptance/undertaking-stewards/trials/check.py
+  - acceptance/undertaking-stewards/trials/metrics.py
+  - acceptance/undertaking-stewards/release/summary.json
+  status_updated_at: 2026-12-16T23:28:45.031772Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Compare work orders across mines, seeds and funding conditions
+  lane: steward_trials
+  pillar: undertaking-campaign
+- id: ONO-321
+  title: Record labelled menu transitions from the cartridge
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-307
+  blocks: []
+  owner_surface: hours-observe
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/navigation/observe/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-321-record-labelled-menu-transitions-from-the-cartridge.md
+  feature_packet_path: FEATURES/ONO-321-record-labelled-menu-transitions-from-the-cartridge.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/navigation/observe/README.md
+  - acceptance/undertaking-stewards/navigation/observe/sweep.py
+  - acceptance/undertaking-stewards/navigation/observe/journeys.py
+  - acceptance/undertaking-stewards/navigation/observe/field.py
+  - acceptance/undertaking-stewards/navigation/observe/field.md
+  - acceptance/undertaking-stewards/qualification/field.json
+  - acceptance/undertaking-stewards/qualification/model-manifest.json
+  - acceptance/undertaking-stewards/qualification/coverage.md
+  status_updated_at: 2026-12-16T23:28:47.355638Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Record labelled menu transitions from the cartridge
+  lane: steward_observe
+  pillar: undertaking-campaign
+- id: ONO-322
+  title: Check the menu transition system for detours and unsafe paths
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-307
+  blocks: []
+  owner_surface: hours-model
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/navigation/model/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-322-check-the-menu-transition-system-for-detours-and-unsafe-paths.md
+  feature_packet_path: FEATURES/ONO-322-check-the-menu-transition-system-for-detours-and-unsafe-paths.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/navigation/model/README.md
+  - acceptance/undertaking-stewards/navigation/model/check.py
+  - acceptance/undertaking-stewards/navigation/model/inventory.py
+  - acceptance/undertaking-stewards/navigation/model/test_check.py
+  - acceptance/undertaking-stewards/qualification/model-tests.txt
+  - acceptance/undertaking-stewards/qualification/comparison.json
+  - acceptance/undertaking-stewards/qualification/model-manifest.json
+  - acceptance/undertaking-stewards/navigation/README.md
+  status_updated_at: 2026-12-16T23:28:49.504273Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Check the menu transition system for detours and unsafe paths
+  lane: steward_model
+  pillar: undertaking-campaign
+- id: ONO-323
+  title: Draw a searchable controller map with reproducible paths
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-322
+  blocks: []
+  owner_surface: hours-atlas
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/navigation/atlas/
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-323-draw-a-searchable-controller-map-with-reproducible-paths.md
+  feature_packet_path: FEATURES/ONO-323-draw-a-searchable-controller-map-with-reproducible-paths.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/navigation/atlas/README.md
+  - acceptance/undertaking-stewards/navigation/atlas/build_atlas.py
+  - acceptance/undertaking-stewards/navigation/atlas/verify_atlas.py
+  - acceptance/undertaking-stewards/release/Menu-Atlas.html
+  - acceptance/undertaking-stewards/qualification/atlas-goals.png
+  - acceptance/undertaking-stewards/qualification/atlas.json
+  - acceptance/undertaking-stewards/qualification/browser-verification.json
+  status_updated_at: 2026-12-16T23:28:51.707727Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Draw a searchable controller map with reproducible paths
+  lane: steward_atlas
+  pillar: undertaking-campaign
+- id: ONO-324
+  title: Put patrol hire in reach and explain permanent choices
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-307
+  blocks: []
+  owner_surface: hours-protection
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/security.c
+  - mine/campaign/hours/watch.c
+  - mine/campaign/land.c
+  - mine/campaign/menu/entries/civic.json
+  - acceptance/undertaking-stewards/navigation/patrol/
+  - mine/campaign/hours/security.h
+  - mine/campaign/hours/sheets.c
+  - mine/campaign/menu/entries/estate.json
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-324-put-patrol-hire-in-reach-and-explain-permanent-choices.md
+  feature_packet_path: FEATURES/ONO-324-put-patrol-hire-in-reach-and-explain-permanent-choices.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/navigation/patrol/README.md
+  - acceptance/undertaking-stewards/navigation/patrol/replay.py
+  - acceptance/undertaking-stewards/qualification/patrol.json
+  - acceptance/undertaking-stewards/qualification/lcd/compare-pay-chest.png
+  - acceptance/undertaking-stewards/qualification/lcd/check-patrol-shortfall.png
+  - acceptance/undertaking-stewards/qualification/lcd/recheck-funded-patrol.png
+  - acceptance/undertaking-stewards/qualification/lcd/verify-two-checks.png
+  - acceptance/undertaking-stewards/playtests/patrol-prefund.pad
+  status_updated_at: 2026-12-16T23:28:53.893936Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Put patrol hire in reach and explain permanent choices
+  lane: steward_protection
+  pillar: undertaking-campaign
+- id: ONO-325
+  title: Remove duplicate destinations and circular action paths
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-322
+  blocks: []
+  owner_surface: hours-paths
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/menu/
+  - mine/campaign/navigation.c
+  - mine/campaign/hours/
+  - mine/campaign/land.c
+  - mine/campaign/desk.c
+  - acceptance/undertaking-stewards/navigation/repairs/
+  - mine/campaign/blocks.c
+  - mine/campaign/directory.c
+  - mine/campaign/display.c
+  - mine/campaign/borough.c
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-325-remove-duplicate-destinations-and-circular-action-paths.md
+  feature_packet_path: FEATURES/ONO-325-remove-duplicate-destinations-and-circular-action-paths.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/navigation/repairs/README.md
+  - acceptance/undertaking-stewards/navigation/repairs/replay.py
+  - acceptance/undertaking-stewards/navigation/repairs/projections.py
+  - acceptance/undertaking-stewards/navigation/repairs/projections.md
+  - acceptance/undertaking-stewards/qualification/repairs.json
+  - acceptance/undertaking-stewards/qualification/comparison.json
+  - acceptance/undertaking-stewards/qualification/plans-orders.json
+  - acceptance/undertaking-stewards/navigation/README.md
+  status_updated_at: 2026-12-16T23:28:56.056787Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Remove duplicate destinations and circular action paths
+  lane: steward_paths
+  pillar: undertaking-campaign
+- id: ONO-326
+  title: Play the revised flows from a new player's perspective
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-319
+  - ONO-324
+  - ONO-325
+  blocks: []
+  owner_surface: hours-blind
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/playtests/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-326-play-the-revised-flows-from-a-new-player-s-perspective.md
+  feature_packet_path: FEATURES/ONO-326-play-the-revised-flows-from-a-new-player-s-perspective.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/playtests/README.md
+  - acceptance/undertaking-stewards/playtests/replay.py
+  - acceptance/undertaking-stewards/playtests/steward.pad
+  - acceptance/undertaking-stewards/playtests/patrol-prefund.pad
+  - acceptance/undertaking-stewards/playtests/loan-control.pad
+  - acceptance/undertaking-stewards/playtests/loan-offers.pad
+  - acceptance/undertaking-stewards/qualification/blind.json
+  - acceptance/undertaking-stewards/qualification/1440-loans.png
+  - acceptance/undertaking-stewards/qualification/lcd/prefund-final.png
+  status_updated_at: 2026-12-16T23:28:58.236500Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Play the revised flows from a new player's perspective
+  lane: steward_blind
+  pillar: undertaking-campaign
+- id: ONO-327
+  title: Qualify the steward and navigation candidate separately from Build 001
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-320
+  - ONO-321
+  - ONO-322
+  - ONO-323
+  - ONO-324
+  - ONO-325
+  - ONO-326
+  - ONO-328
+  - ONO-329
+  blocks: []
+  owner_surface: hours-qualification
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/build-number.mjs
+  - acceptance/undertaking-stewards/qualification/
+  - acceptance/undertaking-stewards/release/
+  - acceptance/undertaking-stewards/README.md
+  - acceptance/undertaking-stewards/verify.py
+  - FEATURE_DECOMPOSITION.md
+  - PRD.md
+  - ARCHITECTURE.md
+  - acceptance/undertaking-edition/verify.py
+  - acceptance/undertaking-edition/after/mine/replay.py
+  - acceptance/undertaking-edition/audit/diagrams/replay.py
+  - acceptance/undertaking-edition/audit/routes/sweep.py
+  - acceptance/undertaking-edition/context/core/replay.py
+  - acceptance/undertaking-edition/player/smoke.py
+  - acceptance/undertaking-navigation/response/away/replay.py
+  - acceptance/undertaking-edition/release/source.py
+  - acceptance/undertaking-edition/release/bundle.py
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-327-qualify-the-steward-and-navigation-candidate-separately-from-build-001.md
+  feature_packet_path: FEATURES/ONO-327-qualify-the-steward-and-navigation-candidate-separately-from-build-001.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/README.md
+  - acceptance/undertaking-stewards/verify.py
+  - acceptance/undertaking-stewards/qualification/README.md
+  - acceptance/undertaking-stewards/qualification/check_export.py
+  - acceptance/undertaking-stewards/qualification/kit-qa.json
+  - acceptance/undertaking-stewards/release/README.md
+  - acceptance/undertaking-stewards/release/summary.json
+  - acceptance/undertaking-stewards/release/verification.json
+  - acceptance/undertaking-stewards/release/link.json
+  - acceptance/undertaking-stewards/release/build-proof.json
+  - acceptance/undertaking-stewards/release/guide-check.json
+  - acceptance/undertaking-stewards/release/bundle.json
+  - acceptance/undertaking-stewards/release/SHA256SUMS
+  - acceptance/undertaking-stewards/release/undertaking.gbc
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-a0040e29.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-a0040e29-checks.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-a0040e29-source.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-checks.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-source.zip
+  status_updated_at: 2026-12-16T23:29:04.861947Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Qualify the steward and navigation candidate separately from Build 001
+  lane: steward_qualification
+  pillar: undertaking-campaign
+- id: ONO-328
+  title: Play complete controller journeys against named player goals
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-317
+  blocks: []
+  owner_surface: hours-goals
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/journeys/
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-328-play-complete-controller-journeys-against-named-player-goals.md
+  feature_packet_path: FEATURES/ONO-328-play-complete-controller-journeys-against-named-player-goals.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/journeys/README.md
+  - acceptance/undertaking-stewards/journeys/itineraries.tsv
+  - acceptance/undertaking-stewards/journeys/PLAYTEST.md
+  - acceptance/undertaking-stewards/journeys/run.py
+  - acceptance/undertaking-stewards/journeys/driver.py
+  - acceptance/undertaking-stewards/journeys/conformance.py
+  - acceptance/undertaking-stewards/journeys/ledger.py
+  - acceptance/undertaking-stewards/qualification/journeys.json
+  - acceptance/undertaking-stewards/qualification/ledger-tests.txt
+  - acceptance/undertaking-stewards/qualification/route-tests.txt
+  - acceptance/undertaking-stewards/qualification/coverage.md
+  - acceptance/undertaking-stewards/qualification/browser-player.json
+  - acceptance/undertaking-stewards/qualification/book.json
+  - acceptance/undertaking-stewards/release/Player-Journeys.html
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-a0040e29-developer-tests.zip
+  - acceptance/undertaking-stewards/qualification/kit-qa.json
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-developer-tests.zip
+  status_updated_at: 2026-12-16T23:29:00.429088Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Play complete controller journeys against named player goals
+  lane: steward_goals
+  pillar: undertaking-campaign
+- id: ONO-329
+  title: Explain sale deductions and settled mine debt
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-317
+  - ONO-328
+  blocks: []
+  owner_surface: hours-cash_records
+  read_scope:
+  - mine/campaign/
+  - mine/src/
+  - acceptance/undertaking-edition/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/land.c
+  - mine/campaign/hours/sheets.c
+  - mine/campaign/hours/statements.inc
+  - mine/campaign/menu/entries/estate.json
+  - acceptance/undertaking-stewards/journeys/first_income.py
+  - acceptance/undertaking-stewards/qualification/
+  - acceptance/undertaking-edition/after/mine/replay.py
+  - acceptance/undertaking-hours/help_checks/targets.py
+  - mine/campaign/menu/entries/controls.json
+  delegation_class: worker
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-329-explain-sale-deductions-and-settled-mine-debt.md
+  feature_packet_path: FEATURES/ONO-329-explain-sale-deductions-and-settled-mine-debt.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/journeys/first_income.py
+  - acceptance/undertaking-stewards/qualification/lcd/before-paid-agreement.png
+  - acceptance/undertaking-stewards/qualification/lcd/first-truck-bank-deduction.png
+  - acceptance/undertaking-stewards/qualification/lcd/sale-interval.png
+  - acceptance/undertaking-stewards/qualification/lcd/clear-the-founding-debt.png
+  - acceptance/undertaking-stewards/qualification/lcd/keep-the-next-truck-sale.png
+  - acceptance/undertaking-stewards/qualification/README.md
+  - acceptance/undertaking-stewards/release/guide-check.json
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002.pdf
+  status_updated_at: 2026-12-16T23:29:02.626215Z
+  status_source: ship
+  status_reviewer: Codex, Build 002 revision 4. Explain sale deductions and settled mine debt
+  lane: steward_cash_records
+  pillar: undertaking-campaign
+- id: ONO-330
+  title: Separate safer mining from patrols and permanent works
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-319
+  - ONO-324
+  - ONO-328
+  blocks: []
+  owner_surface: hours-safety
+  read_scope:
+  - mine/campaign/
+  - acceptance/undertaking-stewards/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/hours/orders.c
+  - mine/campaign/hours/codex.mjs
+  - mine/campaign/land.c
+  - mine/campaign/menu/entries/estate.json
+  - mine/campaign/menu/frame.c
+  - acceptance/undertaking-stewards/journeys/protection.py
+  - acceptance/undertaking-stewards/instruction/replay.py
+  - acceptance/undertaking-stewards/navigation/patrol/replay.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-330-separate-safer-mining-from-patrols-and-permanent-works.md
+  feature_packet_path: FEATURES/ONO-330-separate-safer-mining-from-patrols-and-permanent-works.md
+  satisfies_gates: []
+  evidence_refs:
+  - mine/campaign/hours/orders.c
+  - mine/campaign/hours/codex.mjs
+  - mine/campaign/menu/frame.c
+  - mine/campaign/menu/entries/estate.json
+  - mine/campaign/hours/player.mjs
+  - acceptance/undertaking-stewards/navigation/patrol/replay.py
+  - acceptance/undertaking-stewards/journeys/protection.py
+  - acceptance/undertaking-stewards/qualification/patrol.json
+  - acceptance/undertaking-stewards/qualification/browser-receipts.json
+  - acceptance/undertaking-stewards/qualification/lcd/safer-mining-0-quote.png
+  - acceptance/undertaking-stewards/qualification/lcd/safer-mining-1-quote.png
+  - acceptance/undertaking-stewards/qualification/lcd/service-points-to-patrols-and-works.png
+  - acceptance/undertaking-stewards/qualification/lcd/service-offers-patrols-and-permanent-works.png
+  - acceptance/undertaking-stewards/qualification/lcd/patrol-hired-with-vault.png
+  - acceptance/undertaking-stewards/playtests/README.md
+  status_updated_at: 2026-12-16T23:20:35.907616Z
+  status_source: ship
+  status_reviewer: Codex and independent controller reviewers, both priorities, patrol and permanent works on Build 002
+  lane: steward_safety
+  pillar: undertaking-campaign
+- id: ONO-331
+  title: Identify automatic family payments in shift results
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-328
+  - ONO-329
+  blocks: []
+  owner_surface: hours-loans
+  read_scope:
+  - mine/campaign/
+  - acceptance/undertaking-stewards/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - mine/campaign/desk.c
+  - mine/campaign/directory.c
+  - mine/campaign/navigation.c
+  - mine/campaign/hours/finance.inc
+  - mine/campaign/hours/signing.c
+  - mine/campaign/hours/statements.inc
+  - mine/campaign/album.h
+  - mine/campaign/council.c
+  - mine/campaign/hours/hours_pages.c
+  - mine/campaign/finance.c
+  - mine/campaign/menu/entries/civic.json
+  - acceptance/undertaking-stewards/journeys/family_loan.py
+  - acceptance/undertaking-stewards/journeys/repayments.py
+  delegation_class: worker
+  parallel_safe: true
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-331-identify-automatic-family-payments-in-shift-results.md
+  feature_packet_path: FEATURES/ONO-331-identify-automatic-family-payments-in-shift-results.md
+  satisfies_gates: []
+  evidence_refs:
+  - mine/campaign/desk.c
+  - mine/campaign/navigation.c
+  - mine/campaign/council.c
+  - mine/campaign/directory.c
+  - mine/campaign/hours/navigation.inc
+  - mine/campaign/hours/standing.h
+  - mine/campaign/hours/finance.inc
+  - acceptance/undertaking-navigation/cash/lease.py
+  - acceptance/undertaking-stewards/journeys/family_loan.py
+  - acceptance/undertaking-stewards/journeys/repayments.py
+  - acceptance/undertaking-stewards/journeys/evidence.py
+  - acceptance/undertaking-stewards/journeys/review/verify_receipts.py
+  - acceptance/undertaking-stewards/qualification/lending.json
+  - acceptance/undertaking-stewards/qualification/repayments.json
+  - acceptance/undertaking-stewards/qualification/browser-receipts.json
+  - acceptance/undertaking-stewards/qualification/lcd/loan-offers.png
+  - acceptance/undertaking-stewards/qualification/lcd/loan-control.png
+  - acceptance/undertaking-stewards/qualification/lcd/partial-loss.png
+  - acceptance/undertaking-stewards/qualification/lcd/four-family-repayments-restored.png
+  - acceptance/undertaking-stewards/qualification/lcd/renewal-loss-repayment.png
+  status_updated_at: 2026-12-16T23:20:38.856616Z
+  status_source: ship
+  status_reviewer: Codex and independent repayment reviewers, automatic credit, profit, loss, four-family returns and House cash ceiling
+  lane: steward_loans
+  pillar: undertaking-campaign
+- id: ONO-332
+  title: Qualify and package the final Build 002 controller journeys
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-327
+  - ONO-330
+  - ONO-331
+  blocks: []
+  owner_surface: hours-release
+  read_scope:
+  - mine/campaign/
+  - acceptance/undertaking-stewards/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - acceptance/undertaking-stewards/
+  - acceptance/undertaking-edition/
+  - acceptance/undertaking-hours/
+  - acceptance/undertaking-navigation/
+  - mine/campaign/hours/player.mjs
+  - mine/campaign/menu/
+  - mine/campaign/hours/
+  - mine/campaign/
+  - PRD.md
+  - FEATURE_DECOMPOSITION.md
+  - ARCHITECTURE.md
+  - README.md
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-332-qualify-and-package-the-final-build-002-controller-journeys.md
+  feature_packet_path: FEATURES/ONO-332-qualify-and-package-the-final-build-002-controller-journeys.md
+  satisfies_gates: []
+  evidence_refs:
+  - acceptance/undertaking-stewards/qualification/README.md
+  - acceptance/undertaking-stewards/qualification/kit-qa.json
+  - acceptance/undertaking-stewards/release/summary.json
+  - acceptance/undertaking-stewards/release/verification.json
+  - acceptance/undertaking-stewards/release/build-proof.json
+  - acceptance/undertaking-stewards/release/link.json
+  - acceptance/undertaking-stewards/release/guide-check.json
+  - acceptance/undertaking-stewards/release/SHA256SUMS
+  - acceptance/undertaking-stewards/release/bundle.json
+  - acceptance/undertaking-stewards/release/undertaking.gbc
+  - acceptance/undertaking-stewards/release/Undertaking.html
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002.pdf
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-developer-tests.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-source.zip
+  - acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-checks.zip
+  - acceptance/undertaking-stewards/journeys/itineraries.tsv
+  - acceptance/undertaking-stewards/qualification/comparison.json
+  - acceptance/undertaking-stewards/qualification/browser-verification.json
+  - acceptance/undertaking-stewards/qualification/browser-receipts.json
+  - acceptance/undertaking-stewards/qualification/plans-orders.json
+  - acceptance/undertaking-stewards/trials/NATIVE-EVIDENCE.json
+  status_updated_at: 2026-12-16T23:29:07.209632Z
+  status_source: ship
+  status_reviewer: Codex, final release review, extracted-source rebuild, six menu sweeps, native and browser replays, portable test kit
+  lane: steward_release
+  pillar: undertaking-campaign
+- id: ONO-333
+  title: Stage the verified Build 002 campaign for Undertaking Sites
+  status: completed
+  priority: P1
+  depends_on:
+  - ONO-332
+  blocks: []
+  owner_surface: hours-hosting
+  read_scope:
+  - mine/campaign/
+  - acceptance/undertaking-stewards/
+  - PRD.md
+  - ARCHITECTURE.md
+  write_scope:
+  - site/
+  - acceptance/undertaking-stewards/publication/
+  delegation_class: prime
+  parallel_safe: false
+  risk_level: medium
+  prime_only: false
+  packet_path: FEATURES/ONO-333-stage-the-verified-build-002-campaign-for-undertaking-sites.md
+  feature_packet_path: FEATURES/ONO-333-stage-the-verified-build-002-campaign-for-undertaking-sites.md
+  satisfies_gates: []
+  evidence_refs:
+  - site/README.md
+  - site/scripts/campaign_release.py
+  - site/scripts/package-undertaking.py
+  - site/scripts/build-hosted.sh
+  - site/app/mine/route.ts
+  - site/app/route.ts
+  - site/app/player-release.ts
+  - acceptance/undertaking-stewards/publication/stage.py
+  - acceptance/undertaking-stewards/publication/verify_site.py
+  - acceptance/undertaking-stewards/publication/README.md
+  - acceptance/undertaking-stewards/publication/verification.json
+  - acceptance/undertaking-stewards/publication/old-title.png
+  - acceptance/undertaking-stewards/publication/new-title.png
+  - acceptance/undertaking-stewards/publication/resume-saved-town.png
+  status_updated_at: 2026-12-16T23:32:08.592694Z
+  status_source: ship
+  status_reviewer: Codex, local Worker replay comparing approved assets, earlier players, save migration and standalone release pointer
+  lane: steward_hosting
   pillar: undertaking-campaign

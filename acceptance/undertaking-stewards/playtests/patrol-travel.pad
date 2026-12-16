@@ -1,0 +1,18 @@
+# Inspect the city map, then actually travel to F7 Exchange in Saint Orra.
+a w125 a w95 b w65 e w65 d d a w70 b w75 a w65 @exchange-away
+a w70 @journey-quill a w90 @journey-note b w65 b w65 @journey-options
+a w120 @saint-orra a w65 @exchange-in-person
+# Open Nine Bells from Saint Orra and check both forecast tabs.
+b w65 e w65 d a w65 @holdings-remote a w65 r w65 @steward-remote d d d d a w65 b w65 @forecast-remote
+a w65 @details-remote b w65 r w65 @defences-remote d d a w65 @works-remote
+# Read linked politics terms, cancel, compare the vault and sign the court.
+d d d a w65 @wage-review r w55 d a w65 @politics-note b w55 b w55 @wage-canceled
+d a w65 @vault-review b w55 u a w65 a w65 @wage-record b w65 @works-after-wage b w65 @forecast-after-wage
+# Locate Nine Bells, travel back and hire from Service > Protection.
+b w65 u a w75 @map-quill b w65 @mine-on-map a w65 @mine-actions
+a w65 @return-review a w95 @returned
+d d d a w65 r w65 @return-protection d d a w65 @patrol-review a w65 @patrol-record a w65 @patrol-forecast
+# Travel away again and confirm the remote forecast omits the active patrol.
+e w65 d d a w65 a w65 @exchange-away-again a w65 a w90 @orra-with-patrol
+e w65 d a w65 a w65 r w65 d d d d a w65 @active-patrol-remote a w65 @active-patrol-remote-details
+quit

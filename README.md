@@ -1,6 +1,18 @@
 # UNDERTAKING
 
-## Undertaking · Build 001
+## Undertaking · Build 002
+
+**[Play Build 002](https://undertaking.johnbernardcosgrove.chatgpt.site/play)** · [Game Boy Color ROM](acceptance/undertaking-stewards/release/undertaking.gbc?raw=1) · [Play kit](acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9.zip?raw=1) · [Try a goal](acceptance/undertaking-stewards/release/Player-Journeys.html#playtest) · [Menu atlas](acceptance/undertaking-stewards/release/Menu-Atlas.html) · [Field guide](acceptance/undertaking-stewards/release/Undertaking-Build-002.pdf) · [Developer tests](acceptance/undertaking-stewards/release/Undertaking-Build-002-07faf1b9-developer-tests.zip?raw=1)
+
+The [Build 002 release](acceptance/undertaking-stewards/) adds standing steward orders and direct patrol hire from the mine forecast. Its [controller journeys](acceptance/undertaking-stewards/journeys/) test 19 player objectives. Try one without hints in **Open blind playtest**, then compare your route with the recorded screens. See [verification](acceptance/undertaking-stewards/qualification/) for test scope.
+
+**Safer mining** tells a steward which underground work to favour. At the mine, open **Service & patrols** and press **Right** for **Protection**. Hire a patrol or choose a permanent improvement there.
+
+A family repays you automatically after four shifts. Look at the Shift report to see the family name, payment and profit or loss. The change in House cash includes the payment and the rest of that shift’s income and expenses.
+
+**Continuing a House from Build 001**  Open the [previous player](https://undertaking.johnbernardcosgrove.chatgpt.site/playtests/undertaking-7ff2f4da.html) in the same browser. Use **Guide & journal → Export .sav**. In Build 002 use **Import .sav → Open copy & restart**. Check the shift before saving. Each edition has its own browser save.
+
+## Previous game · Build 001
 
 **[Play kit with eight practice saves](acceptance/undertaking-edition/release/Undertaking-Build-001-7ff2f4da.zip?raw=1)** · [Game Boy Color ROM](acceptance/undertaking-edition/release/undertaking.gbc?raw=1) · [Illustrated guide](acceptance/undertaking-edition/release/Undertaking-Build-001.pdf) · [Offline player](acceptance/undertaking-edition/release/Undertaking.html?raw=1)
 

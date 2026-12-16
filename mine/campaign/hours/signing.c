@@ -277,7 +277,10 @@ void hours_review(uint8_t code,uint8_t arg) MINE_BANKED
         hours_leader_review(code,arg);
         check=hours_retirement_check(arg); break;
     case ACT_FAVOUR: check=hours_favour_review(code,arg); break;
-    case ACT_PLAN: case ACT_LOCAL_BUILD: hours_plan_review(code,arg); break;
+    case ACT_PLAN: case ACT_LOCAL_BUILD:
+        check=hours_plan_review(code,arg);
+        if (code==ACT_PLAN && U.tab) return;
+        break;
     case ACT_CREW:
         hours_crew_review(code,arg);
         check=hours_crew_quote(arg); break;
@@ -288,7 +291,7 @@ void hours_review(uint8_t code,uint8_t arg) MINE_BANKED
         hours_case_review(code,arg);
         check=hours_case_check(arg); break;
     case ACT_TRAIN: hours_training_review(code,arg); break;
-    case ACT_SECURE: case ACT_BUREAU: hours_secure_review(code,arg); break;
+    case ACT_SECURE: case ACT_BUREAU: check=hours_secure_review(code,arg); break;
     case ACT_RESEARCH:
         hours_research_review(code,arg);
         check=hours_research_check(arg); break;
@@ -316,7 +319,12 @@ void hours_review(uint8_t code,uint8_t arg) MINE_BANKED
             return;
         }
         if (code!=ACT_CANVASS) duration(code,arg);
-        option(16,OP_ACCEPT,0,"Sign");
+        const char *accept="Sign";
+        if (code==ACT_PLAN)
+            accept=!(arg&15u) ? "Withdraw order" :
+                (arg&HP_STANDING) ? "Sign standing order" : "Sign project order";
+        else if (code==ACT_LOCAL_BUILD) accept="Order the job";
+        option(16,OP_ACCEPT,0,accept);
         footer(U.choices>1u ? "A Choose    B Cancel" : "A Sign    B Cancel");
     } else if (check==SHORT_CASH) {
         option(15,OP_BACK,0,"Return to the book");
@@ -395,15 +403,7 @@ void hours_receipt(uint8_t code,uint8_t arg) MINE_BANKED
         row(7,"Fee    "); money(7,R.act_cost);
         option(12,PG_HOURS_DISPATCH,arg,"Review learned skills"); break;
     case ACT_FAVOUR: hours_favour_receipt(arg); break;
-    case ACT_PLAN: case ACT_LOCAL_BUILD: {
-        uint8_t pit=code==ACT_PLAN ? arg>>4 : arg;
-        gold(4,site(pit));
-        if (code==ACT_LOCAL_BUILD) {
-            row(6,"House paid    "); money(6,R.act_cost);
-        } else row(6,(arg&15u) ? "Instructions signed." : "Instructions withdrawn.");
-        option(12,PG_ORDERS,pit,"Read the work order");
-        break;
-    }
+    case ACT_PLAN: case ACT_LOCAL_BUILD: hours_plan_receipt(code,arg); break;
     case ACT_CREW: wages(arg); break;
     case ACT_FUEL: hours_fuel_receipt(code,arg); break;
     case ACT_PLEDGE: hours_bid_receipt(arg); break;

@@ -82,6 +82,9 @@ void hours_page_security(void) MINE_BANKED
     uint8_t chances[HZ_COUNT];
     hours_cover(id,1,&cover);
     hours_forecast(id,&cover,chances);
+    uint8_t built=HRS.security[id];
+    hint(2,(built&3u) && (built&12u) ? "Both works are in place." :
+        built ? "Choose one more work." : "Build one from each pair.");
     for (uint8_t hazard=0;hazard<HZ_COUNT;++hazard) {
         uint8_t y=3u+hazard*3u;
         char band[11];
@@ -93,18 +96,23 @@ void hours_page_security(void) MINE_BANKED
         uint8_t result=check_work(id,hazard);
         if (result==ALREADY || result==FULL) {
             hint(y,p->name);
-            add(y,result==ALREADY ? "  Built" : "  Blocked");
+            add(y,result==ALREADY ? "  Built" : "  Unavailable");
+            if (result==FULL) {
+                hint(y+1u,"Already built ");
+                add(y+1u,work(id,hazard^1u)->name);
+            }
         } else {
             review(y,ACT_SECURE,HOURS_FIT_ARG(id,hazard),p->name);
             add(y,"  "); money(y,p->cost);
+            hint(y+1u,"Or build ");
+            add(y+1u,work(id,hazard^1u)->name);
         }
     }
-    if (cover.filed) hint(12,"Remote patrol use can vary.");
+    if (cover.filed) hint(15,"Remote forecast skips patrols.");
     else {
-        caption(12,"Quiet ",hours_quiet(chances)); add(12," in 64");
+        caption(15,"Quiet ",hours_quiet(chances)); add(15," in 64");
     }
-    hint(15,"One work per pair of dangers.");
-    hint(16,"Works stay with the deed.");
+    hint(16,"Each choice is permanent.");
 }
 
 void hours_fit_forecast(uint8_t id,uint8_t proposed,uint8_t gear) MINE_BANKED
@@ -128,12 +136,12 @@ void hours_fit_forecast(uint8_t id,uint8_t proposed,uint8_t gear) MINE_BANKED
     }
 }
 
-void hours_secure_review(uint8_t code,uint8_t arg) MINE_BANKED
+uint8_t hours_secure_review(uint8_t code,uint8_t arg) MINE_BANKED
 {
-    if (code==ACT_BUREAU) { hours_gear_review(arg); return; }
-    if (code!=ACT_SECURE) return;
+    if (code==ACT_BUREAU) { hours_gear_review(arg); return OKAY; }
+    if (code!=ACT_SECURE) return BAD_SITE;
     uint8_t id=HOURS_FIT_SITE(arg), hazard=HOURS_FIT_CHOICE(arg);
-    if (id>=TITLES || hazard>=HZ_COUNT) return;
+    if (id>=TITLES || hazard>=HZ_COUNT) return BAD_SITE;
     const Work *p=work(id,hazard);
     row(4,site(id));
     gold(5,p->name);
@@ -142,14 +150,15 @@ void hours_secure_review(uint8_t code,uint8_t arg) MINE_BANKED
     if (result==NEED_TITLES || result==ALREADY || result==FULL) {
         gold(12,result==NEED_TITLES ? "Lease this holding first." :
                 result==ALREADY ? "This work is already built." : "The other work is built.");
-        return;
+        return result;
     }
-    row(7,"Current odds > new odds /64");
+    row(7,"Covers "); add(7,dangers[hazard]); add(7,". Odds in 64");
     hours_fit_forecast(id,HRS.security[id]|(1u<<hazard),HRS.gear[id]);
-    hint(12,"Blocks "); add(12,work(id,hazard^1u)->name);
-    if (result==SHORT_CASH) gold(13,"House cash is too low.");
-    else if (result==CLOSED) gold(13,"The order desk is closed.");
-    else hint(13,"Works stay with the deed.");
+    hint(12,"If you sign, you cannot build");
+    row(13,"the "); add(13,work(id,hazard^1u)->name); add(13," here.");
+    if (result==SHORT_CASH) gold(3,"House cash is too low.");
+    else if (result==CLOSED) gold(3,"The order desk is closed.");
+    return result;
 }
 
 void hours_secure_receipt(uint8_t code,uint8_t arg) MINE_BANKED
